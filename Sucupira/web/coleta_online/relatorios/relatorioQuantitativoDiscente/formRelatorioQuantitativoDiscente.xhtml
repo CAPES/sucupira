@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de Quantitativo de Discente</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<div class="area-legendas">
+							<h:outputText escape="false" style="text-align: justify;" value="Caso não esteja conseguindo visualizar o relatório verifique se possui um bloqueador de pop-up instalado e ativado. O desbloqueio varia de acordo com o browser e o sistema operacional utilizado."/>
+						</div>
+					
+						<div class="form-grid-2" style="padding-bottom: 10px">
+							<h:messages for="gerarRelatorio" errorClass="mensagem erro"/>
+						</div>
+						
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								&nsbp;
+							</div>
+							<div class="form-grid-1 obrigatorio" style="width: 15%;" >
+								<h:outputLabel value="Ano:"/>
+								<h:inputText id="ano" maxlength="4" label="Ano" value="#{relatorioQuantitativoDiscenteMBean.ano}" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" style="width: 70%;"/>
+							</div>
+						</div>						
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{relatorioQuantitativoDiscenteMBean.checkIes}">
+									<a4j:ajax  event="change" render=":form:programa"/>																																							
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-3" style="width:58.8%;" onclick="check('form:checkIes')">
+								<h:outputLabel value="Instituição de Ensino Superior:" />									
+								<sucupira:autocomplete 
+									value="#{relatorioQuantitativoDiscenteMBean.ies.nmPessoa}" 
+									valueId="#{relatorioQuantitativoDiscenteMBean.ies.id}" 
+									reRender=":form:programa" id="inst" 
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{relatorioQuantitativoDiscenteMBean.atualizarProgramas}"/>
+							</div>
+						</div>
+							
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">								
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{relatorioQuantitativoDiscenteMBean.checkPrograma}"/>
+							</div>									
+				
+							<c:if test="#{relatorioQuantitativoDiscenteMBean.checkIes}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu value="#{relatorioQuantitativoDiscenteMBean.programa.id}">													
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{relatorioQuantitativoDiscenteMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+						
+							<c:if test="#{!relatorioQuantitativoDiscenteMBean.checkIes}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<sucupira:autocomplete id="programaAutoComplete"
+											value="#{relatorioQuantitativoDiscenteMBean.programa.nome}" 
+											valueId="#{relatorioQuantitativoDiscenteMBean.programa.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocompleteSemRestricao}"/>
+									</div>
+								</div>
+							</c:if>															
+						</h:panelGroup>													
+													
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkNivel" value="#{relatorioQuantitativoDiscenteMBean.checkNivelEnsino}" />
+							</div>
+							<div class="form-grid-2" style="width: 30%;">
+								
+								<h:outputLabel for="nivel" value="Nível do Discente: " />								
+								<h:selectOneMenu value="#{relatorioQuantitativoDiscenteMBean.grauAcademico.id}" id="nivel" 
+									onclick="check('form:checkNivel')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />								
+									<f:selectItems value="#{grauAcademicoMBean.grausTitulacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+							
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkSitDiscente" value="#{relatorioQuantitativoDiscenteMBean.checkDiscenteSituacao}" />
+							</div>
+							<div class="form-grid-2" style="width: 30%;">
+								
+								<h:outputLabel for="nivel" value="Situação do Discente: " />
+								
+								<h:selectOneMenu value="#{relatorioQuantitativoDiscenteMBean.situacao.id}" id="sitDiscente" 
+									onclick="check('form:checkSitDiscente')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{comboBoxMBean.situacoesDiscente}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>		
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{relatorioQuantitativoDiscenteMBean.checkSituacaoPrograma}" id="checkSituacaoPrograma"/>
+							</div>								
+							
+							<div class="form-grid-1">									
+								<h:outputLabel for="idsituacao" value="Situação do PPG:" />										
+								<h:selectOneMenu value="#{relatorioQuantitativoDiscenteMBean.idSituacaoPrograma}" id="idsituacao" onchange="check('checkSituacaoPrograma')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.situacaoPrograma}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+							
+						<br/>
+							
+						<sucupira:exportacaoPDF submit="true" radioValue="#{relatorioQuantitativoDiscenteMBean.tipoExibicaoRelatorio}"/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+							
+								<h:commandButton styleClass="btn" style="width: 15%;" id="gerarRelatorioXls" value="Gerar Relatório" 
+									rendered="#{!relatorioQuantitativoDiscenteMBean.tipoExibicaoHtml}" 
+									action="#{relatorioQuantitativoDiscenteMBean.gerarRelatorioXls}" />
+								<a4j:status name="gerarRelatorio">
+									<f:facet name="stop">
+										<h:commandButton styleClass="btn" style="width: 15%;" id="gerarRelatorio" value="Gerar Relatório" rendered="#{relatorioQuantitativoDiscenteMBean.tipoExibicaoHtml}">
+											<a4j:ajax status="gerarRelatorio" 
+												listener="#{relatorioQuantitativoDiscenteMBean.gerarRelatorio}" 
+												render="@form" execute="@form" 
+												oncomplete="if(#{!(facesContext.maximumSeverity.ordinal ge 2)}){#{rich:element('runReportLink')}.click();}"/>
+										</h:commandButton>
+									</f:facet>
+									<f:facet name="start">
+										<h:commandButton styleClass="btn" style="width: 15%;" disabled="true" id="gerarRelatorioDisabled" 
+										value="Gerar Relatório" rendered="#{relatorioQuantitativoDiscenteMBean.tipoExibicaoHtml}"/>
+									</f:facet>
+								</a4j:status>
+								
+								<h:link outcome="/coleta_online/relatorios/relatorioQuantitativoDiscente/relatorioQuantitativoDiscente?popup=true" 
+									rel="_blank" style="display: none;" id="runReportLink"
+									onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+								</h:link>
+								
+								&nbsp;
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" action="#{relatorioQuantitativoDiscenteMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								
+								<div class="form-grid" style="margin-top: 3%;">
+									<a4j:status name="gerarRelatorio">
+										<f:facet name="start">
+											<h:graphicImage url="/images/ajax-loader.gif" />
+										</f:facet>
+									</a4j:status>
+								</div>
+							</div>
+						</div>							
+							
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

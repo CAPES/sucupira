@@ -1,0 +1,1296 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+        "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+<ui:composition template="/layout/base_portal.xhtml">
+
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo ultimoLink="true"/>
+    </ui:define>
+
+    <ui:define name="dados_usuario">
+        <label><strong>Perfil:</strong> #{infoUsuario.acesso.coordenadorArea ? 'Coordenador de Área':''}#{infoUsuario.acesso.coordenadorAreaAdjunto ? 'Adjunto de Programas Acadêmicos':''}#{infoUsuario.acesso.coordenadorAreaAdjuntoProfissional ? 'Adjunto de Programas Profissionais':''}
+        </label>
+        <label><strong>Nome:</strong> #{infoUsuario.usuario.nome}</label>
+        <label><strong>E-mail:</strong> #{infoUsuario.usuario.email}</label>
+        <label><strong>Área:</strong> #{infoUsuario.usuario.coordenadorArea.areaAvaliacao.nome}</label>
+    </ui:define>
+
+    <ui:define name="conteudo_portal_acima_aba">
+        <h:form styleClass="formAbas">
+            <h:panelGroup styleClass="form-container" layout="block" style="margin-left: 10px;"
+                          rendered="#{portalCoordenadorAreaMBean.possuiVariasAreas}">
+                <div class="form-grid-4">
+                    <h:outputLabel value="Área de avaliação"/>
+                    <h:selectOneMenu id="area" value="#{portalCoordenadorAreaMBean.area.id}" style="width:95%;"
+                                     valueChangeListener="#{portalCoordenadorAreaMBean.selecionaAreaAvaliacao}"
+                                     onchange="submit();">
+                        <f:selectItems value="#{portalCoordenadorAreaMBean.areasAvaliacao}"/>
+                    </h:selectOneMenu>
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="menu_portal">
+        <h:form id="form">
+            <rich:toolbar height="26px">
+                <rich:dropDownMenu mode="server">
+                    <f:facet name="label">
+                        <h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+                                     style="vertical-align:middle">
+                            <h:outputText value="Solicitações"/>
+                        </h:panelGrid>
+                    </f:facet>
+
+                    <rich:menuGroup label="Inclusão do programa à área básica">
+
+                        <rich:menuItem label="Homologar"
+                                       rendered="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaArea')}"
+                                       action="#{homologarMudancaAreaMBean.iniciarConsulta}">
+                            <f:param name="homologar" value="#{true}"/>
+                            <f:param name="origem" value="#{false}"/>
+                        </rich:menuItem>
+
+                        <rich:menuItem label="Listar" action="#{homologarMudancaAreaMBean.iniciarConsulta}"
+                                       rendered="#{segurancaMBean.isAutorizado('gestaoppg_homologacoes_mudancaAreaBasica_listar')}"/>
+
+                    </rich:menuGroup>
+
+                    <rich:menuGroup label="Exclusão do programa à área básica">
+
+                        <rich:menuItem label="Homologar"
+                                       rendered="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaArea')}"
+                                       action="#{homologarMudancaAreaMBean.iniciarConsulta}">
+                            <f:param name="homologar" value="#{true}"/>
+                            <f:param name="origem" value="#{true}"/>
+                        </rich:menuItem>
+
+                        <rich:menuItem label="Listar" action="#{homologarMudancaAreaMBean.iniciarConsulta}"
+                                       rendered="#{segurancaMBean.isAutorizado('gestaoppg_homologacoes_mudancaAreaBasica_listar')}"/>
+
+                    </rich:menuGroup>
+
+                    <rich:menuGroup label="Alteração de nome de programa/curso">
+
+                        <rich:menuItem label="Homologar"
+                                       rendered="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaNomeData')}"
+                                       action="#{homologarSolicitacaoProgCursoMBean.iniciarConsulta}">
+                            <f:param name="tipo" value="mudancaNome"/>
+                            <f:param name="homologar" value="#{true}"/>
+                        </rich:menuItem>
+
+                        <rich:menuItem label="Listar"
+                                       rendered="#{segurancaMBean.isAutorizado('gestaoppg_homologacoes_homologarMudancaNomeData_listar')}"
+                                       action="#{homologarSolicitacaoProgCursoMBean.iniciarConsulta}">
+                            <f:param name="tipo" value="mudancaNome"/>
+                        </rich:menuItem>
+
+                    </rich:menuGroup>
+
+
+                    <!--
+                    <rich:menuGroup label="Alteração de Nome de Programa">
+
+                        <rich:menuItem label="Homologar" rendered="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaNomeData')}"
+                            action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}">
+                            <f:param name="tipo" value="mudancaNomePrograma"/>
+                            <f:param name="homologar" value="#{true}"/>
+                        </rich:menuItem>
+
+                        <rich:menuItem label="Listar" rendered="#{segurancaMBean.isAutorizado('gestaoppg_homologacoes_homologarMudancaNomeData_listar')}"
+                            action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}">
+                            <f:param name="tipo" value="mudancaNomePrograma"/>
+                        </rich:menuItem>
+
+                    </rich:menuGroup>
+
+                    <rich:menuGroup label="Alteração de Nome de Curso">
+
+                        <rich:menuItem label="Homologar" rendered="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaNomeData')}"
+                            action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}">
+                            <f:param name="tipo" value="mudancaNomeCurso"/>
+                            <f:param name="homologar" value="#{true}"/>
+                        </rich:menuItem>
+
+                        <rich:menuItem label="Listar" rendered="#{segurancaMBean.isAutorizado('gestaoppg_homologacoes_homologarMudancaNomeData_listar')}"
+                            action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}">
+                            <f:param name="tipo" value="mudancaNomeCurso"/>
+                        </rich:menuItem>
+
+                    </rich:menuGroup>
+                    -->
+
+                    <rich:menuGroup label="Homologação de mudança de modalidade do programa">
+
+                        <rich:menuItem label="Homologar" action="#{homologarMudancaModalidadeMBean.iniciarConsulta}"
+                                       rendered="#{segurancaMBean.isAutorizado('coletaOnline_mudancaModalidade_homologar')}">
+                            <f:param name="homologar" value="#{true}"/>
+                        </rich:menuItem>
+
+                        <rich:menuItem label="Listar" action="#{homologarMudancaModalidadeMBean.iniciarConsulta}"
+                                       rendered="#{segurancaMBean.isAutorizado('coletaOnline_mudancaModalidade_listar')}">
+                            <f:param name="tipo" value="mudancaNomeCurso"/>
+                        </rich:menuItem>
+
+                    </rich:menuGroup>
+                </rich:dropDownMenu>
+
+                <rich:dropDownMenu mode="server">
+                    <f:facet name="label">
+                        <h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+                                     style="vertical-align:middle">
+                            <h:outputText value="Propostas"/>
+                        </h:panelGrid>
+                    </f:facet>
+
+                    <rich:menuGroup label="Cursos novos">
+
+                        <rich:menuItem
+                                action="#{acessoPropostasCoordAreaMBean.iniciarConsultaPropostasAvaliacaoCoordArea}">
+                            <h:outputText value="Avaliação"/>
+                        </rich:menuItem>
+
+                        <rich:menuItem
+                                action="#{acessoPropostasCoordAreaMBean.iniciarConsultaPropostasTriagemCoordArea}">
+                            <h:outputText value="Triagem"/>
+                        </rich:menuItem>
+
+                        <rich:menuItem
+                                action="#{acessoPropostasCoordAreaMBean.iniciarConsultaPropostasReconsideracaoCoordArea}">
+                            <h:outputText value="Reconsideração"/>
+                        </rich:menuItem>
+
+                    </rich:menuGroup>
+
+                    <rich:menuGroup label="Minter/dinter">
+
+                        <rich:menuItem
+                                action="#{acessoPropostasMinterDinterCoordAreaMBean.iniciarConsultaPropostasAvaliacaoCoordArea}">
+                            <h:outputText value="Avaliação"/>
+                        </rich:menuItem>
+
+                        <rich:menuItem
+                                action="#{acessoPropostasMinterDinterCoordAreaMBean.iniciarConsultaPropostasReconsideracaoCoordArea}">
+                            <h:outputText value="Reconsideração"/>
+                        </rich:menuItem>
+                        
+	                    <rich:menuItem action="#{realizarTriagemMBean.iniciarConsultaCoordenador}" rendered="#{realizarTriagemMBean.autorizado}">
+	                        <h:outputText value="Chancelar Triagem"/>
+	                    </rich:menuItem>
+
+                    </rich:menuGroup>
+
+                </rich:dropDownMenu>
+
+
+                <c:if test="#{		segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaArea') or
+										segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.pesosFichaAvaliacao.chancelar') or 
+										segurancaMBean.isAutorizado('portalCoordArea_chancelarFichaAvaliacaoCursoNovo_gerenciar') or
+										segurancaMBean.isAutorizado('portalCoordArea_chancelarFichaAvaliacaoMinterDinter_gerenciar') or
+										segurancaMBean.isAutorizado('avaliacaoPrograma_fichaAvaliacao_homologar') 
+										 }">
+
+                    <rich:dropDownMenu mode="server">
+                        <f:facet name="label">
+                            <h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+                                         style="vertical-align:middle">
+                                <h:outputText value="Ficha de avaliação"/>
+                            </h:panelGrid>
+                        </f:facet>
+
+
+                        <rich:menuGroup label="Solicitações"
+                                        rendered="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaArea') or segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaArea')}">
+
+                            <rich:menuItem action="#{mudancaAreaPropostaMBean.aceitarSolicitacaoConsultor}"
+                                           rendered="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaArea')}">
+                                <h:outputText value="Chancelar mudança de área de origem"/>
+                            </rich:menuItem>
+                            <rich:menuItem action="#{mudancaAreaPropostaMBean.homologarMudancaArea}"
+                                           rendered="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaArea')}">
+                                <h:outputText value="Homologar mudança de área de destino"/>
+                            </rich:menuItem>
+                        </rich:menuGroup>
+
+                        <rich:menuItem action="#{chancelaQuesitosMBean.iniciar}"
+                                       rendered="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.pesosFichaAvaliacao.chancelar')}">
+                            <h:outputText value="Chancelar pesos"/>
+                        </rich:menuItem>
+
+
+                        <rich:menuItem action="#{chancelarPreenchimentoFichaMBean.listarAvaliacaoCursosNovos}"
+                                       rendered="#{segurancaMBean.isAutorizado('portalCoordArea_chancelarFichaAvaliacaoCursoNovo_gerenciar')}">
+                            <h:outputText value="Homologar cursos novos"/>
+                        </rich:menuItem>
+
+                        <rich:menuItem action="#{chancelarPreenchimentoFichaMBean.listarMinterDinter}"
+                                       rendered="#{segurancaMBean.isAutorizado('portalCoordArea_chancelarFichaAvaliacaoMinterDinter_gerenciar')}">
+                            <h:outputText value="Homologar minter/dinter"/>
+                        </rich:menuItem>
+						<c:if test="#{chancelarPreenchimentoFichaMBean.exibirHomologacaoProgramas}">
+	                        <rich:menuItem action="#{chancelarPreenchimentoFichaMBean.listarAvaliacaoPrograma}"
+	                                       rendered="#{segurancaMBean.isAutorizado('avaliacaoPrograma_fichaAvaliacao_homologar')}">
+	                            <h:outputText value="Homologar programas"/>
+	                        </rich:menuItem>
+                        </c:if>
+                    </rich:dropDownMenu>
+                </c:if>
+
+
+                <rich:dropDownMenu mode="server">
+                    <f:facet name="label">
+                        <h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+                                     style="vertical-align:middle">
+                            <h:outputText value="Diligência"/>
+                        </h:panelGrid>
+                    </f:facet>
+                    <rich:menuItem action="#{respostaDiligenciaComissaoMBean.iniciarOperacaoDiligencia}"
+                                   rendered="#{segurancaMBean.isAutorizado('cursosNovos_responderDiligenciaComissao_gerenciar')}">
+                        <h:outputText value="Responder diligências"/>
+                    </rich:menuItem>
+                    <rich:menuItem action="#{chancelarDiligenciaMBean.iniciarOperacaoDiligencia}"
+                                   rendered="#{segurancaMBean.isAutorizado('cursosNovos_homologarDiligencia_gerenciar')}">
+                        <h:outputText value="Chancelar diligências"/>
+                    </rich:menuItem>
+                    <rich:menuItem action="#{analiseSolicitacaoDiligenciaMBean.iniciarOperacaoDiligencia}"
+                                   rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos_analisarSolicitacaoDiligencia_gerenciar')}">
+                        <h:outputText value="Analisar solicitações"/>
+                        <f:param name="isConsultar" value="false"/>
+                    </rich:menuItem>
+                    <rich:menuItem action="#{consultadorDiligenciaMBean.iniciarConsulta}">
+                    	<f:param name="isConsultar" value="true"/>
+                        <h:outputText value="Consultar"/>
+                    </rich:menuItem>
+                </rich:dropDownMenu>
+
+
+                <rich:dropDownMenu mode="server">
+                    <f:facet name="label">
+                        <h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+                                     style="vertical-align:middle">
+                            <h:outputText value="Qualis"/>
+                        </h:panelGrid>
+                    </f:facet>
+
+
+                    <rich:menuGroup label="Artístico"
+                                    rendered="#{segurancaMBean.isAutorizado('qualis_liberarAcessoComissao_gerenciar') or segurancaMBean.isAutorizado('qualis_homologarClassificacao_gerenciar')}">
+                        <rich:menuItem label="Liberar acesso à comissão" action="#{acessoComissaoProducaoMBean.iniciar}"
+                                       rendered="#{segurancaMBean.isAutorizado('qualis_liberarAcessoComissao_gerenciar')}"/>
+                        <rich:menuItem label="Homologar classificações"
+                                       action="#{homologarClassificacaoProducoesMBean.iniciar}"
+                                       rendered="#{segurancaMBean.isAutorizado('qualis_homologarClassificacao_gerenciar')}"/>
+                    </rich:menuGroup>
+
+
+                    <rich:menuGroup label="Periódico">
+                        <rich:menuItem label="Liberar acesso à comissão" action="#{acessoComissaoVeiculoMBean.iniciar}"
+                                       rendered="#{segurancaMBean.isAutorizado('qualis_liberarAcessoComissao_gerenciar')}"/>
+                        <rich:menuItem label="Homologar classificações" action="#{homologarClassificacaoMBean.iniciar}"
+                                       rendered="#{segurancaMBean.isAutorizado('qualis_homologarClassificacao_gerenciar')}"/>
+                        <rich:menuItem label="Relatório de veículos unificados"
+                                       action="#{relatorioVeiculosUnificadosMBean.iniciar}"/>
+                    </rich:menuGroup>
+                </rich:dropDownMenu>
+
+                <rich:dropDownMenu mode="server">
+                    <f:facet name="label">
+                        <h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+                                     style="vertical-align:middle">
+                            <h:outputText value="Apoio ao preenchimento"/>
+                            <h:panelGroup rendered="#{manualMBean.qtdNovosOficiosEBoletins > 0}">
+                                <span class="badge">#{manualMBean.qtdNovosOficiosEBoletins}</span>
+                            </h:panelGroup>
+                        </h:panelGrid>
+                    </f:facet>
+                    <rich:menuItem rendered="#{manualMBean.qtdNovosBoletins > 0}"
+                                   action="#{manualMBean.listarManuais()}">
+                        <h:panelGrid cellpadding="0" cellspacing="0" columns="2" style="vertical-align:middle">
+                            <b>Boletins</b>
+                            <span class="badge"
+                                  style="top: 2px; font-size: x-small; padding: 0px 4px">#{manualMBean.qtdNovosBoletins}</span>
+                        </h:panelGrid>
+                    </rich:menuItem>
+                    <rich:menuItem rendered="#{manualMBean.qtdNovosBoletins == 0}"
+                                   label="Boletins" action="#{manualMBean.listarManuais()}"/>
+                    <rich:menuItem rendered="#{manualMBean.existeOficioPortal and manualMBean.qtdNovosOficios > 0}"
+                                   action="#{manualMBean.listarOficios()}">
+                        <h:panelGrid cellpadding="0" cellspacing="0" columns="2" style="vertical-align:middle">
+                            <b>Ofícios</b>
+                            <span class="badge"
+                                  style="top: 2px; font-size: x-small; padding: 0px 4px">#{manualMBean.qtdNovosOficios}</span>
+                        </h:panelGrid>
+                    </rich:menuItem>
+                    <rich:menuItem rendered="#{manualMBean.existeOficioPortal and manualMBean.qtdNovosOficios == 0}"
+                                   label="Ofícios" action="#{manualMBean.listarOficios()}"/>
+
+
+                </rich:dropDownMenu>
+
+
+                <rich:dropDownMenu mode="server">
+                    <f:facet name="label">
+                        <h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+                                     style="vertical-align:middle">
+                            <h:outputText value="Consultas e relatórios"/>
+                        </h:panelGrid>
+                    </f:facet>
+
+                    <rich:menuGroup label="Consultas">
+                        <rich:menuItem label="Docentes" action="#{consultaGeralDocenteMBean.irParaConsultar()}"
+                                       title="Listar"/>
+                                       
+ 						<rich:menuItem label="Consultar Regimentos de Programas" action="#{regimentoInternoProgramaMBean.iniciaListagem()}"
+                                       title="Listar"/>                                      
+                    </rich:menuGroup>
+
+
+                    <rich:menuGroup label="Relatórios">
+                        <rich:menuItem action="#{relatorioCoordenadorProgramaMBean.iniciar}"
+                                       title="Coordenadores de Programas" label="Coordenadores de programas"/>
+                        <rich:menuItem action="#{relatorioConsultaConceitoMBean.iniciarProgramasCoordenadorArea}"
+                                       title="Notas e Conceitos" label="Notas e conceitos"/>
+                        <rich:menuItem action="#{relatorioGeralAvaliacaoProgramaMBean.acessarCoordenadorArea}"
+                                       title="Relatório geral da avaliação de programas"
+                                       label="Relatório geral da avaliação de programas"/>
+                        <rich:menuItem action="#{relatorioSinterizadoProgramaCursoMBean.iniciar}"
+                                       title="Relatório sintetizado de programas e cursos"
+                                       label="Relatório sintetizado de programas e cursos"/>
+                        <rich:menuItem
+                                action="/coleta_online/relatorios/relatorioSintetizadoMinterDinterTFS/formularioConsulta"
+                                title="Sintetizado de projetos de cooperação entre instituições"
+                                label="Sintetizado de projetos de cooperação entre instituições"/>
+                                
+                    </rich:menuGroup>
+
+                    <rich:menuGroup label="Ficha de avaliação">
+                        <rich:menuItem
+                                action="#{consultaFichaAvaliacaoCoordenadorAreaMBean.iniciaProgramaCoordenadorArea}"
+                                title="Programas" label="Programas"/>
+                        <rich:menuItem
+                                action="#{consultaFichaAvaliacaoCoordenadorAreaMBean.iniciaPropostaCoordenadorArea}"
+                                title="Cursos novos" label="Cursos novos"/>
+                        <rich:menuItem
+                                action="#{consultaFichaAvaliacaoCoordenadorAreaMBean.iniciaProjetoCoordenadorArea}"
+                                title="Minter/dinter" label="Minter/dinter"/>
+                    </rich:menuGroup>
+
+
+                </rich:dropDownMenu>
+
+            </rich:toolbar>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="conteudo_portal">
+        <h:form styleClass="formAbas">
+            <ul class="nav-tabs">
+                <li class="ativo"><a href="#aba1">Solicitações</a></li>
+                <c:if test="#{segurancaMBean.isAutorizado('cursosNovos_admissibilidadePropostas_gerenciar')}">
+                    <li><a href="#aba6">Cursos novos</a></li>
+                </c:if>
+                <li><a href="#aba9">Programas</a></li>
+                <li><a href="#aba3">Qualis</a></li>
+                <li><a href="#aba4">Produção Intelectual</a></li>
+                <li><a href="#aba8">Destaques</a></li>
+                <li><a href="#aba10">PCI</a></li>
+                <!-- <li><a href="#aba4">Indicadores</a></li> -->
+                <li><a href="#aba5">Consultas e relatórios</a></li>
+                 <li><a href="#aba11">Documentos de Avaliação</a></li>
+            </ul>
+            <div class="abas-conteudo sombra">
+                <div id="aba1" class="aba">
+					<span id="operacoes-subsistema" class="reduzido">
+						<ul>
+							<li>Alteração de nome de programa/curso
+								<ul>
+									<c:if test="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaNomeData')}">
+										<li>
+											<h:commandLink
+                                                    action="#{homologarSolicitacaoProgCursoMBean.iniciarConsulta}"
+                                                    value="Homologar">
+												<f:param name="tipo" value="mudancaNome"/>
+												<f:param name="homologar" value="#{true}"/>
+											</h:commandLink>
+											<h:outputText styleClass="notification"
+                                                          value="(#{homologarSolicitacaoProgCursoMBean.homologacoesCoordenadorAreaMudancaNome})"/>
+										</li>
+									</c:if>
+									<c:if test="#{segurancaMBean.isAutorizado('gestaoppg_homologacoes_homologarMudancaNomeData_listar')}">
+										<li>
+											<h:commandLink
+                                                    action="#{homologarSolicitacaoProgCursoMBean.iniciarConsulta}"
+                                                    value="Listar">
+												<f:param name="tipo" value="mudancaNome"/>
+											</h:commandLink>
+										</li>
+									</c:if>
+								</ul>
+							</li>
+
+                            <!--
+
+							<li>Alteração de Nome de Curso
+								<ul>
+									<c:if test="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaNomeData')}">
+										<li>
+											<h:commandLink action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" value="Homologar">
+												<f:param name="tipo" value="mudancaNomeCurso"/>
+												<f:param name="homologar" value="#{true}"/>
+											</h:commandLink>
+											<h:outputText styleClass="notification"
+												value="(#{homologarAlteracaoProgCursoMBean.homologacoesCoordenadorAreaMudancaNomeCurso})"/>
+										</li>
+									</c:if>
+									<c:if test="#{segurancaMBean.isAutorizado('gestaoppg_homologacoes_homologarMudancaNomeData_listar')}">
+										<li>
+											<h:commandLink action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" value="Listar">
+												<f:param name="tipo" value="mudancaNomeCurso"/>
+											</h:commandLink>
+										</li>
+									</c:if>
+								</ul>
+							</li>
+							
+							<li>Alteração de Nome de Programa
+								<ul>
+								
+									<c:if test="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaNomeData')}">									
+										<li>
+											<h:commandLink action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" value="Homologar">
+												<f:param name="tipo" value="mudancaNomePrograma"/>
+												<f:param name="homologar" value="#{true}"/>
+											</h:commandLink>
+											<h:outputText styleClass="notification"
+												value="(#{homologarAlteracaoProgCursoMBean.homologacoesCoordenadorAreaMudancaNomePrograma})"/>
+										</li>
+									</c:if>
+									<c:if test="#{segurancaMBean.isAutorizado('gestaoppg_homologacoes_homologarMudancaNomeData_listar')}">
+										<li>
+											<h:commandLink action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" value="Listar">
+												<f:param name="tipo" value="mudancaNomePrograma"/>
+											</h:commandLink>
+										</li>
+									</c:if>
+								</ul>
+							</li>
+
+							-->
+
+
+                            <li>Mudança de área básica
+								<ul>
+									<c:if test="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaArea')}">
+										<li>
+											<h:commandLink action="#{homologarMudancaAreaMBean.iniciarConsulta}"
+                                                           value="Homologar mudança de área básica de origem">
+												<f:param name="homologar" value="#{true}"/>
+												<f:param name="origem" value="#{true}"/>
+											</h:commandLink>
+											<h:outputText styleClass="notification"
+                                                          value="(#{homologarMudancaAreaMBean.qtdSolicitacoesOrigem})"/>
+										</li>
+									</c:if>
+									<c:if test="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaArea')}">
+										<li>
+											<h:commandLink action="#{homologarMudancaAreaMBean.iniciarConsulta}"
+                                                           value="Homologar mudança de área básica de destino">
+												<f:param name="homologar" value="#{true}"/>
+												<f:param name="origem" value="#{false}"/>
+											</h:commandLink>
+											<h:outputText styleClass="notification"
+                                                          value="(#{homologarMudancaAreaMBean.qtdSolicitacoesDestino})"/>
+										</li>
+									</c:if>
+									<c:if test="#{segurancaMBean.isAutorizado('gestaoppg_homologacoes_mudancaAreaBasica_listar')}">
+										<li>
+											<h:commandLink action="#{homologarMudancaAreaMBean.iniciarConsulta}"
+                                                           value="Listar"/>
+										</li>
+									</c:if>
+								</ul>
+							</li>
+                            <li>Mudança de modalidade do programa
+                              <ul>
+                              	<c:if test="#{segurancaMBean.isAutorizado('coletaOnline_mudancaModalidade_homologar')}">
+	                                <li>
+	                                  <h:commandLink action="#{homologarMudancaModalidadeMBean.iniciarConsulta}"
+                                                     value="Homologar">
+	                                    <f:param name="homologar" value="#{true}"/>
+	                                  </h:commandLink>
+	                                  <h:outputText styleClass="notification"
+                                                    value="(#{homologarMudancaModalidadeMBean.qtdHomologacoesPendentesCoordArea})"/>
+	                                </li>
+                                </c:if>
+                                <c:if test="#{segurancaMBean.isAutorizado('coletaOnline_mudancaModalidade_listar')}">
+	                                <li>
+	                                  <h:commandLink action="#{homologarMudancaModalidadeMBean.iniciarConsulta}"
+                                                     value="Listar"/>
+	                                </li>
+                                </c:if>
+                              </ul>
+                            </li>
+						</ul>
+					</span>
+                </div>
+                <div id="aba9" class="aba">
+					<span id="operacoes-subsistema" class="reduzido">
+					<ul>
+						<li>Clientela de Avaliação
+							<ul>
+								<li>
+									<h:commandLink action="#{consultadorAvaliacaoProgramaConsultorMBean.iniciarConsultaACoordArea}" value="Consultar"/>
+									<h:outputText styleClass="notification" value="(#{consultadorAvaliacaoProgramaConsultorMBean.qtdAvaliacaoByArea})"/>
+								</li>
+							</ul>
+						</li>
+						
+						<c:if test="#{segurancaMBean.isAutorizado('avaliacaoPrograma_fichasReconsideracao_homologar')}">	
+						<li>Ficha de reconsideração da avaliação
+							<ul>								
+								<li>
+									<h:commandLink value="Homologar programas" action="#{chancelarPreenchimentoFichaReconsideracaoMBean.listarAvaliacaoProgramas}"/>
+									
+									<h:outputText styleClass="notification" value="(#{chancelarPreenchimentoFichaReconsideracaoMBean.qtdReconsideracaoPrograma})"/>
+								</li>
+							</ul>
+						</li>
+						</c:if>
+												
+						<c:if test="#{	segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.pesosFichaAvaliacao.chancelar') or 
+											segurancaMBean.isAutorizado('portalCoordArea_chancelarFichaAvaliacaoCursoNovo_gerenciar') or
+										    segurancaMBean.isAutorizado('portalCoordArea_chancelarFichaAvaliacaoMinterDinter_gerenciar') or
+										    segurancaMBean.isAutorizado('avaliacaoPrograma_fichaAvaliacao_homologar')}">
+								<li>Ficha de avaliação
+									<ul>
+									<c:if test="#{segurancaMBean.isAutorizado('avaliacaoPrograma_fichaAvaliacao_homologar') and chancelarPreenchimentoFichaMBean.exibirHomologacaoProgramas}">
+										<li>
+											<h:commandLink value="Homologar programas" action="#{chancelarPreenchimentoFichaMBean.listarAvaliacaoPrograma}"/>
+                                            
+                                            <h:outputText styleClass="notification" value="(#{chancelarPreenchimentoFichaMBean.qtdAvaliacaoPrograma})"/>
+										</li>
+									</c:if>
+									
+									 <c:if test="#{segurancaMBean.isAutorizado('sucupira_desbloquearFichaAvaliacaoDestaque_gerenciar')}">
+										<li>
+											<h:commandLink action="#{desbloquearFichaAvaliacaoMBean.desbloquearFichaAvaliacaoPrograma}"
+	                                                   value="Desbloquear ficha de avaliação de programas"/>
+	                                        
+	                                        <h:outputText styleClass="notification"
+														value="(#{desbloquearFichaAvaliacaoMBean.qtdDesbloquearFichaAvaliacaoPrograma})"/>
+										</li>
+                            		 </c:if>
+										<li><h:commandLink value="Chancelar pesos"
+												action="#{chancelaQuesitosMBean.iniciar}">
+												<f:param name="tipoAval" value="1" />
+											</h:commandLink> <h:outputText styleClass="notification"
+												value="(#{chancelaQuesitosMBean.getQtdChancelaPesos(1)})" />
+										</li>
+
+									</ul>
+							</li>
+						</c:if>
+						
+						<li>Consultas e Relatórios
+							<ul>
+							<h:panelGroup rendered="#{segurancaMBean.moduloCoordenadorArea}">
+										<li>
+											<h:commandLink action="#{consultaFichaAvaliacaoCoordenadorAreaMBean.iniciaProgramaCoordenadorArea}"
+                                                    value="Consultar Fichas"/>
+										</li>
+									</h:panelGroup>
+							 <li>
+                                 <h:commandLink action="#{relatorioGeralAvaliacaoProgramaMBean.acessarCoordenadorArea}" value="Relatório geral da avaliação de programas"/>
+                             </li>
+							</ul>
+						</li>	
+						<li>Indicadores
+							<ul>
+							<li><a href="#{consultaIndicadoresMBean.linkSiapg}" target="_blank">SIAPG</a></li>
+							</ul>
+						</li>
+					</ul>
+					</span>
+				</div>
+				<div id="aba10" class="aba">
+					<span id="operacoes-subsistema" class="reduzido">
+					<ul>
+						<li>Projetos de cooperação entre instituições
+							<ul>
+								<li>
+									<h:commandLink action="#{acessoPropostasMinterDinterCoordAreaMBean.iniciarConsultaPropostasAvaliacaoCoordArea}" value="Avaliação"/>
+                                               
+                                    <h:outputText styleClass="notification" value="(#{acessoPropostasMinterDinterCoordAreaMBean.qtdPropostasAvaliacaoCoordArea})"/>
+								</li>
+								<li>
+									<h:commandLink action="#{acessoPropostasMinterDinterCoordAreaMBean.iniciarConsultaPropostasReconsideracaoCoordArea}" value="Reconsideração"/>
+                                    <h:outputText styleClass="notification" value="(#{acessoPropostasMinterDinterCoordAreaMBean.qtdPropostasReconsideracaoCoordArea})"/>
+								</li>
+							</ul>
+						</li>
+						
+						<c:if test="#{segurancaMBean.isAutorizado('portalCoordArea_chancelarFichaAvaliacaoMinterDinter_gerenciar')}">
+						<li>Ficha de avaliação
+							<ul>									
+								<li>
+									<h:commandLink value="Homologar projetos de cooperação entre instituições" action="#{chancelarPreenchimentoFichaMBean.listarMinterDinter}"/>                                    
+                                    <h:outputText styleClass="notification" value="(#{chancelarPreenchimentoFichaMBean.qtdAvaliacaoMinterDinter})"/>
+								</li>
+								<li>
+									<h:commandLink value="Chancelar pesos" action="#{chancelaQuesitosMBean.iniciar}">
+                                    	<f:param name="tipoAval" value="3"/>
+                                    </h:commandLink>
+                                                    
+                                    <h:outputText styleClass="notification" value="(#{chancelaQuesitosMBean.getQtdChancelaPesos(3)})"/>
+								</li>
+								<li>
+									<h:commandLink action="#{consultaFichaAvaliacaoCoordenadorAreaMBean.iniciaProjetoCoordenadorArea}" value="Consultar"/>
+								</li>
+							</ul>
+							</li>
+						</c:if>
+						<li>Ficha de reconsideração da avaliação
+							<ul>
+								<li>
+									<h:commandLink value="Projetos de cooperação entre instituições" action="#{preenchimentoFichaReconsideracaoMBean.listarMinterDinter}"/>
+                                    <h:outputText styleClass="notification" value="(#{preenchimentoFichaReconsideracaoMBean.qtdReconsideracaoMinterDinter})"/>
+								</li>
+								
+								
+								<c:if test="#{segurancaMBean.isAutorizado('minterDinter_FichaReconsideracao_homologar')}">
+									<li>
+										<h:commandLink value="Homologar projetos de cooperação entre instituições" 
+												action="#{chancelarPreenchimentoFichaReconsideracaoMBean.listarMinterDinter}"/>
+										
+										<h:outputText styleClass="notification" value="(#{preenchimentoFichaReconsideracaoMBean.qtdReconsideracaoMinterDinter})"/>
+									</li>
+								</c:if>
+							</ul>
+						</li>
+						 
+						<li>Relatórios
+							<ul>
+								<li>
+									<h:commandLink id="relatorioSintetizadoMinterDinterTFS"
+                                                      action="/coleta_online/relatorios/relatorioSintetizadoMinterDinterTFS/formularioConsulta"
+                                                      value="Sintetizado de projetos de cooperação entre instituições"/> <br/>
+								</li>
+								
+								<br/> <br/> <br/>
+							</ul>
+						</li>
+						
+						<li>Diligência documental
+							<ul>
+								<li>
+									<h:commandLink value="Solicitar diligência/Analisar resposta" 
+											action="#{diligenciaDocumentalPciMBean.iniciarListagem(true)}"/>
+								</li>
+								
+								<li>
+									<h:commandLink value="Consultar diligência" 
+											action="#{diligenciaDocumentalPciMBean.iniciarListagem(false)}"/>
+								</li>
+							</ul>
+						</li>
+					</ul>
+					</span>
+				</div>
+
+                <c:if test="#{segurancaMBean.isAutorizado('cursosNovos_admissibilidadePropostas_gerenciar')}">
+                    <div id="aba6" class="aba">
+						<span id="operacoes-subsistema" class="reduzido">
+							<ul>
+							<li>Propostas - cursos novos
+								<ul>
+									<li>
+										<h:commandLink action="#{acessoPropostasCoordAreaMBean.iniciarConsultaPropostasAvaliacaoCoordArea}" value="Avaliação"/>
+									</li>
+									<!-- 
+									<li>
+										<h:commandLink
+                                                action="#{acessoPropostasCoordAreaMBean.iniciarConsultaPropostasTriagemCoordArea}"
+                                                value="Triagem"/>
+									</li>
+									 -->
+									<li>
+										<h:commandLink action="#{acessoPropostasCoordAreaMBean.iniciarConsultaPropostasReconsideracaoCoordArea}" value="Reconsideração"/>
+									</li>
+								</ul>
+							</li>
+							<h:panelGroup rendered="#{admissibilidadePropostaMBean.autorizado}">
+								<li>Admissibilidade de proposta
+									<ul>
+										<li>
+											<h:commandLink action="#{admissibilidadePropostaMBean.inicia}" value="Analisar"/>
+											
+											 <h:outputText styleClass="notification" value="(#{admissibilidadePropostaMBean.qtdDisponivelAdmissibilidade})"/>
+                                                              
+										</li>
+									</ul>
+								</li>
+							</h:panelGroup>	
+							<c:if test="#{segurancaMBean.isAutorizado('portais.coordAreaAvaliacao.homologarMudancaArea')}">
+								<li>Mudança de Área Básica
+									<ul>	
+										<li>
+											<h:commandLink action="#{mudancaAreaPropostaMBean.aceitarSolicitacaoConsultor}" value="Chancelar mudança de área de origem"/>
+                                                    
+                                             <h:outputText styleClass="notification" value="(#{mudancaAreaPropostaMBean.qtdAceitarSolicitacoesMudancaArea})"/>       
+										</li>
+										
+										<li>
+											<h:commandLink action="#{mudancaAreaPropostaMBean.homologarMudancaArea}" value="Homologar mudança de área de destino"/>
+                                                       
+                                            <h:outputText styleClass="notification" value="(#{mudancaAreaPropostaMBean.qtdSolicitacoesMudancaArea})"/>  
+										</li>
+									</ul>
+								</li>
+							</c:if>
+							<c:if test="#{segurancaMBean.isAutorizado('portalCoordArea_chancelarFichaAvaliacaoCursoNovo_gerenciar')}">
+								<li>Ficha de avaliação
+									<ul>
+									
+										<c:if test="#{segurancaMBean.isAutorizado('gestaoCursosNovos.quesitosPesosCoordArea.chancelar')}">									
+											<li>
+												<h:commandLink value="Chancelar pesos"
+                                                               action="#{chancelaQuesitosMBean.iniciar}">
+                                                	<f:param name="tipoAval" value="2"/>
+                                                </h:commandLink>
+                                                               
+                                                <h:outputText styleClass="notification" value="(#{chancelaQuesitosMBean.getQtdChancelaPesos(2)})"/>
+											</li>
+										</c:if>
+										
+										<li>
+											<h:commandLink value="Homologar cursos novos"
+                                                              action="#{chancelarPreenchimentoFichaMBean.listarAvaliacaoCursosNovos}"/>
+                                               
+                                               <h:outputText styleClass="notification"
+                                               		value="(#{chancelarPreenchimentoFichaMBean.qtdAvaliacaoCursosNovos})"/>
+										</li>
+										
+										
+									</ul>
+								</li>
+							</c:if>							
+							<li>Diligência
+								<ul>
+									<c:if test="#{segurancaMBean.isAutorizado('cursosNovos_responderDiligenciaComissao_gerenciar')}">
+										<li>
+											<h:commandLink value="Responder diligências"
+                                                           action="#{respostaDiligenciaComissaoMBean.iniciarOperacaoDiligencia}"/>
+                                                           
+                                            <h:outputText styleClass="notification" value="(#{respostaDiligenciaComissaoMBean.qtdRespostaDiligenciaCoordArea})"/>
+										</li>
+									</c:if>
+									<c:if test="#{segurancaMBean.isAutorizado('cursosNovos_homologarDiligencia_gerenciar')}">
+										<li>
+											<h:commandLink value="Chancelar diligências"
+                                                           action="#{chancelarDiligenciaMBean.iniciarOperacaoDiligencia}"/>
+                                            
+                                            <h:outputText styleClass="notification" value="(#{chancelarDiligenciaMBean.qtdChancelaDiligenciaCoordArea})"/>
+										</li>
+									</c:if>	
+									<c:if test="#{segurancaMBean.isAutorizado('gestaoCursosNovos_analisarSolicitacaoDiligencia_gerenciar')}">
+										<li>
+											<h:commandLink value="Analisar solicitações"
+                                                           action="#{analiseSolicitacaoDiligenciaMBean.iniciarOperacaoDiligencia}">
+                                            	<f:param name="isConsultar" value="false"/>               
+                                            </h:commandLink>
+                                            
+                                            <h:outputText styleClass="notification" value="(#{analiseSolicitacaoDiligenciaMBean.qtdAnalisaDiligenciaCoordArea})"/>
+										</li>
+									</c:if>
+									<li>
+										<h:commandLink value="Consultar"
+                                                       action="#{consultadorDiligenciaMBean.iniciarConsulta}">
+                                        	<f:param name="isConsultar" value="true"/>               
+                                        </h:commandLink>
+									</li>
+								</ul>
+							</li>	
+							<li>Ficha de reconsideração da avaliação
+								<ul>
+								<!-- 
+									<li>
+										<h:commandLink value="Cursos novos"
+                                                       action="#{preenchimentoFichaReconsideracaoMBean.listarAvaliacaoCursosNovos}"/>
+                                                       
+                                        <h:outputText styleClass="notification" value="(#{preenchimentoFichaReconsideracaoMBean.qtdReconsideracaoAvaliacaoCursosNovos})"/>
+									</li>
+								 -->
+																			
+									<c:if test="#{segurancaMBean.isAutorizado('cursosNovos_FichaReconsideracao_homologar')}">
+										<li>
+											<h:commandLink value="Homologar cursos novos"
+                                                           action="#{chancelarPreenchimentoFichaReconsideracaoMBean.listarAvaliacaoCursosNovos}"/>
+                                                           
+                                            <h:outputText styleClass="notification" value="(#{preenchimentoFichaReconsideracaoMBean.qtdReconsideracaoAvaliacaoCursosNovos})"/>
+										</li>
+									</c:if>
+								</ul>
+							</li>													
+								
+							<li>Consultas e Relatórios
+							<ul>
+							<li>
+								<h:commandLink
+                                     action="#{consultaFichaAvaliacaoCoordenadorAreaMBean.iniciaPropostaCoordenadorArea}"
+                                     value="Consultar Fichas"/>
+							</li>
+							</ul>
+							</li>											
+							</ul>
+						</span>
+                    </div>
+                </c:if>
+				<div id="aba3" class="aba">
+					<span id="operacoes-subsistema" class="reduzido">
+						<ul>
+							<li>Qualis periódico
+							<c:if test="#{segurancaMBean.isAutorizado('qualis_liberarAcessoComissao_gerenciar')}">
+									<ul>
+										<li>
+											<h:commandLink id="acessoComissao"
+                                                           action="#{acessoComissaoVeiculoMBean.iniciar}"
+                                                           value="Liberar acesso à comissão"/>
+										</li>
+									</ul>
+								</c:if>
+								
+								<c:if test="#{segurancaMBean.isAutorizado('qualis_homologarClassificacao_gerenciar')}">
+									<ul>
+										<li>
+											<h:commandLink id="homologarClassificacao"
+                                                           action="#{homologarClassificacaoMBean.iniciar}"
+                                                           value="Homologar classificações"/>
+										</li>
+									</ul>
+								</c:if>								
+								
+								<ul>
+									<li>
+										<h:commandLink id="relatorioUnificados"
+                                                       action="#{relatorioVeiculosUnificadosMBean.iniciar}"
+                                                       value="Relatório de veículos unificados"/>
+									</li>
+								</ul>								
+							</li>
+							<c:if test="#{segurancaMBean.isAutorizado('qualis_liberarAcessoComissao_gerenciar') or segurancaMBean.isAutorizado('qualis_homologarClassificacao_gerenciar') }">
+							<li>Qualis artístico
+								
+								<c:if test="#{segurancaMBean.isAutorizado('qualis_liberarAcessoComissao_gerenciar')}">
+									<ul>								
+										<li>
+											<h:commandLink id="acessoComissaoProducao"
+                                                              action="#{acessoComissaoProducaoMBean.iniciar}"
+                                                              value="Liberar acesso à comissão"/>
+										</li>
+									</ul>
+								</c:if>
+								<c:if test="#{segurancaMBean.isAutorizado('qualis_homologarClassificacao_gerenciar')}">
+									<ul>
+										<li>
+											<h:commandLink id="homologarClassificacaoProducao"
+                                                              action="#{homologarClassificacaoProducoesMBean.iniciar}"
+                                                              value="Homologar classificações"/>
+										</li>
+									</ul>
+								</c:if>
+							</li>
+						</c:if>
+						</ul>
+						
+					</span>
+				</div>
+                <div id="aba4" class="aba">
+					<span id="operacoes-subsistema" class="reduzido">
+						<ul>
+							
+							<li>Ficha de avaliação de produção intelectual
+								<ul>
+									<li>
+										<h:outputLink id="validarFichasDeAvaliacao"
+                                                      value="#{gestaoProducaoMBean.linkValidarFichasAvaliacao}">
+											Validar ficha de avaliação
+										</h:outputLink>
+									</li>
+									<li>
+										<h:outputLink id="preencherFichaAvaliacao"
+                                                      value="#{gestaoProducaoMBean.linkPreencherFichaAvaliacao}">
+											Preencher ficha de avaliação
+										</h:outputLink>
+									</li>
+									<li>
+										<h:outputLink id="homologarFichaAvaliacao"
+                                                      value="#{gestaoProducaoMBean.linkHomologarFichaAvaliacao}">
+											Homologar ficha de avaliação
+										</h:outputLink>
+									</li>
+										
+									<li>
+										<h:outputLink id="solicitarEstorno"
+                                                      value="#{gestaoProducaoMBean.linkSolicitarEstornoFicha}">
+											Solicitar estorno
+										</h:outputLink>
+									</li>										
+								</ul>
+							</li>
+							
+							
+							<li style="height: 110px">Produções para classificação 
+							<h:graphicImage style="width: 5%;" value="/images/ico-help.png"
+                                            title="O coordenador de área define se serão classificadas todas as produções dos programas de pós-graduação da Área de Avaliação sob sua responsabilidade ou somente parte delas. Também define se a unificação das produções poderá ser compartilhada com o coordenador adjunto."/>
+								<ul>
+									<li>
+										<h:outputLink id="cadastrarClientelaDeClassificacao"
+                                                      value="#{gestaoProducaoMBean.linkCadastroClientela}">
+											Indicar
+										</h:outputLink>
+									</li>
+									<li>
+										<h:outputLink id="consultarClientelasDeClassificacao"
+                                                      value="#{gestaoProducaoMBean.linkListagemClientelas}">
+											Listar/alterar
+										</h:outputLink>
+									</li>
+								</ul>
+							</li>
+							<li>Distribuir produção intelectual &nbsp; 
+							<h:graphicImage style="width: 5%;" value="/images/ico-help.png"
+                                            title="O coordenador de área distribui para os membros da comissão (coordenador, coordenador adjunto e consultores) as produções intelectuais a serem avaliadas. Ele pode ainda após a distribuição, quando necessário, redistribuir as produções entre os membros."/>
+								<ul>
+									<c:if test="#{gestaoProducaoMBean.habilitarLinkDistribuicaoProducao}">
+										<li>
+											<h:outputLink id="distribuirProducaoClassificacao"
+	                                                      value="#{gestaoProducaoMBean.linkDistribuirProducaoIntelectual}" >
+												Distribuir
+											</h:outputLink>
+										</li> 
+									</c:if>
+									<li>
+										<h:outputLink id="redistribuirProducaoClassificacaoRecusada"
+                                                      value="#{gestaoProducaoMBean.linkRedistribuirProducaoIntelectualRecusada}">
+											Redistribuir produção recusada
+										</h:outputLink>
+									</li>
+									<c:if test="#{segurancaMBean.isAutorizado('sucupira_redistribuirProducao_gerenciar')}">
+										<li>
+											<h:outputLink id="redistribuirProducaoClassificacao"
+	                                                      value="#{gestaoProducaoMBean.linkRedistribuirProducaoIntelectual}">
+												Redistribuir produção intelectual 
+											</h:outputLink>
+											<h:graphicImage style="width: 5%;" value="/images/ico-help.png"
+	                                            title="O coordenador de área poderá passar as fichas de avaliação distribuídas para um consultor para outro consultor da comissão."/>
+									
+										</li>
+									</c:if>
+								</ul>
+							</li>
+							<li>Unificar/desunificar produção intelectual &nbsp; 
+							<h:graphicImage style="width: 5%;" value="/images/ico-help.png"
+                                            title="O coordenador de área e o coordenador adjunto realizam a unificação de produções intelectuais semelhantes. Quando necessário, realiza também a desunificação de produções que ele e/ou o coordenador adjunto previamente unificou"/>
+								<ul>
+									<li>
+										<h:outputLink id="unificarProducao"
+                                                      value="#{gestaoProducaoMBean.linkListagemUnificarProducao}">
+											Unificar/desunificar Produção Intelectual
+										</h:outputLink>
+									</li>
+									<li>
+										<h:outputLink id="unificarProducaoDistribuida"
+                                                      value="#{gestaoProducaoMBean.linkListagemUnificarProducaoDistribuida}">
+											Unificar Produção Intelectual Sugerida
+										</h:outputLink>
+									</li>
+									<li>
+										<h:outputLink id="desunificarProducaoDistribuida"
+                                                      value="#{gestaoProducaoMBean.linkListagemDesunificarProducaoDistribuida}">
+											Desunificar Produção Intelectual Sugerida
+										</h:outputLink>
+									</li>
+								</ul>
+							</li>
+							<c:if test="#{	(segurancaMBean.isAutorizado('indicadores_glosarProducoes_gerenciar') and infoUsuario.acesso.coordenadorArea ) or
+								segurancaMBean.isAutorizado('indicadores_estornarProducoes_gerenciar') or segurancaMBean.isAutorizado('indicadores_HomologarGlosa_gerenciar')}">
+								<li>Glosa
+									<ul>									
+										<c:if test="#{	segurancaMBean.isAutorizado('indicadores_glosarProducoes_gerenciar') and infoUsuario.acesso.coordenadorArea}">
+											<li><h:commandLink action="#{glosaProducaoMBean.iniciarGlosar}"
+                                                               value="Glosar produções"/></li>
+										</c:if>
+										<c:if test="#{	segurancaMBean.isAutorizado('indicadores_estornarProducoes_gerenciar')}">	
+											<li><h:commandLink action="#{glosaProducaoMBean.iniciarEstornar}"
+                                                               value="Estornar glosa"/></li>
+										</c:if>	
+										<c:if test="#{	segurancaMBean.isAutorizado('indicadores_HomologarGlosa_gerenciar')}">	
+											<li><h:commandLink action="#{homologarGlosaMBean.iniciar}"
+                                                               value="Homologar glosa"/></li>
+										</c:if>
+										<c:if test="#{	segurancaMBean.isAutorizado('portalCoordArea_liberarAcessoGlosa_gerenciar')}">
+											<li><h:commandLink
+                                                action="#{acessoGlosaMBean.iniciar}"
+                                                value="Liberar acesso"/></li>
+										</c:if>
+									</ul>
+								</li>
+							</c:if>		
+							<li>Consultas/relatórios &nbsp;
+								<ul>
+<!-- 									<li> -->
+<!-- 										<h:outputLink id="acompanharFichasCoordenadorArea" -->
+<!--                                                       value="#{gestaoProducaoMBean.linkAcompanharFichasCoordenadorArea}"> -->
+<!-- 											Acompanhamento de fichas de avaliação de produção intelectual -->
+<!-- 										</h:outputLink> -->
+<!-- 									</li> -->
+									
+									<li> 		  
+										<h:outputLink id="relatorioClassificacaoCoodenadorArea" value="#{gestaoProducaoMBean.linkRelatorioGeralClassificacaoCoordenadorArea}">
+											Relatório geral de classificação
+										</h:outputLink>
+									</li>
+									<c:if test="#{segurancaMBean.isAutorizado('sucupira_relatorioFichasAvaliacao_gerenciar')}">
+										<li>
+											<h:outputLink value="#{gestaoProducaoMBean.linkRelatorioFichasAvaliacaoCoordenador}">
+												Relatório de fichas de avaliação											
+											</h:outputLink>
+										</li>
+									</c:if>
+									<li>
+										<h:commandLink action="#{relatorioGlosaProducoesMBean.iniciar}" value="Produções glosadas"/>
+									</li>
+								</ul>
+							</li>
+							
+							
+								
+							
+						</ul>
+					</span>
+                </div>
+
+                <div id="abatres" class="aba">
+					<span id="operacoes-subsistema" class="reduzido">
+						<ul>
+							<li>Indicadores
+								<ul>
+									<li><h:commandLink action="#{consultaIndicadoresMBean.iniciar}" value="Visualizar Indicadores"/></li>
+									<li><a href="#{consultaIndicadoresMBean.linkSiapg}" target="_blank">SIAPG</a></li>
+                                    
+                                    <!-- <li>
+                                    	<h:commandLink action="#{indicadoresMBean.listar}" value="Listar/Alterar" />
+                                    </li> -->
+								</ul>
+							</li >
+							
+							
+							
+							<li>Consultas
+								<ul>
+									<li>
+										<h:commandLink action="#{relatorioGlosaProducoesMBean.iniciar}"
+                                                       value="Produções glosadas"/>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</span>
+                </div>
+              	<div id="aba5" class="aba">
+					<span id="operacoes-subsistema" class="reduzido">
+						<ul>	
+							<li>Consultas
+								<ul>
+									<h:panelGroup rendered="#{segurancaMBean.moduloCoordenadorArea}">
+										
+										<li>
+											<h:commandLink id="consultaGeralDocente" value="Docentes"
+                                                           action="#{consultaGeralDocenteMBean.irParaConsultar()}"/>
+										</li>
+												
+									</h:panelGroup>
+								</ul>
+								<ul>
+									<h:panelGroup rendered="#{segurancaMBean.moduloCoordenadorArea}">
+										
+										<li>
+											<h:commandLink id="consultaGeralRegimentoInterno" value="Consultar Regimentos de Programas"
+                                                           action="#{regimentoInternoProgramaMBean.iniciaListagem()}"/>
+										</li>
+												
+									</h:panelGroup>
+								</ul>
+							</li>
+							
+							<li>Relatórios
+								<ul>
+		                           <li>
+										<h:commandLink id="relatorioCoordenadorProgrma" action="#{relatorioCoordenadorProgramaMBean.iniciar}" value="Coordenadores de programas"/>
+								   </li>								
+								   <li>
+										<h:commandLink
+                                                action="#{relatorioConsultaConceitoMBean.iniciarProgramasCoordenadorArea}"
+                                                value="Notas e conceitos"/>
+								   </li>
+                                   <li>
+                                        <h:commandLink id="relatorioDiscentesBolsistas"
+                                                       action="/coleta_online/relDiscenteBolsista/consultadorDiscenteBolsista"
+                                                       value="Discentes bolsistas"/>
+                                    </li>
+                                    <li>
+                                    	<h:commandLink action="#{relatorioSinterizadoProgramaCursoMBean.iniciar}"
+                                                       value="Relatório sintetizado de programas e cursos"/>
+									</li>
+									<li>
+										<h:commandLink id="relatorioSintetizadoMinterDinterTFS2"
+	                                                      action="/coleta_online/relatorios/relatorioSintetizadoMinterDinterTFS/formularioConsulta"
+	                                                      value="Sintetizado de projetos de cooperação entre instituições"/> <br/>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</span>
+                </div>
+
+                <h:panelGroup
+                        rendered="#{segurancaMBean.isAutorizado('sucupira_validarFichaAvaliacaoDestaque_gerenciar')}">
+                    <div id="aba8" class="aba">
+						<span id="operacoes-subsistema" class="reduzido">
+							<ul>	
+								<li>Ficha de avaliação de destaques
+									<ul>
+										<li>
+											<h:commandLink action="#{validarFichaAvaliacaoDestaqueMBean.listar}"
+                                                           value="Validar ficha de avaliação de destaques"
+                                                           rendered="#{segurancaMBean.isAutorizado('sucupira_validarFichaAvaliacaoDestaque_gerenciar')}"/>
+										</li>
+										<li>
+											<h:commandLink
+                                                    action="/classificacao_producao/preencher_ficha_destaque/listaPreencherFichaDestaque.xhtml"
+                                                    value="Preencher ficha de avaliação de destaques"
+                                                    rendered="#{segurancaMBean.isAutorizado('sucupira_preencherFichaAvaliacaoDestaque_gerenciar')}"/>
+										</li>								
+										<li>
+											<h:commandLink
+                                                    rendered="#{segurancaMBean.isAutorizado('sucupira_desbloquearFichaAvaliacaoDestaque_gerenciar')}"
+                                                    action="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.iniciarDados}"
+                                                    value="Desbloquear ficha de avaliação de destaques"/>
+										</li>
+										<li>
+											<h:commandLink action="/classificacao_producao/preencher_ficha_destaque/listaPreencherFichaDestaque.xhtml"
+                                                    value="Homologar ficha de avaliação de destaques"
+                                                    rendered="#{segurancaMBean.isAutorizado('sucupira_homologarFichaAvaliacaoDestaque_gerenciar')}">
+												<f:param name="homologar" value="true"/>
+											</h:commandLink>
+										</li>
+                                        <li>
+											<h:commandLink
+                                                    action="/classificacao_producao/solicitar_estorno_ficha_destaque/listarFichaDestaqueParaEstorno.xhtml"
+                                                    value="Solicitar estorno de ficha de avaliação de destaques"
+                                                    rendered="#{segurancaMBean.isAutorizado('sucupira.solicitarEstornoFichaAvaliacaoDestaque.gerenciar')}" >
+                                            </h:commandLink>
+										</li>
+									</ul>
+								</li>
+								
+								<li>Consultas/relatórios
+									<ul>
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('sucupira_acompanhamentoIndicacaoDestaques_consultar')}">
+											<li>
+												<h:commandLink id="acompanhamentoDestaques" value="Destaques" 
+														action="#{acompanhamentoIndicacaoDestaquesMBean.entrarListagem}"/>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('sucupira_acompanhamentoFichaDestaques_consultar')}">
+											<li>
+												<h:commandLink id="relatorioAcompanhamentoFichaDestaque" 
+																value="Acompanhar preenchimento de ficha de avaliação de destaques" 								
+																action="#{relatorioFichaAvalicaoDestaqueMBean.iniciar}" />
+											</li>
+										</h:panelGroup>						
+										
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('sucupira_FichaAvaliacaoDestaques_consultar')}">
+											<li>
+												<h:commandLink
+	                                                    action="/classificacao_producao/preencher_ficha_destaque/listarFichasDestaque.xhtml"
+	                                                    value="Consultar fichas de avaliação de destaques" >
+	                                                    <f:param name="isConsultar" value="true"/>
+                                                </h:commandLink>
+											</li>		
+										</h:panelGroup>
+										
+									</ul>
+								</li>
+							</ul>
+						</span>
+                    </div>
+                </h:panelGroup>
+               	<div id="aba11" class="aba">
+					<span id="operacoes-subsistema" class="reduzido">
+						<ul>	
+							<!-- li>Documentos de avaliação
+								<ul>
+									<h:panelGroup rendered="#{segurancaMBean.moduloCoordenadorArea}">
+										
+										<li>
+											<h:commandLink id="consultaDocumentoProgramasSubstituir" value="Substituir"
+                                                           action="#{consultaGeralDocenteMBean.irParaConsultar()}"/>
+										</li>
+												
+									</h:panelGroup>
+								</ul>
+							</li-->
+							
+							<li>Documentos para programas
+								<ul>
+		                           <li>
+										<h:commandLink id="cadastrarDocumento" action="#{cadastrarDocumentoAreaAvaliacaoMBean.iniciarCadastroDocumentoAreaAvaliacao}" value="Cadastrar"/>
+								   </li>								
+								   <li>
+										<h:commandLink
+                                                action="#{cadastrarDocumentoAreaAvaliacaoMBean.listarDocumentosAreaAvaliacao(true)}"
+                                                value="Listar/Alterar"/>
+								   </li>
+                                   
+								</ul>
+							</li>
+							
+							<li>Documentos de Avaliação de Programa
+								<ul>
+		                           <li>
+										<h:commandLink id="substituirDocumento" action="#{substituirDocumentoAreaMBean.listarDocumentos}" value="Substituir"/>
+								   </li>								
+								</ul>
+							</li>
+						</ul>
+					</span>
+                </div>
+                
+                
+            </div>
+        </h:form>
+
+        <script type="text/javascript">
+            configurarAbas(".formAbas");
+        </script>
+
+        <ui:param name="aba" value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba'): 'aba1'}"/>
+
+        <script type="text/javascript">
+            exibirAba(#{aba});
+        </script>
+    </ui:define>
+</ui:composition>
+
+</html>

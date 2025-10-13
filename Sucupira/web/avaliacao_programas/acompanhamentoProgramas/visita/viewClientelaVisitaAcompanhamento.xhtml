@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Visualização dos Dados da Clientela</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form>
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					
+					<div class="titulo">
+						Dados da Clientela
+					</div>
+															
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Período de Avaliação"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="periodoAvaliacao" value="#{clientelaVisitaAcompanhamentoMBean.periodoAvaliacao.nmPeriodoAvaliacao}"/>
+						</div>
+					</div>
+												
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Etapa de Avaliação:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="etapaAvaliacao" value="#{clientelaVisitaAcompanhamentoMBean.etapaAvaliacao.nmEtapaAvaliacao}"/>
+						</div>	
+					</div>	
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Área de Avaliação:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="areaAvaliacao" value="#{clientelaVisitaAcompanhamentoMBean.areaAvaliacao.nome}"/>
+						</div>	
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Modalidade:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="modalidade" value="#{clientelaVisitaAcompanhamentoMBean.modalidade.nome}"/>
+						</div>	
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Tipo de Comissão:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="tipoComissao" value="#{clientelaVisitaAcompanhamentoMBean.tipoComissao.nmModalidade}"/>
+						</div>	
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Evento Associado:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="eventoAssociado" value="#{clientelaVisitaAcompanhamentoMBean.eventoSAE.nmEvento}"/>
+						</div>	
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Período"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{clientelaVisitaAcompanhamentoMBean.dataInicial}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+							<h:outputText value=" a "/>
+							<h:outputText value="#{clientelaVisitaAcompanhamentoMBean.dataFinal}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							
+							<div class="titulo">
+								<h:outputText value="Programa Associado"/>
+							</div>
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>Programa</th>
+										<th>IES</th>
+										<th>Área de Avaliação</th>
+										<th>Modalidade</th>
+										<th>Situação</th>
+										<th class="noSorter"></th>
+										
+									</tr>
+								</thead>
+								
+								<tr>
+									<td>
+										<h:outputText value="#{clientelaVisitaAcompanhamentoMBean.programa.descricao}"/>
+									</td> 
+									<td>
+										<h:outputText value="#{clientelaVisitaAcompanhamentoMBean.programa.iesPrincipal.nomeSigla}"/>
+									</td>
+									<td>
+										<h:outputText value="#{clientelaVisitaAcompanhamentoMBean.programa.areaConhecimento.areaAvaliacao.nome}"/>
+									</td>
+									<td>
+										<h:outputText value="#{clientelaVisitaAcompanhamentoMBean.programa.modalidade.nome}"/>
+									</td>
+									<td>
+										<h:outputText value="#{clientelaVisitaAcompanhamentoMBean.programa.situacaoPrograma.tipoSituacao.denominacao}"/>
+									</td>
+									<td class="noSorter">
+										<h:link outcome="/gestaoppg/programas/viewPrograma?popup=true&amp;id_programa=#{clientelaVisitaAcompanhamentoMBean.programa.id}" rel="_blank"
+											onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:link>
+									</td>
+								</tr>
+
+							</table>
+							
+							<br />
+							
+							<div class="titulo">
+								<h:outputText value="Consultores Associados"/>
+					        </div>
+					        
+					        <table class="listagem">
+								<thead>
+									<tr>
+										<th>Documento</th>
+										<th>Nome do Consultor</th>
+										<th>Instituição de Ensino</th>
+									</tr>
+								</thead>
+								
+								<c:forEach items="#{clientelaVisitaAcompanhamentoMBean.listaConsultores}" var="p">
+									
+									<tr>
+										<td>
+											<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+											-
+											<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.numeroIdentificadorRegistrado}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{p.subPapel.pessoa.nmPessoa} "/> 
+										</td>
+										
+										<td>
+											<h:outputText value="#{p.superPapel.pessoa.nmPessoa}"/>
+										</td>
+									</tr>
+
+								</c:forEach>
+							</table>
+						</div>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-4" align="center">
+							
+						<h:commandButton styleClass="btn" id="voltar" value="&lt; Voltar" action="#{clientelaVisitaAcompanhamentoMBean.voltar}" style="width: 15%;"/>	
+
+						<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" action="#{clientelaVisitaAcompanhamentoMBean.cancelar()}" 
+							immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" />		
+						
+					</div>									
+				</div>
+				
+			</div>
+			</h:form>		
+		</ui:define>
+	</ui:composition>
+</html>

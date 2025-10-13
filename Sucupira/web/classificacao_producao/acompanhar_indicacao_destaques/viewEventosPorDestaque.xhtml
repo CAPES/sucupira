@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+					#{visualizacaoEventosPorDestaques.visualizar()}
+						<div class="conteudo-painel">
+							<div class="titulo">
+								Eventos
+							</div>
+														
+							<h:panelGroup layout="block" rendered="#{not empty visualizacaoEventosPorDestaques.eventos}">
+								<div class="form-container">
+									<table class="listagem">
+										<thead>
+											<tr>
+												<th>Evento</th>
+												<th>Tipo de evento</th>
+												<th>Ies</th>
+												<th>Programa</th>
+												<h:panelGroup rendered="#{visualizacaoEventosPorDestaques.destaqueDocente}">
+													<th>Destaque para o docente</th>
+												</h:panelGroup>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="e" value="#{visualizacaoEventosPorDestaques.eventos}">
+												<tr>
+                                                     <td>
+                                                         <h:outputText value="#{e.nomeEvento}"/>
+                                                     </td>
+                                                     <td>
+                                                         <h:outputText value="#{e.nomeTipoEvento}"/>
+                                                     </td>
+                                                     <td>
+                                                     	<h:outputText value="#{e.nomeIes} (#{e.siglaIes})" />
+                                                     </td>
+                                                     <td>
+                                                         <h:outputText value="#{e.nomePPG} (#{e.codigoPPG})"/>
+                                                     </td>
+                                                     <h:panelGroup rendered="#{visualizacaoEventosPorDestaques.destaqueDocente}">
+	                                                     <td>
+	                                                         <h:outputText value="#{e.nomeDocente}"/>
+	                                                     </td>
+                                                     </h:panelGroup>
+                                                 </tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+								</div>
+							</h:panelGroup>
+				       </div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

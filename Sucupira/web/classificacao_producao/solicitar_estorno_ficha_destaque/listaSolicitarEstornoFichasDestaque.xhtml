@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo>
+            <li>Solicitar estorno de ficha de avaliação de destaques</li>
+        </sucupira:linkModulo>
+    </ui:define>
+
+    <ui:define name="conteudo">
+        <h:form id="form">
+
+            <div class="grid_16 painel azul">
+                <div class="conteudo-painel">
+                    <div class="titulo">
+                        Fichas de avaliação selecionadas
+                    </div>
+                    <h:panelGroup id="listagemFichas">
+                        <h:panelGroup layout="block">
+
+                            <div class="conteudo-painel">
+                                <div class="area-legendas">
+									<span>
+			        					<h:outputText value="Legenda:"/>
+			        				</span>
+                                    <span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</span>
+                                </div>
+
+                                <div class="form-container">
+                                    <table class="listagem tablesorter">
+                                        <thead>
+                                        <tr>
+                                            <th style="width:20%;">#{solicitarEstornoFichaAvaliacaoDestaqueMBean.descricaoColunaTitulo}</th>
+                                            <c:if test="${solicitarEstornoFichaAvaliacaoDestaqueMBean.exibeColunaDocente}">
+                                                <th>Docente</th>
+                                            </c:if>
+                                            <c:if test="${solicitarEstornoFichaAvaliacaoDestaqueMBean.exibeColunaAutor}">
+                                                <th>Autor principal</th>
+                                            </c:if>
+                                            <th>IES</th>
+                                            <th>Programa</th>
+                                            <th>Situação da ficha</th>
+                                            <th class="noSorter" style="width:3%;"></th>
+                                        </tr>
+                                        </thead>
+                                        <ui:repeat var="f"
+                                                   value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.fichasPreenchidas}">
+                                            <tr>
+                                                <td>
+                                                    <h:outputText value="#{f.nomeProducaoEgresso}"/>
+                                                </td>
+
+                                                <c:if test="${solicitarEstornoFichaAvaliacaoDestaqueMBean.exibeColunaDocente}">
+                                                    <td>
+                                                        <h:outputText value="#{f.nomeDocente}"/>
+                                                    </td>
+                                                </c:if>
+
+                                                <c:if test="${solicitarEstornoFichaAvaliacaoDestaqueMBean.exibeColunaAutor}">
+                                                    <td>
+                                                        <h:outputText value="#{f.nomeAutorPrincipal}"/>
+                                                    </td>
+                                                </c:if>
+
+                                                <td>
+                                                    <h:outputText value="#{f.sgIes}"/>
+                                                </td>
+                                                <td>
+                                                    <h:outputText value="#{f.nomeCodigoPrograma}"/>
+                                                </td>
+                                                <td>
+                                                    <h:outputText value="#{f.situacaoFicha}"/>
+                                                </td>
+                                                <td>
+                                                    <h:link outcome="/classificacao_producao/preencher_ficha_destaque/viewPreencherFichaDestaque"
+                                                            rel="_blank"
+                                                            onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                                                        <h:graphicImage value="/images/lupa.png" alt="Visualizar"
+                                                                        title="Visualizar"/>
+                                                        <f:param name="idIndicacaoVisualizar" value="#{f.idIndicacao}"/>
+                                                        <f:param name="idEvento" value="#{f.idEvento}"/>
+                                                        <f:param name="idArea" value="#{f.idArea}"/>
+                                                        <f:param name="isIndicacaoEgresso" value="#{f.eventoEgresso}"/>
+                                                        <f:param name="isExisteFicha"
+                                                                 value="#{f.idFichaDestaquePreenchida > 0}"/>
+                                                    </h:link>
+                                                </td>
+
+
+                                            </tr>
+                                        </ui:repeat>
+                                    </table>
+
+                                    <sucupira:paginacaoListagem
+                                            valueMBean="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.componentePaginacao}"
+                                            reRender=":form:listagemFichas"
+                                            metodoCarregamentoDados="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.carregarDadosListagem}"/>
+                                </div>
+
+                                <h:panelGroup>
+                                    <div class="titulo">
+                                        Solicitação de estorno
+                                    </div>
+                                    <div class="form-container">
+                                        <div class="form-grid-4 obrigatorio">
+                                            <h:outputLabel value="Motivo da solicitação de estorno"/>
+                                            <h:inputTextarea rows="5"
+                                                             value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.motivoSolicitacao}"
+                                                             onkeydown="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+                                                             onkeyup="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+                                                             onblur="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"/>
+
+                                            Quantidade de caracteres digitados:
+                                            <span id="${status.index}">${empty solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.motivoSolicitacao ? '0' : solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.motivoSolicitacao.length()}</span> de 4000
+                                        </div>
+                                    </div>
+                                    <br/>
+                                    <div class="form-grid-4">
+                                        <sucupira:confirmacaoCPFSenha/>
+                                    </div>
+                                </h:panelGroup>
+
+                            </div>
+
+                            <div class="form-container">
+                                <div class="form-grid-4" align="center">
+                                    <h:commandButton
+                                            styleClass="btn"
+                                            id="btnEstornar"
+                                            style="width: 15%;"
+                                            rendered="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.coordenadorAreaListagem}"
+                                            value="Solicitar estorno"
+                                            action="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.solicitarEstornoFichasSelecionadas}"
+                                    />
+                                    <h:commandButton
+                                            styleClass="btn"
+                                            id="cancelar"
+                                            value="Cancelar"
+                                            action="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.cancelar}"
+                                            immediate="true" style="width: 15%;"
+                                            onclick="if(!cancelarOperacao()) return false"
+                                    />
+                                </div>
+                            </div>
+
+                        </h:panelGroup>
+                    </h:panelGroup>
+
+                </div>
+            </div>
+
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>

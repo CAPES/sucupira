@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<br/>
+						
+		<table class="listagem">
+			<caption>Instituições Participantes</caption>
+			<thead>
+				<tr>
+					<td><b>Nome</b></td>
+					<td><b>UF</b></td>
+					<td style="width: 1%;"></td>
+				</tr>
+			</thead>
+			<ui:repeat var="is" value="#{visualizacaoPropostaCursoNovoMBean.obj.instituicoes}">
+				<tr>
+					<td>
+						<h:outputText value="#{is.instituicao.nomeSigla}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="#{is.endereco.municipio.uf.sgUf}"/>
+					</td>
+					
+					<td style="width: 1%;">
+						<a4j:commandLink render="instituicoes" oncomplete="openModalIes();" action="#{propostaIesMBean.visualizar(is)}">
+							<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+						</a4j:commandLink>
+					</td>
+				</tr>
+			</ui:repeat>
+		</table>
+		
+		<h:form id="formModalIes">
+			<div id="modalIes" title="Instituição de Ensino">
+				<h:panelGroup id="instituicoes">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{propostaIesMBean.propostaIes.instituicao.nmPessoa}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="CEP:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{propostaIesMBean.propostaIes.endereco.nrCep}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Logradouro:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{propostaIesMBean.propostaIes.endereco.dsLogradouro}"/>
+						</div>
+						
+						<div class="form-grid-1" style="width: 7%;">
+							<b><h:outputText value="Número:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{propostaIesMBean.propostaIes.endereco.dsNumeroEndereco}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Complemento:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{propostaIesMBean.propostaIes.endereco.dsComplemento}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Bairro:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{propostaIesMBean.propostaIes.endereco.nmBairro}"/>
+						</div>
+						
+						<div class="form-grid-1" style="width: 7%;">
+							<b><h:outputText value="Município:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{propostaIesMBean.propostaIes.endereco.municipio.descricao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="URL:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{propostaIesMBean.propostaIes.url.dsUrl}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Email:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{propostaIesMBean.propostaIes.email.dsCorreioEletronico}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Telefone:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{propostaIesMBean.propostaIes.telefoneIes.telefone.descricao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Fax:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{propostaIesMBean.propostaIes.faxIes.telefone.descricao}"/>
+						</div>
+					</div>
+				</h:panelGroup>	
+			</div>
+		</h:form>
+		
+		<script type="text/javascript">
+			jQuery(getId("modalIes")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalIes(){
+				jQuery(getId("modalIes")).dialog("open");
+			};
+		</script>
+	</ui:composition>
+</html>

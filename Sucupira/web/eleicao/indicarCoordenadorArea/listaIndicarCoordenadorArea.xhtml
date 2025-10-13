@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Indicar Coordenador de Área</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<h:panelGroup layout="block" rendered="#{not empty indicarCoordenadorAreaMBean.eventos}" >
+		        	<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel">
+			        		<br/>
+							<h:panelGroup rendered="#{indicarCoordenadorAreaMBean.moduloCoordenadorPrograma}">
+								<div class="titulo-demonstrativo">
+									Programa
+								</div>
+				        		<div class="form-container">
+									<div class="form-grid-4">
+										<h:selectOneMenu value="#{indicarCoordenadorAreaMBean.programaSelecionado.id}">
+											<f:selectItems value="#{indicarCoordenadorAreaMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{infoUsuario.acesso.associacaoSociedadeCientifica and !indicarCoordenadorAreaMBean.moduloCoordenadorPrograma}">
+								<div class="titulo-demonstrativo">
+									Área de Avaliação
+								</div>
+				        		<div class="form-container">
+									<div class="form-grid-4">
+										<h:selectOneMenu value="#{indicarCoordenadorAreaMBean.areaSelecionada.id}">
+											<f:selectItems value="#{indicarCoordenadorAreaMBean.areasAvaliacao}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<br/>
+							
+		        			<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+		        				<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/ico-edit.png"/>: Indicar
+								</span>
+							</div>
+							<table class="listagem tablesorter">
+								<caption>Eventos</caption>
+								<thead>
+									<tr>
+										<th>Nome</th>
+										<th class="noSorter" style="width:20%;">Período</th>
+										<th class="noSorter" style="width:1%;"/>
+										<th class="noSorter" style="width:1%;"/>
+									</tr>
+								</thead>
+								<ui:repeat var="e" value="#{indicarCoordenadorAreaMBean.eventos}">
+									<tr>
+										<td>
+											<h:outputText value="#{e.nome}"/>
+										</td>
+										
+										<td width="20%">
+											<h:outputText value="#{e.periodo}"/>
+										</td>
+										
+										<td width="1%">
+											<h:commandLink action="#{indicarCoordenadorAreaMBean.visualizar(e)}">
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+											</h:commandLink>
+										</td>
+										
+										<td class="1%">
+											<h:commandLink action="#{indicarCoordenadorAreaMBean.preIndicar(e)}" rendered="#{e.vigente}">
+												<h:graphicImage value="/images/ico-edit.png" alt="Indicar" title="Indicar"/>
+											</h:commandLink>
+											<h:graphicImage value="/images/ico-edit-off.png" rendered="#{!e.vigente}"/>
+										</td>
+									</tr>
+								</ui:repeat>
+							</table>
+						</div>
+		        	</div>
+		        </h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+<composite:interface>
+	<composite:attribute name="textoSuperior" required="true" default="textoSuperior" shortDescription="Texto que ficará acima do contador."/>
+	<composite:attribute name="tempoRestante" required="true" default="false" shortDescription="Tempo restante para o fim da contagem."/>
+	<composite:attribute name="labelTexto" required="true" shortDescription="Indica se serão em dias ou horas."/>
+	<composite:attribute name="textoInferior" required="true" shortDescription="Texto que ficará abaixo do contador"/>
+</composite:interface>
+<composite:implementation>
+	<script type="text/javascript">
+	var cssId = 'myCss';
+	if (!document.getElementById(cssId))
+	{
+	    var head  = document.getElementsByTagName('head')[0];
+	    var link  = document.createElement('link');
+	    link.id   = cssId;
+	    link.rel  = 'stylesheet';
+	    link.type = 'text/css';
+	    link.href = "#{request.contextPath}/css/componenteContador.css";
+	    link.media = 'all';
+	    head.appendChild(link);
+	}
+	</script>
+	<div class="column"  style="width:40%; padding: 0px;">
+		<div class="row">
+			<div class="column"  style="width:100%; padding: 0px;">
+				<div style="color: #676566;  
+					font-weight: bold; 
+					font-family: 'Arial Bold', sans-serif;  
+					font-size: 16px; text-align: center;" >
+ 					<h:outputText value="#{cc.attrs.textoSuperior}" />&nbsp; <!-- Espaço em branco necessário para a centralização da div em inglês -->
+					</div>
+			</div>
+		</div>
+	
+		<div class="row" style="margin: 0px">
+			<div class="column"  style="width:100%;padding:0px;">
+			<div class="container_imagem" >
+				<img src="#{request.contextPath}/images/contador-coleta.png" style="margin: 0px" alt="Contador Coleta" />
+				<div class="centered_imagem" >
+				<div 
+					style="color: #c88813;  
+					font-weight: bold; 
+					font-family: 'Arial Bold', sans-serif;  
+					font-size: 21px; padding:0px; height: 25px;"  >
+						<h:outputText value="#{cc.attrs.tempoRestante}" />
+				</div>
+				<div 
+					style="color: #c88813;  
+					font-weight: bold; 
+					font-family: 'Arial', sans-serif;  
+					font-size: 11px;  padding:0px; "  >
+					<h:outputText value="#{cc.attrs.labelTexto}" />
+				</div>
+				</div>	
+					
+			</div>
+			</div>
+		</div>
+		
+		<div class="row">
+			<div class="column"  style="width:100%;">
+				<div style="color: #676566;  
+					font-weight: bold; 
+					font-family: 'Arial Bold', sans-serif;  
+					font-size: 15px; text-align: center;" ><h:outputText value="#{cc.attrs.textoInferior}"/></div>
+			</div>
+		</div>
+	</div>
+</composite:implementation>
+</html>

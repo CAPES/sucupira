@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+	
+	<composite:interface>
+		<composite:attribute name="render" default=""
+			shortDescription="Indica o id do componente que será renderizado"/>
+		
+		<composite:attribute name="requiredEmail" default="true" 
+			shortDescription="Indica se campo Email é obrigatório."/>
+			
+		<composite:attribute name="requiredAbreviatura" default="true" 
+			shortDescription="Indica se o campo Abreviatura é obrigatório."/>
+		
+		<composite:attribute name="renderDataNascimento" default="true" 
+			shortDescription="Indica se o campo Data de Nascimento será renderizado ."/>
+			
+		<composite:attribute name="renderAbreviatura" default="true" 
+			shortDescription="Indica se o campo Abreviatura será renderizado."/>
+			
+		<composite:attribute name="value" type="br.gov.capes.corporativo.dominio.PessoaFisica"
+			shortDescription="Indica o valor do campo Email."/>
+			
+		<composite:attribute name="disableTipoDocNum" default="false" 
+			shortDescription="Indica se os campos de tipo de documento e número serão desabilitados."/>
+			
+		<composite:attribute name="renderEmail" default="true" 
+			shortDescription="Indica se o campo Email será renderizado."/>
+			
+		<composite:attribute name="posExecucao" default=""
+			shortDescription="Indica o método que será chamado após completar o processo de atualização da pessoa consultada."/>
+	</composite:interface>
+	
+	<composite:implementation>
+		<h:panelGroup id="cadastroPessoa">
+		
+			<div class="row">
+			  <div class="mensagem">
+				 <h:messages for="numDocumento" errorClass="alert alert-danger"/>
+			  </div>
+			</div>
+			
+			<div class="row">
+		  	  <div class="mensagem">
+			    <h:messages for="tipoDoc" errorClass="alert alert-danger"/>
+			  </div>
+			</div>
+			
+			<div class="row">
+			  <div class="col-md-4">
+			  	<div class="form-group required">
+				    <label class="control-label" ><h:outputLabel value="Tipo de Documento" /></label>
+				  	 <div class="input-group padrao">
+				  	 	<h:selectOneMenu id="tipoDoc" disabled="#{cc.attrs.disableTipoDocNum}" styleClass="form-control"
+				  	 		value="#{componenteCadastroPessoa.identificador.tipoIdentificadorRegistrado.id}">
+							<f:selectItems value="#{pessoaMBean.comboPessoaFisicaSemIdentificador}"/>
+							<a4j:ajax event="change" render="cadastroPessoa #{cc.attrs.render}"
+								listener="#{componenteCadastroPessoa.alterarTipoDocumento(cc.attrs.value)}"/>
+						</h:selectOneMenu>
+				  	 </div>
+				</div>
+			  </div>
+			  
+			  <c:if test="#{componenteCadastroPessoa.cpf}">
+				<a4j:region id="regiaoDocumento">
+				  	  <div class="col-md-4">
+						<div class="form-group required">
+							<label class="control-label" >
+								<h:outputLabel value="Número do Documento"/>
+								<span class="glyphicon glyphicon-question-sign" title="Ao preencher o número do documento os dados pessoais serão carregados."/>
+							</label>
+							<div class="input-group padrao">
+								<h:inputText disabled="#{cc.attrs.disableTipoDocNum}" id="numDocumento" maxlength="14" alt="cpf" 
+									value="#{componenteCadastroPessoa.identificador.numeroIdentificadorRegistrado}" styleClass="form-control cpf">
+									<f:converter converterId="cpfConverter"/>
+									<a4j:ajax status="status" event="blur" render="cadastroPessoa #{cc.attrs.render}"
+										listener="#{componenteCadastroPessoa.atualizaDados(cc.attrs.value)}" 
+										oncomplete="#{cc.attrs.posExecucao}"/>
+								</h:inputText>
+							</div>
+						</div>
+					  </div>
+				  </a4j:region>
+				</c:if>
+				
+				<c:if test="#{componenteCadastroPessoa.passaporte}">
+					<div class="col-md-4">
+						<div class="form-group required">
+							<label class="control-label" ><h:outputLabel value="Número do Documento"/></label>
+							<div class="input-group padrao">
+								<h:inputText disabled="#{cc.attrs.disableTipoDocNum}" id="numeroDocumento" maxlength="25" styleClass="form-control"
+									value="#{componenteCadastroPessoa.identificador.numeroIdentificadorRegistrado}">
+									<a4j:ajax event="blur" status="status" render="cadastroPessoa #{cc.attrs.render}"
+										listener="#{componenteCadastroPessoa.atualizaDados(cc.attrs.value)}"
+										oncomplete="#{cc.attrs.posExecucao}"/>
+								</h:inputText>
+							</div>
+						</div>
+					</div>
+				</c:if>
+			  
+			</div>
+			
+			<h:panelGroup id="dadosPessoaCpf">
+				
+				<a4j:status name="status">
+					<f:facet name="stop">
+						<h:panelGroup rendered="#{componenteCadastroPessoa.existePessoa}">
+							<div class="row">
+							  <div class="col-md-2">
+							  	<label><h:outputText value="Nome:"/></label>
+							  </div>
+							  <div class="col-md-6">
+							    <h:outputText value="#{cc.attrs.value.nmPessoa}"/>
+							  </div>
+							</div>
+							
+							<div class="row">
+							  <h:panelGroup id="dataNasci" rendered="#{cc.attrs.renderDataNascimento}">
+								  <div class="col-md-2">
+								  	<label><h:outputText value="Data de Nascimento:"/></label>
+								  </div>
+								  <div class="col-md-2">
+								    <h:outputText value="#{cc.attrs.value.dtNascimento}"/>
+								  </div>
+							  </h:panelGroup>
+							  
+							  <div class="col-md-2">
+							  	<label><h:outputText value="Sexo:"/></label>
+							  </div>
+							  <div class="col-md-2">
+							    <h:outputText value="#{cc.attrs.value.descricaoTpGenero}"/>
+							  </div>
+							</div>
+							
+							<div class="row">
+							  
+							  <div class="col-md-2">
+							  	<label><h:outputText value="Nacionalidade:"/></label>
+							  </div>
+							  <div class="col-md-6">
+							    <h:outputText value="#{cc.attrs.value.pais.nmPais}"/>
+							  </div>
+							</div>
+				  </h:panelGroup>
+					</f:facet>
+				
+					<f:facet name="start">
+						<div class="row">
+						  <div class="col-md-4 col-md-offset-2">
+							<h:graphicImage url="/images/loading.gif"/>
+						  </div>
+						</div>
+					</f:facet>
+				</a4j:status>
+				
+			</h:panelGroup>
+			
+			<h:panelGroup id="dadosPessoaPassaporte">
+				
+				<h:panelGroup rendered="#{!componenteCadastroPessoa.existePessoa and componenteCadastroPessoa.passaporte}">
+				
+				  <div class="row">
+					<div class="col-md-8">
+					  <div class="form-group required">
+						<label class="control-label" ><h:outputText value="Nome"/></label>
+						<div class="input-group padrao">
+					  	  <h:inputText maxlength="120" value="#{cc.attrs.value.nmPessoa}" styleClass="form-control">
+							<a4j:ajax event="change" listener="#{componenteCadastroPessoa.geraAbreviatura(cc.attrs.value)}" render="abreviaturas"/>
+					  	  </h:inputText>
+						</div>
+					  </div>
+				    </div>
+				  </div>
+				  
+				  <div class="row">
+					<div class="col-md-4">
+					  <div class="form-group required">
+						<label class="control-label" ><h:outputLabel value="Data de Nascimento"/></label>
+						<div class="input-group padrao">
+					  	  <rich:calendar converterMessage="Formato de data inválido." maxlength="10" popup="true"
+					    		datePattern="dd/MM/yyyy" enableManualInput="true"
+		                        value="#{cc.attrs.value.dtNascimento}" 
+		                        oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+						</div>
+					  </div>
+					</div>
+					<div class="col-md-4">
+					  <div class="form-group required">
+						<label class="control-label" ><h:outputLabel value="Sexo"/></label>
+						<div class="input-group padrao">
+					  	  <h:selectOneMenu id="sexo" value="#{cc.attrs.value.tpGenero}" styleClass="form-control">
+							<f:selectItem itemLabel="--SELECIONE--" itemValue=""/>
+							<f:selectItems value="#{pessoaMBean.sexo}"/>
+						  </h:selectOneMenu>
+						</div>
+					  </div>
+				    </div>
+				  </div>
+					
+				  <div class="row">
+					<div class="col-md-8">
+					  <div class="form-group required">
+						<label class="control-label" ><h:outputLabel value="Nacionalidade"/></label>
+						<div class="input-group padrao">
+							<h:selectOneMenu value="#{cc.attrs.value.pais.id}" styleClass="form-control">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+								<f:selectItems value="#{paisMBean.allComboPais}" rendered="#{componenteCadastroPessoa.passaporte}"/>
+							</h:selectOneMenu>
+						</div>
+					  </div>
+					</div>
+				  </div>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{cc.attrs.renderEmail}">
+			  <div class="row">
+				<h:panelGroup rendered="#{!disableTipoDocNum}">
+					<div class="col-md-8">
+					  <div class="form-group ${cc.attrs.requiredEmail ? 'required' : ''}">
+						<label class="control-label" ><h:outputLabel value="E-mail Institucional"/></label>
+						<div class="input-group padrao">
+						  <h:inputText value="#{cc.attrs.value.correioEletronico.dsCorreioEletronico}" styleClass="form-control"/>
+						</div>
+					  </div>
+					</div>
+				</h:panelGroup>
+					
+				<h:panelGroup rendered="#{disableTipoDocNum}">
+				  <div class="col-md-2">
+				  	<label><h:outputText value="E-mail Institucional:"/></label>
+				  </div>
+				  <div class="col-md-6">
+				    <h:outputText value="#{cc.attrs.value.correioEletronico.dsCorreioEletronico}"/>
+				  </div>
+				</h:panelGroup>
+			  </div>
+
+			</h:panelGroup>
+			
+			<h:panelGroup id="abreviaturas">
+				<h:panelGroup rendered="#{cc.attrs.renderAbreviatura}">
+					
+					<div class="row">
+						<div class="col-md-8">
+							<h:messages for="add_abreviatura" errorClass="alert alert-danger"/>
+						</div>
+					</div>
+					
+					<h:panelGroup id="painelBotaoAdd">
+						<div class="row">
+						  <div class="col-md-8">
+						  	 <div class="form-group ${cc.attrs.requiredAbreviatura ? 'required' : ''}">
+								<label class="control-label" ><h:outputLabel value="Abreviatura"/></label>
+								<div class="input-group padrao">
+								  <h:inputText id="abreviatura" value="#{cc.attrs.value.abreviatura.nmAbreviadoAbnt}" styleClass="form-control"/>
+								  
+								  <h:commandLink alt="Adicionar Abreviatura" id="add_abreviatura" style="padding-left: 2%;">	
+									<a4j:ajax listener="#{componenteCadastroPessoa.adicionarAbreviatura(cc.attrs.value)}" render="abraviaturasAdicionadas painelBotaoAdd" execute="@all"/>													
+									<span class="glyphicon glyphicon-plus" style="font-size: 16px; top: 25%;" />
+								  </h:commandLink>
+								</div>
+							 </div>
+						  </div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup id="abraviaturasAdicionadas" >
+					
+						<c:if test="#{not empty cc.attrs.value.nomesAbreviados}">
+							<div class="row">
+								<div class="col-md-6 col-md-offset-1">
+									
+									<div class="row">
+										<h:panelGroup id="panelAbreviaturas">
+											
+											<div class="col-md-12 table-responsive">
+											  <div class="panel panel-primary">
+											  	<div class="panel-heading">
+		    		  								<h2 class="panel-title">Abreviaturas</h2>
+											  	</div>
+												<div class="resultados">
+												  <table class="table table-striped table-bordered table-condensed" style="margin-bottom: 0;">
+													<thead>
+														<tr>
+															<th>Principal</th>
+															<th>Abreviatura</th>
+															<th width="1%"/>
+														</tr>
+													</thead>
+													
+													<c:forEach items="#{cc.attrs.value.nomesAbreviados}" var="abreviatura" varStatus="cont">
+														<tr>
+															<td style="text-align: center; width: 1%;">
+																<h:selectBooleanCheckbox value="#{abreviatura.nomeAbntPrincipal}" class="checkOnlyOneAbreviatura"
+																	onclick="checkOnlyOne(this, 'checkOnlyOneAbreviatura');" id="checkOnlyOneAbreviatura#{cont.index}"/>  
+															</td>
+															
+															<td>
+																#{abreviatura.nmAbreviadoAbnt}
+															</td>
+															
+															<td>
+																<h:commandLink alt="Remover" onclick="if(!removerInformacao()) return false">
+																	<span class="icone glyphicon glyphicon-remove" title="Remover" />
+																	<a4j:ajax listener="#{componenteCadastroPessoa.removerAbreviatura(cc.attrs.value)}" render="abreviaturas"/>	
+																	<f:param name="nome_abreviatura" value="#{abreviatura.nmAbreviadoAbnt}"/> 
+																</h:commandLink>
+															</td>
+														</tr>
+													</c:forEach>
+												  </table>
+												</div>
+											  </div>
+											</div>
+										</h:panelGroup>
+									</div>
+									
+								</div>
+							</div>
+							
+						</c:if>
+					
+					</h:panelGroup>
+					
+				</h:panelGroup>
+			</h:panelGroup>
+		</h:panelGroup>
+	</composite:implementation>
+</html>

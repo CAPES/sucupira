@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:trabalhoConclusao="http://java.sun.com/jsf/composite/trabalhoConclusao">
+
+	<ui:composition template="/coleta_online/manutencaoTrabalhoConclusao/forms/baseFormTrabalhoConclusao.xhtml">
+		
+		<ui:define name="navigationTabs">
+			<trabalhoConclusao:navigationTabs nrAbaAtual="5"/>
+		</ui:define>
+		
+		<ui:define name="formContent">
+		
+			<h:panelGroup id="id_group_financiadores">
+			
+				<div class="form-container">
+					<h:panelGroup layout="block" styleClass="form-grid-4" id="msgErros" >
+						<h:messages for="link_add_fin" errorClass="mensagem erro"/>
+					</h:panelGroup>
+				</div>
+				
+				<h:panelGroup id="autocompleteFin">
+					<div class="form-container">
+						<div class="form-grid-3 " style="width: 90%">
+							<h:outputLabel value="Financiador (Programa de Fomento)"/>
+							<h:selectOneMenu id="nomeFin" value="#{manutencaoTrabalhoConclusaoMBean.trabalhoConclusaoFinanciador.programaFinanciador.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+								<f:selectItems value="#{projetoPesquisaMBean.financiadoresPrograma}" />
+							</h:selectOneMenu>
+						</div>
+						
+						<div class="form-grid-1" style="width: 1%">
+							<br/>					
+							<span>
+								<h:graphicImage value="/images/ico-help.png" 
+									title="Informe nesse campo o financiador/programa de fomento e o tempo da bolsa recebida unicamente para a realização do trabalho de conclusão."/>
+							</span>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-3 ">
+							<h:outputLabel  value="Número de Meses"/>
+							<h:inputText alt="ano" maxlength="4" id="qtdMeses" style="width:10%;" value="#{manutencaoTrabalhoConclusaoMBean.trabalhoConclusaoFinanciador.qtMeses}" />
+						</div>
+					</div>
+				</h:panelGroup>
+				<div class="form-container">
+					<div class="form-grid-1" style="width:33%;" >
+					</div>
+					<h:panelGroup layout="block" id="botao_add" styleClass="form-grid-1" style="text-align:center;" >
+						<br/>
+						<h:commandButton id="link_add_fin" styleClass="btn" title="Adicionar Financiador" value="Adicionar Financiador" >														
+							<f:ajax execute="id_group_financiadores" listener="#{manutencaoTrabalhoConclusaoMBean.addFinanciador}" render="id_group_financiadores" />
+						</h:commandButton>
+					</h:panelGroup>
+				</div>
+				<h:panelGroup layout="block" styleClass="form-container" id="financiadores">
+					<div class="form-grid-4">
+						<h:panelGroup layout="block" rendered="#{not empty manutencaoTrabalhoConclusaoMBean.obj.financiadores}">
+							<div class="area-legendas">
+								<span>
+      								<h:outputText value="Legenda:"/>
+      							</span>
+								<span>
+									<h:graphicImage value="/images/remover.png" /> : Remover
+								</span>
+							</div>
+							
+							<table class="listagem">
+								<caption>Financiadores</caption>
+								<thead>
+									<tr>
+										<th>Tipo Documento</th>
+										<th>Número Documento</th>
+										<th>Financiador - Programa Fomento</th>
+										<th>Meses</th>
+										<th width="1%"/>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat var="f" value="#{manutencaoTrabalhoConclusaoMBean.obj.financiadores}">
+										<tr>
+											<td>
+												<h:outputText value="#{f.programaFinanciador.financiador.papelPessoa.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}" />							
+											</td>
+											<td>
+												<h:outputText value="#{f.programaFinanciador.financiador.papelPessoa.pessoa.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}" />
+											</td>
+											<td>
+												<h:outputText value="#{f.programaFinanciador.financiador.papelPessoa.pessoa.nmPessoa} - #{f.programaFinanciador.programaExterno.nmProgramaExterno}#{f.programaFinanciador.programaCapes.nmProgramaCapes}"/>
+											</td>
+											<td>
+												<h:outputText value="#{f.qtMeses}"/>
+											</td>
+											<td>
+												<h:commandLink onclick="return removerInformacao();">
+													<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover Financiador" />
+													<f:ajax listener="#{manutencaoTrabalhoConclusaoMBean.removerFinanciador}" render=":form:id_group_financiadores" />
+													<f:param name="id_programa_financiador" value="#{f.programaFinanciador.id}" />
+												</h:commandLink>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+							
+						</h:panelGroup>
+		        	</div>
+	        	</h:panelGroup>
+        	
+        	</h:panelGroup>
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<trabalhoConclusao:navigationButtons nrAbaAtual="5"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

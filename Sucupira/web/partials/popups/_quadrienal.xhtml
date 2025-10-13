@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:h="http://java.sun.com/jsf/html">
+<ui:composition id="quadrienal">
+  <h:form id="formQuadrienal">
+    <div class="content-box">
+      <div class="box-header">
+        <h3><h:outputText value="#{msg['texto.avaliacao.quadrienal']}"/></h3>
+      </div>
+      <div class="box-body">
+        <div class="text">
+          <p><h:outputText value="#{msg['texto.aqui.sao.respresentados']}"/>
+          <br/><br/>
+          <h:outputText value="#{msg['texto.a.opcao']}"/> <h:outputText style="font-weight: bold;" value="#{msg['texto.Hotsite']}" /> <h:outputText value="#{msg['texto.permite.o.acesso']}"/></p>
+        </div>
+        <div class="links">
+          <ul>
+            <li><div style="font-weight: bold;"><h:outputText value="#{msg['texto.avaliacao.de.programas']}"/></div></li>
+            <li><h:link value="#{msg['label.resultado']}" outcome="/public/consultas/avaliacao/consultaFichaAvaliacao.xhtml"/></li>
+            <br/>
+            <li><h:outputText style="font-weight: bold;" value="#{msg['texto.Hotsite']}" /></li>
+              <ul>
+                <li><a href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/avaliacao-quadrienal/" target="_blank"><h:outputText value="#{msg['label.acessar.informacoes.sobre.avaliacao']}"/></a></li>
+              </ul>
+            <br/>
+            <h:panelGroup rendered="#{not empty manualMBean.manuaisQuadrienal}">
+	            <li><h:outputText style="font-weight: bold;" value="#{msg['texto.apoio.ao.preenchimento']}" /></li>
+	           	<c:forEach items="#{manualMBean.manuaisQuadrienal}" var="manual"> 
+	          		<li><h:commandLink value="#{manual.descricao}" action="#{manualMBean.abrirManualPorId(manual.idArquivo)}" /></li>
+	          	</c:forEach>
+          	</h:panelGroup>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </h:form>
+</ui:composition>
+</html>

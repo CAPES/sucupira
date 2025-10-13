@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Projeto de Cooperação entre Instituições</li>
+				<li>Consultar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				<sucupira:filtrosConsultasMinterDinter id="filtro"/>
+				
+				<h:panelGroup id="propostas" layout="block" rendered="#{not empty consultadorPropostaMinterDinterMBean.mapaPropostas}">
+					<div class="grid_16 painel azul redirectResult">
+			        	<div class="conteudo-painel">
+			        		<div class="area-legendas">
+			        			<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/relatorio.png"/>: Relatório
+								</span>
+								<c:if test="#{consultadorPropostaMinterDinterMBean.operacao}">
+									<span>
+										<h:graphicImage value="/images/selecionar.png" />
+										 :
+										<h:outputText rendered="#{consultadorPropostaMinterDinterMBean.operacao}" value="#{consultadorPropostaMinterDinterMBean.textoOperacao}" />
+									</span>
+								</c:if>
+							</div>
+							
+							<div class="form-container">
+								<table class="listagem tablesorter">
+									<caption>Projetos</caption>
+								</table>
+								<div class="form-container">
+								
+								</div>
+								
+								
+								<table class="listagem tablesorter">
+									<ui:repeat value="#{consultadorPropostaMinterDinterMBean.mapaPropostas.keySet().toArray()}" var="ies" >
+										
+										<c:set var="propostas" value="#{consultadorPropostaMinterDinterMBean.mapaPropostas[ies]}"/>
+										
+										<tr>
+											<td>
+												<div class="titulo cinza">
+													<b><h:outputText value="#{ies.nomeSigla}"/> - <h:outputText value="#{propostas.size()}"/></b>
+												</div>
+												
+												<table class="listagem tablesorter">
+													<thead>
+														<tr>
+														    <c:if test="#{consultadorPropostaMinterDinterMBean.usuarioPerfilDav}">
+															<th class="noSorter" width="3%">
+															</th>
+															</c:if>
+															<th class="noSorter" width="8%">Número/Ano</th>
+															<th width="20%">Programa</th>
+															<th>Área de Avaliação</th>
+															<th>IES Receptora</th>
+															<th>Tipo</th>
+															<c:if test="#{consultadorPropostaMinterDinterMBean.exibirHistorico()}">
+																<th>Situação</th>
+															</c:if>
+															<c:if test="#{consultadorPropostaMinterDinterMBean.exibirColunaEmDiligencia}">
+																<th>Em Diligência Técnica?</th>
+															</c:if>
+															<c:if test="#{!consultadorPropostaMinterDinterMBean.usuarioPerfilDav}">	
+																<th>Em Diligência Documental?</th>
+															</c:if>
+															<c:if test="#{consultadorPropostaMinterDinterMBean.exibirAvaliacao}">
+																<th class="noSorter" width="15%">Aprovado?</th>
+															</c:if>
+															<th class="noSorter" width="2%"></th>
+															<th class="noSorter" width="2%"></th>
+															<c:if test="#{consultadorPropostaMinterDinterMBean.operacao}">
+																<th class="noSorter" width="2%"></th>
+															</c:if>
+														</tr>
+													</thead>
+													<ui:repeat var="p" value="#{propostas}">
+														
+														
+														<c:if test="#{consultadorPropostaMinterDinterMBean.usuarioPerfilDav}">														
+														<tr>
+
+															<td>
+																<h:selectBooleanCheckbox styleClass="proposta" id="checkProposta"  value="#{consultadorPropostaMinterDinterMBean.checkedPropostasMinterDinter[p]}" checked="#{consultadorPropostaMinterDinterMBean.checkedPropostasMinterDinter[p]}" rendered="#{p.situacao.tipo.id == 8 or p.situacao.tipo.id == 9 }" />
+															</td>
+															<td>
+																<h:outputText value="#{p.numeroAno}"/>
+															</td>
+															<td>
+																<h:outputText value="#{p.programa.descricao}"/>
+															</td>
+															<td>
+																<h:outputText value="#{p.programa.areaConhecimento.areaAvaliacao.nome}"/>
+															</td>
+															<td>
+																<h:outputText value="#{p.iesReceptora.sgInstituicaoEnsino}"/>
+															</td>
+															<td>
+																<h:outputText value="#{p.tipo}"/>
+															</td>
+															<c:if test="#{consultadorPropostaMinterDinterMBean.exibirHistorico()}">
+																<td style="text-align: center;" nowrap="nowrap">
+																	<h:outputText value="#{p.situacao.tipo.nome}"/>
+																</td>
+															</c:if>
+															<c:if test="#{consultadorPropostaMinterDinterMBean.exibirColunaEmDiligencia}">
+																<td style="text-align: center;">
+																	<h:outputText value="#{consultadorPropostaMinterDinterMBean.projetoEmDiligenciaTecnica(p)}"/>
+																</td>
+															</c:if>
+															<c:if test="#{consultadorPropostaMinterDinterMBean.exibirAvaliacao}">
+																<td style="text-align: center">
+																	
+																	<b>Avaliação:</b><h:outputText value="#{consultadorPropostaMinterDinterMBean.parecerAvaliacao(p.id)}"/>
+																	
+																	<b>Reconsideração:</b><h:outputText value="#{consultadorPropostaMinterDinterMBean.parecerReconsideracao(p)}"/>
+																	
+																</td>
+															</c:if>
+															<td class="noSorter">
+																<h:commandLink action="#{consultadorPropostaMinterDinterMBean.visualizar(p)}">
+																	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+																</h:commandLink>
+															</td>
+															<td class="noSorter">
+																<h:commandLink action="#{consultadorPropostaMinterDinterMBean.gerarRelatorio(p,false)}" target="_blank" rendered="#{!p.projetoAntigo}">
+																	<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório" />
+																	<f:param name="RenderOutputType" value="html"/>
+																</h:commandLink>
+																<h:graphicImage value="/images/relatorio_off.png" alt="Gerar Relatório" title="Gerar Relatório" rendered="#{p.projetoAntigo}"/>
+															</td>
+															
+															<c:if test="#{consultadorPropostaMinterDinterMBean.operacao}">
+																<td class="noSorter">
+																	<h:commandLink action="#{consultadorPropostaMinterDinterMBean.selecionar(p)}">
+																		<h:graphicImage value="/images/selecionar.png" alt="#{consultadorPropostaMinterDinterMBean.textoOperacao}" title="#{consultadorPropostaMBean.textoOperacao}"/>
+																	</h:commandLink>
+																</td>
+															</c:if>
+														</tr>
+														</c:if>
+														<!-- Linha diferente de perfil dav -->
+														<c:if test="#{!consultadorPropostaMinterDinterMBean.usuarioPerfilDav}">														
+														<tr>
+															<td>
+																<h:outputText value="#{p.numeroAno}"/>
+															</td>
+															<td>
+																<h:outputText value="#{p.programa.descricao}"/>
+															</td>
+															<td>
+																<h:outputText value="#{p.programa.areaConhecimento.areaAvaliacao.nome}"/>
+															</td>
+															<td>
+																<h:outputText value="#{p.iesReceptora.sgInstituicaoEnsino}"/>
+															</td>
+															<td>
+																<h:outputText value="#{p.tipo}"/>
+															</td>
+															<c:if test="#{consultadorPropostaMinterDinterMBean.exibirHistorico()}">
+																<td style="text-align: center;" nowrap="nowrap">
+																	<h:outputText value="#{p.situacao.tipo.nome}"/>
+																</td>
+															</c:if>
+															<c:if test="#{consultadorPropostaMinterDinterMBean.exibirColunaEmDiligencia}">
+																<td style="text-align: center;">
+																	<h:outputText value="#{consultadorPropostaMinterDinterMBean.projetoEmDiligenciaTecnica(p)}"/>
+																</td>
+																<td style="text-align: center;">
+																	<h:outputText value="#{consultadorPropostaMinterDinterMBean.projetoEmDiligenciaDocumental(p)}"/>
+																</td>
+															</c:if>
+															<c:if test="#{consultadorPropostaMinterDinterMBean.exibirAvaliacao}">
+																<td style="text-align: center">
+																	
+																	<b>Avaliação:</b><h:outputText value="#{consultadorPropostaMinterDinterMBean.parecerAvaliacao(p.id)}"/>
+																	
+																	<b>Reconsideração:</b><h:outputText value="#{consultadorPropostaMinterDinterMBean.parecerReconsideracao(p)}"/>
+																	
+																</td>
+															</c:if>
+															<td class="noSorter">
+																<h:commandLink action="#{consultadorPropostaMinterDinterMBean.visualizar(p)}">
+																	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+																</h:commandLink>
+															</td>
+															<td class="noSorter">
+																<h:commandLink action="#{consultadorPropostaMinterDinterMBean.gerarRelatorio(p,false)}" target="_blank" rendered="#{!p.projetoAntigo}">
+																	<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório" />
+																	<f:param name="RenderOutputType" value="html"/>
+																</h:commandLink>
+																<h:graphicImage value="/images/relatorio_off.png" alt="Gerar Relatório" title="Gerar Relatório" rendered="#{p.projetoAntigo}"/>
+															</td>
+															
+															<c:if test="#{consultadorPropostaMinterDinterMBean.operacao}">
+																<td class="noSorter">
+																	<h:commandLink action="#{consultadorPropostaMinterDinterMBean.selecionar(p)}">
+																		<h:graphicImage value="/images/selecionar.png" alt="#{consultadorPropostaMinterDinterMBean.textoOperacao}" title="#{consultadorPropostaMBean.textoOperacao}"/>
+																	</h:commandLink>
+																</td>
+															</c:if>
+														</tr>
+														</c:if>
+
+														
+														<!-- Fim -->
+													</ui:repeat>
+												</table>
+												<br/>
+											</td>
+										</tr>
+								
+									</ui:repeat>
+								</table>
+								<sucupira:paginacao  valueMBean="#{consultadorPropostaMinterDinterMBean}" reRender="propostas" />
+								<h:panelGroup>
+										<sucupira:confirmacaoCPFSenha rendered="#{analiseTecnicaPropostaMinterDinterMBean.exibiComponenteSenhaComBotaoEstornar}"/>
+								</h:panelGroup>
+					        </div>
+					        <br></br>
+					        <div class="form-grid-4" style="align: center; text-align: center;">
+					        		
+									<h:commandButton styleClass="btn" id="botaoEstornar" value="Estornar" 
+									action="#{consultadorPropostaMinterDinterMBean.estornar}" style="width: 15%;" rendered="#{analiseTecnicaPropostaMinterDinterMBean.exibiComponenteSenhaComBotaoEstornar}" />	
+									<h:outputText value=" " />
+									<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" 
+									action="#{consultadorPropostaMinterDinterMBean.cancelar}" style="width: 15%;"/>
+								</div>
+				        </div>
+					</div>
+				</h:panelGroup>
+			</h:form>
+			<script type="text/javascript">
+			function check(o) {
+					  var boxes = document.getElementsByName('checkProposta');
+					  for (var x = 0; x &lt; boxes.length; x++) {
+					    var obj = boxes[x];
+					    if (obj.type == "checkbox") {
+					      if (obj.name != "check")
+					        obj.checked = o.checked;
+					    }
+					  }
+				};
+			
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,229 @@
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+  <ui:composition template="/layout/public/base_publica_geral.xhtml">
+	
+	<ui:define name="pos_barra_topo">
+	  <div class="container-fluid" id="cabecalho">
+	    <div class="row">
+	      <div class="col-sm-8 col-md-8 col-lg-9">
+	        <h1 class="logo logo-img"><a>Plataforma Sucupira</a></h1>
+	      </div>
+	    </div>
+	  </div>
+	</ui:define>
+	  
+	<ui:define name="conteudo-relatorio">
+	  <h:form id="form">
+		#{projetoPesquisaPublicoMBean.visualizar()}
+		<div class="row">
+       	  <div class="col-xs-12">
+            <div class="conteudo-container">
+   		      <h1>Dados do Projeto de Pesquisa</h1>
+   		      <div class="conteudo">
+   		        <fieldset>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Programa:</label>
+   		            </div>
+   		            <div class="col-md-10">
+   		              <h:outputText value="#{projetoPesquisaPublicoMBean.obj.programa.nome} (#{projetoPesquisaPublicoMBean.obj.programa.codigo})"/>
+   		            </div>
+   		          </div>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Nome:</label>
+   		            </div>
+   		            <div class="col-md-10">
+   		              <h:outputText value="#{projetoPesquisaPublicoMBean.obj.nome}"/>
+   		            </div>
+   		          </div>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Data de Ínicio:</label>
+   		            </div>
+   		            <div class="col-md-10">
+              		  <h:outputText value="#{projetoPesquisaPublicoMBean.obj.dataInicio}">
+						<f:convertDateTime pattern="dd/MM/yyyy"/>
+					  </h:outputText>
+   		            </div>
+   		          </div>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Natureza do Projeto:</label>
+   		            </div>
+   		            <div class="col-md-10">
+              		  <h:outputText value="#{projetoPesquisaPublicoMBean.obj.natureza.nome}"/>
+   		            </div>
+   		          </div>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Situação do Projeto:</label>
+   		            </div>
+   		            <div class="col-md-10">
+   		              <h:outputText value="#{projetoPesquisaPublicoMBean.obj.situacaoAno.situacao.nome}"/>
+   		            </div>
+   		          </div>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Descrição:</label>
+   		            </div>
+   		            <div class="col-md-10">
+   		              <h:outputText value="#{projetoPesquisaPublicoMBean.obj.descricao}"/>
+   		            </div>
+   		          </div>
+   		        </fieldset>
+   		      </div>
+   		    </div>
+   		  </div>
+   		</div>
+   		<div class="row">
+       	  <div class="col-xs-12">
+            <div class="conteudo-container">
+   		      <h1>Histórico de Linhas de Pesquisa</h1>
+   		      <div class="conteudo">
+				<h:panelGroup rendered="#{not empty projetoPesquisaPublicoMBean.obj.historicoLinha}">
+				  <div class="col-xs-12 table-responsive">
+			        <div class="resultados">
+			          <table class="table table-striped table-bordered">
+			            <caption/>
+			            <thead>
+			              <tr>
+			                <th>Linha de Pesquisa</th>
+			                <th>Área de Concentração</th>
+			                <th>Data de Início</th>
+			              </tr>
+			            </thead>
+			            <tbody>
+			              <ui:repeat value="#{projetoPesquisaPublicoMBean.obj.historicoLinha.toArray()}" var="hist">
+			                <tr>
+			                  <td><h:outputText value="#{hist.linhaPesquisa.nome}"/></td>
+			                  <td><h:outputText value="#{hist.linhaPesquisa.areaConcentracaoPrograma.nome}"/></td>
+			                  <td>
+                  				<h:outputText value="#{hist.dataInicio}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+			                  </td>
+							</tr>
+			              </ui:repeat>
+			            </tbody>
+			          </table>
+			        </div>
+			      </div>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{empty projetoPesquisaPublicoMBean.obj.historicoLinha}">
+				  <em><h:outputLabel value="Não há registro de histórico de linha de pesquisa para o projeto de pesquisa."/></em>
+				</h:panelGroup>
+   		      </div>
+   		    </div>
+   		  </div>
+   		</div>
+   		<div class="row">
+       	  <div class="col-xs-12">
+            <div class="conteudo-container">
+   		      <h1>Equipe</h1>
+   		      <div class="conteudo">
+   		      <h:panelGroup rendered="#{empty projetoPesquisaPublicoMBean.obj.membros}">
+   		        <em><h:outputLabel value="Não existem membros associados ao projeto de pesquisa."/></em>
+   		      </h:panelGroup>
+   		      <h:panelGroup rendered="#{not empty projetoPesquisaPublicoMBean.obj.membros}">
+				  <div class="col-xs-12 table-responsive">
+			        <div class="resultados">
+			          <table class="table table-striped table-bordered">
+			            <caption/>
+			            <thead>
+			              <tr>
+			                <th>Nome</th>
+			                <th>Categoria</th>
+			                <th>Início do Vínculo</th>
+			                <th>Fim do Vínculo</th>
+			              </tr>
+			            </thead>
+			            <tbody>
+			              <ui:repeat value="#{projetoPesquisaPublicoMBean.obj.membros}" var="membro">
+			                <tr>
+			                  <td>
+			                    <h:outputText value="#{membro.pessoa.nmPessoa}"/>
+			                    <b><h:outputText value=" (Responsável pelo Projeto)" rendered="#{membro.responsavelProjeto}"/></b>
+			                  </td>
+			                  <td><h:outputText value="#{membro.descricaoCategoriaPortalPublico}"/></td>
+			                  <td>
+                  				<h:outputText value="#{membro.dataInicio}" rendered="#{not empty membro.dataInicio}">
+								  <f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+								<h:outputText value="-" rendered="#{empty membro.dataInicio}"/>
+			                  </td>
+			                  <td>
+			                    <h:outputText value="#{membro.dataFim}" rendered="#{not empty membro.dataFim}">
+								  <f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+								<h:outputText value="-" rendered="#{empty membro.dataFim}"/>
+			                  </td>
+							</tr>
+			              </ui:repeat>
+			            </tbody>
+			          </table>
+			        </div>
+			      </div>
+   		      </h:panelGroup>
+   		      </div>
+   		    </div>
+   		  </div>
+   		</div>
+   		<div class="row">
+       	  <div class="col-xs-12">
+            <div class="conteudo-container">
+   		      <h1>Financiadores</h1>
+   		      <div class="conteudo">
+			  <h:panelGroup rendered="#{empty projetoPesquisaPublicoMBean.obj.financiadores}">
+   		        <em><h:outputLabel value="Não existem financiadores associadas ao projeto de pesquisa."/></em>
+   		      </h:panelGroup>
+   		      <h:panelGroup rendered="#{not empty projetoPesquisaPublicoMBean.obj.financiadores}">
+				  <div class="col-xs-12 table-responsive">
+			        <div class="resultados">
+			          <table class="table table-striped table-bordered">
+			            <caption/>
+			            <thead>
+			              <tr>
+			                <th>Nome</th>
+			                <th>Natureza do Financiamento</th>
+                            <th>Início</th>
+                            <th>Fim</th>
+			              </tr>
+			            </thead>
+			            <tbody>
+			              <ui:repeat value="#{projetoPesquisaPublicoMBean.obj.financiadores}" var="f">
+			                <tr>
+			                  <td><h:outputText value="#{f.programaFinanciador.descricaoFinanciadorProgramaFomento}"/></td>
+			                  <td><h:outputText value="#{f.natureza.denominacao}"/></td>
+                              <td>
+                                <h:outputText value="#{f.dataInicio}">
+                                   <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                              </td>
+                              <td>
+                                <h:outputText value="#{f.dataFim}">
+                                  <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                                <h:outputText value="-" rendered="#{empty f.dataFim}"/>
+                              </td>
+							</tr>
+			              </ui:repeat>
+			            </tbody>
+			          </table>
+			        </div>
+			      </div>
+   		      </h:panelGroup>
+   		      </div>
+   		    </div>
+   		  </div>
+   		</div>
+	  </h:form>
+	</ui:define>
+  </ui:composition>
+</html>

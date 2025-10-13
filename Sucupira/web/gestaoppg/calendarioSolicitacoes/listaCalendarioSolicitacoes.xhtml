@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Calendário de Eventos de Solicitações</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.calendarioEvento.gerenciar')}">
+					<div class="grid_16 painel">
+						<div class="area-legendas destaque">
+							<h:commandLink id="btnCadastro" action="#{manutencaoCalendarioSolicitacoesMBean.preCadastrar}">
+								<h:graphicImage value="/images/adicionar.png"/> 
+								Cadastrar Calendário de Eventos de Solicitações															 
+							</h:commandLink>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkDenominacao" value="#{manutencaoCalendarioSolicitacoesMBean.checkDenominacao}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Calendário:" onclick="check('form:checkDenominacao')"/>
+								<h:inputText maxlength="254" id="denominacao" label="Calendário" onclick="check('form:checkDenominacao')"
+									value="#{manutencaoCalendarioSolicitacoesMBean.consultaDenominacao}"/>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{manutencaoCalendarioSolicitacoesMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2"  onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverterPeriodo"  id="periodoInicial" datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+						        	value="#{manutencaoCalendarioSolicitacoesMBean.consultaDataInicial}" 
+						        	enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+					        	a
+					        	<rich:calendar converter="dateConverterPeriodo"  id="periodoFinal" datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+						        	value="#{manutencaoCalendarioSolicitacoesMBean.consultaDataFinal}" 
+						        	enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+							
+						</div> 
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkEvento" value="#{manutencaoCalendarioSolicitacoesMBean.checkEvento}"/>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-2" onclick= "check('form:checkEvento')">
+									<h:outputLabel for="evento" value="Evento"/>
+									<h:selectOneMenu id="evento" label="Evento" value="#{manutencaoCalendarioSolicitacoesMBean.idEvento}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{manutencaoCalendarioSolicitacoesMBean.eventoSolicitacaoMudanca}"/>			
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</div> 
+					
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="btnConsultar" styleClass="btn" style="width: 15%;" value="Consultar" 
+									action="#{manutencaoCalendarioSolicitacoesMBean.consultarConsiderandoApenasSolicitacaoMudanca}"/>																			
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{manutencaoCalendarioSolicitacoesMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" rendered="#{not empty manutencaoCalendarioSolicitacoesMBean.calendariosEventos}" >
+		        	<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel">
+		        			<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover
+								</span>
+							</div>
+							
+							<div class="titulo listagem">
+								Calendários de Eventos de Solicitações
+							</div>
+							<div class="form-container" align="center">
+					        	<rich:dataTable id="calendarioSolicitacoes" style="width: 100%;" styleClass="listagem tablesorter"
+					        		value="#{manutencaoCalendarioSolicitacoesMBean.model}" var="calendario">
+					        		<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Calendário"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{calendario.denominacao}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left; width: 20%;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Evento"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{calendario.evento.denominacao}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 10%;" headerClass="data">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Data Inicial"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{calendario.dataInicial}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 10%;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Data Final"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{calendario.dataFinal}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:link outcome="/gestaoppg/calendarioSolicitacoes/viewCalendarioSolicitacoes?popup=true&amp;idCalendarioEvento=#{calendario.id}" rel="_blank" 
+											onclick="window.open(this.href, this.target, 'width=1024,height=500,scrollbars=yes,resizable=yes'); return false">
+											
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:link>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.calendarioEvento.gerenciar')}">
+											<h:commandLink action="#{manutencaoCalendarioSolicitacoesMBean.preAlterar}">
+												<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+											</h:commandLink>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento_calendarioEvento_listarVisualizar') and 
+										!segurancaMBean.isAutorizado('gestaoPlanejamento.calendarioEvento.gerenciar')}">
+											<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+										</h:panelGroup>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.calendarioEvento.gerenciar')}">
+											<h:commandLink action="#{manutencaoCalendarioSolicitacoesMBean.remover}" 
+												onclick="if(!removerInformacao()) return false">
+												<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+											</h:commandLink>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento_calendarioEvento_listarVisualizar') and 
+										!segurancaMBean.isAutorizado('gestaoPlanejamento.calendarioEvento.gerenciar')}">
+											<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover"/>
+										</h:panelGroup>
+									</rich:column>
+					        	</rich:dataTable>
+					        </div>
+		        		</div>
+		        	</div>
+		        <sucupira:paginacao  valueMBean="#{manutencaoCalendarioSolicitacoesMBean}" reRender="form" />
+		        </h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

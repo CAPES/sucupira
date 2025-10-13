@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:formPrograma="http://java.sun.com/jsf/composite/formPrograma">
+
+	<ui:composition template="/gestaoppg/programas/forms/baseFormPrograma.xhtml">
+		
+		<ui:define name="navigationTabs">
+			<formPrograma:navigationTabs nrAbaAtual="3"/>
+		</ui:define>
+	
+		<ui:define name="formContent">
+								
+			<div class="titulo-demonstrativo">
+				Dados Básicos do Curso
+			</div>
+								
+			<div class="form-container">
+				
+				<h:panelGroup layout="block" styleClass="form-container" rendered="#{!programaMBean.moduloGestaoPPG}">
+					<div class="form-grid-3">
+						<b>Nome:</b>
+						<h:outputText value="  #{cursoMBean.obj.nome}" />
+					</div>
+					<div class="form-grid-3">
+						<b>Nível:</b>
+						<h:outputText value="  #{cursoMBean.obj.grauAcademico.nome}" />
+					</div>
+					<div class="form-grid-3">
+						<b>Situação:</b>
+						<h:outputText value="  #{cursoMBean.obj.situacaoCurso.tipoSituacao.denominacao}" />
+					</div>
+					<div class="form-grid-3">
+						<b>Nota do Curso:</b> 
+						<h:outputText value="  #{cursoMBean.obj.csConceito}" />
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup layout="block" styleClass="form-grid-3 obrigatorio" rendered="#{programaMBean.moduloGestaoPPG}">
+					<h:outputLabel for="nome" value="Nome" />
+					<h:inputText  label="Nome do Curso"	value="#{cursoMBean.obj.nome}" id="nome" maxlength="255" size="255"/>
+				</h:panelGroup>
+				
+				<h:panelGroup layout="block" styleClass="form-grid-1 obrigatorio" rendered="#{programaMBean.moduloGestaoPPG and !cursoMBean.alterar}">
+					<h:outputLabel for="idGrauCurso" value="Nível" />
+					<h:selectOneMenu value="#{cursoMBean.obj.grauAcademico.id}" id="idGrauCurso">
+						<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+						<f:selectItems value="#{grauAcademicoMBean.grausPosGraduacao}"/>
+					</h:selectOneMenu>
+				</h:panelGroup>
+				
+				<h:panelGroup layout="block" styleClass="form-grid-1 obrigatorio" rendered="#{programaMBean.moduloGestaoPPG and cursoMBean.alterar}">
+					<br/>
+					<b>Nível:</b>
+					<h:outputText value="  #{cursoMBean.obj.grauAcademico.nome}" />
+				</h:panelGroup>																		
+			</div>
+			
+			<div class="form-container">	
+				<div class="form-grid-2 obrigatorio">	
+					<h:outputLabel for="creditosDiscTitulacao" value="Créditos em Disciplinas para Titulação"/>						
+					<h:inputText  alt="9999" label="Créditos em Disciplinas para Titulação" value="#{cursoMBean.obj.creditosDisciplinas}" id="creditosDiscTitulacao" />	
+				</div>									
+				<div class="form-grid-2 obrigatorio">	
+					<h:outputLabel for="creditosTrabConclusao" value="Créditos em Trabalhos de Conclusão para Titulação"/>						
+					<h:inputText alt="9999" label="Créditos em Trabalhos de Conclusão para Titulação" value="#{cursoMBean.obj.creditosTrabConclusao}" id="creditosTrabConclusao" />	
+				</div>									
+			</div>
+			<div class="form-container">	
+				<div class="form-grid-2 obrigatorio">	
+					<h:outputLabel for="outrosCreditos" value="Outros Créditos para Titulação"/>						
+					<h:inputText alt="9999" label="Outros Créditos para Titulação" value="#{cursoMBean.obj.creditosOutros}" id="outrosCreditos" />	
+				</div>	
+				
+				<div class="form-grid-2 obrigatorio">	
+					<h:outputLabel for="equivHoraCredito" value="Equivalência Hora-Aula/Crédito"/>						
+					<h:inputText  alt="9999"  label="Equivalência Hora-Aula/Crédito" value="#{cursoMBean.obj.equivalenciaCreditoCargaHoraria}" id="equivHoraCredito" />	
+				</div>
+			</div>
+			
+			<div class="form-container">									
+				<div class="form-grid-4">
+				<h:panelGroup layout="block" style="width: 21%" >
+					<h:outputLabel  value="Data de Recomendação" for="dtRecomendacao"/>						
+					<rich:calendar  converter="dateConverter"  value="#{cursoMBean.obj.dataRecomendacao}" id="dtRecomendacao"
+				                    popup="true" datePattern="dd/MM/yyyy" disabled="#{!cursoMBean.moduloGestaoPPG}"
+				                    enableManualInput="true" title="Data da Recomendação"
+				                    oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+				</h:panelGroup>
+				</div>
+			</div>
+			
+			<h:panelGroup layout="block" rendered="#{programaMBean.moduloGestaoPPG}">
+				
+				<div class="form-container">									
+			
+					<h:panelGroup layout="block" styleClass="form-grid-1 obrigatorio">
+						<h:outputLabel for="idsituacao" value="Situação" />
+						<h:selectOneMenu value="#{cursoMBean.obj.situacaoCurso.tipoSituacao.id}" id="idsituacao" disabled="#{!cursoMBean.moduloGestaoPPG}">
+							<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+							<f:selectItems value="#{cursoMBean.comboSituacao}" />
+						</h:selectOneMenu>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" styleClass="form-grid-1" style="width: 21%" >
+						<h:outputLabel  value="Início de Funcionamento" for="dtInicio"/>						
+						<rich:calendar  converter="dateConverter"  value="#{cursoMBean.obj.inicioFuncionamento}" id="dtInicio"
+					                    popup="true" datePattern="dd/MM/yyyy" 
+					                    enableManualInput="true" title="Início de Funcionamento"
+					                    oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" styleClass="form-grid-1" style="padding-left: 2%" rendered="#{cursoMBean.alterar}">
+						<br/>				
+						<b>Nota do Curso:</b> <h:outputText value="  #{cursoMBean.obj.csConceito}" />
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" styleClass="form-grid-1" style="padding-left: 2%" rendered="#{!cursoMBean.alterar}">
+						<h:outputText value="Nota do Curso:"/>
+						<h:selectOneMenu value="#{cursoMBean.obj.csConceito}">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+							<f:selectItems value="#{comboBoxMBean.conceitosCurso}"/>											
+						</h:selectOneMenu>										
+					</h:panelGroup>
+			
+				</div>
+				
+				<div class="form-container">									
+					<div class="form-grid-4">
+						<h:outputLabel for="justificativa" value="Observações"/>
+						<h:inputTextarea id="justificativa" rows="5" maxlength="4000"  
+							value="#{cursoMBean.obj.observacoes}"
+							onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+							onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+							onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+						Quantidade de caracteres digitados:
+						<span id="qtdJustificativa">${empty cursoMBean.obj.observacoes.length() ? '0' : cursoMBean.obj.observacoes.length()}</span>/4000
+					</div>							
+				</div>
+				
+				<br/>
+				<div class="titulo-demonstrativo">
+					<h:outputText value="Documento      " />
+					<span>
+						<h:graphicImage value="/images/ico-help.png" title="O limite para upload do documento é 5Mb."/>
+					</span>	
+				</div>
+				
+				<div class="area-legendas">
+					<span>
+	   					<h:outputText value="Legenda:"/>
+	   				</span>
+	   				<span>
+	   					<h:graphicImage url="/images/adicionar.png"/>: Adicionar
+	   				</span>
+	   				<h:panelGroup rendered="#{cursoMBean.obj.arquivoDocumento != null}">
+						<span>
+							<h:graphicImage value="/images/remover.png"/>: Remover
+						</span>
+	   				</h:panelGroup>
+				</div>
+				
+		        <div class="form-container">
+					<div class="form-grid-2" style="margin-right: 0px;">
+						<t:inputFileUpload size="46" id="anexo" styleClass="upload_file" value="#{cursoMBean.anexo}"/>
+					</div>
+					<div class="form-grid-1">
+						<h:commandLink action="#{cursoMBean.addDocumento}" title="Adicionar Documento"  style="width: 3%;">														
+							<h:graphicImage url="/images/adicionar.png"/>
+						</h:commandLink>
+					</div>
+				</div>	
+				
+				<h:panelGroup rendered="#{cursoMBean.obj.documentosCurso != null}">
+					<br/>
+					<table class="listagem">
+						<thead>
+							<tr>
+								<th>Nome</th>
+								<th>Tipo</th>
+								<th>Tamanho <span style="color: red;"> (Máximo:5Mb) </span> </th>
+								<th></th>
+							</tr>
+						</thead>
+						<c:forEach items="#{cursoMBean.obj.documentosCurso}" var="doc">
+							<tr>
+								<td>
+									<h:outputText value="#{doc.arquivo.nome}"/>
+								</td>
+								
+								<td>
+									<h:outputText value="#{doc.arquivo.contentType}"/>
+								</td>
+								
+								<td>
+									<h:outputText value="#{doc.arquivo.size}"/>
+								</td>
+								
+								<td style="text-align: center; width: 1%;">
+									<h:commandLink title="Remover" onclick="return removerInformacao()">
+										<h:graphicImage value="/images/remover.png"/>
+										<f:ajax render="@form" execute="@form" listener="#{cursoMBean.removerDocumento(doc)}"/>
+									</h:commandLink>
+								</td>
+							</tr>
+						</c:forEach>
+					</table>
+				</h:panelGroup>
+				
+			</h:panelGroup>
+			
+			<h:panelGroup layout="block" rendered="#{not empty cursoMBean.obj.programa.areasConcentracaoPrograma}">
+
+				<br/>
+				<div class="titulo-demonstrativo">
+					Áreas de Concentração do Curso
+				</div>
+				
+				<div class="form-container">
+					<table class="listagem">
+						<thead>
+							<tr>
+								<th></th>																						
+								<th>Nome</th>															
+							</tr>
+						</thead>
+						<tbody>
+							<ui:repeat var="area" value="#{cursoMBean.obj.programa.areasConcentracaoPrograma}">
+								<tr>											
+									<td width="1%"> 
+										<h:selectBooleanCheckbox value="#{area.selecionado}" /> 
+									</td>
+									<td>
+										<h:outputText value="#{area.nome}"/>
+									</td>
+								</tr>
+							</ui:repeat>
+						</tbody>
+					</table>
+				</div>
+				
+			</h:panelGroup>
+			
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+					<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{programaMBean.cancelarCadastrarCurso}" 
+						immediate="true" style="width: 15%;" onclick="return cancelarOperacao();"/>
+					&nbsp;
+					<h:commandButton styleClass="btn" id="cadastrar" style="width: 17% !important;" 
+						value="#{cursoMBean.alterar ? 'Alterar' : 'Cadastrar'}" 
+						action="#{programaMBean.cadastrarCurso}" />
+				</div>
+			</div>
+
+		</ui:define>
+		
+	</ui:composition>
+</html>

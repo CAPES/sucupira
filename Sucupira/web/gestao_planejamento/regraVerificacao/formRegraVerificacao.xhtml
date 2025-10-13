@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Regra de Verificação</li>
+				<li>Cadastro</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="listarRegras" action="#{regraVerificacaoMBean.consultar()}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Regras de Verificação
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados Básicos
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">	
+								<h:outputLabel for="nome" value="Regra"/>
+								<h:inputText id="nome" label="Regra" maxlength="255" value="#{regraVerificacaoMBean.obj.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">	
+								<h:outputLabel for="descricao" value="Descrição"/>
+								<h:inputTextarea id="descricao" label="Descrição" maxlength="4000" value="#{regraVerificacaoMBean.obj.descricao}" rows="6"
+									onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');" 
+									onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');"
+									onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdDescricao">${empty regraVerificacaoMBean.obj.descricao.length() ? '0' : regraVerificacaoMBean.obj.descricao.length()}</span>/4000
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4 obrigatorio">	
+								<h:outputLabel for="tipo" value="Tipo da Regra"/>
+								<h:selectOneMenu id="tipo" value="#{regraVerificacaoMBean.obj.tipoRegra}">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="" />
+									<f:selectItem itemLabel="Aviso" itemValue="#{regraVerificacaoMBean.tipoAviso}" />
+									<f:selectItem itemLabel="Erro" itemValue="#{regraVerificacaoMBean.tipoErro}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<br/>
+						<div class="form-container"  align="center" >
+							<div class="area-legendas"  style="width: 80%;" >
+								<h:outputText escape="false" style="text-align: justify;" 
+									value="#{regraVerificacaoMBean.textoAjudaOperacao}"/>
+									
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4 obrigatorio">	
+								<h:outputLabel for="operacao" value="Operação" style="width: 15%;"/>	
+								<h:inputTextarea id="operacao" value="#{regraVerificacaoMBean.obj.txOperacao}"
+									style="height: 100px;"
+									onkeydown="limitarCampo(this, 20000);contarCaracteres(this, 'qtdOperacao');" 
+									onkeyup="limitarCampo(this, 20000);contarCaracteres(this, 'qtdOperacao');"
+									onblur="limitarCampo(this, 20000);contarCaracteres(this, 'qtdOperacao');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdOperacao">${empty regraVerificacaoMBean.obj.txOperacao.length() ? '0' : regraVerificacaoMBean.obj.txOperacao.length()}</span>/20000
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;"
+									value="Cadastrar" action="#{regraVerificacaoMBean.cadastrar}"
+									rendered="#{!regraVerificacaoMBean.alterar}"/>
+									
+								<h:commandButton styleClass="btn" id="alterar" style="width: 15%;"
+									value="Alterar" action="#{regraVerificacaoMBean.cadastrar}"
+									rendered="#{regraVerificacaoMBean.alterar}"/>
+									
+								<h:commandButton styleClass="btn" id="btnCancelarAlterar" value="Cancelar" action="#{regraVerificacaoMBean.cancelarAlterar()}" 
+								immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{regraVerificacaoMBean.alterar}"/>	
+									
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{regraVerificacaoMBean.cancelar}" 
+								immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{!regraVerificacaoMBean.alterar}"/>	
+									
+							</div>									
+						</div>
+					</div>
+				</div>
+			</h:form>
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:descricao")), function(i, val) {
+						 contarCaracteres(val, 'qtdDescricao');
+					 });
+				});
+			</script>					
+		</ui:define>
+	</ui:composition>
+</html>

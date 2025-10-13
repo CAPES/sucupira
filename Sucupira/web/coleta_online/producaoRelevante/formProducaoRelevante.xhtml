@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Produções Mais Relevantes</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAno" value="#{producaoRelevanteMBean.checkAno}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Ano de Publicação:" 
+									onclick="check('form:checkAno')"/>
+								<h:inputText id="ano" title="Ano de Publicação" value="#{producaoRelevanteMBean.ano}" style="width: 20%;" alt="9999" 
+									onclick="check('form:checkAno')">
+									<f:ajax event="change" execute="@all" render="linhaPesq areaConcentracao"/>
+								</h:inputText>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkTitulo" value="#{producaoRelevanteMBean.checkTitulo}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Título:" onclick="check('form:checkTitulo')"/>
+								<h:inputText id="titulo" value="#{producaoRelevanteMBean.producao.nome}" size="255" maxlength="255"
+									onclick="check('form:checkTitulo')"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAutor" value="#{producaoRelevanteMBean.checkAutor}"/>
+							</div>
+							
+							<div class="form-grid-3">
+								<h:outputLabel value="Autor:" onclick="check('form:checkAutor')"/>
+								<h:inputText id="autor" value="#{producaoRelevanteMBean.nomeAutorProducao}" size="255" maxlength="255"
+									onclick="check('form:checkAutor')"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipo" value="#{producaoRelevanteMBean.checkTipo}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Tipo da Produção:" onclick="check('form:checkTipo')"/>
+								<h:selectOneMenu id="tipo" value="#{producaoRelevanteMBean.producao.tipo.id}"
+									onchange="check('form:checkTipo')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{producaoRelevanteMBean.tiposProducaoConsulta}"/>
+									<f:ajax event="change" execute="@all" render="subtipo"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkSubtipo" value="#{producaoRelevanteMBean.checkSubtipo}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Subtipo da Produção:" onclick="check('form:checkSubtipo')"/>
+								<h:selectOneMenu id="subtipo" value="#{producaoRelevanteMBean.producao.subtipo.id}"
+									onchange="check('form:checkSubtipo')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{producaoRelevanteMBean.subtiposProducaoConsulta}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="trAreaConcentracao" >
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="chkAreaConcentracao" value="#{producaoRelevanteMBean.checkArea}">
+									<f:ajax event="change" execute="@all" render="linhaPesq projPesq"/>
+								</h:selectBooleanCheckbox>
+							</div>								
+							
+							<div class="form-grid-2" style="width:50%;" onclick="check('form:chkAreaConcentracao');" >									
+								<h:outputLabel value="Área de Concentração: "/>						
+								<h:selectOneMenu id="areaConcentracao" value="#{producaoRelevanteMBean.area.id}">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{producaoRelevanteMBean.areasConcentracao}"/>
+									<f:ajax event="change" execute="@all" render="linhaPesq projPesq" listener="#{producaoRelevanteMBean.selecionaAreaConcentracaoBusca}"/>									
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{producaoRelevanteMBean.checkLinha}" id="chkLinhaPesquisa">
+									<f:ajax render="projPesq" execute="@all" event="change"/>
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-2" style="width:50%;" onclick="check('form:chkLinhaPesquisa');">									
+								<h:outputLabel value="Linha de Pesquisa: "/>						
+								<h:selectOneMenu value="#{producaoRelevanteMBean.producao.linhaPesquisa.id}" id="linhaPesq">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{producaoRelevanteMBean.linhasPesquisaCombo}"/>
+									<f:ajax event="change" execute="@all" render="projPesq" listener="#{producaoRelevanteMBean.selecionaLinhaPesquisaConsulta}"/>									
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="trProjetoPesquisa" >
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{producaoRelevanteMBean.checkProjeto}" id="chkProjetoPesquisa"/>
+							</div>
+							<div class="form-grid-2" style="width:50%;" onclick="check('form:chkProjetoPesquisa');" >									
+								<h:outputLabel value="Projeto de Pesquisa: "/>						
+								<h:selectOneMenu value="#{producaoRelevanteMBean.producao.projeto.id}" id="projPesq">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{producaoRelevanteMBean.projetosPesquisaConsulta}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+
+ 						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{producaoRelevanteMBean.consultar}" style="width: 15%;"/>		
+									&nbsp;
+								<h:commandButton styleClass="btn" id="btnCancelar" style="width: 15%;" value="Cancelar" 
+									action="#{producaoRelevanteMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<script type="text/javascript" language="javascript">
+					function moveWindow (){window.location.hash="details";}
+				</script>
+				
+				<c:if test="#{producaoRelevanteMBean.consultaRealizada}">
+					<c:if test="#{!producaoRelevanteMBean.existeMensagensErro and not empty producaoRelevanteMBean.producoes}">
+						<body onload="moveWindow()"/>
+					</c:if>
+				</c:if>
+				
+				<h:panelGroup layout="block" id="listaproducoes">
+					<h:panelGroup layout="block" id="panel_producoes" rendered="#{not empty producaoRelevanteMBean.producoes}">
+						<div class="grid_16 painel azul">
+						<div id = "details"></div>
+							<div class="conteudo-painel">
+								<div class="form-container">
+									<div class="area-legendas">
+										<span>
+											<h:outputText value="#{producaoMBean.descricaoProducaoInconsistente}"/>
+										</span>
+										<br/><br/>
+										<span>
+		        							<h:outputText value="Legenda:"/>
+		        						</span>	
+										<span>
+											<h:graphicImage value="/images/lupa.png"/>: Visualizar
+										</span>
+										<migracaoPrograma:badgeProgramaMigracao programa="#{producaoRelevanteMBean.programaAtual}" />
+										<span>
+											<h:graphicImage value="/images/ico-star.png"/>: Produção Mais Relevante
+										</span>
+									</div>
+									
+									<div class="form-grid-2">
+										&nbsn;
+									</div>
+
+							<!-- Listagem das  Produçõess -->
+							
+									<table class="listagem" >
+										<caption>Produções Intelectuais</caption>
+										<thead>
+											<tr>
+												<th style="text-align: center;" >
+													<h:selectBooleanCheckbox id="checkMarcarTodos" value="#{producaoRelevanteMBean.checkAllProducoes}" disabled="#{not producaoRelevanteMBean.permiteAlterarProducoesRelevantes}">
+														<f:ajax event="change" 
+															listener="#{producaoRelevanteMBean.marcarDesmarcarTodas}" 
+															render="listaproducoes"/>
+													</h:selectBooleanCheckbox>
+												</th>
+												<th>Título</th>
+												<th>Autor Principal</th>
+												<th>Ano da Publicação</th>
+												<th></th>
+											</tr>
+										</thead>
+										<tbody>
+											
+											
+											<ui:repeat var="idTipoProducao" value="#{producaoRelevanteMBean.mapProducoes.keySet().toArray()}">										
+												<ui:repeat var="idSubTipoProducao" value="#{producaoRelevanteMBean.mapProducoes.get(idTipoProducao).keySet().toArray()}">											
+													<ui:repeat var="prodRelevante" value="#{producaoRelevanteMBean.mapProducoes.get(idTipoProducao).get(idSubTipoProducao).toArray()}" varStatus="status" >	
+														
+														<h:panelGroup rendered="#{status.index == 0}">
+															<tr>
+																<td colspan="7">
+																	<b>
+																		<h:outputText value="#{prodRelevante.tipo.nome}"/> - <h:outputText value="#{prodRelevante.subtipo.nome}"/> 
+																	</b>
+																</td>
+															</tr>
+														</h:panelGroup>
+														<tr style="#{prodRelevante.consistente ? '' : 'background-color: #ff6721'}">
+															<td style="text-align: center;">
+																<h:graphicImage value="/images/ico-star.png" rendered="#{prodRelevante.existeIgual}" 
+																	alt="Produção Mais Relevante" title="Produção Mais Relevante"/>
+																<h:selectBooleanCheckbox value="#{prodRelevante.selecionada}"  rendered="#{!prodRelevante.existeIgual}" disabled="#{not producaoRelevanteMBean.permiteAlterarProducoesRelevantes}"/>
+															</td>
+															<td>
+																<h:outputText value="#{prodRelevante.nome}"/>
+																<migracaoPrograma:badgeEntidadeMigracao entidade="#{prodRelevante}" programa="#{producaoRelevanteMBean.programaAtual}" />
+															</td>
+															<td>
+																<h:outputText value="#{prodRelevante.autorPrincipal.nome}"/>
+															</td>
+															<td>
+																<h:outputText value="#{prodRelevante.dataProducao}">
+																	<f:convertDateTime pattern="yyyy"/>
+																</h:outputText>
+															</td>
+															<td style="text-align: center; width: 1%">
+																<h:link outcome="/coleta_online/producaoIntelectual/viewProducao?popup=true&amp;idProducao=#{prodRelevante.id}" rel="_blank" 
+																	onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+																</h:link>
+															</td>
+														</tr>	
+														
+													</ui:repeat>											
+												</ui:repeat>											
+											</ui:repeat>
+											
+											
+										</tbody>
+									</table>
+									
+						        	<sucupira:paginacao valueMBean="#{producaoRelevanteMBean}" reRender=":form:listaproducoes"/>
+						        </div>
+							</div>
+						</div>
+						
+						<h:panelGroup styleClass="form-container" rendered="#{producaoRelevanteMBean.permiteAlterarProducoesRelevantes}">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="bt_inserir" style="width: 23%;"
+									value="Inserir" action="#{producaoRelevanteMBean.inserirProducoes}" />
+							</div>									
+						</h:panelGroup>
+					</h:panelGroup>
+				</h:panelGroup>
+
+				<!-- Produções relavantes -->
+				
+				<h:panelGroup layout="block" id="lista_producoes_relevantes">
+					<h:panelGroup layout="block"  rendered="#{producaoRelevanteMBean.isMapProdRelevantesVazio()}">
+						<div class="form-container">
+							<div class="form-grid-4" align="center" >
+								<h6><i>Não há produções relevantes.</i></h6>
+							</div>
+						</div>
+					</h:panelGroup>
+				
+					<h:panelGroup layout="block" id="panel_producoes_relevantes" rendered="#{!producaoRelevanteMBean.isMapProdRelevantesVazio()}">
+						<div class="grid_16 painel azul">
+							<div class="conteudo-painel">
+								<div class="form-container">
+									<div class="area-legendas">
+										<span>
+		        							<h:outputText value="Legenda:"/>
+		        						</span>	
+										<span>
+											<h:graphicImage value="/images/arrow_up.png"/>: Mover para cima
+										</span>
+										<span>
+											<h:graphicImage value="/images/arrow_down.png"/>: Mover para baixo
+										</span>
+										<span>
+											<h:graphicImage value="/images/lupa.png"/>: Visualizar
+										</span>
+										<migracaoPrograma:badgeProgramaMigracao programa="#{producaoRelevanteMBean.programaAtual}" />
+										<span>
+											<h:graphicImage value="/images/remover.png"/>: Desvincular
+										</span>
+									</div>
+									
+									<div class="form-grid-2">
+										&nbsn;
+									</div>
+									
+									<table class="listagem" >
+										<caption>Produções Intelectuais Relevantes</caption>
+										<thead>
+											<tr>
+												<th>Ordem</th>
+												<th>Título</th>
+												<th>Autor Principal</th>
+												<th>Subtipo da Produção</th>
+												<th>Ano da Publicação</th>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="idTipoProducao" value="#{producaoRelevanteMBean.mapProdRelevantes.keySet().toArray()}">
+												<ui:repeat var="pr" value="#{producaoRelevanteMBean.mapProdRelevantes[idTipoProducao]}" varStatus="status">
+													<h:panelGroup rendered="#{status.index == 0}">
+														<tr>
+															<td colspan="9">
+																<b><h:outputText value="#{pr.producao.tipo.nome}"/></b>
+															</td>
+														</tr>
+													</h:panelGroup>
+													<tr>
+														<td>
+															<h:outputText value="#{pr.nrOrdem}"/>
+														</td>
+														<td>
+															<h:outputText value="#{pr.producao.nome}"/>
+															<migracaoPrograma:badgeEntidadeMigracao entidade="#{pr}" programa="#{producaoRelevanteMBean.programaAtual}" />
+														</td>
+														<td>
+															<h:outputText value="#{pr.producao.autorPrincipal.nome}"/>
+														</td>
+														<td>
+															<h:outputText value="#{pr.producao.subtipo.nome}"/>
+														</td>
+														<td>
+															<h:outputText value="#{pr.producao.dataProducao}">
+																<f:convertDateTime pattern="yyyy"/>
+															</h:outputText>
+														</td>
+														<td style="text-align: center; width: 1%">
+															<h:graphicImage value="/images/arrow_up_off.png" rendered="#{pr.nrOrdem == 1}" title="Mover para cima"/>
+															
+															<h:commandLink rendered="#{pr.nrOrdem > 1}">
+																<h:graphicImage value="/images/arrow_up.png" alt="Mover para cima" title="Mover para cima"/>
+																<f:param name="nrOrdem" value="#{pr.nrOrdem}"/>
+																<f:param name="idTipo" value="#{pr.producao.tipo.id}"/>
+																<f:ajax execute=":form:lista_producoes_relevantes" render=":form:lista_producoes_relevantes" 
+																	listener="#{producaoRelevanteMBean.moverCima}"/>
+															</h:commandLink>
+														</td>
+														<td style="text-align: center; width: 1%">
+															<h:graphicImage value="/images/arrow_down_off.png" rendered="#{pr.nrOrdem == producaoRelevanteMBean.mapProdRelevantes[idTipoProducao].size()}" title="Mover para baixo"/>
+															
+															<h:commandLink rendered="#{pr.nrOrdem != producaoRelevanteMBean.mapProdRelevantes[idTipoProducao].size()}">
+																<h:graphicImage value="/images/arrow_down.png" alt="Mover para baixo" title="Mover para baixo"/>
+																<f:param name="nrOrdem" value="#{pr.nrOrdem}"/>
+																<f:param name="idTipo" value="#{pr.producao.tipo.id}"/>
+																<f:ajax execute=":form:lista_producoes_relevantes" render=":form:lista_producoes_relevantes" 
+																	listener="#{producaoRelevanteMBean.moverBaixo}"/>
+															</h:commandLink>
+														</td>
+														<td style="text-align: center; width: 1%">
+															<h:link outcome="/coleta_online/producaoIntelectual/viewProducao?popup=true&amp;idProducao=#{pr.producao.id}" rel="_blank" 
+																onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+															</h:link>
+														</td>
+														<td style="text-align: center; width: 1%">
+															<h:commandLink onclick="if(!desvincularInformacao()) return false" actionListener="#{producaoRelevanteMBean.remover}">
+																<h:graphicImage value="/images/remover.png" alt="Desvincular" title="Desvincular"/>
+																<f:param name="id_producao_relevante" value="#{pr.id}"/>
+															</h:commandLink>
+														</td>
+													</tr>
+												</ui:repeat>
+											</ui:repeat>
+										</tbody>
+									</table>
+						        </div>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+			</h:form>
+			<script >
+				function desvincularInformacao(){	
+					return confirm('Deseja realmente desvincular esta produ\347\343o?');
+				};
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

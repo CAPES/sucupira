@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+	
+	<composite:interface>
+	  <composite:attribute name="mBean" shortDescription="mBean usado para carregar os dados da tela"/>
+	  <composite:attribute name="mostrarHistorico" default="true" shortDescription="se deve mostrar o histórico"/>
+	  <composite:attribute name="portalPublico" default="false" shortDescription="Diz se é Portal Público para implementar o novo layout"/>
+	</composite:interface>
+	
+	<composite:implementation>
+	  <c:if test="#{cc.attrs.portalPublico}">
+		  <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+   		      <h1>Dados Enviados do Coleta</h1>
+   		      <div class="conteudo">
+   		        <fieldset>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Instituição de Ensino:</label>
+   		            </div>
+   		            <div class="col-md-10">
+   		              <h:outputText value="#{cc.attrs.mBean.objView.addProgramaIesPrincipal.nomeIes}"/>
+   		            </div>
+   		          </div>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Programa:</label>
+   		            </div>
+   		            <div class="col-md-10">
+   		              <h:outputText value="#{cc.attrs.mBean.objView.nomeCodigoPrograma}"/>
+   		            </div>
+   		          </div>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Coordenador(a):</label>
+   		            </div>
+   		            <div class="col-md-10">
+   		              <h:outputText value="#{cc.attrs.mBean.objView.addProgramaIesPrincipal.nomeCoordenador}"/>
+   		            </div>
+   		          </div>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Calendário:</label>
+   		            </div>
+   		            <div class="col-md-10">
+   		              <h:outputText value="#{cc.attrs.mBean.objView.calendario.denominacao}"/>
+   		            </div>
+   		          </div>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Ano base:</label>
+   		            </div>
+   		            <div class="col-md-10">
+   		              <h:outputText value="#{cc.attrs.mBean.objView.calendario.anoBase}"/>
+   		            </div>
+   		          </div>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Data do Envio:</label>
+   		            </div>
+   		            <div class="col-md-10">
+   		              <h:outputText value="#{cc.attrs.mBean.objView.dataFoto}">
+						<f:convertDateTime pattern="dd/MM/yyyy"/>
+					  </h:outputText>
+   		            </div>
+   		          </div>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Situação:</label>
+   		            </div>
+   		            <div class="col-md-10">
+   		              <h:outputText value="#{cc.attrs.mBean.objView.situacaoAtual.nomeSituacao}"/>
+   		            </div>
+   		          </div>
+   		        </fieldset>
+   		      </div>
+   		      <h:panelGroup rendered="#{cc.attrs.mostrarHistorico}">
+   		        <rich:collapsiblePanel header="Histórico" switchType="client">
+   		          <div class="col-xs-12 table-responsive">
+			        <div class="resultados">
+			          <table class="table table-striped table-bordered">
+			            <caption/>
+			            <thead>
+			              <tr>
+			                <td>Usuário</td>
+			                <td>Data - Hora</td>
+			                <td>Situação</td>
+			              </tr>
+			            </thead>
+			            <ui:repeat var="h" value="#{cc.attrs.mBean.objView.situacoes}">
+			              <tr>
+			                <td><h:outputText value="#{h.descricaoUsuario}"/></td>
+			                <td><h:outputText value="#{b.descricaoCategoria}"/></td>
+			                <td>
+			                  <h:outputText value="#{h.dataSituacao}">
+								<f:convertDateTime pattern="dd/MM/yyyy - HH:mm"/>
+							  </h:outputText>
+			                </td>
+			              </tr>
+			              <tr>
+			                <td colspan="3">
+							  <b><h:outputText value="Observação:"/> </b>
+							  <h:outputText value="#{h.observacao}"/>
+							</td>
+			              </tr>
+			            </ui:repeat>
+			          </table>
+			        </div>
+			      </div>
+   		        </rich:collapsiblePanel>
+   		      </h:panelGroup>
+   		    </div>
+   		  </div>
+   		</div>
+   	</c:if>
+   	  
+	  <c:if test="#{!cc.attrs.portalPublico}">
+		  <div class="titulo">
+				Dados Enviados do Coleta
+			</div>
+		
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Instituição de Ensino:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{cc.attrs.mBean.objView.addProgramaIesPrincipal.nomeIes}"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Programa:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{cc.attrs.mBean.objView.nomeCodigoPrograma}"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Coordenador(a):"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{cc.attrs.mBean.objView.addProgramaIesPrincipal.nomeCoordenador}"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Calendário:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{cc.attrs.mBean.objView.calendario.denominacao}"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Ano base:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{cc.attrs.mBean.objView.calendario.anoBase}"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Data do Envio:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{cc.attrs.mBean.objView.dataFoto}">
+						<f:convertDateTime pattern="dd/MM/yyyy"/>
+					</h:outputText>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Situação:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{cc.attrs.mBean.objView.situacaoAtual.nomeSituacao}"/>
+				</div>
+			</div>
+			
+			<h:panelGroup layout="block" rendered="#{cc.attrs.mostrarHistorico}" >
+			
+				<br/>				
+				<rich:collapsiblePanel header="Histórico" switchType="client">
+					<div class="form-container">
+						<div class="form-grid-4">
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>Usuário</th>
+										<th>Data - Hora</th>
+										<th>Situação</th>
+									</tr>
+								</thead>
+								<ui:repeat var="h" value="#{cc.attrs.mBean.objView.situacoes}">
+									<tr>
+										<td>
+											<h:outputText value="#{h.descricaoUsuario}"/>
+										</td>
+										<td>
+											<h:outputText value="#{h.dataSituacao}">
+												<f:convertDateTime pattern="dd/MM/yyyy - HH:mm"/>
+											</h:outputText>
+										</td>
+										<td>
+											<h:outputText value="#{h.nomeSituacao}"/>
+										</td>
+									</tr>
+									<tr>
+										<td colspan="3">
+											<b><h:outputText value="Observação:"/> </b>
+											<h:outputText value="#{h.observacao}"/>
+										</td>
+									</tr>
+								</ui:repeat>
+							</table>
+						</div>
+					</div>
+				</rich:collapsiblePanel>
+			</h:panelGroup>
+	  </c:if>
+	  
+	</composite:implementation>
+</html>

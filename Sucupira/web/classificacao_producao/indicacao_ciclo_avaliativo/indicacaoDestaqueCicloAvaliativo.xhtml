@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Produções do ciclo avaliativo de destaque</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">	
+				<div id="conteudo">
+					
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">	
+							<div class="form-container">
+								<c:forEach var="aba" items="#{indicacaoProducaoCicloAvaliativoMBean.mapaAbas}">
+									<h:commandLink action="#{indicacaoProducaoCicloAvaliativoMBean.mudarAba(aba.key)}">
+										<f:param name="evento" value="#{aba.key}"/>
+										<h:panelGroup styleClass="#{aba.value.habilitada ? 'titulo_azul' : 'titulo_cinza'}" style="width:#{97/indicacaoProducaoCicloAvaliativoMBean.mapaAbas.size()}%;">
+											#{aba.value.titulo}
+										</h:panelGroup>
+									</h:commandLink>
+								</c:forEach>
+							
+							</div>
+						
+							<ui:insert name="formContent"/>
+						</div>
+					</div>
+				
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

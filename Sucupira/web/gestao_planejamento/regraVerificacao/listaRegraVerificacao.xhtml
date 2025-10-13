@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Regra de Verificação</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="cadastrarRegra" action="#{regraVerificacaoMBean.preCadastrar}">
+							<h:graphicImage value="/images/adicionar.png" alt="Cadastrar Regra de Verificação" title="Cadastrar Regra de Verificação"/>  Cadastrar Regra de Verificação
+						</h:commandLink>
+					</div>
+				</div>
+				
+	        	<div class="grid_16 painel azul">
+	        		<div class="conteudo-painel">
+	        		
+	        			<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkRegra" value="#{regraVerificacaoMBean.checkRegra}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Regra:" onclick="check('form:checkRegra')"/>
+								<h:inputText maxlength="254" id="regra" label="Regra" onclick="check('form:checkRegra')"
+									value="#{regraVerificacaoMBean.nomeRegra}"/>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipo" value="#{regraVerificacaoMBean.checkTipo}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Tipo:" onclick="check('form:checkTipo')"/>
+								<h:selectOneMenu id="tipo" onchange="check('form:checkTipo')"
+									value="#{regraVerificacaoMBean.tipoRegra}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="N"/>
+									<f:selectItems value="#{regraVerificacaoMBean.comboTipoRegra}"/>
+								</h:selectOneMenu>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkSituacao" value="#{regraVerificacaoMBean.checkSituacao}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Situação:" onclick="check('form:checkSituacao')"/>
+								<h:selectOneMenu id="situacao" onchange="check('form:checkSituacao')"
+									value="#{regraVerificacaoMBean.situacaoRegra}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="-1"/>
+									<f:selectItems value="#{regraVerificacaoMBean.comboSituacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{regraVerificacaoMBean.consultar}" style="width: 15%;"/>																			
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{regraVerificacaoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+		        		
+						<h:panelGroup layout="block" rendered="#{not empty regraVerificacaoMBean.regras}">
+							<br/>
+		        			<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/ico-ativo.png"/>: Ativo
+								</span>
+								<span>
+									<h:graphicImage value="/images/ico-inativo.png"/>: Inativo
+								</span>
+							</div>
+							
+							<br/>
+							
+							<div class="titulo listagem">
+								Regras de Verificação
+							</div>
+							
+							<div class="form-container">
+			        			<rich:dataTable style="width: 100%;" styleClass="listagem tablesorter"
+			        				value="#{regraVerificacaoMBean.model}" var="r">
+			        													
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Regra"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{r.nome}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Tipo"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{r.descricaoTipoRegra}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Situação"/>
+											</div>
+										</f:facet>
+										<h:outputText value="Ativo" rendered="#{r.inAtivo}"/>
+										<h:outputText value="Inativo" rendered="#{!r.inAtivo}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:link outcome="/gestao_planejamento/regraVerificacao/viewRegraVerificacao?popup=true&amp;idRegraVerificacao=#{r.id}" rel="_blank" 
+											onclick="window.open(this.href, this.target, 'width=1024,height=500,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:link>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:commandLink action="#{regraVerificacaoMBean.preAlterar()}" >
+											<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+										</h:commandLink>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:commandLink action="#{regraVerificacaoMBean.ativarDesativar()}"
+											rendered="#{!r.inAtivo}" onclick="if(!ativarInformacao()) return false">
+											<h:graphicImage value="/images/ico-inativo.png" alt="Ativar" title="Ativar"/>
+										</h:commandLink>
+										
+										<h:commandLink action="#{regraVerificacaoMBean.ativarDesativar()}" rendered="#{r.inAtivo}"
+											onclick="if(!desativar()) return false" >
+											<h:graphicImage value="/images/ico-ativo.png" alt="Desativar" title="Desativar"/>
+										</h:commandLink>
+									</rich:column>
+					        	</rich:dataTable>
+					        	
+					        	<sucupira:paginacao  valueMBean="#{regraVerificacaoMBean}" reRender="form" />
+					        </div>
+				        </h:panelGroup>
+	        		</div>
+	        	</div>
+			</h:form>
+			<script >
+				function desativar(){	
+					return confirm('Deseja realmente desativar esta informa\347\343o? Todos os programas associados n\343o ter\343o mais acesso a coleta de dados.');
+				};
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

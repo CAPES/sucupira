@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+<ui:composition template="/layout/public/base_proposta.xhtml">
+	<ui:define name="pagina_atual">
+		<li>Documentos</li>
+	</ui:define>
+
+	<ui:define name="conteudo_proposta">
+	
+		<h:panelGroup id="credenciamentoIesEad">
+			<h:panelGroup rendered="#{propostaDocumentoMBean.proposta.ensinoDistancia or propostaDocumentoMBean.existeCredenciamentoIesEad}">
+			  <div class="row">
+				<div class="col-md-12">
+					<div class="form-group required">
+						<label class="control-label"><h:outputLabel value="Credenciamento institucional para oferta de cursos EAD:"/></label>
+						<div class="input-group padrao">
+					
+							<h:panelGroup rendered="#{!propostaDocumentoMBean.existeCredenciamentoIesEad}">
+							
+								<t:inputFileUpload id="arquivoEad" styleClass="upload_file" value="#{propostaDocumentoMBean.anexoCredenciamentoIesEad}"/>
+								<h:commandLink id="anexarEad" action="#{propostaDocumentoMBean.anexarCredenciamentoIesEad}" style="margin-left:5px;">
+									<span class="glyphicon glyphicon-upload" style="font-size: 20px;" title="Anexar"/>
+								</h:commandLink>
+								
+							</h:panelGroup>
+						
+							<h:panelGroup rendered="#{propostaDocumentoMBean.existeCredenciamentoIesEad}">
+								<em><h:outputText value="Arquivo: #{propostaDocumentoMBean.credenciamentoIesEad.nome} " escape="false"/></em>
+								
+								<h:commandLink id="downloadEad" title="Download" action="#{arquivoMBean.recuperaArquivo(propostaDocumentoMBean.credenciamentoIesEad.id)}" >
+									<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+								</h:commandLink>
+								
+								<h:commandLink id="removerEad" title="Remover" onclick="if(!removerInformacao()) return false">
+									<span class="icone glyphicon glyphicon-remove" title="Remover" style="margin-left: 5px;margin-right: 5px;"/>
+									<f:ajax listener="#{propostaDocumentoMBean.removerCredenciamentoIesEad}" render="credenciamentoIesEad"/>
+								</h:commandLink>
+							</h:panelGroup>
+						</div>
+					</div>
+				</div>
+			  </div>
+			</h:panelGroup>
+		</h:panelGroup>
+	
+		<h:panelGroup id="regimentoIes">
+		  <div class="row">
+			<div class="col-md-12">
+				<div class="form-group required">
+					<label class="control-label"><h:outputLabel value="Regimento da instituição de ensino:"/></label>
+					<div class="input-group padrao">
+				
+						<h:panelGroup rendered="#{!propostaDocumentoMBean.existeRegimentoIes}">
+						
+							<t:inputFileUpload id="arquivoRegimentoIes" styleClass="upload_file" value="#{propostaDocumentoMBean.anexoRegimentoIes}"/>
+							<h:commandLink id="anexarRegimentoIes" action="#{propostaDocumentoMBean.anexarRegimentoIes}" style="margin-left:5px;">
+								<span class="glyphicon glyphicon-upload" style="font-size: 20px;" title="Anexar"/>
+							</h:commandLink>
+							
+						</h:panelGroup>
+					
+						<h:panelGroup rendered="#{propostaDocumentoMBean.existeRegimentoIes}">
+							<em><h:outputText value="Arquivo: #{propostaDocumentoMBean.regimentoIes.nome} " escape="false"/></em>
+							
+							<h:commandLink id="downloadRegimentoIes" title="Download" action="#{arquivoMBean.recuperaArquivo(propostaDocumentoMBean.regimentoIes.id)}" >
+								<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+							</h:commandLink>
+							
+							<h:commandLink id="removerRegimentoIes" title="Remover" onclick="if(!removerInformacao()) return false">
+								<span class="icone glyphicon glyphicon-remove" title="Remover" style="margin-left: 5px;margin-right: 5px;"/>
+								<f:ajax listener="#{propostaDocumentoMBean.removerRegimentoIes}" render="regimentoIes"/>
+							</h:commandLink>
+						</h:panelGroup>
+					</div>
+				</div>
+			</div>
+		  </div>
+		</h:panelGroup>
+		
+		<h:panelGroup id="regimentoCurso">
+		  <div class="row">
+			<div class="col-md-12">
+				<div class="form-group required">
+					<label class="control-label"><h:outputLabel value="Regimento/Regulamento do curso:"/></label>
+					<div class="input-group padrao">
+					
+						<h:panelGroup rendered="#{!propostaDocumentoMBean.existeRegimentoCurso}">
+							<t:inputFileUpload id="arquivoRegimentoCurso" styleClass="upload_file" value="#{propostaDocumentoMBean.anexoRegimentoCurso}"/>
+							
+							<h:commandLink id="anexarRegimentoCurso" action="#{propostaDocumentoMBean.anexarRegimentoCurso}" style="margin-left:5px;">
+								<span class="glyphicon glyphicon-upload" style="font-size: 20px;" title="Anexar"/>
+							</h:commandLink>
+						</h:panelGroup>
+					
+						<h:panelGroup rendered="#{propostaDocumentoMBean.existeRegimentoCurso}">
+							<em><h:outputText value="Arquivo: #{propostaDocumentoMBean.regimentoCurso.nome} " escape="false"/></em>
+							
+							<h:commandLink id="downloadRegimentoCurso" title="Download" action="#{arquivoMBean.recuperaArquivo(propostaDocumentoMBean.regimentoCurso.id)}" >
+								<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+							</h:commandLink>
+							
+							<h:commandLink id="removerRegimentoCurso" title="Remover" onclick="if(!removerInformacao()) return false">
+								<span class="icone glyphicon glyphicon-remove" title="Remover" style="margin-left: 5px;margin-right: 5px;"/>
+								<f:ajax listener="#{propostaDocumentoMBean.removerRegimentoCurso}" render="regimentoCurso"/>
+							</h:commandLink>
+						</h:panelGroup>
+					</div>
+				</div>
+			</div>
+		  </div>
+		</h:panelGroup>
+		
+		<h:panelGroup id="planoDesenvInstituicional">
+		  <div class="row">
+			<div class="col-md-12">
+				<div class="form-group required">
+					<label class="control-label"><h:outputLabel value="Plano de Desenvolvimento Institucional:"/></label>
+					<div class="input-group padrao">
+				
+						<h:panelGroup rendered="#{!propostaDocumentoMBean.existePlanoDesenvolvimentoInstitucional}">
+						
+							<t:inputFileUpload id="arquivo" styleClass="upload_file" value="#{propostaDocumentoMBean.anexoPlanoDesenvolvimentoInstitucional}"/>
+							<h:commandLink id="anexarPlanoDesenvolvimentoInstitucional" action="#{propostaDocumentoMBean.anexarPlanoDesenvolvimentoInstitucional}" style="margin-left:5px;">
+								<span class="glyphicon glyphicon-upload" style="font-size: 20px;" title="Anexar"/>
+							</h:commandLink>
+							
+						</h:panelGroup>
+					
+						<h:panelGroup rendered="#{propostaDocumentoMBean.existePlanoDesenvolvimentoInstitucional}">
+							<em><h:outputText value="Arquivo: #{propostaDocumentoMBean.planoDesenvolvimentoInstitucional.nome} " escape="false"/></em>
+							
+							<h:commandLink id="downloadPlanoDesenvolvimentoInstitucional" title="Download" 
+												action="#{arquivoMBean.recuperaArquivo(propostaDocumentoMBean.planoDesenvolvimentoInstitucional.id)}" >
+								<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+							</h:commandLink>
+							
+							<h:commandLink id="removerPlanoDesenvolvimentoInstitucional" title="Remover" onclick="if(!removerInformacao()) return false">
+								<span class="icone glyphicon glyphicon-remove" title="Remover" style="margin-left: 5px;margin-right: 5px;"/>
+								<f:ajax listener="#{propostaDocumentoMBean.removerPlanoDesenvolvimentoInstitucional}" render="planoDesenvInstituicional"/>
+							</h:commandLink>
+						</h:panelGroup>
+					</div>
+				</div>
+			</div>
+		  </div>
+		</h:panelGroup>
+		
+<!-- 		<h:panelGroup id="autorizacao"> -->
+<!-- 			<div class="row"> -->
+<!-- 				<div class="col-md-12"> -->
+<!-- 					<div class="form-group required"> -->
+<!-- 						<label class="control-label"><h:outputLabel value="Autorização da Pró-Reitoria para a criação do curso:"/></label> -->
+<!-- 						<div class="input-group padrao"> -->
+					
+<!-- 							<h:panelGroup rendered="#{!propostaDocumentoMBean.existeAutorizacao}"> -->
+							
+<!-- 								<t:inputFileUpload styleClass="upload_file" value="#{propostaDocumentoMBean.anexoAutorizacao}"/> -->
+<!-- 								<h:commandLink action="#{propostaDocumentoMBean.anexarAutorizacao}" style="margin-left:5px;"> -->
+<!-- 									<span class="glyphicon glyphicon-upload" style="font-size: 20px;" title="Anexar"/> -->
+<!-- 								</h:commandLink> -->
+<!-- 							</h:panelGroup> -->
+							
+<!-- 							<h:panelGroup rendered="#{propostaDocumentoMBean.existeAutorizacao}"> -->
+<!-- 								<em><h:outputText value="Arquivo: #{propostaDocumentoMBean.autorizacao.nome} " escape="false"/></em> -->
+								
+<!-- 								<h:commandLink title="Download" action="#{arquivoMBean.recuperaArquivo(propostaDocumentoMBean.autorizacao.id)}" > -->
+<!-- 									<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/> -->
+<!-- 								</h:commandLink> -->
+								
+<!-- 								<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false"> -->
+<!-- 									<span class="icone glyphicon glyphicon-remove" title="Remover" style="margin-left: 5px;margin-right: 5px;"/> -->
+<!-- 									<f:ajax listener="#{propostaDocumentoMBean.removerAutorizacao}" render="autorizacao"/> -->
+<!-- 								</h:commandLink> -->
+								
+<!-- 							</h:panelGroup> -->
+<!-- 						</div> -->
+<!-- 					</div> -->
+<!-- 				</div> -->
+<!-- 			</div> -->
+<!-- 		</h:panelGroup> -->
+		
+		<h:panelGroup id="autorizacaoIesParcipantes">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="form-group #{propostaDocumentoMBean.associacao ? 'required' : ''}" >
+						<label class="control-label"><h:outputLabel value="Autorização de todas as instituições participantes:"/></label>
+						<div class="input-group padrao">
+							<h:panelGroup rendered="#{!propostaDocumentoMBean.existeAutorizacaoIesParcipantes}">
+								
+								<t:inputFileUpload id="arquivoAutorizacaoIes" styleClass="upload_file" value="#{propostaDocumentoMBean.anexoAutorizacaoIesParcipantes}"/>
+								<h:commandLink id="anexarAutorizacaoIes" action="#{propostaDocumentoMBean.anexarAutorizacaoIesParcipantes}" style="margin-left:5px;">
+									<span class="glyphicon glyphicon-upload" style="font-size: 20px;" title="Anexar"/>
+								</h:commandLink>
+								
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{propostaDocumentoMBean.existeAutorizacaoIesParcipantes}">
+				
+								<em><h:outputText value="Arquivo: #{propostaDocumentoMBean.autorizacaoIesParcipantes.nome} " escape="false"/></em>
+								
+								<h:commandLink id="downloadAutorizacaoIes" title="Download" action="#{arquivoMBean.recuperaArquivo(propostaDocumentoMBean.autorizacaoIesParcipantes.id)}" >
+									<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+								</h:commandLink>
+			
+								<h:commandLink id="removerAutorizacaoIes" title="Remover" onclick="if(!removerInformacao()) return false">
+									<span class="icone glyphicon glyphicon-remove" title="Remover" style="margin-left: 5px;margin-right: 5px;"/>
+									<f:ajax listener="#{propostaDocumentoMBean.removerAutorizacaoIesParcipantes}" render="autorizacaoIesParcipantes"/>
+								</h:commandLink>
+							</h:panelGroup>
+						</div>
+					</div>
+				</div>
+			</div>
+		</h:panelGroup>
+		
+		<div class="row">
+			<div class="col-md-12">
+				<div class="form-group" >
+					<label class="control-label"><h:outputLabel value="Outros documentos:"/></label>
+					<div class="input-group padrao">
+						<t:inputFileUpload id="arquivoOutrosDocumentos" styleClass="upload_file" value="#{propostaDocumentoMBean.anexoDocumento}"/>
+						<h:commandLink id="anexarOutrosDocumentos" action="#{propostaDocumentoMBean.anexarDocumento}" style="margin-left:5px;">
+							<span class="glyphicon glyphicon-upload" style="font-size: 20px;" title="Anexar"/>
+						</h:commandLink>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<h:panelGroup id="documentos">
+			<h:panelGroup rendered="#{propostaDocumentoMBean.existeDocumentos}">
+				<div class="row">
+					<div class="col-md-12 table-responsive">
+					  <div class="conteudo-container">
+								<h1>Outros Documentos Adicionados</h1>
+						<div class="resultados">
+						  <table class="table table-striped table-bordered table-condensed">
+						  	<thead>
+								<tr>
+									<th>Nome</th>
+									<th colspan="2"></th>
+								</tr>
+							</thead>
+							<tbody>
+								<c:forEach var="d" items="#{propostaDocumentoMBean.documentos}">
+									<tr>
+										<td>
+											<h:outputText value="#{d.nome}" escape="false"/>
+										</td>
+										
+										<td style="text-align: center; width: 1%;">
+											<h:commandLink title="Download" action="#{arquivoMBean.recuperaArquivo(d.id)}" >
+												<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+											</h:commandLink>
+										</td>
+										
+										<td style="text-align: center; width: 1%;">
+											<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+												<span class="icone glyphicon glyphicon-remove" title="Remover" style="margin-left: 5px;margin-right: 5px;"/>
+												<f:ajax render="documentos" listener="#{propostaDocumentoMBean.removerDocumento(d)}"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</c:forEach>
+							</tbody>
+						  </table>
+						</div>
+					  </div>
+					</div>
+				</div>
+			</h:panelGroup>
+		</h:panelGroup>
+		
+		<br/>
+		
+		<div class="row">
+			<div class="col-md-12 controles text-center">
+            	<div class="btn-group">
+					<h:commandButton id="btnVoltar" styleClass="btn btn-primary" value="&lt;&lt; Voltar" action="#{propostaDocumentoMBean.voltar}" 
+						rendered="#{!propostaDocumentoMBean.propostaEmDiligenciaTecnica}"/>
+					
+					<h:commandButton id="btnCancelar" styleClass="btn btn-default" value="Cancelar" action="#{solicitacaoPropostaProgramaMBean.minhasPropostas}"
+						onclick="if(!cancelarOperacao()) return false"/>
+						
+					<h:commandButton id="btnAvancar" styleClass="btn btn-primary" value="Avançar >>" action="#{propostaDocumentoMBean.proximo}" 
+						rendered="#{!propostaDocumentoMBean.propostaEmDiligenciaTecnica}"/>
+					
+					<h:commandButton id="Enviar" styleClass="btn btn-primary" value="Enviar" action="#{finalizacaoPropostaMBean.enviarDiligencia(propostaDocumentoMBean.proposta)}" 
+						rendered="#{propostaDocumentoMBean.propostaEmDiligenciaTecnica}"/>
+				</div>
+			</div>
+		</div>
+	</ui:define>
+</ui:composition>
+
+</html>

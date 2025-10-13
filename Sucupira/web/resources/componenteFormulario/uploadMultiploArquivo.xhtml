@@ -1,0 +1,78 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:t="http://myfaces.apache.org/tomahawk">
+
+<composite:interface>
+	
+	<composite:attribute name="idCampo" required="true" shortDescription="Identificador do campo"/>
+	<composite:attribute name="labelCampo" required="true" shortDescription="Label exibido no campo"/>
+	<composite:attribute name="disabledCampo" default="false" shortDescription="Indica se o campo será desabilitado."/>
+	
+	<composite:attribute name="obrigatorio" default="true" shortDescription="Indica se o campo será obrigatório."/>
+	<composite:attribute name="textoAjuda" shortDescription="Texto de ajuda exibido ao lado do campo de anexo."/>
+	<composite:attribute name="renderTextoAjuda" default="false"/>
+	
+	<composite:attribute name="mBeanAnexo" required="true" shortDescription="Managed Bean responsavel por manter e gerenciar os anexos." 
+		type="br.gov.capes.arq.jsf.componente.interfaces.ComponenteFileUploadListener"/>
+	
+</composite:interface>
+<composite:implementation>
+	<div class="form-container">
+		<div class="form-grid-2 #{cc.attrs.obrigatorio ? 'obrigatorio' : ''}">
+			<h:outputLabel for="#{cc.attrs.idCampo}" value="#{cc.attrs.labelCampo}" style="float: left;"/>																				
+			<t:inputFileUpload styleClass="upload_file" value="#{cc.attrs.mBeanAnexo.uploadedFile}" id="#{cc.attrs.idCampo}" disabled="#{cc.attrs.disabledCampo}"/>
+		</div>
+		<div class="form-grid-1" style="width: 3%;">
+			<br/>
+			<h:commandLink id="btAdicionar" action="#{cc.attrs.mBeanAnexo.adicionaAnexo}" title="Adicionar">
+				<h:graphicImage value="/images/adicionar.png"/>
+			</h:commandLink>
+		</div>
+		
+		<h:panelGroup rendered="#{cc.attrs.renderTextoAjuda}">
+			<div class="form-grid-1"  style="width: 3%;">
+				<br/>
+				<h:graphicImage value="/images/ico-help.png" title="#{cc.attrs.textoAjuda}"/>
+			</div>
+		</h:panelGroup>
+	</div>
+	<h:panelGroup id="listaArquivos">
+		<h:panelGroup rendered="#{not empty cc.attrs.mBeanAnexo.anexos}">
+			<div class="form-container">
+				
+				<div class="form-grid-4">
+					<center>
+						<h:dataTable styleClass="listagem" style="width: 50%;" value="#{cc.attrs.mBeanAnexo.anexos}" var="entidadeArquivo" >
+							<f:facet name="caption">
+								<h:outputText value="Anexos" />
+							</f:facet>
+							
+							<h:column>
+								<f:facet name="header">
+									<h:outputText value="Nome" />
+								</f:facet>
+								<h:outputText value="#{entidadeArquivo.arquivo.nome}" />
+							</h:column>
+							
+							<h:column>
+								<center>
+									<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false" 
+										action="#{cc.attrs.mBeanAnexo.removeAnexo(entidadeArquivo)}">
+										<h:graphicImage value="/images/remover.png" width="13px"/>
+									</h:commandLink>
+								</center>
+							</h:column>
+						</h:dataTable>
+					</center>
+				</div>
+				
+			</div>
+		</h:panelGroup>
+	</h:panelGroup>
+</composite:implementation>
+</html>

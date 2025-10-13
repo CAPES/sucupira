@@ -1,0 +1,6 @@
+package br.gov.capes.scpb.webservice;
+
+public enum MotivoEnum {
+	TRANSFERIDO_IES, ABANDONADO, DESLIGADO, TITULADO, TRANSFERIDO_PPG, TRANSFERIDO_MODALIDADE, MUDANCA_NIVEL
+
+}

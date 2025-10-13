@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Acesso Coordenador de Área</li>
+				<li>Qualis Periódico</li>
+				<li>Liberar Acessos Geral</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputText value="Evento de Classificação:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{acessoVeiculoPublicacaoMBean.nomeEvento}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputText value="Área de Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{acessoVeiculoPublicacaoMBean.nomeArea}"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+					
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkIssn" value="#{acessoVeiculoPublicacaoMBean.checkIssn}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel for="issn" value="ISSN" onclick="check('form:checkIssn')"/>
+								<sucupira:inputIssn id="issn" onclick="check('form:checkIssn')" value="#{acessoVeiculoPublicacaoMBean.issn}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkTitulo" value="#{acessoVeiculoPublicacaoMBean.checkTitulo}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel for="titulo" value="Título" onclick="check('form:checkTitulo')"/>	
+								<h:inputText id="titulo" onclick="check('form:checkTitulo')" value="#{acessoVeiculoPublicacaoMBean.titulo}" maxlength="255"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkProducao" value="#{acessoVeiculoPublicacaoMBean.checkProducao}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkProducao')">
+								<h:outputLabel for="producao" value="Tipo de Produção"/>
+								<h:selectOneMenu id="producao" label="areaAvaliacao" value="#{acessoVeiculoPublicacaoMBean.subtipoProducao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{tipoProducaoQualisMBean.subtiposProducao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultarAreas" style="width: 15%;"
+									value="Consultar" action="#{acessoVeiculoPublicacaoMBean.consultarPeriodicos}"/>
+										
+								<h:commandButton styleClass="btn" id="btnCancelarAreas" value="Cancelar" style="width: 15%;" immediate="true"
+									action="#{acessoVeiculoPublicacaoMBean.cancelarPeriodicos}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>									
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" styleClass="grid_16 painel azul" rendered="#{not empty acessoVeiculoPublicacaoMBean.periodicos}">
+					<div class="area-legendas destaque">
+						<h:commandLink value="Clique aqui para marcar todos os periódicos" rendered="#{!acessoVeiculoPublicacaoMBean.marcarTodos}"
+							action="#{acessoVeiculoPublicacaoMBean.selecionarTodosVeiculos}"/>
+						<h:commandLink value="Clique aqui para desmarcar todos os periódicos" rendered="#{acessoVeiculoPublicacaoMBean.marcarTodos}"
+							action="#{acessoVeiculoPublicacaoMBean.selecionarTodosVeiculos}"/>
+					</div>
+					
+					<div class="conteudo-painel">
+					
+						<h:panelGroup layout="block" id="formConsulta"> 
+							<table class="listagem tablesorter" >
+								<caption>Periódicos</caption>
+								<thead>
+									<tr>
+										<th style="width: 1%;" class="noSorter">
+											<h:selectBooleanCheckbox value="#{acessoVeiculoPublicacaoMBean.marcarTodosPagina}" 
+												checked="#{acessoVeiculoPublicacaoMBean.marcarTodosPagina}" 
+												valueChangeListener="#{acessoVeiculoPublicacaoMBean.marcarTodosVeiculosPagina}">
+												<f:ajax event="change" execute="@this" render="formConsulta"/>
+											</h:selectBooleanCheckbox>
+										</th>
+										<th style="width: 7%;">ISSN</th>
+										<th>Título</th>
+										<th style="width: 15%;">Tipo de Produção</th>
+									</tr>
+								</thead>
+								<tbody>
+									<c:forEach var="p" items="#{acessoVeiculoPublicacaoMBean.periodicos}">
+										<tr>
+											<td>
+												<h:selectBooleanCheckbox value="#{acessoVeiculoPublicacaoMBean.checkedPeriodicos[p]}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.identificador.codigo}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.titulo}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.subtipoProducao.nome}"/>
+											</td>
+										</tr>
+									</c:forEach>
+								</tbody>
+							</table>
+							
+							<sucupira:paginacao  valueMBean="#{acessoVeiculoPublicacaoMBean}" reRender="formConsulta" />
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="concluir" style="width: 15%;"
+									value="Concluir" action="#{acessoVeiculoPublicacaoMBean.concluirPeriodicos}"/>
+							</div>									
+						</div>
+			        </div>
+				</h:panelGroup>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

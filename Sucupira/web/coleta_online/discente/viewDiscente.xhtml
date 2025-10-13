@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="#{viewDiscenteMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<div class="conteudo-painel">
+				#{viewDiscenteMBean.visualizar()}
+				
+				<div class="titulo">
+					Identificação
+				</div>
+				
+				<h:panelGroup rendered="#{viewDiscenteMBean.objView.programa.selecionado}">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Instituição de Ensino:" /> </b>
+						</div>								
+						<div class="form-grid-3">	
+							<h:outputText value="#{viewDiscenteMBean.objView.associacaoIesDiscenteAtual.instituicaoEnsino.nomeSigla}" />
+						</div>	
+					</div>
+				</h:panelGroup>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="Programa:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{viewDiscenteMBean.objView.programa.descricao}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="Tipo de Documento:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{viewDiscenteMBean.objView.pessoa.CPFouPassaporte.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="Número do Documento:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{viewDiscenteMBean.objView.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="Nome:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{viewDiscenteMBean.objView.nome}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="Data de Nascimento:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{viewDiscenteMBean.objView.pessoa.dtNascimento}">
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="Sexo:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{viewDiscenteMBean.objView.pessoa.descricaoTpGenero}"/>
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="Raça/Cor:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{viewDiscenteMBean.objView.pessoa.racaCor.nome}" rendered="#{viewDiscenteMBean.objView.pessoa.racaCor != null}"/>
+						<h:outputText value="-" rendered="#{viewDiscenteMBean.objView.pessoa.racaCor == null}"/>
+						
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="Nacionalidade:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{viewDiscenteMBean.objView.pessoa.pais.nmNacionalidade}"/>
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="Pessoa com deficiência:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="Sim" rendered="#{viewDiscenteMBean.objView.pessoa.necessidadeEspecial == true}"/>
+						<h:outputText value="Não" rendered="#{viewDiscenteMBean.objView.pessoa.necessidadeEspecial != true}"/>
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="E-mail:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{viewDiscenteMBean.objView.correioDiscente.dsCorreioEletronico}"/>
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="ORCid:"/></b> 
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{viewDiscenteMBean.orcid.numeroIdentificadorRegistrado}" rendered="#{not empty viewDiscenteMBean.orcid}">
+							<f:converter converterId="orcidConverter"/>
+						</h:outputText>
+						<h:outputText value="-" rendered="#{empty viewDiscenteMBean.orcid}"/>
+						<img src="#{request.contextPath}/images/orcid-logo.png" alt="ORCid" title="ORCid" style="height: 20px; margin-left: 10px; margin-top: -6px;"/>
+					</div>
+				</div>
+				<h:panelGroup styleClass="form-container" layout="block" rendered="#{viewDiscenteMBean.objView.minterDinter.id > 0}">
+					<div class="form-grid-1" style="width:19%;" >
+						<b><h:outputText value="Projeto de Cooperação entre Instituições - Instituição Receptora:" /> </b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{viewDiscenteMBean.objView.minterDinter.descricao}" escape="false"/>
+					</div>
+				</h:panelGroup>
+				
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputLabel value="Abreviaturas:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:dataTable value="#{viewDiscenteMBean.abreviaturas}" var="abreviatura" >
+							<h:column>
+								<h:outputText value="#{abreviatura.nmAbreviadoAbnt}" />
+							</h:column>
+							<h:column>
+								&nbsp;
+							</h:column>
+							<h:column>
+									<h:outputText value="(Principal)" rendered="#{abreviatura.nomeAbntPrincipal}" />
+							</h:column>			
+						</h:dataTable>
+					</div>
+				</div>
+				
+				<br/>
+				
+				<div class="titulo">
+					Dados Institucionais
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="Nível:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{viewDiscenteMBean.objView.grauAcademico.denominacao}"/>
+					</div>
+				</div>
+				
+				<h:panelGroup rendered="#{!viewDiscenteMBean.objView.grauAcademico.graduacao}">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Curso:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{viewDiscenteMBean.objView.curso.nome}"/>
+						</div>
+					</div>
+				</h:panelGroup>
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="Situação:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{viewDiscenteMBean.objView.situacaoAtual.discenteSituacao.denominacao}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 19%;">
+						<b><h:outputText value="Data de Matrícula:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{viewDiscenteMBean.objView.dataMatricula}">
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</div>
+				</div>
+				
+				<h:panelGroup rendered="#{!viewDiscenteMBean.objView.grauAcademico.graduacao}">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Possui autorização para complementação de bolsa:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="Sim" rendered="#{viewDiscenteMBean.objView.autorizaComplFinanceira == true}"/>
+							<h:outputText value="Não" rendered="#{viewDiscenteMBean.objView.autorizaComplFinanceira != true}"/>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<br/>
+				<h:panelGroup rendered="#{viewDiscenteMBean.isProgramaEmRede()}">
+				<div class="titulo">
+					Vinculo com a IES
+				</div>
+				
+				<div class="form-container" align="center">
+					<div class="titulo listagem" style="width: 60%;">
+						Histórico de vinculação com instituições do programa
+					</div>
+					<rich:dataTable id="historicoVinc" style="width: 60%;" styleClass="listagem"
+		        		value="#{viewDiscenteMBean.objView.associacoesDiscente}" var="assoc">
+		        		<rich:column style="text-align: left;">
+							<f:facet name="header">
+								<div style="text-align: left;">
+									<h:outputText value="Instituição de Ensino"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{assoc.instituicaoEnsino.nomeSigla}" />
+						</rich:column>
+		        		<rich:column style="text-align: center;">
+							<f:facet name="header">
+								<div style="text-align: center;">
+									<h:outputText value="Início"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{assoc.dhInicio}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</rich:column>
+						
+						<rich:column style="text-align: center;">
+							<f:facet name="header">
+								<div style="text-align: center;">
+									<h:outputText value="Fim"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{assoc.dhFim}" rendered="#{assoc.dhFim != null}" >
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+							<h:outputText value="-" rendered="#{assoc.dhFim == null}" />
+						</rich:column>
+		        	</rich:dataTable>
+				</div>
+				
+				<br/>
+				</h:panelGroup>
+				<div class="titulo">
+					Situação do discente
+				</div>
+				
+				<div class="form-container" align="center">
+					<div class="titulo listagem" style="width: 60%;">
+						Histórico de alterações da situação do discente
+					</div>
+					<rich:dataTable id="historicoAlt" style="width: 60%;" styleClass="listagem"
+		        		value="#{viewDiscenteMBean.objView.historicoSituacao}" var="h">
+		        		
+		        		<rich:column style="text-align: left;">
+							<f:facet name="header">
+								<div style="text-align: left;">
+									<h:outputText value="Situação"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{h.discenteSituacao.denominacao}" />
+						</rich:column>
+						
+						<rich:column style="text-align: left;">
+							<f:facet name="header">
+								<div style="text-align: left;">
+									<h:outputText value="Data da Situação"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{h.data}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</rich:column>
+		        	</rich:dataTable>
+				</div>
+				
+				<br/>
+				
+				<div class="titulo">
+					Orientações
+				</div>
+				
+				<div class="form-container" align="center">
+					<h:panelGroup rendered="#{not empty viewDiscenteMBean.objView.orientadores}">
+						<div class="titulo listagem" style="width: 80%;">
+							Orientadores
+						</div>
+					</h:panelGroup>
+					<rich:dataTable id="orientadores" style="width: 80%;" styleClass="listagem"
+		        		value="#{viewDiscenteMBean.objView.orientadores}" var="o" rendered="#{not empty viewDiscenteMBean.objView.orientadores}" >
+
+		        		<rich:column style="text-align: left;">
+							<f:facet name="header">
+								<div style="text-align: left;">
+									<h:outputText value="Orientador"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{o.relacionamentoOrientador.subPapel.pessoa.nmPessoa}" />
+						</rich:column>
+						
+						<rich:column style="text-align: left;">
+							<f:facet name="header">
+								<div style="text-align: left;">
+									<h:outputText value="Categoria"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{o.dsTipoOrientacaoOrientador()}"/>
+						</rich:column>
+						
+						<rich:column style="text-align: left;">
+							<f:facet name="header">
+								<div style="text-align: left;">
+									<h:outputText value="Período de Orientação"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{o.inicio}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText> a
+							<h:outputText value="#{o.fim}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</rich:column>
+						
+						<rich:column style="text-align: left;">
+							<f:facet name="header">
+								<div style="text-align: left;">
+									<h:outputText value="Principal"/>
+								</div>
+							</f:facet>
+							<h:outputText value="Sim" rendered="#{o.inPrincipal == true}" />
+							<h:outputText value="Não" rendered="#{o.inPrincipal != true}" />
+						</rich:column>
+		        	</rich:dataTable>
+				</div>
+				<div style="text-align:left;">
+		        	<i><h:outputText value="Não existem orientadores cadastrados" rendered="#{empty viewDiscenteMBean.objView.orientadores}" /></i>
+				</div>
+				
+				<br/>
+				
+				<div class="titulo">
+					Afastamentos
+				</div>
+				
+				<div class="form-container" align="center">
+					<h:panelGroup rendered="#{not empty viewDiscenteMBean.objView.afastamentos}">
+						<div class="titulo listagem" style="width: 80%;">
+							Afastamentos cadastrados
+						</div>
+					</h:panelGroup>
+					<rich:dataTable id="afastamentos" style="width: 80%;" styleClass="listagem"
+		        		value="#{viewDiscenteMBean.objView.afastamentos}" var="afastamento" rendered="#{not empty viewDiscenteMBean.objView.afastamentos}" >
+
+		        		<rich:column style="text-align: left;">
+							<f:facet name="header">
+								<div style="text-align: left;">
+									<h:outputText value="Motivo"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{afastamento.motivoAfastamento.denominacao}" />
+						</rich:column>
+						
+						<rich:column style="text-align: left;">
+							<f:facet name="header">
+								<div style="text-align: left;">
+									<h:outputText value="Período de Afastamento"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{afastamento.dtInicioAfastamento}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText> a
+							<h:outputText value="#{afastamento.dtFimAfastamento}" rendered="#{not empty afastamento.dtFimAfastamento}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+							<h:outputText value="-" rendered="#{empty afastamento.dtFimAfastamento}"/>
+						</rich:column>
+						
+		        	</rich:dataTable>
+				</div>
+				<div style="text-align:left;">
+		        	<i><h:outputText value="Não existem afastamentos cadastrados" rendered="#{empty viewDiscenteMBean.objView.afastamentos}" /></i>
+				</div>
+								
+				<h:panelGroup layout="block">
+					<br/>
+					<div class="titulo">
+						Participação em Projetos de Pesquisa
+					</div>
+						
+					<h:panelGroup rendered="#{empty viewDiscenteMBean.projetosPesquisa}">
+						<div class="form-container" >
+							<div class="form-container" >
+								<i><h:outputLabel value="Não existem projetos de pesquisa associados ao discente." /></i>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" rendered="#{not empty viewDiscenteMBean.projetosPesquisa}">
+						<table class="listagem">
+							<thead>
+								<tr>
+									<th>
+										<h:outputText value="Projeto de Pesquisa"/>
+									</th>
+									<th>
+										<h:outputText value="Linha de Pesquisa"/>
+									</th>
+									<th>
+										<h:outputText value="Área de Concentração"/>
+									</th>
+									<th>
+										<h:outputText value="Natureza do Projeto"/>
+									</th>
+									<th>
+										<h:outputText value="Situação"/>
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{viewDiscenteMBean.projetosPesquisa}" var="p">
+									<tr>
+										<td>
+											<h:outputText value="#{p.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.linhaPesquisa.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.linhaPesquisa.areaConcentracaoPrograma.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.natureza.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.situacaoAtual.situacao.nome}"/>
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<h:panelGroup layout="block" ><br />
+					<div class="titulo">
+						Participação em Produções Intelectuais
+					</div>
+					
+					<h:panelGroup rendered="#{empty viewDiscenteMBean.producoes}">
+						<div class="form-container" >
+							<div class="form-container" >
+								<i><h:outputLabel value="Não existem produções intelectuais associadas ao discente." /></i>
+							</div>
+						</div>
+					</h:panelGroup>
+				
+					<h:panelGroup rendered="#{not empty viewDiscenteMBean.producoes}">
+						<table class="listagem tablesorter">
+							<thead>
+								<tr>
+									<c:if test="${viewDiscenteMBean.objView.programa.selecionado}">	
+										<th>
+											<h:outputText value="Instituição de Ensino" />
+										</th>
+									</c:if>
+									<th>
+										<h:outputText value="Título"/>
+									</th>
+									<th>
+										<h:outputText value="Tipo da Produção"/>
+									</th>
+									<th>
+										<h:outputText value="Subtipo da Produção"/>
+									</th>
+									<th>
+										<h:outputText value="Ano da Publicação"/>
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{viewDiscenteMBean.producoes}" var="pr">
+									<tr>
+										<c:if test="${viewDiscenteMBean.objView.programa.selecionado}">
+											<td>
+												<h:outputText value="#{pr.instituicaoEnsino.sgInstituicaoEnsino}"/>
+											</td>
+										</c:if>
+										<td>
+											<h:outputText value="#{pr.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{pr.tipo.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{pr.subtipo.nome}"/>
+										</td>
+										<td>
+											<f:facet name="header">
+												<h:outputText value="Ano da Publicação"/>
+											</f:facet>
+											<h:outputText value="#{pr.dataProducao}">
+												<f:convertDateTime pattern="yyyy"/>
+											</h:outputText>											
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<h:panelGroup layout="block" ><br />
+					<div class="titulo">
+						Trabalho de Conclusão
+					</div>
+					
+					<h:panelGroup rendered="#{empty viewDiscenteMBean.trabalhoOrientadorView.trabalhoConclusao}">
+						<div class="form-container" >
+							<div class="form-container" >
+								<i><h:outputLabel value="Não existe trabalho de conclusão associado ao discente." /></i>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{not empty viewDiscenteMBean.trabalhoOrientadorView}">
+						<table class="listagem">
+							<thead>
+								<tr>
+									<th>
+										<h:outputText value="Título"/>
+									</th>
+									<th>
+										<h:outputText value="Tipo de Trabalho"/>
+									</th>
+									<th>
+										<h:outputText value="Data da Defesa"/>
+									</th>
+									<th width="1%"/>		
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>
+										<h:outputText value="#{viewDiscenteMBean.trabalhoOrientadorView.trabalhoConclusao.producao.nome}"/>
+									</td>
+									<td>
+										<h:outputText value="#{viewDiscenteMBean.trabalhoOrientadorView.trabalhoConclusao.producao.subtipo.nome}"/>
+									</td>
+									<td>
+										<h:outputText value="#{viewDiscenteMBean.trabalhoOrientadorView.trabalhoConclusao.producao.dataProducao}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>									
+									</td>
+									<td style="text-align:right;" >
+										<h:link outcome="/coleta_online/manutencaoTrabalhoConclusao/viewTrabalho?popup=true&amp;id_trabalho_conclusao=#{viewDiscenteMBean.trabalhoOrientadorView.trabalhoConclusao.id}" rel="_blank" 
+											onclick="window.open(this.href, this.target, 'width=1024,height=700,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:link>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</h:panelGroup>
+				</h:panelGroup>
+        
+        		<h:panelGroup layout="block" >
+        			<migracaoPrograma:viewMigracaoEntidade entidade="#{viewDiscenteMBean.objView}" programa="#{viewDiscenteMBean.objView.programa}" />
+        		</h:panelGroup>
+        
+                <ui:include src="/coleta_online/discente/viewBolsasDiscente.xhtml" />
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

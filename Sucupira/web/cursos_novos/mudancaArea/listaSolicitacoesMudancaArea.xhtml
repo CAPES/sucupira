@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Solicitação de Mudança de Área da Proposta</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+					
+						<div class="form-container">
+				        	<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkNumeroAno" value="#{mudancaAreaPropostaMBean.checkNumeroAno}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Número/Ano:" onclick="check('form:checkNumeroAno')"/>
+									<h:inputText id="numero" value="#{mudancaAreaPropostaMBean.numero}" size="6" maxlength="6"
+										alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')"/>/
+									<h:inputText id="ano" value="#{mudancaAreaPropostaMBean.ano}" size="4" maxlength="4"
+										alt="ano" style="width: 20%;" onclick="check('form:checkNumeroAno')"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{mudancaAreaPropostaMBean.checkPrograma}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+									<h:inputText id="programa" style="width: 100%; max-width: 100%;" onclick="check('form:checkPrograma')" 
+										value="#{mudancaAreaPropostaMBean.programa}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkAreaOrigem" disabled="#{mudancaAreaPropostaMBean.disabledAreaOrigem}"
+										value="#{mudancaAreaPropostaMBean.checkAreaOrigem}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Área de Origem:" onclick="check('form:checkAreaOrigem')"/>
+									<h:selectOneMenu onclick="check('form:checkAreaOrigem')" 
+										disabled="#{mudancaAreaPropostaMBean.disabledAreaOrigem}"
+										value="#{mudancaAreaPropostaMBean.areaOrigem.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{mudancaAreaPropostaMBean.areasAvaliacaoOrigem}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkAreaDestino" disabled="#{mudancaAreaPropostaMBean.disabledAreaDestino}"
+										value="#{mudancaAreaPropostaMBean.checkAreaDestino}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Área de Destino:" onclick="check('form:checkAreaDestino')"/>
+									<h:selectOneMenu onclick="check('form:checkAreaDestino')"
+										disabled="#{mudancaAreaPropostaMBean.disabledAreaDestino}"
+										value="#{mudancaAreaPropostaMBean.areaDestino.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{mudancaAreaPropostaMBean.areasAvaliacaoDestino}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+										action="#{mudancaAreaPropostaMBean.consultar}" style="width: 15%;"/>
+										
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+										action="#{mudancaAreaPropostaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+				        </div>
+					</div>
+				</div>
+			
+				<h:panelGroup layout="block" rendered="#{not empty mudancaAreaPropostaMBean.solicitacoes}">
+					<div class="grid_16 painel azul">
+			        	<div class="conteudo-painel">
+			        		<div class="area-legendas">
+			        			<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/selecionar.png"/>: Homologar
+								</span>
+							</div>
+							
+							<div class="form-container">
+								<table class="listagem tablesorter">
+									<caption>Propostas</caption>
+									<thead>
+										<tr>
+											<th class="noSorter">Número/Ano</th>
+											<th>Programa</th>
+											<th>Coordenador</th>
+											<th>Área de Origem</th>
+											<th>Área de Destino</th>
+											<th>Situação</th>
+											<th class="noSorter"></th>
+											<th class="noSorter"></th>
+										</tr>
+									</thead>
+									
+									<c:forEach items="#{mudancaAreaPropostaMBean.solicitacoes}" var="s">
+										<tr>
+											<td>
+												<h:outputText value="#{s.proposta.numeroAno}"/>
+											</td>
+											<td>
+												<h:outputText value="#{s.proposta.descricaoPrograma}"/>
+											</td>
+											<td>
+												<h:outputText value="#{s.proposta.pessoa.nmPessoa}"/>
+											</td>
+											<td>
+												<h:outputText value="#{s.areaOrigem.areaAvaliacao.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{s.areaDestino.areaAvaliacao.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{s.situacao.descricao}"/>
+											</td>
+											
+											<td class="noSorter">
+												<h:commandLink action="#{consultadorPropostaMBean.visualizar(s.proposta)}">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:commandLink>
+											</td>
+											
+											<td class="noSorter">
+												<h:commandLink action="#{mudancaAreaPropostaMBean.preHomologar(s)}">
+													<h:graphicImage value="/images/selecionar.png" alt="Homologar" title="Homologar"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+					        </div>
+				        </div>
+					</div>
+				</h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

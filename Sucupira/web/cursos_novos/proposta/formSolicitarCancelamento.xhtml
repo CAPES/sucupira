@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Solicitação de Cancelamento de Proposta de Novos Cursos</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<ui:include src="/cursos_novos/proposta/views/dadosProposta.xhtml"/>
+					<br/>
+					<ui:include src="/cursos_novos/proposta/views/detalhamentoProposta.xhtml"/>
+					<br/>
+					<ui:include src="/cursos_novos/proposta/views/dadosHistorico.xhtml"/>
+					<br/>
+					<h:form id="formGerarRelatorio" >
+						<div class="titulo">
+						Dados Gerais
+						</div>
+						Para visualizar os dados gerais da proposta, 
+						<h:commandLink action="#{consultadorPropostaMBean.gerarRelatorioView(false)}" target="_blank">
+							clique aqui
+						</h:commandLink>
+						 para gerar o relatório.
+					</h:form>
+					<br/>
+					<h:form id="form2" enctype="multipart/form-data">
+					
+				      <div class="form-container">
+						<div class="form-container obrigatorio">
+						  <div class="form-grid-4 ">
+							<h:outputLabel for="justificativa" value="Justificativa:"/>
+							<h:inputTextarea id="justificativa" rows="5" maxlength="4000"  
+							  value="#{solCancelamentoPropostaMBean.obj.justificativa}"
+							  onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+							  onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+							  onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+							Quantidade de caracteres digitados:
+							<span id="qtdJustificativa">${empty solCancelamentoPropostaMBean.obj.justificativa.length() ? '0' : solCancelamentoPropostaMBean.obj.justificativa.length()}</span>/4000
+						  </div>
+						</div>
+					  </div>
+					  <h:panelGroup class="form-container" id="anexo">
+					  	<br/>
+							<h:panelGroup rendered="#{solCancelamentoPropostaMBean.existeAnexo}">
+								<div class="area-legendas">
+									<span> 
+										<h:outputText value="Legenda:" />
+									</span> 
+									<span> 
+										<h:graphicImage value="/images/remover.png" />:
+										Remover Documento
+									</span>
+								</div>
+							</h:panelGroup>
+							
+						
+		 					<div class="row">
+								<div class="col-md-12">
+									<div class="form-group required">
+										<div class="input-group padrao">
+											<h:outputLabel value="Anexo: " /> &nbsp;
+											<t:inputFileUpload rendered="#{!solCancelamentoPropostaMBean.existeAnexo}"
+												styleClass="upload_file"
+												value="#{solCancelamentoPropostaMBean.anexo}" />
+											<h:commandButton rendered="#{!solCancelamentoPropostaMBean.existeAnexo}" 
+												style="margin-left:5px;"
+												value="Anexar"
+												action="#{solCancelamentoPropostaMBean.anexarDocumento}" />
+											<h:panelGroup rendered="#{solCancelamentoPropostaMBean.existeAnexo}">
+												<h:outputText style="font-weight: bold;"
+													value=" Arquivo: #{solCancelamentoPropostaMBean.documento.nome} "
+													escape="false" />
+												<h:commandLink title="Remover Documento" style="margin-left: 5px;"
+													onclick="if(!removerInformacao()) return false">
+													<h:graphicImage value="/images/remover.png" width="13px" />
+													<f:ajax
+														listener="#{solCancelamentoPropostaMBean.removerAnexo}"
+														render="anexo" />
+												</h:commandLink>
+											</h:panelGroup>
+										</div>
+									</div>
+								</div>
+							</div>
+                     	</h:panelGroup>
+                      	<br/>
+                      	<sucupira:confirmacaoCPFSenha />
+                      	<br/>
+	   					<div class="form-container">
+	   					  <div class="form-grid-4" align="center">
+	   						<h:commandButton styleClass="btn" id="solicitar" 
+						      value="Solicitar" action="#{solCancelamentoPropostaMBean.solicitarCancelamento}">
+	   						</h:commandButton>
+	
+	   						<h:commandButton id="cancelar" styleClass="btn"  value="Cancelar"
+	   						  action="#{solCancelamentoPropostaMBean.voltar}" 
+	   						  onclick="if(!cancelarOperacao()) return false">
+	   						</h:commandButton>
+	 				          </div>
+ 					    </div>
+				    </h:form>
+				  </div>
+			    </div>
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form2:justificativa")), function(i, val) {
+						 contarCaracteres(val, 'qtdJustificativa');
+					 });
+				});
+				
+				function recusarProposta(){	
+					return confirm('Deseja realmente recusar esta proposta?');
+				};
+			</script>
+		</ui:define>
+	</ui:composition>
+
+</html>

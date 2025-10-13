@@ -1,0 +1,63 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:h="http://java.sun.com/jsf/html">
+  
+  <composite:interface>
+    <composite:attribute name="listaBolsaExteriorLegadoDTO" required="true" shortDescription="Objeto contendo as informações de bolsas." />
+    <composite:attribute name="visualizacaoDiscente" default="#{true}" shortDescription="Identificador que indica se serão apresentadas informações referente a visualização de discentes." />
+  </composite:interface>
+
+  <composite:implementation>
+    <ui:repeat value="#{cc.attrs.listaBolsaExteriorLegadoDTO}" var="bolsaExteriorLegado" varStatus="ordem">
+      <tr>
+        <h:panelGroup rendered="#{cc.attrs.visualizacaoDiscente}">
+          <td><h:outputText value="#{bolsaExteriorLegado.nomeBolsa}" /></td>
+          <td><h:outputText value="#{bolsaExteriorLegado.siglaBolsa}" /></td>
+          <td>
+            <h:outputText value="#{bolsaExteriorLegado.siglaIes}" rendered="#{not empty bolsaExteriorLegado.siglaIes}"/>
+            <h:outputText value="-" rendered="#{empty bolsaExteriorLegado.siglaIes}"/>
+          </td>
+          <td><h:outputText value="#{bolsaExteriorLegado.modalidadeBolsa}" /></td>
+          <td><h:outputText value="#{bolsaExteriorLegado.situacaoBolsa}" /></td>
+          <td>
+            <h:outputText value="#{bolsaExteriorLegado.inicioBolsa}">
+              <f:converter converterId="xmlGregorianCalendarConverter" />
+            </h:outputText>
+            a
+            <h:outputText value="#{bolsaExteriorLegado.fimBolsa}">
+              <f:converter converterId="xmlGregorianCalendarConverter" />
+            </h:outputText>
+          </td>
+          <td width="1%">
+            <input type="image" id="linkPagamentosExteriorLegado${ordem.index}" src="../../images/lupa.png" alt="Visualizar" title="Visualizar" />
+          </td>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{!cc.attrs.visualizacaoDiscente}">
+          <td><h:outputText value="Bolsa CAPES" /></td>
+          <td><h:outputText value="-"/></td>
+          <td><h:outputText value="#{bolsaExteriorLegado.nomeSiglaBolsa}" /></td>
+          <td>
+            <h:outputText value="#{bolsaExteriorLegado.siglaIes}" rendered="#{not empty bolsaExteriorLegado.siglaIes}"/>
+            <h:outputText value="-" rendered="#{empty bolsaExteriorLegado.siglaIes}"/>
+          </td>
+          <td><h:outputText value="#{bolsaExteriorLegado.modalidadeBolsa}" /></td>
+          <td><h:outputText value="#{bolsaExteriorLegado.situacaoBolsa}" /></td>
+          <td>
+            <h:outputText value="#{bolsaExteriorLegado.inicioBolsa}">
+              <f:converter converterId="xmlGregorianCalendarConverter" />
+            </h:outputText>
+            a
+            <h:outputText value="#{bolsaExteriorLegado.fimBolsa}">
+              <f:converter converterId="xmlGregorianCalendarConverter" />
+            </h:outputText>
+          </td>
+        </h:panelGroup>
+      </tr>
+    </ui:repeat>
+  </composite:implementation>
+</html>

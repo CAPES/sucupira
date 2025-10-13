@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>#{acessoPropostasMinterDinterCoordAreaMBean.titulo}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados da Permissão
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Coordenador(a) de Área:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{acessoPropostasMinterDinterCoordAreaMBean.nomeCoordenadorArea}"
+									rendered="#{not empty acessoPropostasMinterDinterCoordAreaMBean.nomeCoordenadorArea}"/>
+								<b><h:outputText value=" - " rendered="#{empty acessoPropostasMinterDinterCoordAreaMBean.nomeCoordenadorArea}"/></b>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Área de Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{acessoPropostasMinterDinterCoordAreaMBean.areaSelecionada.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Etapa de Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{acessoPropostasMinterDinterCoordAreaMBean.tipoEtapa.nmTipoEtapa}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Período Inicial do Acesso:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{acessoPropostasMinterDinterCoordAreaMBean.dataInicial}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Período Final do Acesso:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{acessoPropostasMinterDinterCoordAreaMBean.dataFinal}" rendered="#{not empty acessoPropostasMinterDinterCoordAreaMBean.dataFinal}"/>
+								<h:outputText value=" - " rendered="#{empty acessoPropostasMinterDinterCoordAreaMBean.dataFinal}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup rendered="#{!acessoPropostasMinterDinterCoordAreaMBean.acessoCoordenadorArea}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Evento Associado:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{acessoPropostasMinterDinterCoordAreaMBean.eventoSAE.nmEvento}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<h:panelGroup layout="block" rendered="#{not empty acessoPropostasMinterDinterCoordAreaMBean.propostas}">
+									<table class="listagem tablesorter">
+										<caption>Propostas</caption>
+									</table>
+									<table class="listagem tablesorter">
+										<thead>
+											<tr>
+												<th class="noSorter">Número/Ano</th>
+												<th>Programa</th>
+												<th>IES</th>
+												<th>Coordenador</th>
+												<th>Área de Avaliação</th>
+												<th>Modalidade</th>
+												<th>Situação</th>
+											</tr>
+										</thead>
+										<c:forEach items="#{acessoPropostasMinterDinterCoordAreaMBean.propostas}" var="mapa">
+											<c:set var="ies" value="#{mapa.key}"/>
+											
+											<c:forEach items="#{mapa.value}" var="p">
+												<tr>
+													<td>
+														<h:outputText value="#{p.numeroAno}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.descricaoPrograma}"/>
+													</td>
+													<td>
+														<h:outputText value="#{ies.sgInstituicaoEnsino}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.coordenadorPromotora.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.areaAvaliacao.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.programa.modalidade.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.situacao.tipo.nome}"/>
+													</td>
+												</tr>
+											</c:forEach>
+										</c:forEach>
+									</table>
+									<br/>
+								</h:panelGroup>
+								<h:panelGroup layout="block" style="text-align: center;" rendered="#{empty acessoPropostasMinterDinterCoordAreaMBean.propostas}">
+									<b><h:outputText value="Removendo permissões de acesso à todas as propostas da área de avaliação."/></b>
+								</h:panelGroup>
+							</div>
+						</div>
+					
+						<h:panelGroup class="form-container" id="listaConsultores" rendered="#{!acessoPropostasMinterDinterCoordAreaMBean.acessoCoordenadorArea}">
+							
+								<div class="form-grid-4">
+									<table class="listagem tablesorter">
+										<caption>Consultores - <h:outputText value="#{acessoPropostasMinterDinterCoordAreaMBean.listaConsultores.size()}"/></caption>
+										
+										<thead>
+											<tr>
+												<th>Documento</th>
+												<th>Nome do Consultor</th>
+												<th>Instituição de Ensino</th>
+											</tr>
+										</thead>
+										
+										<ui:repeat var="p" value="#{acessoPropostasMinterDinterCoordAreaMBean.listaConsultores}">
+											<tr>
+												<td>
+													<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+													-
+													<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.numeroIdentificadorRegistrado}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{p.subPapel.pessoa.nmPessoa}"/> 
+													<b><h:outputText value="#{acessoPropostasMinterDinterCoordAreaMBean.isCoordenadorArea(p.subPapel.pessoa.id)}"/></b>
+												</td>
+												
+												<td>
+													<h:outputText value="#{p.superPapel.pessoa.nmPessoa}"/>
+												</td>
+											</tr>
+										</ui:repeat>
+									</table>
+						        </div>
+						</h:panelGroup>
+					
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnVoltar" style="width: 15%;" value="&lt;&lt; Voltar" 
+									action="#{acessoPropostasMinterDinterCoordAreaMBean.consultarEventosSAE}"/>
+								
+								<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar"
+									action="#{acessoPropostasMinterDinterCoordAreaMBean.consultarAreas}" onclick="if(!cancelarOperacao()) return false"/>
+								
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;" value="Salvar"
+									 action="#{acessoPropostasMinterDinterCoordAreaMBean.cadastrar}"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+
+</html>

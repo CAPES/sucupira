@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Disciplinas</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<h:form id="form">
+				<h:panelGroup styleClass="grid_16 painel" rendered="#{disciplinaMBean.isProgramaAtivo()}" layout="block">
+					<div class="area-legendas destaque">
+						<h:commandLink id="cadastrar" action="#{disciplinaMBean.preCadastrar}">
+							<h:graphicImage value="/images/adicionar.png"/>
+							Cadastrar Disciplina
+						</h:commandLink>
+					</div>
+				</h:panelGroup>
+						
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+					        
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkDisciplina" value="#{disciplinaMBean.checkDisciplina}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="Disciplina:" onclick="check('form:checkDisciplina')"/>
+									<h:inputText id="nome" label="Nome" onclick="check('form:checkDisciplina')"
+										value="#{disciplinaMBean.disciplina.nome}" maxlength="255"/>
+								</div>
+							</div>
+					        
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkNivel" value="#{disciplinaMBean.checkNivel}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Nível:" for="nivel" onclick="check('form:checkNivel')"/>
+									<h:selectOneMenu id="nivel" onchange="check('form:checkNivel')"
+										value="#{disciplinaMBean.idGrauAcademico}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{grauAcademicoMBean.getGrausByPrograma(disciplinaMBean.programaAtual.id)}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+														
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkPeriodo" value="#{disciplinaMBean.checkPeriodo}"/>
+								</div>
+								<div class="form-grid-2" onclick="check('form:checkPeriodo')">
+									<h:outputLabel value="Período de Vigência:" onclick="check('form:checkPeriodo')"/>
+									<rich:calendar converter="dateConverter"  id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							        	value="#{disciplinaMBean.disciplina.dataInclusao}"
+							        	onchange="check('form:checkPeriodo')" 
+							        	enableManualInput="true" title="Data Inicial"
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+							   		
+							   		<rich:calendar converter="dateConverter"  id="final" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							        	value="#{disciplinaMBean.disciplina.dataExclusao}"
+							        	onchange="check('form:checkPeriodo')" 
+							        	enableManualInput="true" title="Data Final"
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+							</div>
+
+							<div class="form-container">								
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox value="#{disciplinaMBean.checkSomenteDisciplinasAtivas}" id="checkSomenteDisciplinasAtivas"/>
+								</div>		
+								<div class="form-grid-3" style="padding-top: 20px;">									
+									<h:outputLabel value="Trazer apenas disciplinas ativas" />
+								</div>
+							</div>							
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+										action="#{disciplinaMBean.consultar}" style="width: 15%;" />	
+										&nbsp;																		
+									<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar" 
+										action="#{disciplinaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+				        </div>
+			       </div>
+				</div>
+		       
+				<h:panelGroup layout="block" rendered="#{not empty disciplinaMBean.disciplinas}">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								
+								<migracaoPrograma:badgeProgramaMigracao programa="#{disciplinaMBean.programaAtual}" />
+								
+								<h:panelGroup rendered="#{disciplinaMBean.permiteAlterarDisciplinas}">
+									<span>
+										<h:graphicImage value="/images/alterar.png"/>: Alterar
+									</span>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{disciplinaMBean.permiteAlterarDisciplinas}">
+									<span>
+										<h:graphicImage value="/images/icones/gestao_mat_avaliacao2.png"/>: Copiar
+									</span>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{disciplinaMBean.permiteAlterarDisciplinas}">
+									<span>
+										<h:graphicImage value="/images/remover.png"/>: Remover
+									</span>
+								</h:panelGroup>
+								
+							</div>
+							
+							<div class="form-container">
+								
+								<table class="listagem" >
+									<caption>Disciplinas</caption>
+									<thead>
+										<tr>
+											<th>Disciplina</th>
+											<th>Curso(s) (Carga Horária)</th>
+											<th>Créditos</th>
+											<th>Nível</th>
+											<th align="center">Data de Início</th>
+											<th align="center">Data de Fim</th>
+											<th width="1%"/>
+											<c:if test="#{disciplinaMBean.permiteAlterarDisciplinas}"><th width="1%"/></c:if>
+											<c:if test="#{disciplinaMBean.permiteAlterarDisciplinas}"><th width="1%"/></c:if>
+											<c:if test="#{disciplinaMBean.permiteAlterarDisciplinas}"><th width="1%"/></c:if>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat var="d" value="#{disciplinaMBean.disciplinas}">
+											<tr>
+												<td>
+													<h:outputText value="#{d.nome}"/>
+													<migracaoPrograma:badgeEntidadeMigracao entidade="#{d}" programa="#{disciplinaMBean.programaAtual}" />
+												</td>
+												<td>
+													<h:outputText value="#{d.descricaoCursos}" escape="false"/>	
+												</td>
+												<td>
+													<h:outputText value="#{d.creditos}"/>	
+												</td>
+												<td>
+													<h:outputText value="#{d.grauAcademicoCursos}" escape="false"/>	
+												</td>
+												<td style="text-align: center;">
+													<h:outputText value="#{d.dataInclusao}">
+														<f:convertDateTime pattern="dd/MM/yyyy" />
+													</h:outputText>
+												</td>
+												<td style="text-align: center;">
+													<h:outputText value="#{d.dataExclusao}">
+														<f:convertDateTime pattern="dd/MM/yyyy" />
+													</h:outputText>
+													<h:outputText value="-" rendered="#{empty d.dataExclusao}" />
+												</td>
+												
+												<td>
+													<h:link outcome="/coleta_online/disciplina/viewDisciplina?popup=true&amp;idDisciplina=#{d.id}" rel="_blank" 
+														onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													</h:link>
+												</td>
+												
+												<c:if test="#{disciplinaMBean.permiteAlterarDisciplinas}">
+													<td>
+														<h:commandLink action="#{disciplinaMBean.preAlterar}" rendered="#{disciplinaMBean.isProgramaAtivo()}">
+															<f:param name="id_disciplina" value="#{d.id}"/>
+															<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+														</h:commandLink>
+														<h:graphicImage value="/images/alterar_off.png" rendered="#{!disciplinaMBean.isProgramaAtivo()}"/>
+													</td>
+												</c:if>
+												
+												<c:if test="#{disciplinaMBean.permiteAlterarDisciplinas}">
+													<td>
+														<h:commandLink action="#{disciplinaMBean.preCopiar}" rendered="#{disciplinaMBean.isProgramaAtivo()}">
+															<f:param name="id_disciplina" value="#{d.id}"/>
+															<h:graphicImage value="/images/icones/gestao_mat_avaliacao2.png"/>
+														</h:commandLink>
+														<h:graphicImage value="/images/icones/gestao_mat_avaliacao2_off.png" rendered="#{!disciplinaMBean.isProgramaAtivo()}"/>
+													</td>
+												</c:if>
+												
+												<c:if test="#{disciplinaMBean.permiteAlterarDisciplinas}">
+													<td>
+														<h:commandLink action="#{disciplinaMBean.remover}" onclick="if(!removerInformacao()) return false"
+														rendered="#{disciplinaMBean.isProgramaAtivo()}">
+															<f:param name="id_disciplina" value="#{d.id}"/>
+															<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+														</h:commandLink>
+															<h:graphicImage value="/images/remover_off.png" rendered="#{!disciplinaMBean.isProgramaAtivo()}"/>
+													</td>
+												</c:if>
+											</tr>
+										</ui:repeat>
+									</tbody>
+								</table>
+								
+								<sucupira:paginacao valueMBean="#{disciplinaMBean}" reRender="form" />
+							</div>
+						</div>
+					</div>
+				</h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

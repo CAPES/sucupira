@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:davi="http://java.sun.com/jsf/composite/daviAnalisador">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="topo">
+			<style>
+				:root {
+				  --color-end: #ff4757;   /* Vermelho */
+				  --color-middle: #ffa500;  /* Laranja */ 
+				  --color-start: #2ed573;     /* Verde */
+				  --percentage: 50;         /* Porcentagem dinâmica */
+				}
+				
+				.priority {
+					color: white;
+					font-size: 16px;
+					font-weight: 700;
+					height: 32px;
+					width: 32px;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					border-radius: 50%;
+				}
+				.bg-all {
+					background: linear-gradient(90deg,rgba(46, 213, 115, 1) 0%, rgba(255, 165, 0, 1) 50%, rgba(255, 71, 87, 1) 100%);
+				}
+				.bg-mix {
+		            --percentage: 50;
+		            background: color-mix(in srgb, 
+					    color-mix(in srgb, 
+					      var(--color-start) calc(100% - var(--percentage) * 2%), 
+					      var(--color-middle) calc(var(--percentage) * 2%)
+					    ) calc(50% + (50% - var(--percentage) * 1%)),
+					    var(--color-end) calc(var(--percentage) * 1%)
+					  );
+		        }
+		        .bg-none {
+		        	background: #919297;
+		        }
+			</style>
+		</ui:define>
+	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Análise do Preenchimento das Fichas de Avaliação</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+							</div>								
+							
+							<div class="form-grid-2 obrigatorio">									
+								<h:outputLabel for="tpAvaliacao" value="Tipo de Avaliação:" />										
+								<h:selectOneMenu value="#{acompanhamentoAnaliseFichaIaMBean.tipoAvaliacao.id}" id="tpAvaliacao" disabled="#{acompanhamentoAnaliseFichaIaMBean.bloqueiaTipoAvaliacao}">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{acompanhamentoAnaliseFichaIaMBean.tiposAvaliacao}" />
+									<f:ajax event="change" execute="@this" render="idPeriodo"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{acompanhamentoAnaliseFichaIaMBean.checkPeriodo}"/>
+							</div>		
+							<div class="form-grid-2">									
+								<h:outputLabel for="idPeriodo" value="Período de Avaliação:" onclick="check('form:checkPeriodo')"/>										
+								<h:selectOneMenu value="#{acompanhamentoAnaliseFichaIaMBean.periodo.id}" id="idPeriodo" onclick="check('form:checkPeriodo')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{acompanhamentoAnaliseFichaIaMBean.periodosAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+												
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkReconsideracao" value="#{acompanhamentoAnaliseFichaIaMBean.checkReconsideracao}"/>
+							</div>		
+							<div class="form-grid-2">									
+								<h:outputLabel for="reconsideracao" value="Em reconsideração:" onclick="check('form:checkReconsideracao')"/>										
+								<h:selectOneMenu value="#{acompanhamentoAnaliseFichaIaMBean.emReconsideracao}" id="reconsideracao" onclick="check('form:checkReconsideracao')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="null" />
+									<f:selectItem itemLabel="SIM" itemValue="#{true}" />
+									<f:selectItem itemLabel="NÃO" itemValue="#{false}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkArea" value="#{acompanhamentoAnaliseFichaIaMBean.checkArea}">
+									<f:ajax event="change" execute="@this" render="comboAreaBasica"/>
+								</h:selectBooleanCheckbox>
+							</div>		
+							<div class="form-grid-2">									
+								<h:outputLabel for="idArea" value="Área de Avaliação:" onclick="check('form:checkArea')"/>										
+								<h:selectOneMenu value="#{acompanhamentoAnaliseFichaIaMBean.area.id}" id="idArea" onclick="check('form:checkArea')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{acompanhamentoAnaliseFichaIaMBean.areasAvaliacao}" var="a" 
+										itemValue="#{a.id}" itemLabel="#{a.nome}"/>
+									<f:ajax event="change" execute="checkArea @this" render="comboAreaBasica" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup id="comboAreaBasica">
+							<div class="form-container">								
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkAreaBasica" value="#{acompanhamentoAnaliseFichaIaMBean.checkAreaBasica}">
+										<f:ajax event="change" execute="@this"/>
+									</h:selectBooleanCheckbox>
+								</div>		
+								<div class="form-grid-2">									
+									<h:outputLabel for="idAreaBasica" value="Área básica:" onclick="check('form:checkAreaBasica')"/>										
+									<h:selectOneMenu value="#{acompanhamentoAnaliseFichaIaMBean.areaBasica.id}" id="idAreaBasica" onclick="check('form:checkAreaBasica')">
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems value="#{acompanhamentoAnaliseFichaIaMBean.areasBasicas}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkModalidade" value="#{acompanhamentoAnaliseFichaIaMBean.checkModalidade}">
+									<f:ajax event="change" execute="@this" render="comboNivel"/>
+								</h:selectBooleanCheckbox>
+							</div>		
+							<div class="form-grid-2">									
+								<h:outputLabel for="idModalidade" value="Modalidade do programa:" onclick="check('form:checkModalidade')"/>										
+								<h:selectOneMenu value="#{acompanhamentoAnaliseFichaIaMBean.modalidade.id}" id="idModalidade" onclick="check('form:checkModalidade')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{acompanhamentoAnaliseFichaIaMBean.modalidades}" />
+									<f:ajax event="change" execute="checkModalidade @this" render="comboNivel" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup id="comboNivel">
+							<div class="form-container">								
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkNivel" value="#{acompanhamentoAnaliseFichaIaMBean.checkNivel}"/>
+								</div>		
+								<div class="form-grid-2">									
+									<h:outputLabel for="idNivel" value="Nível do curso:" onclick="check('form:checkNivel')"/>										
+									<h:selectOneMenu value="#{acompanhamentoAnaliseFichaIaMBean.nivel.id}" id="idNivel" onclick="check('form:checkNivel')">
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems value="#{acompanhamentoAnaliseFichaIaMBean.niveis}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkAssociacao" value="#{acompanhamentoAnaliseFichaIaMBean.checkAssociacao}"/>
+							</div>		
+							<div class="form-grid-2">									
+								<h:outputLabel for="associacao" value="Programas em associação:" onclick="check('form:checkAssociacao')"/>										
+								<h:selectOneMenu value="#{acompanhamentoAnaliseFichaIaMBean.programaEmAssociacao}" id="associacao" onclick="check('form:checkAssociacao')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="null" />
+									<f:selectItem itemLabel="SIM" itemValue="#{true}" />
+									<f:selectItem itemLabel="NÃO" itemValue="#{false}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipoSituacao" value="#{acompanhamentoAnaliseFichaIaMBean.checkTipoSituacao}"/>
+							</div>		
+							<div class="form-grid-2">									
+								<h:outputLabel for="idTipoSituacao" value="Situação do Preenchimento:" onclick="check('form:checkTipoSituacao')"/>										
+								<h:selectOneMenu value="#{acompanhamentoAnaliseFichaIaMBean.tipoSituacao.id}" id="idTipoSituacao" onclick="check('form:checkTipoSituacao')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{acompanhamentoAnaliseFichaIaMBean.situacoesFicha}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+				          <div class="form-grid-1" style="width: 3%;">
+				            <br />
+				            <h:selectBooleanCheckbox id="checkPrioridade" value="#{acompanhamentoAnaliseFichaIaMBean.checkPrioridade}" />
+				          </div>
+				          <div class="form-grid-1">
+				            <h:outputLabel for="prioridade" value="Prioridade:" />
+				            <h:selectOneMenu value="#{acompanhamentoAnaliseFichaIaMBean.operadorPrioridade}" id="operadorPrioridade" onchange="check('form:checkPrioridade')" >
+				              <f:selectItems value="#{acompanhamentoAnaliseFichaIaMBean.operadoresComparacao}" />
+				              <f:ajax event="change" execute="@this" />
+				            </h:selectOneMenu>
+				          </div>
+				          <div class="form-grid-1">
+				            <br />
+				            <h:selectOneMenu value="#{acompanhamentoAnaliseFichaIaMBean.prioridade}" id="prioridade" onchange="check('form:checkPrioridade')">
+				              <f:selectItem itemValue="0" itemLabel="0" />
+				              <f:selectItem itemValue="1" itemLabel="1" />
+				              <f:selectItem itemValue="2" itemLabel="2" />
+				              <f:selectItem itemValue="3" itemLabel="3" />
+				              <f:selectItem itemValue="4" itemLabel="4" />
+				              <f:ajax event="change" execute="@this" />
+				            </h:selectOneMenu>
+				          </div>
+				        </div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="exibirApenasAnalisesConcluidas" value="#{acompanhamentoAnaliseFichaIaMBean.exibirApenasAnalisesConcluidas}"/>
+							</div>		
+							<div class="form-grid-2">
+								<br/>
+								<h:outputLabel for="exibirApenasAnalisesConcluidas" value="Exibir apenas fichas com análises concluídas" 
+									onclick="check('form:exibirApenasAnalisesConcluidas')" style="font-weight: bold;"/>										
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="exibirApenasNaoLidas" value="#{acompanhamentoAnaliseFichaIaMBean.exibirApenasNaoLidas}"/>
+							</div>		
+							<div class="form-grid-2">
+								<br/>
+								<h:outputLabel for="exibirApenasNaoLidas" value="Exibir apenas fichas com análises não lidas" 
+									onclick="check('form:exibirApenasNaoLidas')" style="font-weight: bold;"/>										
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{acompanhamentoAnaliseFichaIaMBean.consulta}" style="width: 15%;"/>
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{acompanhamentoAnaliseFichaIaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+						<br />
+						<h:panelGroup layout="block" rendered="#{not empty acompanhamentoAnaliseFichaIaMBean.resultados}">
+							<div class="area-legendas">
+								<span>
+					     			<h:outputText value="Legenda:"/>
+					     		</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar análise
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Refazer análise
+								</span>
+								<span>
+									<h:graphicImage value="/images/eye_16.png"/>: Marcado como lido
+								</span>
+								<span>
+									<h:graphicImage value="/images/blind_16.png"/>: Não lido
+								</span>
+							</div>
+							<div>
+								<div><strong>Prioridade:</strong> 0 <span class="bg-all" style="display: inline-block; width: 100px; height: 16px"></span> 4</div>
+								<ul>
+									<li>0 - Nenhuma preocupação: Tudo está conforme esperado, sem sinais de anomalia.</li>
+								    <li>1 - Baixa preocupação: Pequenas observações ou riscos potenciais, mas sem impacto imediato.</li>
+								    <li>2 - Moderada preocupação: Problemas que requerem atenção, mas sem urgência crítica.</li>
+								    <li>3 - Alta preocupação: Questões sérias que precisam de ação corretiva rápida.</li>
+								    <li>4 - Crítica: Falhas graves ou riscos iminentes que exigem resposta imediata.</li>
+								    <li>* - Ocorreu algum erro durante a análise.</li>
+								    <li><h:graphicImage value="/images/loading_frame.png" /> - Ficha em processo de análise.</li>
+								</ul>
+							</div>
+							<h:panelGroup id="listaFichas" styleClass="redirectResult" rendered="#{not empty acompanhamentoAnaliseFichaIaMBean.resultados}">
+								<div class="form-container">
+									
+									<h:messages id="msgListagemFichas" errorClass="mensagem erro" infoClass="mensagem sucesso" warnClass="mensagem aviso" />
+									
+									<a4j:jsFunction name="atualizaListagem" actionListener="#{acompanhamentoAnaliseFichaIaMBean.atualizaListagem}" render="listaFichas"></a4j:jsFunction>
+									
+									<h:panelGroup id="processamentoLote">
+										<div class="area-legendas">
+											<h:panelGroup rendered="#{!processamentoLoteAnaliseFichaMBean.processando}">
+												<a4j:commandLink execute="@this" oncomplete="#{rich:component('modalAnaliseLote')}.show();" 
+													value="Solicitar análise das fichas listadas" 
+													action="#{acompanhamentoAnaliseFichaIaMBean.processarFichaComIa}" >
+												</a4j:commandLink>
+												<h:graphicImage value="/images/alterar.png" alt="Refazer análise" title="Refazer análise"/>
+											</h:panelGroup>
+												
+											<h:panelGroup rendered="#{processamentoLoteAnaliseFichaMBean.processando}">
+												<div>
+													<h:graphicImage value="/images/loading.gif" width="16px" height="16px"/>
+												</div>
+												<div>
+													<p>Solicitação de análise em lote executando...</p>
+													<h:outputText value="#{processamentoLoteAnaliseFichaMBean.totalProcessado} de #{processamentoLoteAnaliseFichaMBean.totalProcessamento} fichas enviadas para análise." />
+													<br />
+													<h:outputText value="#{processamentoLoteAnaliseFichaMBean.totalError} fichas retornaram erro ao solicitar análise." />
+												</div>
+												<a4j:poll enabled="#{processamentoLoteAnaliseFichaMBean.processando}" interval="5000" render="processamentoLote" onbeforedomupdate="atualizaListagem();"/>
+											</h:panelGroup>
+												
+										</div>
+									</h:panelGroup>
+								
+								</div>
+							
+							 <div class="form-container">
+								<h:dataTable styleClass="listagem" var="f" rowIndexVar="row" value="#{acompanhamentoAnaliseFichaIaMBean.resultadosList}" >
+									<h:column>
+										<h:graphicImage value="/images/blind_16.png" title="Não lido" rendered="#{!f.solicitacaoLida}" />
+										<h:graphicImage value="/images/eye_16.png" title="Marcado como lido" rendered="#{f.solicitacaoLida}" />
+									</h:column>
+									
+									<h:column rendered="#{!acompanhamentoAnaliseFichaIaMBean.tipoAvaliacao.programa}" >
+										<f:facet name="header">
+											<h:outputText value="Nº/Ano"/>
+										</f:facet>
+										<h:outputText value="#{f.ficha.numeroAno}"/>
+									</h:column>
+								
+									<h:column>
+										<f:facet name="header">
+											<h:outputText value="Programa" />
+										</f:facet>
+										<h:outputText value="#{f.ficha.nomePrograma}"/>
+									</h:column>
+								
+									<h:column>
+										<f:facet name="header">
+											<h:outputText value="Instituição de Ensino" />
+										</f:facet>
+										<h:outputText value="#{f.ficha.instituicaoEnsino}"/>
+									</h:column>
+								
+									<h:column>
+										<f:facet name="header">
+											<h:outputText value="Modalidade" />
+										</f:facet>
+										<h:outputText value="#{f.ficha.modalidade}"/>
+									</h:column>
+									
+									<h:column>
+										<f:facet name="header">
+											<h:outputText value="Área de Avaliação" />
+										</f:facet>
+										<h:outputText value="#{f.ficha.areaAvaliacao}"/>
+									</h:column>
+								
+									<h:column>
+										<f:facet name="header">
+											<h:outputText value="Situação da Ficha" />
+										</f:facet>
+										<h:outputText value="#{f.ficha.situacaoPreenchimento}"/>
+									</h:column>
+									
+									<h:column>
+										<f:facet name="header">
+											<h:outputText value="Reconsideração" />
+										</f:facet>
+										<h:outputText value="SIM" rendered="#{f.ficha.emReconsideracao}" />
+										<h:outputText value="NÃO" rendered="#{!f.ficha.emReconsideracao}" />
+									</h:column>
+									
+									<h:column>
+										<f:facet name="header">
+											<h:outputText value="Análises concluidas?" />
+										</f:facet>
+										<h:outputText value="SIM" rendered="#{f.analiseConcluida}" />
+										<h:outputText value="NÃO" rendered="#{!f.analiseConcluida}" />
+									</h:column>
+				
+									<h:column>
+										<f:facet name="header">
+											<h:outputText value="Última atualização" />
+										</f:facet>
+										<h:outputText value="#{f.ultimaAtualizacao}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss"/>
+										</h:outputText>
+									</h:column>
+									
+									<h:column>
+										<f:facet name="header">
+											<h:outputText value="Prioridade" />
+										</f:facet>
+										
+										<h:panelGroup rendered="#{!f.analiseConcluida}">
+											<div class="priority bg-none">
+												<h:graphicImage value="/images/ajax-loader.gif" />
+											</div>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{f.analiseConcluida}">
+											<h:panelGroup id="tooltipo_panel_#{f.ficha.id}" layout="block" styleClass="form-grid-1" style="cursor: help;">
+												<div class="priority bg-mix" style="--percentage: calc(#{f.priorizacaoMax} * 20);">
+													<h:outputText value="#{f.priorizacaoMax}" />
+													<h:outputText value="#{f.hasErrors() ? '*' : ''}" />
+												</div>
+												<rich:tooltip for="tooltipo_panel_#{f.ficha.id}">
+													<div>
+														<strong><label>Erro na execução?:</label></strong>
+														#{f.hasErrors() ? 'SIM' : 'NÃO'}
+													</div>
+													<div>
+														<strong><label>Prioridade (média):</label></strong>
+														<h:outputText value="#{f.priorizacaoMedia}" />
+													</div>
+													<div>
+														<strong><label>Prioridade (mediana):</label></strong>
+														<h:outputText value="#{f.priorizacaoMediana}" />
+													</div>
+													<div>
+														<strong><label>Classificação:</label></strong>
+														<h:outputText value="#{f.outputClassificacoes}" />
+													</div>
+													<div>
+														<strong><label>Ocorrências:</label></strong>
+														<h:outputText rendered="#{f.ocorrencias == null}" value="Não encontradas"/>
+														<h:panelGroup rendered="#{f.ocorrencias != null}">
+															<ul>
+																<ui:repeat var="item" value="#{f.outputOcorrencias.toArray()}">
+																	<li><h:outputText value="#{item}" /></li>
+																</ui:repeat>
+															</ul>
+														</h:panelGroup>
+													</div>
+												</rich:tooltip>
+											</h:panelGroup>
+										</h:panelGroup>
+										
+									</h:column>
+									
+									<h:column>
+										<f:facet name="header">
+										</f:facet>
+										<a4j:commandLink disabled="#{!f.analiseConcluida}" execute="@this" oncomplete="#{rich:component('modalAnalise')}.show();" action="#{acompanhamentoAnaliseFichaIaMBean.processarFichaComIa}" >
+											<f:param name="index" value="#{acompanhamentoAnaliseFichaIaMBean.resultadosList.rowIndex}" />
+											<h:graphicImage value="/images/alterar.png" alt="Refazer análise" title="Refazer análise" rendered="#{f.analiseConcluida}"/>
+											<h:graphicImage value="/images/alterar_off.png" alt="Refazer análise" title="Refazer análise" rendered="#{!f.analiseConcluida}"/>
+										</a4j:commandLink>
+									</h:column>
+									<h:column>
+										<f:facet name="header">
+										</f:facet>
+										<h:link outcome="/avaliacao/preenchimentoFichaAvaliacao/analiseIa/visualizacaoAnaliseIa" disabled="#{!f.analiseConcluida}"
+											rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" rendered="#{f.analiseConcluida}"/>
+											<h:graphicImage value="/images/lupa_off.png" alt="Visualizar" title="Visualizar" rendered="#{!f.analiseConcluida}"/>
+											<f:param name="idFicha" value="#{f.ficha.id}"/>
+											<f:param name="idTipoAvaliacao" value="#{f.ficha.tipoAvaliacao}"/>
+										</h:link>
+									</h:column>
+								
+								</h:dataTable>
+								</div>
+							
+							</h:panelGroup>
+							<sucupira:paginacaoListagem metodoCarregamentoDados="#{acompanhamentoAnaliseFichaIaMBean.carregaResultados}" valueMBean="#{acompanhamentoAnaliseFichaIaMBean.controladorPaginacao}" reRender="listaFichas"/> 
+						</h:panelGroup>
+					</div>
+				</div>
+				
+			</h:form>
+			<rich:popupPanel id="modalAnalise" modal="true" width="640" height="480">
+				<f:facet name="header">
+			        <h:outputText value="Configuração da análise da ficha" />
+			    </f:facet>
+			    <f:facet name="controls">
+			        <h:commandButton type="button" action="#" value="X" styleClass="btn"
+			                        onclick="#{rich:component('modalAnalise')}.hide();" />
+			    </f:facet>
+			    <davi:alterarConfiguracao alteraParametrizacao="#{acompanhamentoAnaliseFichaIaMBean.alteraParametrizacao}" 
+			    	parametrizacao="#{acompanhamentoAnaliseFichaIaMBean.parametrizacao}" posExecucaoRender="listaFichas" 
+			    	enviaAnalise="#{acompanhamentoAnaliseFichaIaMBean.enviaAnalise}" 
+			    	posExecucaoJs="#{rich:component('modalAnalise')}.hide();" />
+			</rich:popupPanel>
+			
+			<rich:popupPanel id="modalAnaliseLote" modal="true" width="640" height="480">
+				<f:facet name="header">
+			        <h:outputText value="Configuração da análise das fichas em lote" />
+			    </f:facet>
+			    <f:facet name="controls">
+			        <h:commandButton type="button" action="#" value="X" styleClass="btn"
+			                        onclick="#{rich:component('modalAnaliseLote')}.hide();" />
+			    </f:facet>
+			    <davi:alterarConfiguracao alteraParametrizacao="#{acompanhamentoAnaliseFichaIaMBean.alteraParametrizacao}" 
+			    	parametrizacao="#{acompanhamentoAnaliseFichaIaMBean.parametrizacao}" posExecucaoRender="listaFichas" 
+			    	enviaAnalise="#{acompanhamentoAnaliseFichaIaMBean.analisarLote}" 
+			    	posExecucaoJs="#{rich:component('modalAnaliseLote')}.hide();" />
+			</rich:popupPanel>
+			
+		</ui:define>
+	</ui:composition>
+</html>

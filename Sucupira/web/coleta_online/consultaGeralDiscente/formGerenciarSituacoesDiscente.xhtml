@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:componenteFormulario="http://java.sun.com/jsf/composite/componenteFormulario">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Consulta Geral de Discentes</li>
+				<li>Gerenciar Situações</li>
+			</sucupira:linkModulo>
+		</ui:define>
+				        
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados do Discente
+						</div>
+						<div class="form-container">
+							<div class="form-grid-4">
+								<b><h:outputText value="Nome: " /></b>
+								<h:outputText value="#{gerenciarSituaçõesDiscenteMBean.obj.nome}" />
+							</div>
+			        		<div class="form-grid-4">
+								<b><h:outputText value="Programa: " /></b>
+								<h:outputText value="#{gerenciarSituaçõesDiscenteMBean.obj.programa.nome}" />
+							</div>
+							<h:panelGroup rendered="#{!gerenciarSituaçõesDiscenteMBean.obj.grauAcademico.graduacao}">
+								<div class="form-grid-4">
+									<b><h:outputText value="Curso: " /></b>
+									<h:outputText value="#{gerenciarSituaçõesDiscenteMBean.obj.curso.nome}" />
+								</div>
+							</h:panelGroup>
+							<div class="form-grid-4">
+								<b><h:outputText value="Documento: " /></b>
+								<h:outputText value="#{gerenciarSituaçõesDiscenteMBean.obj.pessoa.tipoIdentificador.dsTipoIdentificador}" /> -
+								<h:outputText value="#{gerenciarSituaçõesDiscenteMBean.obj.pessoa.dsIdentificadorRegistrado}" />
+							</div>
+							<div class="form-grid-4">
+								<b><h:outputText value="E-mail: " /></b>
+								<h:outputText value="#{gerenciarSituaçõesDiscenteMBean.obj.correioDiscente.dsCorreioEletronico}" />
+							</div>
+							<div class="form-grid-4">
+								<b><h:outputText value="Nível: " /></b>
+								<h:outputText value="#{gerenciarSituaçõesDiscenteMBean.obj.grauAcademico.nome}" />
+							</div>
+						</div>
+						<br/>
+						<div id="situacoes">
+							<div class="titulo">
+								Histórico de Situações
+							</div>
+							<div class="form-grid-2">
+								<h:messages for="remover" errorClass="mensagem erro"/>
+							</div>
+							<div class="form-container" align="center">
+								<div class="titulo listagem" style="width: 60%;">
+									Situações
+								</div>
+								<rich:dataTable id="historicoAlt" style="width: 60%;" styleClass="listagem"
+					        		value="#{gerenciarSituaçõesDiscenteMBean.obj.historicoSituacao}" var="s">
+					        		
+					        		<rich:column style="text-align: center;">
+										<f:facet name="header">
+											<div style="text-align: center;">
+												<h:outputText value="Situação"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{s.discenteSituacao.denominacao}" />
+									</rich:column>
+									
+									<rich:column style="text-align: center;">
+										<f:facet name="header">
+											<div style="text-align: center;">
+												<h:outputText value="Data da Situação"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{s.data}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</rich:column>
+									
+									<rich:column style="text-align: center;">
+										<h:commandLink id="remover" title="Remover" onclick="if(!removerInformacao()) return false" 
+										disabled="#{s.discenteSituacao.id != 1 and s.discenteSituacao.id != 3 and s.discenteSituacao.id != 4}"
+										action="#{gerenciarSituaçõesDiscenteMBean.removerSituacao(s)}">
+											<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+										</h:commandLink>
+									</rich:column>
+					        	</rich:dataTable>
+					        	
+					        	
+					        	<br/>
+								<div class="titulo" style="text-align: left;">
+									Documentos
+								</div>
+								<h:panelGroup rendered="#{gerenciarSituaçõesDiscenteMBean.obj.arquivos.size() > 0 }">
+									<br/>
+									<div class="form-container">
+										<div class="form-grid-4">
+											<center>
+												<h:dataTable styleClass="listagem" style="width: 50%;" value="#{gerenciarSituaçõesDiscenteMBean.obj.arquivos}" var="arquivo" >
+													<f:facet name="caption">
+														<h:outputText value="Anexos de alterações anteriores" />
+													</f:facet>
+													
+													<h:column>
+														<f:facet name="header">
+															<h:outputText value="Nome" />
+														</f:facet>
+														<h:commandLink action="#{arquivoMBean.recuperaArquivo(arquivo.idDocumento)}" 
+														value="#{arquivoMBean.recuperaInformacoesArquivo(arquivo.idDocumento).nome}" />
+													</h:column>
+													
+												</h:dataTable>
+												<br/>
+											</center>
+										</div>
+									</div>
+								</h:panelGroup>
+								<componenteFormulario:uploadMultiploArquivo idCampo="anexos" labelCampo="Anexos:" mBeanAnexo="#{gerenciarSituaçõesDiscenteMBean}"/>
+							</div>
+							
+							<br/><br/>
+							<div class="form-container">									
+								<div class="form-grid-4 obrigatorio" align="center">							
+									<h:commandButton styleClass="btn" id="btnAlterar" value="Alterar" style="width: 15%;"
+									action="#{gerenciarSituaçõesDiscenteMBean.alterar}"/>	
+									
+									<h:commandButton styleClass="btn" id="btnCancelarAlterar" value="Cancelar" action="#{gerenciarSituaçõesDiscenteMBean.cancelar()}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>		
+								</div>
+							</div>
+							<br/>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

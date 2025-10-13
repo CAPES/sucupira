@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+  <ui:composition template="/layout/base.xhtml">
+	<ui:define name="info_usuario">
+	  <h:form id="form_base_interna">
+		<a4j:region>	
+          <h:panelGroup id="tempoSessionUsuario" rendered="#{loginMBean.logado}" style="display: block;  margin-left: 6px;  margin-right: 0px; width: 450px; text-align: right;">
+          	<span  id="tempoSessao"></span>
+          	<span id="botaoRenovarSession">
+          	  <h:commandLink id="btaoRenovarSession" action="#{loginMBean.renovarSession}" title="Renovar Sessão" >
+          		<h:graphicImage value="/images/refresh.png" />					
+          	  </h:commandLink>
+          	</span>
+          </h:panelGroup>	
+          <ul>
+          	<h:panelGroup rendered="#{infoUsuario.usuario.usuarioLogado !=  null}">
+          	  <li class="info-perfil" >
+          	    <div class="titulo">
+      			  <b><h:outputText value="#{infoUsuario.usuario.usuarioLogado.pessoaFisica.nmPessoa} " style="font-size: 120%;"/></b>
+        		  <h:commandLink id="retornar" action="#{logarComoMBean.logout}" style="font-size: 120%;">
+        			<h:graphicImage value="/images/user1_back.png" alt="Retornar" title="Retornar" width=""/>
+        		  </h:commandLink>
+      			</div>
+          	  </li>
+          	</h:panelGroup>
+          	<li class="info-nome">
+        	  <span class="nome" >
+          	    <h:panelGroup rendered="#{infoUsuario.usuario.usuarioLogado ==  null}">
+  				  <h:outputText value="#{infoUsuario.usuario.pessoaFisica.nmPessoa}" rendered="#{infoUsuario.usuario.usuarioLogado == null}"/>
+      			</h:panelGroup>
+      			<h:panelGroup rendered="#{infoUsuario.usuario.usuarioLogado !=  null}">
+  				  <b>Logado como:</b><h:outputText value="#{infoUsuario.usuario.pessoaFisica.nmPessoa}" />
+      			</h:panelGroup>
+      			<p style="font-size: 85%;">
+  				  <b> 
+  					<i> 
+  				      <h:outputText value="#{infoUsuario.usuario.ies.sgInstituicaoEnsino}" rendered="#{not empty infoUsuario.usuario.ies}" />
+                      <br/> 
+  				      <h:outputText value="#{infoUsuario.usuario.programa.descricao}" rendered="#{not empty infoUsuario.usuario.programa}" />
+                      <br/>
+  					</i> 
+  				  </b>
+      			</p>
+          		<br/>
+      		  </span>
+        	  <span class="seta">Seta</span>
+          	  
+        	  <ul>
+      			<li>
+  				  <h:outputLink value="#{perfilMBean.getLinkEditarPerfil()}" class="ico ico-meusdados" target="_blank">
+      				<h:outputText value="Meus Dados" />
+      			  </h:outputLink>
+      			</li>
+      			<!--<li>
+      				<h:commandLink value="Chamadas de Atendimento" action="#{chamadoAtendimentoMBean.preListar()}" styleClass="ico ico-ch"/>
+      			</li>-->
+      			<li>
+  				  <h:commandLink value="Administração" action="#{portaisMBean.entrarAdministracao}" styleClass="ico ico-df" 
+  					rendered="#{infoUsuario.acesso.administracao or infoUsuario.acesso.cau}"/>
+      			</li>
+<!--       			<li> -->
+<!--   				  <h:outputLink value="#{perfilMBean.getLinkAlteracaoSenha()}"  class="ico ico-per"  target="_blank"> -->
+<!--       				<h:outputText value="Alterar Senha" /> -->
+<!--       			  </h:outputLink> -->
+<!--       			</li> -->
+    			<li>
+    			<!-- Logout para utilizar com OAuth -->
+  				 	<h:commandLink value="Sair" action="#{loginMBean.logout}" styleClass="ico ico-log" id="botaoDeslogarSSO" immediate="true">
+  						<f:verbatim/>
+  				  	</h:commandLink>
+    			</li>
+      		  </ul>
+          	</li>
+          </ul>
+		  <a4j:jsFunction  id="deslogarSSO" name="deslogarSSO" action="#{loginMBean.logout}">
+			<f:param name="deslogarSSO" value="true" />
+		  </a4j:jsFunction>
+			
+  		  <script language="javascript">
+  			relogioSession(#{loginMBean.getMaxMinutosInactiveInterval()});
+  		  </script>  
+		</a4j:region>	
+	  </h:form>
+	</ui:define>
+
+	<ui:define name="cabecalho_rodape">
+	  <div class="migalha grid_16 fundo-cabecalho">
+		<c:if test="#{empty param.popup}">
+			<ui:insert name="caminhoPagina">
+			</ui:insert>
+		</c:if>
+	  </div>
+	  <!--
+      <div class="visualizacoes grid_4">
+    	<ul class="caixa-cinza-arredondada">
+    	  <li class="label">Ver por: </li>
+    	  <li><a href="#" class="ativo">Aplicativo</a></li>
+    	  <li><a href="#" class="ativo">Portal</a></li>
+    	</ul>
+      </div>
+	  -->
+	</ui:define>
+
+	<ui:define name="conteudo_base">
+	  <div class="grid_16 painel fundo-conteudo">
+	    <h:messages errorClass="mensagem erro" infoClass="mensagem sucesso"
+		  warnClass="mensagem aviso" id="mensagensGeraisDoSistema" globalOnly="true" />
+        <ui:insert name="conteudo"/>
+		<div class="grid_16 " style="padding-bottom: 0px;">
+		  <div class="form-container" style="margin-top: 0px; margin-right: 0px;">
+			<c:if test="#{not empty param.popup}">
+			  <div class="form-grid-4" align="center" style="margin-left: 0px; margin-right: 0px;">
+				<input type="button" onclick="javascript:self.close();" value="Fechar" class="btn" style="width: 15%;" />
+			  </div>
+			</c:if>
+			<c:if test="#{not empty param.relatorio}">
+			  <div class="form-grid-1" align="right" style="margin-left: 0px; margin-right: 0px; width: 5%;">
+				<center>
+				  <a href="#" onclick="linkRelatorio(this);" id="linkImpressao">
+				    <img src="#{request.contextPath}/images/ico-imprimir.png" alt="Gerar Página de Impressão" 
+                      title="Gerar Página de Impressão" /> Imprimir
+				  </a>
+				</center>
+
+              </div>
+			</c:if>
+		  </div>
+		</div>
+	  </div>
+    </ui:define>
+  </ui:composition>
+</html>

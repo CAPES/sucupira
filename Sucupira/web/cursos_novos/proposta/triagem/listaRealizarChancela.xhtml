@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<h:panelGroup layout="block" id="listaProposta" rendered="#{not empty realizarTriagemMBean.mapaPendencia}">
+		<div class="grid_16 painel azul">
+	       	<div class="conteudo-painel">
+	       		<div class="area-legendas">
+	       			<span>
+		        		<h:outputText value="Legenda:"/>
+		        	</span>
+					<span>
+						<h:graphicImage value="/images/lupa.png"/>: Visualizar
+					</span>
+					<span>
+						<h:graphicImage value="/images/relatorio.png" />: Gerar Relatório
+					</span>
+					<span>
+						<h:graphicImage value="/images/selecionar.png"/>: Selecionar
+					</span>
+				</div>
+				
+				<div class="form-container">
+					<table class="listagem tablesorter">
+						<caption>Propostas</caption>
+					</table>
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<b><h:outputText value="Total de propostas: #{realizarTriagemMBean.qteTotalPropostas}"/></b>
+						</div>
+					</div>
+					<table class="listagem tablesorter">
+						<thead>
+							<tr>
+								<c:if test="#{realizarTriagemMBean.chancelar}">
+									<th class="noSorter">
+										<h:selectBooleanCheckbox value="#{realizarTriagemMBean.marcarTodas}" 
+															checked="#{realizarTriagemMBean.marcarTodas}" valueChangeListener="#{realizarTriagemMBean.marcarPropostas}" 
+															disabled="#{not realizarTriagemMBean.chancelar}">
+															<f:ajax event="change" execute="@this" render="listaProposta"/>
+															</h:selectBooleanCheckbox>
+									</th>
+								</c:if>			
+								<th class="noSorter">Número/Ano</th>
+								<th>Programa</th>
+								<th>IES</th>
+								<th>Área de Avaliação Atual</th>
+								<th>Área de Avaliação Nova</th>
+								<th>Modalidade</th>
+								<th>Situação</th>
+								<th class="noSorter"></th>
+								<th class="noSorter"></th>
+							</tr>
+						</thead>
+						<c:forEach items="#{realizarTriagemMBean.mapaPendencia}" var="mapa">
+							<c:set var="ies" value="#{mapa.key}"/>
+							
+							<c:forEach items="#{mapa.value}" var="p">
+								<tr>
+									<c:if test="#{realizarTriagemMBean.chancelar}">
+										<td>
+											<h:selectBooleanCheckbox value="#{realizarTriagemMBean.checkedPendencias[p]}" 
+															checked="#{realizarTriagemMBean.checkedPendencias[p]}"
+															disabled="#{not realizarTriagemMBean.chancelar}" />
+										</td>
+									</c:if>
+									
+									<td>
+										<h:outputText value="#{p.proposta.numeroAno}"/>
+									</td>
+									<td>
+										<h:outputText value="#{p.proposta.descricaoPrograma}"/>
+									</td>
+									<td>
+										<h:outputText value="#{ies.sgInstituicaoEnsino}"/>
+									</td>
+									<td>
+										<h:outputText value="#{p.areaConhecimentoAtual.areaAvaliacao.nome}"/>
+									</td>
+									<td>
+										<h:outputText value="#{p.areaConhecimentoNova.areaAvaliacao.nome}"/>
+									</td>
+									<td>
+										<h:outputText value="#{p.proposta.modalidade.nome}"/>
+									</td>
+									<td>
+										<h:outputText value="#{p.proposta.situacao.tipo.nome}"/>
+									</td>
+									
+									<td class="noSorter">
+										<h:commandLink action="#{consultadorPropostaMBean.visualizar(p.proposta)}">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:commandLink>
+									</td>
+									
+									<td class="noSorter">
+										<h:commandLink action="#{relatorioGeralPropostaMBean.gerarRelatorio(p.proposta,false)}"  target="_blank">
+											<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+										</h:commandLink>
+									</td>
+									
+									<td class="noSorter">
+										<h:commandLink action="#{realizarTriagemMBean.iniciarRealizarTriagem(p.proposta)}">
+											<h:graphicImage value="/images/selecionar.png" title="Selecionar"/>
+										</h:commandLink>
+									</td>
+								</tr>
+							</c:forEach>
+						</c:forEach>
+					</table>
+					
+					<h:panelGroup layout="block" rendered="#{realizarTriagemMBean.chancelar}">
+						<sucupira:confirmacaoCPFSenha/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="chancelar" value="Chancelar Selecionadas" 
+									action="#{realizarTriagemMBean.chancelarMarcadas}" style="width: 20% !important;"/>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+		        </div>
+	        </div>
+		</div>
+		
+	</h:panelGroup>
+	
+</html>

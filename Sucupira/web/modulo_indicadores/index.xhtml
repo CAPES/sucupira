@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo ultimoLink="#{true}">			
+			</sucupira:linkModulo>			
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form styleClass="formAbas">
+				<div class="grid_16 painel">
+					<div class="conteudo-painel">
+						<ul class="nav-tabs">
+							<li><a id="aba1" href="#aba1">Relatórios</a></li>							
+						</ul>
+						
+						<div class="abas-conteudo">
+							<div id="aba1" class="aba">
+								<span id="operacoes-subsistema" class="reduzido" >									
+									<ul>	
+										<li>Indicadores
+											<ul>
+												<li>
+													<h:link value="Painel de Indicadores" outcome="teste_integracao"/>
+												</li>												
+												<li> 
+													<h:commandLink id="gerarRel1" action="#{relatoriosDeIndicadoresDeProducoesMBean.iniciarGeracaoParametros}" value="Produção média em livros dos docentes permanentes do programa">
+														<f:param name="subTipoRelatorio" value="1"/>
+													</h:commandLink>
+												</li>		
+												<li> 
+													<h:commandLink id="gerarRel2" action="#{relatoriosDeIndicadoresDeProducoesMBean.iniciarGeracaoParametros}" value="Número de produções vinculadas às teses ou dissertações ">
+														<f:param name="subTipoRelatorio" value="2"/>
+													</h:commandLink>
+												</li>												
+												<li> 
+													<h:commandLink action="#{relatoriosDeIndicadoresDeProducoesMBean.iniciarGeracaoParametros}" value="Produção técnica dos discentes">
+														<f:param name="subTipoRelatorio" value="3"/>
+													</h:commandLink>
+												</li>													
+											</ul>
+										</li>
+									</ul>
+								</span>
+							</div>	
+						</div>
+					</div> 
+				</div>
+				
+			</h:form>
+			<script type="text/javascript">
+				configurarAbas(".formAbas");
+			</script>
+			
+			<ui:param name="aba" value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba'): 'aba1'}" />
+			
+			<script type="text/javascript">
+				exibirAba(#{aba});
+			</script>		
+		</ui:define>
+		
+	</ui:composition>
+</html>

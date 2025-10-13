@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>#{suspensaoPropostaMBean.descricaoOperacao}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="form-grid-4">	
+					<h:messages for="dataInicial" errorClass="mensagem erro"/>
+				</div>
+				<div class="form-grid-4">	
+					<h:messages for="dataFinal" errorClass="mensagem erro"/>
+				</div>
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+					
+						<div class="form-container">
+						
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkNumeroAno" value="#{suspensaoPropostaMBean.checkNumeroAno}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Número/Ano da Proposta:" onclick="check('form:checkNumeroAno')"/>
+									<h:inputText id="numeroProposta" value="#{suspensaoPropostaMBean.numeroProposta}" size="6" maxlength="6"
+										alt="inteiro" style="width: 25%;" onclick="getElementById('form:checkNumeroAno').checked=true;"/>/
+									<h:inputText id="ano" value="#{suspensaoPropostaMBean.anoProposta}" size="4" maxlength="4"
+										alt="ano" style="width: 20%;" onclick="getElementById('form:checkNumeroAno').checked=true;"/>
+								</div>
+							</div>
+									
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkIes" value="#{suspensaoPropostaMBean.checkIes}"/>
+								</div>
+			
+								<div class="form-grid-3">
+									<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes');" />
+									<h:panelGroup>
+										<sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+											value="#{suspensaoPropostaMBean.ies.nmPessoa}" 
+											valueId="#{suspensaoPropostaMBean.ies.id}" 
+					 						onclick="getElementById('form:checkIes').checked=true;"/>
+									</h:panelGroup>
+								</div>
+							</div>	        							
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{suspensaoPropostaMBean.checkPrograma}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+									<h:inputText id="programa" style="width: 100%; max-width: 100%;" onclick="getElementById('form:checkPrograma').checked=true;" 
+										value="#{suspensaoPropostaMBean.programa}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkEtapa" value="#{suspensaoPropostaMBean.checkEtapa}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Etapa da Avaliação:" onclick="check('form:checkEtapa')"/>
+									<h:selectOneMenu id="etapaAvaliacao" value="#{suspensaoPropostaMBean.etapa.id}" onclick="getElementById('form:checkEtapa').checked=true;">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{suspensaoPropostaMBean.etapasAvaliacao}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkModalidade" value="#{suspensaoPropostaMBean.checkModalidade}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Modalidade:" onclick="check('form:checkModalidade')"/>
+									<h:selectOneMenu id="modalidade" onclick="getElementById('form:checkModalidade').checked=true;"
+										value="#{suspensaoPropostaMBean.modalidade.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{comboBoxMBean.modalidadesPrograma}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkModalidadeEnsino" value="#{suspensaoPropostaMBean.checkModalidadeEnsino}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Modalidade de Ensino:" onclick="check('form:checkModalidadeEnsino')"/>
+									<h:selectOneMenu id="modalidadeEnsino" onclick="getElementById('form:checkModalidadeEnsino').checked=true;"
+										value="#{suspensaoPropostaMBean.modalidadeEnsino.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{comboBoxMBean.modalidadesEnsino}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkCalendario" value="#{suspensaoPropostaMBean.checkCalendario}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Calendário:" onclick="check('form:checkCalendario')"/>
+									<h:selectOneMenu id="calendario" onclick="getElementById('form:checkCalendario').checked=true;"
+										value="#{suspensaoPropostaMBean.calendario.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{suspensaoPropostaMBean.calendarios}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<h:panelGroup rendered="#{!suspensaoPropostaMBean.cancelamentoSuspensao}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br />
+										<h:selectBooleanCheckbox id="checkSituacao" value="#{suspensaoPropostaMBean.checkSituacao}"/>
+									</div>				
+									<div class="form-grid-2">
+										<h:outputLabel value="Situação:" onclick="check('form:checkSituacao')"/>
+										<h:selectOneMenu id="situacao" value="#{suspensaoPropostaMBean.situacao}" 
+											onclick="getElementById('form:checkSituacao').checked=true;">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+											<f:selectItems value="#{suspensaoPropostaMBean.situacoesProposta}"/>
+										</h:selectOneMenu>										
+									</div>											
+								</div>
+							</h:panelGroup>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkArea" value="#{suspensaoPropostaMBean.checkArea}" />
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Área de Avaliação:" onclick="check('form:checkArea')" />
+									<h:selectOneMenu id="area"  onclick="getElementById('form:checkArea').checked=true;"
+										value="#{suspensaoPropostaMBean.areaAvaliacao.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{suspensaoPropostaMBean.areasAvaliacao}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPeriodo" value="#{suspensaoPropostaMBean.checkPeriodo}"/>
+								</div>
+								<div class="form-grid-2" style="width:60%;" onclick="check('form:checkPeriodo')">
+									<h:outputLabel value="Período da Solicitação:" onclick="check('form:checkPeriodo')"/>
+									<rich:calendar converter="dateConverter" datePattern="dd/MM/yyyy" inputStyle="width: 15%;" id="dataInicial"
+							        	value="#{suspensaoPropostaMBean.dataInicial}" enableManualInput="true" title="Data Inicial"
+							        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+						        	a
+						        	<rich:calendar converter="dateConverter" datePattern="dd/MM/yyyy" inputStyle="width: 15%;" id="dataFinal"
+							        	value="#{suspensaoPropostaMBean.dataFinal}" enableManualInput="true" title="Data Final"
+							        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+								</div>
+							</div>
+							<h:panelGroup rendered="#{suspensaoPropostaMBean.cancelamentoSuspensao}">
+								<div class="form-container">
+									<div class="form-grid-4">
+										<h:outputLabel value="Exportar relatório para: "/>
+									</div>
+									
+									<div class="form-container">
+										<h:selectOneRadio value="#{suspensaoPropostaMBean.tipoExibicaoRelatorio}" styleClass="radioright">
+											<f:selectItem itemValue="html" itemLabel="HTML" />
+											<f:selectItem itemValue="xlsx" itemLabel="XLSX"/>
+										</h:selectOneRadio>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="consultar" value="Consultar"
+										action="#{suspensaoPropostaMBean.consultar}" style="width: 15%;"/>
+									
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{suspensaoPropostaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+				        </div>
+				        <br/>
+			        </div>
+				</div>
+				
+		        <h:panelGroup rendered="#{not empty suspensaoPropostaMBean.propostas}">
+			        <div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+						
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+							</div>
+							<br></br>
+							
+					        <h:dataTable id="listagemProposta" styleClass="listagem" value="#{suspensaoPropostaMBean.propostas}" var="proposta">
+								<f:facet name="caption">
+									Propostas
+								</f:facet>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:selectBooleanCheckbox id="checkAll" value="#{suspensaoPropostaMBean.checkAll}" onclick="checkAll(this, 'proposta')" />
+									</f:facet>
+									
+									<h:selectBooleanCheckbox  value="#{proposta.selecionado}" styleClass="proposta" >
+										<f:ajax event="change" execute="@this"/>
+									</h:selectBooleanCheckbox>
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:outputLabel value="Nº/Ano" />
+									</f:facet>
+									<h:outputText value="#{proposta.numeroAno}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:outputLabel value="Programa" />
+									</f:facet>
+									<h:outputText value="#{proposta.nomePrograma}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:outputLabel value="Instituição de Ensino" />
+									</f:facet>
+									<h:outputText value="#{proposta.nomeSiglaIes}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:outputLabel value="Coordenador" />
+									</f:facet>
+									<h:outputText value="#{proposta.nomeCoordenador}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:outputLabel value="Área de Avaliação" />
+									</f:facet>
+									<h:outputText value="#{proposta.nomeAreaAvaliacao}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:outputLabel value="Modalidade" />
+									</f:facet>
+									<h:outputText value="#{proposta.modalidade}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:outputLabel value="Situação" />
+									</f:facet>
+									<h:outputText value="#{proposta.tpSituacao}" />
+								</h:column>
+							
+								<h:column>
+									<h:panelGroup rendered="#{!suspensaoPropostaMBean.cancelamentoSuspensao}">
+										<h:link outcome="/cursos_novos/view/viewPropostaPopup?popup=true" target="_blank" 
+											onclick="window.open(this.href, this.target, 'width=1024,height=768,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage id="lupa" url="/images/lupa.png" alt="Visualizar"  title="Visualizar" width="16px;" height="16px;"/>
+											<f:param name="proposta" value="#{proposta.idProposta}" />
+										</h:link>
+									</h:panelGroup>
+									<h:panelGroup rendered="#{suspensaoPropostaMBean.cancelamentoSuspensao}">
+										<h:link outcome="/cursos_novos/suspensao/viewPropostaSuspensao?popup=true" target="_blank" 
+											onclick="window.open(this.href, this.target, 'width=1024,height=768,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage id="lupaJustificativa" url="/images/lupa.png" alt="Visualizar"  title="Visualizar" width="16px;" height="16px;"/>
+											<f:param name="proposta" value="#{proposta.idProposta}" />
+										</h:link>
+									</h:panelGroup>
+								</h:column>
+							
+							</h:dataTable>
+					        
+					        <sucupira:paginacao valueMBean="#{suspensaoPropostaMBean}" reRender="form" />
+					        
+					        <div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="suspender" value="Suspender"
+										action="#{suspensaoPropostaMBean.iniciarSuspensao}" style="width: 15%;" 
+										rendered="#{!suspensaoPropostaMBean.cancelamentoSuspensao}"/>
+										
+									<h:commandButton styleClass="btn" id="cancelarSuspensao" value="Cancelar Suspensão"
+										action="#{suspensaoPropostaMBean.cancelarSuspensaoProposta}" style="width: 15%; font-size: smaller;" 
+										rendered="#{suspensaoPropostaMBean.cancelamentoSuspensao}"/>
+									
+									<h:commandButton id="cancelar2" styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{suspensaoPropostaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:panelGroup>
+			</h:form>
+			
+			<style>
+				.grid td {
+				    display: block;
+				    float: left;
+				    white-space: nowrap;
+				    width: 6%;
+				    box-sizing: border-box;
+				}
+				
+				.grid td:nth-child(2n+3) {
+				    clear: left;
+				}
+				
+				.checkmark {
+				  display: block;
+				  float: left;
+				  white-space: nowrap;
+				  width: 6%;
+				  box-sizing: border-box;
+				  size: 20.8, 16;
+				}
+			</style>
+
+		</ui:define>
+	</ui:composition>
+</html>

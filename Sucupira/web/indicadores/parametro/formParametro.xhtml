@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Parâmetros</li>
+				<li>Cadastrar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{parametroMBean.voltarListagem}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Parâmetros
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="form-container">
+							<div class="titulo">
+								Dados Gerais
+							</div>
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio">	
+									<h:outputLabel for="nome" value="Nome"/>
+									<h:inputText id="nome" label="Nome do Parâmetro" maxlength="200"  value="#{parametroMBean.obj.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio">	
+									<h:outputLabel for="url" value="Nome na URL"/>
+									<h:inputText id="url" label="Nome do Parâmetro na URL" maxlength="200"  value="#{parametroMBean.obj.url}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1">
+									<h:outputLabel for="visivel" value="O parâmetro será visível no portal público?"/>
+								</div>
+								<div class="form-grid-1">
+									<h:selectBooleanCheckbox id="visivel" value="#{parametroMBean.obj.visivel}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4 ">
+									<h:outputLabel value="Descrição"/>
+									<h:inputTextarea id="descricao" rows="5"  
+										value="#{parametroMBean.obj.descricao}"
+										onkeydown="limitarCampo(this, 4000);contarCaracteres(this,'qtdDescricao');" 
+										onkeyup="limitarCampo(this, 4000);contarCaracteres(this,'qtdDescricao');"
+										onblur="limitarCampo(this, 4000);contarCaracteres(this,'qtdDescricao');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdDescricao">${empty parametroMBean.obj.descricao.length() ? 
+										'0' : parametroMBean.obj.descricao.length()}</span>/4000
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Cadastrar" action="#{parametroMBean.cadastrar}" rendered="#{parametroMBean.obj.id == 0}"/>
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Alterar" action="#{parametroMBean.alterar}" rendered="#{parametroMBean.obj.id != 0}"/>
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" id ="btnCancelar"
+									action="#{parametroMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+					</div>
+				</div>
+				
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

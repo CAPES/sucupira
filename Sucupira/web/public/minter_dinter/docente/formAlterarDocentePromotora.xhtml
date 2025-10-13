@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/public/base_publica_minter_dinter.xhtml">
+		
+		<ui:define name="pagina_atual">
+			<li>Corpo Docente Promotor</li>
+		</ui:define>
+		
+		<ui:define name="conteudo_projeto">
+			<h3>
+				Alterar Docente Promotora
+			</h3>
+			
+			<div class="row">
+				<div class="col-md-3">	
+					<h:outputLabel for="tpIdentificador" value="Tipo do Documento:"/>
+				</div>
+				<div class="col-md-2" >
+					<h:outputText id="tpIdentificador" 
+					value="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.pessoaFisica.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+				</div>
+				
+				<div class="col-md-2">	
+					<h:outputLabel for="identificador" value="Documento:"/>
+				</div>
+				<div class="col-md-2 ">
+					<h:outputText id="identificador" 
+					value="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.pessoaFisica.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}"/>
+				</div>
+			</div>
+			
+			<div class="row">
+				<div class="col-md-3 ">	
+					<b><h:outputLabel for="nome" value="Nome:"/></b>
+				</div>
+				<div class="col-md-8 ">
+					<h:outputText for="nome" value="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.pessoaFisica.nmPessoa}"/>
+				</div>
+			</div>
+			
+			<div class="row">
+				<div class="col-md-3">	
+					<b><h:outputLabel for="dataNascimento" value="Data de Nascimento:"/></b>
+				</div>
+				<div class="col-md-2 ">
+					<h:outputText id="dtNascimento" value="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.pessoaFisica.dtNascimento}"/>
+				</div>
+			
+				<div class="col-md-1 " >	
+					<b><h:outputLabel for="sexo" value="Sexo:"/></b>
+				</div>
+				<div class="col-md-2 ">
+					<h:outputText value="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.pessoaFisica.descricaoTpGenero}"/>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-3 ">	
+					<h:outputLabel for="nacionalidade" value="Nacionalidade:"/>
+				</div>
+				<div class="col-md-8 ">
+					<h:outputText value="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.pessoaFisica.pais.nmPais}" />
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-3">	
+					<h:outputLabel for="email" value="E-mail Institucional:"/>
+				</div>
+				<div class="col-md-8">
+					<h:outputText value="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.pessoaFisica.correioEletronico.dsCorreioEletronico}"/>
+				</div>
+			</div>
+			
+			<h4>
+				Titulação
+			</h4>
+		
+			<div class="row">
+				<div class="col-md-8">
+					<div class="form-group required">
+						<h:outputLabel class="control-label" for="nivel" value="Nível:"/>
+						<div class="input-group padrao">
+							<h:selectOneMenu styleClass="form-control" value="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.complemento.grauTitulo.id}">
+								<f:selectItem itemValue="0" itemLabel="-- SELECIONE --"/>
+								<f:selectItems value="#{grauAcademicoMBean.grausTitulacao}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+				</div>
+			
+				<div class="col-md-4">
+					<div class="form-group required">
+						<h:outputLabel class="control-label" value="Ano da Titulação:"/>
+						<div class="input-group padrao">
+							<h:inputText id="ano" title="Ano de Titulação" value="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.complemento.anoTitulo}" 
+								styleClass="form-control" alt="9999" maxlength="4"/>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<sucupira:arvoreAreaConhecimentoPublico id="treeArea" label="Área de Conhecimento"/>
+			
+			<h:panelGroup id="panel_pais_ies_titulo">
+			  <div class="row">
+				<div class="col-md-12">
+					<div class="form-group required">
+						<h:outputLabel class="control-label" value="País da Instituição" />
+						<span class="glyphicon glyphicon-question-sign" title="O país onde o docente foi titulado."/>
+						<div class="input-group padrao">
+							<h:selectOneMenu value="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.complemento.paisTitulo.id}"
+								styleClass="form-control" id="idPaisInstituicao">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+								<f:selectItems value="#{paisMBean.allCombo}" />
+								<a4j:ajax event="change" execute="@this" render=":form:auto_ies" listener="#{corpoDocentePromotorProjetoMinterDinterMBean.limparIesTitulo}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+				</div>
+			  </div>
+			</h:panelGroup>
+
+			<h:panelGroup id="auto_ies">
+			  <div class="row">
+				<div class="col-md-12">
+					<div class="form-group required">
+						<h:outputLabel class="control-label" value="Instituição" />
+						<div class="input-group padrao">
+							<sucupira:autocomplete id="instituicaoEnsinoField" styleInput="form-control"
+								value="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.complemento.instituicaoTitulo.nmPessoa}"
+								valueId="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.complemento.instituicaoTitulo.id}"
+								completionItemsMethod="#{instituicaoEnsinoMBean.autocomplete}"
+								listener="#{corpoDocentePromotorProjetoMinterDinterMBean.atualizarIesTitulo}"
+								reRender=":form:panel_pais_ies_titulo">
+							</sucupira:autocomplete>
+						</div>
+					</div>
+				</div>
+			  </div>
+			</h:panelGroup>
+			
+			<h4>
+				Vínculo
+			</h4>
+			
+			<div class="row">
+				<div class="col-md-12">
+					<div class="form-group required">
+						<h:outputLabel class="control-label" value="Categoria do Docente no Programa" />
+						<div class="input-group padrao">
+							<h:selectOneMenu id="categoriaDocente" value="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.complemento.categoria.id}" styleClass="form-control">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+								<f:selectItems value="#{categoriaDocenteMBean.comboCategoriaDocenteAtivo}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<br/>
+			<h:panelGroup rendered="#{not empty corpoDocentePromotorProjetoMinterDinterMBean.obj.quantitativos}">
+				
+				<h4>
+					Histórico de Quantitativos do Docente
+				</h4>
+				<div class="row" >
+					<div class="col-md-12 table-responsive">
+						<ui:repeat value="#{corpoDocentePromotorProjetoMinterDinterMBean.obj.quantitativos}" var="item" >
+							<table class="table table-bordered">
+								<tbody>
+									<tr>
+										<td style="width: 16%; text-align: center;"><b>Ano Base</b></td>
+										<td style="text-align:right;" ><b>Mestrado Acadêmico</b></td>
+										<td style="text-align:right;" ><b>Mestrado Profissional</b></td>
+										<td style="text-align:right;" ><b>Doutorado</b></td>
+									</tr>
+									
+									<tr>
+										<td style="text-align: center; vertical-align: middle;" rowspan="3">
+											<h:outputText value="#{item.anoBase}" />
+										</td>
+										<td style="text-align:right;" >
+											<h:inputText styleClass="form-control" value="#{item.qtMestradoAcademico}" />
+										</td>
+										<td style="text-align:right;" >
+											<h:inputText styleClass="form-control" value="#{item.qtMestradoProfissional}" />
+										</td>
+										<td style="text-align:right;" >
+											<h:inputText styleClass="form-control" value="#{item.qtDoutorado}" />
+										</td>
+									</tr>
+									<tr>
+										
+										<td style="text-align:right;" ><b>Tutoria</b></td>	
+										<td style="text-align:right;" ><b>Monografia em Graduação</b></td>
+										<td style="text-align:right;" ><b>Iniciação Científica</b></td>
+									</tr>
+									<tr>
+										<td style="text-align:right;" >
+											<h:inputText styleClass="form-control" value="#{item.qtTutoria}" />
+										</td>
+										<td style="text-align:right;" >
+											<h:inputText styleClass="form-control" value="#{item.qtMonografiaGraduacao}" />
+										</td>
+										<td style="text-align:right;" >
+											<h:inputText styleClass="form-control" value="#{item.qtIniciacaoCientifica}" />
+										</td>
+									</tr>
+								</tbody>
+							</table>
+							<br/>
+						</ui:repeat>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<div class="row">
+				<div class="col-md-12 text-center">
+					<div class="btn-group">
+						<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{corpoDocentePromotorProjetoMinterDinterMBean.cancelarAlteracao}"
+						onclick="if(!cancelarOperacao()) return false"/>
+						
+						<h:commandButton styleClass="btn btn-primary" value="Alterar" action="#{corpoDocentePromotorProjetoMinterDinterMBean.alterar}"/>
+					</div>
+				</div>
+			</div>
+			
+		</ui:define>
+	</ui:composition>
+</html>

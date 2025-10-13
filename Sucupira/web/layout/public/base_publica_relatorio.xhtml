@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/public/base_publica_geral.xhtml">
+	
+		<ui:define name="topo">
+			 <link rel="stylesheet" target="head" media="print" href="#{request.contextPath}/css/print-relatorio.css" />
+		</ui:define>
+	
+		<ui:define name="pos_barra_topo">
+		</ui:define>
+	
+		<ui:define name="conteudo_geral">
+			<div id="conteudo_base">
+				
+			  <div class="container">
+			    <div class="row">
+			      <div class="col-xs-12">
+		          	<div class="row">
+    		      	  <div class="col-md-10 col-md-offset-2">
+				        <div class="conteudo-container relatorio-impressao #{tipoRelatorio}">
+				          <div class="conteudo">
+				        	<div class="relatorio-cabecalho">
+								<div class="logoc">
+									<img src="#{request.contextPath}/images/logo-capes.png" title="Capes" />
+									<a class="menu" style="">
+									
+										<c:if test="#{moduloAtual != null}">
+											<h:link id="moduloAtual" outcome="#{moduloAtual.pagina}" value="#{moduloAtual.nome}" />
+										</c:if>
+									</a>
+								</div>
+								<div class="texto">
+									<strong>Plataforma Sucupira</strong><br />
+									<span class="data-atual">Emitido em 
+										<h:outputText value="#{loginMBean.dataAtual}" >
+											<f:convertDateTime pattern="dd/MM/yyy"/>
+										</h:outputText> 
+										às 
+										<h:outputText value="#{loginMBean.dataAtual}" >
+											<f:convertDateTime pattern="HH:mm"/>
+										</h:outputText>
+									</span>
+								</div>
+								<div class="logoc">
+									<img src="#{request.contextPath}/images/logo-sucupira-menor.png" title="Sucupira" />
+								</div>
+							</div>
+				        	
+				        	<div class="relatorio-conteudo">
+								<ui:insert name="conteudo">
+								</ui:insert>
+							</div>
+				        	
+				        	
+			        		<div class="relatorio-rodape">
+								<div class="icone">
+									<a href="javascript:history.back(-1)" class="voltar" title="Voltar" >Voltar</a>
+								</div>
+								<div class="texto">
+									Setor Bancário Norte, Quadra 2, Bloco L, Lote 06, CEP 70040-020 - Brasília, DF<br />
+									CNPJ 00889834/0001-08 - Copyright 2022 Capes. Todos os direitos reservados.
+								</div>
+								<div class="icone">
+									<a onclick="window.print();" class="imprimir" title="Imprimir">Imprimir</a>
+								</div>
+			        		</div>
+						  </div>
+						</div>
+			          </div>
+			        </div>
+			      </div>
+			    </div>
+			  </div>
+			</div>
+						
+			<rich:jQuery timing="immediate"/>
+		</ui:define>
+		<ui:define name="rodape_capes">
+		</ui:define>
+	</ui:composition>
+</html>

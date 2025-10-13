@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+	<composite:interface>
+		<composite:attribute name="idCheck" required="true" default="idCheck" shortDescription="Identificador do checkbox que marca se o filtro será utilizado na consulta"/>
+		<composite:attribute name="valorCheck" required="true" default="false" shortDescription="Valor do checkbox que marca se o filtro será utilizado na consulta"/>
+		<composite:attribute name="disabledCheck" default="false" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será desabilitado."/>
+		<composite:attribute name="renderedCheck" default="true" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será renderizado."/>
+		
+		<composite:attribute name="idCampoNumero" required="true" default="idCampoNumero" shortDescription="Identificador do campo número."/>
+		<composite:attribute name="valorCampoNumero" required="true" shortDescription="Valor do campo número"/>
+		<composite:attribute name="disabledCampoNumero" default="false" shortDescription="Indica se o campo número será desabilitado."/>
+		<composite:attribute name="idCampoAno" required="true" default="idCampoAno" shortDescription="Identificador do campo ano."/>
+		<composite:attribute name="valorCampoAno" required="true" shortDescription="Valor do campo ano"/>
+		<composite:attribute name="disabledCampoAno" default="false" shortDescription="Indica se o campo ano será desabilitado."/>
+		<composite:attribute name="labelCampoNumeroAno" default="Número/Ano:" shortDescription="Titulo do label do campo."/>
+
+	</composite:interface>
+	<composite:implementation>
+		<div class="form-container">
+          <div class="form-grid-1" style="width: 3%;">
+            <br/>
+            <h:selectBooleanCheckbox id="#{cc.attrs.idCheck}" value="#{cc.attrs.valorCheck}" disabled="#{cc.attrs.disabledCheck}" rendered="#{cc.attrs.renderedCheck}"/>
+          </div>
+          <div class="form-grid-1" style="width: 20%;">
+            <h:outputLabel value="#{cc.attrs.labelCampoNumeroAno}" />
+            <h:inputText id="#{cc.attrs.idCampoNumero}" value="#{cc.attrs.valorCampoNumero}" disabled="#{cc.attrs.disabledCampoNumero}"
+            	size="6" maxlength="6" alt="inteiro" style="width: 25%;" onclick="check('form:#{cc.attrs.idCheck}')" >
+            </h:inputText>
+            /
+            <h:inputText id="#{cc.attrs.idCampoAno}" value="#{cc.attrs.valorCampoAno}" disabled="#{cc.attrs.disabledCampoAno}"
+            	size="4" maxlength="4" alt="ano" style="width: 30%;" onclick="check('form:#{cc.attrs.idCheck}')">
+            </h:inputText>
+          </div>
+          <composite:insertChildren/>
+        </div>
+	</composite:implementation>
+</html>

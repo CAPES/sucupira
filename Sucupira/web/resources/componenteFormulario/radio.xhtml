@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+<composite:interface>
+	
+	<composite:attribute name="idCampo" required="true" default="idCombo" shortDescription="Identificador do campo"/>
+	<composite:attribute name="valorCampo" required="true" shortDescription="Valor do campo"/>
+	<composite:attribute name="labelCampo" required="true" shortDescription="Label exibido no campo"/>
+	<composite:attribute name="disabledCampo" default="false" shortDescription="Indica se o campo será desabilitado."/>
+	
+	<composite:attribute name="itensRadio" shortDescription="Itens exibidos no radio." />
+	<composite:attribute name="onChangeRender" default="" shortDescription="Identificador do componente renderizado em caso de alteração do valor no radio." />
+	<composite:attribute name="listener" default="" shortDescription="Método executado quando o radio muda de valor." method-signature="void action()"/>
+	
+	<composite:attribute name="disabledValidator" default="false" shortDescription="Identifica se será usado validator no campo."/>
+	
+</composite:interface>
+<composite:implementation>
+	<div class="form-container">
+		<div class="form-grid-4 obrigatorio">	
+			<h:outputLabel for="#{cc.attrs.idCampo}" value="#{cc.attrs.labelCampo}"/>
+		</div>
+	</div>
+	<div class="form-container">
+		<div class="form-grid-1">
+			<h:selectOneRadio id="#{cc.attrs.idCampo}" value="#{cc.attrs.valorCampo}" styleClass="radioleft" disabled="#{cc.attrs.disabledCampo}">
+				<f:selectItems value="#{cc.attrs.itensRadio}"/>
+				<f:ajax event="change" execute="@this" render="#{cc.attrs.onChangeRender}" listener="#{cc.attrs.listener}"/>
+			</h:selectOneRadio>
+		</div>
+	</div>
+</composite:implementation>
+</html>

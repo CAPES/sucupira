@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	<ui:composition id="dados"> 
+			<h:form id="formDados">
+		      <div class="content-box">
+		        <div class="box-header">
+		          <h2><h:outputText value="#{msg['texto.dados.estatiticas']}"/></h2>
+		        </div>
+		        <div class="box-body">
+		          <div class="links">
+		            <ul>
+		              <!--  <li><a href="http://sucupirapaineis.capes.gov.br" target="_blank"><h:outputText value="#{msg['label.paineis.indicadores']}"/></a></li> -->
+		              <li><a href="http://geocapes.capes.gov.br/geocapes2/" target="_blank">GEOCAPES</a></li>
+		              <li><a href="https://dadosabertos.capes.gov.br/dataset?organization=diretoria-de-avaliacao" target="_blank"><h:outputText value="#{msg['label.dados.abertos']}"/></a></li>
+		              
+		              <li><a href="#{manualMBean.linkObservatorioPos}" target="_blank"><h:outputText value="Observatório da pós-graduação"/></a></li>
+		              <li><a href="#{manualMBean.linkPainelObservatorio}" target="_blank"><h:outputText value="Painel de dados do Observatório da Pós-graduação"/></a></li>
+		              <br/>
+		              <h:panelGroup rendered="#{not empty manualMBean.manuaisDadosEstatisticas}">
+	            		  <li><h:outputText style="font-weight: bold;" value="#{msg['texto.apoio.ao.preenchimento']}" /></li>
+			              <c:forEach items="#{manualMBean.manuaisDadosEstatisticas}" var="manual">
+			          		  <li><h:commandLink value="#{manual.descricao}" action="#{manualMBean.abrirManualPorId(manual.idArquivo)}" /></li>
+			          	  </c:forEach>
+			          </h:panelGroup>
+		            </ul>
+		          </div>
+		          <div class="contatos">
+		            <div class="contato-box">
+		              <div style="padding:5px;font-weight:bold;"><h:outputText value="#{msg['texto.contato']}"/></div>
+		              <div class="contato">
+		              	<h:outputLabel for="formDados:telefoneDados" value="#{msg['texto.telefone']}"/>
+		                <p>
+		                	<h:outputText value="#{msg['texto.numero.telefone']}" id="telefoneDados" />
+		                </p>
+		              </div>
+		              <div class="contato">
+		              	<h:outputLabel value="E-mail" for="formDados:mailDados" />
+		                <p><h:outputText value="sucupira.coleta@capes.gov.br" id="mailDados" /></p>
+		              </div>
+		              <div class="contato">
+		                <h:outputLabel value="#{msg['texto.duvidas.preenchimento']}" for="formDados:duvidasDados" />
+		                <p> <h:outputText value="#{msg['texto.acesse.o']}"/> <a id="duvidasDados"
+		                    href="http://mec.cube.callsp.inf.br/auth-web/login?redirect_uri=http%3A%2F%2Fmec.cube.callsp.inf.br%2Fauto-atendimento%2Fauth-callback&amp;token_aplicacao=e3lhqm5iVYbcOEfxMMvpBw&amp;balcao_redirect_uri=%2Fauto-atendimento%2Fnavegacao-informacoes%2F#/MjMtc2U="
+		                    target="_blank"> link</a>.
+		                </p>
+		              </div>
+		            </div>
+		          </div>
+		        </div>
+		      </div>
+		    </h:form>
+  </ui:composition>
+</html>

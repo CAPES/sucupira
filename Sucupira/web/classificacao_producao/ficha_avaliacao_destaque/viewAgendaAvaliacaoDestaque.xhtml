@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="conteudo">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">Dados da Agenda de Avaliação de Destaques
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 22%;">
+							<b><h:outputText value="Evento de Indicação de Destaques:" /></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText
+								value="#{visualizarAgendaAvaliacaoDestaqueMBean.obj.evento.nome}" />
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 22%;">
+							<b><h:outputText value="Área de Avaliação:" /></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText
+								value="#{visualizarAgendaAvaliacaoDestaqueMBean.obj.areaAvaliacao.nome}" />
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 22%;">
+							<b><h:outputText value="Período:" /></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText
+								value="#{visualizarAgendaAvaliacaoDestaqueMBean.obj.periodoFormatado}" />
+						</div>
+					</div>
+					<br />
+					<h:panelGroup id="tableConsultores">
+						<h:panelGroup layout="block"
+							rendered="#{not empty visualizarAgendaAvaliacaoDestaqueMBean.consultores}">
+							<div class="titulo">Consultores Associados (#{visualizarAgendaAvaliacaoDestaqueMBean.consultores.size()})</div>
+							<div class="form-container">
+								<table class="listagem">
+									<thead>
+										<tr>
+											<td width="20%"><b>  Documento</b></td>
+											<td width="40%"><b>  Nome</b></td>
+											<td width="40%"><b>  Instituição de Ensino</b></td>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat var="consultorAssociado"
+											value="#{visualizarAgendaAvaliacaoDestaqueMBean.consultores}">
+											<tr>
+												<td><h:outputText value="#{consultorAssociado.documento}" /></td>
+												<td>
+													<h:outputText value="#{consultorAssociado.nomeConsultor}" />
+													<b><h:outputText value=" (Coordenador de Área)" rendered="#{consultorAssociado.coordenardor}"/></b>
+												</td>
+												<td><h:outputText value="#{consultorAssociado.instituicao}" /></td>
+											</tr>
+										</ui:repeat>
+									</tbody>
+								</table>
+							</div>
+						</h:panelGroup>
+					</h:panelGroup>
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:ui="http://java.sun.com/jsf/facelets"
+			xmlns:h="http://java.sun.com/jsf/html"
+			xmlns:f="http://java.sun.com/jsf/core">
+
+<ui:composition template="/layout/base_view.xhtml">
+	<ui:define name="conteudo_relatorio">
+		<div class="conteudo-painel">
+			<div id="secaoEgresso" class="titulo">Egresso</div>
+		
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>Programa:</b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.programa.nome}" />
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>Tipo de documento:</b>
+				</div>
+				<div class="form-grid-1">
+					<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.addDiscente.tipoDocumento}" />
+				</div>
+				<div class="form-grid-1">
+					<b>Número do documento:</b>
+				</div>
+				<div class="form-grid-1">
+					<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.addDiscente.numeroDocumento}" />
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>Nome:</b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.addDiscente.nome}" />
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>Data de nascimento:</b>
+				</div>
+				<div class="form-grid-1">
+					<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.addDiscente.dataNascimento}">
+						<f:convertDateTime pattern="dd/MM/yyyy"/>
+					</h:outputText>
+				</div>
+				<div class="form-grid-1">
+					<b>Sexo:</b>
+				</div>
+				<div class="form-grid-1">
+					<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.addDiscente.descricaoSexo}" />
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>Nacionalidade:</b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.addDiscente.paisNacionalidade}" />
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>ORCid:</b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.addDiscente.numeroORCid}" rendered="#{not empty visualizacaoEgressoIndicacaoMBean.egresso.addDiscente.numeroORCid}">
+						<f:converter converterId="orcidConverter"/>
+					</h:outputText>
+					<h:outputText value="-" rendered="#{empty visualizacaoEgressoIndicacaoMBean.egresso.addDiscente.numeroORCid}"/>
+					<img src="#{request.contextPath}/images/orcid-logo.png" alt="ORCid" title="ORCid" style="height: 20px; margin-left: 10px; margin-top: -6px;"/>
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>Abreviatura:</b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.addDiscente.abreviatura}" />
+				</div>
+			</div>
+	
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>E-mail:</b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.addDiscente.email}" />
+				</div>
+			</div>
+			
+			<br/>
+			<div class="titulo">Outras participações no programa</div>
+			<h:panelGroup rendered="#{not empty visualizacaoEgressoIndicacaoMBean.participacoes}">
+				<div class="form-container">
+					<table class="listagem">
+						<thead>
+							<tr>
+								<th>Tipo de participação</th>
+								<th>Período/Data</th>
+							</tr>
+						</thead>
+						<tbody>
+								<ui:repeat var="p" value="#{visualizacaoEgressoIndicacaoMBean.participacoes}">
+									<tr>
+										<td>
+											<h:outputText value="#{p.first}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.second}"/>
+										</td>
+									</tr>
+								</ui:repeat>
+						</tbody>
+					</table>
+				</div>
+			</h:panelGroup>
+			<h:panelGroup rendered="#{empty visualizacaoEgressoIndicacaoMBean.participacoes}">
+				<div class="form-container">
+					<i><h:outputLabel value="Não existem outras participações da pessoa no programa." /></i>
+				</div>
+			</h:panelGroup>
+			
+			<br/>
+			<h:panelGroup rendered="#{not empty visualizacaoEgressoIndicacaoMBean.egresso.titulo}">
+				<br/>
+				<div class="titulo">Titulação</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1">
+						<b>Nível:</b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.titulo.grauAcademico.denominacao}" />
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1">
+						<b>Ano da titulação:</b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.titulo.dataFimTitulo}">
+							<f:convertDateTime pattern="yyyy"/>
+						</h:outputText>
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1">
+						<b>Área de conhecimento:</b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.titulo.areaConhecimento.nome}" />
+					</div>
+					<div class="form-grid-1">
+						<b>País da instituição da titulação:</b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.titulo.instituicaoEnsino.pais.nmPais}" />
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1">
+						<b>Instituição da titulação:</b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.egresso.titulo.instituicaoEnsino.nomeSigla}" />
+					</div>
+				</div>
+			</h:panelGroup>
+					
+			<br/>
+			<div class="titulo">
+				<h:outputText value="Participação em turmas" />
+				<h:outputText value=" (Ano: #{visualizacaoEgressoIndicacaoMBean.ano})" rendered="#{visualizacaoEgressoIndicacaoMBean.ano > 0}"/>
+			</div>
+			<h:panelGroup rendered="#{empty visualizacaoEgressoIndicacaoMBean.egresso.turmas}">
+				<div class="form-container">
+					<i><h:outputLabel value="Não existem turmas associadas ao Egresso." /></i>
+				</div>
+			</h:panelGroup>
+			<h:panelGroup layout="block" rendered="#{not empty visualizacaoEgressoIndicacaoMBean.egresso.turmas}">
+				<table class="listagem">
+					<thead>
+						<tr>
+							<th width="10%;"><h:outputText value="Responsável"/></th>
+							<th><h:outputText value="Período/Ano"/></th>
+							<th><h:outputText value="Nome"/></th>
+							<th><h:outputText value="Disciplina"/></th>
+							<th><h:outputText value="Projeto de cooperação entre instituições"/></th>
+						</tr>
+					</thead>
+					<tbody>
+						<ui:repeat value="#{visualizacaoEgressoIndicacaoMBean.egresso.turmas}" var="dt">
+							<tr>
+								<td>
+									<h:outputText value="Sim" rendered="#{dt.responsavelTurma}"/>
+									<h:outputText value="Não" rendered="#{!dt.responsavelTurma}"/>
+								</td>
+								<td>
+									<h:outputText value="#{dt.periodoAno}"/>
+								</td>
+								<td>
+									<h:outputText value="#{dt.nomeTurma}"/>
+								</td>
+								<td>
+									<h:outputText value="#{dt.addDisciplina.nomeDisciplina}"/>
+								</td>
+								<td>
+									<h:outputText value="-" rendered="#{dt.addMinterDinter.id == 0}"/>
+									<h:outputText value="#{dt.addMinterDinter.descricao}" rendered="#{dt.addMinterDinter.id > 0}"/>
+								</td>
+							</tr>
+						</ui:repeat>
+					</tbody>
+				</table>
+			</h:panelGroup>
+			
+
+			<br/>
+			<div class="titulo">
+				<h:outputText value="Participação em projetos de pesquisa" />
+				<h:outputText value=" (Ano: #{visualizacaoEgressoIndicacaoMBean.ano})" rendered="#{visualizacaoEgressoIndicacaoMBean.ano > 0}"/>
+			</div>
+			<h:panelGroup rendered="#{empty visualizacaoEgressoIndicacaoMBean.egresso.membroProjetos}">
+				<div class="form-container">
+					<i><h:outputLabel value="Não existem projetos de pesquisa associados ao Egresso." /></i>
+				</div>
+			</h:panelGroup>
+			<h:panelGroup layout="block" rendered="#{not empty visualizacaoEgressoIndicacaoMBean.egresso.membroProjetos}">
+				<table class="listagem">
+					<thead>
+						<tr>
+							<th>Projeto de pesquisa</th>
+							<th>Linha de pesquisa</th>
+							<th>Área de concentração</th>
+							<th>Natureza do projeto</th>
+							<th>Situação</th>
+						</tr>
+					</thead>
+					<tbody>
+						<ui:repeat var="projetoPesquisa" value="#{visualizacaoEgressoIndicacaoMBean.egresso.membroProjetos}">
+							<tr>
+								<td><h:outputText value="#{projetoPesquisa.addContexto.nomeProjeto}"/></td>
+								<td><h:outputText value="#{projetoPesquisa.addContexto.nomeLinhaPesquisa}"/></td>
+								<td><h:outputText value="#{projetoPesquisa.addContexto.nomeAreaConcentracao}"/></td>
+								<td><h:outputText value="#{projetoPesquisa.addContexto.nomeNaturezaProjeto}"/></td>
+								<td><h:outputText value="#{projetoPesquisa.addContexto.nomeTipoSituacaoAtual}"/></td>
+							</tr>
+						</ui:repeat>
+					</tbody>
+				</table>
+			</h:panelGroup>
+
+			<br/>
+			<div class="titulo">
+				<h:outputText value="Participação em Produções Intelectuais" />
+				<h:outputText value=" (Ano: #{visualizacaoEgressoIndicacaoMBean.ano})" rendered="#{visualizacaoEgressoIndicacaoMBean.ano > 0}"/>
+			</div>
+			<h:panelGroup rendered="#{empty visualizacaoEgressoIndicacaoMBean.egresso.producoes}">
+				<div class="form-container">
+					<i><h:outputLabel value="Não existem produções intelectuais associadas ao Egresso." /></i>
+				</div>
+			</h:panelGroup>
+			<h:panelGroup rendered="#{not empty visualizacaoEgressoIndicacaoMBean.egresso.producoes}">
+				<table class="listagem">
+					<thead>
+						<tr>
+							<th>Título</th>
+							<th>Tipo da produção</th>
+							<th>Subtipo da produção</th>
+							<th>Ano da produção</th>
+						</tr>
+					</thead>
+					<tbody>
+						<ui:repeat var="producao" value="#{visualizacaoEgressoIndicacaoMBean.egresso.producoes}">
+							<tr>
+								<td><h:outputText value="#{producao.nome}"/></td>
+								<td><h:outputText value="#{producao.tipoProducao}"/></td>
+								<td><h:outputText value="#{producao.subtipoProducao}"/></td>
+								<td>
+									<h:outputText value="#{producao.dataProducao}">
+										<f:convertDateTime pattern="yyyy"/>
+									</h:outputText>
+								</td>
+							</tr>
+						</ui:repeat>
+					</tbody>
+				</table>
+			</h:panelGroup>
+
+			<br/>
+			<div class="titulo">
+				<h:outputText value="Participação em bancas de trabalho de conclusão" />
+				<h:outputText value=" (Ano: #{visualizacaoEgressoIndicacaoMBean.ano})" rendered="#{visualizacaoEgressoIndicacaoMBean.ano > 0}"/>
+			</div>
+			<h:panelGroup rendered="#{empty visualizacaoEgressoIndicacaoMBean.egresso.bancas}">
+				<div class="form-container">
+					<i><h:outputLabel value="Não existem participações em banca de trabalho de conclusão associadas ao Egresso." /></i>
+				</div>
+			</h:panelGroup>
+			<h:panelGroup rendered="#{not empty visualizacaoEgressoIndicacaoMBean.egresso.bancas}">
+				<table class="listagem">
+					<thead>
+						<tr>
+							<th>Título</th>
+							<th>Autor</th>
+							<th>Tipo de trabalho</th>
+							<th>Data da defesa</th>
+						</tr>
+					</thead>
+					<tbody>
+						<ui:repeat var="trabalhoConclusao" value="#{visualizacaoEgressoIndicacaoMBean.egresso.bancas}">
+							<tr>
+								<td><h:outputText value="#{trabalhoConclusao.addProducao.nome}"/></td>
+								<td><h:outputText value="#{trabalhoConclusao.nome}"/></td>
+								<td><h:outputText value="#{trabalhoConclusao.addProducao.subtipoProducao}"/></td>
+								<td>
+									<h:outputText value="#{trabalhoConclusao.addProducao.dataProducao}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+								</td>
+							</tr>
+						</ui:repeat>
+					</tbody>
+				</table>
+			</h:panelGroup>
+		</div>
+		<h:panelGroup rendered="#{visualizacaoEgressoIndicacaoMBean.indicacao != null}">
+			<br/>
+			<div class="conteudo-painel">
+				<h:form id="form" enctype="multipart/form-data">
+					<div class="titulo">
+						<h:outputText value="Justificativa apresentada na indicação do egresso como destaque" />
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.indicacao.justificativa}" />
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							<h:outputText value="Anexo: " />
+							<h:commandLink 	style="font-weight: bold;" title="Download" action="#{arquivoMBean.recuperaArquivo(visualizacaoEgressoIndicacaoMBean.arquivo.id)}"
+											rendered="#{visualizacaoEgressoIndicacaoMBean.arquivo.id > 0}" >
+								<h:outputText value="#{visualizacaoEgressoIndicacaoMBean.arquivo.nome}"/>
+							</h:commandLink>
+						</div>
+					</div>
+					
+					<br/>
+						
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="fechar" value="Fechar" onclick="javascript:window.close()" style="width: 15%;"/>
+						</div>									
+					</div>
+				</h:form>
+			</div>
+		</h:panelGroup>
+	</ui:define>
+</ui:composition>
+</html>

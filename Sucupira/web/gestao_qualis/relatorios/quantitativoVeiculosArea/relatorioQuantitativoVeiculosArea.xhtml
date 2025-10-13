@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Visualizar Veículo de Publicação</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados Gerais
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 5%;">
+								<b><h:outputText value="Ano:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{relatorioQuantitativoVeiculoAreaMBean.ano}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 5%;">
+								<b><h:outputText value="ISSN:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{relatorioQuantitativoVeiculoAreaMBean.obj.identificador.codigo}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 5%;">
+								<b><h:outputText value="Nome:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{relatorioQuantitativoVeiculoAreaMBean.obj.titulo}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<table class="listagem" >
+									<caption>Produções</caption>
+									
+									<tr>
+										<td>
+											<c:forEach var="area" items="#{relatorioQuantitativoVeiculoAreaMBean.dadosRelatorio.keySet()}">
+												<div class="titulo-demonstrativo">
+													<h:outputText value="#{area}"/>
+												</div>
+												
+												<c:forEach var="dados" items="#{relatorioQuantitativoVeiculoAreaMBean.dadosRelatorio.get(area)}">
+													<div class="form-container">
+														<div class="form-grid-1" style="width: 17%;">
+															<b><h:outputText value="Quantidade de Produções:"/></b>
+														</div>
+														<div class="form-grid-3">
+															<h:outputText value="${fn:length(dados.producoes)}"/>
+														</div>
+													</div>
+													
+													<br/>
+													
+													<table class="listagem">
+														<c:forEach var="producao" items="#{dados.producoes}">
+															<tr>
+																<td>
+																	<h:outputText value="#{producao.second}"/>
+																</td>
+																
+																<td width="1%">
+																	<h:link
+																		outcome="/coleta_online/envioColeta/detalhesDados/viewProducao?popup=true&amp;idProducao=#{producao.first}"
+																		rel="_blank"
+																		onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																		<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+																	</h:link>
+																</td>
+															</tr>
+														</c:forEach>
+													</table>
+													<br/>
+												</c:forEach>
+											</c:forEach>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="voltar" style="width: 15%;" value="Voltar" action="#{relatorioQuantitativoVeiculoAreaMBean.voltar}"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

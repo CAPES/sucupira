@@ -1,0 +1,169 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Disciplinas</li>
+				<li>Gerenciar Referências</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{disciplinaMBean.entrarManutencaoDisciplina}"  >
+							<h:graphicImage value="/images/listagem.png" />
+							Listar Disciplinas
+						</h:commandLink>	
+					</div>
+				</div>
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="area-legendas">
+							<h:outputText escape="false" style="text-align: justify;" 
+								value="#{disciplinaMBean.textoDescritivoReferencias}"/>
+						</div>
+						<br/>
+						<div class="titulo">
+							Dados da Disciplina
+						</div>
+						
+						<div class="form-container">
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 10%;">
+									<b><h:outputText value="Nome:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText id="nome" value="#{disciplinaMBean.obj.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 10%;">
+									<b><h:outputText value="Sigla:"/></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText id="sigla" value="#{disciplinaMBean.obj.sigla}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 10%;">
+									<b><h:outputText value="Número:"/></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText id="numero" value="#{disciplinaMBean.obj.numero}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 10%;">
+									<b><h:outputText value="Créditos:"/></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText id="creditos" value="#{disciplinaMBean.obj.creditos}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 10%;">
+									<b><h:outputText value="Ementa:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText id="ementa" value="#{disciplinaMBean.obj.ementa}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 10%;">
+									<b><h:outputText value="Bibliografia:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText id="bibliografia" value="#{disciplinaMBean.obj.bibliografia}"/>
+								</div>
+							</div>
+							
+							<br/>
+							<div class="form-container" align="center">
+								<div class="titulo listagem" style="text-align: left;">
+									Turmas
+								</div>
+								<rich:dataTable id="historico" styleClass="listagem"
+					        		value="#{disciplinaMBean.turmas}" var="t">
+			       						
+		       						<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Período/Ano"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{t.periodoAno}"/>
+									</rich:column>
+									
+		       						<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Turma"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{t.nome}" />
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Curso"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{t.disciplinaCurso.curso.nome}" />
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Nivel"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{t.disciplinaCurso.curso.grauAcademico.denominacao}" />
+									</rich:column>
+									
+									<rich:column style="width: 30%; text-align: center;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Nova Disciplina"/>
+											</div>
+										</f:facet>
+										<h:selectOneMenu id="turmasAlteracao" value="#{t.disciplinaNova.id}" style="width: 80%;">
+											<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+											<f:selectItems value="#{disciplinaMBean.getAllDisciplinas(t)}" />
+										</h:selectOneMenu>
+									</rich:column>
+					        	</rich:dataTable>
+					        	
+					        	<br/>
+					        	<h:commandButton styleClass="btn" id="realocar" style="width: 15%;"
+										value="Realocar" action="#{disciplinaMBean.alterarReferenciaDisciplina}" />
+								&nbsp;
+								<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar"
+									action="#{disciplinaMBean.voltarListagem}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

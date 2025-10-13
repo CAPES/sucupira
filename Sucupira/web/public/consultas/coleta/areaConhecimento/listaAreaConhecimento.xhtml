@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/public/base_publica_interna_verde.xhtml">
+		<ui:define name="caminhoPagina">
+			Áreas de Conhecimento
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="form-area">
+					<h3>Dados para Consulta</h3>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkNomeArea" value="#{areaConhecimentoPublicaMBean.checkNomeArea}" /> 
+						</div>								
+						<div class="form-grid-3" style="width:58.8%;">						
+							<h:outputLabel for="nomeArea" value="Área de Conhecimento: "/>
+							<h:inputText value="#{areaConhecimentoPublicaMBean.nomeArea}" maxlength="255"
+								onclick="check('form:checkNomeArea')" id="nomeArea"/> 
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkAbrangencia" value="#{areaConhecimentoPublicaMBean.checkAbrangencia}" /> 
+						</div>
+						<div class="form-grid-2">
+							<h:outputLabel value="Abrangência"/>
+							<h:selectOneMenu id="abrangencia" value="#{areaConhecimentoPublicaMBean.abrangencia}" onclick="check('form:checkAbrangencia')">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{areaConhecimentoPublicaMBean.comboAbrangencia}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+								actionListener="#{areaConhecimentoPublicaMBean.consultar}" style="width: 15%;" />	
+								 &nbsp;																		
+							<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+								action="#{areaConhecimentoPublicaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup rendered="#{not empty areaConhecimentoPublicaMBean.areas}">
+					<div class="grid_16">
+						<div class="conteudo-painel">
+							<table class="listagem publico tablesorter">
+								<caption>Áreas de Conhecimento</caption>
+								<thead>
+									<tr>
+										<th>Código</th>
+										<th>Nome da Área de Conhecimento</th>
+										<th>Abrangência</th>
+									</tr>
+								</thead>
+								<tbody>
+									<c:forEach items="#{areaConhecimentoPublicaMBean.areas}" var="item" >
+										<tr>
+											<td>
+												<h:outputText value="#{item.codigo}" />
+											</td>
+											<td>
+												<h:outputText value="#{item.nome}" />
+											</td>
+											<td>
+												<h:outputText value="#{item.tipoArea}" />
+											</td>
+										</tr>
+									</c:forEach>
+								</tbody>
+							</table>
+							
+							<sucupira:paginacao  valueMBean="#{areaConhecimentoPublicaMBean}" reRender="form" />
+						</div>
+					</div>
+				</h:panelGroup>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

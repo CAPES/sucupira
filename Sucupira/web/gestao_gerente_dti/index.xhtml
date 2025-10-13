@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+<ui:composition template="/layout/base_interna.xhtml">
+
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo ultimoLink="#{true}">
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form styleClass="formAbas">
+			<div class="grid_16 painel">
+				<div class="conteudo-painel">
+					<ul class="nav-tabs">
+						<li><a href="#aba1">Coleta Online</a></li>
+						<li><a href="#aba2">Migração de Programa</a></li>
+						<li><a href="#aba3">Lattes</a></li>
+						<li><a href="#aba4">Classificação de Produção</a></li>
+						<li><a href="#aba5">Cadastrar Documentos</a></li>
+					</ul>
+
+					<div class="abas-conteudo">
+						<div id="aba1" class="aba">
+							<span id="operacoes-subsistema" class="reduzido">
+								<ul>
+									<li>Gerenciar Fila de Processamento de Envio do Coleta
+										<ul>
+											<li>
+												<h:commandLink id="gerencia_fila_processamento" action="#{gerenciaFilaProcessamentoMBean.entrarGerenciaFila}" value="Gerenciar" />
+											</li>
+											<li>
+												<h:commandLink id="coleta_bolsa_discente" action="#{gerenciaFilaProcessamentoMBean.entrarColetaBolsaDiscente}" value="Coleta de bolsas de discentes" />
+											</li>
+										</ul>
+									</li>
+									
+									<li>Seletor
+										<ul>
+											<li>
+												<h:link id="cadastraSeletor" outcome="/gestao_gerente_dti/seletor/listagemSeletor" value="Listagem" />
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</span>
+						</div>
+						
+						<div id="aba2" class="aba">
+							<span id="operacoes-subsistema" class="reduzido">
+								<ul>
+									<li>Migração
+										<ul>
+											<h:panelGroup rendered="#{controladorMigracaoProgramaMBean.autorizado}">
+												<li>
+													<h:commandLink id="migracao_programa" action="#{controladorMigracaoProgramaMBean.inicia}" value="Realizar" />
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:link id="lista_migracao" outcome="/gestaoppg/migracaoPrograma/listagemMigracaoPrograma" value="Listar/Alterar" />
+											</li>
+										</ul>
+									</li>
+									
+									<h:panelGroup rendered="#{controladorMigracaoProgramaMBean.autorizado}">
+										<li>Verificação do Progresso
+											<ul>
+												<li>
+													<h:link id="verificar_migracao" outcome="/gestaoppg/migracaoPrograma/verificacaoMigracaoDadosPrograma" value="Listar"/>
+												</li>
+											</ul>
+										</li>
+									</h:panelGroup>
+								</ul>
+							</span>
+						</div>
+						
+						<div id="aba3" class="aba">
+							<span id="operacoes-subsistema" class="reduzido">
+								<ul>
+									<li>Erros de Atualização de Lattes
+										<ul>
+											<li>
+												<h:link id="errosAtualizacaoLattes" outcome="/gestao_gerente_dti/lattes/listaCurriculoErro" value="Listar"/>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</span>
+						</div>
+						
+						<div id="aba4" class="aba">
+							<span id="operacoes-subsistema" class="reduzido">
+								<ul>
+									<li>Coleta de Produções
+										<ul>
+											<li>
+												<h:outputLink id="coletaProducao" value="#{gestaoProducaoMBean.linkColetaProducao}" disabled="#{!infoUsuario.acesso.gerenteDTI}" >
+													Listar/Alterar
+												</h:outputLink>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</span>
+						</div>
+						
+						<div id="aba5" class="aba">
+							<span id="operacoes-subsistema" class="reduzido">
+								<ul>
+									<li>Cadastrar Documentos
+										<ul>
+											<li>
+												<h:link id="inserir_arquivos" outcome="/inserir_arquivos/formCadastro" value="Cadastrar" />
+											</li>
+										</ul>
+									</li>
+			
+								</ul>
+							</span>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</h:form>
+		<script type="text/javascript">
+				configurarAbas(".formAbas");
+			</script>
+
+		<ui:param name="aba" value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba'): 'aba1'}" />
+
+		<script type="text/javascript">
+			exibirAba(#{aba});
+		</script>
+		
+	</ui:define>
+</ui:composition>
+</html>

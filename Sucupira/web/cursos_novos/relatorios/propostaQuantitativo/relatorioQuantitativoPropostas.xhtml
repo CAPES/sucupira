@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			<h2>Relatório Quantitativo de Propostas</h2>
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+					<b><h:outputText value="Total de propostas: #{consultadorQuantitativoPropostaMBean.qteTotalPropostas}"/></b>
+				</div>
+			</div>
+			<c:forEach items="#{consultadorQuantitativoPropostaMBean.quantitativos}" var="mapa">
+				<c:set var="ies" value="#{mapa.key}"/>
+				
+				<table>
+					<tr>
+						<td colspan="5">
+							<div class="titulo cinza">
+								<b><h:outputText value="#{ies.nomeSigla} - #{consultadorQuantitativoPropostaMBean.getQuantitativoIes(ies)}"/></b>
+							</div>
+						</td>
+					</tr>
+				</table>
+				
+				<table>
+					<thead>
+						<tr>
+							<th>Área de Avaliação</th>
+							<th width="5%">TPA¹</th>
+							<th width="30%">Situação</th>
+							<th width="5%">NPS²</th>
+						</tr>
+					</thead>
+					<tbody>
+						<c:forEach items="#{consultadorQuantitativoPropostaMBean.getQuantitativoArea(ies)}" var="mapaArea">
+							
+							<c:set var="sit" value="#{consultadorQuantitativoPropostaMBean.getQuantitativoTipo(ies,mapaArea.key)}"/>
+						
+							<tr style="border-bottom:  1px solid #000000">
+								<td rowspan="#{sit.keySet.size()}" style="vertical-align: middle;"> <h:outputText value="#{mapaArea.key.nome.trim()}"/> </td>
+								<td rowspan="#{sit.keySet.size()}" style="vertical-align: middle;"> <h:outputText value="#{mapaArea.value}"/> </td>
+								<td>
+									<table>
+									<c:forEach items="#{sit}" var="mapaSit" varStatus="i">
+										<c:if test="#{i.last}">
+											<tr><td><h:outputText value="#{mapaSit.key.nome}"/></td></tr>
+										</c:if>
+										<c:if test="#{not i.last}">
+											<tr style="border-bottom:  1px solid #000000"><td><h:outputText value="#{mapaSit.key.nome}"/></td></tr>
+										</c:if>
+									</c:forEach>
+									</table>
+								</td>
+								<td>
+									<table>
+									<c:forEach items="#{sit}" var="mapaSit" varStatus="i">
+										<c:if test="#{i.last}">
+											<tr><td style="vertical-align: middle;"><h:outputText value="#{mapaSit.value}"/></td></tr>
+										</c:if>
+										<c:if test="#{not i.last}">
+											<tr style="border-bottom:  1px solid #000000;"><td style="vertical-align: middle;"><h:outputText value="#{mapaSit.value}"/></td></tr>
+										</c:if>
+									</c:forEach>
+									</table>
+								</td>
+							</tr>
+						</c:forEach>
+					</tbody>
+				</table>
+				<br/>
+			</c:forEach>
+			<table style="border-top: 2px solid #000000">
+				<tbody>
+					<tr>
+						<td><b>1.</b> Total de Propostas da Área.</td>
+					</tr>
+					<tr>
+						<td><b>2.</b> Número de Propostas na Situação.</td>
+					</tr>
+				</tbody>
+			</table>
+			
+		</ui:define>
+	</ui:composition>
+</html>

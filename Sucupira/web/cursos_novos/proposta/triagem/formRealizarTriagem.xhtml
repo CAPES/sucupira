@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Realizar Triagem</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+				
+					<div class="conteudo-painel">
+						<ui:include src="/cursos_novos/proposta/views/dadosProposta.xhtml"/>
+						<br/>
+						<ui:include src="/cursos_novos/proposta/views/detalhamentoProposta.xhtml"/>
+						<br/>
+						<ui:include src="/cursos_novos/proposta/views/dadosHistorico.xhtml"/>
+						<br/>
+						<h:form id="formGerarRelatorio" >
+							<div class="titulo">
+							Dados Gerais
+							</div>
+							Para visualizar os dados gerais da proposta, 
+							<h:commandLink action="#{consultadorPropostaMBean.gerarRelatorioView(false)}" target="_blank">
+								clique aqui
+							</h:commandLink>
+							 para gerar o relatório.
+						</h:form>
+					</div>
+					<h:form id="form2">
+						
+						<br/>
+							<div class="titulo">
+								Dados da Área de Avaliação
+							</div>
+							
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width : 30%; margin-right: 0%;">
+									<h:outputLabel value="Necessita alteração de Área de Avaliação: "/>
+									
+								</div>
+								<div class="form-grid-1 obrigatorio">
+									<h:selectBooleanCheckbox style="width : 5%; margin-left: 0%;" id="radioAlterar" 
+										value="#{realizarTriagemMBean.alterarArea}" valueChangeListener="#{realizarTriagemMBean.alterarExibicao}" >
+										 <f:ajax execute="@this" render="selecionarArea" />  
+									</h:selectBooleanCheckbox>
+								</div>
+								
+							</div>
+
+							<h:panelGroup id="selecionarArea" >
+								<h:panelGroup layout="block" rendered="#{realizarTriagemMBean.alterarArea}">
+									
+									<sucupira:treeAreaConhecimento id="arvore" renderSelection=":form2:areaAvaliacaoAtual" 
+									label="Nova Área de Conhecimento" afterSelection="#{realizarTriagemMBean.buscarAreaAvaliacao}" />
+									
+									
+									<div class="form-container">
+										<div class="form-grid-2 ">
+											<h:outputLabel for="areaAvaliacaoAtual" value="Nova Área de Avaliação"/>
+											<h:inputText disabled="true" id="areaAvaliacaoAtual" value="#{realizarTriagemMBean.areaAlteracao.nome}" />
+										</div>
+									</div>
+	
+								</h:panelGroup>
+							</h:panelGroup>
+							
+							
+								<div class="form-container obrigatorio">
+									<div class="form-grid-4 ">
+										<h:outputLabel for="justificativa" value="Parecer"/>
+										<h:inputTextarea id="justificativa" rows="5" maxlength="4000"  
+											value="#{realizarTriagemMBean.obj.justificativa}"
+											onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+											onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+											onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+										Quantidade de caracteres digitados:
+										<span id="qtdJustificativa">${empty realizarTriagemMBean.obj.justificativa.length() ? '0' : realizarTriagemMBean.obj.justificativa.length()}</span>/4000
+									</div>
+								</div>
+							
+							<sucupira:confirmacaoCPFSenha/>
+							
+							<h:panelGroup id="botoes">
+								<div class="form-container">
+									<div class="form-grid-4" align="center">
+										<h:commandButton styleClass="btn" id="salvar" style="width: 15%;"
+											 value="Salvar Parecer" action="#{realizarTriagemMBean.salvar}" />
+										
+										<h:commandButton styleClass="btn" id="aprovar" style="width: 15%;"
+											 value="Realizar Triagem" action="#{realizarTriagemMBean.confirmar}" rendered="#{realizarTriagemMBean.coordenadorArea}"/>
+										
+										<h:commandButton styleClass="btn" id="aprovarConsultor" style="width: 15%;"
+											 value="Solicitar Triagem" action="#{realizarTriagemMBean.confirmarConsultor}" rendered="#{not realizarTriagemMBean.coordenadorArea}" />
+										
+										<h:commandButton id="cancelarConsultor" styleClass="btn" style="width: 15%;" 
+											value="Cancelar" action="#{realizarTriagemMBean.iniciarConsulta}" 
+											onclick="if(!cancelarOperacao()) return false">
+										</h:commandButton>
+									</div>
+								</div>
+							</h:panelGroup>
+						</h:form>
+					</div>
+			</div>
+			<script type="text/javascript">
+
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form2:justificativa")), function(i, val) {
+						 contarCaracteres(val, 'qtdJustificativa');
+					 });
+				});
+			</script>
+		</ui:define>
+	</ui:composition>
+
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:componenteConsulta="http://java.sun.com/jsf/composite/componenteConsulta"
+      xmlns:componenteSucupira="http://java.sun.com/jsf/composite/componenteSucupira"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Migração de Programa</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							<h:outputText value="Dados da Consulta" />
+						</div>
+
+						<componenteConsulta:autocomplete valorCheck="#{consultaMigracaoProgramaMBean.checkIesOrigem}" idValorAutocomplete="#{consultaMigracaoProgramaMBean.iesOrigem.id}"
+							itensAutocomplete="#{instituicaoEnsinoMBean.autocompleteNacionais}" labelAutocomplete="Instituição de Origem:" classDivCombo="form-grid-3"
+							valorAutocomplete="#{consultaMigracaoProgramaMBean.iesOrigem.nmPessoa}" idAutocomplete="autoIesOrigem" idCheck="checkIesOrigem"
+							listener="#{consultaMigracaoProgramaMBean.carregaProgramaOrigem}" reRender=":form:programaOrigem"/>
+
+						<h:panelGroup id="programaOrigem">
+							<componenteConsulta:autocomplete 
+							    valorCheck="#{consultaMigracaoProgramaMBean.checkProgramaOrigem}" 
+							    idValorAutocomplete="#{consultaMigracaoProgramaMBean.programaOrigem.id}"
+								itensAutocomplete="#{consultaMigracaoProgramaMBean.autocompletePrograma}" 
+								labelAutocomplete="Programa de Origem:" 
+								classDivCombo="form-grid-3"
+								valorAutocomplete="#{consultaMigracaoProgramaMBean.programaOrigem.nome}" 
+								idAutocomplete="autoProgramaOrigem" 
+								idCheck="checkProgramaOrigem"
+								disabledAutocomplete="#{consultaMigracaoProgramaMBean.iesOrigem.id == 0}"
+								disabledCheck="#{consultaMigracaoProgramaMBean.iesOrigem.id == 0}" execute="@this"/>
+						</h:panelGroup>
+
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{consultaMigracaoProgramaMBean.checkAreaAvaliacaoOrigem}" id="checkAreaAvaliacaoOrigem"/>
+							</div>
+							<div class="form-grid-2">									
+								<h:outputLabel for="autocompleteAreaAv" value="Área de avaliação de origem:" />																				
+								<sucupira:autocomplete id="autocompleteAreaOrigem"  onclick="check('checkAreaAvaliacaoOrigem')"
+								 		value="#{consultaMigracaoProgramaMBean.areaAvaliacaoOrigem.nome}" 
+								 		valueId="#{consultaMigracaoProgramaMBean.areaAvaliacaoOrigem.id}" 
+									 	completionItemsMethod="#{autocompleteMBean.areaAvaliacao}"/>									
+							</div>									
+						</div>	
+
+						<componenteConsulta:autocomplete valorCheck="#{consultaMigracaoProgramaMBean.checkIesDestino}" idValorAutocomplete="#{consultaMigracaoProgramaMBean.iesDestino.id}"
+							itensAutocomplete="#{instituicaoEnsinoMBean.autocompleteNacionais}" labelAutocomplete="Instituição de Destino:" classDivCombo="form-grid-3"
+							valorAutocomplete="#{consultaMigracaoProgramaMBean.iesDestino.nmPessoa}" idAutocomplete="autoIesDestino" idCheck="checkIesDestino"
+							listener="#{consultaMigracaoProgramaMBean.carregaProgramaDestino}" reRender=":form:programaDestino"/>
+
+						<h:panelGroup id="programaDestino">
+							<componenteConsulta:combo valorCheck="#{consultaMigracaoProgramaMBean.checkProgramaDestino}" idCombo="comboProgramaDestino"
+								itensCombo="#{consultaMigracaoProgramaMBean.programasPorIesDestino}" labelCombo="Programa de Destino"
+								valorCombo="#{consultaMigracaoProgramaMBean.programaDestino.id}" idCheck="checkProgramaDestino"
+								disabledCombo="#{consultaMigracaoProgramaMBean.iesDestino.id == 0}" classDivCombo="form-grid-3"
+								disabledCheck="#{consultaMigracaoProgramaMBean.iesDestino.id == 0}" >
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+							</componenteConsulta:combo>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{consultaMigracaoProgramaMBean.checkAreaAvaliacaoDestino}" id="checkAreaAvaliacaoDestino"/>
+							</div>
+							<div class="form-grid-2">									
+								<h:outputLabel for="autocompleteAreaAv" value="Área de avaliação de destino:" />																				
+								<sucupira:autocomplete id="autocompleteAreaDestino"  onclick="check('checkAreaAvaliacaoDestino')"
+								 		value="#{consultaMigracaoProgramaMBean.areaAvaliacaoDestino.nome}" 
+								 		valueId="#{consultaMigracaoProgramaMBean.areaAvaliacaoDestino.id}" 
+									 	completionItemsMethod="#{autocompleteMBean.areaAvaliacao}"/>									
+							</div>									
+						</div>	
+
+						<componenteConsulta:combo labelCombo="Tipo de Migração:" idCombo="tipoMigacao" itensCombo="#{consultaMigracaoProgramaMBean.tiposMigracao}"
+							valorCombo="#{consultaMigracaoProgramaMBean.tipo}" execute="@this" classDivCombo="form-grid-2"
+							valorCheck="#{consultaMigracaoProgramaMBean.checkTipo}">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="#{null}"/>
+						</componenteConsulta:combo>
+
+						<sucupira:componenteExportacao radioValue="#{consultaMigracaoProgramaMBean.tipoRetorno}" listaDeTipoExportacao="#{consultaMigracaoProgramaMBean.tiposExportacao}"/>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+							</div>
+							<div class="form-grid-2">
+								<h:commandLink value="Gerar arquivo de discentes migrados."
+											   action="#{consultaMigracaoProgramaMBean.gerarRelatorioDiscente}"
+											   target="_blank">
+								</h:commandLink>
+							</div>
+						</div>
+
+						<componenteConsulta:grupoBotoes acaoBotaoCancelar="#{consultaMigracaoProgramaMBean.cancelar}" acaoBotaoConsulta="#{consultaMigracaoProgramaMBean.consulta}" />
+
+						<h:panelGroup id="listagemMigracaoPrograma" rendered="#{not empty consultaMigracaoProgramaMBean.listaMigracao}">
+
+							<br />
+							<h:dataTable styleClass="listagem" value="#{consultaMigracaoProgramaMBean.listaMigracao}" var="migracao">
+
+								<f:facet name="caption">
+									<h:outputText value="Resultado" />
+								</f:facet>
+
+								<h:column>
+									<f:facet name="header">
+										Instituição de Origem
+									</f:facet>
+									<h:outputText value="#{migracao.iesOrigem.nomeSigla}" />
+								</h:column>
+
+								<h:column>
+									<f:facet name="header">
+										Programa de Origem
+									</f:facet>
+									<h:outputText value="#{migracao.programaOrigem.descricao}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										Área de Avaliação de Origem
+									</f:facet>
+									<h:outputText value="#{migracao.programaOrigem.areaConhecimento.areaAvaliacao.nome}" />
+								</h:column>
+
+								<h:column>
+									<f:facet name="header">
+										Instituição de Destino
+									</f:facet>
+									<h:outputText value="#{migracao.iesDestino.nomeSigla}" />
+								</h:column>
+
+								<h:column>
+									<f:facet name="header">
+										Programa de Destino
+									</f:facet>
+									<h:outputText value="#{migracao.programaDestino.descricao}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										Área de Avaliação de Destino
+									</f:facet>
+									<h:outputText value="#{migracao.programaDestino.areaConhecimento.areaAvaliacao.nome}" />
+								</h:column>
+
+								<h:column>
+									<f:facet name="header">
+										Tipo de Migração
+									</f:facet>
+									<h:outputText value="#{migracao.tipo.titulo}" />
+								</h:column>
+
+								<h:column>
+									<f:facet name="header">
+										Data da Migração
+									</f:facet>
+									<h:outputText value="#{migracao.dataMigracao}" >
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+								</h:column>
+
+								<h:column>
+									<h:link outcome="/gestaoppg/migracaoPrograma/viewDadosMigracaoPrograma.xhtml" target="_blank"
+										onclick="window.open(this.href, this.target, 'width=1024,height=768,scrollbars=yes,resizable=yes'); return false">
+										<h:graphicImage value="/images/lupa.png" title="Visualizar"/>
+										<f:param name="migracao" value="#{migracao.id}"/>
+										<f:param name="popup" value="true"/>
+									</h:link>
+								</h:column>
+
+								<h:column>
+									<h:commandLink action="#{controladorMigracaoProgramaMBean.iniciaAlteracao}">
+										<h:graphicImage value="/images/alterar.png" title="Alterar"/>
+										<f:param name="migracao" value="#{migracao.id}"/>
+									</h:commandLink>
+								</h:column>
+
+							</h:dataTable>
+
+                            <sucupira:paginacaoListagem valueMBean="#{consultaMigracaoProgramaMBean.paginacao}"
+														metodoCarregamentoDados="#{consultaMigracaoProgramaMBean.carregaDadosListagem}"
+														reRender="listagemMigracaoPrograma"/>
+
+
+
+
+
+                        </h:panelGroup>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

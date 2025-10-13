@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+
+  <ui:composition template="/layout/base_geral.xhtml">
+	
+    <ui:define name="header">
+        <h:head>
+          <title>Plataforma Sucupira</title>
+    	
+    		<meta name="author" content="UFRN - SINFO e CAPES - DTI"></meta>
+    		<meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+    		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    		<meta http-equiv="X-Frame-Options" content="sameorigin"/>
+    		<meta http-equiv="X-Content-Type-Options" content="nosniff"/>
+    		<link rel="shortcut icon" href="#{request.contextPath}/images/favicon.ico" type="image/x-icon" />
+    		<h:outputStylesheet name="tema.css" target="head" media="all"/>
+    		<h:outputStylesheet name="sucupira.css" target="head" media="all"/>
+    		<h:outputStylesheet name="jquery-ui.css" target="head" media="all"/>
+    		<h:outputStylesheet name="table-sorter.css" target="head" media="all"/>
+    		<link rel="stylesheet" href="#{request.contextPath}/css/jquery-ui-1.10.4.css"/>
+    	    <link rel="stylesheet" href="#{request.contextPath}/css/inputosaurus.css" />
+    	    <link rel="stylesheet" href="#{request.contextPath}/css/accordion.css" />
+    		
+    		<script src="#{request.contextPath}/resources/javascript/jquery-1.10.2.min.js"></script>
+    		<script src="#{request.contextPath}/resources/javascript/jquery-ui-1.10.4.min.js"></script>
+    		<script src="#{request.contextPath}/public/googlemaps/mapa.js" />
+    	    <script src="#{request.contextPath}/resources/javascript/inputosaurus.js" />
+    	    <script src="#{request.contextPath}/resources/javascript/selectionNotification.js" />
+    	    <script src="#{request.contextPath}/resources/javascript/accordion.js" />
+    	    
+    		<script>var contexto = '${request.contextPath}'</script>
+    		<ui:insert name="topo">
+    		</ui:insert>
+    	</h:head>
+    </ui:define>
+	<ui:define name="pos_barra_topo">
+	  <div id="todo">
+		  <div id="cabecalho" class="container_16">
+		    <div class="cabecalho-topo">
+		     <div class="logo grid_8">
+        <h:outputLink value="#{loginMBean.urlLinkLogoSucupira}" class="sucupira" target="_blank">
+            Plataforma Sucupira
+        </h:outputLink>
+        </div>
+			  <div class="info-usuario grid_8" style="float: right;">
+				<c:if test="#{empty param.popup}">
+				  <ui:insert name="info_usuario"/>
+				</c:if>
+			  </div>
+			</div>
+						
+			<c:if test="#{loginMBean.manutencaoSistemaAtiva}">
+			  <div class="mensagem aviso" id="msgDuranteManutencao">
+				#{loginMBean.mensagemDuranteManutencao}
+			  </div>
+			</c:if>
+			<c:if test="#{loginMBean.periodoManutencaoCadastrado}">
+			  <div class="mensagem aviso" id="msgAntesManutencao">
+				#{loginMBean.mensagemAntesManutencao}
+			  </div>
+			</c:if>
+			<c:if test="#{loginMBean.manutencaoFalhaComunicacaoOutrosSistemas}">
+			  <div class="mensagem aviso" id="msgFalhasOutrosSistemas">
+				#{loginMBean.mensagemFalhaOutrosSistemas}
+			  </div>
+			</c:if>
+            <c:forEach items="#{consumidorMensagemMBean.mensagemInternaPerfilAtiva}" var="mensagem">
+              <div class="mensagem aviso" id="mensagemInterna">
+                <h:outputText value="#{mensagem.descricao}" escape="false"/>
+              </div>
+            </c:forEach>
+						
+			<div class="cabecalho-rodape clearfix" style="margin-top: 15px;">
+				<ui:insert name="cabecalho_rodape"/>
+			</div>
+		  </div>
+		</div>
+	</ui:define>
+			
+		<ui:define name="conteudo_geral">
+		  <div id="conteudo_base">
+			<div class="container_16">
+			  <ui:insert name="conteudo_base"/>
+			</div>
+			<ui:insert name="conteudoExpandido"/>
+		  </div>
+		</ui:define>
+			
+	<ui:define name="rodape_capes">
+	  <div id="rodape">
+		<div class="container_16">
+		  <div class="grid_16 topo-rodape">
+	        <div class="ir-topo">
+	          <a class="ir_topo">Ir para o topo</a>
+	        </div>
+	        <ul class="navegadores">
+	            <li title="Internet Explorer 7 ou superior" class="msie inativo"><a target="_blank" href="http://windows.microsoft.com/pt-BR/internet-explorer/downloads/ie">Internet Explorer</a></li>
+	            <li title="Mozilla Firefox 1.6 ou superior" class="mff"><a target="_blank" href="http://br.mozdev.org/firefox/download/">Mozilla Firefox</a></li>
+	            <li class="gc"><a target="_blank" href="http://www.google.com/intl/pt-BR/chrome/">Chrome</a></li>
+	            <li class="asf"><a target="_blank" href="http://www.apple.com/safari/download/">Safari</a></li>
+	        </ul>
+	        <div class="versao">
+	        	Versão #{loginMBean.versao}
+	        </div>
+	      </div>
+	      <div class="grid_8 esquerda">
+	        <span class="footer-note">
+	        Setor Bancário Norte, Quadra 2, Bloco L, Lote 06, <br/>CEP 70040-020 - Brasília, DF
+	        CNPJ 00889834/0001-08 - <br/>Copyright 2022 Capes. Todos os direitos reservados.
+	        </span>
+	      </div>
+	      <div class="grid_8 direita">
+	        <div class="desenvolvimento">
+	          Desenvolvido pela Cooperação
+	          <a href="">CAPES</a>
+	          e
+	          <a href="">SINFO</a>
+	        </div>
+	      </div>
+	      <c:if test="#{loginMBean.manutencaoSistemaAtiva and loginMBean.logado}">
+			<div style="display: none;">
+			  #{loginMBean.logout()}
+			</div>
+		  </c:if>
+		</div>
+		<h:outputScript name="jquery.js" target="head"/>
+		<h:outputScript name="jquery-ui.min.js" target="head"/>
+		<h:outputScript name="sucupira.js" target="head"/>
+		<h:outputScript name="jquery.meio.mask.js" target="head"/>
+		<h:outputScript name="tema.js" target="head"/>
+		<h:outputScript name="jquery.tablesorter.min.js" target="head"/>
+		<h:outputScript name="jquery.mask.js" target="head"/> 
+	  </div>
+	</ui:define>
+  </ui:composition>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+
+	<composite:interface>
+	 <composite:attribute name="texto" shortDescription="Texto que ficará abaixo item de menu."/>
+	 <composite:attribute name="imagem" shortDescription="Imagem do item de menu."/>
+	 <composite:attribute name="exibirImagem" type="java.lang.Boolean" default="#{false}" shortDescription="Indica se o item de menu será uma imagem." />
+	 <composite:attribute name="exibirNotificacao" type="java.lang.Boolean" defalt="#{false}" shortDescription="Indica se será exibido contador de notificações no item de menu."/>
+	 <composite:attribute name="contadorNotificacao" type="java.lang.Long" defalt="0" shortDescription="Número exibido no contador de notificações. Só será exibido se o número for maior que zero."/>
+	</composite:interface>
+	
+	<composite:implementation>
+		<h:panelGroup id="itemMenu" style="vertical-align:middle">
+			<div class="notification_container">
+				<h:panelGroup rendered="#{!cc.attrs.exibirImagem}" >
+					<h:outputText value="#{cc.attrs.texto}" />
+					<h:panelGroup rendered="#{cc.attrs.exibirNotificacao and cc.attrs.contadorNotificacao > 0}">
+						<span class="notification_bubble menu_texto">
+							<h:outputText value="#{cc.attrs.contadorNotificacao}" />
+						</span>
+					</h:panelGroup>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{cc.attrs.exibirImagem}">
+					<h:graphicImage value="#{cc.attrs.imagem}"/>
+					<h:panelGroup rendered="#{cc.attrs.exibirNotificacao and cc.attrs.contadorNotificacao > 0}">
+						<span class="notification_bubble menu_imagem">
+							<h:outputText value="#{cc.attrs.contadorNotificacao}" />
+						</span>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				
+			</div>
+		</h:panelGroup>
+	</composite:implementation>
+
+</ui:composition>

@@ -1,0 +1,417 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:c="http://java.sun.com/jsp/jstl/core">
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+  <ui:define name="pos_barra_topo">
+    <div class="container-fluid" id="cabecalho">
+      <div class="row">
+        <div class="col-sm-8 col-md-8 col-lg-9">
+          <h1 class="logo logo-img">
+            <a>Plataforma Sucupira</a>
+          </h1>
+        </div>
+      </div>
+    </div>
+  </ui:define>
+  <ui:define name="conteudo-relatorio">
+    <h:form id="form">
+		#{docentePublicoMBean.visualizar()}
+	    <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Dados Pessoais Docente</h1>
+            <div class="conteudo">
+              <fieldset>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Instituição de
+                      Ensino Superior:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText
+                      value="#{docentePublicoMBean.docente.nomeIES} (#{docentePublicoMBean.docente.siglaIES})" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Programa:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText
+                      value="#{docentePublicoMBean.docente.nomePrograma} (#{docentePublicoMBean.docente.codigoPrograma})" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Nome:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText
+                      value="#{docentePublicoMBean.docente.nome}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Nacionalidade:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText
+                      value="#{docentePublicoMBean.docente.pais}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Categoria:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText
+                      value="#{docentePublicoMBean.docente.categoria}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Bolsa de
+                      Produtividade e Pesquisa:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText
+                      value="#{docentePublicoMBean.docente.bolsa}"
+                      rendered="#{not empty docentePublicoMBean.docente.bolsa}" />
+                    <h:outputText value="-"
+                      rendered="#{empty docentePublicoMBean.docente.bolsa}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Abreviaturas:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:panelGroup
+                      rendered="#{empty docentePublicoMBean.docente.abreviaturas}">
+                      <label class="control-label"> - </label>
+                    </h:panelGroup>
+                    <h:panelGroup
+                      rendered="#{not empty docentePublicoMBean.docente.abreviaturas}">
+                      <ui:repeat
+                        value="#{docentePublicoMBean.docente.abreviaturas}"
+                        var="abre">
+                        <h:outputText value="#{abre.nmAbreviatura}" />
+                        <h:panelGroup rendered="#{abre.principal}">
+                          <label class="control-label">(Principal)</label>
+                        </h:panelGroup>
+                        <br />
+                      </ui:repeat>
+                    </h:panelGroup>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Atuação em Projetos Projetos de Cooperação entre Instituições</h1>
+            <h:panelGroup rendered="#{empty docentePublicoMBean.docente.associacoesMD}">
+            	<em>Não existe associação do Docente com Projeto de Cooperação entre Instituições</em>
+            </h:panelGroup>
+            <h:panelGroup rendered="#{not empty docentePublicoMBean.docente.associacoesMD}">
+              <div class="col-xs-12 table-responsive">
+                <div class="resultados">
+                  <table class="table table-striped table-bordered">
+                    <caption />
+                    <thead>
+                      <tr>
+                        <th><h:outputText value="Projeto de Cooperação entre Instituições" /></th>
+                        <th><h:outputText value="Data de Início" /></th>
+                        <th><h:outputText value="Data de Fim" /></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <ui:repeat
+                        value="#{docentePublicoMBean.docente.associacoesMD}"
+                        var="dmd">
+                        <tr>
+                          <td><h:outputText value="#{dmd.programaMinterDinter.descricao }" /></td>
+                          <td><h:outputText value="#{dmd.dataInicio}" /></td>
+                          <td><h:outputText value="#{dmd.dataFim}" /></td>
+                        </tr>
+                      </ui:repeat>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </h:panelGroup>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Titulação</h1>
+            <div class="conteudo">
+              <fieldset>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Nível:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:panelGroup
+                      rendered="#{docentePublicoMBean.tituloPessoaFisica.grauAcademico.denominacao == null}">
+                      <h:outputText value="-" />
+                    </h:panelGroup>
+                    <h:panelGroup
+                      rendered="#{docentePublicoMBean.tituloPessoaFisica.grauAcademico.denominacao != null}">
+                      <h:outputText
+                        value="#{docentePublicoMBean.tituloPessoaFisica.grauAcademico.denominacao}" />
+                    </h:panelGroup>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Ano da
+                      Titulação:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:panelGroup
+                      rendered="#{docentePublicoMBean.tituloPessoaFisica.dataFimTitulo == null}">
+                      <h:outputText value="-" />
+                    </h:panelGroup>
+                    <h:panelGroup
+                      rendered="#{docentePublicoMBean.tituloPessoaFisica.dataFimTitulo != null}">
+                      <h:outputText
+                        value="#{docentePublicoMBean.tituloPessoaFisica.dataFimTitulo}">
+                        <f:convertDateTime pattern="yyyy" />
+                      </h:outputText>
+                    </h:panelGroup>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Área de
+                      Conhecimento:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:panelGroup
+                      rendered="#{docentePublicoMBean.tituloPessoaFisica.areaConhecimento.nome == null}">
+                      <h:outputText value="-" />
+                    </h:panelGroup>
+                    <h:panelGroup
+                      rendered="#{docentePublicoMBean.tituloPessoaFisica.areaConhecimento.nome != null}">
+                      <h:outputText
+                        value="#{docentePublicoMBean.tituloPessoaFisica.areaConhecimento.nome}" />
+                    </h:panelGroup>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">País da
+                      Instituição:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:panelGroup
+                      rendered="#{docentePublicoMBean.tituloPessoaFisica.instituicaoEnsino.pais.nmPais == null}">
+                      <h:outputText value="-" />
+                    </h:panelGroup>
+                    <h:panelGroup
+                      rendered="#{docentePublicoMBean.tituloPessoaFisica.instituicaoEnsino.pais.nmPais != null}">
+                      <h:outputText
+                        value="#{docentePublicoMBean.tituloPessoaFisica.instituicaoEnsino.pais.nmPais}" />
+                    </h:panelGroup>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Instituição:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:panelGroup
+                      rendered="#{docentePublicoMBean.tituloPessoaFisica.instituicaoEnsino.nmPessoa == null}">
+                      <h:outputText value="-" />
+                    </h:panelGroup>
+                    <h:panelGroup
+                      rendered="#{docentePublicoMBean.tituloPessoaFisica.instituicaoEnsino.nmPessoa != null}">
+                      <h:outputText
+                        value="#{docentePublicoMBean.tituloPessoaFisica.instituicaoEnsino.nmPessoa}" />
+                    </h:panelGroup>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Vínculo com a IES</h1>
+            <div class="conteudo">
+              <fieldset>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Tipo de Vínculo
+                      com a Instituição:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText
+                      value="#{docentePublicoMBean.vinculoEmprego.dsTipoVinculo}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Regime de
+                      Trabalho:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText
+                      value="#{docentePublicoMBean.vinculoEmprego.dsTipoRegimeTrabalho}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Instituição de
+                      Ensino:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText
+                      value="#{docentePublicoMBean.vinculoEmprego.relacionamentoPessoa.superPapel.pessoa.nmPessoa}" />
+                  </div>
+                </div>
+                <h:panelGroup rendered="false">
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">#{empty
+                        docentePublicoMBean.vinculoEmprego.dataFim ?
+                        'Início do Vínculo:' : 'Período de Vínculo:'}"</label>
+                    </div>
+                    <div class="col-md-10">
+                      <h:outputText
+                        value="#{docentePublicoMBean.vinculoEmprego.dataInicio}" />
+                      <h:panelGroup
+                        rendered="#{not empty docentePublicoMBean.vinculoEmprego.dataFim}">
+										    à <h:outputText
+                          value="#{docentePublicoMBean.vinculoEmprego.dataFim}" />
+                      </h:panelGroup>
+                    </div>
+                  </div>
+                </h:panelGroup>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Vínculo com o Programa</h1>
+            <h:panelGroup
+              rendered="#{not empty docentePublicoMBean.categorias}">
+              <div class="col-xs-12 table-responsive">
+                <div class="resultados">
+                  <table class="table table-striped table-bordered">
+                    <caption />
+                    <thead>
+                      <tr>
+                        <th><h:outputText value="Categoria" /></th>
+                        <th><h:outputText
+                            value="Carga Horária Semanal" /></th>
+                        <th><h:outputText value="Início" /></th>
+                        <th><h:outputText value="Fim" /></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <ui:repeat
+                        value="#{docentePublicoMBean.categorias}"
+                        var="cat">
+                        <tr>
+                          <td><h:outputText
+                              value="#{cat.categoriaDocente.denominacao}" /></td>
+                          <td><h:outputText
+                              value="#{cat.cargaHorariaSemanal}" /></td>
+                          <td><h:outputText value="#{cat.dtInicio}">
+                              <f:convertDateTime pattern="dd/MM/yyyy" />
+                            </h:outputText></td>
+                          <td><h:outputText value="#{cat.dtFim}">
+                              <f:convertDateTime pattern="dd/MM/yyyy" />
+                            </h:outputText></td>
+                        </tr>
+                      </ui:repeat>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </h:panelGroup>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Quantitativo do Docente</h1>
+            <h:panelGroup
+              rendered="#{empty docentePublicoMBean.docente.quantitativoAtual}">
+              <em>Não existe quantitativo cadastrado para o ano
+                selecionado.</em>
+            </h:panelGroup>
+            <h:panelGroup
+              rendered="#{not empty docentePublicoMBean.docente.quantitativoAtual}">
+              <div class="col-xs-12 table-responsive">
+                <div class="resultados">
+                  <table class="table table-striped table-bordered">
+                    <caption />
+                    <tbody>
+                      <tr>
+                        <td><b>Ano Base</b></td>
+                        <td><b>Mestrado Acadêmico</b></td>
+                        <td><b>Mestrado Profissional</b></td>
+                        <td><b>Doutorado</b></td>
+                        <td><b>Doutorado Profissional</b></td>
+                        <td><b>Monografia em Graduação</b></td>
+                      </tr>
+                      <tr>
+                        <td rowspan="3"><h:outputText
+                            value="#{docentePublicoMBean.anoVisualizar}" /></td>
+                        <td><h:outputText
+                            value="#{docentePublicoMBean.docente.quantitativoAtual.qtOrientandoMestrado}" /></td>
+                        <td><h:outputText
+                            value="#{docentePublicoMBean.docente.quantitativoAtual.qtOrientandoMestradoProf}" /></td>
+                        <td><h:outputText
+                            value="#{docentePublicoMBean.docente.quantitativoAtual.qtOrientandoDoutorado}" /></td>
+                        <td><h:outputText
+                            value="#{docentePublicoMBean.docente.quantitativoAtual.qtOrientandoDoutoradoProf}" /></td>
+                        <td><h:outputText
+                            value="#{docentePublicoMBean.docente.quantitativoAtual.qtOrientandoProjetoFinal}" /></td>
+                      </tr>
+                      <tr>
+                        <td><b>Disciplinas na Graduação</b></td>
+                        <td><b>Iniciação Científica</b></td>
+                        <td><b>Tutoria</b></td>
+                        <td><b>Carga Horária Anual na Graduação</b></td>
+                      </tr>
+                      <tr>
+                        <td><h:outputText
+                            value="#{docentePublicoMBean.docente.quantitativoAtual.nrDisciplina}" /></td>
+                        <td><h:outputText
+                            value="#{docentePublicoMBean.docente.quantitativoAtual.qtOrientandoIniciacaoCientifica}" /></td>
+                        <td><h:outputText
+                            value="#{docentePublicoMBean.docente.quantitativoAtual.qtOrientandoTutoria}" /></td>
+                        <td><h:outputText
+                            value="#{docentePublicoMBean.docente.quantitativoAtual.qtCargaHorariaAnualGrad}" /></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </h:panelGroup>
+          </div>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

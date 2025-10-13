@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Consultas</li>				
+				<li>Visualizar Indicadores</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="form-area">														
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br />														
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Categoria:" />
+									<h:selectOneMenu id="categorias" value="#{consultaIndicadoresMBean.categoria.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+										<f:selectItems value="#{consultaIndicadoresMBean.categorias}" />
+										<f:ajax event="change" listener="#{consultaIndicadoresMBean.selecionaCategoria}" render="form"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							<c:if test="#{not empty consultaIndicadoresMBean.indicadores}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br />														
+									</div>
+									<div class="form-grid-2">
+										<h:outputLabel value="Indicador:" />
+										<h:selectOneMenu id="indicador" value="#{consultaIndicadoresMBean.indicador.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+											<f:selectItems value="#{consultaIndicadoresMBean.indicadoresCombo}" />
+											<f:ajax event="change" listener="#{consultaIndicadoresMBean.selecionaIndicador}" render="form"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>			
+							<br />				
+							<h:panelGroup id="filtros" rendered="#{not empty consultaIndicadoresMBean.filtros and consultaIndicadoresMBean.existeParametroAtivo}">
+								<div class="conteudo-painel">									
+									<div class="titulo">
+										Filtros
+									</div>			
+																					
+									<ui:repeat  var="filtro"  value="#{consultaIndicadoresMBean.filtros}" >
+										<ui:fragment rendered="#{filtro.parametro.tipoParametro.isIes()}">
+											<div class="form-container">
+												<div class="form-grid-1" style="width: 3%;">
+													<br />							
+												</div>
+												<div class="form-grid-2">
+													<h:outputLabel value="Instituição de Ensino:" />
+													<sucupira:autocomplete id="ies"
+														value="#{consultaIndicadoresMBean.ies.nmPessoa}" 
+														valueId="#{consultaIndicadoresMBean.ies.id}"														 
+														completionItemsMethod="#{consultaIndicadoresMBean.autocompleteIes}"/>																								
+												</div>
+											</div>										
+										</ui:fragment>		
+										<ui:fragment rendered="#{filtro.parametro.tipoParametro.isPrograma()}">
+											<div class="form-container">
+												<div class="form-grid-1" style="width: 3%;">
+													<br />							
+												</div>
+												<div class="form-grid-2">
+													<h:outputLabel value="Programa:" />													
+													<sucupira:autocomplete id="prog"
+														value="#{consultaIndicadoresMBean.programa.nome}" 
+														valueId="#{consultaIndicadoresMBean.programa.codigo}" 
+														completionItemsMethod="#{consultaIndicadoresMBean.getAutocompleteValoresPrograma}"/>
+												</div>
+											</div>										
+										</ui:fragment>
+										<ui:fragment rendered="#{filtro.parametro.tipoParametro.isAreaAvaliacao()}">
+											<div class="form-container">
+												<div class="form-grid-1" style="width: 3%;">
+													<br />							
+												</div>
+												<div class="form-grid-2">
+													<h:outputLabel value="Área de Avaliação:" />
+													<h:selectOneMenu  id="area" label="area" 
+														value="#{consultaIndicadoresMBean.areaAvaliacao.id}">														
+														<f:selectItems value="#{consultaIndicadoresMBean.areasCombo}" />																									
+													</h:selectOneMenu>
+												</div>
+											</div>										
+										</ui:fragment>										
+										<ui:fragment rendered="#{filtro.parametro.tipoParametro.isNivel()}" >
+											<div class="form-container">
+												<div class="form-grid-1" style="width: 3%;">
+													<br />							
+												</div>
+												<div class="form-grid-2">
+													<h:outputLabel value="Nível:" for="nivel" />
+													<h:selectOneMenu id="nivel" 
+														value="#{consultaIndicadoresMBean.nivel.id}">														
+														<f:selectItems value="#{consultaIndicadoresMBean.niveisCombo}"/>
+													</h:selectOneMenu>
+												</div>
+											</div>
+										</ui:fragment>										
+										<ui:fragment rendered="#{filtro.parametro.tipoParametro.isTexto()}">
+											<div class="form-container">
+												<div class="form-grid-1" style="width: 3%;">
+													<br />							
+												</div>
+												<div class="form-grid-2">
+													<h:outputLabel value="#{filtro.parametro.nome}" />
+													<h:selectOneMenu value="#{filtro.parametro.valor}">
+														<f:selectItems value="#{filtro.valoresCombo}" />														
+													</h:selectOneMenu>								
+												</div>
+											</div>
+										</ui:fragment>
+									</ui:repeat>
+								</div>
+							</h:panelGroup>			
+							<h:panelGroup rendered="#{not empty consultaIndicadoresMBean.filtros}">											
+								<div class="form-container">
+									<div class="form-grid-4" align="center">
+										 <h:commandButton styleClass="btn" id="consultar" value="Visualizar" 
+											action="#{consultaIndicadoresMBean.visualizarIndicador}" style="width: 15%;"/>																			
+										<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar" 
+											action="#{consultaIndicadoresMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+									</div>
+								</div>
+							</h:panelGroup>
+						</div>				
+					</div>	
+				</div>	
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

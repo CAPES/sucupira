@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+		
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo ultimoLink="#{true}">			
+			</sucupira:linkModulo>	
+
+		</ui:define>
+		<ui:define name="conteudo">
+		
+		<h:form styleClass="formAbas" >
+			<!--
+			*
+			* Para que a area das abas nao tenha uma 'caixa' (div) envolta dela - com bordas, margens e sombras - fazer as seguintes atualizacoes:
+			* 	1. Adicionar a classe 'sem-sombra' na div <div class="grid_16 painel">
+			*	2. Retirar a div <div class="conteudo-painel">
+			*	3. Adicionar a classe 'sombra' na div <div class="abas-conteudo">
+			*
+			* -->
+			<div class="grid_16 painel sem-sombra">
+				<!-- <div class="conteudo-painel"> -->
+					<ul class="nav-tabs">
+						<li><a id="aba1" href="#aba1">Programas</a></li>
+						<li><a id="aba2" href="#aba2">Áreas</a></li>
+						<li><a id="aba3" href="#aba3">Homologações</a></li>
+						<li><a id="aba4" href="#aba4">Consultas e Relatórios</a></li>
+					</ul>
+                    <div class="abas-conteudo sombra">
+                    	<div id="aba1" class="aba">
+							<span id="operacoes-subsistema" class="reduzido" >
+								<ul>
+									<li>Manutenção de Programas
+										<ul>
+											<li>
+												<h:commandLink id="listarPrograma" action="#{programaMBean.entrarListagem}" value="Listar/Alterar" />
+											</li>
+										</ul>
+									</li>
+	
+									<li>Manutenção de Coordenadores de Programa
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.coordPrograma.gerenciar')}">
+												<li>
+													<h:commandLink id="cadastrarCoordenador" action="#{coordenadorProgramaMBean.preCadastrar}" value="Cadastrar"/> <br/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarCoordenador" action="#{coordenadorProgramaMBean.listar}" value="Listar/Alterar"/>
+											</li>
+										</ul>
+									</li>
+									
+									<li>Manutenção de Projetos de Cooperação entre Instituições
+										<ul>
+											<li>
+												<h:commandLink id="listarProgramaMinterDinter" action="/gestaoppg/minter_dinter/listaMinterDinter" value="Listar/Alterar"/>
+											</li>
+										</ul>
+									</li>
+									
+									<h:panelGroup rendered="#{documentacaoProgramaMBean.autorizado}">
+										<li>Documentação de Programa
+											<ul>
+												<li>
+													<h:commandLink id="cadastroDocumentacao" action="#{documentacaoProgramaMBean.iniciaCadastro}" value="Cadastrar" />
+												</li>
+												<li>
+													<h:commandLink id="listagemDocumentacao" action="#{documentacaoProgramaMBean.iniciaListagem}" value="Listar/Alterar" />
+												</li>
+											</ul>
+										</li>
+									</h:panelGroup>
+									
+									<li> Manutenção de Assuntos Normativos
+										<ul>
+											<h:panelGroup rendered="#{assuntoNormativoMBean.autorizadoCadastrarAlterar}">
+												<li>
+													<h:commandLink id="cadastrarAssuntoNormativo" action="#{assuntoNormativoMBean.preCadastrar}" value="Cadastrar"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarAssuntoNormativo" action="#{assuntoNormativoMBean.listar}" value="Listar/Alterar"/>
+											</li>
+										</ul>
+									</li>
+									
+									<li> Manutenção de Tipos de Atos Normativos
+										<ul>
+											<h:panelGroup rendered="#{tipoAssuntoNormativoMBean.autorizadoCadastrarAlterar}">
+												<li>
+													<h:commandLink id="cadastrarTipoAssuntoNormativo" action="#{tipoAssuntoNormativoMBean.preCadastrar}" value="Cadastrar"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarTipoAssuntoNormativo" action="#{tipoAssuntoNormativoMBean.listar}" value="Listar/Alterar"/>
+											</li>
+										</ul>
+									</li>
+									
+									<li>Atribuições de Atos Normativos
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.portariasMec.gerenciar')}">
+												<li>
+													<h:commandLink id="cadastrarAtribuirPortaria" action="#{atribuirAssuntoPortariaMBean.preCadastrar}" value="Cadastrar"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarAtribuirPortaria" action="#{portariaMBean.entrarListagemPortaria}" value="Listar/Alterar"/>
+											</li>
+										</ul>
+									</li>
+									
+								</ul>
+							</span>	
+						</div>
+						
+						<div id="aba2" class="aba">
+							<span id="operacoes-subsistema" class="reduzido" >
+								<ul>
+									<li>Áreas de Avaliação
+										<ul>
+										    <!-- Ação cadastrar comentada conforme tarefa #498 -->
+											<!-- <h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.areaAvaliacao.gerenciar')}">
+												<li>
+													<h:commandLink id="cadastrarAreaAvaliacao" action="#{areaAvaliacaoMBean.preCadastrar}" value="Cadastrar" />
+												</li>
+											</h:panelGroup>-->
+											<li>
+												<h:commandLink id="listarAreaAvaliacao" action="#{areaAvaliacaoMBean.listar}" value="Listar/Alterar"/>
+											</li>
+										</ul>
+									</li>
+									
+									<li>Áreas de Conhecimento
+										<ul>
+										   <!-- Ação cadastrar comentada conforme tarefa #498 -->
+										    
+											<!--<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.areaConhecimento.gerenciar')}">
+												<li>
+													<h:commandLink id="cadastrarAreaConhecimento" action="#{areaConhecimentoMBean.preCadastrar}" value="Cadastrar"/>
+												</li>
+											</h:panelGroup>-->
+											<li>
+												<h:commandLink id="listarAreaConhecimento" action="#{areaConhecimentoMBean.listar}" value="Listar/Alterar"/>
+											</li>
+										</ul>
+									</li>	
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.coordAreaAvaliacao.gerenciar')}">
+										<li> Coordenação de Área
+											<ul>
+												<li>
+													<h:commandLink id="manutencaoCoordenadoresAreaAvaliacao" action="#{manutencaoCoordenadoresAreaAvaliacaoMBean.entrarListagem}" value="Listar" />
+												</li>
+											</ul>
+										</li>
+									</h:panelGroup>	
+									
+									<h:panelGroup rendered="#{false and segurancaMBean.isAutorizado('gestaoppg.tipoSituacao.gerenciar1')}">
+										<li>Tipo de Situação de Curso ou Programa
+											<ul>
+												<li>
+													<h:commandLink id="cadastrarTipoSituacao" action="#{tipoSituacaoMBean.preCadastrar}" value="Cadastrar"/>
+												</li>
+												<li>
+													<h:commandLink id="listarTipoSituacao" action="#{tipoSituacaoMBean.listar}" value="Listar/Alterar"/>
+												</li>
+											</ul>
+										</li>	
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{false and segurancaMBean.isAutorizado('gestaoppg.tipoAreaConhecimento.gerenciar')}">
+										<li>Tipo de Área de Conhecimento
+											<ul>
+												<li>
+													<h:commandLink id="cadastrarTipoAreaConhecimento" action="#{tipoAreaConhecimentoMBean.preCadastrar}" value="Cadastrar"/>
+												</li>
+												<li>
+													<h:commandLink id="listarTipoAreaConhecimento" action="#{tipoAreaConhecimentoMBean.listar}" value="Listar/Alterar"/>
+												</li>
+											</ul>
+										</li>														
+									</h:panelGroup>
+								</ul>
+							</span>
+						</div>
+						
+						<div id="aba3" class="aba">
+							<span id="operacoes-subsistema" class="reduzido">
+								<ul>
+									<li>Desativação de Curso/Programa
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.homologacoes.descredenciamentoPrograma')}">										
+												<li>
+													<h:commandLink id="homologarDescredenciamento" action="#{homologarDescredenciamentoMBean.iniciarConsulta}" value="Homologar">
+														<f:param name="homologar" value="#{true}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification"
+														value="(#{homologarDescredenciamentoMBean.homologacoesCapes})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarHomologarDescredenciamento" action="#{homologarDescredenciamentoMBean.iniciarConsulta}" value="Listar"/>
+											</li>
+										</ul>
+									</li>
+
+
+
+                                    <li>Mudança de Nome do Programa/Curso
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.homologacoes.homologarMudancaNomeData')}">
+												<li>
+													<h:commandLink id="homologarMudancaNomePrograma" action="#{homologarSolicitacaoProgCursoMBean.iniciarConsulta}" value="Homologar">
+														<f:param name="tipo" value="mudancaNome"/>
+														<f:param name="homologar" value="#{true}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification"
+                                                                  value="(#{homologarSolicitacaoProgCursoMBean.homologacoesCapesMudancaNomePrograma})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarHomologarMudancaNomePrograma" action="#{homologarSolicitacaoProgCursoMBean.iniciarConsulta}" value="Listar">
+													<f:param name="tipo" value="mudancaNome"/>
+												</h:commandLink>
+											</li>
+										</ul>
+									</li>
+
+
+                                    <!--
+									<li>Mudança de Nome do Programa
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.homologacoes.homologarMudancaNomeData')}">										
+												<li>
+													<h:commandLink id="homologarMudancaNomePrograma" action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" value="Homologar">
+														<f:param name="tipo" value="mudancaNomePrograma"/>
+														<f:param name="homologar" value="#{true}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification"
+														value="(#{homologarAlteracaoProgCursoMBean.homologacoesCapesMudancaNomePrograma})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarHomologarMudancaNomePrograma" action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" value="Listar">
+													<f:param name="tipo" value="mudancaNomePrograma"/>
+												</h:commandLink>
+											</li>
+										</ul>
+									</li>
+																		
+									<li>Mudança de Nome do Curso
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.homologacoes.homologarMudancaNomeData')}">
+												<li>
+													<h:commandLink id="homologarMudancaNomeCurso" action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" value="Homologar">
+														<f:param name="tipo" value="mudancaNomeCurso"/>
+														<f:param name="homologar" value="#{true}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification"
+														value="(#{homologarAlteracaoProgCursoMBean.homologacoesCapesMudancaNomeCurso})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarHomologarMudancaNomeCurso" action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" value="Listar">
+													<f:param name="tipo" value="mudancaNomeCurso"/>
+												</h:commandLink>
+											</li>
+										</ul>
+									</li>
+									-->
+									
+									<li>Mudança de Data de Início do Curso
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.homologacoes.homologarMudancaNomeData')}">
+												<li>
+													<h:commandLink id="homologarMudancaDataInicioCurso" action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" value="Homologar">
+														<f:param name="tipo" value="mudancaDataCurso"/>
+														<f:param name="homologar" value="#{true}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification"
+														value="(#{homologarAlteracaoProgCursoMBean.homologacoesCapesMudancaDataCurso})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarHomologarMudancaDataInicioCurso" action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" value="Listar">
+													<f:param name="tipo" value="mudancaDataCurso"/>
+												</h:commandLink>
+											</li>
+										</ul>
+									</li>
+									
+									<li>Registro de Início de Funcionamento
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.homologacoes.homologarRegistroFuncionamentoCurso')}">										
+												<li>
+													<h:commandLink id="homologarInicioFuncCurso" action="#{homologarInicioFuncCursoMBean.iniciarConsulta}" value="Homologar">
+														<f:param name="homologar" value="#{true}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification" value="(#{homologarInicioFuncCursoMBean.homologacoesPendentes})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarHomologarInicioFuncCurso" action="#{homologarInicioFuncCursoMBean.iniciarConsulta}" value="Listar" />
+											</li>
+										</ul>
+									</li>
+									
+									<li>Cadastro de Financiadores
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.homologacoes.financiador')}">
+												<li>
+													<h:commandLink id="homologarFinanciador" action="#{homologarFinanciadorMBean.iniciarConsulta}" value="Homologar">
+														<f:param name="homologar" value="#{true}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification"
+														value="(#{homologarFinanciadorMBean.homologacoesCapes})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarHomologarFinanciador" action="#{homologarFinanciadorMBean.iniciarConsulta}" value="Listar"/>
+											</li>
+										</ul>
+									</li>
+									
+									<li>Cadastro de Programa de Fomento Externo
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.homologacoes.homologarProgramaFomentoExterno')}">										
+												<li>
+													<h:commandLink id="homologarProgFomentoExterno" action="#{homologarProgFomentoExternoMBean.iniciarConsulta}" value="Homologar">
+														<f:param name="tipo" value="mudancaNomeCurso"/>
+														<f:param name="homologar" value="#{true}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification"
+														value="(#{homologarProgFomentoExternoMBean.homologacoesCapesCadastroProgFomento})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="ListarHomologarProgFomentoExterno" action="#{homologarProgFomentoExternoMBean.iniciarConsulta}" value="Listar">
+													<f:param name="tipo" value="mudancaNomeCurso"/>
+												</h:commandLink>
+											</li>
+										</ul>
+									</li>
+									
+									<li>Cadastro de Veículos de Publicação(Programas)
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.homologacoes.veiculo')}">																				
+												<li>
+													<h:commandLink id="homologarCadastroVeiculo" action="#{homologarCadastroVeiculoMBean.iniciarConsulta}" value="Homologar">
+														<f:param name="homologar" value="#{true}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification"
+														value="(#{homologarCadastroVeiculoMBean.homologacoesPendentes})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarHomologarCadastroVeiculo" action="#{homologarCadastroVeiculoMBean.iniciarConsulta}" value="Listar" >
+													<f:param name="retorno" value="#{true}" />
+												</h:commandLink>
+											</li>
+										</ul>
+									</li>
+									
+									<li>Ciência de Projetos de Cooperação entre Instituições
+										<ul>
+											<h:panelGroup rendered="#{solicitacaoProgramaMinterDinterHelper.autorizadoHomologacao}">
+												<li>
+													<h:commandLink id="homologarSolicitacaoMinterDinter" action="#{homologacaoSolicitacaoProgramaMinterDinterMBean.iniciaListagem}" 
+														value="Homologar"/>
+													<h:outputText styleClass="notification" value="(#{homologacaoSolicitacaoProgramaMinterDinterMBean.quantidadePendentes})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarSolicitacaoMinterDinter" action="#{consultadorSolicitacaoProgramaMinterDinterMBean.iniciaListagem}" 
+													value="Listar"/>
+											</li>
+										</ul>
+									</li>
+									
+									<li>início de Funcionamento Minter/Dinter
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('minterDinter_inicioFuncionamentoProjeto_homologar')}">										
+												<li>
+													<h:commandLink id="homologarInicioMinterDinter" action="#{homologarDataMinterDinterMBean.iniciarConsulta}" value="Homologar">
+														<f:param name="homologar" value="#{true}"/>
+														<f:param name="inicio" value="#{true}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification" value="(#{homologarDataMinterDinterMBean.homologacoesInicioPendentes})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarHomologarInicioMinterDinter" action="#{homologarDataMinterDinterMBean.iniciarConsulta}" value="Listar">
+													<f:param name="inicio" value="#{true}"/>
+												</h:commandLink>
+											</li>
+										</ul>
+									</li>
+									
+									
+									<li>Fim de Funcionamento de Projetos de Cooperação entre Instituições
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('minterDinter_alteracaoFimProjeto_homologar')}">										
+												<li>
+													<h:commandLink id="homologarFimMinterDinter" action="#{homologarDataMinterDinterMBean.iniciarConsulta}" value="Homologar">
+														<f:param name="homologar" value="#{true}"/>
+														<f:param name="inicio" value="#{false}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification" value="(#{homologarDataMinterDinterMBean.homologacoesFimPendentes})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarHomologarFimMinterDinter" action="#{homologarDataMinterDinterMBean.iniciarConsulta}" value="Listar">
+													<f:param name="inicio" value="#{false}"/>
+												</h:commandLink>
+											</li>
+										</ul>
+									</li>
+									
+									<li>Mudança de Área Básica
+										<ul>
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.homologacoes.mudancaAreaBasica')}">																				
+												<li>
+													<h:commandLink id="homologarMudancaArea" action="#{homologarMudancaAreaMBean.iniciarConsulta}" value="Homologar">
+														<f:param name="homologar" value="#{true}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification"
+														value="(#{homologarMudancaAreaMBean.homologacoesCapes})"/>
+												</li>
+												<li>
+													<h:commandLink id="publicarHomologarMudancaArea" action="#{homologarMudancaAreaMBean.iniciarConsulta}" value="Publicar">
+														<f:param name="aPublicar" value="#{true}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification"
+														value="(#{homologarMudancaAreaMBean.solicitacoesAPublicar})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarHomologarMudancaArea" action="#{homologarMudancaAreaMBean.iniciarConsulta}" value="Listar"/>
+											</li>
+										</ul>
+									</li>
+									
+									
+									<li>Cadastro de Veículos de Publicação(Propostas)
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.homologacoes.veiculo')}">																				
+												<li>
+													<h:commandLink id="homologarCadastroVeiculoPublico" action="#{homologarCadastroVeiculoMBean.iniciarConsultaPublico}" value="Homologar">
+														<f:param name="homologar" value="#{true}"/>
+													</h:commandLink>
+													<h:outputText styleClass="notification"
+														value="(#{homologarCadastroVeiculoMBean.homologacoesPendentesPublico})"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink id="listarHomologarCadastroVeiculoPublico" action="#{homologarCadastroVeiculoMBean.iniciarConsultaPublico}" value="Listar" >
+													<f:param name="retorno" value="#{true}"/>
+												</h:commandLink>
+											</li>
+										</ul>
+									</li>
+                  
+                                    <li>Mudança de Modalidade
+                                      <ul>
+                                        <li>
+                                          <h:commandLink action="#{homologarMudancaModalidadeMBean.iniciarConsulta}" value="Homologar">
+                                            <f:param name="homologar" value="#{true}"/>
+                                          </h:commandLink>
+                                          <h:outputText styleClass="notification" value="(#{homologarMudancaModalidadeMBean.qtdHomologacoesPendentesDAV})"/>
+                                        </li>
+                                        <li>
+                                          <h:commandLink action="#{homologarMudancaModalidadeMBean.iniciarConsulta}" value="Listar" />
+                                        </li>
+                                      </ul>
+                                    </li>
+                                    
+                                    
+                                   <li>Perda de Eficácia 
+									 <ul>
+										<li>
+											<h:commandLink id="homologarPercaEficacia" action="#{homologarPerdaEficaciaProgramaMBean.iniciarConsultaHomologacao}" value="Homologar"/>
+										</li>
+									
+										<li>
+											<h:commandLink id="listarPercaEficacia" action="#{homologarPerdaEficaciaProgramaMBean.listagemProgramaPerdaDeEficacia}" value="Listar"/>
+										</li>
+									 </ul>
+								   </li>
+                                    									 
+								</ul>
+								
+							</span>
+						</div>
+						
+						<div id="aba4" class="aba">
+							<span id="operacoes-subsistema" class="reduzido" >
+								<ul>
+									<li>Consultas
+										<ul>
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.proReitor.gerenciar')}">
+												<li>
+													<h:commandLink id="listarProReitor" action="#{proReitorMBean.iniciarConsulta}" value="Pró-Reitores"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:link id="lista_migracao" outcome="/gestaoppg/migracaoPrograma/listagemMigracaoPrograma" value="Migração de Programa" />
+											</li>
+										</ul>
+									</li>
+										
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.consultas.RelatorioPendenciasSolicitacoes')}">
+										<li>Relatórios
+											<ul>												
+												<li>
+													<h:commandLink id="relatorioPendenciasSolicitacoes" action="#{relatorioPendenciasSolicitacoesMBean.iniciar}" value="Solicitações" /> <br/>
+												</li>
+											</ul>
+											<ul>												
+												<li>
+													<h:commandLink id="relatorioAlteracaoSituacaoPrograma" action="#{relatorioAlteracaoSituacaoProgramaMBean.iniciar}" value="Alteração de Situação de Programas" /> <br/>
+												</li>
+											</ul>
+											<ul>												
+												<li>
+													<h:commandLink id="relatorioCoordenadorProgrma" action="#{relatorioCoordenadorProgramaMBean.iniciar}" value="Coordenadores de Programas" /> <br/>
+												</li>
+											</ul>
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg_consultas_RelatorioProReitor')}">												
+													<li>
+														<h:commandLink id="relatorioProReitor" action="#{relatorioProReitorMBean.iniciar}" value="Pró-Reitores" /> <br/>
+													</li>
+												</h:panelGroup>
+											</ul>
+											<ul>	
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg_consultas_RelatorioProgramasRede')}">																							
+													<li>
+														<h:commandLink id="relatorioProgramaRede" action="#{relatorioProgramaRedeMBean.entrarRelatorioProgramaRede}" value="Programa em Associação" /> <br/>
+													</li>
+												</h:panelGroup>
+											</ul>
+											<ul>												
+												<li>
+													<h:commandLink id="rel_sint_prog_curso" action="#{relatorioSinterizadoProgramaCursoMBean.iniciar}" value="Sintetizado de Programas e Cursos" /> <br/>
+												</li>
+											</ul>
+											<ul>												
+												<li>
+													<h:commandLink id="relatorioSintetizadoMinterDinterTFS" action="/coleta_online/relatorios/relatorioSintetizadoMinterDinterTFS/formularioConsulta" value="Sintetizado de Projetos de Cooperação entre Instituições" /> <br/>
+												</li>
+											</ul>
+											<ul>												
+												<li>
+													<h:commandLink id="relatorioDocumentacaoPPG" action="#{documentacaoProgramaMBean.iniciaListagemDocumentacao}" value="Documentação de PPG" /> <br/>
+												</li>
+											</ul>
+										    <ul>												
+												<li>
+												<h:commandLink id="atuacaoIESPrincipal" action="#{relatorioAtuacaoIESPrincipalMBean.iniciar}" value="Atuação como IES principal" /> <br/>
+												</li>
+											</ul>
+										</li>
+									</h:panelGroup>
+								</ul>
+							</span>	
+						</div>
+					</div>
+				<!-- </div> -->
+			</div>
+		</h:form>
+		<script type="text/javascript">
+			configurarAbas(".formAbas");
+		</script>
+		
+		<ui:param name="aba" value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba'): 'aba1'}" />
+		
+		<script type="text/javascript">
+			exibirAba(#{aba});
+		</script>
+				
+		</ui:define>
+	</ui:composition>
+ 
+</html>

@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+	
+		<ui:define name="topo">
+			<style>
+				.tooltip {
+				    position: relative;
+				    display: inline-block;
+				    border:2px dashed red;  
+  					padding:0.03em 0.25em;
+				    background-color: rgba(255, 0, 0, 0.2);
+				}
+				
+				.tooltip.hidden {
+				    position: relative;
+				    border:2px dashed green;
+				    background-color: rgba(0, 255, 0, 0.2);
+				}
+				
+				.tooltip .tooltiptext {
+				    visibility: hidden;
+				    width: 200px;
+				    background-color: #555;
+				    color: #fff;
+				    text-align: center;
+				    border-radius: 6px;
+				    padding: 5px 0;
+				    position: absolute;
+				    z-index: 1;
+				    bottom: 125%;
+				    left: 50%;
+				    margin-left: -100px;
+				    opacity: 0;
+				    transition: opacity 0.3s;
+				}
+				
+				.tooltip .tooltiptext::after {
+				    content: "";
+				    position: absolute;
+				    top: 100%;
+				    left: 50%;
+				    margin-left: -5px;
+				    border-width: 5px;
+				    border-style: solid;
+				    border-color: #555 transparent transparent transparent;
+				}
+				
+				.tooltip:hover .tooltiptext {
+				    visibility: visible;
+				    opacity: 1;
+				}
+				
+				.close {
+				    border: none;
+					outline: none;
+				    position: absolute;
+				    top: 0;
+				    right: 0;
+				    background: url("../../../images/blind_16.png") no-repeat 0 0;
+				    cursor: pointer;
+				    margin: 2px;
+				    padding: 8px;
+				}
+				
+				.close.hide{
+				    background: url("../../../images/eye_16.png") no-repeat 0 0;
+				}			
+			</style>
+		</ui:define>
+	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Análise do Preenchimento da Ficha de Avaliação</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel" style="overflow: inherit;">
+					<h:form>
+						<div class="titulo">
+							Ficha de Avaliação
+						</div>
+						
+						<h:panelGroup rendered="#{visualizacaoInconsistenciaFichaMBean.ficha.avaliacaoCursosNovos or visualizacaoInconsistenciaFichaMBean.ficha.avaliacaoMinterDinter}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Número/Ano:" /></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{visualizacaoInconsistenciaFichaMBean.ficha.numeroAno}" />
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Instituição de Ensino:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{visualizacaoInconsistenciaFichaMBean.ficha.instituicaoEnsino}" />
+							</div>
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Programa:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{visualizacaoInconsistenciaFichaMBean.ficha.nomePrograma}" />
+							</div>
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Modalidade:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{visualizacaoInconsistenciaFichaMBean.ficha.modalidade}" />
+							</div>
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Área de Avaliação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{visualizacaoInconsistenciaFichaMBean.ficha.areaAvaliacao}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Período de Avaliação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{visualizacaoInconsistenciaFichaMBean.ficha.preenchimentoFicha.fichaAvaliacao.etapa.periodoAvaliacao.nmPeriodoAvaliacao}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Situação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{visualizacaoInconsistenciaFichaMBean.ficha.preenchimentoFicha.situacao.tipo.descricao}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<h:panelGroup layout="block" rendered="#{not empty visualizacaoInconsistenciaFichaMBean.ficha.preenchimentoFicha.dataDisponivel}">
+								<div class="form-grid-1" style="width: 20%;">
+									<b><h:outputText value="Data da Publicação (Avaliação):" /></b>
+								</div>
+								<div class="form-grid-1" style="width: 10%;">
+									<h:outputText value="#{visualizacaoInconsistenciaFichaMBean.ficha.preenchimentoFicha.dataDisponivel}" />
+								</div>
+							</h:panelGroup>
+					
+							<h:panelGroup rendered="#{visualizacaoInconsistenciaFichaMBean.ficha.emReconsideracao}">
+								<h:panelGroup layout="block" rendered="#{not empty visualizacaoInconsistenciaFichaMBean.ficha.preenchimentoFicha.reconsideracao.dataDisponivel}">
+									<div class="form-grid-1" style="width: 25%;">
+										<b><h:outputText value="Data da Publicação (Reconsideração):" /></b>
+									</div>
+									<div class="form-grid-1">
+										<h:outputText value="#{visualizacaoInconsistenciaFichaMBean.ficha.preenchimentoFicha.reconsideracao.dataDisponivel}" />
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+						</div>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="area-legendas" style="text-align: left;">
+		        				<span>
+	        						<h:outputText value="Legenda"/>
+	        					</span>
+	        					<br />
+								<ui:repeat var="incos" value="#{visualizacaoInconsistenciaFichaMBean.getProcessamentos().entrySet().toArray()}" varStatus="status">
+									<span class="form-grid-1" style="width: 30%">
+										<b><h:outputText value="A#{status.index + 1}: " title="#{incos.key.nome}" /></b>
+										<h:outputText value="#{incos.key.nome}" />
+									</span>
+								</ui:repeat>
+							</div>	
+						</div>
+						
+						<br />
+					</h:form>
+					
+					<h:form id="abas" styleClass="formAbas">
+						
+						<ul class="nav-tabs">
+							<li class="ativo"><a id="aba_original" href="#aba_original">Original</a></li>
+							<ui:repeat value="#{visualizacaoInconsistenciaFichaMBean.getProcessamentos().entrySet().toArray()}" var="entry" varStatus="status">
+								<h:panelGroup rendered="#{not empty entry.value}">
+									<li>
+										<a id="aba_#{entry.key.id}" href="#aba_#{entry.key.id}" >
+											A#{status.index + 1} (<h:outputText id="qnt_tipo" value="#{entry.value['ocorrencias']}"/>)
+										</a>
+									</li>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{empty entry.value}">
+									<li>
+										<a id="aba_#{entry.key.id}" href="#aba_#{entry.key.id}" >
+											A#{status.index + 1} (<h:outputText id="qnt_tipo_vazio" value="-"/>)
+										</a>
+									</li>
+								</h:panelGroup>
+							</ui:repeat>
+						</ul>
+						
+						<div class="abas-conteudo" style="overflow: inherit;">
+							<div id="aba_original" class="aba">
+								<avaliacao:componenteConteudoFicha id="preenchimentoOriginal" ficha="#{visualizacaoInconsistenciaFichaMBean.ficha}" 
+			                		preenchimento="#{visualizacaoInconsistenciaFichaMBean.ficha.preenchimentoFicha}"/>
+							</div>
+							
+							<h:panelGroup id="conteudo_abas">
+								<c:forEach items="#{visualizacaoInconsistenciaFichaMBean.getProcessamentos().entrySet().toArray()}" var="entry">
+									<h:panelGroup rendered="#{not empty entry.value}">
+										<div id="aba_#{entry.key.id}" class="aba">
+											<h:dataTable styleClass="listagem" columnClasses="coluna_titulo" 
+												value="#{visualizacaoInconsistenciaFichaMBean.ocorrencias[entry.key.id]}" var="ocorrencia">
+												<h:column>
+													<f:facet name="header">
+														Ocorrências
+													</f:facet>
+													<h:outputText value="#{ocorrencia}"/>
+												</h:column>
+												<h:column>
+													<f:facet name="header">
+														Visíveis
+													</f:facet>
+													<h:outputText value="#{visualizacaoInconsistenciaFichaMBean.ocorrenciasVisiveis[entry.key.id][ocorrencia]}"/>
+												</h:column>
+												<h:column>
+													<f:facet name="header">
+														Ocultadas
+													</f:facet>
+													<h:outputText value="#{visualizacaoInconsistenciaFichaMBean.ocorrenciasOcultadas[entry.key.id][ocorrencia]}"/>
+												</h:column>
+												<h:column>
+													<h:commandLink styleClass="btn" action="#{visualizacaoInconsistenciaFichaMBean.mostraOcultaTodasOcorrencias(entry.key.id, ocorrencia, false)}"
+														rendered="#{visualizacaoInconsistenciaFichaMBean.ocorrenciasVisiveis[entry.key.id][ocorrencia] == 0}" value="Mostrar todas"/>
+													
+													<h:commandLink styleClass="btn" action="#{visualizacaoInconsistenciaFichaMBean.mostraOcultaTodasOcorrencias(entry.key.id, ocorrencia, true)}"
+														rendered="#{visualizacaoInconsistenciaFichaMBean.ocorrenciasVisiveis[entry.key.id][ocorrencia] != 0}" value="Ocultar todas"/>
+												</h:column>
+											</h:dataTable>
+										
+											<br/>
+										
+						            		<avaliacao:componenteConteudoFicha ficha="#{visualizacaoInconsistenciaFichaMBean.ficha}" 
+						            			preenchimento="#{entry.value['preenchimento']}" 
+						            			complementoTituloSecao="#{visualizacaoInconsistenciaFichaMBean.quantitativoSecao[entry.key.id]}"/>
+						            			
+										</div>
+									</h:panelGroup>
+									<h:panelGroup rendered="#{empty entry.value}">
+										<div id="aba_#{entry.key.id}" class="aba">
+											<i>Não foi realizada análise para esse tipo de inconsistência.</i>
+										</div>
+									</h:panelGroup>
+								</c:forEach>								
+							</h:panelGroup>
+						</div>
+	            		
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="atualizar" value="Aplicar alteração" 
+									action="#{visualizacaoInconsistenciaFichaMBean.aplicar}" style="width: 15%;"/>
+							</div>
+						</div>
+						
+						<a4j:jsFunction name="ocultaInconsistencia" actionListener="#{visualizacaoInconsistenciaFichaMBean.ocultaInconsistencia}">
+							<a4j:param name="analise"></a4j:param>
+							<a4j:param name="campo"></a4j:param>
+							<a4j:param name="inicio"></a4j:param>
+							<a4j:param name="fim"></a4j:param>
+						</a4j:jsFunction>
+
+						<script type="text/javascript">
+							configurarAbas(".formAbas");
+							exibirAba("aba_original");
+							
+							function escondeInconsistencia(el) {
+								el.classList.toggle("hide");
+
+								if (el.parentNode){
+									var tooltip = el.parentNode.parentNode;
+									if (tooltip)
+										tooltip.classList.toggle("hidden");
+								}
+								
+								if (el.classList.contains("hide"))
+									el.title = "Exibir";
+								else
+									el.title = "Ocultar";
+							}
+						</script>
+					</h:form>
+				</div>
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

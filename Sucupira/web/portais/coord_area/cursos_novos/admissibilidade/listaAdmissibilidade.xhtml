@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:cursosNovos="http://java.sun.com/jsf/composite/cursosNovos">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Admissibilidade de Proposta de Curso Novo</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<cursosNovos:componenteFiltroConsulta controlador="#{admissibilidadePropostaMBean.controlador}" 
+							metodoConsultar="#{admissibilidadePropostaMBean.consulta}" />
+						
+						<h:panelGroup rendered="#{not empty admissibilidadePropostaMBean.listaProposta}">
+							<br />
+						
+							<h:dataTable id="listagemProposta" styleClass="listagem" value="#{admissibilidadePropostaMBean.listaProposta}" var="proposta">
+								<f:facet name="caption">
+									Propostas
+								</f:facet>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:selectBooleanCheckbox onclick="checkAll(this, 'proposta')" />
+									</f:facet>
+									
+									<h:selectBooleanCheckbox value="#{admissibilidadePropostaMBean.selecionados[proposta]}" styleClass="proposta" >
+										<f:ajax event="change" execute="@this"/>
+									</h:selectBooleanCheckbox>
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:outputLabel value="Nº/Ano" />
+									</f:facet>
+									<h:outputText value="#{proposta.numeroAno}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:outputLabel value="Nome" />
+									</f:facet>
+									<h:outputText value="#{proposta.descricaoPrograma}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:outputLabel value="Instituição de Ensino" />
+									</f:facet>
+									<h:outputText value="#{proposta.intituicaoEnsino.instituicao.nomeSigla}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:outputLabel value="Área de Avaliação" />
+									</f:facet>
+									<h:outputText value="#{proposta.areaAvaliacao.nome}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:outputLabel value="Modalidade" />
+									</f:facet>
+									<h:outputText value="#{proposta.modalidade.nome}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										<h:outputLabel value="Situação" />
+									</f:facet>
+									<h:outputText value="#{proposta.situacao.tipo.nome}" />
+								</h:column>
+							
+								<h:column>
+									<h:link outcome="/cursos_novos/view/viewPropostaPopup?popup=true" target="_blank" 
+										onclick="window.open(this.href, this.target, 'width=1024,height=768,scrollbars=yes,resizable=yes'); return false">
+										<h:graphicImage id="lupa" url="/images/lupa.png" alt="Visualizar"  title="Visualizar" width="16px;" height="16px;"/>
+										<f:param name="proposta" value="#{proposta.id}" />
+									</h:link>
+								</h:column>
+							
+							</h:dataTable>
+						
+							<sucupira:paginacaoListagem metodoCarregamentoDados="#{admissibilidadePropostaMBean.carregarDadosListagem}" 
+								valueMBean="#{admissibilidadePropostaMBean.componentePaginacao}" reRender="listagemProposta"/>
+						
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+					
+									<h:commandButton styleClass="btn-large" id="iniciaAnalise" value="Iniciar análise de admissibilidade"  
+										action="#{admissibilidadePropostaMBean.iniciaAnalise}"/>
+				
+								</div>
+							</div>
+						
+						</h:panelGroup>
+					
+					</div>
+				</div>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

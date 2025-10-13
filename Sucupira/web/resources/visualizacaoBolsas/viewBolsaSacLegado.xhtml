@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:componenteSucupira="http://java.sun.com/jsf/composite/componenteSucupira"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:h="http://java.sun.com/jsf/html">
+  
+  <composite:interface>
+    <composite:attribute name="listaBolsaSacLegadoDTO" required="true" shortDescription="Objeto contendo as informações de bolsas." />
+    <composite:attribute name="visualizacaoDiscente" default="#{true}" shortDescription="Identificador que indica se serão apresentadas informações referente a visualização de discentes." />
+  </composite:interface>
+
+  <composite:implementation>
+    <ui:repeat value="#{cc.attrs.listaBolsaSacLegadoDTO}" var="bolsasSacLegado" varStatus="ordem">
+      <tr>
+        <h:panelGroup rendered="#{cc.attrs.visualizacaoDiscente}">
+          <td><h:outputText value="#{bolsasSacLegado.nomeBolsa}" /></td>
+          <td><h:outputText value="#{bolsasSacLegado.siglaBolsa}" /></td>
+          <td><h:outputText value="#{bolsasSacLegado.siglaIes}" /></td>
+          <td><h:outputText value="#{bolsasSacLegado.modalidadeBolsa}" /></td>
+          <td><h:outputText value="#{bolsasSacLegado.situacaoBolsa}" /></td>
+          <td>
+            <h:outputText value="#{bolsasSacLegado.inicioBolsa}">
+              <f:converter converterId="xmlGregorianCalendarConverter" />
+            </h:outputText>
+            a
+            <h:outputText value="#{bolsasSacLegado.fimBolsa}">
+              <f:converter converterId="xmlGregorianCalendarConverter" />
+            </h:outputText>
+          </td>
+          <td width="1%">
+            <input type="image" id="linkPagamentosSacLegado${ordem.index}" src="../../images/lupa.png" alt="Visualizar" title="Visualizar" />
+          </td>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{!cc.attrs.visualizacaoDiscente}">
+          <td><h:outputText value="Bolsa CAPES" /></td>
+          <td><h:outputText value="#{bolsasSacLegado.nomeAgenciaFomento}" /></td>
+          <td><h:outputText value="#{bolsasSacLegado.nomeSiglaBolsa}" /></td>
+          <td><h:outputText value="#{bolsasSacLegado.siglaIes}" /></td>
+          <td><h:outputText value="#{bolsasSacLegado.modalidadeBolsa}" /></td>
+          <td><h:outputText value="#{bolsasSacLegado.situacaoBolsa}" /></td>
+          <td>
+            <h:outputText value="#{bolsasSacLegado.inicioBolsa}">
+              <f:converter converterId="xmlGregorianCalendarConverter" />
+            </h:outputText>
+            a
+            <h:outputText value="#{bolsasSacLegado.fimBolsa}">
+              <f:converter converterId="xmlGregorianCalendarConverter" />
+            </h:outputText>
+          </td>
+        </h:panelGroup>
+      </tr>
+    </ui:repeat>
+  </composite:implementation>
+</html>

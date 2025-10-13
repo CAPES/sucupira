@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+	<ui:composition>
+	  <div class="content-box">
+        <div class="box-header">
+          <h3>Docente</h3>
+        </div>
+        <div class="box-body" style="margin-left: 5%;">
+			<h:panelGroup id="docentes">
+				<h:panelGroup rendered="#{propostaDocentesMBean.docente.id != 0}">
+					<div class="row">
+						<div class="col-md-2">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="col-md-8">
+							<h:outputText value="#{propostaDocentesMBean.docente.pessoa.nome}"/>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-2">
+							<b><h:outputText value="Data de Nascimento:"/></b>
+						</div>
+						<div class="col-md-2">
+							<h:outputText value="#{propostaDocentesMBean.docente.pessoa.dtNascimento}"/>
+						</div>
+						
+						<div class="col-md-2">
+							<b><h:outputText value="Sexo:"/></b>
+						</div>
+						<div class="col-md-2">
+							<h:outputText value="#{propostaDocentesMBean.docente.pessoa.descricaoGenero}"/>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-2">
+							<b><h:outputText value="Nacionalidade:"/></b>
+						</div>
+						<div class="col-md-8">
+							<h:outputText value="#{propostaDocentesMBean.docente.pessoa.pais.nmNacionalidade}"/>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-2">
+							<b><h:outputText value="E-mail:"/></b>
+						</div>
+						<div class="col-md-8">
+							<h:outputText value="#{propostaDocentesMBean.docente.pessoa.correioEletronico.dsCorreioEletronico}"/>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-2">
+							<b><h:outputText value="Categoria:"/></b>
+						</div>
+						<div class="col-md-8">
+							<h:outputText value="#{propostaDocentesMBean.docente.categoria.denominacao}"/>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-2" style="padding-right: 0;">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</div>
+						<div class="col-md-8">
+							<h:outputText value="#{propostaDocentesMBean.docente.propostaPrograma.intituicaoEnsino.instituicao.sgInstituicaoEnsino}"/>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-2" style="padding-right: 0;">
+							<b><h:outputText value="Data de início do Vínculo com a IES:"/></b>
+						</div>
+						<div class="col-md-8">
+							<h:outputText value="#{propostaDocentesMBean.docente.dtInicioVinculoIes}"/>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-8">
+							<b><h:outputText value="Horas de dedicação semanal na instituição: "/></b>
+							<h:outputText value="#{propostaDocentesMBean.docente.horasDedicacaoIes}"/>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-8">
+							<b><h:outputText value="Horas de dedicação semanal no programa: "/></b>
+							<h:outputText value="#{propostaDocentesMBean.docente.horasDedicacaoPrograma}"/>
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{not empty propostaDocentesMBean.docente.pessoa.nomesAbreviados}">
+						<br />
+						<div class="row" >
+						  <div class="col-md-8">
+						  	<div class="panel panel-primary">
+						  		<div class="panel-heading">
+						  			<h1 class="panel-title">Abreviaturas</h1>
+						  		</div>
+						  		<table class="table table-bordered table-striped table-condensed">
+									<c:forEach items="#{propostaDocentesMBean.docente.pessoa.nomesAbreviados}" var="a">
+										<tr>
+											<td>
+												<c:if test="#{a.nomeAbntPrincipal}">
+													#{a.nmAbreviadoAbnt} (Principal)
+												</c:if>
+												<c:if test="#{not a.nomeAbntPrincipal}">
+													#{a.nmAbreviadoAbnt}
+												</c:if>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</div>
+						  </div>
+						</div>
+					</h:panelGroup>
+					
+					<h5>Titulação</h5>
+					
+					<div class="row">
+						<div class="col-md-3">
+							<b><h:outputText value="Nível:"/></b>
+						</div>
+						<div class="col-md-8">
+							<h:outputText value="#{propostaDocentesMBean.docente.pessoa.tituloPessoaFisica.grauAcademico.denominacao}"/>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-3">
+							<b><h:outputText value="Ano da Titulação:"/></b>
+						</div>
+						<div class="col-md-8">
+							<h:outputText value="#{propostaDocentesMBean.docente.pessoa.tituloPessoaFisica.dataFimTitulo}">
+								<f:convertDateTime pattern="yyyy"/>
+							</h:outputText>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-3">
+							<b><h:outputText value="Instituição da Titulação:"/></b>
+						</div>
+						<div class="col-md-8">
+							<h:outputText value="#{propostaDocentesMBean.docente.pessoa.tituloPessoaFisica.instituicaoEnsino.nmPessoa}"/>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-3">
+							<b><h:outputText value="País da Instituição da Titulação:"/></b>
+						</div>
+						<div class="col-md-8">
+							<h:outputText value="#{propostaDocentesMBean.docente.pessoa.tituloPessoaFisica.instituicaoEnsino.pais.nmPais}"/>
+						</div>
+					</div>
+					
+					<br />
+					
+					<h5>Dados das Atividades do Docente</h5>
+					
+					<div class="row">
+					  <div class="col-md-8">
+						<div class="panel panel-primary">
+					  		<div class="panel-heading">
+					  		  <h1 class="panel-title">Experiência de Orientação Concluída</h1>
+					  		</div>
+					  		<div class="panel-body">
+					  		  <div class="row">
+								<div class="col-md-4 text-center">
+									<b><h:outputLabel value="Iniciação científica"/></b>
+									<br />
+									<h:outputText value="#{propostaDocentesMBean.docente.qtdOrientandoIniciacao}"/>
+								</div>
+		
+								<div class="col-md-4 text-center">
+									<b><h:outputLabel value="Especialização"/></b>
+									<br />
+									<h:outputText value="#{propostaDocentesMBean.docente.qtdOrientandoEspecializacao}"/>
+								</div>
+		
+								<div class="col-md-4 text-center">
+									<b><h:outputLabel value="Mestrado profissional"/></b>
+									<br />
+									<h:outputText value="#{propostaDocentesMBean.docente.qtdOrientandoMestradoProf}"/>
+								</div>
+					  		 </div>
+					  		 <div class="row">
+					  			<div class="col-md-4 text-center">
+									<b><h:outputLabel value="Trabalho de conclusão de curso"/></b>
+									<br />
+									<h:outputText value="#{propostaDocentesMBean.docente.qtdOrientandoProjetoFinal}"/>
+								</div>
+							
+								<div class="col-md-4 text-center">
+									<b><h:outputLabel value="Doutorado"/></b>
+									<br />
+									<h:outputText value="#{propostaDocentesMBean.docente.qtdOrientandoDoutorado}"/>
+								</div>
+							
+								<div class="col-md-4 text-center">
+									<b><h:outputLabel value="Mestrado acadêmico"/></b>
+									<br />
+									<h:outputText value="#{propostaDocentesMBean.docente.qtdOrientandoMestrado}"/>
+					  			</div>
+					  		  </div>
+					  		  <div class="row">
+					  		  	<div class="col-md-4 text-center">
+									<b><h:outputLabel value="Doutorado Profissional"/></b>
+									<br />
+									<h:outputText value="#{propostaDocentesMBean.docente.qtdOrientandoDoutoradoProf}"/>
+								</div>
+					  			<div class="col-md-8 text-center">
+									<b><h:outputLabel value="Participação em projetos de pesquisa em andamento"/></b>
+									<br />
+									<h:outputText value="#{propostaDocentesMBean.docente.qtdParticipacaoProjeto}"/>
+								</div>
+							  </div>
+					  		</div>
+					  	</div>
+					  </div>
+					</div>
+					
+					<div class="row">
+					  <div class="col-md-8">
+						<div class="panel panel-primary">
+					  		<div class="panel-heading">
+					  		  <h1 class="panel-title">Produção Complementar do Pesquisador</h1>
+					  		</div>
+					  		<div class="panel-body">
+					  		
+					  			<c:if test="#{fn:length(propostaDocentesMBean.docente.producoesComplementares)>0}">
+									<c:forEach var="p" begin="0" end="${fn:length(propostaDocentesMBean.docente.producoesComplementares)}" step="3">
+										<div class="row">
+											<div class="col-md-4 text-center">
+												<b><h:outputLabel value="#{propostaDocentesMBean.docente.producoesComplementares[p].subtipo.nome}"/></b>
+												<br />
+												<h:outputText value="#{propostaDocentesMBean.docente.producoesComplementares[p].qtdProducoes}"/>
+											</div>
+					
+											<c:if test="#{not empty propostaDocentesMBean.docente.producoesComplementares[p+1]}">
+												<div class="col-md-4 text-center">
+													<b><h:outputLabel value="#{propostaDocentesMBean.docente.producoesComplementares[p+1].subtipo.nome}"/></b>
+												    <br />
+													<h:outputText value="#{propostaDocentesMBean.docente.producoesComplementares[p+1].qtdProducoes}"/>
+												</div>
+											</c:if>
+											
+											<c:if test="#{not empty propostaDocentesMBean.docente.producoesComplementares[p+2]}">
+												<div class="col-md-4 text-center">
+													<b><h:outputLabel value="#{propostaDocentesMBean.docente.producoesComplementares[p+2].subtipo.nome}"/></b>
+												    <br />
+													<h:outputText value="#{propostaDocentesMBean.docente.producoesComplementares[p+2].qtdProducoes}"/>
+												</div>
+											</c:if>
+								  		 </div>
+									
+									</c:forEach>
+								</c:if>
+								<c:if test="#{fn:length(propostaDocentesMBean.docente.producoesComplementares)==0}">
+									<i><h:outputText value="O docente não possui produções complementares."/></i>
+								</c:if>
+					  		
+					  		</div>
+					  	</div>
+					  </div>
+					</div>
+					
+				</h:panelGroup>	
+			</h:panelGroup>
+		  </div>
+		</div>
+	</ui:composition>
+</html>

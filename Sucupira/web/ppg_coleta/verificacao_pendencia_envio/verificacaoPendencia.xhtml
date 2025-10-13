@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Verificação de Pendência do Coleta</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<h:form id="form">
+				<div class="form-container">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+						
+							<div class="titulo">
+								Dados para Verificação
+							</div>
+							
+							<div class="form-container obrigatorio">								
+								<h:outputLabel for="calendario" value="Calendário Referência para a Coleta" />
+								<div class="form-grid-2">								
+									<h:selectOneMenu id="calendario" value="#{coletaDadosMBean.idCalendarioVerificacao}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>									
+										<f:selectItems value="#{comboBoxMBean.getCalendarios()}"/>																																				
+									</h:selectOneMenu>							
+								</div>
+							</div>
+							
+							<div class="form-container">								
+								<div class="form-grid-2" style="width : 10%; margin-right: 0%;">
+									<h:outputLabel value="Ocultar avisos?"/>
+								</div>
+								<div class="form-grid-1">
+									<h:selectOneRadio value="#{coletaDadosMBean.observeSomenteErro}" id="somenteErro">
+										<f:selectItem itemValue="true" itemLabel="Sim"/>
+										 <f:selectItem itemValue="false" itemLabel="Não"/>
+									</h:selectOneRadio>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton id="btnVerificar" styleClass="btn" style="width: 15%;" 
+										value="Verificar" action="#{coletaDadosMBean.verificarPendencia}"/>
+									&nbsp;
+									<h:commandButton id="btnCancelar1" styleClass="btn" style="width: 15%;" 
+										value="Cancelar" action="#{coletaDadosMBean.cancelar}"
+										onclick="if(!cancelarOperacao()) return false"/> 
+								</div>
+							</div>
+							
+							<h:panelGroup id="verificaCalendario" layout="block" rendered="#{coletaDadosMBean.idCalendarioVerificacao > 0}">
+							
+								<br/>
+								<div class="titulo" >
+									Dados Verificados
+								</div>
+								
+								<div class="area-legendas">
+									<h:outputText escape="false" style="text-align: justify;" value="#{coletaDadosMBean.textoDescritivo}"/>
+								</div>
+								
+								<br/>
+								
+								<div class="area-legendas">
+									<span>
+										<h:graphicImage value="/images/refresh.png"/>: Atualizar Pendências
+									</span>
+									<span>
+										<h:graphicImage value="/images/ico-erro.png"/>: Erro
+									</span>
+									<span>
+										<h:graphicImage value="/images/ico-aviso.png"/>: Aviso
+									</span>
+									<span>
+										<h:graphicImage value="/images/selecionar.png"/>: Corrigir Pendência
+									</span>
+								</div>
+								
+								<br/>
+								
+								<h:panelGroup id="processamento" layout="block" styleClass="area-legendas-red" style="">
+									<h:outputText value="#{coletaDadosMBean.textoProcessamento}" escape="false" />
+									<h:graphicImage url="/images/ajax-loader.gif" rendered="#{not coletaDadosMBean.observer.processamentoFinalizado}" />
+									<a4j:region>
+										<a4j:poll id="poll_processamento" render="botoes_inferiores processamento poll_processamento" enabled="#{not coletaDadosMBean.observer.processamentoFinalizado}" interval="2000"/>
+									</a4j:region>
+								</h:panelGroup>
+								
+								<br/>
+								
+								<h:panelGroup id="panel_sem_categoria" layout="block" rendered="#{empty coletaDadosMBean.listaCategoriaVerificacao}">
+									<div class="form-container">
+										<i>É necessário selecionar alguma categoria para que seja feito a verificação.</i>
+									</div>
+								</h:panelGroup>
+								
+								<h:panelGroup id="panel_com_categoria" layout="block" rendered="#{not empty coletaDadosMBean.listaCategoriaVerificacao}">
+									
+									<h:commandLink id="link" action="#{coletaDadosMBean.selecionar}" style="display:none;"/>
+									
+									<ui:repeat id="repeat_categoria" var="categoria" value="#{coletaDadosMBean.listaCategoriaVerificacao}">
+										
+										<div class="form-container">
+										
+											<h:panelGroup id="logs" layout="block">
+												
+												<table class="listagem">
+													<tr class="titulo">
+														<td colspan="2">
+															<h:commandLink id="verificacaoPendecia" rendered="#{coletaDadosMBean.observer.isProcessamentoFinalizado(categoria)}">
+																<h:graphicImage value="/images/refresh.png" alt="Atualizar Pendência" title="Atualizar Pendência"/>
+																<f:ajax listener="#{coletaDadosMBean.verificarPendencia(categoria)}" render="logs"/>
+															</h:commandLink>
+															<h:graphicImage value="/images/refresh_off.png" alt="Atualizar Pendência" title="Atualizar Pendência" rendered="#{not coletaDadosMBean.observer.isProcessamentoFinalizado(categoria)}"/>
+															<b>#{categoria.nome}</b>
+														</td>
+													</tr>
+													<h:outputText value="#{coletaDadosMBean.getLog(categoria)}" escape="false"/>
+												</table>
+						
+												<div class="form-grid-4" align="center">
+													<h:graphicImage url="/images/ajax-loader.gif" rendered="#{not coletaDadosMBean.observer.isProcessamentoFinalizado(categoria)}"/>
+												</div>
+													
+												<a4j:region>
+													<a4j:poll id="poll" render="logs" enabled="#{not coletaDadosMBean.observer.isProcessamentoFinalizado(categoria)}" interval="2000"/>
+												</a4j:region>
+						
+											</h:panelGroup>
+										
+										</div>
+									</ui:repeat>
+								</h:panelGroup>
+								
+								<h:panelGroup layout="block" styleClass="form-container" id="botoes_inferiores">
+									<div class="form-grid-4" align="center">
+										<h:commandButton id="btnVerificar2" styleClass="btn" style="width: 15%;" 
+											value="Verificar" action="#{coletaDadosMBean.verificarPendencia}"/>
+										&nbsp;
+										<h:commandButton id="btnCancelar2" styleClass="btn" style="width: 15%;" 
+											value="Cancelar" action="#{coletaDadosMBean.cancelar}"
+											onclick="if(!cancelarOperacao()) return false"/> 
+										&nbsp;
+										<h:commandButton id="btnProximo" styleClass="btn" style="width: 15%;" value="Próximo >>" disabled="#{infoUsuario.acesso.secretarioPpg}"
+												action="#{coletaDadosMBean.preEnviarDadosColeta}" rendered="#{coletaDadosMBean.moduloCoordenadorPrograma}"/>
+									</div>
+								</h:panelGroup>
+								
+							</h:panelGroup>
+							
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

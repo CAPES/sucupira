@@ -1,0 +1,122 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+  xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:visualizacaoBolsas="http://java.sun.com/jsf/composite/visualizacaoBolsas">
+
+<ui:composition>
+
+  <h:panelGroup rendered="#{not empty facesContext.getCurrentInstance().getMessageList('form:msgBolsa')}">
+	  <br />
+	  <div class="titulo">Bolsas CAPES</div>
+	  <h:messages id="msgBolsa" errorClass="mensagem erro" infoClass="mensagem sucesso"
+		warnClass="mensagem aviso"/>
+	  <br />
+  </h:panelGroup>
+  
+  <h:panelGroup rendered="#{empty facesContext.getCurrentInstance().getMessageList('form:msgBolsa')}">
+	  <div class="titulo">Bolsas CAPES</div>
+	  <h:panelGroup rendered="#{!bolsaServiceHelper.existemBolsasCapes(viewDiscenteMBean.dadosBolsa)}">
+	    <div class="form-container">
+	      <div class="form-container">
+	        <i><h:outputLabel value="Não existem bolsas CAPES associadas ao discente." /></i>
+	      </div>
+	    </div>
+	  </h:panelGroup>
+	
+	  <h:panelGroup rendered="#{bolsaServiceHelper.existemBolsasCapes(viewDiscenteMBean.dadosBolsa)}">
+	    <table class="listagem">
+	      <thead>
+	        <tr>
+	          <th><h:outputText value="Nome" /></th>
+	          <th><h:outputText value="Sigla" /></th>
+	          <th><h:outputText value="IES" /></th>
+	          <th><h:outputText value="Nível" /></th>
+	          <th><h:outputText value="Situação" /></th>
+	          <th><h:outputText value="Período" /></th>
+	          <th width="1%"></th>
+	        </tr>
+	      </thead>
+	      <tbody>
+	        <visualizacaoBolsas:viewBolsaSac listaBolsaSacDTO="#{viewDiscenteMBean.dadosBolsa.bolsasSacDTO}" />
+	        <visualizacaoBolsas:viewBolsaSacLegado listaBolsaSacLegadoDTO="#{viewDiscenteMBean.dadosBolsa.bolsasSacLegadoDTO}" />
+	        <visualizacaoBolsas:viewBolsaExteriorLegado listaBolsaExteriorLegadoDTO="#{viewDiscenteMBean.dadosBolsa.bolsasExteriorLegadoDTO}" />
+	        <visualizacaoBolsas:viewBolsaSgbCapes listaBolsaSgbCapesDTO="#{viewDiscenteMBean.dadosBolsa.bolsasSgbCapesDTO}" />
+	        <visualizacaoBolsas:viewBolsaScba listaBolsaScbaDTO="#{viewDiscenteMBean.dadosBolsa.bolsasScbaDTO}" />
+	      </tbody>
+	    </table>
+	    <ui:include src="/coleta_online/discente/modalPagamentoSac.xhtml" />
+	    <ui:include src="/coleta_online/discente/modalPagamentoSacLegado.xhtml" />
+	    <ui:include src="/coleta_online/discente/modalPagamentoExteriorLegado.xhtml" />
+	    <ui:include src="/coleta_online/discente/modalPagamentoSgbCapes.xhtml" />
+	    <ui:include src="/coleta_online/discente/modalPagamentoScba.xhtml" />
+	  </h:panelGroup>
+	
+	  <br />
+	  <div class="titulo">Bolsas de Outras Agências de Fomento</div>
+	
+	  <h:panelGroup rendered="#{!bolsaServiceHelper.existemBolsasOutrasAgencias(viewDiscenteMBean.dadosBolsa)}">
+	    <div class="form-container">
+	      <div class="form-container">
+	        <i><h:outputLabel value="Não existem bolsas de outras agências de fomento associadas ao discente." /></i>
+	      </div>
+	    </div>
+	  </h:panelGroup>
+	
+	  <h:panelGroup rendered="#{bolsaServiceHelper.existemBolsasOutrasAgencias(viewDiscenteMBean.dadosBolsa)}">
+	    <table class="listagem">
+	      <thead>
+	        <tr>
+	          <th><h:outputText value="Nome" /></th>
+	          <th><h:outputText value="Sigla" /></th>
+	          <th><h:outputText value="IES" /></th>
+	          <th><h:outputText value="Nível" /></th>
+	          <th><h:outputText value="Situação" /></th>
+	          <th><h:outputText value="Período" /></th>
+	        </tr>
+	      </thead>
+	      <tbody>
+	        <visualizacaoBolsas:viewBolsaSgbFnde listaBolsaSgbFndeDTO="#{viewDiscenteMBean.dadosBolsa.bolsasSgbFndeDTO}" />
+	        <visualizacaoBolsas:viewBolsaCnpq listaBolsaCnpqDTO="#{viewDiscenteMBean.dadosBolsa.bolsasCnpqDTO}" />
+	      </tbody>
+	    </table>
+	    <ui:include src="/coleta_online/discente/modalPagamentoSgbFnde.xhtml" />
+	    <ui:include src="/coleta_online/discente/modalPagamentoCnpq.xhtml" />
+	  </h:panelGroup>
+	
+	  <br />
+	  <div class="titulo">Bolsas Declaratórias</div>
+	
+	  <h:panelGroup rendered="#{!bolsaServiceHelper.existemBolsasDeclaratorias(viewDiscenteMBean.dadosBolsa)}">
+	    <div class="form-container">
+	      <div class="form-container">
+	        <i><h:outputLabel value="Não existem bolsas declaratórias associadas ao discente." /></i>
+	      </div>
+	    </div>
+	  </h:panelGroup>
+	
+	  <h:panelGroup rendered="#{bolsaServiceHelper.existemBolsasDeclaratorias(viewDiscenteMBean.dadosBolsa)}">
+	    <table class="listagem">
+	      <thead>
+	        <tr>
+	          <th><h:outputText value="Nome" /></th>
+	          <th><h:outputText value="Sigla" /></th>
+	          <th><h:outputText value="IES" /></th>
+	          <th><h:outputText value="Nível" /></th>
+	          <th><h:outputText value="Situação" /></th>
+	          <th><h:outputText value="Período" /></th>
+	        </tr>
+	      </thead>
+	      <tbody>
+	        <visualizacaoBolsas:viewBolsaDeclaratoria listaBolsaDeclaratoriaDTO="#{viewDiscenteMBean.dadosBolsa.bolsasDeclaratoriaDTO}" />
+	      </tbody>
+	    </table>
+	  </h:panelGroup>
+  </h:panelGroup>
+
+</ui:composition>
+</html>

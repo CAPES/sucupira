@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="#{cursoMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+								
+			<div class="conteudo-painel">
+				
+				#{cursoMBean.visualizar()}
+				
+				<div class="titulo">
+					Dados dos Cursos
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-2" style="width: 35%;">
+						<b><h:outputText value="Nome:"/></b>
+					</div>
+					<div class="form-grid-2" >
+						<h:outputText id="nomeCurso" value="#{cursoMBean.objView.nome}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-2" style="width: 35%;">
+						<b><h:outputText value="Código:"/></b>
+					</div>
+					<div class="form-grid-2" >
+						<h:outputText id="codigoCurso" value="#{cursoMBean.objView.codigo}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-2" style="width: 35%;">
+						<b><h:outputText value="Nível:"/></b>
+					</div>
+					<div class="form-grid-2" >
+						<h:outputText id="grauCurso" value="#{cursoMBean.objView.grauAcademico.denominacao}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-2" style="width: 35%;">
+						<b><h:outputText value="Créditos em Disciplinas para Titulação:"/></b>
+					</div>
+					<div class="form-grid-2">
+						<h:outputText id="credDisciplina" value="#{cursoMBean.objView.creditosDisciplinas}"/>
+					</div>
+				</div>
+				
+				
+				<div class="form-container">
+					<div class="form-grid-2" style="width: 35%;">
+						<b><h:outputText value="Créditos em Trabalhos de Conclusão para Titulação:"/></b>
+					</div>
+					<div class="form-grid-2">
+						<h:outputText id="credTrabConclusao" value="#{cursoMBean.objView.creditosTrabConclusao}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-2" style="width: 35%;">
+						<b><h:outputText value="Outros Créditos para Titulação:"/></b>
+					</div>
+					<div class="form-grid-2">
+						<h:outputText id="credTituOutros" value="#{cursoMBean.objView.creditosOutros}"/>
+					</div>
+				</div>			
+				
+				<div class="form-container">
+					<div class="form-grid-2" style="width: 35%;">
+						<b><h:outputText value="Equivalência Hora-Aula/Crédito:"/></b>
+					</div>
+					<div class="form-grid-2">
+						<h:outputText id="equivCredChCurso" value="#{cursoMBean.objView.equivalenciaCreditoCargaHoraria}"/>
+					</div>
+				</div>		
+				
+				<div class="form-container">
+					<div class="form-grid-2" style="width: 35%;">
+						<b><h:outputText value="Data de Início:"/></b>
+					</div>
+					<div class="form-grid-2">
+						<h:outputText value="#{cursoMBean.objView.inicioFuncionamento}" rendered="#{cursoMBean.objView.inicioFuncionamento != null}">
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+						<h:outputText value="-" rendered="#{cursoMBean.objView.inicioFuncionamento == null}" />
+					</div>
+				</div>
+				
+				<div class="form-container" rendered="#{not empty cursoMBean.objView.situacaoCurso.dataAlteracaoSituacao}">
+					<div class="form-grid-2" style="width: 35%;">
+						<b><h:outputText value="Data de Desativação:"/></b>
+					</div>
+					<div class="form-grid-2">
+						<h:outputText 	rendered="#{!cursoMBean.objView.situacaoCurso.tipoSituacao.desativado}"
+							value="-">
+						</h:outputText>
+						<h:outputText 	rendered="#{cursoMBean.objView.situacaoCurso.tipoSituacao.desativado}"
+										value="#{cursoMBean.objView.situacaoCurso.dataAlteracaoSituacao}">
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</div>
+				</div>
+				
+				
+				<div class="form-container">
+					<div class="form-grid-2" style="width: 35%;">
+						<b><h:outputText value="Situação:"/></b>
+					</div>
+					<div class="form-grid-2">
+						<h:outputText id="sitCurso" value="#{cursoMBean.objView.situacaoCurso.tipoSituacao.denominacao}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<h:form>
+						<div class="form-grid-1" style="width: 35%;">
+							<b><h:outputText value="Documento:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:commandLink rendered="#{not empty cursoMBean.objView.arquivoDocumento}" value="#{cursoMBean.objView.arquivoDocumento.nome}" action="#{arquivoMBean.recuperaArquivo(cursoMBean.objView.arquivoDocumento.id)}"/>
+							<h:outputText  rendered="#{empty cursoMBean.objView.arquivoDocumento}" value="-"/>
+						</div>
+					</h:form>
+				</div>
+				
+				<div class="form-container">
+					<h:form>
+						<div class="form-grid-1" style="width: 35%;">
+							<b><h:outputText value="Conselho Superior - nº Processo SEI:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText rendered="#{not empty cursoMBean.objView.numeroProcessoSei}" value="#{cursoMBean.objView.numeroProcessoSei}"/>
+							<h:outputText  rendered="#{empty cursoMBean.objView.numeroProcessoSei}" value="-"/>
+						</div>
+					</h:form>
+				</div>
+				
+				<h:panelGroup rendered="#{cursoMBean.viewDav}">
+					<div class="form-container">
+						<div class="form-grid-2" style="width: 35%;">
+							<b><h:outputText value="Observações:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText id="obsCurso" value="#{cursoMBean.objView.observacoes}"/>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{not empty cursoMBean.objView.portarias}">
+					<br/>
+					<div class="titulo">Portaria(s)</div>
+					
+					<table class="listagem">
+						<tbody>
+							<ui:repeat var="portaria" value="#{cursoMBean.objView.portarias}">
+								<tr>
+									<td style="border-left: 0px; border-right: 0px;">
+										<div class="form-container">
+											<div class="form-grid-2" style="width: 15%;">
+												<b><h:outputText value="Número:" /></b>						
+											</div>
+											<div class="form-grid-2" style="width: 10%;">
+												<h:outputText value="#{portaria.nrPortaria}" />
+											</div>
+											
+											<div class="form-grid-2" style="width: 15%;">
+												<b><h:outputText value="Data da Publicação:" /></b>						
+											</div>
+											<div class="form-grid-2" style="width: 10%;">
+												<h:outputText value="#{portaria.dataPubicacao}" >
+													<f:convertDateTime pattern="dd/MM/yyyy" />
+												</h:outputText>
+											</div>					
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-2" style="width: 15%;">
+												<b><h:outputText value="Endereço Eletrônico:"/></b>
+											</div>
+											<div class="form-grid-2">
+												<h:outputLink value="#{portaria.urlPortaria}" target="_blank">
+													<h:outputText  value="#{portaria.urlPortaria}"/>
+													<h:outputText value="" rendered="#{empty portaria.urlPortaria}"/>
+												</h:outputLink>						
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-2" style="width: 15%;">
+												<b><h:outputText value="Descrição:" /></b>						
+											</div>
+											<div class="form-grid-2" >
+												<h:outputText value="#{portaria.descricao}" rendered="#{portaria.descricao != null}" />
+												<h:outputText value="-" rendered="#{portaria.descricao == null}" />
+											</div>					
+										</div>
+									</td>
+								</tr>
+							</ui:repeat>
+						</tbody>
+					</table>
+				</h:panelGroup>
+				
+				<br/>
+				<h:panelGroup rendered="#{not empty cursoMBean.objView.areaConcentracaoProgramaCurso}">
+					<div class="form-container" align="center" >
+						<div class="titulo listagem" style="width: 60%;">
+							Áreas de Concentração
+						</div>
+						<table class="listagem" style="width: 60%;">
+							<thead>
+								<tr>
+									<th>Nome</th>
+									<th>Data de Início</th>
+									<th>Data de Fim</th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat var="area" value="#{cursoMBean.objView.areaConcentracaoProgramaCurso}">
+									<tr>
+										<td>
+											<h:outputText value="#{area.areaConcentracaoPrograma.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{area.areaConcentracaoPrograma.dataInclusao}">
+												<f:convertDateTime pattern="dd/MM/yyyy" />
+											</h:outputText>
+										</td>
+										<td>
+											<h:outputText value="#{not empty area.areaConcentracaoPrograma.dataExclusao ? area.areaConcentracaoPrograma.dataExclusao : '-'}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</td>
+									</tr>										
+								</ui:repeat>
+							</tbody>
+						</table>
+						<br/>
+					</div>	
+				</h:panelGroup>			
+			</div>
+
+		</ui:define>
+	</ui:composition>
+</html>

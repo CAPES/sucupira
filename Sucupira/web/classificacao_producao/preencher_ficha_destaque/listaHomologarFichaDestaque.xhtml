@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Homologar ficha de avaliação de destaques</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+							
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Fichas de avaliação selecionadas
+						</div>
+					<h:panelGroup id="listagemFichas" >
+						<h:panelGroup layout="block">
+							
+							<div class="conteudo-painel">
+								<div class="area-legendas">
+									<span>
+			        					<h:outputText value="Legenda:"/>
+			        				</span>
+									<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</span>
+								</div>
+								
+								<div class="form-container">
+									<table class="listagem tablesorter">
+										<thead>
+											<tr>
+												<th style="width:20%;">#{homologarFichaAvaliacaoDestaqueMBean.descricaoColunaTitulo}</th>
+												<c:if test="${homologarFichaAvaliacaoDestaqueMBean.exibeColunaDocente}">
+													<th>Docente</th>
+												</c:if>
+												<c:if test="${homologarFichaAvaliacaoDestaqueMBean.exibeColunaAutor}">
+													<th>Autor principal</th>
+												</c:if>
+												<th>IES</th>
+												<th>Programa</th>
+												<th>Situação da ficha</th>
+												<th class="noSorter" style="width:3%;"></th>
+											</tr>
+										</thead>
+										<ui:repeat var="f" value="#{homologarFichaAvaliacaoDestaqueMBean.fichasPreenchidas}">
+												<tr>											
+													<td>
+														<h:outputText value="#{f.nomeProducaoEgresso}"/>
+													</td>
+													
+													<c:if test="${homologarFichaAvaliacaoDestaqueMBean.exibeColunaDocente}">
+														<td>
+															<h:outputText value="#{f.nomeDocente}"/>
+														</td>
+													</c:if>
+													
+													<c:if test="${homologarFichaAvaliacaoDestaqueMBean.exibeColunaAutor}">
+														<td>
+															<h:outputText value="#{f.nomeAutorPrincipal}"/>
+														</td>
+													</c:if>
+													
+													<td>
+														<h:outputText value="#{f.sgIes}"/>
+													</td>
+													<td>
+														<h:outputText value="#{f.nomeCodigoPrograma}"/>
+													</td>
+													<td>
+														<h:outputText value="#{f.situacaoFicha}"/>
+													</td>
+													<td>
+														<h:link outcome="/classificacao_producao/preencher_ficha_destaque/viewPreencherFichaDestaque"
+															rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+															<f:param name="idIndicacaoVisualizar" value="#{f.idIndicacao}" />
+															<f:param name="idEvento" value="#{f.idEvento}" />
+															<f:param name="idArea" value="#{f.idArea}" />
+															<f:param name="isIndicacaoEgresso" value="#{f.eventoEgresso}" />
+															<f:param name="isExisteFicha" value="#{f.idFichaDestaquePreenchida > 0}" />
+														</h:link>
+													</td>
+										
+													
+												</tr>											
+										</ui:repeat>
+									</table>
+									
+									<sucupira:paginacaoListagem valueMBean="#{homologarFichaAvaliacaoDestaqueMBean.componentePaginacao}" reRender=":form:listagemFichas" metodoCarregamentoDados="#{homologarFichaAvaliacaoDestaqueMBean.carregarDadosListagem}"/>
+								</div>
+								
+								<h:panelGroup>
+							    	<div class="titulo">
+										Homologação
+									</div>
+								    <div class="form-container">
+									   	<div class="form-grid-4">
+											<h:outputLabel value="Justificativa/observações:"/>
+									    	<h:inputTextarea rows="5"
+									      		value="#{homologarFichaAvaliacaoDestaqueMBean.justificativaHomologacaoEmBloco}"
+									       		onkeydown="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});" 
+												onkeyup="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+												onblur="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"/>
+									       		
+									       		Quantidade de caracteres digitados:
+											<span id="${status.index}">${empty homologarFichaAvaliacaoDestaqueMBean.obj.justificativaHomologacao ? '0' : homologarFichaAvaliacaoDestaqueMBean.obj.justificativaHomologacao.length()}</span> de 4000
+									    </div>
+									</div>
+									<br/>
+									<div class="grid_1" style="margin-left: 0px;">
+										<sucupira:confirmacaoCPFSenha/>
+									</div>
+								</h:panelGroup>
+								
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="btnHomologarTodas" style="width: 15%;"
+													 rendered="#{homologarFichaAvaliacaoDestaqueMBean.coordenadorAreaListagem}"
+													 value="Homologar Todas" action="#{homologarFichaAvaliacaoDestaqueMBean.homologarTodasFichas()}"/>
+									<h:commandButton styleClass="btn" id="btnHomologar" style="width: 15%;" 
+										rendered="#{homologarFichaAvaliacaoDestaqueMBean.coordenadorAreaListagem}"
+										value="Homologar" action="#{homologarFichaAvaliacaoDestaqueMBean.homologarFichasSelecionadas}"/>
+									<h:commandButton styleClass="btn" id="cancelar" value="Cancelar" action="#{homologarFichaAvaliacaoDestaqueMBean.cancelar}" 
+										immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+									
+									
+								</div>									
+							</div>
+							
+						</h:panelGroup>	
+					</h:panelGroup>
+					
+				</div>
+				</div>
+				
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

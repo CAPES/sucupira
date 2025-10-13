@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao"
+      xmlns:avaliacaoProgramas="http://java.sun.com/jsf/composite/avaliacaoProgramas"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:a4j="http://richfaces.org/a4j">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Consulta de Fichas de Avaliação / Reconsideração</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Dados para Consulta
+					</div>
+					
+					<avaliacaoProgramas:filtrosFichaAvaliacaoPrograma controlador="#{consultadorFichaAvaliacaoProgramaMBean}" 
+						metodoConsultar="#{consultadorFichaAvaliacaoProgramaMBean.consulta}" />
+					<br />
+					<avaliacao:listaComponenteAvaliacao id="listagemFicha" controlador="#{consultadorFichaAvaliacaoProgramaMBean.controladorFiltrosAvaliacao}" 
+						listaFichas="#{consultadorFichaAvaliacaoProgramaMBean.fichas}" listaFichasRelatorioLote="#{consultadorFichaAvaliacaoProgramaMBean.todasFichas}"
+						paginacao="#{consultadorFichaAvaliacaoProgramaMBean.controladorPaginacao}"
+						carregaDadosPaginacao="#{consultadorFichaAvaliacaoProgramaMBean.carregarDadosListagem}"/>
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/base_minter_dinter.xhtml">
+		<ui:define name="conteudo_projeto">
+			<div class="titulo-demonstrativo" >
+				Vínculo de Docentes às Disciplinas
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1 obrigatorio">	
+					<h:outputLabel for="docente" value="Docente:"/>
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-4 obrigatorio" >
+					<h:selectOneMenu id="docente" 
+						value="#{docenteDisciplinaProjetoMinterDinterMBean.obj.docente.id}">
+						<f:selectItem itemValue="0" itemLabel="-- Selecione --"/>
+						<f:selectItems value="#{docenteDisciplinaProjetoMinterDinterMBean.allDocentesProjeto}"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1 obrigatorio">	
+					<h:outputLabel for="disciplina" value="Disciplina:"/>
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-4 obrigatorio" >
+					<h:selectOneMenu id="disciplina" 
+						value="#{docenteDisciplinaProjetoMinterDinterMBean.obj.disciplina.id}">
+						<f:selectItem itemValue="0" itemLabel="-- Selecione --"/>
+						<f:selectItems value="#{docenteDisciplinaProjetoMinterDinterMBean.allDisciplinasProjeto}"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+					<h:commandButton styleClass="btn" style="width: 20% !important;" 
+						value="Associar" 
+						action="#{docenteDisciplinaProjetoMinterDinterMBean.vincularDocenteDisciplina}"/>
+					
+				</div>
+			</div>
+			
+			<br/>
+			
+			<h:panelGroup rendered="#{not empty docenteDisciplinaProjetoMinterDinterMBean.docentesDisciplinas}" id="docentes_disciplina">
+				<div class="form-container">
+					<div class="form-grid-4">
+						<table class="listagem">															
+							<thead>													
+								<tr>		
+									<th>Docente</th>
+									<th>Disciplina</th>
+									<th></th>
+								</tr>
+							</thead>															
+							<tbody>
+								<c:forEach items="#{docenteDisciplinaProjetoMinterDinterMBean.docentesDisciplinas}" varStatus="v" var="vinculo">
+									<tr>	
+										<td><h:outputText value="#{vinculo.docente.denominacao}" /></td>
+										<td><h:outputText value="#{vinculo.disciplina.denominacao}" /></td>
+										<td width="2%" >
+											<ul class="acoes-tabela">													
+												<li>														
+													<h:commandLink action="#{docenteDisciplinaProjetoMinterDinterMBean.remover(vinculo)}"  title="Remover" 
+														onclick="if(!removerInformacao()) return false" >
+														<h:graphicImage url="/images/remover.png"/>
+													</h:commandLink>
+												</li>
+											</ul>
+										</td>
+									</tr>
+								</c:forEach>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+				
+					<h:commandButton styleClass="btn" style="width: 15%;" value="&lt;&lt; Voltar" action="#{docenteDisciplinaProjetoMinterDinterMBean.voltar}"/>
+					
+					<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" action="#{cadastroProjetoMinterDinterMBean.voltarListagem}"
+						onclick="if(!cancelarOperacao()) return false"/>
+						
+					<h:commandButton styleClass="btn" style="width: 22% !important;" value="Salvar e Avançar >>" action="#{docenteDisciplinaProjetoMinterDinterMBean.proximo}"/>
+				</div>
+			</div>
+			
+		</ui:define>
+	</ui:composition>
+</html>

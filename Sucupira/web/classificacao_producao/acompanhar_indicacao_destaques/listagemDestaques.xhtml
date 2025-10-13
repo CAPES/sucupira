@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Destaques</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+						
+							<div class="titulo">
+								#{listagemDestaquesAcompanhamento.titulo}
+								<h:commandLink action="#{acompanhamentoIndicacaoDestaquesMBean.atualizarValoresTipoRelatorio}" title="Fechar" style="float: right;">
+									<img src="../../images/close.png" style="width: 19px;" />
+								</h:commandLink>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Tipo de evento:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{listagemDestaquesAcompanhamento.getTipoEvento()}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Evento:"/></b>
+								</div>
+								<div class="form-grid-2" style="width: auto; ">
+									<h:outputText value="#{listagemDestaquesAcompanhamento.getNomeEvento()}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:link outcome="/classificacao_producao/evento_destaque/viewEventoIndicacaoDestaque.xhtml?popup=true" rel="_blank" 
+											onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" style="width: 20px;"/>
+											<f:param name="evento" value="#{listagemDestaquesAcompanhamento.eventoId}"/>
+									</h:link>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Área de avaliação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{listagemDestaquesAcompanhamento.getAreaAvaliacao()}"/>
+								</div>
+							</div>
+							
+							<br/><br/>
+							
+							<h:panelGroup layout="block" rendered="#{not empty listagemDestaquesAcompanhamento.destaques}">
+								<div class="area-legendas">
+			        				<span>
+			        					<h:outputText value="Legenda:"/>
+			        				</span>
+									<span>
+										<h:graphicImage value="/images/lupa.png" /> : Visualizar dados do destaque
+									</span>
+								</div>
+								<h:panelGroup layout="block">
+									<div class="form-container">
+										<table class="listagem">
+											<thead>
+												<tr>
+													<th>#{listagemDestaquesAcompanhamento.tituloColuna}</th>
+													<th>IES</th>
+													<th>Programa</th>
+													<th>Nível-modalidade do programa</th>
+													<h:panelGroup rendered="#{listagemDestaquesAcompanhamento.destaqueDocente}">
+														<th>Destaque para o docente</th>
+													</h:panelGroup>
+													<th>Destaque em outro evento?</th>
+													<th></th>
+												</tr>
+											</thead>
+											<tbody>
+												<ui:repeat var="d" value="#{listagemDestaquesAcompanhamento.destaques}">
+													<tr>
+	                                                     <td>
+	                                                         <h:outputText value="#{d.nomeEgressoOuProducao}"/>
+	                                                     </td>
+	                                                     <td>
+	                                                     	<h:outputText value="#{d.nomeIes} (#{d.siglaIes})" />
+	                                                     </td>
+	                                                     <td>
+	                                                         <h:outputText value="#{d.nomePPG} (#{d.codigoPPG})"/>
+	                                                     </td>
+	                                                     <td>
+	                                                         <h:outputText value="#{d.nivel} - #{d.modalidade}"/>
+	                                                     </td>
+	                                                     <h:panelGroup rendered="#{listagemDestaquesAcompanhamento.destaqueDocente}">
+		                                                     <td>
+		                                                         <h:outputText value="#{d.nomeDocente}"/>
+		                                                     </td>
+	                                                     </h:panelGroup>
+	                                                     <td>
+	                                                     	<h:panelGroup rendered="#{not empty d.nomeOutrosEventos}">
+		                                                     	<h:outputText value="Sim"/>
+		                                                     	<br/>
+		                                                     	
+		                                                     	<h:link outcome="/classificacao_producao/acompanhar_indicacao_destaques/viewEventosPorDestaque.xhtml?popup=true" 
+																		rel="_blank" value="Listar" 
+																		onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																	<f:param name="idAddProducao" value="#{d.idAddProducao}"/>
+																	<f:param name="idAddDiscente" value="#{d.idAddDiscente}"/>
+																	<f:param name="eventoId" value="#{listagemDestaquesAcompanhamento.eventoId}"/>
+																</h:link>
+	                                     					</h:panelGroup>
+	                                     					
+	                                     					<h:panelGroup rendered="#{empty d.nomeOutrosEventos}">
+		                                                     	<h:outputText value="Não"/>
+	                                     					</h:panelGroup>
+	                                                     </td>
+	                                                     
+	                                                     <td width="1%">
+															<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewProducao" rel="_blank"
+								                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false"
+								                  				rendered="#{listagemDestaquesAcompanhamento.isProducao(d.idTipoProducao)}">
+											                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar produção" title="Visualizar produção"/>
+																<f:param name="idProducao" value="#{d.idAddProducao}"/>
+																<f:param name="idIndicacao" value="#{d.idIndicacao}"/>
+																<f:param name="popup" value="#{true}"/>
+											                </h:link>
+											                
+											                <h:link outcome="/coleta_online/envioColeta/detalhesDados/viewTrabalhoConclusao" rel="_blank"
+									                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false"
+									                  				rendered="#{listagemDestaquesAcompanhamento.isTcc(d.idTipoProducao)}">
+											                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar trabalho de conclusão" title="Visualizar trabalho de conclusão"/>
+																<f:param name="idProducao" value="#{d.idAddProducao}"/>
+																<f:param name="idIndicacao" value="#{d.idIndicacao}"/>
+																<f:param name="popup" value="#{true}"/>
+											                </h:link>
+											                
+											                <h:link outcome="/classificacao_producao/indicacao_egresso/viewEgressoIndicacao.xhtml"
+							                                        rel="_blank" rendered="#{listagemDestaquesAcompanhamento.isDestaqueEgresso()}"
+							                                        onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+							                                    <h:graphicImage value="/images/lupa.png" alt="Visualizar egresso" title="Visualizar egresso"/>
+							                                    <f:param name="idIndicacao" value="#{d.idIndicacao}"/>
+							                                </h:link>
+											                
+														 </td>
+	                                                 </tr>
+	                                                 
+												</ui:repeat>
+											</tbody>
+										</table>
+										<div class="form-container">
+											<div class="form-grid-4" align="center">
+												<h:commandLink styleClass="btn" value="Gerar relatório" style="text-decoration: none;"
+																target="_blank"	action="#{acompanhamentoIndicacaoDestaquesMBean.gerarXls}">
+														<f:param name="idAreaAvaliacao" value="#{listagemDestaquesAcompanhamento.idAreaAvaliacao}"/>
+												</h:commandLink>
+											</div>
+										</div>
+										<sucupira:paginacao valueMBean="#{listagemDestaquesAcompanhamento}" reRender="form"/>
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+				       </div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

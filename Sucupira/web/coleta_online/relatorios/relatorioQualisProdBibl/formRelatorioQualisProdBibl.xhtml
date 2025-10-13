@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório do Qualis de Produção Bibliográfica</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="titulo">
+								Dados para Consulta
+							</div>
+							
+							<div class="form-container obrigatorio">
+								<div class="form-grid-1" style="width: 12%">
+									<h:outputLabel value="Ano:" />
+									<h:inputText value="#{relQualisProdBiblMBean.ano}" alt="9999" style="width: 50%" />
+								</div>
+							</div>
+							
+							<h:panelGroup layout="block" id="estratos">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br/>
+										<h:selectBooleanCheckbox id="checkEstrato" value="#{relQualisProdBiblMBean.checkEstrato}"/>
+									</div>
+					        		<div class="form-grid-1" style="width: 90%">
+										<h:outputLabel value="Estrato" for="idEstrato"/>
+										<h:selectOneMenu id="idEstrato" value="#{relQualisProdBiblMBean.estratoForm.id}" onchange="check('checkestrato')" style="width: 15%">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{relQualisProdBiblMBean.comboEstratos}"/>
+										</h:selectOneMenu>
+										
+										<h:commandLink alt="Adicionar Estrato" style="width: 3%; padding-left:2%" id="add_estrato">
+											<h:graphicImage url="/images/adicionar.png"/>
+											<f:ajax listener="#{relQualisProdBiblMBean.adicionarEstrato}" render=":form:estratos" execute=":form:estratos"/>
+										</h:commandLink>
+									</div>
+								</div>
+								
+								<h:panelGroup style="width: 18%" layout="block" rendered="#{not empty relQualisProdBiblMBean.listaEstratos}">
+									<br/>
+									<table class="listagem">
+										<ui:repeat value="#{relQualisProdBiblMBean.listaEstratos}" var="est">
+											<tr>
+												<td>
+													<h:outputText value="#{est.sigla}" />
+												</td>
+												<td style="width:1%;">
+													<h:commandLink onclick="return removerInformacao();" >
+														<h:graphicImage title="Remover Estrato" value="/images/remover.png"/>
+														<f:ajax listener="#{relQualisProdBiblMBean.removerEstrato(est)}" render=":form:estratos" execute=":form:estratos" />
+													</h:commandLink>
+												</td>
+											</tr>
+										</ui:repeat>
+									</table>
+								</h:panelGroup>
+							</h:panelGroup>
+							
+							<sucupira:exportacaoPDF submit="false" radioValue="#{relQualisProdBiblMBean.tipoExibicaoRelatorio}" />
+              
+                            <br/><p align="center"><b>Caso a produção esteja associada a um veículo que não possui classificação na área de avaliação do programa, não serão exibidos os seus dados sobre ISSN, título do veículo e estrato.</b></p>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="gerarRelatorio" style="width: 15%;"
+										value="Gerar Relatório" action="#{relQualisProdBiblMBean.gerarRelatorio}">
+										<f:param name="RenderOutputType" value="#{relQualisProdBiblMBean.tipoExibicaoRelatorio}" />
+										</h:commandButton>
+										
+									<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{relQualisProdBiblMBean.cancelar()}" 
+										immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>	
+										
+								</div>									
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

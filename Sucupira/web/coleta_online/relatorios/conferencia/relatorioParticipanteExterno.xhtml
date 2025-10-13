@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			<h2>Relatório de Conferência de Participantes Externo</h2>
+			
+			<table>
+				<tbody>
+					<tr>
+						<td>
+							<b><h:outputText value="Ano de Referência:"/></b>		
+						</td>
+						<td>
+							<h:outputText value="#{relatorioConferenciaProgramaMBean.ano}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td width="19%">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioParticipanteExternoConferenciaMBean.programaIes.instituicaoEnsino.nomeSigla}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td>
+							<b><h:outputText value="Programa:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioParticipanteExternoConferenciaMBean.programaIes.programa.descricao}"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<br/>
+			
+			<table class="borda">
+				<tbody>
+					<ui:repeat var="participanteProgIes" value="#{relatorioParticipanteExternoConferenciaMBean.participantesProgIes}">
+						<tr>
+							<td colspan="3" style="background-color: #8B8989;">
+								<b><h:outputText value="#{participanteProgIes.pessoa.nmPessoa}" /></b>
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText value="Tipo de Documento:   " /></b>
+								<h:outputText value="#{participanteProgIes.pessoa.CPFouPassaporte.tipoIdentificadorRegistrado.dsTipoIdentificador}" />
+							</td>
+							<td colspan="2">
+								<b><h:outputText value="Número do Documento:   " /></b>
+								<h:outputText value="#{participanteProgIes.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}" />
+							</td>
+						</tr>
+						
+						
+						<tr>
+							<td>
+								<b><h:outputText value="Data de Nascimento:   " /></b>
+								<h:outputText value="#{participanteProgIes.pessoa.dtNascimento}">
+									<f:convertDateTime pattern="dd/MM/yyyy"  />
+								</h:outputText>
+							</td>
+							<td>
+								<b><h:outputText value="Sexo:   " /></b>
+								<h:outputText value="#{participanteProgIes.pessoa.descricaoTpGenero}" />
+							</td>
+							<td>
+								<b><h:outputText value="Nacionalidade:   " /></b>
+								<h:outputText value="#{participanteProgIes.pessoa.pais.nmPais}" />
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3">
+								<b><h:outputText value="E-mail:   " /></b>
+								<h:outputText value="#{relatorioParticipanteExternoConferenciaMBean.mapPessoaEmail.get(participanteProgIes.pessoa.id)}" />
+								<h:outputText value="-" rendered="#{empty relatorioParticipanteExternoConferenciaMBean.mapPessoaEmail.get(participanteProgIes.pessoa.id)}" />
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3">
+								<b><h:outputText value="ORCid:   " /></b>
+								<h:outputText value="#{participanteProgIes.pessoaFisica.orcid.numeroIdentificadorRegistrado}" rendered="#{not empty participanteProgIes.pessoaFisica.orcid}">
+									<f:converter converterId="orcidConverter"/>
+								</h:outputText>
+								<h:outputText value="-" rendered="#{empty participanteProgIes.pessoaFisica.orcid}" />
+									
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3">
+								<b><h:outputText value="Instituição de Origem:   " /></b>
+								<h:outputText value="#{participanteProgIes.instituicaoEnsinoOrigem.nomeSigla}"/>
+							</td>
+						</tr>
+
+						<tr>
+							<td colspan="3">
+								<b><h:outputText value="Tipos de Participação:   " /></b>
+								<h:outputText value="#{participanteProgIes.descricaoTipoParticipacao}"
+									rendered="#{not empty participanteProgIes.descricaoTipoParticipacao}"/>
+								<h:outputText value=" - " rendered="#{empty participanteProgIes.descricaoTipoParticipacao}"/>
+							</td>
+						</tr>
+						<h:panelGroup rendered="#{relatorioParticipanteExternoConferenciaMBean.mapPessoaTitulo.get(participanteProgIes.pessoa.id) != null}">
+							<tr>
+								<td colspan="3" style="padding-left: 5px; padding-right: 5px;">
+									<table>
+										<tbody>
+											<tr>
+												<td colspan="2" style="border: 0px;">
+													<h1>Titulação</h1>
+												</td>
+											</tr>
+											<tr>
+												<td>
+													<b><h:outputText value="Nível:   " /></b>
+													<h:outputText value="#{relatorioParticipanteExternoConferenciaMBean.mapPessoaTitulo.get(participanteProgIes.pessoa.id).grauAcademico.denominacao}" />
+												</td>
+												<td>
+													<b><h:outputText value="Ano da Titulação:   " /></b>
+													<h:outputText
+														value="#{relatorioParticipanteExternoConferenciaMBean.mapPessoaTitulo.get(participanteProgIes.pessoa.id).dataFimTitulo}">
+														<f:convertDateTime pattern="yyyy" />
+													</h:outputText>
+													<h:outputText value="-"
+														rendered="#{relatorioParticipanteExternoConferenciaMBean.mapPessoaTitulo.get(participanteProgIes.pessoa.id).dataFimTitulo == null}">
+													</h:outputText>
+												</td>
+											</tr>
+											
+											<tr>
+												<td>
+													<b><h:outputText value="Área de Conhecimento:   " /></b>
+													<h:outputText
+														value="#{relatorioParticipanteExternoConferenciaMBean.mapPessoaTitulo.get(participanteProgIes.pessoa.id).areaConhecimento.nome}" />
+													
+													<h:outputText value="-"
+														rendered="#{empty relatorioParticipanteExternoConferenciaMBean.mapPessoaTitulo.get(participanteProgIes.pessoa.id).areaConhecimento.nome}" />
+												</td>
+												
+												<td>
+													<b><h:outputText value="País da Instituição:   " /></b>
+													<h:outputText
+														value="#{relatorioParticipanteExternoConferenciaMBean.mapPessoaTitulo.get(participanteProgIes.pessoa.id).instituicaoEnsino.pais.nmPais}" 
+														rendered="#{relatorioParticipanteExternoConferenciaMBean.mapPessoaTitulo.get(participanteProgIes.pessoa.id).instituicaoEnsino.id != 0}"/>
+													<h:outputText
+														value="#{relatorioParticipanteExternoConferenciaMBean.mapPessoaTitulo.get(participanteProgIes.pessoa.id).pais.nmPais}"  
+														rendered="#{relatorioParticipanteExternoConferenciaMBean.mapPessoaTitulo.get(participanteProgIes.pessoa.id).instituicaoEnsino.id == 0}"/>
+												</td>
+											</tr>
+											
+											<tr>
+												<td colspan="2">
+													<b><h:outputText value="Instituição:   " /></b>
+													<h:outputText
+														value="#{relatorioParticipanteExternoConferenciaMBean.mapPessoaTitulo.get(participanteProgIes.pessoa.id).instituicaoEnsino.nmPessoa}" />
+													<h:outputText
+														value="#{relatorioParticipanteExternoConferenciaMBean.mapPessoaTitulo.get(participanteProgIes.pessoa.id).nmInstituicaoEnsinoExterior}" 
+														rendered="#{relatorioParticipanteExternoConferenciaMBean.mapPessoaTitulo.get(participanteProgIes.pessoa.id).instituicaoEnsino.id == 0}"/>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</td>
+							</tr>
+						</h:panelGroup>
+					</ui:repeat>
+				</tbody>
+			</table>
+		</ui:define>
+	</ui:composition>
+
+</html>

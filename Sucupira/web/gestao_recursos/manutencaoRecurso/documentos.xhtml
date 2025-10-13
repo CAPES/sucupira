@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:navigationTabsButtons="http://java.sun.com/jsf/composite/navigationTabsButtons">
+
+	<ui:composition template="/gestao_recursos/manutencaoRecurso/template/baseManutencaoRecurso.xhtml">
+		<ui:define name="navigationTabs">
+				<navigationTabsButtons:navigationTabs nrAbaAtual="2"
+					managedBean="#{controladorManterRecursoMBean}" />
+		</ui:define>
+		
+		<ui:define name="formContent">
+			<h:panelGroup id="anexos">
+			
+				<h:messages id="mensagemAnexo" for="btnAnexar" errorClass="mensagem erro" infoClass="mensagem sucesso"/>
+					
+				<div class="form-container">
+					<div class="form-grid-2 obrigatorio">
+						<h:outputLabel value="Tipo do Documento:" />
+						<h:selectOneMenu id="tipoDocumento" value="#{manterRecursoDocumentosMBean.tpRecursoDocumento}" converter="tipoRecursoDocumentoConverter">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="#{null}"/>
+							<f:selectItems value="#{manterRecursoDocumentosMBean.tiposDocumento}"/>
+						</h:selectOneMenu>
+					</div>
+					
+				</div>
+        
+                <div class="form-container">
+                    <div class="form-grid-2 obrigatorio" style="width: 30%;">
+                        <h:outputLabel value="Documento deve ser exibido no Portal Público?" />
+                    </div>
+                    <div class="form-grid-2">
+                        <h:selectOneRadio id="exibirPortalPublico" value="#{manterRecursoDocumentosMBean.exibirPortalPublico}">
+                            <f:selectItem itemLabel="Sim" itemValue="#{true}" />
+                            <f:selectItem itemLabel="Não" itemValue="#{false}" />
+                        </h:selectOneRadio>
+                    </div>
+                </div>
+				
+				<div class="form-container">
+					<div class="form-grid-1 obrigatorio" style="width: 5%;">
+						<h:outputLabel value="Anexo:" />
+					</div>
+					
+					<div class="form-grid-1">
+						<h:graphicImage value="/images/ico-help.png" width="16px" height="16px" 
+							title="Poderão ser anexados arquivos até 10 MB e com extensão doc, docx, odt ou pdf."/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-2 obrigatorio">
+						<t:inputFileUpload id="anexo" styleClass="upload_file" value="#{manterRecursoDocumentosMBean.uploader}" />
+					</div>
+					
+					<div class="form-grid-1">
+						<br/>
+						<h:commandLink id="btnAnexar" action="#{manterRecursoDocumentosMBean.anexarDocumento}">
+							<h:graphicImage value="/images/adicionar.png" />
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<h:panelGroup id="documentos">
+					<h:panelGroup rendered="#{not empty manterRecursoDocumentosMBean.obj.documentos}">
+						<br/>
+						<div class="form-container">
+							<div class="titulo-demonstrativo">
+								Documentos Adicionados
+							</div>
+						
+							<center>
+								<div class="conteudo-painel" style="width: 75% ; text-align: center;">
+									<div class="form-container">
+										
+										<div class="area-legendas" >
+											<span>
+												<h:graphicImage value="/images/remover.png" />: Remover Documento
+											</span>
+										</div>
+										
+										<table class="listagem" >
+											<thead>
+												<tr>
+													<th>Nome</th>
+													<th>Tipo do Documento</th>
+                                                    <th>Exibido no Portal Público?</th>
+													<th></th>
+												</tr>
+											</thead>
+											
+											<c:forEach var="d" items="#{manterRecursoDocumentosMBean.obj.documentos}">
+												<tr>
+													<td>
+														<h:outputText value="#{d.arquivo.nome}" escape="false"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{d.tituloTipoRecursoDocumento}" escape="false"/>
+													</td>
+                                                    <td>
+                                                        <h:outputText value="Sim" rendered="#{d.exibirPortalPublico}" />
+                                                        <h:outputText value="Não" rendered="#{!d.exibirPortalPublico}" />
+                                                    </td>
+													
+													<td style="text-align: center; width: 1%;">
+														<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+															<h:graphicImage value="/images/remover.png"/>
+															<f:ajax render="documentos" listener="#{manterRecursoDocumentosMBean.removerDocumento(d)}"/>
+														</h:commandLink>
+													</td>
+												</tr>
+											</c:forEach>
+										</table>
+									
+									</div>
+								</div>
+							</center>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+			</h:panelGroup>
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<navigationTabsButtons:navigationButtons nrAbaAtual="2" isSalvarContinuar="false" isOpcaoSalvar="true" managedBean="#{controladorManterRecursoMBean}"/>
+		</ui:define>
+	</ui:composition>
+</html>

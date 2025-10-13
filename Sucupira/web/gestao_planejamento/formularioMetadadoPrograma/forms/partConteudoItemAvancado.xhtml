@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<h:form id="quesitoForm" >
+		
+		<h:panelGroup layout="block" rendered="#{formularioMetadadoAvancadoMBean.obj.showItens}">
+			<div class="titulo">
+				Quesito
+			</div>
+		
+			<div class="form-grid-2">
+				<h:messages for="btnAddQuesitoAvanc" errorClass="mensagem erro"/>
+			</div>
+
+			<div class="form-grid-2">
+				<h:messages for=":form:itemAvanc:campos" errorClass="mensagem erro" infoClass="mensagem sucesso" warnClass="mensagem aviso"/>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-2 obrigatorio" style="width:70%;">
+					<h:outputLabel for="quesitoMetadadoAvanc" value="Quesito:" />
+					<h:inputText id="quesitoMetadadoAvanc" value="#{formularioMetadadoAvancadoMBean.metadado.nmItemPropostaPrograma}" 
+						maxlength="255" onkeydown="limitarCampo(this, 255)" onkeyup="limitarCampo(this, 255)" onblur="limitarCampo(this, 255);" >
+					<f:ajax event="change" execute="@this" render="btnAddNovoItemAvanc btnCopiarItensAvanc"/>
+					</h:inputText>
+				</div>
+				<div class="form-grid-2 " style="width:70%;">
+					<h:outputLabel for="txAjudaAvanc" value="Texto de Ajuda:" />
+					<h:inputTextarea id="txAjudaAvanc" rows="4" maxlength="1000"  title="Texto de Ajuda" value="#{formularioMetadadoAvancadoMBean.metadado.textoAjuda}"/>
+				</div>
+			</div>
+			<br/>
+		</h:panelGroup>
+		
+		<a4j:region>
+			
+			<div class="area-legendas destaque">
+					<a4j:commandLink id="btnAddNovoItemAvanc" render="itemAvanc:campos"  actionListener="#{formularioMetadadoAvancadoMBean.cancelaItem}" 
+						oncomplete="openModalAddItem();" execute="@form">
+						<h:graphicImage value="/images/adicionar.png" alt="Adicionar novo item ao formulário." title="Adicionar novo item ao formulário."/>
+						Adicionar novo item ao formulário
+					</a4j:commandLink>
+					
+					<a4j:commandLink id="btnCopiarItensAvanc" render="item:camposFormularios" 
+						oncomplete="openModalCopiarItens();" execute="@form">
+						<h:graphicImage value="/images/icones/gestao_mat_avaliacao2.png" alt="Copiar itens de outro formulário." 
+						title="Copiar itens de outro formulário."/>
+						Copiar itens de outro formulário
+					</a4j:commandLink>
+					
+			</div>
+			
+			<br />
+			
+			<div class="titulo-demonstrativo">
+				Itens adicionados
+			</div>
+			<h:panelGroup  layout="block" styleClass="form-container" id="itensAdicionadoAvanc" rendered="#{not empty formularioMetadadoAvancadoMBean.controladorOrdenacao.itens}">
+				<div class="area-legendas">
+					<span>
+       					Segure e arraste os itens para movê-los.
+       				</span>
+       			</div>
+			
+				<rich:dragIndicator id="ind2" draggingClass="default">
+			        Solte o item na posição desejada.
+			    </rich:dragIndicator>
+				
+				<div class="form-grid-4">
+		        	<h:dataTable id="itensAvanc" style="width: 100%;" styleClass="listagem" 
+		        		columnClasses=",coluna_primaria,,,,,coluna_icone,coluna_icone" 
+		        		value="#{formularioMetadadoAvancadoMBean.controladorOrdenacao.itens.toArray()}" var="i">
+		        		
+         						<h:column style="text-align: right; width:1%;">
+							<f:facet name="header">
+								<div align="right">
+									<h:outputText value="Ordem"/>
+								</div>
+							</f:facet>
+							
+							<rich:panel>
+								<a4j:outputPanel layout="block" styleClass="default">
+									<rich:dragSource type="item" dragValue="#{i.nrOrdem}" dragIndicator="ind2"/>
+									<h:outputText value="#{i.nrOrdem}" />
+								</a4j:outputPanel>
+								<rich:dropTarget acceptedTypes="itemAvanc" dropValue="#{i.nrOrdem}" dropListener="#{formularioMetadadoAvancadoMBean.reordenaItens}" 
+									render=":quesitoForm:itensAdicionadoAvanc"/>
+							</rich:panel>
+						</h:column>
+				
+						<h:column style="text-align: left;">
+							<f:facet name="header">
+								<div align="left">
+									<h:outputText value="Item"/>
+								</div>
+							</f:facet>
+							
+							<rich:panel>
+								<a4j:outputPanel layout="block" styleClass="default">
+									<rich:dragSource type="item" dragValue="#{i.nrOrdem}" dragIndicator="ind2"/>
+									<h:outputText value="#{i.objeto.label}"/>
+								</a4j:outputPanel>
+								<rich:dropTarget acceptedTypes="item" dropValue="#{i.nrOrdem}" dropListener="#{formularioMetadadoAvancadoMBean.reordenaItens}" 
+									render=":quesitoForm:itensAdicionadoAvanc"/>
+							</rich:panel>
+						</h:column>
+						
+						<h:column style="text-align: left;">
+							<f:facet name="header">
+								<div align="left">
+									<h:outputText value="Tipo de Dado"/>
+								</div>
+							</f:facet>
+							
+							<rich:panel>
+								<a4j:outputPanel layout="block" styleClass="default">
+									<rich:dragSource type="item" dragValue="#{i.nrOrdem}" dragIndicator="ind2"/>
+									<h:outputText value="#{i.objeto.tipoDado.nome}"/>
+								</a4j:outputPanel>
+								<rich:dropTarget acceptedTypes="item" dropValue="#{i.nrOrdem}" dropListener="#{formularioMetadadoAvancadoMBean.reordenaItens}" 
+									render=":quesitoForm:itensAdicionadoAvanc"/>
+							</rich:panel>
+						</h:column>
+																
+						<h:column style="text-align: right;width: 14%;">
+							<f:facet name="header">
+								<div align="right">
+									<h:outputText value="Tamanho do Campo"/>
+								</div>
+							</f:facet>
+							
+							<rich:panel>
+								<a4j:outputPanel layout="block" styleClass="default">
+									<rich:dragSource type="item" dragValue="#{i.nrOrdem}" dragIndicator="ind2"/>
+									<h:outputText id="qtCaracter" value="#{i.objeto.qtCaracter}"/>
+								</a4j:outputPanel>
+								<rich:dropTarget acceptedTypes="item" dropValue="#{i.nrOrdem}" dropListener="#{formularioMetadadoAvancadoMBean.reordenaItens}" 
+									render=":quesitoForm:itensAdicionadoAvanc"/>
+							</rich:panel>
+						</h:column>
+						
+						<h:column style="text-align: right;width: 14%;">
+							<f:facet name="header">
+								<div align="center">
+									<h:outputText value="Obrigatório?"/>
+								</div>
+							</f:facet>
+							
+							<rich:panel>
+								<a4j:outputPanel layout="block" styleClass="default">
+									<rich:dragSource type="item" dragValue="#{i.nrOrdem}" dragIndicator="ind2"/>
+									<h:outputText id="obrigatorioSim" rendered="#{i.objeto.obrigatorio}" value="SIM"/>
+									<h:outputText id="obrigatorioNao" rendered="#{!i.objeto.obrigatorio}" value="NÃO"/>
+								</a4j:outputPanel>
+								<rich:dropTarget acceptedTypes="item" dropValue="#{i.nrOrdem}" dropListener="#{formularioMetadadoAvancadoMBean.reordenaItens}" 
+									render=":quesitoForm:itensAdicionadoAvanc"/>
+							</rich:panel>
+						</h:column>
+
+						<h:column style="text-align: center; width: 1%;" headerClass="noSorter">
+							<a4j:commandLink id="btnAlteraItem" render=":itemAvanc:campos" actionListener="#{formularioMetadadoAvancadoMBean.altItem}" 
+								oncomplete="openModalAddItem();">
+								<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+								<f:param name="nr_ordem_item" value="#{i.nrOrdem}"/>
+							</a4j:commandLink>
+						</h:column>
+						
+						<h:column style="text-align: center; width: 1%;">
+							<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+								<h:graphicImage url="/images/remover.png" />
+								<f:param name="nr_ordem_item" value="#{i.nrOrdem}" />
+								<f:ajax listener="#{formularioMetadadoAvancadoMBean.removerItem}" execute="@this" render=":form" />
+							</h:commandLink>
+							
+							
+						</h:column>
+		        	</h:dataTable>
+		        </div>
+			</h:panelGroup>
+		</a4j:region>
+		
+		<h:panelGroup rendered="#{formularioMetadadoAvancadoMBean.obj.showItens}" layout="block">
+			<div class="form-container" style="padding-bottom: 10px;">									
+				<div class="form-grid-4" align="center">							
+					<h:commandButton styleClass="btn" id="btnAddQuesitoAvanc" action="#{formularioMetadadoAvancadoMBean.adicionarMetadado}" 
+						value="#{formularioMetadadoAvancadoMBean.metadado.nrOrdemApresentacao > 0 ? 'Alterar Quesito' : 'Adicionar Quesito'}" />
+					
+					<h:commandButton styleClass="btn" id="btnCancelarQuesitoAvanc" value="Cancelar" action="#{formularioMetadadoAvancadoMBean.cancelaMetadado}"/>
+				</div>
+			</div>
+		</h:panelGroup>
+		</h:form>
+		
+		<div id="modalCopiarItens" title="Copiar Itens" >
+				<h:form id="formCopiarItens">
+					<h:panelGroup id="camposCopiar">
+						<div class="form-grid-4">
+							<h:messages id="mensagensCopia" for="camposCopiar" errorClass="mensagem erro" infoClass="mensagem sucesso" warnClass="mensagem aviso"/>
+							
+						</div>
+						<div class="form-container">
+							<div class="form-grid-4 obrigatorio" >
+								<h:outputLabel value="Formulário"/>
+								<h:selectOneMenu id="formularioCopiado" value="#{formularioMetadadoAvancadoMBean.formularioCopia.id}" title="Formulário" style="width:300px">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{formularioMetadadoAvancadoMBean.comboFormularios}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="cancelaCopia" style="width: 20% !important;" value="Cancelar" immediate="true"
+									action="#{formularioMetadadoAvancadoMBean.cancelaCopia}" onclick="if(!cancelarOperacao()) return false;">
+								</h:commandButton>
+							
+								<a4j:commandButton styleClass="btn" id="copiarItens" style="width: 20% !important;" value="Copiar">
+									<a4j:ajax oncomplete="closeModalCopiarItens();" listener="#{formularioMetadadoAvancadoMBean.copiarItens}"
+												render=":form:lista_quesitos_avanc_include" execute="@form"/>
+								</a4j:commandButton>
+																						
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:form>
+			</div>
+			
+			<div id="modalAddItem" title="Itens do Formulário" >
+				<h:form id="itemAvanc">
+					<h:panelGroup id="campos">
+						<div class="form-grid-2">
+							<h:messages for="campos" errorClass="mensagem erro" infoClass="mensagem sucesso" warnClass="mensagem aviso"/>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio" style="width: 40%;">
+								<h:outputLabel value="Tipo de Dado"/>
+								<h:selectOneMenu id="tipoDado" value="#{formularioMetadadoAvancadoMBean.item.tipoDado.id}"
+									disabled="#{formularioMetadadoAvancadoMBean.item.id > 0}" title="Tipo de Dado">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{formularioMetadadoAvancadoMBean.tiposDado}"/>
+									<f:ajax event="change" execute="@this" render="campos"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup id="campos-lista-valores" rendered="#{formularioMetadadoAvancadoMBean.exibeListaValores}">
+							<div class="form-container">
+								<div class="form-grid-2 #{formularioMetadadoAvancadoMBean.viewListaValores ? 'obrigatorio' : ''}" style="width: 40%;">
+									<h:outputLabel value="Lista de Valores"/>
+									<h:selectOneMenu id="listaValor" value="#{formularioMetadadoAvancadoMBean.item.listaValor.id}" title="Lista de Valores" 
+										disabled="#{!formularioMetadadoAvancadoMBean.viewListaValores}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{formularioMetadadoAvancadoMBean.listaValores}"/>
+										
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel for="label" value="Descrição do Item"/>
+								<h:inputTextarea id="label" rows="4" maxlength="1000"  title="Descrição do Item" value="#{formularioMetadadoAvancadoMBean.item.label}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3">
+								<h:outputLabel for="txtAjuda" value="Texto de Ajuda"/>
+								<h:inputText id="txtAjuda" value="#{formularioMetadadoAvancadoMBean.item.textoAjuda}" maxlength="1000"/>
+							</div>
+						</div>
+						
+						<h:panelGroup id="campos-tamanho" rendered="#{formularioMetadadoAvancadoMBean.exibeTamanho}">
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio" style="width:16%;" >
+									<h:outputLabel for="tamanho" value="Tamanho do Campo"/>
+									<h:inputText id="tamanho" value="#{formularioMetadadoAvancadoMBean.item.qtCaracter}" 
+										size="5" onkeydown="limitarCampo(this, 5); mascara_inteiro(this);" onkeyup="limitarCampo(this, 5); mascara_inteiro(this);" 
+										onblur="limitarCampo(this, 5); mascara_inteiro(this);" alt="inteiro" validator="requiredFieldValidator"
+										title="Tamanho do Campo" rendered="#{formularioMetadadoAvancadoMBean.item.tipoDado.id != 1}"/>
+										
+									<h:inputText id="tamanho2" value="#{formularioMetadadoAvancadoMBean.item.qtCaracter}"
+										size="5" onkeydown="limitarCampo(this, 1); mascara_inteiro(this);" onkeyup="limitarCampo(this, 1); mascara_inteiro(this);" 
+										onblur="limitarCampo(this, 1); mascara_inteiro(this);" alt="inteiro" validator="requiredFieldValidator" 
+										title="Tamanho do Campo" rendered="#{formularioMetadadoAvancadoMBean.item.tipoDado.id == 1}"/>
+								</div>
+								<h:panelGroup rendered="#{formularioMetadadoAvancadoMBean.item.tipoDado.id == 1}">
+									<div class="form-grid-3" style="width:5%;" >
+										<br />
+										<span >
+											<h:graphicImage value="/images/ico-help.png" title="O tamanho máximo permitido para campos do tipo numérico é 9 dígitos."/>
+										</span>	
+									</div>
+								</h:panelGroup>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup id="campos-mascara" rendered="#{formularioMetadadoAvancadoMBean.exibeMascara}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width:20%;" >
+									<h:outputLabel for="mascara" value="Máscara"/>
+									<h:inputText id="mascara" value="#{formularioMetadadoAvancadoMBean.item.mascara}" maxlength="100"	/>
+								</div>
+								<div class="form-grid-3">
+									<br />
+									<rich:panel style="width:5%;border: 0 none; background-color: transparent; padding-top: 1.2%;" >
+		                 						<h:graphicImage value="/images/ico-help.png" title="Máscara" />
+										<rich:tooltip mode="ajax" styleClass="tooltip" >
+		                   					<span >
+		                   						O campo de máscara tem como objetivo definir como o dado deve ser representado. <br/>Para isto, deve-se usar a seguinte legenda:
+												<br/>
+												<strong>9</strong>: indica que o campo aceitará apenas caracteres numéricos.
+												<br/>
+												<strong>#</strong>: indica que o campo aceitará caracteres alfanuméricos.
+												<br/>
+												É possível incluir algumas pontuações (. , / ; -) entre os valores acima. <br/>Exemplos de máscaras:
+												<br/><strong>99-999.999</strong>
+												<br/><strong>###-999-###</strong>
+												<br/><strong>99.999.999-#</strong>
+		                 							</span>
+		                   				</rich:tooltip>
+									</rich:panel>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup id="campos-check_producao" rendered="#{formularioMetadadoAvancadoMBean.exibeCheckProducao}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 22%; margin-right: 0;">
+									<h:outputText value="Reprenta a própria produção?"/>
+								</div>
+								<div class="form-grid-1" style="width: 3%;">
+									<h:selectBooleanCheckbox id="checkProducao" value="#{formularioMetadadoAvancadoMBean.item.uploadProducao}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-2">
+								<h:outputText value="Obrigatório?" style="float:left"/>
+								<h:selectBooleanCheckbox id="checkObrigatorio" value="#{formularioMetadadoAvancadoMBean.item.obrigatorio}" style="width:20px;"/>
+							</div>
+						</div>
+						
+						<h:panelGroup id="campo-item-condicional">
+							<h:panelGroup rendered="#{formularioMetadadoAvancadoMBean.exibeItemCondicional}">
+								<div class="form-container">
+									<div class="form-grid-2">
+										<h:selectBooleanCheckbox id="checkItemCondicional" value="#{formularioMetadadoAvancadoMBean.checkCondicional}" style="width:20px;"> 
+											<f:ajax event="change" execute="@this" render="campo-item-condicional"/>
+										</h:selectBooleanCheckbox>
+										<h:outputLabel for="checkItemCondicional" value="Item condicional?" style="float:left"/>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{formularioMetadadoAvancadoMBean.checkCondicional}">
+								<div class="form-container">
+									<div class="form-grid-2 obrigatorio" style="width: 40%;">
+										<h:outputLabel value="Campo"/>
+										<h:selectOneMenu value="#{formularioMetadadoAvancadoMBean.itemSelecionado}" title="Campo">
+											<f:converter binding="#{formularioMetadadoAvancadoMBean}"/>
+											<f:selectItem itemLabel="-- SELECIONE --"/>
+											<f:selectItems value="#{formularioMetadadoAvancadoMBean.listaItens}"/>
+											<f:ajax event="change" execute="@this" render="campo-item-condicional"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</h:panelGroup>
+						
+							<h:panelGroup rendered="#{formularioMetadadoAvancadoMBean.campoTipoBoolean and formularioMetadadoAvancadoMBean.checkCondicional}">
+								<div class="form-container">
+									<div class="form-grid-2 obrigatorio" style="width:40%;" >
+										<h:outputLabel value="Valor"/>
+										<h:selectOneMenu value="#{formularioMetadadoAvancadoMBean.item.valorItemCondicional}" styleClass="radioSimNao">
+											<f:selectItem itemLabel="-- SELECIONE --"/>
+											<f:selectItem itemValue="true" itemLabel="Sim"/>
+										 	<f:selectItem itemValue="false" itemLabel="Não"/>
+										 	<f:ajax event="change" execute="@this" render="campo-item-condicional"/>
+										</h:selectOneMenu>
+									</div>
+							
+									<div class="form-grid-3" style="width:5%; padding-top: 18px;">
+										<span >
+											<h:graphicImage value="/images/ico-help.png" title="O campo condicionado irá aparecer quando o valor informado for informado/selecionado."/>
+										</span>	
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{formularioMetadadoAvancadoMBean.campoTipoCombo and formularioMetadadoAvancadoMBean.checkCondicional}">
+								<div class="form-container">
+									<div class="form-grid-2 obrigatorio" style="width:40%;" >
+										<h:outputLabel value="Valor"/>
+										<h:selectOneMenu value="#{formularioMetadadoAvancadoMBean.item.valorItemCondicional}">
+											<f:selectItem itemLabel="-- SELECIONE --"/>
+											<f:selectItems value="#{formularioMetadadoAvancadoMBean.getValoresCombo()}"/>
+											<f:ajax event="change" execute="@this" render="campo-item-condicional"/>
+										</h:selectOneMenu>
+									</div>
+							
+									<div class="form-grid-3" style="width:5%; padding-top: 18px;">
+										<span >
+											<h:graphicImage value="/images/ico-help.png" title="O campo condicionado irá aparecer quando o valor informado for informado/selecionado."/>
+										</span>	
+									</div>
+								</div>
+							</h:panelGroup>
+						
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<a4j:commandButton styleClass="btn" id="cancelaItem" style="width: 15%;"
+												   value="Cancelar" immediate="true"
+												   action="#{formularioMetadadoAvancadoMBean.cancelaItem}"
+												   onclick="closeModalAddItem();"/>
+
+								<a4j:commandButton styleClass="btn" id="addItem" style="width: 15%;"
+												   value="Adicionar Item"
+												   rendered="#{formularioMetadadoAvancadoMBean.item.numeroOrdem == 0}"
+												   actionListener="#{formularioMetadadoAvancadoMBean.addItem}"
+												   execute="@form"
+												   render=":form"
+												   oncomplete="closeModalAddItem();"/>
+
+								<a4j:commandButton styleClass="btn" id="altItem" style="width: 15%;"
+												   value="Alterar Item"
+												   rendered="#{formularioMetadadoAvancadoMBean.item.numeroOrdem > 0}"
+												   actionListener="#{formularioMetadadoAvancadoMBean.alteraItem}"
+												   execute="@form"
+												   render=":form"
+												   oncomplete="closeModalAddItem();"/>
+							</div>
+						</div>
+						
+					</h:panelGroup>
+				</h:form>
+			</div>
+			
+			<script type="text/javascript">
+				$("#modalAddItem").dialog({
+					width: 800,
+					height: 650,
+					resizable: false,
+			    	modal: true,
+			        autoOpen: false,
+			        beforeClose: function(event, ui) {  }
+			    });
+				
+				function openModalAddItem(){
+					$("#modalAddItem").dialog("open");
+					var body = document.body,
+				    html = document.documentElement;
+
+					var height = Math.max( body.scrollHeight, body.offsetHeight, 
+					                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+					$(".ui-widget-overlay").css("height",height);
+				};
+				
+				function closeModalAddItem(){
+					$("#modalAddItem").dialog("close");
+				};
+				
+				$("#modalCopiarItens").dialog({
+					width: 600,
+					height: 200,
+					resizable: false,
+			    	modal: true,
+			        autoOpen: false,
+			        beforeClose: function(event, ui) {  }
+			    });
+				
+				function openModalCopiarItens(){
+					$("#modalCopiarItens").dialog("open");
+					var body = document.body,
+				    html = document.documentElement;
+
+					var height = Math.max( body.scrollHeight, body.offsetHeight, 
+					                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+					$(".ui-widget-overlay").css("height",height);
+				};
+				
+				function closeModalCopiarItens(){
+					$("#modalCopiarItens").dialog("close");
+				};
+				
+			</script>
+		
+	</ui:composition>
+</html>

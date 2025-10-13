@@ -1,0 +1,172 @@
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+  <ui:composition template="/layout/public/base_publica_geral.xhtml">
+	
+	<ui:define name="pos_barra_topo">
+	  <div class="container-fluid" id="cabecalho">
+	    <div class="row">
+	      <div class="col-sm-8 col-md-8 col-lg-9">
+	        <h1 class="logo logo-img"><a>Plataforma Sucupira</a></h1>
+	      </div>
+	    </div>
+	  </div>
+	</ui:define>
+	  
+	<ui:define name="conteudo-relatorio">
+	  <h:form id="form">
+		  #{disciplinaPublicaMBean.visualizar()}
+	    <div class="row">
+   	    <div class="col-xs-12">
+          <div class="conteudo-container">
+   		      <h1>Dados da Disciplina</h1>
+   		      <div class="conteudo">
+   		        <fieldset>
+                <div class="row">
+                  <div class="col-md-2">
+	   		            <label class="control-label">Instituição de Ensino Superior:</label>
+                  </div>
+                  <div class="col-md-10">
+	   		            <h:outputText id="ies" value="#{disciplinaPublicaMBean.disciplinaSelect.ies}"/>
+	   		          </div>
+   		          </div>
+                <div class="row">
+                  <div class="col-md-2">
+	   		            <label class="control-label">Programa:</label>
+	   		          </div>
+                  <div class="col-md-10">
+	   		            <h:outputText id="programa" value="#{disciplinaPublicaMBean.disciplinaSelect.nomePrograma} (#{disciplinaPublicaMBean.disciplinaSelect.cdPrograma})"/>
+	   		          </div>
+   		          </div>
+                <div class="row">
+                  <div class="col-md-2">
+	   		            <label class="control-label">Nome:</label>
+	   		          </div>
+                  <div class="col-md-10">
+	   		            <h:outputText id="nome" value="#{disciplinaPublicaMBean.disciplinaSelect.nome}"/>
+	   		          </div>
+   		          </div>
+                <div class="row">
+                  <div class="col-md-2">
+	   		            <label class="control-label">Sigla:</label>
+	   		          </div>
+                  <div class="col-md-10">
+	   		            <h:outputText id="sigla" value="#{disciplinaPublicaMBean.disciplinaSelect.sigla}"/>
+	   		          </div>
+   		          </div>
+                <div class="row">
+                  <div class="col-md-2">
+	   		            <label class="control-label">Número:</label>
+	   		          </div>
+                  <div class="col-md-10">
+	   		            <h:outputText id="numero" value="#{disciplinaPublicaMBean.disciplinaSelect.numero}"/>
+	   		          </div>
+   		          </div>
+                <div class="row">
+                  <div class="col-md-2">
+	   		            <label class="control-label">Créditos:</label>
+	   		          </div>
+                  <div class="col-md-10">
+	   		            <h:outputText id="creditos" value="#{disciplinaPublicaMBean.disciplinaSelect.creditos}"/>
+	   		          </div>
+   		          </div>
+                <div class="row">
+                  <div class="col-md-2">
+	   		            <label class="control-label">Período de Vigência:</label>
+	   		          </div>
+                  <div class="col-md-10">
+										<h:outputText value="#{disciplinaPublicaMBean.disciplinaSelect.dataInclusao}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+										à
+										<h:outputText value="#{disciplinaPublicaMBean.disciplinaSelect.dataExclusao}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+										<h:outputText value=" - " rendered="#{empty disciplinaPublicaMBean.disciplinaSelect.dataExclusao}"/>
+								  </div>
+   		          </div>
+                <div class="row">
+                  <div class="col-md-2">
+	   		            <label class="control-label">Disciplina obrigatória:</label>
+	   		          </div>
+                  <div class="col-md-10">
+										<h:outputText value="Sim" rendered="#{disciplinaPublicaMBean.disciplinaSelect.obrigatoria}"/>
+										<h:outputText value="Não" rendered="#{!disciplinaPublicaMBean.disciplinaSelect.obrigatoria}"/>
+								  </div>	
+   		          </div>
+                <div class="row">
+                  <div class="col-md-2">
+	   		            <label class="control-label">Ementa:</label>
+	   		          </div>
+                  <div class="col-md-10">
+	   		            <h:outputText id="ementa" value="#{disciplinaPublicaMBean.disciplinaSelect.ementa}"/>
+	   		          </div>
+   		          </div>
+                <div class="row">
+                  <div class="col-md-2">
+	   		            <label class="control-label">Bibliografia:</label>
+	   		          </div>
+                  <div class="col-md-10">
+	   		            <h:outputText id="bibliografia" value="#{disciplinaPublicaMBean.disciplinaSelect.bibliografia}"/>
+	   		          </div>
+   		          </div>
+   		        </fieldset>
+   		      </div>
+   		      <h:panelGroup rendered="#{not empty disciplinaPublicaMBean.disciplinaSelect.cursos}">
+   		        <h1>Cursos</h1>
+   		        <div class="conteudo">
+   		          <fieldset>
+   		            <ui:repeat value="#{disciplinaPublicaMBean.disciplinaSelect.cursos}" var="curso">
+		                <div class="row">
+		                  <div class="col-md-2">
+	   		                <label class="control-label">Curso:</label>
+	   		              </div>
+                      <div class="col-md-10">
+	   		                <h:outputText id="nomeCurso" value="#{curso.nomeCurso}"/>
+	   		              </div>
+   		              </div>
+		                <div class="row">
+		                  <div class="col-md-2">
+	   		                <label class="control-label">Nível:</label>
+	   		              </div>
+                      <div class="col-md-10">
+	   		                <h:outputText id="grauCurso" value="#{curso.nmGrauAcademicoCurso}"/>
+	   		              </div>
+   		              </div>
+		                <div class="row">
+		                  <div class="col-md-2">
+	   		                <label class="control-label">Carga Horária:</label>
+	   		              </div>
+                      <div class="col-md-10">
+	   		                <h:outputText id="cargaCurso" value="#{curso.cargaHoraria}"/>
+	   		              </div>
+   		              </div>
+   		            </ui:repeat>
+   		          </fieldset>
+   		        </div>
+   		      </h:panelGroup>
+   		      <h:panelGroup rendered="#{not empty disciplinaPublicaMBean.disciplinaSelect.areas}">
+                <h1>Áreas de Concentração</h1>
+   		        <div class="conteudo">
+   		          <fieldset>
+   		            <ui:repeat value="#{disciplinaPublicaMBean.disciplinaSelect.areas}" var="area">
+   		              <div class="form-group">
+   		                <label class="control-label">Área de Concentração:</label>
+   		                <h:outputText id="nomeArea" value="#{area.nome}"/>
+   		              </div>
+   		            </ui:repeat>
+   		          </fieldset>
+   		        </div>
+   		      </h:panelGroup>
+   		    </div>
+   		  </div>
+   		</div>
+	  </h:form>
+	</ui:define>
+  </ui:composition>
+</html>

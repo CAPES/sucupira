@@ -1,0 +1,29 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+<composite:interface>
+	<composite:attribute name="nrOrdem" shortDescription="Número de ordem do item da listagem."/>
+	<composite:attribute name="controlador" shortDescription="Controlador da ordenação dos itens da listagem"
+		type="br.gov.capes.arq.componente.jsf.ControladorOrdemItensListagem"/>
+	<composite:attribute name="reRender"/>
+</composite:interface>
+<composite:implementation>
+	<center>
+		<h:commandLink title="Mover Para Cima" rendered="#{cc.attrs.controlador.isPossivelMoverParaCima(cc.attrs.nrOrdem)}">
+			<h:graphicImage value="/images/arrow_up.png"/>
+			<f:ajax listener="#{cc.attrs.controlador.moveParaCima(cc.attrs.nrOrdem)}" render="#{cc.attrs.reRender}" />
+		</h:commandLink>
+		<h:graphicImage value="/images/arrow_up_off.png" rendered="#{!cc.attrs.controlador.isPossivelMoverParaCima(cc.attrs.nrOrdem)}"/>
+		<h:commandLink title="Mover Para Baixo" rendered="#{cc.attrs.controlador.isPossivelMoverParaBaixo(cc.attrs.nrOrdem)}">
+			<h:graphicImage value="/images/arrow_down.png"/>
+			<f:ajax listener="#{cc.attrs.controlador.moveParaBaixo(cc.attrs.nrOrdem)}" render="#{cc.attrs.reRender}" />
+		</h:commandLink>
+		<h:graphicImage value="/images/arrow_down_off.png" rendered="#{!cc.attrs.controlador.isPossivelMoverParaBaixo(cc.attrs.nrOrdem)}"/>
+	</center>
+</composite:implementation>
+</html>

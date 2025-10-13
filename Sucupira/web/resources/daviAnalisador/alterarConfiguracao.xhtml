@@ -1,0 +1,97 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">
+
+<composite:interface>
+	<composite:attribute name="alteraParametrizacao" default="#{false}" type="java.lang.Boolean"/>
+	<composite:attribute name="parametrizacao" required="true" type="java.util.Map"/>
+	<composite:attribute name="posExecucaoRender"/>
+	<composite:attribute name="enviaAnalise" required="true" method-signature="void method()"/>
+	<composite:attribute name="posExecucaoJs" />
+</composite:interface>
+
+<composite:implementation>
+
+	<h:form id="configuracao">
+			    
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 5%;">
+				<h:selectBooleanCheckbox id="alteraParametrizacao" value="#{cc.attrs.alteraParametrizacao}">
+					<f:ajax event="change" execute="@this" render="parametros" /> 
+				</h:selectBooleanCheckbox>
+				
+			</div>
+			<div class="form-grid-3">
+				<b>
+					<h:outputLabel value="Alterar configurações?" />
+				</b>
+			</div>
+		</div>
+		<h:panelGroup id="parametros" layout="block">
+			<h:panelGroup rendered="#{cc.attrs.alteraParametrizacao}">
+				<div class="area-legendas">
+					<b><h:outputText value="Configurações" /></b>
+				</div>
+		      	<div class="form-container">
+					<div class="form-grid-4">
+						<b><h:outputText value="Modelo:" /></b>
+					</div>
+					<div class="form-grid-4">
+						<h:selectOneMenu  value="#{cc.attrs.parametrizacao['opcao']}">
+							<f:selectItem itemLabel="LLM_01" itemValue="LLM_01"/>
+							<f:selectItem itemLabel="LLM_02" itemValue="LLM_02"/>
+							<f:selectItem itemLabel="BEDROCK" itemValue="BEDROCK"/>
+						</h:selectOneMenu>
+					</div>
+					<div class="form-grid-4">
+						<b><h:outputText value="Criatividade:" /></b>
+					</div>
+					<div class="form-grid-4">
+						<rich:inputNumberSlider value="#{cc.attrs.parametrizacao['temperatura']}" minValue="0.0" maxValue="1.0" step="0.1" showInput="true" enableManualInput="false" showBoundaryValues="false" showArrows="true" >
+						</rich:inputNumberSlider>
+					</div>
+					<div class="form-grid-4">
+							<b><h:outputText value="Diversidade da resposta:" /></b>
+					</div>
+					<div class="form-grid-4">
+						<rich:inputNumberSlider value="#{cc.attrs.parametrizacao['topK']}" minValue="10" maxValue="100" step="5" showInput="true" enableManualInput="false" showBoundaryValues="false" showArrows="true">
+						</rich:inputNumberSlider>
+					</div>
+					<div class="form-grid-4">
+							<b><h:outputText value="Abrangência da resposta:" /></b>
+					</div>
+					<div class="form-grid-4">
+						<rich:inputNumberSlider value="#{cc.attrs.parametrizacao['topP']}" minValue="0.5" maxValue="0.95" step="0.05" showInput="true" enableManualInput="false" showBoundaryValues="false" showArrows="true">
+						</rich:inputNumberSlider>
+					</div>
+				</div>
+			</h:panelGroup>
+		</h:panelGroup>
+		<a4j:status name="processamento">
+			<f:facet name="stop">
+				<div class="form-container" style="display: flex;justify-content: center;">
+					<div class="form-grid-1">
+						<a4j:commandButton value="Enviar" styleClass="btn only-one-click" execute="@form" render="#{cc.attrs.posExecucaoRender}" action="#{cc.attrs.enviaAnalise}" oncomplete="#{cc.attrs.posExecucaoJs}" status="processamento"/>
+					</div>
+					<div class="form-grid-1">
+						<h:commandButton value="Cancelar" styleClass="btn" action="#" onclick="#{cc.attrs.posExecucaoJs}" type="button" />
+					</div>
+				</div>
+			</f:facet>
+			<f:facet name="start">
+				<div class="form-container">
+					<div class="form-grid-4">
+						<center><h:graphicImage value="/images/ajax-loader.gif" /></center>
+					</div>
+				</div>
+			</f:facet>
+		</a4j:status>
+  	</h:form>
+
+</composite:implementation>
+</html>

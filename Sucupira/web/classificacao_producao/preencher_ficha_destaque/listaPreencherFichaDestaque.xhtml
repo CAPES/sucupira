@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:fichaDestaque="http://java.sun.com/jsf/composite/fichaDestaque">
+	
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+			<c:if test="#{preenchimentoFichaAvaliacaoDestaqueMBean.homologar}">
+				<li>Homologar ficha de avaliação de destaques</li>
+			</c:if>
+			<c:if test="#{not preenchimentoFichaAvaliacaoDestaqueMBean.homologar}">
+				<li>Preencher ficha de avaliação de destaques</li>
+			</c:if>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+							
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkEvento" disabled="true" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.checkEvento}"/>
+							</div>
+							<div class="form-grid-2 obrigatorio" onclick="check('form:checkEvento')">
+								<h:outputLabel value="Evento de indicação de destaques:"/>
+								<h:selectOneMenu id="eventoIndicacao" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdEvento}" onchange="check('form:checkEvento')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{preenchimentoFichaAvaliacaoDestaqueMBean.eventosIndicacao}"/>
+									<f:ajax event="change" execute="@this" render="comboConsultores"/>	
+									<f:ajax event="change" execute="@this" render="comboDocentes"/>		
+									<f:ajax event="change" execute="@this" render="comboTitulo"/>	
+									<f:ajax event="change" listener="#{preenchimentoFichaAvaliacaoDestaqueMBean.atualizaTipoEvento}" render=":form:comboTitulo :form:comboDocentes"/>						
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkArea" disabled="true" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.checkArea}"/>
+							</div>
+							<div class="form-grid-2 obrigatorio" onclick="check('form:checkArea')">
+								<h:outputLabel value="Área de avaliação:" />
+								<h:selectOneMenu id="areaAvaliacao" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdArea}" onchange="check('form:checkArea')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{preenchimentoFichaAvaliacaoDestaqueMBean.areasAvaliacao}"/>
+									<f:ajax event="change" execute="@this" render="comboConsultores"/>	
+									<f:ajax event="change" execute="@this" render="comboDocentes"/>		
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkSituacao" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.checkSituacao}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkSituacao')">
+								<h:outputLabel value="Situação da ficha:" />
+								<h:selectOneMenu id="situacaoFicha" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdSituacao}" onchange="check('form:checkSituacao')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{preenchimentoFichaAvaliacaoDestaqueMBean.comboSituacoes}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup id="comboConsultores">
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkConsultor" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.checkConsultor}"/>
+								</div>
+								<div class="form-grid-2" onclick="check('form:checkConsultor')">
+									<h:outputLabel value="Consultor associado:" />
+									<h:selectOneMenu value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdPessoaConsultor}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{preenchimentoFichaAvaliacaoDestaqueMBean.consultores}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup id="comboDocentes">
+							<c:if test="#{preenchimentoFichaAvaliacaoDestaqueMBean.evento.tipoEvento.eventoIndicacaoDocente}">
+								<div class="form-container">
+					        		<div class="form-grid-1" style="width: 3%;">
+										<br/>
+										<h:selectBooleanCheckbox id="checkDocente" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.checkDocente}"/>
+									</div>
+									<div class="form-grid-2" onclick="check('form:checkDocente')">
+										<h:outputLabel value="Docente Permanente:"/>
+										<h:selectOneMenu value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdDocente}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{preenchimentoFichaAvaliacaoDestaqueMBean.docentes}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+						</h:panelGroup>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkModalidade" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.checkModalidade}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkModalidade')">
+								<h:outputLabel value="Modalidade:"/>
+								<h:selectOneMenu value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdModalidade}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{preenchimentoFichaAvaliacaoDestaqueMBean.modalidades}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup id="comboTitulo">
+							<c:if test="#{!preenchimentoFichaAvaliacaoDestaqueMBean.evento.tipoEvento.eventoIndicacaoEgresso 
+											and preenchimentoFichaAvaliacaoDestaqueMBean.evento.tipoEvento != null}">
+								<div class="form-container">
+					        		<div class="form-grid-1" style="width: 3%;">
+										<br/>
+										<h:selectBooleanCheckbox id="checkTitulo" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.checkTitulo}"/>
+									</div>
+									<div class="form-grid-2" onclick="check('form:checkTitulo')">
+										<h:outputLabel value="Titulo da obra:"/>
+										<h:inputText label="Titulo da obra:" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroTituloObra}"/>
+									</div>
+								</div>
+							</c:if>
+						</h:panelGroup>
+												
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAreaBasica" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.checkAreaBasica}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkAreaBasica')">
+								<h:outputLabel value="Área Básica:" />
+								<sucupira:autocomplete id="areaBasica"
+									value="#{preenchimentoFichaAvaliacaoDestaqueMBean.area.nome}" 
+									valueId="#{preenchimentoFichaAvaliacaoDestaqueMBean.area.id}" 
+									completionItemsMethod="#{preenchimentoFichaAvaliacaoDestaqueMBean.autocompleteAreaBasica}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkInstituicao" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.checkInstituicao}">
+									<a4j:ajax event="change" listener="#{preenchimentoFichaAvaliacaoDestaqueMBean.limparProgramaConsulta}" render=":form:programa"/>
+								</h:selectBooleanCheckbox>
+								
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+								<h:outputLabel value="Instituição de Ensino:" />
+								<sucupira:autocomplete id="inst"
+									value="#{preenchimentoFichaAvaliacaoDestaqueMBean.ies.nmPessoa}" 
+									valueId="#{preenchimentoFichaAvaliacaoDestaqueMBean.ies.id}" 
+									reRender=":form:programa" 
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{preenchimentoFichaAvaliacaoDestaqueMBean.atualizarProgramasListagem}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+						
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.checkPrograma}"/>
+							</div>
+							
+							<c:if test="#{preenchimentoFichaAvaliacaoDestaqueMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programas" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{preenchimentoFichaAvaliacaoDestaqueMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!preenchimentoFichaAvaliacaoDestaqueMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="progPpg"
+											value="#{preenchimentoFichaAvaliacaoDestaqueMBean.programa.nome}" 
+											valueId="#{preenchimentoFichaAvaliacaoDestaqueMBean.programa.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}"/>
+									</div>
+								</div>
+							</c:if>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar" style="width: 15%;"
+									value="Consultar" action="#{preenchimentoFichaAvaliacaoDestaqueMBean.consultar}"/>
+									
+								<h:commandButton styleClass="btn" id="cancelar" value="Cancelar" action="#{preenchimentoFichaAvaliacaoDestaqueMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+							</div>									
+						</div>
+					</div>
+					
+					<h:panelGroup id="listagemFichas" >
+						<h:panelGroup layout="block" rendered="#{not empty preenchimentoFichaAvaliacaoDestaqueMBean.fichasPreenchidas}">
+							
+							<div class="conteudo-painel">
+								<div class="area-legendas">
+									<span>
+			        					<h:outputText value="Legenda:"/>
+			        				</span>
+									<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</span>
+									<span>
+										<h:graphicImage value="/images/selecionar.png"/>: Selecionar
+									</span>
+									<span>
+										<h:graphicImage value="/images/relatorio.png"/>: Gerar relatório
+									</span>
+									<span>
+										<h:graphicImage value="/images/text_view.png"/>: Visualizar Produção
+									</span>
+								</div>
+								
+								<div class="form-container">
+									<div class="titulo">
+					                	<h:outputText value="Fichas de avaliação de destaques"/>
+					                </div>
+									<table class="listagem">
+										<thead>
+											<tr>
+												<th class="noSorter" style="width:3%;"></th>
+												<th style="width:20%;"><fichaDestaque:ordenacaoColuna label="#{preenchimentoFichaAvaliacaoDestaqueMBean.descricaoColunaTitulo}" controller="#{preenchimentoFichaAvaliacaoDestaqueMBean}" columnIndex="0"/></th>
+												<c:if test="${preenchimentoFichaAvaliacaoDestaqueMBean.exibeColunaDocente}">
+													<th>
+														<fichaDestaque:ordenacaoColuna label="Docente" controller="#{preenchimentoFichaAvaliacaoDestaqueMBean}" columnIndex="1"/>
+													</th>
+												</c:if>
+												<c:if test="${preenchimentoFichaAvaliacaoDestaqueMBean.exibeColunaAutor}">
+													<th>
+														<fichaDestaque:ordenacaoColuna label="Autor principal" controller="#{preenchimentoFichaAvaliacaoDestaqueMBean}" columnIndex="2"/>
+													</th>
+												</c:if>
+												<th><fichaDestaque:ordenacaoColuna label="IES" controller="#{preenchimentoFichaAvaliacaoDestaqueMBean}" columnIndex="3"/></th>
+												<th><fichaDestaque:ordenacaoColuna label="Programa" controller="#{preenchimentoFichaAvaliacaoDestaqueMBean}" columnIndex="4"/></th>
+												<th><fichaDestaque:ordenacaoColuna label="Situação da ficha" controller="#{preenchimentoFichaAvaliacaoDestaqueMBean}" columnIndex="5"/></th>
+												<th><fichaDestaque:ordenacaoColuna label="Responsável pelo preenchimento" controller="#{preenchimentoFichaAvaliacaoDestaqueMBean}" columnIndex="6"/></th>
+												<th class="noSorter" style="width:3%;"></th>
+												<th class="noSorter" style="width:3%;"></th>
+												<th class="noSorter" style="width:3%;"></th>
+											</tr>
+										</thead>
+										<ui:repeat var="f" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.fichasPreenchidas}">
+											
+											<tr>
+												<td>
+													<h:selectBooleanCheckbox value="#{f.selecionado}" rendered="#{f.exibeCheckBox}">
+													<a4j:ajax  event="change" execute=":form" listener="#{preenchimentoFichaAvaliacaoDestaqueMBean.selecionarFichasParaListaDeHomologacao()}" />
+													</h:selectBooleanCheckbox>
+												</td>
+												
+												<td>
+													<h:outputText value="#{f.nomeProducaoEgresso}"/>
+												</td>
+												
+												<c:if test="${preenchimentoFichaAvaliacaoDestaqueMBean.exibeColunaDocente}">
+													<td>
+														<h:outputText value="#{f.nomeDocente}"/>
+													</td>
+												</c:if>
+												
+												<c:if test="${preenchimentoFichaAvaliacaoDestaqueMBean.exibeColunaAutor}">
+													<td>
+														<h:outputText value="#{f.nomeAutorPrincipal}"/>
+													</td>
+												</c:if>
+												
+												<td>
+													<h:outputText value="#{f.sgIes}"/>
+												</td>
+												<td>
+													<h:outputText value="#{f.nomeCodigoPrograma}"/>
+												</td>
+												<td>
+													<h:outputText value="#{f.situacaoFicha}"/>
+													<br/>	
+													<h:link class="justificativa" title="Justificativa/observação do coordenador de área" 
+														rendered = "#{f.idSituacaoFicha == 8}"> exibir justificativa
+													</h:link>	
+													<span class="content" style="display: none;">
+														<h:outputText value="#{f.txJustificativa}" escape="false"/>
+													</span>
+													
+												</td>
+												<td>
+													<h:outputText value="#{f.responsavelPreenchimento}"/>
+												</td>
+												
+												<td>
+													<h:link outcome="/classificacao_producao/preencher_ficha_destaque/viewPreencherFichaDestaque"
+														rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														<f:param name="idIndicacaoVisualizar" value="#{f.idIndicacao}" />
+														<f:param name="idEvento" value="#{f.idEvento}" />
+														<f:param name="idArea" value="#{f.idArea}" />
+														<f:param name="isIndicacaoEgresso" value="#{f.eventoEgresso}" />
+														<f:param name="isExisteFicha" value="#{f.idFichaDestaquePreenchida > 0}" />
+													</h:link>
+												</td>
+												<td>
+													<h:panelGroup rendered="#{f.idSituacaoFicha != 1}">
+														<h:commandLink
+																action="#{preenchimentoFichaAvaliacaoDestaqueMBean.gerarRelatorio(f)}">
+															<h:graphicImage value="/images/relatorio.png" alt="Relatório de envio"/>
+															<f:param name="idIndicacaoVisualizar" value="#{f.idIndicacao}" />
+															<f:param name="idEvento" value="#{f.idEvento}" />
+															<f:param name="idArea" value="#{f.idArea}" />
+															<f:param name="isIndicacaoEgresso" value="#{f.eventoEgresso}" />
+															<f:param name="isExisteFicha" value="#{f.idFichaDestaquePreenchida > 0}"/>
+														</h:commandLink>
+													</h:panelGroup>
+													
+													<h:panelGroup rendered="#{f.idSituacaoFicha == 1}">
+														<h:commandLink disabled="true"
+																action="#{preenchimentoFichaAvaliacaoDestaqueMBean.gerarRelatorio(f)}">
+															<h:graphicImage value="/images/relatorio_off.png" alt="Relatório de envio"/>
+														</h:commandLink>
+													</h:panelGroup>
+												</td>
+									
+												<td>
+													<h:link outcome="/classificacao_producao/indicacao_egresso/viewEgressoIndicacao.xhtml" rel="_blank" rendered="#{f.eventoEgresso}"
+							                 				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+									                  	<h:graphicImage value="/images/text_view.png" alt="Visualizar" title="Visualizar"/>
+														<f:param name="idIndicacao" value="#{f.idIndicacao}"/>
+									                </h:link>
+									                <h:link outcome="/coleta_online/envioColeta/detalhesDados/viewTrabalhoConclusao" rel="_blank" rendered="#{preenchimentoFichaAvaliacaoDestaqueMBean.renderizarIndicacaoTrabalhoConclusao(f)}"
+						                  					onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+									                  	<h:graphicImage value="/images/text_view.png" alt="Visualizar Trabalho de Conclusão" title="Visualizar Trabalho de Conclusão"/>
+														<f:param name="idIndicacao" value="#{f.idIndicacao}"/>
+														<f:param name="popup" value="#{true}"/>
+													</h:link>
+													<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewProducao" rel="_blank" rendered="#{preenchimentoFichaAvaliacaoDestaqueMBean.renderizarIndicacaoProducao(f)}"
+						                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+									                  	<h:graphicImage value="/images/text_view.png" alt="Visualizar Produção" title="Visualizar Produção"/>
+														<f:param name="idIndicacao" value="#{f.idIndicacao}"/>
+														<f:param name="popup" value="#{true}"/>
+									                </h:link>
+												</td>
+												
+												<td>
+													<h:commandLink id="selecionar" action="/classificacao_producao/preencher_ficha_destaque/formPreencherFichaDestaque" rendered="#{f.exibeBotaoSelecionar}">
+														<h:graphicImage value="/images/selecionar.png" alt="Selecionar" title="Selecionar"/>
+														<f:param name="idIndicacaoSelecionar" value="#{f.idIndicacao}" />
+														<f:param name="idEvento" value="#{f.idEvento}" />
+														<f:param name="idArea" value="#{f.idArea}" />
+														<f:param name="isIndicacaoEgresso" value="#{f.eventoEgresso}" />
+														<f:param name="isExisteFicha" value="#{f.idFichaDestaquePreenchida > 0}"/>
+														<f:param name="homologar" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.homologar}"/>
+														<f:param name="filtroIdEvento" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdEvento}"/>
+														<f:param name="filtroIdArea" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdArea}"/>
+														<f:param name="filtroIdSituacao" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdSituacao}"/>
+														<f:param name="filtroIdPessoaConsultor" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdPessoaConsultor}"/>
+														<f:param name="isRealizarConsulta" value="false"/>
+														
+														<f:param name="filtroIdDocente" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdDocente}"/>
+														<f:param name="filtroIdModalidade" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdModalidade}"/>
+														<f:param name="filtroTituloObra" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroTituloObra}"/>
+														<f:param name="programaId" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.programa.id}"/>
+														<f:param name="programaNome" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.programa.nome}"/>
+														<f:param name="iesId" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.ies.id}"/>
+														<f:param name="iesNome" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.ies.nmPessoa}"/>
+														<f:param name="areaBasicaId" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.area.id}"/>
+														<f:param name="areaBasicaNome" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.area.nome}"/>
+														
+													</h:commandLink>
+												</td>
+												
+											</tr>
+										</ui:repeat>
+									</table>
+									
+									<sucupira:paginacaoListagem valueMBean="#{preenchimentoFichaAvaliacaoDestaqueMBean.componentePaginacao}" reRender=":form:listagemFichas" metodoCarregamentoDados="#{preenchimentoFichaAvaliacaoDestaqueMBean.carregarDadosListagem}"/>
+								</div>
+								
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="btnHomologarTodas" style="width: 15%;"
+													 rendered="#{preenchimentoFichaAvaliacaoDestaqueMBean.habilitaBotaoHomologarTodas}"
+													 value="Homologar Todas" action="#{preenchimentoFichaAvaliacaoDestaqueMBean.preparaFichasParaHomologacao(true)}">
+										<f:param name="homologar" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.idsFichasPreenchidas}" />
+										<f:param name="idEvento" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdEvento}" />
+										<f:param name="idArea" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdArea}" />
+									</h:commandButton>
+									<h:commandButton styleClass="btn" id="btnHomologar" style="width: 15%;" 
+										rendered="#{preenchimentoFichaAvaliacaoDestaqueMBean.coordenadorAreaListagem}"
+										value="Homologar" action="#{preenchimentoFichaAvaliacaoDestaqueMBean.preparaFichasParaHomologacao(false)}">
+										<f:param name="homologar" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.idsFichasPreenchidas}" />
+										<f:param name="idEvento" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdEvento}" />
+										<f:param name="idArea" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.filtroIdArea}" />
+									</h:commandButton>
+									
+									<h:commandButton styleClass="btn" id="btnDisponibilizarParaHomologacao" style="width: 25% !important;" 
+										rendered="#{!preenchimentoFichaAvaliacaoDestaqueMBean.coordenadorAreaListagem}"
+										value="Disponibilizar para homologação" 
+										action="#{preenchimentoFichaAvaliacaoDestaqueMBean.disponibilizarFichasSelecionadasParaHomologacao}">	
+									</h:commandButton>
+									
+								</div>									
+							</div>
+							
+						</h:panelGroup>	
+					</h:panelGroup>
+				</div>
+
+							
+			</h:form>
+			<div id ="modalJustificativa" title="Justificativa/observação do coordenador de área ">
+				<h:form prependId="false" >
+					<h:panelGroup >
+						<div class="form-container">
+							<div class="form-grid-4">
+								<span></span>
+							</div>
+						</div>	
+					</h:panelGroup>
+				</h:form>
+			</div>			
+			<script type="text/javascript">
+				jQuery(function(){
+				    jQuery( "#modalJustificativa").dialog({
+				        width: 600,
+				        height: 200,
+				        resizable: false,
+				        modal: true,
+				        autoOpen: false
+				    });
+				    jQuery(".justificativa").on("click", function() {
+				        var content = jQuery(this).parents("td").find("span.content").html();
+				        jQuery('#modalJustificativa').html(content); 
+				        jQuery('#modalJustificativa').dialog('open');
+				        return false;
+				    });
+				});					
+				</script>
+				
+		</ui:define>
+	</ui:composition>
+</html>

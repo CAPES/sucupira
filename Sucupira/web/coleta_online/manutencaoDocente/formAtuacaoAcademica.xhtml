@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_coleta.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo >
+			<li>Docente</li>
+			<li>Atuação Acadêmica</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo_portal">
+		<h:form id="formConsulta">
+			<div class="grid_16 painel azul">
+				<div class="area-legendas destaque">
+					<h:commandLink id="btnListar" action="#{manutencaoDocenteMBean.entrarListagem}">
+						<h:graphicImage value="/images/listagem.png"/>
+						Listar Docentes
+					</h:commandLink>	
+				</div>
+			</div>
+			
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo_cinza" style="width: 32%;">
+						<h:commandLink id="aba1" value="Dados Básicos(1)" action="#{atuacaoAcademicaDocenteMBean.entrarAlteracaoDadosPessoais}"/> 
+					</div>&nbsp;
+					
+					<div  class="titulo_azul" style="width: 33%;">
+						Atuação Acadêmica(2)
+					</div>
+					<div  class="titulo_cinza" style="width: 32%;">
+						<h:commandLink style="text-decoration:none;" id="aba3"
+							action="#{atuacaoAcademicaDocenteMBean.entrarPassoCadastroAfastamento}"
+				 			value="Afastamento Docente(3)"/> 
+					</div>
+						 
+					<div class="form-container">
+						<div class="form-grid-1 obrigatorio" style="width: 2%;">
+							<h:outputLabel value="Ano:"/>
+						</div>
+						
+						<div class="form-grid-1" style="width: 5%;">
+							<h:inputText id="ano" maxlength="4" size="4" alt="ano" value="#{atuacaoAcademicaDocenteMBean.ano}"/>
+						</div>
+						
+						<div class="form-grid-1" style="width: 6%;">
+							<h:commandLink style="width: 17%;" id="btn_form_ano">
+								<h:graphicImage value="/images/refresh.png" title="Clique aqui para atualizar o quantitativo do docente conforme o ano informado."/>
+								<f:ajax execute="@form" render="quantdiv" listener="#{atuacaoAcademicaDocenteMBean.buscarQuantitativo}"/>
+							</h:commandLink>
+						</div>
+					</div>
+						
+					<br/>
+				<h:panelGroup id="quantdiv">
+					<div class="titulo">
+						Quantitativo do Docente
+						<h:graphicImage value="/images/ico-help.png" title="Os valores dos campos de mestrado acadêmico, mestrado profissional e 
+      							doutorado serão calculados automaticamente, de acordo com as orientações informadas no menu de discentes."/>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1 " style="width: 50%;">
+							<b>Ano Informado: </b><h:outputText value="#{atuacaoAcademicaDocenteMBean.obj.ano}" rendered="#{atuacaoAcademicaDocenteMBean.obj.ano > 0}" />
+							<h:outputText value=" -"  rendered="#{atuacaoAcademicaDocenteMBean.obj.ano == 0}" />
+						</div>
+					</div>
+					<br/>
+					<div class="titulo-demonstrativo">Quantidade de Orientações &nbsp; &nbsp;
+						<span>
+							<h:graphicImage value="/images/ico-help.png" 
+							title="Somente os campos Tutoria, Monografia em graduação e Iniciação Científica são editáveis, já que os demais estão vinculados ao preenchimento das informações no Menu Discentes."/>
+						</span>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1 " style="width: 22%;">
+							<h:outputLabel value="Mestrado Acadêmico:"/>
+							<h:inputText id="mestradoAcademico" maxlength="3" size="3" alt="inteiro3" style="width: 15%;" disabled="true" 
+								value="#{atuacaoAcademicaDocenteMBean.obj.qtOrientandoMestrado}"/>
+						</div>
+						
+						<div class="form-grid-1 " style="width: 22%;">
+							<h:outputLabel value="Mestrado Profissional:"/>
+							<h:inputText id="mestradoProfissional" maxlength="3" size="3" alt="inteiro3" style="width: 15%;" disabled="true" 
+								value="#{atuacaoAcademicaDocenteMBean.obj.qtOrientandoMestradoProf}"/>
+						</div>
+						
+						<div class="form-grid-1 " style="width: 22%;">
+							<h:outputLabel value="Doutorado Acadêmico:"/>
+							<h:inputText id="doutoradoAcademico" maxlength="3" size="3" alt="inteiro3" style="width: 15%;" disabled="true" 
+								value="#{atuacaoAcademicaDocenteMBean.obj.qtOrientandoDoutorado}"/>
+						</div>
+						
+						<div class="form-grid-1 " style="width: 22%;">
+							<h:outputLabel value="Doutorado Profissional:"/>
+							<h:inputText id="doutoradoProfissional" maxlength="3" size="3" alt="inteiro3" style="width: 15%;" disabled="true" 
+								value="#{atuacaoAcademicaDocenteMBean.obj.qtOrientandoDoutoradoProf}"/>
+						</div>
+					</div>
+
+					<div class="form-container">
+						<div class="form-grid-1 " style="width: 22%;">
+							<h:outputLabel value="Tutoria:"/>
+							<h:inputText id="tutoria" maxlength="3" size="3" alt="inteiro3" style="width: 15%;" 
+								value="#{atuacaoAcademicaDocenteMBean.obj.qtOrientandoTutoria}"/>
+						</div>
+						<div class="form-grid-1 " style="width: 22%;">
+							<h:outputLabel value="Monografia em Graduação:"/>
+							<h:inputText id="monografiaGraduacao" maxlength="3" size="3" alt="inteiro3" style="width: 15%;" 
+								value="#{atuacaoAcademicaDocenteMBean.obj.qtOrientandoProjetoFinal}"/>
+						</div>
+						<div class="form-grid-1 " style="width: 22%;">
+							<h:outputLabel value="Iniciação Científica:"/>
+							<h:inputText id="iniciacaoCientifica" maxlength="3" size="3" alt="inteiro3" style="width: 15%;" 
+								value="#{atuacaoAcademicaDocenteMBean.obj.qtOrientandoIniciacaoCientifica}"/>
+						</div>
+					</div>
+					
+					<br/>
+					
+					<div class="titulo-demonstrativo">Outras Atividades &nbsp; &nbsp;
+						<span>
+							<h:graphicImage value="/images/ico-help.png" 
+							title="Atividades referentes exclusivamente a IES do programa."/>
+						</span>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 26%;">
+							<h:outputLabel value="Número de Disciplinas na Graduação:"/>
+							<h:inputText id="numeroDisciplinaGraduacao" maxlength="4" size="3" alt="9999" style="width: 15%;" 
+								value="#{atuacaoAcademicaDocenteMBean.obj.nrDisciplina}"/>
+						</div>
+						<div class="form-grid-1 " style="width: 26%;">
+							<h:outputLabel value="Carga Horária Anual na Graduação:"/>
+							<h:inputText id="cargaHorariaGraduacao" maxlength="4" size="3" alt="9999" style="width: 15%;" 
+								value="#{atuacaoAcademicaDocenteMBean.obj.qtCargaHorariaAnualGrad}">
+							</h:inputText>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton id="btnAtualizar" styleClass="btn" style="width: 15%;" value="Atualizar"
+								action="#{atuacaoAcademicaDocenteMBean.atualizar}"/>
+						</div>
+					</div>
+					
+					<br/>
+					
+					<div class="titulo">
+						Histórico de Quantitativos do Docente
+					</div>
+					
+					<h:panelGroup rendered="#{empty atuacaoAcademicaDocenteMBean.ultimosQuantitativos}" style="text-align=center;">
+						<br/>
+						<div class="form-container"  align="center">
+							<div class="form-container" >
+								<i>Não existe quantitativos para este docente.</i>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{not empty atuacaoAcademicaDocenteMBean.ultimosQuantitativos}">
+						<div class="form-container">
+							<ui:repeat value="#{atuacaoAcademicaDocenteMBean.ultimosQuantitativos}" var="item" >
+								<table class="listagem">
+									<tbody>
+										<tr>
+											<td style="width: 16%; text-align: center;"><b>Ano Base</b></td>
+											<td style="text-align:right;" ><b>Mestrado Acadêmico</b></td>
+											<td style="text-align:right;" ><b>Mestrado Profissional</b></td>
+											<td style="text-align:right;" ><b>Doutorado</b></td>
+											<td style="text-align:right;" ><b>Doutorado Profissional</b></td>
+											<td style="text-align:right;" ><b>Monografia em Graduação</b></td>
+										</tr>
+										
+										<tr>
+											<td style="text-align: center; vertical-align: middle;" rowspan="3">
+												<h:outputText value="#{item.ano}" />
+											</td>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtOrientandoMestrado}" />
+											</td>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtOrientandoMestradoProf}" />
+											</td>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtOrientandoDoutorado}" />
+											</td>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtOrientandoDoutoradoProf}" />
+											</td>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtOrientandoProjetoFinal}" />
+											</td>
+										</tr>
+										<tr>
+											<td style="text-align:right;" ><b>Disciplinas na Graduação</b></td>
+											<td style="text-align:right;" ><b>Iniciação Científica</b></td>
+											<td style="text-align:right;" ><b>Tutoria</b></td>
+											<td style="text-align:right;" ><b>Carga Horária Anual na Graduação</b></td>	
+										</tr>
+										<tr>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.nrDisciplina}" />
+											</td>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtOrientandoIniciacaoCientifica}" />
+											</td>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtOrientandoTutoria}" />
+											</td>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtCargaHorariaAnualGrad}" />
+											</td>
+										</tr>
+									</tbody>
+								</table>
+								<br/>
+							</ui:repeat>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<div style="text-align:center"><b><h:outputLabel value="Verifique se os campos editáveis do item Quantitativo do Docente estão preenchidos."/></b></div>
+				
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton id="btnVoltar" styleClass="btn" style="width: 15%;" value="&#60;&#60; Voltar"
+								action="#{atuacaoAcademicaDocenteMBean.entrarAlteracaoDadosPessoais}"/>
+								
+							<h:commandButton id="btnCancelar2" value="Cancelar" styleClass="btn" onclick="return cancelarOperacao();" 
+									action="#{manutencaoDocenteMBean.voltarListagem}"/>	
+								
+							<h:commandButton id="btnSalvarAvancar" styleClass="btn" style="width: 18% !important;" value="Salvar e Avançar &#62;&#62;"
+								action="#{atuacaoAcademicaDocenteMBean.cadastrarPassoAtuacaoAcademicaDocente}" 
+								onclick="return validaCampos()"/>
+						</div>
+					</div>
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

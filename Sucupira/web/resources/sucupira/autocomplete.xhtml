@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:h="http://java.sun.com/jsf/html" 
+    xmlns:rich="http://richfaces.org/rich"   
+    xmlns:composite="http://java.sun.com/jsf/composite">
+    
+    <!-- INTERFACE -->
+    <composite:interface componentType="componente" >
+      <composite:attribute name="value" required="true"/>
+      <composite:attribute name="valueId" required="true"/>
+      <composite:attribute name="completionItemsMethod" required="true" method-signature="java.util.List action(java.lang.String )"/>
+      <composite:attribute name="reRender" />
+      <composite:attribute name="execute"/>
+      <composite:attribute name="class" />
+      <composite:attribute name="onclick" />
+      <composite:attribute name="disabled" default="false"/>
+      <composite:attribute name="listener" method-signature="void action(javax.faces.event.AjaxBehaviorEvent )" />
+      <composite:attribute name="readOnly" default="false"/>
+      <composite:attribute name="usaConversation" default="true"/>
+      <composite:attribute name="size"/>
+      <composite:attribute name="maxlength" default="255"/>
+      <composite:attribute name="styleInput"/>    
+    </composite:interface> 
+
+    <!-- IMPLEMENATION -->          
+    <composite:implementation>
+    	
+    	 <h:panelGroup id="#{cc.attrs.id}" styleClass="au" style="margin-left: 0px; width: 100%" layout="block">
+    		
+    		<rich:panel id="sample1" styleClass="tooltipAutoComplete" style="border: none;">
+		        <h:outputScript library="javascript" name="autoComplete.js" target="head"/>
+			    <h:inputHidden value="#{cc.attrs.valueId}" id="valueId"/>
+		        <h:inputText id="input" value="#{cc.attrs.value}" disabled="#{cc.attrs.disabled}" style="width: 100%; max-width: 100%;"
+			           onkeyup="com.corejsf.updateCompletionItems(this, event,#{cc.attrs.usaConversation})"
+			           onblur="com.corejsf.inputLostFocus(this)"
+				       onfocus="com.corejsf.inputGainFocus(this)"
+			           valueChangeListener="#{autocompleteListener.valueChanged}" onclick="#{cc.attrs.onclick}" autocomplete="off" readonly="#{cc.attrs.readOnly}"
+			           maxlength="#{cc.attrs.maxlength}" 
+			           size="#{cc.attrs.size}" styleClass="#{cc.attrs.styleInput}">
+		        </h:inputText>
+		        
+		        <h:graphicImage id="autocomplete_loading" url="/images/ajax-loader.gif" alt="carregando" styleClass="ico-loader-au" />
+		        
+	            <rich:tooltip id="tt1" styleClass="tooltip" showEvent="click" layout="block">
+	                <span style="white-space: nowrap"> Este campo propõe sugestões de preenchimento automático à medida que você digita. </span>
+	            </rich:tooltip>
+	            
+	        </rich:panel>
+	        
+	        <h:selectOneListbox id="listbox" style="display: none;" styleClass="list-itens-au #{cc.attrs.styleInput}"
+		           valueChangeListener="#{autocompleteListener.completionItemSelected}"
+		           onkeyup="com.autocomplete.submitEnter(this, event);" onblur="com.corejsf.inputLostFocus(this)">
+		        
+		            <f:selectItems value="#{cc.attrs.itens}" />
+		            <f:ajax render="#{cc.attrs.id}:#{cc.attrs.id} valueId #{cc.attrs.reRender}" execute="#{cc.attrs.id} #{cc.attrs.execute}" 
+		            	listener="#{cc.executeListener}"/>
+		          
+		        </h:selectOneListbox>
+		        <h:panelGroup layout="block" styleClass="params">
+					<composite:insertChildren/>
+				</h:panelGroup>
+	        
+	        
+        </h:panelGroup>
+    	
+	
+      	
+    </composite:implementation>    
+</ui:composition>

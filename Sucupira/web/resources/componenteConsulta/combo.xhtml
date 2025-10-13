@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+<composite:interface componentType="componente">
+	<composite:attribute name="classDivCombo" default="form-grid-3"/>
+
+	<composite:attribute name="idCheck" required="true" default="idCheck" shortDescription="Identificador do checkbox que marca se o filtro será utilizado na consulta"/>
+	<composite:attribute name="valorCheck" required="true" default="false" shortDescription="Valor do checkbox que marca se o filtro será utilizado na consulta"/>
+	<composite:attribute name="disabledCheck" default="false" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será desabilitado."/>
+	<composite:attribute name="renderedCheck" default="true" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será renderizado."/>
+	
+	<composite:attribute name="idCombo" required="true" default="idCombo" shortDescription="Identificador do combo"/>
+	<composite:attribute name="valorCombo" required="true" shortDescription="Valor do combo"/>
+	<composite:attribute name="labelCombo" required="true" shortDescription="Label exibido no combo"/>
+	<composite:attribute name="disabledCombo" default="false" shortDescription="Indica se o combo será desabilitado."/>
+	<composite:attribute name="itensCombo" required="true" shortDescription="Itens que preencheram o combo."/>
+	
+	<composite:attribute name="execute"/>
+	<composite:attribute name="render"/>
+	<composite:attribute name="listener" method-signature="void action(javax.faces.event.AjaxBehaviorEvent)"/>
+
+</composite:interface>
+<composite:implementation>
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 3%;">
+			<br/>
+			<h:selectBooleanCheckbox id="#{cc.attrs.idCheck}" value="#{cc.attrs.valorCheck}" disabled="#{cc.attrs.disabledCheck}" rendered="#{cc.attrs.renderedCheck}">
+				<f:ajax execute="@this"/>
+			</h:selectBooleanCheckbox>
+		</div>								
+
+		<div class="#{cc.attrs.classDivCombo}">	
+			<h:outputLabel for="#{cc.attrs.idCombo}" value="#{cc.attrs.labelCombo}" />																				
+			<h:selectOneMenu id="#{cc.attrs.idCombo}" title="#{cc.attrs.labelCombo}" value="#{cc.attrs.valorCombo}" 
+				onclick="check('form:#{cc.attrs.idCheck}')" disabled="#{cc.attrs.disabledCombo}">
+				<composite:insertChildren/>
+				<f:selectItems value="#{cc.attrs.itensCombo}"/>
+				<f:ajax event="change" execute="#{cc.attrs.execute}" render="#{cc.attrs.render}" listener="#{cc.executeListener}"/>
+			</h:selectOneMenu>									
+		</div>	
+	</div>
+</composite:implementation>
+</html>

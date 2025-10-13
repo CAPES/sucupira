@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Etapa de Avaliação</li>
+				<li>
+					<h:outputText value="Alterar" rendered="#{manutencaoEtapaAvaliacaoMBean.alterar}" />
+					<h:outputText value="Cadastrar" rendered="#{!manutencaoEtapaAvaliacaoMBean.alterar}" />
+				</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="listar" action="#{manutencaoEtapaAvaliacaoMBean.irParaListar}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Etapa de Avaliação
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados Básicos
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="periodoAvaliacao" value="Período de Avaliação:"/>
+								<h:selectOneMenu id="periodoAvaliacao" label="periodoAvaliacao" value="#{manutencaoEtapaAvaliacaoMBean.obj.periodoAvaliacao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{manutencaoEtapaAvaliacaoMBean.periodoAvaliacao}"/>	
+									<a4j:ajax  event="change" execute=":form" render="etapa1 fase1" listener="#{manutencaoEtapaAvaliacaoMBean.changePeriodoAvaliacao}"/>		
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">	
+								<h:outputLabel for="nome" value="Nome:"/>
+								<h:inputText id="nome" label="Nome" maxlength="200" value="#{manutencaoEtapaAvaliacaoMBean.obj.nmEtapaAvaliacao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">	
+								<h:outputLabel for="dataInicial" value="Data Inicial"/>
+								<rich:calendar converter="dateConverter" maxlength="10" id="dataInicial" datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+						        	value="#{manutencaoEtapaAvaliacaoMBean.obj.dataInicial}" enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+							
+							<div class="form-grid-1 obrigatorio">	
+								<h:outputLabel for="dataFinal" value="Data Final"/>
+						   		<rich:calendar converter="dateConverter" maxlength="10" id="dataFinal" datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+						        	value="#{manutencaoEtapaAvaliacaoMBean.obj.dataFinal}" enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						<h:panelGroup id="etapa1">
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio">
+									<h:outputLabel for="tpEtapa" value="Tipo de Etapa:"/>
+									<h:selectOneMenu id="tpEtapa" label="tpEtapa" value="#{manutencaoEtapaAvaliacaoMBean.obj.tipoEtapa.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{manutencaoEtapaAvaliacaoMBean.etapa}"/>	
+										<a4j:ajax  event="change" execute=":form" render="fase1"/>			
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup id="fase1">
+							<h:panelGroup rendered="#{manutencaoEtapaAvaliacaoMBean.obj.tipoEtapa.id != 0}">
+								<div class="form-container">
+									<div class="form-grid-2 obrigatorio">
+										<h:outputLabel for="tpSubetapa" value="Fase:"/>
+										<h:selectOneMenu id="tpSubetapa" label="tpSubetapa" value="#{manutencaoEtapaAvaliacaoMBean.obj.subtipoEtapa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{manutencaoEtapaAvaliacaoMBean.subEtapa}"/>
+												
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="notaAssociada" value="Possui Nota Associada:"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<h:selectOneRadio id="notaAssociada" value="#{manutencaoEtapaAvaliacaoMBean.obj.notaAssociada}">
+						        <f:selectItem itemValue="true" itemLabel="Sim" />
+						        <f:selectItem itemValue="false" itemLabel="Não" />
+						    </h:selectOneRadio>	
+						</div>
+					 
+						<div class="form-container">
+							<div class="form-grid-3">	
+								<h:outputLabel for="descricao" value="Descrição:"/>
+								<h:inputTextarea id="descricao" label="Descrição" value="#{manutencaoEtapaAvaliacaoMBean.obj.descricao}" rows="6"
+									onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');" 
+									onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');"
+									onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdDescricao">${empty manutencaoEtapaAvaliacaoMBean.obj.descricao.length() ? '0' : manutencaoEtapaAvaliacaoMBean.obj.descricao.length()}</span>/4000
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnCadastrar" action="#{manutencaoEtapaAvaliacaoMBean.cadastrar}" 
+								value="Cadastrar" style="width: 15%;" rendered="#{!manutencaoEtapaAvaliacaoMBean.alterar}" />
+								
+								<h:commandButton styleClass="btn" id="btnAlterar" action="#{manutencaoEtapaAvaliacaoMBean.alterar}" 
+								value="Alterar" style="width: 15%;" rendered="#{manutencaoEtapaAvaliacaoMBean.alterar}" />
+									
+								<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" action="#{manutencaoEtapaAvaliacaoMBean.cancelar()}" 
+								immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{!manutencaoEtapaAvaliacaoMBean.alterar}" />
+								
+								<h:commandButton id="btnCancelarAlterar" styleClass="btn" value="Cancelar" action="#{manutencaoEtapaAvaliacaoMBean.cancelarAlterar()}" 
+								immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{manutencaoEtapaAvaliacaoMBean.alterar}" />				
+							</div>									
+						</div>
+					</div>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

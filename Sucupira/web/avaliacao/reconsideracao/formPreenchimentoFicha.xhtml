@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Ficha de Reconsideração</li>
+				<li>Análise de Mérito da Área</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							<h:outputText value="#{preenchimentoFichaReconsideracaoMBean.obj.ficha.nome}"/>
+						</div>
+						
+						<ui:include src="/avaliacao/reconsideracao/infoProgramaIes.xhtml"/>
+						
+						<br/>
+						
+						<div class="titulo-demonstrativo">Avaliação</div>
+						
+						<br/>
+						
+						<a4j:jsFunction name="mudarAba" actionListener="#{preenchimentoFichaReconsideracaoMBean.mudarAba}" execute="@form" />
+						
+						<rich:tabPanel activeItem="#{preenchimentoFichaReconsideracaoMBean.abaAtual}" switchType="client" id="tabs" onitemchange="mudarAba();">
+					
+							<a4j:poll id="pollSalvamento" enabled="#{preenchimentoFichaReconsideracaoMBean.executaSalvamentoAutomatico}" status="salvamento" 
+								actionListener="#{preenchimentoFichaReconsideracaoMBean.salvamentoAutomatico}" interval="#{preenchimentoFichaReconsideracaoMBean.intervaloSalvamentoAutomatico}" 
+								ontimer="$('#msgSalvamento').show();" oncomplete="$('#msgSalvamento').delay(3000).hide(500); " render="msgPoll" execute="@form"/>
+							<a4j:status name="salvamento">
+								<f:facet name="start">
+									<div class="area-legendas">
+										<span>
+											<h:outputText value="Salvando " />
+											<h:graphicImage value="/images/loading.gif" />
+										</span>
+									</div>
+								</f:facet>
+								<f:facet name="stop">
+									<div id="msgSalvamento">
+										<h:messages id="msgPoll" errorClass="mensagem erro" infoClass="mensagem sucesso" for="pollSalvamento" />
+									</div>
+								</f:facet>
+							</a4j:status>
+							
+							<rich:tab name="aba_identificacao" header="Identificação" id="identificacao" rendered="#{!preenchimentoFichaReconsideracaoMBean.obj.avaliacaoPrograma}">
+								<ui:include src="/avaliacao/reconsideracao/formIdentificacaoFicha.xhtml"/>
+							</rich:tab>
+							
+							<rich:tab name="aba_quesito" header="Quesitos" id="quesitos">
+								<ui:include src="/avaliacao/reconsideracao/formQuesitos.xhtml"/>
+							</rich:tab>
+							
+							<rich:tab name="aba_qualidade" header="Qualidade de Dados do Coleta" rendered="#{preenchimentoFichaReconsideracaoMBean.avaliacaoPrograma}" >
+								<ui:include src="/avaliacao/reconsideracao/formQualidadeDados.xhtml"/>
+							</rich:tab>
+							
+							<rich:tab name="aba_nota_final" header="Nota Final" id="conceitoNota" >
+								<ui:include src="/avaliacao/reconsideracao/formConceitoNota.xhtml"/>
+							</rich:tab>
+							
+							<rich:tab name="aba_excelencia" header="Quesitos de Excelência" id="excelencia" rendered="#{preenchimentoFichaReconsideracaoMBean.obj.preenchimentoFicha.reconsideracao.programaElegivel}">
+								<ui:include src="/avaliacao/reconsideracao/formQuesitosExcelencia.xhtml"/>
+							</rich:tab>
+							
+							<rich:tab name="aba_complemento" header="Complementos">
+								<ui:include src="/avaliacao/reconsideracao/formComplementos.xhtml"/>
+							</rich:tab>
+							
+							<rich:tab name="aba_diligencia" header="Diligências" rendered="#{preenchimentoFichaReconsideracaoMBean.existeDiligenciaFicha}" >
+								<ui:include src="/avaliacao/reconsideracao/viewDiligenciaFicha.xhtml"/>
+							</rich:tab>
+              
+                            <rich:tab name="aba_reconsideracao" header="Reconsideração" rendered="#{preenchimentoFichaReconsideracaoMBean.avaliacaoPrograma}">
+                              <ui:include src="/avaliacao/reconsideracao/viewReconsideracaoFicha.xhtml" />
+                            </rich:tab>
+							
+							<!-- Foi solicitado na tarefa #15989 que este campo seja omitido
+							
+							<h:panelGroup layout="block" styleClass="form-container" rendered="#{preenchimentoFichaReconsideracaoMBean.avaliacaoCursosNovos}" id="mudancaAreas">
+								<div class="form-container">
+									<div class="form-grid-2" style="width : 13%; margin-right: 0%;">
+										<h:outputLabel value="Mudança de Área?"/>
+									</div>
+									<div class="form-grid-1">
+										<h:selectOneRadio value="#{preenchimentoFichaReconsideracaoMBean.mudancaArea}" styleClass="radioSimNao" style="width:100%;"
+											valueChangeListener="#{preenchimentoFichaReconsideracaoMBean.selecionaMudancaArea}">
+											 <f:selectItems value="#{preenchimentoFichaReconsideracaoMBean.simNao}"/>
+											 <f:ajax event="change" execute="@form" render="areas buttons"/>
+											 <a4j:ajax execute="@this" render="notas" update="@all"
+											oncomplete="if(#{preenchimentoFichaReconsideracaoMBean.mudancaArea}){ openModal();}" />
+										</h:selectOneRadio>
+									</div>
+								</div>
+								
+								
+								<h:panelGroup id="areas" layout="block">
+									<h:panelGroup styleClass="block" rendered="#{preenchimentoFichaReconsideracaoMBean.mudancaArea}">
+										<sucupira:treeAreaConhecimento id="arvore" renderSelection=":form:areaAvaliacaoAtual" 
+											label="Nova Área Básica." afterSelection="#{preenchimentoFichaReconsideracaoMBean.recuperaAreaAvaliacao}" />
+										
+										<div class="form-container">
+											<div class="form-grid-2">
+												<h:outputLabel for="areaAvaliacaoAtual" value="Nova Área de Avaliação"/>
+												<h:inputText disabled="true" id="areaAvaliacaoAtual" value="#{preenchimentoFichaReconsideracaoMBean.area.areaAvaliacao.nome}" />
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-4">
+												<h:outputLabel for="jusMudancaArea" value="Justificativa:"/>
+												<h:inputTextarea id="jusMudancaArea" rows="6" maxlength="4000"  
+													value="#{preenchimentoFichaReconsideracaoMBean.fichaProposta.proposta.justificativa}"
+													onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdjusMudancaArea');" 
+													onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdjusMudancaArea');"
+													onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdjusMudancaArea');"/>
+												Quantidade de caracteres digitados:
+												<span id="qtdjusMudancaArea">${empty preenchimentoFichaReconsideracaoMBean.fichaProposta.proposta.justificativa.length() ? '0' : preenchimentoFichaReconsideracaoMBean.fichaProposta.proposta.justificativa.length()}</span>/4000
+											</div>
+										</div>
+									</h:panelGroup>
+								</h:panelGroup>
+								
+							</h:panelGroup>
+							-->
+							
+							<h:panelGroup id="buttons" layout="form-container">
+								<br/>
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" style="width: 15%;" value="Salvar" 
+										rendered="#{!preenchimentoFichaReconsideracaoMBean.mudancaArea}"
+										actionListener="#{preenchimentoFichaReconsideracaoMBean.salvar}" />
+									
+									<h:commandButton styleClass="btn" style="width: 18% !important;" value="Salvar e Finalizar"
+									    onclick="javascript: return alertaNotaDoutorado(#{preenchimentoFichaReconsideracaoMBean.obj.possuiDoutorado})"
+										action="#{preenchimentoFichaReconsideracaoMBean.salvarFinalizar}"/>
+									
+									<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{preenchimentoFichaReconsideracaoMBean.listarAvaliacaoProgramas}"
+										onclick="if(!cancelarOperacao()) return false"
+										rendered="#{preenchimentoFichaReconsideracaoMBean.avaliacaoPrograma}"/>
+										
+									<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{preenchimentoFichaReconsideracaoMBean.cancelar}"
+										onclick="if(!cancelarOperacao()) return false"
+										rendered="#{preenchimentoFichaReconsideracaoMBean.avaliacaoCursosNovos}"/>
+										
+									<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{preenchimentoFichaReconsideracaoMBean.listarMinterDinter}"
+										onclick="if(!cancelarOperacao()) return false"
+										rendered="#{preenchimentoFichaReconsideracaoMBean.avaliacaoMinterDinter}"/>	
+										
+								</div>
+							</h:panelGroup>
+							
+						</rich:tabPanel>
+						
+					</div>
+				</div>
+
+			</h:form>
+			<script>
+			
+			  function alertaNotaDoutorado(possuiDoutorado) {
+				 if (possuiDoutorado){
+				 	return alertaNota();
+				 }
+				 return true;
+			 }
+			  function alertaNota(){
+					var nota = document.getElementById('form:notasAvaliacaoPrograma').value;
+					if (nota==3){
+					 	var msg="A nota 3 atribuída ao Doutorado implica em sua DESATIVAÇÃO";
+					 	alert(msg);
+				 	}
+				 	return true;
+				}
+		</script>			
+		</ui:define>
+	</ui:composition>
+</html>

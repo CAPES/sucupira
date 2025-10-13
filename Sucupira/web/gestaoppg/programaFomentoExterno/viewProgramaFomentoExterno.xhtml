@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="#{programaFomentoExternoMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<h:form id="form">					
+				<div class="conteudo-painel">
+					#{programaFomentoExternoMBean.visualizar()}
+					
+					<div class="titulo">
+						Programa de Fomento Externo
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width:20%;">
+							<b><h:outputText value="Programa de Fomento Externo:"/></b>
+						</div>
+						<div class="form-grid-1" style="width: 60%;">
+							<h:outputText value="#{programaFomentoExternoMBean.obj.nmProgramaExterno}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Sigla:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{programaFomentoExternoMBean.obj.sgProgramaExterno}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Situação:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="Ativo" rendered="#{programaFomentoExternoMBean.obj.dataFim == null}"/>
+							<h:outputText value="Inativo" rendered="#{programaFomentoExternoMBean.obj.dataFim != null}"/>
+						</div>
+					</div>
+					
+					<br/>
+					
+					<div class="titulo">
+						Dados do Financiador
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 12%;">
+							<b><h:outputLabel value="CNPJ: " rendered="#{programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.pais.paisBrasil 
+								and !programaFomentoExternoMBean.obj.financiador.pessoaFisicaSelecionada}"/>
+							<h:outputLabel value="CPF: " rendered="#{programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.pais.paisBrasil 
+								and programaFomentoExternoMBean.obj.financiador.pessoaFisicaSelecionada}"/>
+							<h:outputLabel value="N. de Identif. Governamental: " rendered="#{!programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.pais.paisBrasil
+								and !programaFomentoExternoMBean.obj.financiador.pessoaFisicaSelecionada}"/>
+							<h:outputLabel value="Passaporte: " rendered="#{!programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.pais.paisBrasil 
+								and programaFomentoExternoMBean.obj.financiador.pessoaFisicaSelecionada}"/></b>
+						</div>
+							<div class="form-grid-1" style="width: 60%;">
+								<h:outputLabel value="#{programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.dsIdentificadorRegistradoFormatado}" />
+							</div>
+						</div>
+								
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 12%;">
+								<b><h:outputLabel value="Financiador: " /></b>
+							</div>
+							<div class="form-grid-1" style="width: 60%;">
+								<h:outputLabel value="#{programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.nmPessoa}" />
+							</div>
+						</div>
+							
+						<h:panelGroup rendered="#{!programaFomentoExternoMBean.obj.financiador.pessoaFisicaSelecionada}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 12%;">
+									<b><h:outputLabel value="Status Jurídico: "/></b>
+								</div>
+								<div class="form-grid-1" style="width: 60%;">
+									<h:outputLabel value="#{programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.denominacaoCsStatusJuridico}"/>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 12%;">
+									<b><h:outputLabel value="Classe CNAE: "/></b>
+								</div>
+								<div class="form-grid-1" style="width: 60%;">
+									<h:outputLabel value="#{programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.cnaeClasse.nmClasseCNAE}"/>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 12%;">
+									<b><h:outputLabel value="SubClasse CNAE: "/></b>
+								</div>
+								<div class="form-grid-1" style="width: 60%;">
+									<h:outputLabel value="#{programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.cnaeSubClasse.nmSubClasseCNAE}"/>
+								</div>
+									</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 12%;">
+									<b><h:outputLabel value="Tipo de Natureza Jurídica: "/></b>
+								</div>
+								<div class="form-grid-1" style="width: 60%;">
+									<h:outputLabel value="#{programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.naturezaJuridica.tipoNaturezaJuridica.nmTipoNaturezaJuridica}"/>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 12%;">
+									<b><h:outputLabel value="Natureza Jurídica: "/></b>
+								</div>
+								<div class="form-grid-1" style="width: 60%;">
+									<h:outputLabel value="#{programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.naturezaJuridica.nmNaturezaJuridica}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{programaFomentoExternoMBean.obj.financiador.pessoaFisicaSelecionada}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 12%;">
+									<b><h:outputLabel value="Data de Nascimento: "/></b>
+								</div>
+								<div class="form-grid-1" style="width: 60%;">
+									<h:outputLabel value="#{programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.dtNascimento}"/>
+								</div>
+							</div>
+									
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 12%;">
+									<b><h:outputLabel value="Sexo: "/></b>
+								</div>
+								<div class="form-grid-1" style="width: 60%;">
+									<h:outputLabel value="#{programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.getDescricaoTpGenero()}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+								
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 12%;">
+								<b><h:outputLabel value="País: " /></b>
+							</div>
+							<div class="form-grid-1" style="width: 60%;">
+								<h:outputLabel value="#{programaFomentoExternoMBean.obj.financiador.papelPessoa.pessoa.pais.nmPais}" />
+							</div>
+						</div>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

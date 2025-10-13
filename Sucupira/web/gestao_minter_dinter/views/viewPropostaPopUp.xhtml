@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="conteudo">
+		<div class="grid_16 painel azul">
+			<div class="conteudo-painel">
+				#{visualizacaoProjetoMinterDinterMBean.visualizar()}
+				
+				<h:panelGroup rendered="#{visualizacaoProjetoMinterDinterMBean.obj.projetoAntigo}">
+					<ui:include src="/gestao_minter_dinter/views/fragmentosPopup/dadosProposta.xhtml"/>
+					<br/>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{!visualizacaoProjetoMinterDinterMBean.obj.projetoAntigo}">
+					<ui:include src="/gestao_minter_dinter/views/fragmentosPopup/dadosProjeto.xhtml"/>
+					<br/>
+					<ui:include src="/gestao_minter_dinter/views/fragmentosPopup/detalhamentoProjeto.xhtml"/>
+					<br/>
+				</h:panelGroup>
+				
+				<ui:include src="/gestao_minter_dinter/views/fragmentosPopup/dadosHistorico.xhtml"/>
+				<br/>
+				
+				<h:panelGroup rendered="#{!visualizacaoProjetoMinterDinterMBean.obj.projetoAntigo}">
+					<h:form id="formGerarRelatorio">
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+							
+								<h:panelGroup id="panelRelatorio">
+								
+									<h:panelGroup id="linkRelatorio" >
+										<h:panelGroup rendered="#{!visualizacaoProjetoMinterDinterMBean.exibirProcessoRelatorio}" >
+											Para mais informações, 
+											<h:commandLink value="clique aqui">
+												<f:param name="proposta" value="#{visualizacaoProjetoMinterDinterMBean.obj.id}" />
+												<f:ajax event="click" rendered="panelRelatorio" listener="#{visualizacaoProjetoMinterDinterMBean.gerarRelatorio()}"/>
+											</h:commandLink>
+											 e gere o relatório geral do projeto.
+										</h:panelGroup>
+									</h:panelGroup>
+									 
+									 <h:panelGroup id="div_to_download" >
+									 	<h:panelGroup rendered="#{visualizacaoProjetoMinterDinterMBean.exibirProcessoRelatorio}" >
+									
+											<h:panelGroup id="div_sem_erro" rendered="#{!visualizacaoProjetoMinterDinterMBean.erroRelatorio}" >
+												<center>
+												<h:commandLink 	action="#{visualizacaoProjetoMinterDinterMBean.realizarDownload}" 
+																value="Clique aqui para realizar o download."
+																rendered="#{visualizacaoProjetoMinterDinterMBean.relatorioPronto}"/>
+												<h:graphicImage value="/images/ajax-loader.gif" rendered="#{!visualizacaoProjetoMinterDinterMBean.relatorioPronto}"/>
+												<br />
+									            <h:outputText 	id="texto"
+																value=" Por favor, aguarde enquanto o relatório está sendo gerado." 
+																rendered="#{!visualizacaoProjetoMinterDinterMBean.relatorioPronto}" />
+												</center>
+																
+											</h:panelGroup>
+											
+											<h:panelGroup id="div_com_erro" rendered="#{visualizacaoProjetoMinterDinterMBean.erroRelatorio}" >
+												<h:outputText 	value="Ocorreu um erro na geração do relatório. O Setor responsável já foi notificado sobre este problema através de um e-mail automático e providenciará em breve sua correção."
+													id="texto_erro" />
+											</h:panelGroup>
+										</h:panelGroup>
+									</h:panelGroup>
+								 </h:panelGroup>
+							</div>
+						</div>
+						<a4j:region>
+							<a4j:poll id="poll" render="panelRelatorio, poll" enabled="#{!visualizacaoProjetoMinterDinterMBean.erroRelatorio and !visualizacaoProjetoMinterDinterMBean.relatorioPronto}" interval="5000"/>
+						</a4j:region>
+					</h:form>
+					<br/>
+				</h:panelGroup>
+			</div>
+		</div>
+
+	</ui:define>
+</ui:composition>
+
+</html>

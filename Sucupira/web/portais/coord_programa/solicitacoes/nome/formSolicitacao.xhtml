@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Mudança de Nome de Programa/Curso</li>
+			</sucupira:linkModulo>			
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="mensagem aviso">
+					<h:outputText value='Atenção! Ao solicitar a mudança de nome do programa ou de nome do curso,
+					 não devem ser incluídas palavras ou expressões como “programa”, “pós-graduação em”, “mestrado em” 
+					 ou qualquer referência genérica. O nome deve limitar-se à expressão que efetivamente o identifica. 
+					 Exemplo: “Economia Política”, “Matemática” e não “Pós-Graduação em Economia Política”, “Programa de Mestrado em Matemática”.'/>
+				</div>						
+				<div class="grid_16 painel azul">						
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados da Solicitação
+						</div>
+
+						<c:if test="#{solicitacaoProgramaCursoMBean.alterar}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Número/Ano:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitacaoProgramaCursoMBean.obj.numeroAno}"/>
+								</div>
+							</div>
+						</c:if>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Instituição de Ensino:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{solicitacaoProgramaCursoMBean.obj.ies.nomeSigla}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Programa:"/></b>
+							</div>
+							<div class="form-grid-3" >
+								<h:outputText value="#{solicitacaoProgramaCursoMBean.obj.programa.nome}"/>
+							</div>
+						</div>
+						
+						<c:if test="#{solicitacaoProgramaCursoMBean.visualizarOrigemSolicitacao}">
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio" style="width : 16%; margin-right: 0%;">
+								<b><h:outputLabel value="Origem da Solicitação:"/></b>
+							</div>
+							<div class="form-grid-3">
+							<h:selectOneRadio value="#{solicitacaoProgramaCursoMBean.origemSolicitacao}" >
+										<f:selectItem itemValue="3" itemLabel="Indicação da Área/Capes"/>
+										<f:selectItem itemValue="2" itemLabel="Solicitação Eventual"/>
+									</h:selectOneRadio>
+							</div>		
+						</div>
+						</c:if>
+						<!-- MUDANÇA DE NOME DO PROGRAMA -->
+						<h:panelGroup layout="block" styleClass="form-container" id="nomePpg">
+							<c:if test="#{solicitacaoProgramaCursoMBean.permiteEnviar}">
+								<br/>
+								<div class="titulo">
+									Mudança de nome do Programa?
+								</div>
+								
+								<div class="form-grid-1" style="width: 50px;">
+									<h:selectOneRadio value="#{solicitacaoProgramaCursoMBean.selecionado}" styleClass="radioSimNao">
+										<f:selectItem itemValue="1" itemLabel="Sim"/>
+										<f:selectItem itemValue="2" itemLabel="Não"/>
+										<f:ajax event="change" execute="@this" render="nomePpg"/>
+									</h:selectOneRadio> 
+								</div>
+								 
+								<div class="form-container">
+									<div class="form-grid-4">
+										<h:outputLabel value="Novo Nome do Programa:"/>
+										<h:inputText id="nomePrograma" value="#{solicitacaoProgramaCursoMBean.obj.programa.novoNome}" size="255" maxlength="255" disabled="#{solicitacaoProgramaCursoMBean.selecionado lt 1}"/>
+									</div>
+								</div>
+							</c:if>
+						</h:panelGroup>
+						
+						<c:if test="#{!solicitacaoProgramaCursoMBean.permiteEnviar}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Tipo de Solicitação:" /></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitacaoProgramaCursoMBean.obj.tipo.descricao}"/>
+								</div>
+							</div>
+							
+						<c:if test="#{!solicitacaoProgramaCursoMBean.visualizarOrigemSolicitacao}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width : 17%">
+									<b><h:outputLabel value="Origem da Solicitação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitacaoProgramaCursoMBean.origemSelecionada}"/>
+								</div>	
+							</div>
+						</c:if>
+							
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Data da Solicitação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitacaoProgramaCursoMBean.obj.dataSolicitacao}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Situação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitacaoProgramaCursoMBean.obj.status.descricao}"/>
+								</div>
+							</div>
+							
+
+							
+
+						</c:if>
+
+
+						<h:panelGroup layout="block" styleClass="form-container"
+									  rendered="#{!solicitacaoProgramaCursoMBean.permiteEnviar and
+									  solicitacaoProgramaCursoMBean.obj.tipo.mudancaNome and
+									  solicitacaoProgramaCursoMBean.obj.contemAlteracaoPrograma }">
+
+							<br/>
+
+							<div class="titulo-demonstrativo">
+								Mudança de Nome do Programa
+							</div>
+
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Nome Atual do Programa:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitacaoProgramaCursoMBean.obj.programa.nome}"/>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Novo Nome do Programa:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitacaoProgramaCursoMBean.obj.programa.novoNome}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+
+
+
+						<h:panelGroup layout="block" rendered="#{
+						                            !solicitacaoProgramaCursoMBean.permiteEnviar
+						                            and not empty solicitacaoProgramaCursoMBean.obj.programa.cursos
+						                            and solicitacaoProgramaCursoMBean.obj.contemAlteracaoCurso
+						                            }">
+
+							<br/>
+
+							<div class="titulo-demonstrativo">
+								Mudança(s) do(s) nome(s) dos curso(s)
+							</div>
+
+
+							<ui:repeat var="curso" value="#{solicitacaoProgramaCursoMBean.obj.programa.cursos}">
+								<h:panelGroup rendered="#{curso.selecionado}">
+
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 14%;">
+											<b><h:outputText value="Nível:"/></b>
+										</div>
+										<div class="form-grid-2">
+											<h:outputText value="#{curso.grauAcademico.denominacao}"/>
+										</div>
+									</div>
+
+
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 14%;">
+											<b><h:outputText value="Nome Atual do Curso:"/></b>
+										</div>
+										<div class="form-grid-2">
+											<h:outputText value="#{curso.nome}"/>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 14%;">
+											<b><h:outputText value="Novo Nome do Curso:"/></b>
+										</div>
+										<div class="form-grid-2">
+											<h:outputText value="#{curso.novoNome}"/>
+										</div>
+									</div>
+									<br/>
+
+								</h:panelGroup>
+							</ui:repeat>
+						</h:panelGroup>
+
+
+					<!-- MUDANÇA DE NOME DO CURSO -->
+					<c:if test="#{solicitacaoProgramaCursoMBean.permiteEnviar and not empty solicitacaoProgramaCursoMBean.obj.programa.cursos}">
+					<br/>
+						<h:panelGroup layout="block" id="cursosnome">
+							<div class="form-container" >
+								<div class="form-grid-4">
+									<div class="titulo"><h:outputText value="Mudança de nome do Curso?"/></div>
+								</div>
+								<ui:repeat var="curso" value="#{solicitacaoProgramaCursoMBean.obj.programa.cursos}">
+									
+									<div class="form-grid-4">
+										<b><h:outputLabel value="#{curso.nome} - #{curso.grauAcademico.denominacao}"/></b>
+									</div>
+									<div class="form-grid-4">
+										<h:selectOneRadio value="#{solicitacaoProgramaCursoMBean.cursosSelecionados[curso]}" styleClass="radioSimNao" converter="booleanConverter">
+											<f:selectItems value="#{solicitacaoProgramaCursoMBean.simNao}"/>
+											<f:ajax event="change" execute=":form:cursosnome" render=":form:cursosnome"/>
+										</h:selectOneRadio>
+									</div>
+									
+									<div class="form-grid-4">
+										<h:outputLabel value="Novo Nome do Curso - #{curso.grauAcademico.denominacao}"/>
+										<h:inputText value="#{curso.novoNome}" size="255" maxlength="255" disabled="#{!solicitacaoProgramaCursoMBean.cursosSelecionados[curso]}"/>
+									</div>
+								</ui:repeat>
+							</div>
+						</h:panelGroup>
+					</c:if>
+								<br/>
+
+						<c:if test="#{!solicitacaoProgramaCursoMBean.permiteEnviar}">
+
+
+                            <!--
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Justificativa:"/></b>
+								</div>
+								<div class="form-grid-3" style="text-align:justify">
+									<h:outputText value="#{solicitacaoProgramaCursoMBean.obj.descricao}"/>
+								</div>
+							</div>
+							-->
+
+							<c:if test="#{solicitacaoProgramaCursoMBean.existeArquivoSolicitacao}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 17%;">
+										<b><h:outputText value="Anexo da Solicitação:"/></b>
+									</div>
+									<div class="form-grid-3">
+										<h:commandLink id="anexoLinkSolicitacao" value="#{solicitacaoProgramaCursoMBean.arquivoSolicitacaoAlteracao.nome}"
+													   action="#{arquivoMBean.recuperaArquivo(solicitacaoProgramaCursoMBean.arquivoSolicitacaoAlteracao.id)}"/>
+									</div>
+								</div>
+							</c:if>
+						</c:if>
+
+
+
+
+						<c:if test="#{solicitacaoProgramaCursoMBean.permiteEnviar}">
+							<div class="form-container">
+								<div class="form-grid-4 obrigatorio">
+									<h:outputLabel for="justificativa" value="Justificativa"/>
+									<h:inputTextarea id="justificativa" rows="5" maxlength="4000"  
+										value="#{solicitacaoProgramaCursoMBean.obj.descricao}"
+										onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+										onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+										onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty solicitacaoProgramaCursoMBean.obj.descricao.length() ? '0' : solicitacaoProgramaCursoMBean.obj.descricao.length()}</span>/4000
+								</div>
+							</div>
+							
+							<br/>
+							<div class="form-grid-1">
+								<c:if test="#{!solicitacaoProgramaCursoMBean.existeArquivoSolicitacao}">
+				 					<div class="form-grid-2">
+										<h:outputLabel for="anexoSolicitacaoAlteracao" value="Anexo da Solicitação de Alteração:"/>
+										<div class="form-container">
+											<t:inputFileUpload size="46" style="width:46%" styleClass="upload_file" value="#{solicitacaoProgramaCursoMBean.anexoSolicitacaoAlteracao}" id="anexoSolicitacaoAlteracao"/>
+											<h:commandLink action="#{solicitacaoProgramaCursoMBean.anexarArquivoSolicitacaoAlteracao}" title="Anexar">
+												<h:graphicImage url="/images/adicionar.png"/>
+											</h:commandLink>
+										</div>
+									</div>									
+								</c:if>
+								
+								<c:if test="#{solicitacaoProgramaCursoMBean.existeArquivoSolicitacao}">
+									<h:panelGroup layout="block" styleClass="form-grid-4" id="anexos">
+										<div class="area-legendas">
+											<span>
+												<h:graphicImage value="/images/remover.png"/>: Remover
+											</span>
+										</div>
+										<table class="listagem">
+											<caption>Anexo da Solicitação de Alteração</caption>
+											<thead>
+												<tr>
+													<th>Nome</th>
+													<th>Tipo</th>
+													<th>Tamanho</th>
+													<th></th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><h:outputText value="#{solicitacaoProgramaCursoMBean.arquivoSolicitacaoAlteracao.nome}" escape="false" /></td>
+													<td><h:outputText value="#{solicitacaoProgramaCursoMBean.arquivoSolicitacaoAlteracao.contentType}"/></td>
+													<td><h:outputText value="#{solicitacaoProgramaCursoMBean.arquivoSolicitacaoAlteracao.size}"/></td>
+													<td style="text-align: center; width: 1%;">
+														<h:commandLink title="Remover" onclick="return confirm('Deseja realmente remover este arquivo?');">
+															<h:graphicImage value="/images/remover.png"/>
+															<f:ajax render="@form" execute="@form" listener="#{solicitacaoProgramaCursoMBean.removerAnexoSolicitacaoAlteracao}"/>
+														</h:commandLink>
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</h:panelGroup>
+								</c:if>
+							</div>
+						</c:if>
+
+
+
+                        <h:panelGroup rendered="#{solicitacaoProgramaCursoMBean.mostrarTabelaParecer}">
+
+                            <div class="titulo">
+                                Parecer da Área
+                            </div>
+
+
+                            <div class="form-container">
+                                <div class="form-grid-4">
+                                    <table class="listagem">
+
+                                        <thead>
+                                        <tr>
+                                            <th>Mudanças Solicitadas</th>
+                                            <th>Nome Atual</th>
+                                            <th>Novo Nome</th>
+                                            <th>Aprovar Mudança?</th>
+                                        </tr>
+                                        </thead>
+
+                                        <c:forEach items="#{solicitacaoProgramaCursoMBean.obj.solicitacaoCadastroAlteracoes}" var="s">
+                                            <tr>
+                                                <td>
+                                                    <h:outputText value="#{s.descricaoEntidade}"/>
+                                                </td>
+                                                <td>
+                                                    <h:outputText value="#{s.conteudoOrigem}"/>
+                                                </td>
+                                                <td>
+                                                    <h:outputText value="#{s.conteudoDestino}"/>
+                                                </td>
+                                                <td width="15%">
+                                                    <c:if test="#{(solicitacaoProgramaCursoMBean.moduloCoordenadorPrograma or solicitacaoProgramaCursoMBean.moduloProReitor)}">
+                                                        <h:outputText value="#{s.descricaoAprovado}"/>
+                                                    </c:if>
+                                                </td>
+                                            </tr>
+                                        </c:forEach>
+                                    </table>
+                                </div>
+                            </div>
+                        </h:panelGroup>
+
+
+
+
+                        <h:panelGroup rendered="#{not empty solicitacaoProgramaCursoMBean.obj.historicoSolicitacao}">
+
+                            <br/>
+                            <rich:collapsiblePanel header="Histórico" switchType="client" expanded="false">
+                                <div class="form-container">
+                                    <div class="form-grid-4">
+                                        <table class="listagem">
+                                            <thead>
+                                                <tr>
+                                                    <th>Usuário</th>
+                                                    <th>Data</th>
+                                                    <th>Situação</th>
+                                                </tr>
+                                            </thead>
+                                            <c:forEach items="#{solicitacaoProgramaCursoMBean.obj.historicoSolicitacao}" var="s">
+                                                <tr>
+                                                    <td>
+                                                        <h:outputText value="#{s.nomePessoa} ( #{s.nomeFuncao} )"/>
+                                                    </td>
+                                                    <td>
+                                                        <h:outputText value="#{s.dataCadastro}">
+                                                            <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+                                                        </h:outputText>
+                                                    </td>
+                                                    <td>
+                                                        <h:outputText value="#{s.descricaoStatus}"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="3">
+                                                        <b><h:outputText value="Justificativa/Parecer:"/> </b>
+                                                        <h:outputText value="#{s.observacao}"/>
+                                                    </td>
+                                                </tr>
+                                            </c:forEach>
+                                        </table>
+                                    </div>
+                                </div>
+                                <br/>
+                            </rich:collapsiblePanel>
+
+                        </h:panelGroup>
+						<sucupira:confirmacaoCPFSenha rendered="#{solicitacaoProgramaCursoMBean.permiteEnviar}"/>
+							
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="enviar" style="width: 15%;"
+									value="Enviar" action="#{solicitacaoProgramaCursoMBean.cadastrar}"
+									rendered="#{!solicitacaoProgramaCursoMBean.alterar and
+										solicitacaoProgramaCursoMBean.permiteEnviar}"/>
+									
+								<h:commandButton styleClass="btn" id="reenviar" style="width: 15%;"
+									value="Enviar" action="#{solicitacaoProgramaCursoMBean.reEnviar}"
+									rendered="#{solicitacaoProgramaCursoMBean.alterar and
+										solicitacaoProgramaCursoMBean.permiteEnviar}"/>
+                
+                                <h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar"
+                                  rendered="#{solicitacaoProgramaCursoMBean.permiteEnviar}"
+                                  action="#{solicitacaoProgramaCursoMBean.cancelar}" />
+								
+								<c:if test="#{!solicitacaoProgramaCursoMBean.permiteEnviar}">
+									<h:commandButton styleClass="btn" id="btnVoltar" style="width: 15%;" value="Voltar" action="#{solicitacaoProgramaCursoMBean.getPaginaModuloAtual()}"/>
+								</c:if>
+							</div>
+						</div>
+					</div>						
+				</div>
+			</h:form>
+			
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:justificativa")), function(i, val) {
+						 contarCaracteres(val, 'qtdJustificativa');
+					 });
+				});
+			</script>
+		</ui:define>		
+	</ui:composition>	
+</html>

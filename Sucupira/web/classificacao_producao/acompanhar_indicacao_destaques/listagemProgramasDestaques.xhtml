@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Destaques</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+						
+							<div class="titulo">
+								#{acompanhamentoIndicacaoDestaquesMBean.getTituloListagemProgramas()}
+								<h:commandLink action="#{acompanhamentoIndicacaoDestaquesMBean.atualizarValoresTipoRelatorio}" title="Fechar" style="float: right;">
+									<img src="../../images/close.png" style="width: 19px;" />
+								</h:commandLink>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Tipo de evento:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{acompanhamentoIndicacaoDestaquesMBean.getTipoEvento()}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Evento:"/></b>
+								</div>
+								<div class="form-grid-2" style="width: auto; ">
+									<h:outputText value="#{acompanhamentoIndicacaoDestaquesMBean.getNomeEvento()}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:link outcome="/classificacao_producao/evento_destaque/viewEventoIndicacaoDestaque.xhtml?popup=true" rel="_blank" 
+											onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" style="width: 20px;"/>
+											<f:param name="evento" value="#{acompanhamentoIndicacaoDestaquesMBean.eventoId}"/>
+									</h:link>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Área de avaliação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{acompanhamentoIndicacaoDestaquesMBean.getNomeArea()}"/>
+								</div>
+							</div>
+							
+							<br/><br/>
+							
+							<h:panelGroup layout="block" rendered="#{not empty acompanhamentoIndicacaoDestaquesMBean.programasDestaques}">
+								<div class="form-container">
+									<table class="listagem">
+										<thead>
+											<tr>
+												<th>Instituição de ensino superior</th>
+												<th>Programa</th>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="d" value="#{acompanhamentoIndicacaoDestaquesMBean.programasDestaques}">
+												<tr>
+                                                     <td>
+                                                     	<h:outputText value="#{d.nomeIes} (#{d.siglaIes})" />
+                                                     </td>
+                                                     <td>
+                                                         <h:outputText value="#{d.nomePPG} (#{d.codigoPPG})"/>
+                                                     </td>
+                                                 </tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+									
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<h:panelGroup rendered="#{acompanhamentoIndicacaoDestaquesMBean.programaIndicacao}">
+												<h:commandButton action="#{acompanhamentoIndicacaoDestaquesMBean.gerarXlsProgramasComDestaques()}" 
+																value="Gerar relatório" styleClass="btn" />
+											</h:panelGroup>
+											<h:panelGroup rendered="#{!acompanhamentoIndicacaoDestaquesMBean.programaIndicacao}">
+												<h:commandButton action="#{acompanhamentoIndicacaoDestaquesMBean.gerarXlsProgramasHabilitadosParaIndicarDestaques()}" 
+																value="Gerar relatório" styleClass="btn"/>
+											</h:panelGroup>
+										</div>
+									</div>
+									<sucupira:paginacao valueMBean="#{acompanhamentoIndicacaoDestaquesMBean}" reRender="form"/>
+								</div>
+							</h:panelGroup>
+				       </div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

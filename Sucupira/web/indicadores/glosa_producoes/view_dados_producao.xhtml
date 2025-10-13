@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition>
+		<div class="conteudo-painel">
+			<div class="titulo">
+				Produção Intelectual
+			</div>
+			
+			<div class="form-container" >
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputLabel for="ies" value="Instituição de Ensino:" /> </b>
+				</div>
+				<div class="form-grid-1" style="width: 70%;">
+					<h:outputText id="ies" value="#{producao.addProgramaIes.nomeSiglaIes}" />
+				</div>
+			</div>
+					
+			<div class="form-container" >
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputLabel for="programa" value="Programa:" /> </b>
+				</div>
+				<div class="form-grid-1" style="width: 70%;">
+					<h:outputText id="programa" value="#{producao.addPrograma.nomeCodigoPrograma}" />
+				</div>
+			</div>
+			
+			<br/>
+			<div class="titulo-demonstrativo">Dados Gerais</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Id Produção:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{producao.id}"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Ano da Publicação:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{producao.dataProducao}">
+						<f:convertDateTime pattern="yyyy"/>
+					</h:outputText>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Título:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{producao.nome}"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-4">
+				
+					<div class="titulo">
+						Autores
+					</div>
+					<i><h:outputText value="A produção não possui autores vigentes no período coletado" rendered="#{empty autoresProd}"/></i>
+				
+					<h:panelGroup layout="block" rendered="#{not empty autoresProd}">
+						<table class="listagem">
+							<thead>
+								<tr>
+									<th>Ordem</th>
+									<th>Nome</th>
+									<th>Categoria</th>
+								</tr>
+							</thead>
+							<ui:repeat value="#{autoresProd}" var="a">
+								<tr>
+									<td>
+										<h:outputText value="#{a.numeroOrdem}"/>
+									</td>
+									<td>
+										<h:outputText value="#{a.nome}"/>
+									</td>
+									<td>
+										<h:outputText value="#{a.categoria}"/>
+									</td>
+								</tr>
+							</ui:repeat>
+						</table>
+					</h:panelGroup>
+				</div>
+			</div>
+			
+			<br/>
+			<div class="titulo-demonstrativo">Detalhamento</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Tipo:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{producao.tipoProducao}"/>
+				</div>
+			</div>
+
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Subtipo:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{producao.subtipoProducao}"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-4">
+					<table class="listagem">
+						<caption><h:outputText value="#{producao.nomeFormulario}"/></caption>
+						<ui:repeat value="#{detalhes}" var="d">
+							<tr>
+								<td>
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 14%;">
+											<b><h:outputText value="#{d.itemFormulario}:"/></b>
+										</div>
+										<div class="form-grid-3">
+											<h:outputText value="#{d.valorItem}"/>
+										</div>
+									</div>
+								</td>
+							</tr>
+						</ui:repeat>
+					</table>
+				</div>
+			</div>
+			
+			<br/>
+			<div class="titulo-demonstrativo">Contexto</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Área de Concentração:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{producao.addContexto.nomeAreaConcentracao}" rendered="#{producao.addContexto.nomeAreaConcentracao != null}"/>
+					<h:outputText value="NÃO INFORMADO" rendered="#{producao.addContexto.nomeAreaConcentracao == null}"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Linha de Pesquisa:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{producao.addContexto.nomeLinhaPesquisa}" rendered="#{producao.addContexto.nomeLinhaPesquisa != null}"/>
+					<h:outputText value="NÃO INFORMADO" rendered="#{producao.addContexto.nomeLinhaPesquisa == null}"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Projeto de Pesquisa:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{producao.addContexto.nomeProjeto}" rendered="#{producao.addContexto.nomeProjeto != null}"/>
+					<h:outputText value="NÃO INFORMADO" rendered="#{producao.addContexto.nomeProjeto == null}"/>
+				</div>
+			</div>
+			
+			<br/>
+			<div class="titulo-demonstrativo">Vínculo</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 35%;">
+					<b><h:outputText value="A Produção é vinculada a Trabalho de Conclusão?"/></b>
+				</div>
+				<div class="form-grid-1">
+					<h:outputText value="SIM" rendered="#{producao.trabalhoVinculado}"/>
+					<h:outputText value="NÃO" rendered="#{!producao.trabalhoVinculado}"/>
+				</div>
+			</div>
+		</div>
+	</ui:composition>
+</html>

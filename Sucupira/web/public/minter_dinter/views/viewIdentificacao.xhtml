@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<div class="panel panel-primary">
+			<div class="panel-heading">
+				<h2 class="panel-title">Identificação do Projeto</h2>
+			</div>
+			
+			<table class="table table-striped table-bordered table-condensed">
+				<tr>
+					<td>
+						<h:outputLabel value="#{consultadorPropostaMinterDinterMBean.tituloConceito}"/>
+					</td>
+					<td>
+						<h:outputText value="#{consultadorPropostaMinterDinterMBean.conceitoCurso}"/>
+					</td>
+				</tr>
+				
+				<tr>
+					<td>
+						<h:outputLabel value="Data de Recomendação:"/>
+					</td>
+					<td>
+						<h:outputText value="#{consultadorPropostaMinterDinterMBean.dataRecomendacao}"/>
+					</td>
+				</tr>
+				
+				<tr>
+					<td>
+						<h:outputLabel value="Ano de Início:"/>
+					</td>
+					<td>
+						<h:outputText value="#{consultadorPropostaMinterDinterMBean.anoInicioPrograma}"/>
+					</td>
+				</tr>
+				
+				<tr>
+					<td>
+						<h:outputLabel value="Número Total de Vagas Previstas:"/>
+					</td>
+					<td>
+						<h:outputText value="#{consultadorPropostaMinterDinterMBean.objView.qtVagasPrevistas}"/>
+					</td>
+				</tr>
+				
+				<tr>
+					<td>
+						<h:outputLabel value="Número Total de Vagas Previstas Para Docentes da Própria Instituição receptora:"/>
+					</td>
+					<td>
+						<h:outputText value="#{consultadorPropostaMinterDinterMBean.objView.qtvagasDocentesPrevistas}"/>
+					</td>
+				</tr>
+				<h:panelGroup rendered="#{!consultadorPropostaMinterDinterMBean.objView.internacional}">
+					<tr>
+						<td>
+							<h:outputLabel value="O programa já submeteu Projeto(s) de Cooperação entre Instituições?"/>
+						</td>
+						<td>
+							<h:outputText value="SIM" rendered="#{consultadorPropostaMinterDinterMBean.objView.possuiPromotor}"/>
+							<h:outputText value="NÃO" rendered="#{!consultadorPropostaMinterDinterMBean.objView.possuiPromotor}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td>
+							<h:outputLabel value="A Instituição Receptora já foi atendida por Projeto(s) de Cooperação entre Instituições?"/>
+						</td>
+						<td>
+							<h:outputText value="SIM" rendered="#{consultadorPropostaMinterDinterMBean.objView.possuiReceptor}"/>
+							<h:outputText value="NÃO" rendered="#{!consultadorPropostaMinterDinterMBean.objView.possuiReceptor}"/>
+						</td>
+					</tr>
+				</h:panelGroup>
+				
+			</table>
+		</div>
+		<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.objView.possuiPromotor and !consultadorPropostaMinterDinterMBean.objView.internacional}">
+			<div class="panel panel-primary">
+				<div class="panel-heading">
+					<h2 class="panel-title">Projetos Submetidos</h2>
+				</div>
+				
+				<table class="table table-striped table-bordered table-condensed">
+					<thead>
+						<tr>
+							<td><h:outputLabel value="Número/Ano"/></td>
+							<td><h:outputLabel value="Instituição Receptora"/></td>
+							<td style="width: 1%;"></td>
+						</tr>
+					</thead>
+					<ui:repeat var="projeto" value="#{consultadorPropostaMinterDinterMBean.objView.projetosPromotor}">
+						<tr>
+							<td>
+								<h:outputText value="#{projeto.numeroAno}"/>
+							</td>
+							<td>
+								<h:outputText value="#{projeto.iesReceptora.nomeSigla}"/>
+							</td>
+							<td style="width: 1%;">
+								<div ui-popup="ui-popup" target="#modalProjeto">
+								  <h:commandLink >
+							 		<span class="icone glyphicon glyphicon-search" title="Visualizar" />
+								 	<a4j:ajax event="click" listener="#{identificacaoProjetoMinterDinterMBean.visualizarProjeto(projeto)}" 
+								 		render="projeto"/> 
+							 	  </h:commandLink>
+							 	</div>
+							</td>
+						</tr>
+					</ui:repeat>
+					<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.objView.programasPromotor != null and not empty consultadorPropostaMinterDinterMBean.objView.programasPromotor}">
+						<ui:repeat var="p" value="#{consultadorPropostaMinterDinterMBean.objView.programasPromotor}">
+							<tr>
+								<td>
+									<h:outputText value="#{p.codigoProposta}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.iesReceptora.nomeSigla}"/>
+								</td>
+								<td style="width: 1%;">
+									
+									<div ui-popup="ui-popup" target="#modalPrograma">
+									  <h:commandLink >
+								 		<span class="icone glyphicon glyphicon-search" title="Visualizar" />
+									 	<a4j:ajax event="click" listener="#{identificacaoProjetoMinterDinterMBean.visualizarPrograma(p)}" 
+									 		render="programa"/> 
+								 	  </h:commandLink>
+								 	</div>
+									
+								</td>
+							</tr>
+						</ui:repeat>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.objView.projetosAntigosPromotor != null and not empty consultadorPropostaMinterDinterMBean.objView.projetosAntigosPromotor}">
+						<ui:repeat var="projeto" value="#{consultadorPropostaMinterDinterMBean.objView.projetosAntigosPromotor}">
+							<tr>
+								<td>
+									<h:outputText value=" - "/>
+								</td>
+								<td>
+									<h:outputText value="#{projeto.iesReceptora.nomeSigla}"/>
+								</td>
+								<td style="width: 1%;">
+								
+									<div ui-popup="ui-popup" target="#modalProjetoAntigo">
+									  <h:commandLink >
+								 		<span class="icone glyphicon glyphicon-search" title="Visualizar" />
+									 	<a4j:ajax event="click" listener="#{identificacaoProjetoMinterDinterMBean.visualizarAntigos(projeto)}" 
+									 		render="projetoAntigo"/> 
+								 	  </h:commandLink>
+								 	</div>
+									
+								</td>
+							</tr>
+						</ui:repeat>
+					</h:panelGroup>
+				</table>
+			</div>
+		</h:panelGroup>
+		
+		<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.objView.possuiReceptor}">
+			<div class="panel panel-primary">
+				<div class="panel-heading">
+					<h2 class="panel-title">Projetos Implementados na Instituição Receptora</h2>
+				</div>
+				
+				<table class="table table-striped table-bordered table-condensed">
+					<thead>
+						<tr>
+							<td><h:outputLabel value="Número/Ano"/></td>
+							<td><h:outputLabel value="Programa Promotor"/></td>
+							<td style="width: 1%;"></td>
+						</tr>
+					</thead>
+					<ui:repeat var="projeto" value="#{consultadorPropostaMinterDinterMBean.objView.projetosReceptor}">
+						<tr>
+							<td>
+								<h:outputText value="#{projeto.numeroAno}"/>
+							</td>
+							<td>
+								<h:outputText value="#{projeto.programa.nome}"/>
+							</td>
+							<td style="width: 1%;">
+								<div ui-popup="ui-popup" target="#modalProjeto">
+								  <h:commandLink >
+							 		<span class="icone glyphicon glyphicon-search" title="Visualizar" />
+								 	<a4j:ajax event="click" listener="#{identificacaoProjetoMinterDinterMBean.visualizarProjeto(projeto)}" 
+								 		render="projeto"/> 
+							 	  </h:commandLink>
+							 	</div>
+							</td>
+						</tr>
+					</ui:repeat>
+					<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.objView.programasReceptor != null and not empty consultadorPropostaMinterDinterMBean.objView.programasReceptor}">
+						<ui:repeat var="p" value="#{consultadorPropostaMinterDinterMBean.objView.programasReceptor}">
+							<tr>
+								<td>
+									<h:outputText value="#{p.codigoProposta}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.programaIes.programa.nome}"/>
+								</td>
+								<td style="width: 1%;">
+									<div ui-popup="ui-popup" target="#modalPrograma">
+									  <h:commandLink >
+								 		<span class="icone glyphicon glyphicon-search" title="Visualizar" />
+									 	<a4j:ajax event="click" listener="#{identificacaoProjetoMinterDinterMBean.visualizarPrograma(p)}" 
+									 		render="programa"/> 
+								 	  </h:commandLink>
+								 	</div>
+								</td>
+							</tr>
+						</ui:repeat>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.objView.projetosAntigosReceptora != null and not empty consultadorPropostaMinterDinterMBean.objView.projetosAntigosReceptora}">
+						<ui:repeat var="projeto" value="#{consultadorPropostaMinterDinterMBean.objView.projetosAntigosReceptora}">
+							<tr>
+								<td>
+									<h:outputText value=" - "/>
+								</td>
+								<td>
+									<h:outputText value="#{projeto.programa.nome}"/>
+								</td>
+								<td style="width: 1%;">
+									<div ui-popup="ui-popup" target="#modalProjetoAntigo">
+									  <h:commandLink >
+								 		<span class="icone glyphicon glyphicon-search" title="Visualizar" />
+									 	<a4j:ajax event="click" listener="#{identificacaoProjetoMinterDinterMBean.visualizarAntigos(projeto)}" 
+									 		render="projetoAntigo"/> 
+								 	  </h:commandLink>
+								 	</div>
+								</td>
+							</tr>
+						</ui:repeat>
+					</h:panelGroup>
+				</table>
+			</div>
+		</h:panelGroup>
+	</ui:composition>
+	
+</html>

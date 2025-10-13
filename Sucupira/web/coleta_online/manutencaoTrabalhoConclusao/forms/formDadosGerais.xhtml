@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:trabalhoConclusao="http://java.sun.com/jsf/composite/trabalhoConclusao">
+
+	<ui:composition template="/coleta_online/manutencaoTrabalhoConclusao/forms/baseFormTrabalhoConclusao.xhtml">
+		
+		<ui:define name="navigationTabs">
+			<trabalhoConclusao:navigationTabs nrAbaAtual="1"/>
+		</ui:define>
+	
+		<ui:define name="formContent">
+			<div class="form-grid-4">
+				<br/>
+				<h:messages for="dataMatricula" errorClass="mensagem erro"/>
+				<h:messages for="dataDefesa" errorClass="mensagem erro"/>
+			</div>						
+			<div class="form-container">
+				<div class="form-grid-4 obrigatorio">
+					<h:outputLabel for="nome" value="Título"/>
+					<h:inputText id="nome" value="#{manutencaoTrabalhoConclusaoMBean.obj.producao.nome}" maxlength="500"/>
+				</div>
+			</div>
+			
+			<c:if test="#{manutencaoTrabalhoConclusaoMBean.modalidadeProfissional}">
+				<div class="form-container">
+					<div class="form-grid-2 obrigatorio" onclick="check('form:checkEvento')" >
+						<h:outputLabel for="tipo" value="Tipo de Trabalho de Conclusão:" />
+						<h:selectOneMenu id="tipo" label="Tipo de Trabalho de Conclusão:"
+							value="#{manutencaoTrabalhoConclusaoMBean.obj.producao.subtipo.id}">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+							<f:selectItems
+								value="#{manutencaoTrabalhoConclusaoMBean.allSubtipoProducao}" />
+						</h:selectOneMenu>
+					</div>
+				</div>
+			 </c:if>
+			
+			<h:panelGroup layout="block" id="autores">
+				<br/>
+				<div class="titulo">Autor</div>
+				
+				<div class="form-container">
+					<div class="form-grid-3 obrigatorio">
+						<h:outputLabel for="nomeAutor" value="Discente"/>
+						<sucupira:autocomplete value="#{manutencaoTrabalhoConclusaoMBean.discenteAutor.relacionamentoPessoa.subPapel.pessoa.nmPessoa}" 
+							valueId="#{manutencaoTrabalhoConclusaoMBean.discenteAutor.id}" id="nomeAutor"
+							completionItemsMethod="#{manutencaoTrabalhoConclusaoMBean.autocompleteDiscenteAutor}" 
+							listener="#{manutencaoTrabalhoConclusaoMBean.carregarDadosDiscenteAutor}" reRender=":form:autores" 
+							disabled="#{manutencaoTrabalhoConclusaoMBean.alterar}" />
+					</div>
+					<div class="form-grid-3" style="width: 8%;">
+						<br/>	
+						<span >
+							<h:graphicImage value="/images/ico-help.png" title="Só serão apresentados discentes com situação de matriculado e que possuem orientador vigente cadastrado."/>
+						</span>
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-3 obrigatorio" style="width:25%;">
+						<h:outputLabel for="abreviatura" value="Abreviatura"/>
+						<h:inputText id="abreviatura" value="#{manutencaoTrabalhoConclusaoMBean.abreviaturaAutor}" disabled="true"/>
+					</div>
+					<div class="form-grid-3" style="width: 8%;">
+						<br/>	
+						<span >
+							<h:graphicImage value="/images/ico-help.png" title="Campo a ser preenchido no módulo Discentes."/>
+						</span>
+					</div>
+					<div class="form-grid-3 obrigatorio" style="width:45%;">
+						<h:outputLabel for="dataDefesa" value="Data de defesa"/>
+						<rich:calendar converter="dateConverter"  enableManualInput="true"
+							maxlength="10" title="Data de defesa"  inputStyle="width:40%;"
+							value="#{manutencaoTrabalhoConclusaoMBean.obj.producao.dataProducao}"
+							popup="true" datePattern="dd/MM/yyyy" id="dataDefesa" 
+							oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-2 obrigatorio">
+						<h:outputLabel for="situacao" value="Nova Situação"/>
+						<h:selectOneMenu id="situcao" label="Situação" value="#{manutencaoTrabalhoConclusaoMBean.discenteAutor.situacaoAtual.discenteSituacao.id}" >
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+							<f:selectItems value="#{manutencaoTrabalhoConclusaoMBean.comboSituacao}"/>
+							<f:ajax execute="@this" event="change" render="panelMatricula"/>
+						</h:selectOneMenu>
+					</div>
+					<div class="form-grid-1" style="width: 1%">
+						<br/>					
+						<span>
+							<h:graphicImage value="/images/ico-help.png" 
+								title="Para os Programas que possuem Cursos de Mestrado e Doutorado, haverá a opção Mudança de Nível com Defesa.  Ao clicar nesta opção, o status do aluno será automaticamente alterado no Menu Discentes para o nível de Doutorado (matriculado) e será contabilizado como titulado no mestrado."/>
+						</span>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" id="panelMatricula">
+					<h:panelGroup styleClass="form-container"
+						rendered="#{manutencaoTrabalhoConclusaoMBean.discenteAutor.situacaoAtual.discenteSituacao.mudancaComDefesa}">
+						<div class="form-grid-2 obrigatorio">
+							<h:outputLabel value="Data da Matrícula no Doutorado"/>
+							<rich:calendar converter="dateConverter" id="dataMatricula" datePattern="dd/MM/yyyy" 
+								inputStyle="width: 20%;" enableManualInput="true" title="Data da matricula"
+								disabled="#{!manutencaoTrabalhoConclusaoMBean.permiteAlterarDataMatricula}"
+					        	value="#{manutencaoTrabalhoConclusaoMBean.discenteAutor.dataMatricula}"
+					        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+				        </div>
+					</h:panelGroup>
+				</h:panelGroup>
+			</h:panelGroup>
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<trabalhoConclusao:navigationButtons nrAbaAtual="1"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

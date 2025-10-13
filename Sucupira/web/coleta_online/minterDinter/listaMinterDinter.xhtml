@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Projetos de Cooperação entre Instituições</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+				        
+		<ui:define name="conteudo_portal">
+			
+			<h:form id="form">	
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+
+
+                        <div class="form-container obrigatorio">
+                            <div class="form-grid-1" style="width: 3%;">
+                                <br/>
+                            </div>
+                            <div class="form-grid-1">
+                                <h:outputLabel value="Ano do Projeto:"/>
+                                <h:inputText value="#{minterDinterTurmaForaSedeMBean.ano}" alt="9999"/>
+                            </div>
+                        </div>
+
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipo" value="#{minterDinterTurmaForaSedeMBean.checkTipo}"/>
+							</div>
+							<div class="form-grid-1">	
+								<h:outputLabel value="Tipo do Projeto:" onclick="check('form:checkTipo')"/>
+								<h:selectOneMenu id="tipo" value="#{minterDinterTurmaForaSedeMBean.tipo.id}"
+									onchange="check('form:checkTipo')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{minterDinterTurmaForaSedeMBean.tipos}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+				        
+				        <div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkIesReceptora" value="#{minterDinterTurmaForaSedeMBean.checkIesReceptora}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Instituição de Ensino Receptora:" onclick="check('form:checkIesReceptora')"/>
+								<sucupira:autocomplete id="iesReceptora" completionItemsMethod="#{autocompleteMBean.pessoaJuridica}"
+									value="#{minterDinterTurmaForaSedeMBean.iesReceptora.nmPessoa}" 
+									valueId="#{minterDinterTurmaForaSedeMBean.iesReceptora.id}" 
+			 						onclick="check('form:checkIesReceptora')"/>
+							</div>
+						</div>
+				        
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{minterDinterTurmaForaSedeMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período de Vigência:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverter"  id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{minterDinterTurmaForaSedeMBean.inicio}"
+						        	onchange="check('form:checkPeriodo')" 
+						        	enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+						   		
+						   		<rich:calendar converter="dateConverter"  id="final" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{minterDinterTurmaForaSedeMBean.fim}"
+						        	onchange="check('form:checkPeriodo')" 
+						        	enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{minterDinterTurmaForaSedeMBean.consultar}" style="width: 15%;"/>																			
+								<h:commandButton styleClass="btn" id="btnCancelar1" style="width: 15%;" value="Cancelar" 
+									action="#{minterDinterTurmaForaSedeMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" rendered="#{not empty minterDinterTurmaForaSedeMBean.programas}" id="panel_listagem">
+							<br />
+							<h:dataTable id="programasMinterDinter" styleClass="listagem" value="#{minterDinterTurmaForaSedeMBean.programas}" var="p"
+								columnClasses="coluna_terciaria,coluna_primaria,coluna_terciaria, coluna_terciaria,coluna_icone,coluna_icone" >
+							
+								<f:facet name="caption">
+									Resultados
+								</f:facet>
+							
+								<h:column>
+									<f:facet name="header">
+										Tipo
+									</f:facet>
+									<h:outputText value="#{p.tipoPrograma.descricao}" />
+								</h:column>
+							
+								<h:column>
+									<f:facet name="header">
+										Instituição Receptora
+									</f:facet>
+									<ui:repeat var="ies" value="#{p.instituicoes}">
+										<h:outputLabel value="#{ies.instituicao.nmPessoa}"/>
+									</ui:repeat>
+								</h:column>
+							
+								<h:column>
+									<f:facet name="header">
+										Início
+									</f:facet>
+									<h:outputText value="#{p.inicio}"><f:convertDateTime pattern="dd/MM/yyyy"/></h:outputText>
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										Término
+									</f:facet>
+									<h:outputText value="#{p.fim}"><f:convertDateTime pattern="dd/MM/yyyy"/></h:outputText>
+								</h:column>
+								
+								<h:column>
+									<h:link outcome="/coleta_online/minterDinter/viewMinterDinter" rel="_blank" 
+										onclick="window.open(this.href, this.target, 'width=1024,height=768,scrollbars=yes,resizable=yes'); return false">
+										<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										<f:param name="id_programa_minter_dinter" value="#{p.id}"/>
+										<f:param name="popup" value="true"/>
+										<f:param name="operacao" value="visualizacao"/>
+									</h:link>
+								</h:column>
+							
+								<h:column>
+									<h:commandLink action="/coleta_online/minterDinter/formMinterDinter" rendered="#{p.possivelEditar}">
+										<f:param name="id_programa_minter_dinter" value="#{p.id}"/>
+										<f:param name="operacao" value="alteracao"/>
+										<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+									</h:commandLink>
+
+                                    <h:commandLink rendered="#{!p.possivelEditar}" disabled="true">
+                                        <h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+                                    </h:commandLink>
+
+								</h:column>
+							</h:dataTable>
+							<sucupira:paginacao valueMBean="#{minterDinterTurmaForaSedeMBean}" reRender="panel_listagem" />
+						</h:panelGroup>
+					</div>
+				</div>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

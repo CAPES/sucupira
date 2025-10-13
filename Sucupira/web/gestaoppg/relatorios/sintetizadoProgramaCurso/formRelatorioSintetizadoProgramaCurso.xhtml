@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório Sintetizado de Programas e Cursos</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{relatorioSinterizadoProgramaCursoMBean.checkIes}"/>
+							</div>
+						
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkIes')">
+								<h:outputLabel value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete id="inst"
+									value="#{relatorioSinterizadoProgramaCursoMBean.instituicaoEnsino.nmPessoa}" 
+									valueId="#{relatorioSinterizadoProgramaCursoMBean.idIes}" 
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"/>
+							</div>
+						</div>
+						
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{relatorioSinterizadoProgramaCursoMBean.checkPrograma}"/>
+							</div>
+							
+							<div class="form-grid-3" style="width: 60%;" onclick="check('form:checkPrograma')">
+								<h:outputLabel for="nomeCodSiglaPrograma" value="Programa:"/>
+								<h:inputText value="#{relatorioSinterizadoProgramaCursoMBean.nmPrograma}" id="nomeCodSiglaPrograma" 
+									onclick="check('checkNomePrograma')" style="width:100%; max-width:100%;"/>						
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkSituacao" value="#{relatorioSinterizadoProgramaCursoMBean.checkSituacao}"/>
+							</div>
+							<div class="form-grid-3" style="width:61%;">
+								<h:outputLabel value="Situação:" onclick="check('form:checkSituacao')"/>
+								
+								<h:selectOneMenu id="situacao" value="#{relatorioSinterizadoProgramaCursoMBean.idSituacao}" onchange="check('form:checkSituacao')" style="width:93%">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.situacaoPrograma}"/>										
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkModalidade" value="#{relatorioSinterizadoProgramaCursoMBean.checkModalidade}"/>
+							</div>
+							<div class="form-grid-3" style="width:61%;">
+								<h:outputLabel value="Modalidade:" onclick="check('form:checkModalidade')"/>
+								
+								<h:selectOneMenu id="modalidade" value="#{relatorioSinterizadoProgramaCursoMBean.idModalidade}" onchange="check('form:checkModalidade')" style="width:93%">
+									<f:selectItems value="#{comboBoxMBean.modalidadesPrograma}"/>										
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkNivel" value="#{relatorioSinterizadoProgramaCursoMBean.checkNivel}"/>
+							</div>
+							<div class="form-grid-3" style="width:61%;">
+								<h:outputLabel value="Nível:" onclick="check('form:checkNivel')"/>
+								
+								<h:selectOneMenu id="nivel" value="#{relatorioSinterizadoProgramaCursoMBean.idNivel}" onchange="check('form:checkNivel')" style="width:93%">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{grauAcademicoMBean.grausPosGraduacao}"/>										
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkStatusJuridico" value="#{relatorioSinterizadoProgramaCursoMBean.checkStatusJuridico}"/>
+							</div>
+							<div class="form-grid-3" style="width:61%;">
+								<h:outputLabel value="Status Jurídico:" onclick="check('form:checkStatusJuridico')"/>
+								
+								<h:selectOneMenu id="statusJuridico" value="#{relatorioSinterizadoProgramaCursoMBean.statusJuridico}" onchange="check('form:checkStatusJuridico');" style="width:93%">
+									<f:selectItems value="#{relatorioSinterizadoProgramaCursoMBean.comboStatusJuridico}"/>										
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkRegiao" value="#{relatorioSinterizadoProgramaCursoMBean.checkRegiao}"/>
+							</div>
+							<div class="form-grid-3" style="width:61%;">
+								<h:outputLabel value="Região:" onclick="check('form:checkRegiao')"/>
+								
+								<h:selectOneMenu id="regiao" value="#{relatorioSinterizadoProgramaCursoMBean.idRegiao}" onchange="check('form:checkRegiao'); submit();" style="width:93%">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{relatorioSinterizadoProgramaCursoMBean.comboRegiao}"/>										
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkUf" value="#{relatorioSinterizadoProgramaCursoMBean.checkUf}"/>
+							</div>
+							<div class="form-grid-3" style="width:61%;">
+								<h:outputLabel value="UF:" onclick="check('form:checkUf')"/>
+								
+								<h:selectOneMenu id="uf" value="#{relatorioSinterizadoProgramaCursoMBean.idUf}" onchange="check('form:checkUf')" style="width:93%">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{relatorioSinterizadoProgramaCursoMBean.comboUf}"/>										
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkConhecimento" value="#{relatorioSinterizadoProgramaCursoMBean.checkConhecimento}"/>
+							</div>
+							<div class="form-grid-3" style="width:61%;">
+								<h:outputLabel value="Área de Conhecimento:" onclick="check('form:checkConhecimento')"/>
+								
+								<h:selectOneMenu id="conhecimento" value="#{relatorioSinterizadoProgramaCursoMBean.idConhecimento}" onchange="check('form:checkConhecimento')"  style="width:93%">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{relatorioSinterizadoProgramaCursoMBean.comboAreaConhecimento}"/>										
+								</h:selectOneMenu>
+							</div>
+						</div>
+							
+						<h:panelGroup rendered="#{!infoUsuario.acesso.coordenadorArea}" id="panel_areas_selecionadas">	
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkAvaliacao" value="#{relatorioSinterizadoProgramaCursoMBean.checkAvaliacao}"/>
+							</div>
+							<div class="form-grid-3" style="width:61%;">
+								<h:outputLabel value="Área de Avaliação:" onclick="check('form:checkAvaliacao')"/>
+								
+								<h:selectOneMenu id="area" value="#{relatorioSinterizadoProgramaCursoMBean.idAreaAvaliacao}" onchange="check('form:checkAvaliacao')" style="width:93%">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.areasAvaliacao}"/>										
+								</h:selectOneMenu>
+								
+								<h:commandLink 	action="#{relatorioSinterizadoProgramaCursoMBean.adicionarArea}" alt="Adicionar Área de Avaliação"  
+												style="width: 3%; padding-left:2%" id="add_area" title="Adicionar Área de Avaliação">
+													
+									<h:graphicImage url="/images/adicionar.png"/>
+								</h:commandLink>
+							</div>
+						</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{infoUsuario.acesso.coordenadorArea}">
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkAreaAvaliacao2" disabled="#{relatorioSinterizadoProgramaCursoMBean.disabledTipo}"
+									value="#{relatorioSinterizadoProgramaCursoMBean.checkAvaliacao}"/>
+								</div>
+								<div class="form-grid-3" style="width:61%;">
+									<h:outputLabel value="Área de Avaliação:" onclick="check('form:checkAreaAvaliacao2')"/>
+									<h:selectOneMenu id="area2" value="#{relatorioSinterizadoProgramaCursoMBean.areaAvaliacao.id}" 
+									disabled="#{relatorioSinterizadoProgramaCursoMBean.disabledTipo}" onclick="check('form:checkAreaAvaliacao2')">
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems value="#{comboBoxMBean.areasAvaliacao}"/>										
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						
+						<h:panelGroup layout="block"  id="areasAvaliacao" style="padding-left:6%; padding-right:33%;"
+							 rendered="#{not empty relatorioSinterizadoProgramaCursoMBean.areasAvaliacaoSelecionadas}">
+							
+							<br/>
+							<table class="listagem">
+								<c:forEach items="#{relatorioSinterizadoProgramaCursoMBean.areasAvaliacaoSelecionadas}" var="area">
+									<tr>
+										<td>
+											<h:outputText value="#{area.nome}" />
+										</td>
+										<td style="width:1%;">
+											<h:commandLink action="#{relatorioSinterizadoProgramaCursoMBean.removerArea(area.id)}" onclick="return removerInformacao();">
+												<h:graphicImage title="Remover Área de Avaliação" value="/images/remover.png"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</c:forEach>
+							</table>
+							<br/>
+						</h:panelGroup>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{relatorioSinterizadoProgramaCursoMBean.checkConceito}" id="checkConceito"/>
+							</div>
+							
+							<div class="form-grid-1" style="width: 90%;">									
+								<h:outputLabel for="conceitoCurso" value="Nota do Curso:"/>
+								<h:selectOneMenu value="#{relatorioSinterizadoProgramaCursoMBean.conceitoCurso}" id="conceitoCurso" onchange="check('form:checkConceito')" style="width: 15%">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.conceitosCurso}" />
+								</h:selectOneMenu>										
+								
+								<h:commandLink 	action="#{relatorioSinterizadoProgramaCursoMBean.adicionarConceito}" alt="Adicionar Conceito" title="Adicionar Conceito" 
+														style="width: 3%; padding-left:2%" id="add_conceito">
+															
+									<h:graphicImage url="/images/adicionar.png"/>
+								</h:commandLink>
+							</div>		
+						</div>
+						
+						<h:panelGroup id="conceitosSelecionados" rendered="#{not empty relatorioSinterizadoProgramaCursoMBean.conceitosSelecionados}" layout="block" style="width: 18%; padding-left:6%; padding-right:33%;">
+							<br/>
+							<table class="listagem">
+								<c:forEach items="#{relatorioSinterizadoProgramaCursoMBean.conceitosSelecionados}" var="con">
+									<tr>
+										<td>
+											<h:outputText value="#{con}" />
+										</td>
+										<td style="width:1%;">
+											<h:commandLink action="#{relatorioSinterizadoProgramaCursoMBean.removerConceito(con)}" onclick="return removerInformacao();">
+												<h:graphicImage title="Remover Nota do Curso" value="/images/remover.png"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</c:forEach>
+							</table>	
+						</h:panelGroup>
+
+						<br></br>
+						
+						<div align="center">
+							<b><h:outputLabel value="Listagem de cursos. Programas com mais de um curso (M/D) aparecem em duas linhas. 
+							Programas em rede aparecem apenas na instituição de ensino principal." /></b>
+						</div>
+						
+						<h:panelGroup styleClass="form-container">
+							<div class="form-grid-4">
+								<h:outputLabel value="Exportar relatório para:"/>
+							</div>
+							<div class="form-container">
+								<h:panelGroup >
+									<h:selectOneRadio value="#{relatorioSinterizadoProgramaCursoMBean.formatoRel}" styleClass="radioright">
+										<f:selectItem itemValue="xlsx" itemLabel="XLSX"/>
+										<f:selectItem itemValue="xls" itemLabel="XLS"/>
+									</h:selectOneRadio>
+								</h:panelGroup>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="btnGetarRelatorio" styleClass="btn" style="width: 15%;" value="Gerar Relatório" 
+									action="#{relatorioSinterizadoProgramaCursoMBean.gerarRelatorio}" onclick="this.form.target='_blank'">
+								</h:commandButton>
+								&nbsp;
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{relatorioSinterizadoProgramaCursoMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

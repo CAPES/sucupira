@@ -1,0 +1,696 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+
+  <ui:define name="pos_barra_topo">
+    <div class="container-fluid" id="cabecalho">
+      <div class="row">
+        <div class="col-sm-8 col-md-8 col-lg-9">
+          <h1 class="logo logo-img">
+            <a>Plataforma Sucupira</a>
+          </h1>
+        </div>
+      </div>
+    </div>
+  </ui:define>
+
+  <ui:define name="conteudo-relatorio">
+    <h:form id="form">
+	    #{programaPublicoMBean.visualizar()}
+	    <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Dados Básicos do Programa</h1>
+            <div class="conteudo">
+              <fieldset>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Nome:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText id="nomeProg" value="#{programaPublicoMBean.obj.nome}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Coordenador(a):</label>
+                  </div>
+                  <div class="col-md-10">
+					<h:outputText id="nomeCoordenador" value="#{programaPublicoMBean.obj.coordenadorPrograma.pessoa.nmPessoa}" />
+					<h:outputText value="-" rendered="#{empty programaPublicoMBean.obj.coordenadorPrograma.pessoa.nmPessoa}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Nome do Programa em Inglês:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText id="nomeProgIngles" value="#{programaPublicoMBean.obj.nomeIngles}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Código:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText id="codProg" value="#{programaPublicoMBean.obj.codigo}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Área Básica:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText id="codNomeAreaProg" value="#{programaPublicoMBean.obj.areaConhecimento.codigoNome}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Área de Avaliação:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText id="areaAvProg" value="#{programaPublicoMBean.obj.areaConhecimento.areaAvaliacao.nome}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Situação:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText id="situacaoPrograma" value="#{programaPublicoMBean.obj.situacaoPrograma.tipoSituacao.denominacao}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Modalidade de Ensino:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText id="modalidadeEnsino" value="#{programaPublicoMBean.obj.modalidadeEnsino.nome}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Observações:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText value="#{programaPublicoMBean.obj.observacoes}" rendered="#{not empty programaPublicoMBean.obj.observacoes}"/>
+                    <h:outputText value="-" rendered="#{empty programaPublicoMBean.obj.observacoes}"/>
+                  </div>
+                </div>
+                <h:panelGroup rendered="#{empty programaPublicoMBean.obj.historicoTipoRegimeLetivo}">
+                  <em><h:outputLabel value="Não existem tipos de regime letivo cadastrados." /></em>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{not empty programaPublicoMBean.obj.historicoTipoRegimeLetivo}">
+                  <div class="col-xs-12 table-responsive">
+                    <div class="resultados">
+                      <table class="table table-striped table-bordered">
+                        <h1>Tipos de Regime Letivo</h1>
+                        <thead>
+                          <tr>
+                            <th>Nome</th>
+                            <th>Ano de Início</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <ui:repeat var="pt" value="#{programaPublicoMBean.obj.historicoTipoRegimeLetivo.toArray()}">
+                            <tr>
+                              <td><h:outputText value="#{pt.tipoRegimeLetivo.denominacao}" /></td>
+                              <td><h:outputText value="#{pt.anoInicio}" /></td>
+                            </tr>
+                          </ui:repeat>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty programaPublicoMBean.obj.areasConcentracaoPrograma}">
+                  <em><h:outputLabel value="Não há áreas de concentração cadastradas para esse programa" /></em>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{not empty programaPublicoMBean.obj.areasConcentracaoPrograma}">
+                  <div class="col-xs-12 table-responsive">
+                    <div class="resultados">
+                      <table class="table table-striped table-bordered">
+                        <thead>
+                          <tr>
+                            <th>Áreas de Concentração do Programa</th>
+                            <th style="width: 20%; text-align: center;">Data de Início</th>
+                            <th style="width: 20%; text-align: center;">Data de Fim</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <ui:repeat value="#{programaPublicoMBean.obj.areasConcentracaoPrograma}" var="area">
+                            <tr>
+                              <td><h:outputText value="#{area.nome}" /></td>
+                              <td style="text-align: center;">
+                                <h:outputText value="#{area.dataInclusao}">
+                                  <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                              </td>
+                              <td style="text-align: center;">
+                                <h:outputText value="#{area.dataExclusao}" rendered="#{not empty area.dataExclusao}">
+                                  <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                                <h:outputText value=" - " rendered="#{empty area.dataExclusao}"/>
+                              </td>
+                            </tr>
+                          </ui:repeat>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </h:panelGroup>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      	</div>
+
+	      <div class="row">
+	        <div class="col-xs-12">
+	          <div class="conteudo-container">
+	            <h1>Instituições de Ensino Superior Envolvidas</h1>
+	            <div class="conteudo">
+	              <fieldset>
+	                <ui:repeat value="#{programaPublicoMBean.obj.programasInstituicaoEnsino}" var="pIes" varStatus="i">
+	                  <h5>
+	                    <h:outputText id="iesNome" value="#{pIes.instituicaoEnsino.nmPessoa}" />
+	                    &#160;
+	                    <h:outputText value="(Coordenadora)" rendered="#{pIes.principal}" />
+	                  </h5>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">CEP:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="cep" value="#{pIes.cep}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Logradouro:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="logradouro" value="#{pIes.logradouro}" />
+	                      <h:outputText id="logradourVazio" value="-" rendered="#{empty pIes.logradouro}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Número:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="numEndereco" value="#{pIes.numero}" />
+	                      <h:outputText id="numVazio" value="-" rendered="#{empty pIes.numero}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Complemento:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="complemento" value="#{pIes.complemento}" />
+	                      <h:outputText id="complementoVazio" value="-" rendered="#{empty pIes.complemento}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Bairro:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="bairro" value="#{pIes.bairro}" />
+	                      <h:outputText id="bairroVazio" value="-" rendered="#{empty pIes.bairro}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Município:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="cidade" value="#{pIes.municipio.descricao}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">FAX:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="ddd" value="(#{pIes.fax.ddd}) " rendered="#{not empty pIes.fax.numeroFormatado}" />
+	                      <h:outputText id="fax" value="#{pIes.fax.numeroFormatado}" />
+	                      <h:outputText id="faxVazio" value="-" rendered="#{empty pIes.fax.numeroFormatado}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Telefone(s):</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:panelGroup rendered="#{not empty pIes.programaInstituicaoEnsinoTelefone}">
+	                        <h:dataTable value="#{pIes.programaInstituicaoEnsinoTelefone}" var="t" style="width: 100%;">
+	                          <h:column>
+	                            <h:outputText value="#{t.dddNumero}" />
+	                            <b> Ramal: </b>
+	                            <h:outputText value="#{t.ramal}" />
+	                          </h:column>
+	                        </h:dataTable>
+	                      </h:panelGroup>
+	                      <h:outputText id="telVazio" value="-" rendered="#{empty pIes.programaInstituicaoEnsinoTelefone}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">E-mail Institucional do Programa:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText value="#{pIes.correioEletronico.dsCorreioEletronico}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">URL:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputLink value="#{pIes.url}" target="_blank">
+	                        <h:outputText id="url" value="#{pIes.url}" />
+	                        <h:outputText id="urlVazio" value="-" rendered="#{empty pIes.url}" />
+	                      </h:outputLink>
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Início:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                        <h:outputText id="dataInclusao" value="#{pIes.periodoAtual.dataInclusao}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Fim:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                        <h:outputText id="dataExclusao" value="#{pIes.periodoAtual.dataExclusao}" />
+	                        <h:outputText id="dataExclusaoVazio" value="-" rendered="#{empty pIes.periodoAtual.dataExclusao}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Coordenadas:</label>
+	                    </div>
+	                    <div class="col-md-8">
+	                      <h:outputText styleClass="${i.index}lat" value="#{pIes.nrLatitude}" /> &#160;
+	                      <h:outputText styleClass="${i.index}lng" value="#{pIes.nrLongitude}" /> &#160;
+	                      <h:panelGroup rendered="#{pIes.nrLatitude!=null and pIes.nrLongitude != null}">
+	                        <button id="${i.index}abreMapa" class="btn btn-default btn-sm" title="Abrir mapa">
+	                          <span class="glyphicon glyphicon-map-marker"></span>
+	                        </button>
+	                      </h:panelGroup>
+	                    </div>
+	                  </div>
+	                  <script type="text/javascript">
+					    $(function(){
+						  $("#${i.index}abreMapa").click(function(){
+						   var coordenadas = {
+						     lat:parseFloat($(".${i.index}lat").html()),
+							 lng:parseFloat($(".${i.index}lng").html()),
+							 busca: ''
+						   };
+						   abrirMapa(coordenadas,contexto, true, function(coord){
+							 $(".${i.index}lat").val(parseFloat(coord.lat).toFixed(5));
+							 $(".${i.index}lng").val(parseFloat(coord.lng).toFixed(5));
+						   });
+						   return false; 
+						  });
+					    });
+				      </script>
+	                </ui:repeat>
+	              </fieldset>
+	            </div>
+	          </div>
+	        </div>
+	      </div>
+
+	      <div class="row">
+	        <div class="col-xs-12">
+	          <div class="conteudo-container">
+	            <h1>Cursos</h1>
+	            <div class="conteudo">
+	              <fieldset>
+	                <ui:repeat value="#{programaPublicoMBean.obj.cursos}" var="curso">
+	                  <h5>
+	                    <h:outputText id="cursoNome" value="#{curso.nome}" />
+	                  </h5>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Nível:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="grauCurso" value="#{curso.grauAcademico.denominacao}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Código do Curso:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="codCurso" value="#{curso.codigoSNPG}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Nota do Curso:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText value="#{curso.csConceito}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Data da Recomendação:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText value="#{curso.dataPublicacaoRecurso}" rendered="#{not empty curso.dataPublicacaoRecurso}">
+	                        <f:convertDateTime pattern="dd/MM/yyyy"/>
+	                      </h:outputText>
+	                      <h:outputText value="#{curso.dataRecomendacao}" rendered="#{empty curso.dataPublicacaoRecurso and not empty curso.dataRecomendacao}"> 
+	                      	<f:convertDateTime pattern="dd/MM/yyyy"/>
+	                      </h:outputText>
+	                      <h:outputText value="-" rendered="#{empty curso.dataPublicacaoRecurso and empty curso.dataRecomendacao}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Créditos em Disciplinas para Titulação:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="credDisciplina" value="#{curso.creditosDisciplinas}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Créditos em Trabalhos de Conclusão para Titulação:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="credTrabConclusao" value="#{curso.creditosTrabConclusao}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Outros Créditos para Titulação:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="credTituOutros" value="#{curso.creditosOutros}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Equivalência Hora-Aula/Crédito:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="equivCredChCurso" value="#{curso.equivalenciaCreditoCargaHoraria}" />
+	                    </div>
+	                  </div>
+	              	  <c:set var="dataPrevistaCurso" value="#{programaPublicoMBean.getDataPrevista()}"/>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                    	<label class="control-label">
+	                    		<h:outputText value="Data de Início:" rendered="#{dataPrevistaCurso == null}"/>
+	                    		<h:outputText value="Data de Início Prevista:" rendered="#{dataPrevistaCurso != null}"/>
+	                    	</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                    
+	                        <h:outputText value="#{curso.inicioFuncionamento}" rendered="#{curso.inicioFuncionamento != null}"> 
+	                          <f:convertDateTime pattern="dd/MM/yyyy" />
+	                        </h:outputText>
+	                        
+	                        <h:outputText value="#{dataPrevistaCurso}" rendered="#{curso.inicioFuncionamento == null and dataPrevistaCurso != null}">
+	                          <f:convertDateTime pattern="dd/MM/yyyy" />
+	                        </h:outputText>
+	                        
+	                        <h:outputText value="-" rendered="#{curso.inicioFuncionamento == null and dataPrevistaCurso == null}" />
+	                        
+	                        <h:panelGroup rendered="#{dataPrevistaCurso != null}">
+								<h:graphicImage id="img-info-data-prevista" value="/images/ico-help.png" styleClass="img-info-data-prevista" style="width: 18px; margin-left: 4px;" title="Esta informação refere-se a data homologada no pedido de registro de início de funcionamento"/>
+								<script>  
+									$(function () {
+										configurarTooltip('img-info-data-prevista', 'Esta informação refere-se a data homologada no pedido de registro de início de funcionamento'); 
+									});
+								</script>
+	                        </h:panelGroup>
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Situação:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="sitCurso" value="#{curso.situacaoCurso.tipoSituacao.denominacao}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Observações:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText value="#{curso.observacoes}" rendered="#{not empty curso.observacoes}"/>
+	                      <h:outputText value="-" rendered="#{empty curso.observacoes}"/>
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Último CTC:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText id="ultimoCTC" value="#{programaPublicoMBean.buscaUltimoCTC(curso)}" />
+	                    </div>
+	                  </div>
+	                  <div class="row">
+	                    <div class="col-md-2">
+	                      <label class="control-label">Conselho Superior - nº Processo SEI:</label>
+	                    </div>
+	                    <div class="col-md-10">
+	                      <h:outputText value="#{curso.numeroProcessoSei}" rendered="#{not empty curso.numeroProcessoSei}" />
+	                      <h:outputText value="-" rendered="#{empty curso.numeroProcessoSei}" />
+	                    </div>
+	                  </div>
+	                  <div class="col-xs-12 table-responsive">
+	                    <div class="resultados">
+	                      <h1>Áreas de Concentração do Curso</h1>
+	                      <h:panelGroup rendered="#{empty curso.areaConcentracaoProgramaCurso}">
+	                        <em>Não há áreas de concentração cadastradas para esse curso</em>
+	                      </h:panelGroup>
+	                      <h:panelGroup rendered="#{not empty curso.areaConcentracaoProgramaCurso}">
+	                        <table class="table table-striped table-bordered">
+	                          <tbody>
+	                            <ui:repeat value="#{curso.areaConcentracaoProgramaCurso}" var="area">
+	                              <tr>
+	                                <td><h:outputText value="#{area.areaConcentracaoPrograma.nome}" /></td>
+	                              </tr>
+	                            </ui:repeat>
+	                          </tbody>
+	                        </table>
+	                      </h:panelGroup>
+	                    </div>
+	                  </div>
+	                  
+	                  <h:panelGroup rendered="#{not empty curso.portarias}">
+	                    <div class="row">
+	                      <div class="col-xs-12">
+	                        <div class="conteudo-container">
+	                          <h1>Ato(s) Normativos</h1>
+	                          <div class="conteudo">
+	                            <fieldset>
+	                              <div class="col-xs-12 table-responsive">
+	                                <div class="resultados">
+	                                  <table class="table table-striped table-bordered">
+	                                    <ui:repeat var="portaria" value="#{curso.portarias}">
+	                                      <tr>
+	                                        <td>
+	                                          <div class="row">
+	                                            <div class="col-md-2">
+	                                              <b><h:outputText value="Assunto Normativo:" /></b>
+	                                            </div>
+	                                            <div class="col-md-4">
+	                                              <h:outputText value="#{portaria.assuntoNormativo.nome}" />
+	                                            </div>
+	                                            <div class="col-md-2">
+	                                              <b><h:outputText value="Tipo de Ato Normativo:" /></b>
+	                                            </div>
+	                                            <div class="col-md-4">
+	                                              <h:outputText value="#{portaria.tipoAssuntoNormativo.nome}" />
+	                                            </div>
+	                                          </div>
+	                                          <div class="row">
+	                                            <div class="col-md-2">
+	                                              <b><h:outputText value="Número:" /></b>
+	                                            </div>
+	                                            <div class="col-md-4">
+	                                              <h:outputText value="#{portaria.nrPortaria}" />
+	                                            </div>
+	                                            <div class="col-md-2">
+	                                              <b><h:outputText value="Data da Publicação:" /></b>
+	                                            </div>
+	                                            <div class="col-md-4">
+	                                              <h:outputText value="#{portaria.dataPubicacao}">
+	                                                <f:convertDateTime pattern="dd/MM/yyyy" />
+	                                              </h:outputText>
+	                                            </div>
+	                                          </div> 
+	                                          <div class="row">
+	                                            <div class="col-md-2">
+	                                              <b><h:outputText value="Endereço Eletrônico:"/></b>
+	                                            </div>
+	                                            <div class="col-md-4">
+	                                              <h:outputLink value="#{portaria.urlPortaria}" target="_blank">
+	                                                <h:outputText value="#{portaria.urlPortaria}" />
+	                                                <h:outputText value="" rendered="#{empty portaria.urlPortaria}" />
+	                                              </h:outputLink>
+	                                            </div>
+	                                          </div>
+	                                          <div class="row">
+	                                            <div class="col-md-2">
+	                                              <b><h:outputText value="Descrição:" /></b>
+	                                            </div>
+	                                            <div class="col-md-10">
+	                                              <h:outputText value="#{portaria.descricao}" rendered="#{portaria.descricao != null}" />
+	                                              <h:outputText value="-" rendered="#{portaria.descricao == null}" />
+	                                            </div>
+	                                          </div>
+	                                        </td>
+	                                      </tr>
+	                                    </ui:repeat>
+	                                  </table>
+	                                </div>
+	                              </div>
+	                            </fieldset>
+	                          </div>
+	                        </div>
+	                      </div>
+	                    </div>
+	                  </h:panelGroup>
+	                  
+	                </ui:repeat>
+	                <br/>
+	              </fieldset>
+	            </div>
+	          </div>
+	        </div>
+	      </div>
+
+	      <div class="row">
+	        <div class="col-xs-12">
+	          <div class="conteudo-container">
+	            <h1>Projetos de Cooperação entre Instituições</h1>
+			    <h:panelGroup rendered="#{empty programaPublicoMBean.progsMinterDinter}">
+					<i>Não há projetos de Cooperação entre Instituições associados ao programa.</i>
+				</h:panelGroup>
+	
+	            <h:panelGroup rendered="#{not empty programaPublicoMBean.progsMinterDinter}">
+	
+	                <div class="col-xs-12 table-responsive">
+	                    <div class="resultados">
+	                        <table
+	                                class="table table-striped table-bordered">
+	                            <caption />
+	                            <thead>
+	                            <tr>
+	                                <th>Tipo</th>
+	                                <th>Programa</th>
+	                                <th>Instituição Promotora</th>
+	                                <th>Instituição(ões) Receptora</th>
+	                                <th>Período de Vigência</th>
+	                                <th></th>
+	                            </tr>
+	                            </thead>
+	                            <tbody>
+	                            <ui:repeat value="#{programaPublicoMBean.progsMinterDinter}"    var="p">
+	                                <tr>
+	                                    <td><h:outputText value="#{p.tipoPrograma.descricao}"/></td>
+	                                    <td><h:outputText value="#{p.programa.nome}"/></td>
+	                                    <td><h:outputText value="#{p.iesMantenedora.nomeSigla}"/></td>
+	                                    <td>
+	                                        <h:outputText value="#{p.descricaoIesReceptora}" escape="false"/>
+	                                    </td>
+	                                    <td>
+	                                        <h:outputText value="#{p.inicio}">
+	                                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+	                                        </h:outputText> <h:outputText value=" a " rendered="#{p.inicio != null and p.fim != null}"/>
+	                                        <h:outputText value="#{p.fim}">
+	                                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+	                                        </h:outputText>
+	                                    </td>
+	                                    <td><h:link
+	                                            outcome="/public/consultas/coleta/minterDinter/viewMinterDinter?popup=true&amp;idPrograma=#{p.id}"
+	                                            rel="_blank"
+	                                            onclick="window.open(this.href, this.target, 'width=1024,height=550,scrollbars=yes,resizable=yes'); return false">
+	                                        <span class="icone glyphicon glyphicon-search"></span>
+	                                    </h:link>
+	                                    </td>
+	                                </tr>
+	                            </ui:repeat>
+	                            </tbody>
+	                        </table>
+	
+	                    </div>
+	                </div>
+	
+	            </h:panelGroup>
+	            
+	
+	
+	          </div>
+	        </div>
+	      </div>
+      
+      	  <br />
+	      <h:panelGroup rendered="#{dadosMigracaoProgramaHelper.isProgramaMigracao(programaPublicoMBean.obj)}">
+			<div class="row">
+				<div class="col-xs-12">
+	          		<div class="conteudo-container">
+	          			<h1>Migração de Programa</h1>
+	          		 	<div class="resultados">
+	                    	<table class="table table-striped table-bordered">
+	                            <caption />
+	                            <thead>
+		                            <tr>
+		                                <th>Instituição de Origem</th>
+		                                <th>Programa de Origem</th>
+		                                <th>Instituição de Destino</th>
+		                                <th>Programa de Destino</th>
+		                                <th>Tipo de Migração</th>
+		                                <th>Data de Referência</th>
+		                            </tr>
+	                            </thead>
+	                            <tbody>
+		                            <ui:repeat value="#{dadosMigracaoProgramaHelper.getMigracaoByPrograma(programaPublicoMBean.obj)}" var="migracao">
+		                                <tr>
+		                                    <td><h:outputText value="#{migracao.iesOrigem.nomeSigla}"/></td>
+		                                    <td><h:outputText value="#{migracao.programaOrigem.descricao}"/></td>
+		                                    <td><h:outputText value="#{migracao.iesDestino.nomeSigla}"/></td>
+		                                    <td><h:outputText value="#{migracao.programaDestino.descricao}" escape="false"/></td>
+		                                    <td><h:outputText value="#{migracao.tipo.titulo}" escape="false"/></td>
+		                                    <td>
+		                                        <h:outputText value="#{migracao.dataReferencia}">
+		                                            <f:convertDateTime pattern="dd/MM/yyyy"/>
+		                                        </h:outputText>
+		                                    </td>
+		                                </tr>
+		                            </ui:repeat>
+	                            </tbody>
+	                        </table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</h:panelGroup>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

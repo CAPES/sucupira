@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+  <ui:composition template="/layout/public/base_publica_geral.xhtml">
+  
+    <ui:define name="menu_navegacao">
+	  <sucupira:migalhaPublico>
+	  	<li>Conheça a Avaliação</li>
+	  	<li><b>Áreas de Avaliação/Conhecimento</b></li>
+	  </sucupira:migalhaPublico>
+	</ui:define>
+	
+	<ui:define name="conteudo_publico">
+  	  <div class="container">
+		<div class="alert alert-info" role="alert">
+		      Para detalhamento da organização e subdivisões da tabela de Área de Conhecimento, acesse o link 
+		      <a target="_blank" href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/instrumentos/documentos-de-apoio-1/tabela-de-areas-de-conhecimento-avaliacao">https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/instrumentos/documentos-de-apoio-1/tabela-de-areas-de-conhecimento-avaliacao.</a>
+		</div>
+        <div class="row">
+      	  <div class="col-xs-12">
+            <div class="conteudo-container">
+    		  <h1>Áreas de Conhecimento</h1>
+    		  <div class="conteudo">
+    		    <fieldset>
+				  <h:form id="form">
+					<div class="row">
+					  <div class="col-xs-12">
+					    <div class="form-group">
+						  <rich:tree id="tree" nodeType="#{node.tipo}" var="node"
+							  value="#{arvoreAreaConhecimento.raiz}" switchType="client"
+							  selectionType="ajax"
+							  toggleListener="#{arvoreAreaConhecimento.expandir}"
+							  rowKeyVar="i">
+		
+						    <rich:treeNode type="grande-area"
+								iconExpanded="/images/arvore/grande-area.png"
+								iconCollapsed="/images/arvore/grande-area.png"
+								id="index_#{i.index}">
+				              #{node}
+				            </rich:treeNode>
+		
+						    <rich:treeNode type="area" iconExpanded="/images/arvore/area.png"
+							  	iconCollapsed="/images/arvore/area.png">
+				              #{node}
+				            </rich:treeNode>
+		
+						    <rich:treeNode type="sub-area"
+							 	iconExpanded="/images/arvore/sub-area.png"
+								iconCollapsed="/images/arvore/sub-area.png">
+				              #{node}
+				            </rich:treeNode>
+		
+						    <rich:treeNode type="especialidade" expanded="#{true}"
+								iconExpanded="/images/arvore/especialidade.png">
+				              #{node}
+				            </rich:treeNode>
+						  </rich:tree>
+					  	</div>
+				   	  </div>
+					</div>
+				  </h:form>
+    			</fieldset>
+    		  </div>
+    		</div>
+    	  </div>
+    	</div>
+      </div>
+	</ui:define>
+  </ui:composition>
+</html>

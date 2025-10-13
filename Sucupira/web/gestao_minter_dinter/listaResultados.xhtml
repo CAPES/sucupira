@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Projetos de Cooperação entre Instituições</li>
+				<li>Resultados</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<div class="grid_16 painel azul">
+			<h:form id="form">	
+				<div class="area-legendas">
+					<span>
+		        		<h:outputText value="Legenda:"/>
+		        	</span>
+					<span>
+						<h:graphicImage value="/images/lupa.png"/>: Visualizar Proposta
+						<h:graphicImage value="/images/relatorio.png"/>: Gerar Relatório da Ficha
+						<h:graphicImage value="/images/selecionar.png"/>: Solicitar Reconsideração
+					</span>
+				</div>
+			
+				<h:panelGroup layout="block" rendered="#{not publicarResultadoMBean.possuiDisponivel}">
+					<table class="listagem">
+						<caption>Resultados da Avaliação</caption>
+						<tr>
+						   <td><i>Não existem projetos com resultado publicado.</i></td>
+						</tr>  
+					</table>
+				</h:panelGroup>
+			
+				<h:panelGroup layout="block" id="areas" rendered="#{publicarResultadoMBean.possuiDisponivel}">
+				
+					<table class="listagem">
+						
+						<caption>Resultados da Avaliação</caption>
+						
+						<thead class="header">
+							<tr>
+								<th class="header">Proposta</th>
+								<th class="header">Programa</th>
+								<th class="header">Área de Avaliação</th>
+								<th class="header">IES Promotora</th>
+								<th class="header">IES Receptora</th>
+								<th class="header">Tipo</th>
+								<th/>
+							</tr>
+						</thead>
+						<a4j:repeat id="fichas" var="f" value="#{publicarResultadoMBean.fichasAvaliacao}">
+						
+							<h:panelGroup rendered="#{f.preenchimentoFicha.selecionado}">
+								<tr>
+									<td>
+										<h:outputText value="#{f.proposta.numeroAno}" />
+									</td>
+									
+									<td>
+										<h:outputText value="#{f.nomePrograma}"/>
+									</td>
+									
+									<td>
+										<h:outputText value="#{f.areaAvaliacao}"/>
+									</td>
+								
+									<td>
+										<h:outputText value="#{f.proposta.iesPromotora.nomeSigla}"/>
+									</td>
+									
+									<td>
+										<h:outputText value="#{f.proposta.iesReceptora.nomeSigla}"/>
+									</td>
+									
+									<td>
+										<h:outputText value="#{f.proposta.tipo.denominacao}"/>
+									</td>
+									
+									<td style="width: 1%;">
+										<h:commandLink action="#{publicarResultadoMBean.visualizar(f, true)}">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:commandLink>
+									</td>
+									<td style="width: 1%;">
+										<h:commandLink action="#{preenchimentoFichaAvaliacaoMBean.gerarRelatorio(f, false)}" target="_blank">
+											<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+										</h:commandLink>
+									</td>
+									
+									<td style="width: 1%;">
+										<h:panelGroup rendered="#{publicarResultadoMBean.permiteReconsideracao(f)}">
+											<h:commandLink action="#{reconsideracaoMBean.selecionar(f)}" >
+												<h:graphicImage value="/images/selecionar.png" alt="Solicitar Reconsideração" title="Solicitar Reconsideração"/>
+											</h:commandLink>
+										</h:panelGroup>
+							
+										<h:panelGroup rendered="#{not publicarResultadoMBean.permiteReconsideracao(f)}">
+											<h:commandLink disabled="true">
+												<h:graphicImage value="/images/selecionar_off.png" alt="Solicitar Reconsideração" title="Solicitar Reconsideração"/>
+											</h:commandLink>
+										</h:panelGroup>
+									</td>
+									
+								</tr>
+							</h:panelGroup>
+						</a4j:repeat>
+					</table>
+				
+				</h:panelGroup>
+			
+			<br />
+			
+				<h:panelGroup layout="block" rendered="#{empty publicarResultadoMBean.fichasReconsideracao}">
+					<table class="listagem">
+						<caption>Resultados da Reconsideração da Avaliação</caption>
+						<tr>
+						   <td><i>Não existem projetos reconsideradas com resultado publicado.</i></td>
+						</tr>  
+					</table>
+				</h:panelGroup>
+						
+				<h:panelGroup layout="block" rendered="#{not empty publicarResultadoMBean.fichasReconsideracao}">
+					
+					<table class="listagem publico">
+						<caption>Resultados da Reconsideração da Avaliação</caption>	
+						<thead class="header">
+							<tr>
+								<th class="header">Proposta</th>
+								<th class="header">Programa</th>
+								<th class="header">Área de Avaliação</th>
+								<th class="header">IES Promotora</th>
+								<th class="header">IES Receptora</th>
+								<th class="header">Tipo</th>
+								<th/>
+							</tr>
+						</thead>
+						<a4j:repeat var="f" value="#{publicarResultadoMBean.fichasReconsideracao}">
+							
+							<tr>
+								<td>
+									<h:outputText value="#{f.proposta.numeroAno}" />
+								</td>
+								
+								<td>
+									<h:outputText value="#{f.nomePrograma}"/>
+								</td>
+								
+								<td>
+									<h:outputText value="#{f.areaAvaliacao}"/>
+								</td>
+							
+								<td>
+									<h:outputText value="#{f.proposta.iesPromotora.nomeSigla}"/>
+								</td>
+								
+								<td>
+									<h:outputText value="#{f.proposta.iesReceptora.nomeSigla}"/>
+								</td>
+								
+								<td>
+									<h:outputText value="#{f.proposta.tipo.denominacao}"/>
+								</td>
+								
+								<td style="width: 1%;">
+									<h:commandLink action="#{consultadorReconsideracaoMBean.visualizar(f, false)}">
+										<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+									</h:commandLink>
+								</td>
+								
+								<td style="width: 1%;">
+									<h:commandLink action="#{consultadorReconsideracaoMBean.gerarRelatorio(f, false)}" target="_blank">
+										<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+									</h:commandLink>
+								</td>
+							</tr>
+						</a4j:repeat>
+					</table>
+					
+				</h:panelGroup>
+			
+			</h:form>
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

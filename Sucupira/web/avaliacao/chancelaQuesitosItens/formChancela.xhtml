@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Chancela dos Pesos</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_14 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Chancela dos Pesos
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Ficha de Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{chancelaQuesitosMBean.obj.ficha.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Etapa de Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{chancelaQuesitosMBean.obj.ficha.etapa.nmEtapaAvaliacao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Área de Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{chancelaQuesitosMBean.obj.area.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Modalidade:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{chancelaQuesitosMBean.obj.ficha.modalidade.nome}"/>
+							</div>
+						</div>
+						
+						<table width="100%">
+							<ui:repeat value="#{chancelaQuesitosMBean.quesitosArea}" var="q">
+								<tr>
+									<td colspan="2">
+										<div class="titulo-demonstrativo">
+											<h:outputText value="#{q.quesito.nome}"/>
+										</div>
+									</td>
+								</tr>
+								
+								<tr>
+									<td>
+										<div class="form-container">
+											<div class="form-grid-1" style="width: 4%;">
+												<b><h:outputText value="Peso:"/></b>
+											</div>
+											<div class="form-grid-1">
+												<h:outputText value="#{q.peso}" rendered="#{q.quesito.ponderavel}"/>
+												<h:outputText style="font-style: italic;" value="Não ponderável" rendered="#{!q.quesito.ponderavel}"/>
+											</div>
+										</div>
+									</td>
+								</tr>
+								
+								<tr>
+									<td colspan="2">
+										<div class="form-container">
+											<div class="form-grid-4">
+												<div class="titulo_cinza" style="width:100%">
+													<h:outputText value="ITENS"/>
+												</div>
+												
+												<h:panelGroup layout="block" rendered="#{not empty q.itens}">
+													<table class="listagem">
+														<thead>
+															<tr>
+																<td><b>Denominação</b></td>
+																<td><b>Peso</b></td>
+															</tr>
+														</thead>
+														<ui:repeat value="#{q.itens}" var="i">
+															<tr>
+																<td>
+																	<h:outputText value="#{i.itemQuesito.nome}"/>
+																</td>
+																
+																<td style="width: 10%;">
+																	<h:outputText style="width:50%" value="#{i.peso}" rendered="#{i.itemQuesito.ponderavel}"/>
+																	<h:outputText style="width:50%; font-style: italic;" value="Não ponderável" rendered="#{!i.itemQuesito.ponderavel}"/>
+																</td>
+															</tr>
+														</ui:repeat>
+													</table>
+												</h:panelGroup>
+												
+												<h:panelGroup layout="block" rendered="#{empty q.itens}">
+													<center><h:outputText value="Não existem itens associados ao quesito."/></center>
+												</h:panelGroup>
+											</div>
+										</div>
+										
+										<br/>
+									</td>
+								</tr>
+							</ui:repeat>
+						</table>
+								
+						<sucupira:confirmacaoCPFSenha/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="voltar" style="width: 15%;" 
+									value="&lt;&lt; Voltar" action="#{chancelaQuesitosMBean.voltar}"/>
+							
+								<h:commandButton id="btnChancelar" styleClass="btn" style="width: 15%;" 
+									value="Chancelar" action="#{chancelaQuesitosMBean.chancelar}"/>
+									
+								<h:commandButton id="btnRecusar" styleClass="btn" style="width: 15%;" 
+									value="Recusar" action="#{chancelaQuesitosMBean.recusar}"/>	
+									
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" 
+									value="Cancelar" action="#{chancelaQuesitosMBean.cancelar}"
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

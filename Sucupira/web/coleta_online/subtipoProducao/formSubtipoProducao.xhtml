@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Subtipo de Produção</li>
+				<li>#{subtipoProducaoMBean.descricaoOperacao}</li>
+			</sucupira:linkModulo>
+			
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{subtipoProducaoMBean.consultar}">
+							<h:graphicImage value="/images/listagem.png" />
+							Listar Subtipos de Produção
+						</h:commandLink>	
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados Básicos
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel for="nome" value="Subtipo de Produção"/>
+								<h:inputText id="nome" value="#{subtipoProducaoMBean.obj.nome}" maxlength="255"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio" style="width: 25%;">
+								<h:outputLabel value="Tipo de Produção"/>
+								<h:selectOneMenu id="tipo" value="#{subtipoProducaoMBean.obj.tipo.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{subtipoProducaoMBean.tiposProducao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width:25%;">
+								<h:outputLabel value="Tipo de Veículo"/>
+								<h:selectOneMenu id="tipoProducaoQualis"  value="#{subtipoProducaoMBean.obj.tipoProducaoQualis.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{subtipoProducaoMBean.tiposProducaoQualis}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2">
+								<h:outputLabel for="campolattes" value="Valor Referente do Lattes"/>
+								<h:inputText id="campolattes" value="#{subtipoProducaoMBean.obj.campoLattes}" maxlength="255"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<h:outputLabel for="descricao" value="Descrição"/>
+								<h:inputTextarea id="descricao" rows="5" maxlength="4000"  
+									value="#{subtipoProducaoMBean.obj.descricao}"
+									onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');" 
+									onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');"
+									onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdDescricao">${empty subtipoProducaoMBean.obj.descricao.length() ? '0' : subtipoProducaoMBean.obj.descricao.length()}</span>/4000
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;"
+									value="#{subtipoProducaoMBean.descricaoOperacao}" action="#{subtipoProducaoMBean.cadastrar}"/>
+									
+								<h:commandButton styleClass="btn" id="btnCancelarAlterar" value="Cancelar" action="#{subtipoProducaoMBean.cancelarAlterar()}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{subtipoProducaoMBean.alterar}"/>	
+									
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{subtipoProducaoMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{!subtipoProducaoMBean.alterar}"/>	
+									
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+			<script type="text/javascript">
+
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:descricao")), function(i, val) {
+						 contarCaracteres(val, 'qtdDescricao');
+					 });
+				});
+			</script>	
+		</ui:define>
+	</ui:composition>
+</html>

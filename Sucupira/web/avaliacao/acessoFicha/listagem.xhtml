@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Acesso a Ficha de Avaliação</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkNome" value="#{tokenAcessoFichaMBean.checkNome}"/>
+							</div>		
+							<div class="form-grid-3">									
+								<h:outputLabel for="nomeOrCpf" value="Nome de Usuário ou CPF:" onclick="check('form:checkNome')"/>										
+								<h:inputText id="nomeOrCpf" value="#{tokenAcessoFichaMBean.nomeOrCpf}" onclick="check('form:checkNome')"/>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkAtivo" value="#{tokenAcessoFichaMBean.checkAtivo}"/>
+							</div>		
+							<div class="form-grid-1">									
+								<h:outputLabel for="ativo" value="Ativos:" onclick="check('form:checkAtivo')"/>										
+								<h:selectOneMenu value="#{tokenAcessoFichaMBean.ativos}" id="ativo" onclick="check('form:checkAtivo')">
+									<f:selectItems value="#{comboBoxMBean.simNao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkUtilizado" value="#{tokenAcessoFichaMBean.checkUtilizado}"/>
+							</div>		
+							<div class="form-grid-1">									
+								<h:outputLabel for="utilizado" value="Utilizados:" onclick="check('form:checkUtilizado')"/>										
+								<h:selectOneMenu value="#{tokenAcessoFichaMBean.utilizados}" id="utilizados" onclick="check('form:checkUtilizados')">
+									<f:selectItems value="#{comboBoxMBean.simNao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{tokenAcessoFichaMBean.consulta}" style="width: 15%;"/>
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{tokenAcessoFichaMBean.cancela}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+						<br />
+								
+						<h:panelGroup id="listagem" >
+							<h:panelGroup rendered="#{not empty tokenAcessoFichaMBean.tokens}">
+								<h:dataTable styleClass="listagem" value="#{tokenAcessoFichaMBean.tokens}" var="token">
+									<f:facet name="caption">
+										Acessos a Ficha de Avaliação
+									</f:facet>
+									
+									<h:column>
+										<f:facet name="header">
+											Usuário
+										</f:facet>
+										<h:outputText value="#{token.pessoa.descricaoNomeDocumento}" />
+									</h:column>
+									
+									<h:column>
+										<f:facet name="header">
+											Data de Criação
+										</f:facet>
+										<h:outputText value="#{token.dataCriacao}" >
+											<f:convertDateTime pattern="dd/MM/yyyy hh:mm" />
+										</h:outputText>
+									</h:column>
+									
+									<h:column>
+										<f:facet name="header">
+											Utilizado?
+										</f:facet>
+										<h:outputText value="SIM" rendered="#{token.utilizado}" />
+										<h:outputText value="NÃO" rendered="#{!token.utilizado}" />
+									</h:column>
+									
+									<h:column>
+										<h:commandLink action="#{tokenAcessoFichaMBean.desativa(token)}" rendered="#{token.ativo}" onclick="if(!desativarInformacao()) return false">
+											<h:graphicImage  url="/images/ico-ativo.png" alt="Ativo" title="Inativar"/>
+										</h:commandLink>
+										
+										<h:graphicImage url="/images/ico-inativo.png" alt="Inativo" title="Inativo" rendered="#{!token.ativo}"/>
+									</h:column>
+								</h:dataTable>
+								
+								<sucupira:paginacaoListagem valueMBean="#{tokenAcessoFichaMBean.listagem}" reRender="listagem" 
+									metodoCarregamentoDados="#{tokenAcessoFichaMBean.carregaDados}" />
+							</h:panelGroup>
+						</h:panelGroup>
+						
+					</div>
+				</div>
+			</h:form>
+			
+		</ui:define>
+	</ui:composition>
+</html>

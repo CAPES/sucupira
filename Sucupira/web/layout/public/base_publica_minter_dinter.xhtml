@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+	
+<ui:composition template="/layout/public/base_publica_interna.xhtml">
+
+	<ui:define name="topo">
+		<style>
+			.collapsed {
+			    display: none; /* hide it for small displays */
+			}
+			@media (min-width: 992px) {
+			    .collapsed {
+			        display: block;
+			        margin-left: -25%; /* same width as sidebar */
+			    }
+			    
+			}
+		
+			#row-main {
+			    overflow-x: hidden; /* necessary to hide collapsed sidebar */
+			}
+			
+			#content {
+			    -webkit-transition: width 0.3s ease;
+			    -moz-transition: width 0.3s ease;
+			    -o-transition: width 0.3s ease;
+			    transition: width 0.3s ease;
+			}
+			#sidebar {
+			    -webkit-transition: margin 0.3s ease;
+			    -moz-transition: margin 0.3s ease;
+			    -o-transition: margin 0.3s ease;
+			    transition: margin 0.3s ease;
+			    border-right: 1px solid #ddd;
+			}
+			#icone {
+				width: 1%;
+			}
+		</style>
+	</ui:define>
+
+	<ui:define name="menu_navegacao">
+		<sucupira:migalhaPublico>
+			<li><h:commandLink action="#{projetoMinterDinterPublicoMBean.meusProjetos}" value="Meus Projetos de Cooperação entre Instituições"/></li>
+			<li><h:outputText value="Projeto #{projetoMinterDinterPublicoMBean.obj.numeroAno}"/></li>
+			<ui:insert name="pagina_atual" />
+		</sucupira:migalhaPublico>
+	</ui:define>
+	
+	<ui:define name="conteudo">
+		<h:form id="form" enctype="multipart/form-data">
+			<div class="row" id="row-main">
+				<div class="col-md-3" id="sidebar">
+					<label>Nº/Ano: <h:outputText value="#{projetoMinterDinterPublicoMBean.obj.numeroAno}"/></label>
+					<ul class="nav nav-pills nav-stacked">
+						
+						<c:forEach items="#{manutencaoCadastroProjetoMinterDinterMBean.abas}" var="aba" varStatus="i">
+							<li class="${manutencaoCadastroProjetoMinterDinterMBean.isAbaAtiva(aba.ordem)  ? 'active' : ''}">
+								<h:commandLink value="#{aba.descricao}" disabled="#{aba.mbean.disabled}" 
+									action="#{manutencaoCadastroProjetoMinterDinterMBean.mudarAba(aba.ordem)}" />
+							</li>
+						</c:forEach>
+						
+					</ul>
+				</div>
+				<div id="icone" class="col-md-1">
+					<a href="#" class="toggle-sidebar">
+						<span id="seletor" class="glyphicon glyphicon-chevron-left"></span>
+					</a>
+				</div>
+				<div class="col-md-8" id="content">
+					<ui:insert name="conteudo_projeto">
+						
+					</ui:insert>
+				</div>
+				
+			</div>
+			
+		</h:form>
+		
+		<script type="text/javascript">
+			$(document).ready(function () {
+				$(".toggle-sidebar").click(function () {
+					$("#sidebar").toggleClass("collapsed");
+					$("#seletor").toggleClass("glyphicon-chevron-right glyphicon-chevron-left");
+					$("#content").toggleClass("col-md-11 col-md-8");
+					
+					return false;
+				});
+			});
+		</script>
+	</ui:define>
+		
+</ui:composition>
+
+</html>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Indicadores Docentes</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form id="form">
+
+			<sucupira:filtrosConsultaPropostas
+				consultar="#{relatorioDocentePropostaMBean.consultarPropostas}" />
+
+			<h:panelGroup class="block" id="listaProposta">
+				<h:panelGroup layout="block"
+					rendered="#{not empty consultadorPropostaMBean.mapaPropostas}">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span> <h:graphicImage value="/images/lupa.png" />:
+									Visualizar
+								</span> <span> <h:graphicImage value="/images/xls.gif" />:
+									Relatório XLS
+								</span>
+							</div>
+
+							<div class="form-container">
+								<table class="listagem tablesorter">
+									<caption>Propostas</caption>
+								</table>
+								<div class="form-container">
+									<div class="form-grid-4" align="center">
+										<b><h:outputText
+												value="Total de propostas: #{consultadorPropostaMBean.qteTotalPropostas}" /></b>
+									</div>
+								</div>
+								<table class="listagem tablesorter">
+
+									<thead>
+										<tr>
+											<th class="noSorter">Número/Ano</th>
+											<th>Programa</th>
+											<th>IES</th>
+											<th>Coordenador</th>
+											<th>Área de Avaliação</th>
+											<th>Modalidade</th>
+											<th>Situação</th>
+											<th class="noSorter"></th>
+										</tr>
+									</thead>
+
+									<c:forEach items="#{consultadorPropostaMBean.listaInstituicao}"
+										var="ies">
+										<c:set var="propostas"
+											value="#{consultadorPropostaMBean.mapaPropostas[ies]}" />
+										<ui:repeat var="p" value="#{propostas}">
+											<tr>
+												<td><h:outputText value="#{p.numeroAno}" /></td>
+												<td><h:outputText value="#{p.descricaoPrograma}" /></td>
+												<td><h:outputText value="#{ies.sgInstituicaoEnsino}" />
+												</td>
+												<td><h:outputText value="#{p.pessoa.nmPessoa}" /></td>
+												<td><h:outputText value="#{p.areaAvaliacao.nome}" /></td>
+												<td><h:outputText value="#{p.modalidade.nome}" /></td>
+												<td><h:outputText value="#{p.situacao.tipo.nome}" /></td>
+
+												<td class="noSorter"><h:commandLink
+														action="#{consultadorPropostaMBean.visualizar(p)}">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar"
+															title="Visualizar" />
+													</h:commandLink></td>
+
+												<td class="noSorter"><a4j:commandLink
+														render="relatorio"
+														oncomplete="openModalTiposRelatorioXLS();"
+														action="#{relatorioDocentePropostaMBean.propostaSelecionada(p)}">
+														<h:graphicImage value="/images/xls.gif"
+															alt="Relatório XLS" title="Relatório XLS" />
+													</a4j:commandLink></td>
+											</tr>
+										</ui:repeat>
+									</c:forEach>
+
+								</table>
+								<sucupira:paginacao valueMBean="#{consultadorPropostaMBean}"
+									reRender="form" />
+
+							</div>
+						</div>
+					</div>
+
+				</h:panelGroup>
+			</h:panelGroup>
+		</h:form>
+		
+		<div id = "modalTiposRelatorio" title="Tipos de Relatórios de Indicadores">
+				<h:form prependId="false" >
+					<h:panelGroup id="relatorio">
+						<div class="form-container">
+							<div class="form-grid-4">
+								<b><h:outputLabel value="Tipo de Relatório:" /></b>
+							</div>
+						</div>	
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<h:selectBooleanCheckbox styleClass="checkmark" style="width: 5%;height: 16px;" onclick="check(this);"/>
+								<b><h:outputLabel value="Selecionar todos" /></b>
+								
+								<h:selectManyCheckbox layout="pageDirection" id="comboTiposRelatorios" styleClass="grid" value="#{relatorioDocentePropostaMBean.relatoriosSelecionados}">
+									<f:selectItems value="#{relatorioDocentePropostaMBean.tiposRelatorio}" style="display:block;" />
+								</h:selectManyCheckbox>
+
+								<div class="form-grid-4" style="align: center; text-align: center;">
+									<h:commandLink value="Confirmar" styleClass="btn"
+										style="width:15%;" target="_blank" id="botaoConfirmar"
+										action="#{relatorioDocentePropostaMBean.gerarRelatorio()}" 
+										oncomplete="closeModal();"/>
+									<h:outputText value=" " />
+									<h:commandLink id="btnCancelar" value="Cancelar" styleClass="btn"
+										oncomplete="closeModal();" style="width:15%;" />
+								</div>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:form>
+			</div>
+			
+			<style>
+				.grid td {
+				    display: block;
+				    float: left;
+				    white-space: nowrap;
+				    width: 6%;
+				    box-sizing: border-box;
+				}
+				
+				.grid td:nth-child(2n+3) {
+				    clear: left;
+				}
+				
+				.checkmark {
+				  display: block;
+				  float: left;
+				  white-space: nowrap;
+				  width: 6%;
+				  box-sizing: border-box;
+				  size: 20.8, 16;
+				}
+			</style>
+
+			<script type="text/javascript">
+				$("#modalTiposRelatorio").dialog({
+					width: 400,
+					height: 310,
+					resizable: false,
+			    	modal: true,
+			        autoOpen: false,
+			        position: "center"
+			    });
+				
+				function closeModal(){
+					$("#modalTiposRelatorio").dialog("close");
+					var body = document.body,
+				    html = document.documentElement;
+
+					var height = Math.max( body.scrollHeight, body.offsetHeight, 
+					                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+					$(".ui-widget-overlay").css("height",height);
+					
+				};
+				
+				function openModalTiposRelatorioXLS(){
+					$("#modalTiposRelatorio").dialog("open");
+					var body = document.body,
+				    html = document.documentElement;
+
+					var height = Math.max( body.scrollHeight, body.offsetHeight, 
+					                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+					$(".ui-widget-overlay").css("height",height);
+					
+				};
+
+				function check(o) {
+					  var boxes = document.getElementsByName('comboTiposRelatorios');
+					  for (var x = 0; x &lt; boxes.length; x++) {
+					    var obj = boxes[x];
+					    if (obj.type == "checkbox") {
+					      if (obj.name != "check")
+					        obj.checked = o.checked;
+					    }
+					  }
+				};
+		</script>
+	</ui:define>
+</ui:composition>
+
+</html>

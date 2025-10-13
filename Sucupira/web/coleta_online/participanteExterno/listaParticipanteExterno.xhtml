@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="/layout/base_coleta.xhtml">	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Participante Externo</li>
+				<li>Listar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<h:form id="formConsulta" >
+				<div class="grid_16 painel azul">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnCadastro" action="#{participanteExternoMBean.preCadastrar}" >
+							<h:graphicImage value="/images/adicionar.png" />
+							Cadastrar Participante Externo
+						</h:commandLink>
+					</div>
+				</div>
+				<br/>
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">							
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-1 obrigatorio" style="width: 5%;" >
+								<h:outputLabel value="Ano:" />
+								<h:inputText id="ano" maxlength="4" label="Ano" value="#{participanteExternoMBean.ano}"
+									onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;" >
+								<br/>
+								<h:selectBooleanCheckbox id="filtroParticipante" value="#{participanteExternoMBean.filtroParticipante}" />								
+							</div>
+							<div class="form-grid-3" style="width: 60%;" >
+								<h:outputLabel for="participante" value="Participante Externo: "/>
+								<h:inputText id="participante" value="#{participanteExternoMBean.nomeParticipante}" maxlength="255"
+								 onclick="getElementById('formConsulta:filtroParticipante').checked=true;" style="width:90.5%;" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="filtroBolsaProdutividade" value="#{participanteExternoMBean.filtroBolsaProdutividade}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Bolsa de Produtividade e Pesquisa:" for="bolsaProdutividade" onclick="check('form:filtroBolsaProdutividade')"/>
+								<h:selectOneMenu id="bolsaProdutividade" onchange="check('form:filtroBolsaProdutividade')"
+									value="#{participanteExternoMBean.bolsaProdutividade}" >
+									
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue=""/>
+									<f:selectItems value="#{comboBoxMBean.categoriaSicaBolsa}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<h:outputLabel value="Tipo de Participação:"/>
+							</div>
+							
+							<div class="form-container">
+								<ul style="list-style: none">
+									<c:forEach items="#{participanteExternoMBean.tiposParticiSelecConsulta}" var="tipoSelecao" >
+											<li>
+												<div class="form-grid-1" style="width: 3%;">	
+													<h:selectBooleanCheckbox value="#{tipoSelecao.marcado}" />
+												</div>	
+												<div class="form-grid-1" style="width: 9%;">										
+													<h:outputLabel value="#{tipoSelecao.nome}" />
+												</div>
+											</li>
+									</c:forEach>
+								</ul>
+							</div>
+						</div> 
+						
+						<div class="form-container" style="text-align: center;">
+							<div class="form-grid-4" align="center">
+								<h:commandButton id="consultar" action="#{participanteExternoMBean.realizarConsulta}"
+						 			value="Consultar" style="width: 15%;" styleClass="btn" />
+								&nbsp;
+								<h:commandButton id="cancelar" value="Cancelar" action="#{participanteExternoMBean.cancelar}" 
+									onclick="return cancelarOperacao();" styleClass="btn" style="width: 15%;" />
+						 	</div>
+						</div>
+					</div>
+				</div>
+		        <script type="text/javascript" language="javascript">
+					function moveWindow (){window.location.hash="details";}
+				</script>
+				
+				<br/>
+				<c:if test="#{not empty participanteExternoMBean.participantesPrograma}">
+					<div class="grid_16 painel azul">
+						<div class="area-legendas">
+							<span>
+		        				<h:outputText value="Legenda:"/>
+		        			</span>
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar
+							</span>
+							<migracaoPrograma:badgeProgramaMigracao programa="#{participanteExternoMBean.programaAtual}" />
+							<span>
+								<h:graphicImage value="/images/vincular.png" /> : Vincular
+							</span>
+							<span>
+								<h:graphicImage value="/images/desvincular.png" /> : Desvincular
+							</span>
+							<span>
+								<h:graphicImage value="/images/alterar.png"/>: Alterar
+							</span>
+							<span>
+								<h:graphicImage value="/images/gerenciar_referencias.png" />: Gerenciar Referências
+							</span>
+							<span>
+								<h:graphicImage value="/images/remover.png"/>: Remover
+							</span>
+							<br/>
+						</div>
+					</div>
+					<br/>
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="titulo">
+							Participantes Externos
+							</div>
+							<table class="listagem tablesorter" >
+								<thead>
+									<tr>
+										<th>Participante Externo</th>
+										<th>Tipo de Participação</th>
+										<th></th>
+										<th></th>
+										<th></th>
+									</tr>
+								</thead>
+								<tbody>
+									
+									<ui:repeat var="item" value="#{participanteExternoMBean.participantesPrograma}" >
+										<tr>
+											<td>
+												<h:outputText value="#{item.pessoa.nmPessoa}" /> 
+												<migracaoPrograma:badgeEntidadeMigracao entidade="#{item}" programa="#{participanteExternoMBean.programaAtual}" />
+											</td>
+											<td>
+												<h:outputText value="#{item.descricaoTipoParticipacao}" escape="false"/>
+											</td>
+											
+											<td style="width:1%;">
+												<h:link title="Visualizar" outcome="/coleta_online/participanteExterno/viewParticipanteExterno?popup=true&amp;id_participante=#{item.id}" rel="_blank" 
+													onclick="window.open(this.href, this.target, 'width=1024,height=750,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage value="/images/lupa.png"/>
+												</h:link>
+											</td>
+											
+										 	<td style="width:1%;">
+												<h:commandLink action="#{participanteExternoMBean.preDesvincular}" tittle="Desvincular" 
+													rendered="#{item.isVinculado(participanteExternoMBean.ano) and not  participanteExternoMBean.isDesabilitarAlteracaoDadosOutrasIes(item)  }">
+													<h:graphicImage value="/images/desvincular.png" alt="Desvincular" title="Desvincular"/>													
+													<f:param name="id_participante" value="#{item.id}" />
+												</h:commandLink>
+												
+												<h:graphicImage value="/images/desvincular_off.png" alt="Desvincular" title="Desvincular" rendered="#{item.isVinculado(participanteExternoMBean.ano) and participanteExternoMBean.isDesabilitarAlteracaoDadosOutrasIes(item)  }"/>											
+												
+												
+												<h:commandLink action="#{participanteExternoMBean.vincular}" tittle="Vincular" onclick="return vincularParticipante();" 
+													rendered="#{!item.isVinculado(participanteExternoMBean.ano) and not  participanteExternoMBean.isDesabilitarAlteracaoDadosOutrasIes(item)}">
+													<h:graphicImage value="/images/vincular.png" alt="Vincular" title="Vincular"/>
+													<f:param name="id_participante" value="#{item.id}" />
+												</h:commandLink>
+												
+												<h:graphicImage value="/images/vincular_off.png" alt="Vincular" title="Vincular" rendered="#{!item.isVinculado(participanteExternoMBean.ano) and  participanteExternoMBean.isDesabilitarAlteracaoDadosOutrasIes(item)}"/>
+												
+											</td> 
+											
+											<td style="width:1%;">
+												<h:commandLink action="#{participanteExternoMBean.preAlterar}" title="Alterar" rendered="#{not participanteExternoMBean.isDesabilitarAlteracaoDadosOutrasIes(item)}" >
+													<f:param name="id_participante" value="#{item.id}"/>
+													<h:graphicImage value="/images/alterar.png"/>
+												</h:commandLink>
+												
+												<h:graphicImage value="/images/alterar_off.png" rendered="#{ participanteExternoMBean.isDesabilitarAlteracaoDadosOutrasIes(item)}"/>
+												
+											</td>
+											
+											<td style="width:1%;">
+												<h:commandLink action="#{participanteExternoMBean.preGerenciarReferencias}" title="Gerenciar Referências" rendered="#{not participanteExternoMBean.isDesabilitarAlteracaoDadosOutrasIes(item)}">
+													<h:graphicImage value="/images/gerenciar_referencias.png" />
+													<f:param name="id_participante" value="#{item.id}" />
+												</h:commandLink>
+												
+												<h:graphicImage value="/images/gerenciar_referencias_off.png" rendered="#{ participanteExternoMBean.isDesabilitarAlteracaoDadosOutrasIes(item)}"/>
+												
+											</td>
+											
+											<td style="width:1%;">
+												<h:commandLink action="#{participanteExternoMBean.removerParticipante}" rendered="#{not participanteExternoMBean.isDesabilitarAlteracaoDadosOutrasIes(item)}" 
+													title="Remover" onclick="return confirm('Deseja realmente remover esta informação?');" >
+													<f:param name="id_participante" value="#{item.id}"/>
+													<h:graphicImage value="/images/remover.png"/>
+												</h:commandLink>
+												
+												<h:graphicImage value="/images/remover_off.png" rendered="#{ participanteExternoMBean.isDesabilitarAlteracaoDadosOutrasIes(item)}"/>
+												
+											</td>
+										</tr>
+									
+									</ui:repeat>
+								</tbody>
+							</table>
+							<sucupira:paginacao  valueMBean="#{participanteExternoMBean}" reRender="formConsulta" />
+						</div>
+					</div>
+				</c:if>
+			</h:form>
+			<script>
+				function vincularParticipante(){	
+					return confirm('Deseja realmente retornar o v\u00ednculo deste participante externo ao programa?');
+				}
+			</script>
+			<div id = "details"></div>
+		</ui:define>
+	</ui:composition>
+</html>

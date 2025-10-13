@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<br/>
+						
+		<table class="listagem">
+			<caption>Produções Adicionadas</caption>
+			<thead>
+				<tr>
+					<td><b>Nome</b></td>
+					<td><b>Tipo</b></td>
+					<td><b>Subtipo</b></td>
+					<td><b>Autor</b></td>
+					<td style="width: 1%;"></td>
+				</tr>
+			</thead>
+			<ui:repeat var="prod" value="#{visualizacaoPropostaCursoNovoMBean.obj.producoes}">
+				<tr>
+					<td>
+						<h:outputText value="#{prod.nome}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="#{prod.tipo.nome}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="#{prod.subtipo.nome}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="#{prod.docente.pessoa.nome}"/>
+					</td>
+					
+					<td style="width: 1%;">
+						<a4j:commandLink render="producoes" oncomplete="openModalProducao();" action="#{propostaProducoesMBean.visualizar(prod)}">
+							<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+						</a4j:commandLink>
+					</td>
+				</tr>
+			</ui:repeat>
+		</table>
+		
+		<h:form id="formModalProducao">
+			<div id="modalProducao" title="Produção Intelectual">
+				<h:panelGroup id="producoes">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{propostaProducoesMBean.producao.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Autor (Docente):"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{propostaProducoesMBean.producao.docente.pessoa.nome}"/>
+						</div>
+					</div>
+					<div class="form-container" >
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Coautor(es):"/></b>
+						</div>
+						<table class="listagem ">
+						
+						<thead>
+							<tr>
+								<th></th>
+							</tr>
+						</thead>
+						<tbody>
+							<ui:repeat 	value="#{propostaProducoesMBean.autoresPropostaProducao}"	var="autor">
+								<tr>
+									<td><h:outputText value="#{autor.nmAutor}" /></td>
+								
+								</tr>
+							</ui:repeat>
+						</tbody>
+					</table>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Ano da produção:"/></b>
+						</div>
+						<div class="form-grid-1" style="width: 14%;">
+							<h:outputText value="#{propostaProducoesMBean.anoProducao}"/>
+						</div>
+						
+						<div class="form-grid-1" style="width: 6%;">
+							<b><h:outputText value="Destaque:"/></b>
+						</div>
+						<div class="form-grid-1" style="width: 5%;">
+							<h:outputText value="SIM" rendered="#{propostaProducoesMBean.producao.destaque}"/>
+							<h:outputText value="NÃO" rendered="#{!propostaProducoesMBean.producao.destaque}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Tipo:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{propostaProducoesMBean.producao.tipo.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Subtipo:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{propostaProducoesMBean.producao.subtipo.nome}"/>
+						</div>
+					</div>
+					
+					<br/>
+					
+					<div class="titulo-demonstrativo">#{propostaProducoesMBean.formulario.nome}</div>
+					
+					<c:forEach var="item" items="#{propostaProducoesMBean.formulario.itens}">
+						<div class="form-container">
+							<div class="form-grid-4">
+								<b><h:outputText value="#{item.label}"/>:</b>
+							</div>
+							<div class="form-grid-4">
+								<h:outputText value="#{item.valor}"/>
+							</div>
+						</div>
+					</c:forEach>
+				</h:panelGroup>	
+			</div>
+		</h:form>
+		
+		<script type="text/javascript">
+			jQuery(getId("modalProducao")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalProducao(){
+				jQuery(getId("modalProducao")).dialog("open");
+			};
+		</script>
+	</ui:composition>
+</html>

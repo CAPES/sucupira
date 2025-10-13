@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Indicadores</li>				
+				<li>Estornar</li>				
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel value="Evento de Glosa:"/>
+								<h:selectOneMenu id="evento" value="#{glosaProducaoMBean.idEventoGlosa}" >
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{glosaProducaoMBean.eventos}"/>
+								</h:selectOneMenu>
+							</div>
+						</div> 
+						
+						<h:panelGroup rendered="#{!glosaProducaoMBean.consultor}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+								</div>
+								<div class="form-grid-3 obrigatorio" style="width:70%;" onclick="check('form:checkInstituicao')">
+									<h:outputLabel value="Instituição de Ensino:" />
+									<sucupira:autocomplete id="inst"
+										value="#{glosaProducaoMBean.iesConsulta.nmPessoa}"
+										valueId="#{glosaProducaoMBean.iesConsulta.id}"
+										reRender=":form:programa"
+										completionItemsMethod="#{instituicaoEnsinoMBean.autocomplete}"
+										listener="#{glosaProducaoMBean.atualizarProgramasListagem}"/>
+								</div>
+							</div>
+							
+							<h:panelGroup layout="block" styleClass="form-container" id="programa">
+							
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-3 obrigatorio">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programas" value="#{glosaProducaoMBean.programaConsulta.id}" disabled="#{glosaProducaoMBean.iesConsulta.id == 0}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{glosaProducaoMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{glosaProducaoMBean.consultor}" >
+							
+							<h:panelGroup layout="block" styleClass="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-3 obrigatorio" >
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programasAcesso" value="#{glosaProducaoMBean.programaConsulta.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{glosaProducaoMBean.programasAcessoCombo}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</h:panelGroup>
+						
+						</h:panelGroup>
+								
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkTitulo" value="#{glosaProducaoMBean.checkTitulo}"/>
+							</div>
+							<div class="form-grid-3" style="width:71%;">
+								<h:outputLabel value="Título da Produção:" onclick="check('form:checkTitulo')"/>
+								<h:inputText maxlength="600" id="titulo" label="Título" onclick="check('form:checkTitulo')"
+									value="#{glosaProducaoMBean.tituloProducao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipo" value="#{glosaProducaoMBean.checkTipo}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Tipo de Produção:" onclick="check('form:checkTipo')"/>
+								<h:selectOneMenu id="tipo" value="#{glosaProducaoMBean.idTipoProducao}" onchange="check('form:checkTipo')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{glosaProducaoMBean.tipos}"/>
+									<f:ajax event="change" render=":form:subTipo"/>
+								</h:selectOneMenu>
+							</div>
+						</div> 
+						
+						<h:panelGroup id="subTipo">
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkSubTipo" value="#{glosaProducaoMBean.checkSubTipo}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="Subtipo de Produção:" onclick="check('form:checkSubTipo')"/>
+									<h:selectOneMenu id="subtipo" value="#{glosaProducaoMBean.idSubTipoProducao}" onclick="check('form:checkSubTipo')">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{glosaProducaoMBean.subtipos}"/>
+									</h:selectOneMenu>
+								</div>
+							</div> 
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" style="width: 15%;" value="Consultar" id="btnConsultar"
+									action="#{glosaProducaoMBean.consultar}"/>																			
+								 <h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" id ="btnCancelar"
+									action="#{glosaProducaoMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						<h:panelGroup id="formConsulta" layout="block" rendered="#{not empty glosaProducaoMBean.producoes}" >
+							<div class="form-container">
+								<div class="form-grid-4">
+									<div class="area-legendas">
+										<span>
+			        						<h:outputText value="Legenda:"/>
+			        					</span>
+			        					<span>
+											<h:graphicImage value="/images/exclamacao.png"/>: Produção Glosada
+										</span>
+			        					<span>
+											<h:graphicImage value="/images/ok_off.png"/>: Estorno Solicitado
+										</span>			        					
+										<span>
+											<h:graphicImage value="/images/desvincular.png"/>: Estorno Recusado
+										</span>
+										<span>
+											<h:graphicImage value="/images/lupa.png"/>: Visualizar
+										</span>
+									</div>
+									<div class="titulo">
+										Produções
+									</div>								
+									
+								 	<table class="listagem" width="100%">
+										<thead>													
+											<tr>
+												<th></th>
+												<th>Status</th>		
+												<th>Título</th>
+												<th>Tipo da Produção</th>	
+												<th></th>
+											</tr>
+										</thead>															
+										<tbody>
+										<c:forEach items="#{glosaProducaoMBean.producoes}" var="p">
+											<tr>
+												<td style="text-align: center; width: 3%;">
+													<c:if test="#{glosaProducaoMBean.historicos[p.producao.id].situacaoGlosa.id != 1}">
+														<h:selectBooleanCheckbox value="#{p.selecionado}" />
+													</c:if>
+												</td>
+												<td style="text-align: center; width: 3%;">
+													<c:if test="#{glosaProducaoMBean.historicos[p.producao.id].situacaoGlosa.id == 1}">
+														<h:graphicImage value="/images/ok_off.png"/>
+													</c:if>
+													<c:if test="#{glosaProducaoMBean.historicos[p.producao.id].situacaoGlosa.id == 2}">
+														<h:graphicImage value="/images/exclamacao.png"/>
+													</c:if>
+													<c:if test="#{glosaProducaoMBean.historicos[p.producao.id].situacaoGlosa.id == 3}">
+														<h:graphicImage value="/images/desvincular.png"/>
+													</c:if>
+												</td>
+												<td><h:outputText value="#{p.producao.nome}" /></td>												
+												<td><h:outputText value="#{p.producao.tipoProducao}" /></td>
+												<td width="2%" >
+													<ul class="acoes-tabela" >
+														<li>
+															<h:link outcome="/indicadores/glosa_producoes/viewProducaoGlosa?popup=true&amp;idProducao=#{p.producao.id}" rel="_blank" 
+																onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+															</h:link>
+														</li>
+													</ul>
+												</td>
+											</tr>																	
+										</c:forEach>
+										</tbody>					
+									</table>									
+									<sucupira:paginacao valueMBean="#{glosaProducaoMBean}" reRender="form:formConsulta"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">											
+									<h:commandButton styleClass="btn" style="width: 15%;" value="Estornar" id="btnEstornar" action="#{glosaProducaoMBean.estornar}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

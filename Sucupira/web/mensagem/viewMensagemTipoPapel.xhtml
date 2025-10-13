@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:mensagem="http://java.sun.com/jsf/composite/mensagem"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+
+  <ui:define name="caminhoPagina">
+    <sucupira:linkModulo>
+      <li>Mensagens</li>
+      <li>Mensagem Interna</li>
+      <li>Visualização</li>
+    </sucupira:linkModulo>
+  </ui:define>
+
+  <ui:define name="conteudo">
+    <div class="grid_16 painel azul">
+      <div class="conteudo-painel">
+        <h:form id="form">
+          #{mensagemTipoPapelMBean.iniciarVisualizacao()}
+          <div class="titulo">Mensagem Interna</div>
+          <div class="form-container">
+            <div class="form-grid-1">
+              <b><h:outputText value="Título:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{mensagemTipoPapelMBean.mensagem.titulo}" />
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-grid-1">
+              <b><h:outputText value="Descrição:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{mensagemTipoPapelMBean.mensagem.descricao}" />
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-grid-1">
+              <b><h:outputText value="Data/Hora de Ínicio:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{mensagemTipoPapelMBean.mensagem.dhInicio}">
+                <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+              </h:outputText>
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-grid-1">
+              <b><h:outputText value="Data/Hora de Fim:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{mensagemTipoPapelMBean.mensagem.dhFim}" rendered="#{not empty mensagemTipoPapelMBean.mensagem.dhFim}">
+                <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+              </h:outputText>
+              <h:outputText value="-" rendered="#{empty mensagemTipoPapelMBean.mensagem.dhFim}" />
+            </div>
+          </div>
+          <div class="form-container" style="padding-top: 2%;">
+            <div class="titulo-demonstrativo">Tipo(s) de papel associado(s) à mensagem</div>
+            <div class="form-grid-1">
+              <table class="listagem">
+                <thead>
+                  <tr>
+                    <th>Tipo de papel</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <ui:repeat value="#{mensagemTipoPapelMBean.mensagem.listaMTP}" var="mTP">
+                    <tr>
+                      <td><h:outputText value="#{mTP.tipoPapel.descricao}" /></td>
+                    </tr>
+                  </ui:repeat>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <h:panelGroup rendered="#{not empty mensagemTipoPapelMBean.instituicoesProReitor or not empty mensagemTipoPapelMBean.areasCoordenador or not empty mensagemTipoPapelMBean.programasCoordenador}">
+	          <div class="form-container" style="padding-top: 2%;">
+	          	<div class="titulo-demonstrativo">Restrições</div>
+            	<h:panelGroup rendered="#{not empty mensagemTipoPapelMBean.instituicoesProReitor}">
+		            <div class="form-grid-2">
+		              <table class="listagem">
+		                <thead>
+		                  <tr>
+		                    <th>Instituição de Ensino - Pró-reitor</th>
+		                  </tr>
+		                </thead>
+		                <tbody>
+		                  <ui:repeat value="#{mensagemTipoPapelMBean.instituicoesProReitor}" var="ies">
+		                    <tr>
+		                      <td><h:outputText value="#{ies.nmPessoa}" /></td>
+		                    </tr>
+		                  </ui:repeat>
+		                </tbody>
+		              </table>
+		            </div>
+		      	</h:panelGroup>
+		      	<h:panelGroup rendered="#{not empty mensagemTipoPapelMBean.areasCoordenador}">
+		            <div class="form-grid-2">
+		              <table class="listagem">
+		                <thead>
+		                  <tr>
+		                    <th>Área de Avaliação - Coordenador de Área</th>
+		                  </tr>
+		                </thead>
+		                <tbody>
+		                  <ui:repeat value="#{mensagemTipoPapelMBean.areasCoordenador}" var="area">
+		                    <tr>
+		                      <td><h:outputText value="#{area.nome}" /></td>
+		                    </tr>
+		                  </ui:repeat>
+		                </tbody>
+		              </table>
+		            </div>
+		      	</h:panelGroup>
+		      	<h:panelGroup rendered="#{not empty mensagemTipoPapelMBean.programasCoordenador}">
+		            <div class="form-grid-2">
+		              <table class="listagem">
+		                <thead>
+		                  <tr>
+		                    <th>Programa - Coordenador de Programa</th>
+		                  </tr>
+		                </thead>
+		                <tbody>
+		                	<ui:repeat value="#{mensagemTipoPapelMBean.programasCoordenador.values().toArray()}" var="prog">
+		                		<tr>
+		                			<td><h:outputText value="#{prog}" /></td>
+		                		</tr>
+		                	</ui:repeat>
+		                </tbody>
+		              </table>
+		            </div>
+		      	</h:panelGroup>
+	          </div>
+          </h:panelGroup>
+          
+        </h:form>
+        
+      </div>
+    </div>
+  </ui:define>
+  
+</ui:composition>
+</html>

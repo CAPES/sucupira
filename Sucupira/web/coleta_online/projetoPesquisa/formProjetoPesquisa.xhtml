@@ -1,0 +1,679 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Projetos de Pesquisa</li>
+				<li>#{projetoPesquisaMBean.descricaoOperacao}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<h:form id="form">					
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{projetoPesquisaMBean.entrarManutencaoProjetoPesquisa}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Projetos de Pesquisa
+						</h:commandLink>	
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados Básicos
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel for="nome" value="Nome"/>
+								<h:inputText id="nome" value="#{projetoPesquisaMBean.obj.nome}" maxlength="255"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel for="descricao" value="Descrição"/>
+								<h:inputTextarea id="descricao" rows="5" maxlength="10000"  
+									value="#{projetoPesquisaMBean.obj.descricao}"
+									onkeydown="limitarCampo(this, 10000);contarCaracteres(this, 'qtdDescricao');" 
+									onkeyup="limitarCampo(this, 10000);contarCaracteres(this, 'qtdDescricao');"
+									onblur="limitarCampo(this, 10000);contarCaracteres(this, 'qtdDescricao');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdDescricao">${empty projetoPesquisaMBean.obj.descricao.length() ? '0' : linhaPesquisaMBean.obj.descricao.length()}</span>/10000
+							</div>
+						</div>
+					
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel for="inicio_cadastro" value="Data de Início do Projeto"/>
+								<rich:calendar id="inicio_cadastro" converter="dateConverter" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+									value="#{projetoPesquisaMBean.obj.dataInicio}" 
+									enableManualInput="true" title="Data de Início"
+									oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="natureza" value="Natureza do Projeto"/>
+								<h:selectOneMenu id="natureza" value="#{projetoPesquisaMBean.obj.natureza.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{comboBoxMBean.naturezasProjeto}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" rendered="#{!projetoPesquisaMBean.alterar}">
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio" >
+									<h:outputLabel value="Situação do Projeto"  />
+									<h:selectOneMenu id="situacao1" value="#{projetoPesquisaMBean.obj.situacao.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{projetoPesquisaMBean.situacoes}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<br/>
+						<h:panelGroup id="linhaPesquisa">
+							<div class="titulo">
+								Histórico de Linha de Pesquisa
+							</div>
+							
+							<div class="form-container" align="center">
+								<h:panelGroup layout="block" >
+									<div class="area-legendas">
+										<span>
+											<h:outputText value="Legenda:"/>
+										</span>
+										<span>
+											<h:graphicImage value="/images/adicionar.png"/> Adicionar Linha de Pesquisa
+										</span>
+									</div>
+								</h:panelGroup>
+							</div>
+							
+							<h:panelGroup layout="block" id="form_lista_linha_pesquisa">
+				
+								<div class="form-grid-2">
+									<h:messages for="add_linha_pesquisa" errorClass="mensagem erro"/>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-2 obrigatorio" style="padding-left: 10%">
+										<h:outputLabel for="idLinhaPesquisa" value="Linha de Pesquisa - Área de Concentração"/>
+										<h:selectOneMenu value="#{projetoPesquisaMBean.projetoLinhaPesquisa.linhaPesquisa.id}" id="idLinhaPesquisa" >
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{projetoPesquisaMBean.linhasPesquisaCadastro}" />
+										</h:selectOneMenu>
+									</div>
+									<div class="form-grid-1 obrigatorio">
+										<h:outputLabel value="Data de Início" for="data_inicio_linha" style="text-align: left"/>
+										<rich:calendar converter="dateConverter"  id="data_inicio_linha" datePattern="dd/MM/yyyy" inputStyle="width: 56%;"
+												value="#{projetoPesquisaMBean.projetoLinhaPesquisa.dataInicio}" 
+												enableManualInput="true" title="Início da Vigência"
+												oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" />
+										<h:commandLink style="padding-left: 18px;" id="add_linha_pesquisa">																	
+											<h:graphicImage value="/images/adicionar.png" alt="Adicionar" title="Adicionar"/>
+											<f:ajax listener="#{projetoPesquisaMBean.addLinhaPesquisa}" execute="inicio_cadastro form_lista_linha_pesquisa" render="form_lista_linha_pesquisa"/>
+										</h:commandLink>
+									</div>
+								</div>
+							
+								<br/>
+								
+								<h:panelGroup layout="block" styleClass="form-container" style="align: center;" id="lista_linha_pesquisa">
+									
+									
+									<h:panelGroup layout="block" rendered="#{not empty projetoPesquisaMBean.obj.historicoLinha}">		
+									
+										<div class="form-grid-4">
+											<h:messages errorClass="mensagem erro" />
+											<br></br>
+										</div>			
+								
+										<div class="area-legendas">
+											<span>
+												<h:outputText value="Legenda:"/>
+											</span>
+											<span>													
+												<h:graphicImage value="/images/remover.png" /> : Remover													
+											</span>
+										</div>
+										
+										<table class="listagem">									
+											<thead>													
+												<tr>											
+													<th>Linha de Pesquisa</th>
+													<th>Área de Concentração</th>
+													<th width="15%">Data de Início</th>
+													<th width="1%"/>
+												</tr>
+											</thead>
+											<tbody>
+												<ui:repeat var="p" value="#{projetoPesquisaMBean.obj.historicoLinha.toArray()}">
+													<tr>											
+														<td>
+															<h:outputText  value="#{p.linhaPesquisa.nome}" />
+														</td>
+														<td>
+															<h:outputText value="#{p.linhaPesquisa.areaConcentracaoPrograma.nome}" rendered = "#{not empty p.linhaPesquisa.areaConcentracaoPrograma.nome}"/>
+															<i><h:outputText value="NÃO ASSOCIADA" rendered = "#{empty p.linhaPesquisa.areaConcentracaoPrograma.nome}"/></i>
+														</td>
+														<td>
+															<h:outputText  value="#{p.dataInicio}">
+																<f:convertDateTime pattern="dd/MM/yyyy"/>
+															</h:outputText>
+														</td>
+														<td>
+															<h:commandLink  title="Remover" onclick="if(!removerInformacao()) return false" id="removerLinha" >
+																<h:graphicImage url="/images/remover.png"/>
+																<f:ajax listener="#{projetoPesquisaMBean.removerLinhaPesquisa(p)}" execute=":form:lista_linha_pesquisa" render=":form:lista_linha_pesquisa :form:linhaPesquisa"/>
+															</h:commandLink>
+														</td>											
+													</tr>
+												</ui:repeat>
+											</tbody>												
+										</table>	
+											
+									</h:panelGroup>
+									
+								</h:panelGroup>
+							
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" rendered="#{projetoPesquisaMBean.alterar}" id="form_lista_situacao">					
+							
+							<br/>
+							<div class="titulo">
+								Histórico do Projeto
+							</div>
+							
+							<div class="form-container" align="center">
+								<h:panelGroup layout="block"  style="width: 80%;" >
+									<div class="area-legendas">
+										<span>
+        									<h:outputText value="Legenda:"/>
+        								</span>
+										<span><h:graphicImage value="/images/adicionar.png"/> Adicionar Situação</span>
+									</div>
+								</h:panelGroup>
+							</div>
+							
+							<div class="form-grid-2">
+								<h:messages for="add_situacao" errorClass="mensagem erro"/>
+							</div>
+							
+							<h:panelGroup layout="block" id="novaSit">
+							
+								<div class="form-container">
+									<div class="form-grid-1 obrigatorio" style="padding-left: 25%">
+										<h:outputLabel for="situacao2" value="Situação do Projeto"  />
+										<h:selectOneMenu id="situacao2" value="#{projetoPesquisaMBean.historicoSituacao.situacao.id  }">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{projetoPesquisaMBean.situacoes}"/>
+										</h:selectOneMenu>
+									</div>											
+									
+									<h:panelGroup id="dtAlteracaoSituacao" styleClass="form-grid-1 obrigatorio" layout="block" >
+										<h:outputLabel for="inicio_situacao" value="Data da Alteração da Situação"  />
+										<rich:calendar converter="dateConverter"  id="inicio_situacao" datePattern="dd/MM/yyyy" inputStyle="width: 56%;"
+											value="#{projetoPesquisaMBean.historicoSituacao.dataSituacao}" 
+											enableManualInput="true" title="Data da Alteração da Situação"
+											oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" />
+										
+										<h:commandLink style="padding-left: 18px;" id="add_situacao">																	
+											<h:graphicImage value="/images/adicionar.png" alt="Adicionar" title="Adicionar"/>
+											<f:ajax listener="#{projetoPesquisaMBean.adicionarSituacao}" execute="form_lista_situacao inicio_cadastro" render="form_lista_situacao"/>													
+										</h:commandLink>	
+									</h:panelGroup>
+								</div>	
+																	
+							</h:panelGroup>
+							<br/>
+							
+							<div class="form-container" align="center">
+								
+								<h:panelGroup layout="block"  style="width: 80%;" id="colecaoSituacoes">
+									<div class="area-legendas">
+										<span>
+        									<h:outputText value="Legenda:"/>
+        								</span>
+										<span>													
+											<h:graphicImage value="/images/remover.png" /> : Remover													
+										</span>
+									</div>
+									<br/>
+									<table id="tableOrientadores" class="listagem">
+										<caption>Situações</caption>
+										<thead>
+											<tr>
+												<th>Tipo</th>
+												<th>Início</th>																												
+												<th width="1%"/>	
+											</tr>
+										</thead>
+										<tbody>
+											<c:forEach items="#{projetoPesquisaMBean.obj.historico}" var="item" varStatus="status">													
+												<tr>															
+													<td>
+														<h:outputText value="#{item.situacao.nome }" />
+													</td>
+													<td style="width: 30%">
+														<rich:calendar converter="dateConverter"   
+																datePattern="dd/MM/yyyy" inputStyle="width: 50%;"
+																value="#{item.dataSituacao}" 
+																enableManualInput="true" title="Início do Vínculo"
+																oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" 
+																rendered="#{projetoPesquisaMBean.isPermiteAlterarDataSituacao(status.index)}" />
+																
+														<h:outputText value="#{item.dataSituacao}" rendered="#{not projetoPesquisaMBean.isPermiteAlterarDataSituacao(status.index)}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText> 
+													</td>															
+													<td>
+														<h:commandLink  rendered="#{projetoPesquisaMBean.isPermiteRemoverSituacao(status.index)}" onclick="if(!removerInformacao()) return false" >																	
+															<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+															<f:ajax listener="#{projetoPesquisaMBean.removerSituacao}" render=":form:colecaoSituacoes"/>
+														</h:commandLink>																
+														<h:panelGroup rendered="#{not projetoPesquisaMBean.isPermiteRemoverSituacao(status.index)}">
+															<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover"/>
+														</h:panelGroup>
+													</td>															
+												</tr>
+											</c:forEach>
+										</tbody>
+									</table>
+								</h:panelGroup>
+							
+							</div>
+								
+						</h:panelGroup>
+							
+						
+						
+						<br/>
+						<div class="titulo">Membros do Projeto</div>
+						
+						<h:panelGroup layout="block" id="membros">
+						
+							<div class="form-grid-2">
+								<h:messages for="addMembro" errorClass="mensagem erro"/>
+							</div>
+							
+							<h4 class="titulo-demonstrativo">Incluir Membros ao Projeto &nbsp; &nbsp;
+								<span>
+									<h:graphicImage value="/images/ico-help.png" 
+									title="Os membros do projeto devem estar cadastrados previamente como discente, docente, participante externo ou pós-doc."/>
+								</span>
+							</h4>
+							
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio">
+									<h:outputLabel for="categoria" value="Categoria"/>
+									<h:selectOneMenu id="categoria" value="#{projetoPesquisaMBean.membro.categoria.id}">	
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>									
+										<f:selectItems value="#{comboBoxMBean.categoriasPessoa}"/>										
+										<f:ajax listener="#{projetoPesquisaMBean.selecionaCategoria}" render="membros" execute="membros"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<h:panelGroup class="form-container" layout="block" rendered="#{projetoPesquisaMBean.membro.categoria.id != 0}">
+								
+								<div class="form-container">								
+									<div class="form-grid-2" style="width : 10%; margin-right: 0%;">
+										<h:outputLabel value="Trazer inativos?"/>
+									</div>
+									<div class="form-grid-1">
+										<h:selectOneRadio id="ponderavelItem" value="#{projetoPesquisaMBean.trazerInativos}" styleClass="radioSimNao">
+											 <f:selectItem itemValue="true" itemLabel="Sim"/>
+											 <f:selectItem itemValue="false" itemLabel="Não"/>
+											 <f:ajax execute="@this" />
+										</h:selectOneRadio>
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-3 obrigatorio">
+										<h:outputLabel for="nomeMembro" value="Nome do Membro"/>
+										<sucupira:autocomplete value="#{projetoPesquisaMBean.membro.pessoa.nmPessoa}" 
+											valueId="#{projetoPesquisaMBean.membro.idPessoaCategoriaProgramaSelecionada}" id="nomeMembro"
+											completionItemsMethod="#{projetoPesquisaMBean.autocompleteMembros}"/>
+									</div>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-2 obrigatorio" style="width: 25%;">									
+										<h:outputLabel value="Início do Vínculo"/>
+										<rich:calendar id="dataVinculo" datePattern="dd/MM/yyyy" inputStyle="width: 35%;" 
+											value="#{projetoPesquisaMBean.membro.dataInicio}" enableManualInput="true"  
+											oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" />
+									</div>
+									<div class="form-grid-2" style="width: 25%;">									
+										<h:outputLabel value="Fim do Vínculo"/>
+										<rich:calendar id="dataVinculoFim" datePattern="dd/MM/yyyy" inputStyle="width: 35%;" 
+											value="#{projetoPesquisaMBean.membro.dataFim}" enableManualInput="true"  
+											oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" />
+									</div>
+								</div>
+							
+							</h:panelGroup>
+							
+							<h:panelGroup class="form-container" layout="block"  rendered="#{projetoPesquisaMBean.membro.categoria.id != 0}">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" style="width: 15%;" id="addMembro" value="Adicionar Membro" >
+										<a4j:ajax status="status_membro" listener="#{projetoPesquisaMBean.addMembro}" execute="membros inicio_cadastro" render="membros" />
+									</h:commandButton>
+									<div class="form-grid" style="margin-top: 3%;">
+										<a4j:status name="status_membro">
+											<f:facet name="start">
+												<h:graphicImage url="/images/ajax-loader.gif" />
+											</f:facet>
+										</a4j:status>
+									</div>										
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" id="lista_membros">
+								<br/>
+								<h:panelGroup layout="block" rendered="#{not empty projetoPesquisaMBean.obj.membros}">
+									<div class="area-legendas">
+										<span>
+			        						<h:outputText value="Legenda:"/>
+			        					</span>
+										<span>
+											<h:graphicImage value="/images/remover.png"/>: Remover Membro
+										</span>
+									</div>
+								
+									<div class="titulo">
+										Membros
+									</div>
+								
+									<div class="form-container">
+										<div class="form-grid-4">
+											<table class="listagem">
+												<thead>
+													<tr>
+														<th>Responsável</th>
+														<th>Nome</th>
+														<th>Categoria</th>
+														<th width="15%">Início do Vínculo</th>
+														<th width="15%">Fim do Vínculo</th>
+														<th width="%"/>
+													</tr>
+												</thead>
+												
+												<c:forEach items="#{projetoPesquisaMBean.obj.membros}" var="membro" varStatus="status">
+													<tr>
+														<td style="text-align: center; width: 1%; vertical-align: middle;" >
+															<h:selectBooleanCheckbox value="#{membro.responsavelProjeto}"
+																rendered="#{membro.relacionamento.subPapel.tipoPapel.docente || membro.relacionamento.subPapel.tipoPapel.participanteExterno || membro.relacionamento.subPapel.tipoPapel.posDoc}"/>
+														</td>
+														
+														<td style="  vertical-align: middle;">
+															<h:outputText value="#{membro.pessoa.nmPessoa}"/>
+														</td>
+														
+														<td style="  vertical-align: middle;">
+															<h:outputText value="#{membro.descricaoCategoria}"/>
+														</td>
+														
+														<td style="  vertical-align: middle;">
+															<rich:calendar converter="dateConverter"   datePattern="dd/MM/yyyy" inputStyle="width: 75%;"
+																value="#{membro.dataInicio}" 
+																enableManualInput="true" title="Início do Vínculo"
+																oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" />
+														</td>
+														
+														<td style="  vertical-align: middle;">
+															<rich:calendar converter="dateConverter"   datePattern="dd/MM/yyyy" inputStyle="width: 75%;"
+																value="#{membro.dataFim}" 
+																enableManualInput="true" title="Fim do Vínculo"
+																oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" />
+														</td>
+															
+														<td style="vertical-align: middle; width: 1%;">
+															<h:commandLink title="Remover Membro" onclick="if(!removerInformacao()) return false" >
+																<h:graphicImage value="/images/remover.png" title="Remover Membro"/>
+																<f:ajax listener="#{projetoPesquisaMBean.removerMembro}" render="lista_membros"/>
+																<f:param name="idRelacionamento" value="#{membro.relacionamento.id}"/>
+																<f:param name="index" value="#{status.index}"/>
+															</h:commandLink>
+														</td>
+													</tr>
+												</c:forEach>
+											</table>
+										</div>
+									</div>
+								</h:panelGroup>
+								<br/>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" id="financiadores">
+							<div class="titulo">Financiadores do Projeto</div>
+							
+							<div class="form-grid-2">
+								<h:messages for="add_financiador" errorClass="mensagem erro"/>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio">
+									<h:outputLabel for="naturezaFin" value="Natureza do Financiamento"/>
+									<h:selectOneMenu id="naturezaFin" value="#{projetoPesquisaMBean.financiador.natureza.id}" disabled="#{projetoPesquisaMBean.alterarFinanciador}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{projetoPesquisaMBean.naturezasFinanciamento}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-3 obrigatorio" style="width: 90%">
+									<h:outputLabel for="nomeFin" value="Nome do Financiador (Programa de Fomento)"/>
+									<h:selectOneMenu id="nomeFin" value="#{projetoPesquisaMBean.financiador.programaFinanciador.id}" disabled="#{projetoPesquisaMBean.alterarFinanciador}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{projetoPesquisaMBean.financiadoresPrograma}"/>
+									</h:selectOneMenu>
+								</div>
+								
+								<div class="form-grid-1" style="width: 1%">
+									<br/>					
+									<span>
+										<h:graphicImage value="/images/ico-help.png" 
+											title="Caso o financiador desejado não esteja aparecendo na lista apresentada, será necessário vincular o programa de fomento no item &#34;Financiador&#34; do #{projetoPesquisaMBean.moduloObjAtual.nome}."/>
+									</span>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio">
+									<h:outputLabel value="Data de Início"/>
+									<rich:calendar converter="dateConverter" id="dataInicio" datePattern="dd/MM/yyyy" inputStyle="width: 50%;"
+								        value="#{projetoPesquisaMBean.financiador.dataInicio}" enableManualInput="true" title="Data Inicial"							        
+								        oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+								
+								<div class="form-grid-1">
+									<h:outputLabel value="Data de Fim"/>
+									<rich:calendar converter="dateConverter" id="dataFim" datePattern="dd/MM/yyyy" inputStyle="width: 50%;"
+								        value="#{projetoPesquisaMBean.financiador.dataFim}" enableManualInput="true" title="Data Fim"							        
+								        oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+							</div>
+							
+							<h:panelGroup styleClass="form-container">
+								<div class="form-grid-3" align="center">
+									<h:commandButton styleClass="btn" style="width: 30%; margin-left: 230px;" id="add_financiador" value="#{projetoPesquisaMBean.descricaoBotaoAlterar}">
+										<a4j:ajax status="status_financiador" listener="#{projetoPesquisaMBean.addFinanciador}" execute="financiadores inicio_cadastro" render="financiadores"/>
+									</h:commandButton>
+									<div class="form-grid" style="margin-top: 3%; margin-left: 230px;">
+										<a4j:status name="status_financiador">
+											<f:facet name="start">
+												<h:graphicImage url="/images/ajax-loader.gif" />
+											</f:facet>
+										</a4j:status>
+									</div>										
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" rendered="#{not empty projetoPesquisaMBean.obj.financiadores}">
+							
+								<br/>
+								<div class="area-legendas">
+									<span>
+		        						<h:outputText value="Legenda:"/>
+		        					</span>
+									<span>
+										<h:graphicImage value="/images/alterar.png"/>: Alterar Financiador
+									</span>
+									<span>
+										<h:graphicImage value="/images/remover.png"/>: Remover Financiador
+									</span>
+								</div>
+							
+								<div class="form-container">
+									<div class="form-grid-4">
+										<table class="listagem">
+											<caption>Financiadores</caption>
+											<thead>
+												<tr>
+													<th>Nome</th>
+													<th>Natureza do Financiamento</th>
+													<th>Início</th>
+													<th>Fim</th>
+													<th width="%"/>
+												</tr>
+											</thead>
+											
+											<c:forEach items="#{projetoPesquisaMBean.obj.financiadores}" var="f">
+												<tr>
+													<td>
+														<h:outputText value="#{f.programaFinanciador.descricaoFinanciadorProgramaFomento}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{f.natureza.denominacao}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{f.dataInicio}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>
+													</td>
+													
+													<td>
+														<h:outputText value="#{f.dataFim}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>
+													</td>
+													
+													<td style="width: 1%;">
+														<h:commandLink title="Alterar Financiador">
+															<h:graphicImage value="/images/alterar.png" title="Alterar Financiador" />
+															<f:ajax listener="#{projetoPesquisaMBean.preAlterarFinanciador}" render="financiadores" execute="financiadores"/>
+															<f:param name="id_natureza" value="#{f.natureza.id}"/>
+															<f:param name="id_programa_financiador" value="#{f.programaFinanciador.id}"/>
+														</h:commandLink>
+													</td>
+													
+													<td style="width: 1%;">
+														<h:commandLink title="Remover Financiador" onclick="if(!removerInformacao()) return false">
+															<h:graphicImage value="/images/remover.png" title="Remover Financiador"/>
+															<f:ajax listener="#{projetoPesquisaMBean.removerFinanciador}" render="financiadores" execute="financiadores"/>
+															<f:param name="id_natureza" value="#{f.natureza.id}"/>
+															<f:param name="id_programa_financiador" value="#{f.programaFinanciador.id}"/>
+														</h:commandLink>
+													</td>
+												</tr>
+											</c:forEach>
+										</table>
+									</div>
+								</div>
+								<br/>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<a4j:jsFunction name="verificar" oncomplete="openModalProjetoExistente();" render="botoes" execute="@form"/>
+						
+						<h:panelGroup id="botoes">
+							<a4j:region>
+								<div class="row">
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<h:commandButton styleClass="btn only-one-click" id="cadastrar" style="width: 15%;"
+												value="#{projetoPesquisaMBean.descricaoOperacao}" onclick="verificar(); return false;">
+											</h:commandButton> 
+											&nbsp;
+											<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar"
+												action="#{projetoPesquisaMBean.voltarListagem}" onclick="if(!cancelarOperacao()) return false"/>
+										</div>
+									</div>
+								</div>
+								<script>
+								function openModalProjetoExistente(){
+									if(#{projetoPesquisaMBean.isProjetoExistente()}){
+										jQuery(getId("modalConfirmar")).dialog("open");
+									}else{
+										jQuery(getId('cadastrarProsseguir')).click();
+									}
+								};
+								</script>
+	
+							</a4j:region>
+						</h:panelGroup>
+					</div>
+				</div>	
+			</h:form>
+
+            <h:outputStylesheet>.ui-dialog {top: 50%; left: 35%; }</h:outputStylesheet>
+            <div id="modalConfirmar" title="Já existe um projeto de pesquisa com os dados informados, deseja cadastrar mesmo assim?" style="text-align: center;">
+				<h:panelGroup id="document">
+				<h:form prependId="false" >
+					<div class="form-container">
+					    <div class="form-container">
+					    	<h:commandLink value="Confirmar" styleClass="btn" style="width:15%;" id="cadastrarProsseguir" render="@form" action="#{projetoPesquisaMBean.cadastrar}" onclick="closeModal();"/>
+					    	<h:commandLink id="btnCancelar" value="Cancelar" styleClass="btn" onclick="closeModal();" style="width:15%;" />
+					    </div>
+					 </div>
+				</h:form>
+				</h:panelGroup>
+			</div>
+							
+		<script type="text/javascript">
+			jQuery(document).ready(function(){
+				 jQuery.each(jQuery(getId("form:descricao")), function(i, val) {
+					 contarCaracteres(val, 'qtdDescricao');
+				 });
+			});
+		</script>
+
+		<script type="text/javascript">
+			jQuery(getId("modalConfirmar")).dialog({
+				width: 700,
+				height: 100,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+		  
+			function closeModal(){
+				jQuery( getId("modalConfirmar")).dialog("close");
+			};
+		</script>
+		</ui:define>
+	</ui:composition>
+</html>

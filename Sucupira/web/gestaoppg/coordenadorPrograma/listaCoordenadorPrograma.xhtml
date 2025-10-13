@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Coordenadores de Programa</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<h:panelGroup rendered="#{!coordenadorProgramaMBean.usuarioCoordenadorPrograma and (segurancaMBean.isAutorizado('gestaoppg.coordPrograma.gerenciar') or segurancaMBean.isAutorizado('portais.proReitor.coordPrograma.gerenciar'))}">
+					<div class="grid_16 painel">
+						<div class="area-legendas destaque">
+								<h:commandLink id="btnCadastro" action="#{coordenadorProgramaMBean.preCadastrar}">
+									<h:graphicImage value="/images/adicionar.png"/> 
+										Cadastrar Coordenador de Programa
+								</h:commandLink>
+						</div>
+					</div>
+				</h:panelGroup>
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+				        <h:panelGroup rendered="#{!coordenadorProgramaMBean.usuarioProReitor and !coordenadorProgramaMBean.usuarioCoordenadorPrograma}"> 
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkInstituicao" value="#{coordenadorProgramaMBean.checkInstituicao}">
+										<a4j:ajax  event="change" listener="#{coordenadorProgramaMBean.limparProgramaConsulta}" render=":form:programa"/>
+									</h:selectBooleanCheckbox>
+									
+								</div>
+								<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+									<h:outputLabel value="Instituição de Ensino Superior:" />
+									<sucupira:autocomplete id="inst"
+										value="#{coordenadorProgramaMBean.iesConsulta.nmPessoa}" 
+										valueId="#{coordenadorProgramaMBean.iesConsulta.id}" 
+										reRender=":form:programa" 
+										completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionaisComProgramas}"
+										listener="#{coordenadorProgramaMBean.atualizarProgramasListagem}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+				        
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+						
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{coordenadorProgramaMBean.checkPrograma}" disabled="#{coordenadorProgramaMBean.usuarioCoordenadorPrograma}"/>
+							</div>
+							
+							<c:if test="#{coordenadorProgramaMBean.checkInstituicao or coordenadorProgramaMBean.usuarioCoordenadorPrograma}">
+								<div class="form-container">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programas" value="#{coordenadorProgramaMBean.programaConsulta.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{coordenadorProgramaMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!coordenadorProgramaMBean.checkInstituicao and !coordenadorProgramaMBean.usuarioCoordenadorPrograma}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="progPpg"
+											value="#{coordenadorProgramaMBean.programaConsulta.nome}" 
+											valueId="#{coordenadorProgramaMBean.programaConsulta.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}"/>
+									</div>
+								</div>
+							</c:if>
+							
+						</h:panelGroup>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkCoordenador" value="#{coordenadorProgramaMBean.checkCoordenador}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;">
+								<h:outputLabel value="Coordenador:" onclick="check('form:checkCoordenador')"/>
+								<h:inputText id="nome" label="Nome" onclick="check('form:checkCoordenador')"
+									value="#{coordenadorProgramaMBean.nomeCoordenador}" />
+							</div>
+							<div class="form-grid-3" style="width: 8%;">
+												<br/>	
+												<span >
+													<h:graphicImage value="/images/ico-help.png" title="Os coordenadores podem ser consultados por nome ou cpf."/>
+												</span>
+											</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{coordenadorProgramaMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkPeriodo')" >
+								<h:outputLabel value="Período de Vigência:" />
+								<rich:calendar converter="dateConverter"  id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{coordenadorProgramaMBean.dataInicial}"
+						        	enableManualInput="true" title="Data Inicial" maxlength="10" 
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+						   		<rich:calendar converter="dateConverter"  id="final" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{coordenadorProgramaMBean.dataFinal}"
+						        	enableManualInput="true" title="Data Final" maxlength="10" 
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{coordenadorProgramaMBean.checkModalidade}" id="checkModalidade"/>
+							</div>		
+							<div class="form-grid-1">									
+								<h:outputLabel for="idModaliade" value="Modalidade:" onclick="check('form:checkModalidade')"/>									
+								<h:selectOneMenu value="#{coordenadorProgramaMBean.modalidade}" id="idModalidade" onclick="check('form:checkModalidade')">
+									<f:selectItems value="#{coordenadorProgramaMBean.modalidadeAcademica}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<c:if test="${!coordenadorProgramaMBean.usuarioProReitor and !coordenadorProgramaMBean.usuarioCoordenadorPrograma}">
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">	
+									<h:selectBooleanCheckbox id="checkMostrarNaoVigentes" value="#{coordenadorProgramaMBean.checkMostrarNaoVigentes}"/>
+								</div>
+								<div class="form-grid-2">	
+									Mostrar coordenadores não vigentes.
+								</div>
+							</div>
+						</c:if>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{coordenadorProgramaMBean.consultar}" style="width: 15%;"/>																			
+								<h:commandButton styleClass="btn" id="btnCancelar1" style="width: 15%;" value="Cancelar" 
+									action="#{coordenadorProgramaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" rendered="#{not empty coordenadorProgramaMBean.coordenadores}">
+					<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel redirectResult">
+								<div class="area-legendas">
+									<span>
+			        					<h:outputText value="Legenda:"/>
+			        				</span>
+									<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</span>
+									<h:panelGroup rendered="#{!coordenadorProgramaMBean.usuarioCoordenadorPrograma}">
+										<span>
+											<h:graphicImage value="/images/alterar.png"/>: Alterar
+										</span>
+										<span>
+											<h:graphicImage value="/images/remover.png"/>: Remover
+										</span>
+									</h:panelGroup>
+								</div>
+								
+
+								<div class="titulo">
+									Coordenadores de Programa
+								</div>
+								
+								<h:panelGroup rendered="#{not empty coordenadorProgramaMBean.model and !coordenadorProgramaMBean.usuarioProReitor}">
+									
+									<table class="listagem" >
+										<thead>
+											<tr>
+												<th>Coordenador</th>
+												<th>E-Mail</th>
+												<th>Período de Vigência</th>
+												<th>Modalidade</th>
+												<h:panelGroup rendered="#{!coordenadorProgramaMBean.usuarioCoordenadorPrograma}">
+													<th></th>
+													<th></th>
+												</h:panelGroup>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="idIesTable" value="#{coordenadorProgramaMBean.mapCoordenadores.keySet().toArray()}">
+												<ui:repeat var="coordenador" value="#{coordenadorProgramaMBean.mapCoordenadores.get(idIesTable)}" varStatus="status">
+													<ui:repeat var="cByPrograma" value="#{coordenadorProgramaMBean.mapCoordenadoresByPrograma.get(coordenador.programa.id)}" varStatus="statusCP">
+														<h:panelGroup rendered="#{statusCP.index == 0}">
+															<h:panelGroup rendered="#{status.index == 0 and coordenadorProgramaMBean.maisDeUmaIes}">
+																<tr>
+																	<td colspan="10" style="background-color: #028cd0; color:white;">
+																		<b>
+																			<h:outputText value="#{coordenador.pessoaIes.nmPessoa} "/>  
+																		   	<h:outputText value="(COORDENADORA)" rendered="#{coordenadorProgramaMBean.piesPrincipalConsulta != null and coordenadorProgramaMBean.piesPrincipalConsulta.instituicaoEnsino.id == coordenador.pessoaIes.id}" 
+																		   		style="background-color: #ff6721; color: black;"/>
+																		</b>
+																	</td>
+																</tr>
+															</h:panelGroup>
+															<h:panelGroup rendered="#{coordenadorProgramaMBean.mapMostrarPrograma.get(coordenador.id)}">
+																<tr>
+																	<td colspan="10">
+																		<b><h:outputText value="#{coordenador.programa.nome} (#{coordenador.programa.codigo})"/></b>
+																	</td>
+																</tr>
+															</h:panelGroup>
+															<tr>
+																<td >
+																	 <h:outputText value="#{coordenador.pessoa.nmPessoa}"/>
+																</td>
+																<td >
+																	<h:outputText rendered="#{coordenador.pessoa.correioEletronico.id != 0}" value="#{coordenador.pessoa.correioEletronico.dsCorreioEletronico}"/>
+																	<h:panelGroup rendered="${coordenador.pessoa.correioEletronico.id == 0}">
+																		<i>Não informado</i>
+																	</h:panelGroup>	
+																</td>
+																<td >
+																	<h:outputText value="#{coordenador.inicioVigencia}">
+																		<f:convertDateTime pattern="dd/MM/yyyy"/>
+																	</h:outputText> a
+																	<h:outputText value="#{coordenador.fimVigencia}">
+																		<f:convertDateTime pattern="dd/MM/yyyy"/>
+																	</h:outputText>
+																</td>
+																<td>
+																	 <h:outputText value="#{coordenador.programa.modalidade.nome}"/>
+																</td>
+																<td>
+																	<h:link outcome="/gestaoppg/coordenadorPrograma/viewCoordenadorPrograma?popup=true&amp;idCoordenadorPrograma=#{coordenador.id}"
+																		rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																		<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+																	</h:link>
+																</td>
+																<h:panelGroup rendered="#{!coordenadorProgramaMBean.usuarioCoordenadorPrograma}">
+																	<td>
+																		<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.coordPrograma.gerenciar') or segurancaMBean.isAutorizado('portais.proReitor.coordPrograma.gerenciar')}">
+																			<h:commandLink action="#{coordenadorProgramaMBean.preAlterar}">
+																				<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+																				<f:param name="id_coordenador" value="#{coordenador.id}" />
+																			</h:commandLink>
+																		</h:panelGroup>
+																		<h:panelGroup rendered="#{!segurancaMBean.isAutorizado('gestaoppg.coordPrograma.gerenciar') and segurancaMBean.isAutorizado('gestaoppg_coordPrograma_listarVisualizar')}">
+																			<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+																		</h:panelGroup>
+																	</td>
+																	<td>
+																		<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.coordPrograma.gerenciar') or segurancaMBean.isAutorizado('portais.proReitor.coordPrograma.gerenciar')}">
+																			<h:commandLink action="#{coordenadorProgramaMBean.removerCoordenadorPrograma}" onclick="if(!removerInformacao()) return false">
+																				<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+																				<f:param name="id_coordenador" value="#{coordenador.id}" />
+																			</h:commandLink>
+																		</h:panelGroup>
+																		<h:panelGroup rendered="#{!segurancaMBean.isAutorizado('gestaoppg.coordPrograma.gerenciar') and segurancaMBean.isAutorizado('gestaoppg_coordPrograma_listarVisualizar')}">
+																			<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover" />
+																		</h:panelGroup>
+																	</td>
+																</h:panelGroup>
+															</tr>
+														</h:panelGroup>
+													</ui:repeat>
+												</ui:repeat>
+											</ui:repeat>
+										</tbody>
+									</table>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{not empty coordenadorProgramaMBean.model and coordenadorProgramaMBean.usuarioProReitor}">
+								
+								<table class="listagem" >
+									<thead>
+										<tr>
+											<th>Coordenador</th>
+											<th>E-Mail</th>
+											<th>Período de Vigência</th>
+											<th>Modalidade</th>
+											<th></th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat var="idProgTable" value="#{coordenadorProgramaMBean.mapCoordenadoresByPrograma.keySet().toArray()}">
+											<ui:repeat var="coordenador" value="#{coordenadorProgramaMBean.mapCoordenadoresByPrograma.get(idProgTable)}" varStatus="status">
+												<h:panelGroup rendered="#{status.index == 0}">
+													<tr>
+														<td colspan="10">
+															<b><h:outputText value="#{coordenador.programa.nome}"/></b>
+														</td>
+													</tr>
+												</h:panelGroup>
+												
+												<tr>
+													<td >
+														 <h:outputText value="#{coordenador.pessoa.nmPessoa}"/>
+													</td>
+													<td >
+														<h:outputText rendered="#{coordenador.pessoa.correioEletronico.id != 0}" value="#{coordenador.pessoa.correioEletronico.dsCorreioEletronico}"/>
+														<h:panelGroup rendered="${coordenador.pessoa.correioEletronico.id == 0}">
+															<i>Não informado</i>
+														</h:panelGroup>	
+													</td>
+													<td >
+														<h:outputText value="#{coordenador.inicioVigencia}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText> a
+														<h:outputText value="#{coordenador.fimVigencia}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>
+													</td>
+													<td>
+													 	<h:outputText value="#{coordenador.programa.modalidade.nome}"/>
+													</td>
+													<td>
+														<h:link outcome="/gestaoppg/coordenadorPrograma/viewCoordenadorPrograma?popup=true&amp;idCoordenadorPrograma=#{coordenador.id}"
+															rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:link>
+													</td>
+													<td>
+														<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.coordPrograma.gerenciar') or segurancaMBean.isAutorizado('portais.proReitor.coordPrograma.gerenciar')}">
+															<h:commandLink action="#{coordenadorProgramaMBean.preAlterar}">
+																<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+																<f:param name="id_coordenador" value="#{coordenador.id}" />
+															</h:commandLink>
+														</h:panelGroup>
+														<h:panelGroup rendered="#{!segurancaMBean.isAutorizado('gestaoppg.coordPrograma.gerenciar') and segurancaMBean.isAutorizado('gestaoppg_coordPrograma_listarVisualizar')}">
+															<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+														</h:panelGroup>
+													</td>
+													<td>
+														<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.coordPrograma.gerenciar') or segurancaMBean.isAutorizado('portais.proReitor.coordPrograma.gerenciar')}">
+															<h:commandLink action="#{coordenadorProgramaMBean.removerCoordenadorPrograma}" onclick="if(!removerInformacao()) return false">
+																<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+																<f:param name="id_coordenador" value="#{coordenador.id}" />
+															</h:commandLink>
+														</h:panelGroup>
+														<h:panelGroup rendered="#{!segurancaMBean.isAutorizado('gestaoppg.coordPrograma.gerenciar') and segurancaMBean.isAutorizado('gestaoppg_coordPrograma_listarVisualizar')}">
+															<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover" />
+														</h:panelGroup>
+													</td>
+												</tr>
+											</ui:repeat>
+										</ui:repeat>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</div>
+					</div>
+					<sucupira:paginacao  valueMBean="#{coordenadorProgramaMBean}" reRender="form" />
+				</h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

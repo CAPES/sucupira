@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<div class="row">
+		  <div class="col-xs-12 table-responsive">
+		      <h1>Documentos Anexados a Proposta</h1>
+			  <div class="resultados">
+		  	    <table class="table table-bordered table-condensed">
+					<thead>
+						<tr>
+							<td><b>Nome</b></td>
+						</tr>
+					</thead>
+					
+					<ui:repeat var="doc" value="#{consultadorPropostaMBean.obj.documentos}">
+						<tr>
+						
+							<td>
+								<h:commandLink action="#{arquivoSucupiraMBean.recuperaArquivo(doc.idDocumento,consultadorPropostaMBean.obj)}" 
+									value="#{arquivoSucupiraMBean.recuperaInformacoesArquivo(doc.idDocumento,consultadorPropostaMBean.obj).nome}"/>
+							</td>
+						
+						</tr>
+					</ui:repeat>
+				</table>
+			  </div>
+		  </div>
+		</div>
+		
+		<h:panelGroup rendered="#{consultadorPropostaMBean.obj.reconsideracao != null}">
+		  <div class="row">
+		  	<div class="col-xs-12 table-responsive">
+		      <h1>Documentos Anexados a Solicitação de Reconsideração</h1>
+			  <div class="resultados">
+		  	    <table class="table table-bordered table-condensed">
+					<c:if test="#{not empty consultadorPropostaMBean.obj.reconsideracao.documentos}">
+						<thead>
+							<tr>
+								<td><b>Nome</b></td>
+								<td style="width: 1%;"></td>
+							</tr>
+						</thead>
+						<ui:repeat var="doc" value="#{consultadorPropostaMBean.obj.reconsideracao.documentos}">
+							<tr>
+								<td>
+									<h:commandLink action="#{arquivoMBean.recuperaArquivo(doc.idDocumento)}" 
+										value="#{arquivoMBean.recuperaInformacoesArquivo(doc.idDocumento).nome}"/>
+								</td>
+							</tr>
+						</ui:repeat>
+					</c:if>
+					<c:if test="#{empty consultadorPropostaMBean.obj.reconsideracao.documentos}">
+					  <tr>
+						<td>
+							<i>Não existem arquivos anexados.</i>
+						</td>
+					  </tr>
+					</c:if>
+				</table>
+			  </div>
+			</div>
+		  </div>
+		</h:panelGroup>
+		
+	</ui:composition>
+</html>

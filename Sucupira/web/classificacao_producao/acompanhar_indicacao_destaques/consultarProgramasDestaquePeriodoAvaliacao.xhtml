@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de Destaques</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		<ui:define name="conteudo">
+			<h:form id="form">	
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">	
+						
+						<div class="titulo">Dados para Consulta</div>
+						
+							<div class="form-container">
+								<div class="form-grid-2">
+									<h:outputLabel value="Período de avaliação:" />
+									<h:selectOneMenu id="periodoAvaliacao" value="#{acompanhamentoIndicacaoDestaquesMBean.periodoAvaliacaoId}" 
+											label="Período de Avaliação" title="Período de Avaliação">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{acompanhamentoIndicacaoDestaquesMBean.periodosAvaliacao}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+
+						<div class="form-container" style="margin-top: 20px;">
+									<div class="form-grid-4">
+										<h:commandLink value="Gerar excel com os dados do programa."
+													   action="#{acompanhamentoIndicacaoDestaquesMBean.gerarXlsIndicacaoDestaques(false)}"
+													   target="_blank">
+										</h:commandLink>
+									</div>
+									<c:if test="#{relatorioConferenciaProgramaMBean.proReitor || portalColetaOnlineMBean.coordenadorVariosProgramas}">
+										<div class="form-grid-4">
+											<h:commandLink value="Gerar excel com os dados de todos os programas."
+														   action="#{acompanhamentoIndicacaoDestaquesMBean.gerarXlsIndicacaoDestaques(true)}"
+														   target="_blank">
+											</h:commandLink>
+										</div>
+									</c:if>
+						</div>							
+						
+						<div class="form-container">
+									<div class="form-grid-4" align="center">
+											<h:commandButton styleClass="btn" id="gerarRelatorio" style="width: 15%;"
+												value="Gerar Relatório" action="#{acompanhamentoIndicacaoDestaquesMBean.gerarXlsIndicacaoDestaques(false)}"
+															 onclick="this.form.target='_blank'">
+											</h:commandButton>
+											&nbsp;
+										<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{relatorioConferenciaProgramaMBean.cancelar()}" 
+											immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false; this.form.target='_self'"/>
+									</div>
+						</div>
+						
+
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

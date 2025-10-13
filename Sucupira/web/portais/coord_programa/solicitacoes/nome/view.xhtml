@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo>
+            <li>Mudança de Nome de Programa/Curso</li>
+        </sucupira:linkModulo>
+    </ui:define>
+
+    <ui:define name="conteudo">
+        <h:form id="form" enctype="multipart/form-data">
+            <div class="grid_16 painel azul">
+                <div class="conteudo-painel">
+                    <div class="titulo">
+                        Dados da Solicitação
+                    </div>
+
+
+                    <div class="form-container">
+                        <div class="form-grid-1" style="width: 17%;">
+                            <b><h:outputText value="Número/Ano:"/></b>
+                        </div>
+                        <div class="form-grid-3">
+                            <h:outputText value="#{consultaSolicitacoesMBean.obj.numeroAno}"/>
+                        </div>
+                    </div>
+
+
+                    <div class="form-container">
+                        <div class="form-grid-1" style="width: 17%;">
+                            <b><h:outputText value="Instituição de Ensino:"/></b>
+                        </div>
+                        <div class="form-grid-3">
+                            <h:outputText value="#{consultaSolicitacoesMBean.obj.ies.nomeSigla}"/>
+                        </div>
+                    </div>
+
+                    <div class="form-container">
+                        <div class="form-grid-1" style="width: 17%;">
+                            <b><h:outputText value="Programa:"/></b>
+                        </div>
+                        <div class="form-grid-3" >
+                            <h:outputText value="#{consultaSolicitacoesMBean.obj.programa.nome}"/>
+                        </div>
+                    </div>
+
+                    <!-- MUDANÇA DE NOME DO PROGRAMA -->
+
+                    <h:panelGroup rendered="#{consultaSolicitacoesMBean.obj.contemAlteracaoPrograma}">
+
+                        <h:panelGroup layout="block" styleClass="form-container">
+                                <div class="form-container">
+                                    <div class="form-grid-1" style="width: 17%;">
+                                        <b><h:outputText value="Novo Nome do Programa:"/></b>
+                                    </div>
+                                    <div class="form-grid-3">
+                                        <h:outputText value="#{consultaSolicitacoesMBean.obj.programa.novoNome}"/>
+                                    </div>
+                                </div>
+                        </h:panelGroup>
+
+                    </h:panelGroup>
+
+
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 17%;">
+                                <b><h:outputText value="Tipo de Solicitação:" /></b>
+                            </div>
+                            <div class="form-grid-3">
+                                <h:outputText value="#{consultaSolicitacoesMBean.obj.tipo.descricao}"/>
+                            </div>
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 17%;">
+                                <b><h:outputText value="Data da Solicitação:"/></b>
+                            </div>
+                            <div class="form-grid-3">
+                                <h:outputText value="#{consultaSolicitacoesMBean.obj.dataSolicitacao}"/>
+                            </div>
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 17%;">
+                                <b><h:outputText value="Situação:"/></b>
+                            </div>
+                            <div class="form-grid-3">
+                                <h:outputText value="#{consultaSolicitacoesMBean.obj.status.descricao}"/>
+                            </div>
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 17%;">
+                                <b><h:outputText value="Justificativa:"/></b>
+                            </div>
+                            <div class="form-grid-3" style="text-align:justify">
+                                <h:outputText value="#{consultaSolicitacoesMBean.obj.descricao}"/>
+                            </div>
+                        </div>
+
+                        <c:if test="#{consultaSolicitacoesMBean.existeArquivoSolicitacao}">
+                            <div class="form-container">
+                                <div class="form-grid-1" style="width: 17%;">
+                                    <b><h:outputText value="Anexo da Solicitação:"/></b>
+                                </div>
+                                <div class="form-grid-3">
+                                    <h:commandLink id="anexoLinkSolicitacao" value="#{consultaSolicitacoesMBean.arquivoSolicitacaoAlteracao.nome}"
+                                                   action="#{arquivoMBean.recuperaArquivo(consultaSolicitacoesMBean.arquivoSolicitacaoAlteracao.id)}"/>
+                                </div>
+                            </div>
+                        </c:if>
+
+                        <c:if test="#{consultaSolicitacoesMBean.existeArquivoPortariaCNE}">
+                            <div class="form-container">
+                                <div class="form-grid-1" style="width: 17%;">
+                                    <b><h:outputText value="Anexo da Portaria do CNE:"/></b>
+                                </div>
+                                <div class="form-grid-3">
+                                    <h:commandLink id="anexoLinkPortaria" value="#{consultaSolicitacoesMBean.arquivoPortariaCNE.nome}"
+                                                   action="#{arquivoMBean.recuperaArquivo(consultaSolicitacoesMBean.arquivoPortariaCNE.id)}"/>
+                                </div>
+                            </div>
+                        </c:if>
+
+
+                    <!-- MUDANÇA DE NOME DO CURSO -->
+                    <div class="form-container">
+                        <h:panelGroup layout="block" styleClass="form-grid-4" id="cursos-nome"    rendered="#{consultaSolicitacoesMBean.obj.contemAlteracaoCurso}">
+                            <table class="listagem">
+                                <caption>Cursos</caption>
+                                <c:forEach items="#{consultaSolicitacoesMBean.obj.programa.cursos}" var="curso">
+                                    <tr>
+                                        <td>
+                                            <div class="form-container">
+                                                <div class="form-grid-2">
+                                                    <b><h:outputText value="#{curso.descricao}"/></b>
+                                                </div>
+                                            </div>
+
+                                            <c:if test="#{curso.selecionado}">
+                                                <div class="form-grid-1" style="width: 14%;">
+                                                    <b><h:outputText value="Novo Nome do Curso:"/></b>
+                                                </div>
+                                                <div class="form-grid-2">
+                                                    <h:outputText value="#{curso.novoNome}" size="255" maxlength="255"/>
+                                                </div>
+                                            </c:if>
+                                        </td>
+                                    </tr>
+                                </c:forEach>
+                            </table>
+                        </h:panelGroup>
+                    </div>
+
+                    <br/>
+                    <rich:collapsiblePanel header="Histórico" switchType="client" expanded="false">
+                        <div class="form-container">
+                            <div class="form-grid-4">
+                                <table class="listagem">
+                                    <thead>
+                                    <tr>
+                                        <th>Usuário</th>
+                                        <th>Data</th>
+                                        <th>Situação</th>
+                                    </tr>
+                                    </thead>
+                                    <c:forEach items="#{consultaSolicitacoesMBean.obj.historicoSolicitacao}" var="s">
+                                        <tr>
+                                            <td>
+                                                <h:outputText value="#{s.nomePessoa} ( #{s.nomeFuncao} )"/>
+                                            </td>
+                                            <td>
+                                                <h:outputText value="#{s.dataCadastro}">
+                                                    <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+                                                </h:outputText>
+                                            </td>
+                                            <td>
+                                                <h:outputText value="#{s.descricaoStatus}"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3">
+                                                <b><h:outputText value="Justificativa/Parecer:"/> </b>
+                                                <h:outputText value="#{s.observacao}"/>
+                                            </td>
+                                        </tr>
+                                    </c:forEach>
+                                </table>
+                            </div>
+                        </div>
+                        <br/>
+                    </rich:collapsiblePanel>
+
+
+
+
+                </div>
+            </div>
+        </h:form>
+
+
+
+
+    </ui:define>
+</ui:composition>
+</html>

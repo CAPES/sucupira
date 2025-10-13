@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de Produção dos Participantes Externos</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+			
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="titulo">
+								Dados para Consulta
+							</div>
+							
+							<div class="form-container obrigatorio">
+								<div class="form-grid-1" style="width: 12%">
+									<h:outputLabel value="Ano de Referência:"/>
+									<h:inputText value="#{relatorioParticipanteExternoMBean.ano}" 
+												onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" 
+												maxlength="4" style="width: 50%"/>								
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2">
+									<h:outputLabel value="Tipo de Participação:"/>
+									<h:selectOneMenu id="idTpParticipacao" value="#{relatorioParticipanteExternoMBean.idTipoParticipacao}" style="width: 40%">
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />									
+										<f:selectItems value="#{relatorioParticipanteExternoMBean.allTiposParticipacaoCombo}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="gerarRelatorio" style="width: 15%;"
+										value="Gerar Relatório" action="#{relatorioParticipanteExternoMBean.gerarRelatorio}">
+									</h:commandButton>
+										
+									<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{relatorioParticipanteExternoMBean.cancelar}" 
+										style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>									
+								</div>
+							</div>
+				       </div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" rendered="#{relatorioParticipanteExternoMBean.mostrarGeracaoRelatorio}">
+		        
+			        <div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<h:panelGroup id="div_to_download" >
+							
+								<h:panelGroup id="div_sem_erro" rendered="#{!relatorioParticipanteExternoMBean.erro}" >
+									<h:commandLink 	action="#{relatorioParticipanteExternoMBean.realizarDownload}" 
+													onclick="$( getId('dialog-modal')).dialog( 'close' )" 
+													value="Clique aqui para realizar o download."
+													rendered="#{relatorioParticipanteExternoMBean.relatorioPronto}"/>
+						
+						            <h:outputText 	id="texto"
+													value="Por favor, aguarde enquanto o relatório está sendo gerado. " 
+													rendered="#{!relatorioParticipanteExternoMBean.relatorioPronto}" />
+													
+									<h:graphicImage value="/images/ajax-loader.gif" rendered="#{!relatorioParticipanteExternoMBean.relatorioPronto}"/>
+								</h:panelGroup>
+								
+								<h:panelGroup id="div_com_erro" rendered="#{relatorioParticipanteExternoMBean.erro}" >
+									<h:outputText 	id="texto_erro" value="Ocorreu um erro na geração do relatório. O Setor responsável já foi notificado sobre este problema através de um e-mail automático e providenciará em breve sua correção."  />
+								</h:panelGroup>
+								
+							</h:panelGroup>
+						</div>
+						
+						<a4j:region>
+							<a4j:poll id="poll" render="div_to_download, poll" enabled="#{!relatorioParticipanteExternoMBean.erro and !relatorioParticipanteExternoMBean.relatorioPronto}" interval="5000"/>
+						</a4j:region>
+					</div>
+					
+		        </h:panelGroup>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

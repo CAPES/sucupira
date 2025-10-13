@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/base_minter_dinter.xhtml">
+		<ui:define name="conteudo_projeto">
+			<div class="titulo-demonstrativo" >
+				Descrição Detalhada e Justificativa
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-4 obrigatorio">
+					<h:outputLabel value="Justificativa:"/>
+					<h:inputTextarea id="justificativa" rows="6" 
+						value="#{descricaoProjetoMinterDinterMBean.obj.justificativaProjeto}"
+					    placeholder="Condições para o desenvolvimento do Projeto.&#10;Garantia do mesmo nível de qualidade exigido no programa regular."
+						onkeydown="limitarCampo(this, 4500);contarCaracteres(this,'qtdJustificativa');" 
+						onkeyup="limitarCampo(this, 4500);contarCaracteres(this,'qtdJustificativa');"
+						onblur="limitarCampo(this, 4500);contarCaracteres(this,'qtdJustificativa');"/>
+					Quantidade de caracteres digitados:
+					<span id="qtdJustificativa">${empty descricaoProjetoMinterDinterMBean.obj.justificativaProjeto.length() ? 
+						'0' : descricaoProjetoMinterDinterMBean.obj.justificativaProjeto.length()}</span>/4500
+				</div>
+			</div>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-4 obrigatorio">
+					<h:outputLabel value="Relevância:"/>
+					<h:inputTextarea id="relevancia" rows="6" 
+						value="#{descricaoProjetoMinterDinterMBean.obj.relevancia}"
+						onkeydown="limitarCampo(this, 4500);contarCaracteres(this,'qtdRelevancia');" 
+						onkeyup="limitarCampo(this, 4500);contarCaracteres(this,'qtdRelevancia');"
+						onblur="limitarCampo(this, 4500);contarCaracteres(this,'qtdRelevancia');"/>
+					Quantidade de caracteres digitados:
+					<span id="qtdRelevancia">${empty descricaoProjetoMinterDinterMBean.obj.relevancia.length() ? 
+						'0' : descricaoProjetoMinterDinterMBean.obj.relevancia.length()}</span>/4500
+				</div>
+			</div>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-4 obrigatorio">
+					<h:outputLabel value="Impacto do Projeto:" rendered="#{!descricaoProjetoMinterDinterMBean.projeto.internacional}"/>
+					<h:outputLabel value="Impacto Geopolítico para a Pós-Graduação Brasileira:" rendered="#{descricaoProjetoMinterDinterMBean.projeto.internacional}"/>
+					<h:inputTextarea id="impactoProjeto" rows="6" 
+						value="#{descricaoProjetoMinterDinterMBean.obj.impacto}"
+						onkeydown="limitarCampo(this, 4500);contarCaracteres(this,'qtdImpactoProjeto');" 
+						onkeyup="limitarCampo(this, 4500);contarCaracteres(this,'qtdImpactoProjeto');"
+						onblur="limitarCampo(this, 4500);contarCaracteres(this,'qtdImpactoProjeto');"/>
+					Quantidade de caracteres digitados:
+					<span id="qtdImpactoProjeto">${empty descricaoProjetoMinterDinterMBean.obj.impacto.length() ? 
+						'0' : descricaoProjetoMinterDinterMBean.obj.impacto.length()}</span>/4500
+				</div>
+			</div>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-4 obrigatorio">
+					<h:outputLabel value="Oferta de Pós Graduação Stricto Sensu na Região e Mesorregião:"/>
+					<h:inputTextarea id="oferta" rows="6" 
+						value="#{descricaoProjetoMinterDinterMBean.obj.oferta}"
+						onkeydown="limitarCampo(this, 4500);contarCaracteres(this,'qtdOferta');" 
+						onkeyup="limitarCampo(this, 4500);contarCaracteres(this,'qtdOferta');"
+						onblur="limitarCampo(this, 4500);contarCaracteres(this,'qtdOferta');"/>
+					Quantidade de caracteres digitados:
+					<span id="qtdOferta">${empty descricaoProjetoMinterDinterMBean.obj.oferta.length() ? 
+						'0' : descricaoProjetoMinterDinterMBean.obj.oferta.length()}</span>/4500
+				</div>
+			</div>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+				
+					<h:commandButton styleClass="btn" style="width: 15%;" value="&lt;&lt; Voltar" action="#{descricaoProjetoMinterDinterMBean.voltar}"/>
+					
+					<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" action="#{cadastroProjetoMinterDinterMBean.voltarListagem}"
+						onclick="if(!cancelarOperacao()) return false"/>
+						
+					<h:commandButton styleClass="btn" style="width: 22% !important;" value="Salvar e Avançar >>" action="#{descricaoProjetoMinterDinterMBean.proximo}"/>
+				</div>
+			</div>
+			
+		</ui:define>
+	</ui:composition>
+</html>

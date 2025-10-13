@@ -1,0 +1,36 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:componenteConsulta="http://java.sun.com/jsf/composite/componenteConsulta">
+
+<composite:interface>
+	<composite:attribute name="idCombo" required="true"/>
+
+	<composite:attribute name="idCheck" default="idCheck" shortDescription="Identificador do checkbox que marca se o filtro será utilizado na consulta"/>
+	<composite:attribute name="valorCheck" default="false" shortDescription="Valor do checkbox que marca se o filtro será utilizado na consulta"/>
+	<composite:attribute name="disabledCheck" default="false" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será desabilitado."/>
+	<composite:attribute name="renderedCheck" default="true" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será renderizado."/>
+	
+	<composite:attribute name="label" default="Programa:" />
+	<composite:attribute name="programa" required="true" shortDescription="Programa onde será salvo o programa selecionado." type="br.gov.capes.sucupira.gestaoppg.dominio.Programa"/>
+	<composite:attribute name="disabledCampo" default="false" shortDescription="Indica se o campo será desabilitado."/>
+	<composite:attribute name="listaProgramas" required="true" shortDescription="Lista de programas que popularão o combo." />
+	
+	<composite:attribute name="execute"/>
+	<composite:attribute name="render"/>
+	
+</composite:interface>
+<composite:implementation>
+	
+	<componenteConsulta:combo valorCheck="#{cc.attrs.valorCheck}" idCombo="#{cc.attrs.idCombo}" itensCombo="#{cc.attrs.listaProgramas}" labelCombo="#{cc.attrs.label}" 
+		valorCombo="#{cc.attrs.programa.id}" idCheck="#{cc.attrs.idCheck}" disabledCombo="#{cc.attrs.disabledCampo}" classDivCombo="form-grid-3" 
+		disabledCheck="#{cc.attrs.disabledCheck}" renderedCheck="#{cc.attrs.renderedCheck}" execute="#{cc.attrs.execute}" render="#{cc.attrs.render}">
+		<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+	</componenteConsulta:combo>
+	
+</composite:implementation>
+</html>

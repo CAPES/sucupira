@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:t="http://myfaces.apache.org/tomahawk"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+>
+<ui:composition template="/layout/public/base_publica_interna.xhtml">
+  <ui:define name="titulo_pagina">
+    <h1 class="panel-title">Resposta à Diligência</h1>
+  </ui:define>
+  <ui:define name="conteudo">
+    <h:form id="form" enctype="multipart/form-data">
+      <h3>Dados da Diligência</h3>
+      <div class="row">
+        <div class="col-md-3">
+          <b><h:outputText value="Número/Ano:" /></b>
+        </div>
+        <div class="col-md-8">
+          <h:outputText
+            value="#{manutencaoRespostaDiligenciaMBean.obj.diligencia.numeroAno}"
+          />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-3">
+          <b><h:outputText value="Tipo de Etapa:" /></b>
+        </div>
+        <div class="col-md-8">
+          <h:outputText
+            value="#{manutencaoRespostaDiligenciaMBean.obj.diligencia.tipoEtapa.nmTipoEtapa}"
+          />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-3">
+          <b><h:outputText value="Status da Diligência:" /></b>
+        </div>
+        <div class="col-md-8">
+          <h:outputText
+            value="#{manutencaoRespostaDiligenciaMBean.obj.diligencia.nomeStatus}"
+          />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-3">
+          <b><h:outputText value="Data da Solicitação:" /></b>
+        </div>
+        <div class="col-md-8">
+          <h:outputText
+            value="#{manutencaoRespostaDiligenciaMBean.obj.diligencia.dataCadastro}"
+          >
+            <f:convertDateTime pattern="dd/MM/yyyy" />
+          </h:outputText>
+        </div>
+      </div>
+      <h3>Dados da Proposta</h3>
+      <c:set var="p" value="#{manutencaoRespostaDiligenciaMBean.obj.proposta}"/>
+      <div class="row">
+        <div class="col-md-3">
+          <b><h:outputText value="Número/Ano:" /></b>
+        </div>
+        <div class="col-md-8">
+          <h:outputText value="#{p.numeroAno}" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-3">
+          <b><h:outputText value="Situação:" /></b>
+        </div>
+        <div class="col-md-8">
+          <h:outputText value="#{p.situacao.tipo.nome}" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-3">
+          <b><h:outputText value="Instituição de Ensino:" /></b>
+        </div>
+        <div class="col-md-8">
+          <h:outputText value="#{p.intituicaoEnsino.instituicao.nmPessoa}"/>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-3">
+          <b><h:outputText value="Pró-Reitor(a):" /></b>
+        </div>
+        <div class="col-md-8">
+          <h:outputText value="#{p.intituicaoEnsino.proReitor.nome}" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-3">
+          <b><h:outputText value="Programa:" /></b>
+        </div>
+        <div class="col-md-8">
+          <h:outputText value="#{p.descricaoPrograma}" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-3">
+          <b><h:outputText value="Área Básica Submissão:" /></b>
+        </div>
+        <div class="col-md-8">
+          <h:outputText value="#{p.areaConhecimentoSubmissao.nome}" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-3">
+          <b><h:outputText value="Área de Avaliação Submissão:" /></b>
+        </div>
+        <div class="col-md-8">
+          <h:outputText value="#{p.areaAvaliacaoSubmissao.nome}" />
+        </div>
+      </div>
+      <br />
+      <div class="row">
+        <div class="col-md-12">
+          Para visualizar os dados gerais da proposta,
+          <h:commandLink
+            action="#{consultadorPropostaMBean.gerarRelatorio(p,true)}"
+            target="_blank">clique aqui
+          </h:commandLink>
+          para gerar o relatório.
+        </div>
+      </div>
+      <br />
+      <div class="row">
+        <div class="col-xs-12 table-responsive">
+          <h1>Documentos anexados a Proposta</h1>
+          <div class="resultados">
+            <table class="table table-bordered table-condensed">
+              <ui:repeat var="doc" value="#{p.documentos}">
+                <tr>
+                  <td><h:commandLink
+                      action="#{arquivoSucupiraMBean.recuperaArquivo(doc.idDocumento, p)}"
+                      value="#{arquivoSucupiraMBean.recuperaInformacoesArquivo(doc.idDocumento, p).nome}"
+                    /></td>
+                </tr>
+              </ui:repeat>
+            </table>
+          </div>
+        </div>
+      </div>
+      <h3>Resposta da Diligência</h3>
+      <div class="row">
+        <div class="col-md-12">
+          <h:outputLabel for="tipoDiligenciaCombo" value="Tipo de Diligência:"/>
+          <h:selectOneMenu id="tipoDiligenciaCombo"
+            label="tipoDiligenciaCombo" styleClass="form-control"
+            value="#{manutencaoRespostaDiligenciaMBean.tipoSubDiligencia}"
+            valueChangeListener="#{manutencaoRespostaDiligenciaMBean.selecionarSubDiligencia}">
+            <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+            <f:selectItems value="#{manutencaoRespostaDiligenciaMBean.tiposSubDiligencia}"/>
+            <a4j:ajax oncomplete="this.form.submit()" execute="form" />
+          </h:selectOneMenu>
+        </div>
+      </div>
+      <h:panelGroup rendered="#{manutencaoRespostaDiligenciaMBean.subDiligencia != null}">
+        <br/>
+        <h:panelGroup rendered="#{manutencaoRespostaDiligenciaMBean.subDiligencia.tipoSubDiligencia.subDiligenciaDocumental}">
+          <ui:include src="/public/diligencia/formRespostaDocumental.xhtml"/>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{manutencaoRespostaDiligenciaMBean.subDiligencia.tipoSubDiligencia.subDiligenciaVisita}">
+          <ui:include src="/public/diligencia/formRespostaVisita.xhtml" />
+        </h:panelGroup>
+      </h:panelGroup>
+      <br/>
+      <div class="row">
+        <div class="col-md-12 controles text-center">
+          <div class="btn-group">
+            <h:commandButton styleClass="btn btn-default" id="voltar" value="Voltar" action="#{solicitacaoPropostaProgramaMBean.minhasPropostas}"/>
+          </div>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

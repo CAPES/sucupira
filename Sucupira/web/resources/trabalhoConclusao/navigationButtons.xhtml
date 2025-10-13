@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+	
+	<composite:interface>
+		<composite:attribute name="nrAbaAtual" default="1" shortDescription="Indica o número da aba atual"/>
+	</composite:interface>
+	
+	<composite:implementation>
+		<div class="form-container">
+			<div class="form-grid-4" align="center">
+				<h:commandButton styleClass="btn" id="voltar" style="width: 15%;" value="&lt;&lt; Voltar" 
+					action="#{manutencaoTrabalhoConclusaoMBean.mudarAba(cc.attrs.nrAbaAtual, cc.attrs.nrAbaAtual - 1)}"
+					rendered="#{cc.attrs.nrAbaAtual != 1}"/>
+				&nbsp;
+				<h:commandButton styleClass="btn" id="btnCancelarProfissional" value="Cancelar" action="#{producaoMBean.cancelar}" 
+					immediate="true" style="width: 15%;" onclick="return cancelarOperacao();"/>
+				&nbsp;
+				<h:commandButton styleClass="#{cc.attrs.nrAbaAtual == 1 ? 'btn' : 'btn only-one-click'}" id="proximo" style="width: 17% !important;" 
+					value="#{manutencaoTrabalhoConclusaoMBean.ultimaAba(cc.attrs.nrAbaAtual) ? 'Concluir' : 'Salvar e Avançar >>'}" 
+					action="#{manutencaoTrabalhoConclusaoMBean.proximaAba(cc.attrs.nrAbaAtual)}" 
+					onclick="#{cc.attrs.nrAbaAtual == 1 ? 'return mensagemOrientacao();' : 'return true;'}"/>
+			</div>
+		</div>
+		<script>
+			function mensagemOrientacao(){	
+				return confirm(	"Caro Coordenador(a), a conclus\u00e3o desta opera\u00e7\u00e3o poder\u00e1 "
+								+ "acarretar em modifica\u00e7\u00f5es no per\u00edodo das orienta\u00e7\u00f5es associadas ao discente."
+								+ "\nAten\u00e7\u00e3o! Caso o (a) discente possua bolsa, esta opera\u00e7\u00e3o implicar\u00e1 no cancelamento da bolsa! "
+								+ "E, tratando-se de bolsista do SCBA, o procedimento impedir\u00e1 o pagamento da bolsa no m\u00eas corrente. "
+								+ "Caso o (a) bolsista tenha direito a receber no m\u00eas corrente, favor efetuar a mudan\u00e7a da situa\u00e7\u00e3o ap\u00f3s o pagamento. "
+								+ "Qualquer d\u00favida favor contatar a Central de Atendimento ao Usu\u00e1rio (CAU) pelo telefone 0800-616161 op\u00e7\u00e3o 7.\n"
+								+ "Deseja confirmar esta opera\u00e7\u00e3o? ");
+			}
+		</script>
+	</composite:implementation>
+
+</html>

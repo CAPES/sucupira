@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+	
+	<composite:interface componentType="componente">
+		<composite:attribute name="label" default="Exportar relatório para: "
+			shortDescription="Indica o label do componente. Por padrão é Exportar relatório para."/>
+		
+		<composite:attribute name="listaDeTipoExportacao" default="#{componenteExportacaoMBean.itemExportacao}" 
+			shortDescription="Lista de itens utilizados na montagem do componente"/>
+		
+		<composite:attribute name="radioValue" required="true" type="br.gov.capes.arq.componente.dominio.ETipoExportacao" />
+	</composite:interface>
+	
+	<composite:implementation>
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 3%;">
+				<br/>
+			</div>
+			<div class="form-grid-3">
+				<h:outputLabel value="#{cc.attrs.label}"/>
+				<h:selectOneRadio value="#{cc.attrs.radioValue}" styleClass="radioright">
+					<f:selectItems value="#{cc.attrs.listaDeTipoExportacao}"/>
+					<composite:insertChildren/>
+				</h:selectOneRadio>
+			</div>
+		</div>
+	</composite:implementation>
+</html>

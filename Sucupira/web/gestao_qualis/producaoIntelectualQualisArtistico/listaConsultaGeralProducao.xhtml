@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Consultas</li>
+			<li>Consulta Geral de Produções</li>			
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Dados para Consulta
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br/>
+						</div>
+						<div class="form-grid-2 obrigatorio">
+							<h:outputLabel value="Evento de Classificação:"/>
+							<h:selectOneMenu id="evento" label="areaAvaliacao" value="#{producaoIntelectualQualisMBean.evento.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{producaoIntelectualQualisMBean.eventos}"/>
+								<f:ajax event="change" execute="form" render="form"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br/>
+						</div>
+						<div class="form-grid-2 obrigatorio">
+							<h:outputLabel for="area" value="Área de Avaliação"/>
+							<h:selectOneMenu id="area" label="area" value="#{producaoIntelectualQualisMBean.area.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{areaAvaliacaoMBean.areasAvaliacao}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkAno" value="#{producaoIntelectualQualisMBean.checkAno}"/>
+						</div>
+						<div class="form-grid-1">
+							<h:outputLabel value="Ano da Produção:" onclick="check('form:checkAno')"/>
+							<h:inputText value="#{producaoIntelectualQualisMBean.ano}" onclick="check('form:checkAno')" style="width: 20%;" maxlength="4" size="4" alt="ano"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkTitulo" value="#{producaoIntelectualQualisMBean.checkTitulo}" />
+						</div>
+						<div class="form-grid-3" style="width: 60%;">
+							<h:outputLabel value="Título:" onclick="check('form:checkTitulo')" />
+							<h:inputText value="#{producaoIntelectualQualisMBean.titulo}" onclick="check('form:checkTitulo')" maxlength="250" />
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkEstrato" value="#{producaoIntelectualQualisMBean.checkEstrato}"/>							
+						</div>
+						<div class="form-grid-3" style="width: 25%;"> 
+							<h:outputLabel value="Estrato:" onclick="check('form:checkEstrato')"/>
+							<h:selectOneMenu 	id="estrato" 
+												value="#{producaoIntelectualQualisMBean.estrato.id}"
+												onclick="check('form:checkEstrato')" >
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{producaoIntelectualQualisMBean.allEstratos}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkClassificacao" value="#{producaoIntelectualQualisMBean.checkClassificacao}" />
+						</div>
+						<div class="form-grid-3" style="width: 25%;">
+							<h:outputLabel value="Classificação" onclick="check('form:checkClassificacao')"/>
+							<h:selectOneMenu 	id="classificacao"
+												value="#{producaoIntelectualQualisMBean.classificacao}" 
+												onclick="check('form:checkClassificacao')">												
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{producaoIntelectualQualisMBean.allClassificacao}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<sucupira:exportacaoPDF submit="false" radioValue="#{producaoIntelectualQualisMBean.tipoExibicaoRelatorio}"/>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="consultar" value="Consultar" action="#{producaoIntelectualQualisMBean.consultar}" style="width:15%;"/>
+							<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{producaoIntelectualQualisMBean.cancelar()}" 
+								style="width:15%;" onclick="if(!cancelarOperacao()) return false" />
+						</div>
+					</div>
+					<br />	
+					
+					<h:panelGroup id="listagem" layout="block" rendered="#{not empty producaoIntelectualQualisMBean.classificacoes}">
+											
+						<div class="titulo">
+							Produções					
+						</div>
+						
+						<table class="listagem tablesorter">
+							<thead>
+								<tr>									
+									<th>Título</th>
+									<th>Área de Avaliação</th>
+									<th style="text-align: center;">Estrato</th>
+									<th>Classificação</th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat var="c" value="#{producaoIntelectualQualisMBean.classificacoes}">
+									<tr>										
+										<td>
+											<h:outputText value="#{c.producao.nome}" />
+										</td>
+										<td>
+											<h:outputText value="#{c.faseEvento.area.nome}" />
+										</td>
+										<td style="text-align: center;">
+											<h:outputText value="#{c.estrato.sigla}" />
+										</td>
+										<td>
+											<h:outputText value="#{c.faseEvento.situacao.tipo.nome}" />
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+						<sucupira:paginacao  valueMBean="#{producaoIntelectualQualisMBean}" reRender="form" />
+					</h:panelGroup>				
+				</div>
+			</div>
+		</h:form>			
+	</ui:define>
+</ui:composition>
+</html>

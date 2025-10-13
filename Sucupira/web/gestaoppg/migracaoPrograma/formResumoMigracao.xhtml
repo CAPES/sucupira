@@ -1,0 +1,705 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:componenteSucupira="http://java.sun.com/jsf/composite/componenteSucupira"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+      xmlns:componenteFormulario="http://java.sun.com/jsf/composite/componenteFormulario"
+      xmlns:componenteConsulta="http://java.sun.com/jsf/composite/componenteConsulta"
+      xmlns:navigationTabsButtons="http://java.sun.com/jsf/composite/navigationTabsButtons"
+      xmlns:a4j="http://richfaces.org/a4j">
+
+	<ui:composition template="/gestaoppg/migracaoPrograma/baseMigracaoPrograma.xhtml">
+		<ui:define name="navigationTabs">
+			<navigationTabsButtons:navigationTabs nrAbaAtual="3"
+					managedBean="#{resumoMigracaoProgramaMBean.controlador}" />
+		</ui:define>
+		<ui:define name="formContent">
+				
+			<componenteVisualizacao:labelValor labelCampo="Tipo de Migração:" valorCampo="#{resumoMigracaoProgramaMBean.controlador.obj.tipo.toString()}"/>
+			
+			<br />
+			
+			<componenteVisualizacao:tituloDemonstrativo valorTitulo="Origem"/>
+			
+			<componenteVisualizacao:labelValor labelCampo="Instituição de Ensino Superior:" valorCampo="#{resumoMigracaoProgramaMBean.programaIesOrigem.instituicaoEnsino.nomeSigla}"/>
+			
+			<componenteVisualizacao:labelValor labelCampo="Programa:" valorCampo="#{resumoMigracaoProgramaMBean.programaIesOrigem.programa.descricao}"/>
+			
+			<h:panelGroup rendered="#{resumoMigracaoProgramaMBean.controlador.obj.tipo != 'DESMEMBRAMENTO'}">
+				<br />
+				<center>
+					<h:dataTable styleClass="listagem" value="#{resumoMigracaoProgramaMBean.cursosOrigem}" var="curso" style="width: 80%;">
+						
+						<f:facet name="caption">
+							Cursos
+						</f:facet>
+						
+						<h:column>
+							<f:facet name="header">
+								Nome
+							</f:facet>
+							<h:outputText value="#{curso.nome}" />
+						</h:column>
+					
+						<h:column>
+							<f:facet name="header">
+								Código
+							</f:facet>
+							<h:outputText value="#{curso.codigo}" />
+						</h:column>
+					
+						<h:column>
+							<f:facet name="header">
+								Nível
+							</f:facet>
+							<h:outputText value="#{curso.grauAcademico.denominacao}" />
+						</h:column>
+						
+						<h:column>
+							<f:facet name="header">
+								Conceito
+							</f:facet>
+							<h:outputText value="#{curso.cursoConceito.csConceito}" />
+						</h:column>
+					
+					</h:dataTable>
+				</center>
+			
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{resumoMigracaoProgramaMBean.controlador.obj.tipo == 'DESMEMBRAMENTO'}">
+				<componenteVisualizacao:labelValor labelCampo="Curso Desmembrado:" valorCampo="#{resumoMigracaoProgramaMBean.cursoOrigem.descricao}"/>
+			</h:panelGroup>
+			
+			<br />
+			
+			<componenteVisualizacao:tituloDemonstrativo valorTitulo="Destino"/>
+			
+			<componenteVisualizacao:labelValor labelCampo="Instituição de Ensino Superior:" valorCampo="#{resumoMigracaoProgramaMBean.iesDestino.nomeSigla}"/>
+			
+			<h:panelGroup rendered="#{resumoMigracaoProgramaMBean.controlador.obj.tipo == 'FUSAO'}">
+				<componenteVisualizacao:labelValor labelCampo="Programa:" valorCampo="#{resumoMigracaoProgramaMBean.programaDestino.descricao}"/>
+			</h:panelGroup>
+			
+			<br />
+			
+			<componenteVisualizacao:tituloDemonstrativo valorTitulo="Dados da Migração"/>
+			
+			<componenteVisualizacao:labelValorData labelCampo="Data de Referência:" valorCampo="#{resumoMigracaoProgramaMBean.controlador.obj.dataReferencia}"/>
+	
+	
+			<h:panelGroup rendered="#{resumoMigracaoProgramaMBean.controlador.obj.tipo == 'FUSAO'}">
+				<br />
+			
+				<componenteVisualizacao:tituloPadrao valorCampo="Conceito do Curso"/>
+
+				<h:dataTable styleClass="listagem" value="#{resumoMigracaoProgramaMBean.cursosConceito}" var="conceito" >
+					
+					<h:column>
+						<f:facet name="header">
+							Nível
+						</f:facet>
+						<h:outputText value="#{conceito.grauAcademico.denominacao}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							Nome
+						</f:facet>
+						<h:outputText value="#{conceito.nome}" />
+					</h:column>
+				
+					<h:column>
+						<f:facet name="header">
+							Código
+						</f:facet>
+						<h:outputText value="#{conceito.codigo}" />
+					</h:column>
+					<h:column>
+						<f:facet name="header">
+							Conceito
+						</f:facet>
+						<h:outputText value="#{conceito.cursoConceito.csConceito}" />
+					</h:column>
+				</h:dataTable>
+				
+				
+			</h:panelGroup>
+	
+			<h:panelGroup rendered="#{not empty resumoMigracaoProgramaMBean.controlador.obj.areasConcentracao}">
+				<br />
+				<h:dataTable id="areasConcentracao" styleClass="listagem" value="#{resumoMigracaoProgramaMBean.controlador.obj.areasConcentracao}" 
+					 var="area">
+					
+					<f:facet name="caption">
+						Área de Concentração
+					</f:facet>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Nome" />
+						</f:facet>
+						<h:outputText value="#{area.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Início" />
+						</f:facet>
+						<h:outputText value="#{area.dataInclusao}" >
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Fim" />
+						</f:facet>
+						<h:outputText value="#{area.dataExclusao}" rendered="#{not empty area.dataExclusao}">
+							<f:convertDateTime pattern="dd/mm/yyyy"/>
+						</h:outputText>
+					</h:column>
+					
+				</h:dataTable>
+			</h:panelGroup>	
+			
+			<h:panelGroup rendered="#{not empty resumoMigracaoProgramaMBean.controlador.obj.linhasPesquisa}">
+				<br />
+				<h:dataTable id="linhasPesquisa" styleClass="listagem" value="#{resumoMigracaoProgramaMBean.controlador.obj.linhasPesquisa}" 
+					var="linha">
+					
+					<f:facet name="caption">
+						Linha de Pesquisa
+					</f:facet>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Nome" />
+						</f:facet>
+						<h:outputText value="#{linha.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Área de Concentração" />
+						</f:facet>
+						<h:outputText value="#{linha.areaConcentracaoPrograma.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Início" />
+						</f:facet>
+						<h:outputText value="#{linha.dhInicio}" >
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Fim" />
+						</f:facet>
+						<h:outputText value="#{linha.dhFim}" rendered="#{not empty linha.dhFim}">
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</h:column>
+					
+				</h:dataTable>	
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{not empty resumoMigracaoProgramaMBean.controlador.obj.financiadores}">
+				<br />
+			
+				<h:dataTable id="financiadores" styleClass="listagem" value="#{resumoMigracaoProgramaMBean.controlador.obj.financiadores}" 
+					var="financiador">
+					
+					<f:facet name="caption">
+						Financiador
+					</f:facet>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Nome" />
+						</f:facet>
+						<h:outputText value="#{financiador.financiador.pessoa.nmPessoa}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Programa de Fomento" />
+						</f:facet>
+						<h:outputText value="#{financiador.nomeProgramaFomento}"/>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Início" />
+						</f:facet>
+						<h:outputText value="#{financiador.dtInicio}" >
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Fim" />
+						</f:facet>
+						<h:outputText value="#{financiador.dtFim}" rendered="#{not empty financiador.dtFim}">
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</h:column>
+					
+				</h:dataTable>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{not empty resumoMigracaoProgramaMBean.controlador.obj.projetosPesquisa}">
+				<br />
+				<h:dataTable id="projetosPesquisa" styleClass="listagem" value="#{resumoMigracaoProgramaMBean.controlador.obj.projetosPesquisa}" 
+					var="projetoPesquisa">
+					
+					<f:facet name="caption">
+						Projeto de Pesquisa
+					</f:facet>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Nome" />
+						</f:facet>
+						<h:outputText value="#{projetoPesquisa.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Natureza" />
+						</f:facet>
+						<h:outputText value="#{projetoPesquisa.natureza.nome}"/>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Situação" />
+						</f:facet>
+						<h:outputText value="#{projetoPesquisa.situacaoAtual.situacao.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Data da Situação" />
+						</f:facet>
+						<h:outputText value="#{projetoPesquisa.situacaoAtual.dataSituacao}" >
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Responsável" />
+						</f:facet>
+						<h:outputText value="#{projetoPesquisa.membroResponsavel.nomeCategoria}" >
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</h:column>
+				</h:dataTable>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{not empty resumoMigracaoProgramaMBean.controlador.obj.disciplinas}">
+				<br />
+				<h:dataTable id="disciplinas" styleClass="listagem" value="#{resumoMigracaoProgramaMBean.controlador.obj.disciplinas}"
+					var="disciplina">
+					
+					<f:facet name="caption">
+						Disciplina
+					</f:facet>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Sigla" />
+						</f:facet>
+						<h:outputText value="#{disciplina.sigla}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Número" />
+						</f:facet>
+						<h:outputText value="#{disciplina.numero}"/>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Nome" />
+						</f:facet>
+						<h:outputText value="#{disciplina.nome}"/>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Creditos" />
+						</f:facet>
+						<h:outputText value="#{disciplina.creditos}" escape="false"/>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Obrigatória?" />
+						</f:facet>
+						<h:outputText value="SIM" rendered="#{disciplina.obrigatoria}"/>
+						<h:outputText value="NÃO" rendered="#{!disciplina.obrigatoria}"/>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Início" />
+						</f:facet>
+						<h:outputText value="#{disciplina.dataInclusao}" >
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Fim" />
+						</f:facet>
+						<h:outputText value="#{disciplina.dataExclusao}" rendered="#{not empty disciplina.dataExclusao}">
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</h:column>
+				</h:dataTable>
+			</h:panelGroup>	
+			
+			<h:panelGroup rendered="#{not empty resumoMigracaoProgramaMBean.controlador.obj.turmas}">
+				<br />
+				<h:dataTable id="turmas" styleClass="listagem" value="#{resumoMigracaoProgramaMBean.controlador.obj.turmas}" 
+					var="turma">
+					
+					<f:facet name="caption">
+						Turma
+					</f:facet>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Período/Ano" />
+						</f:facet>
+						<h:outputText value="#{turma.periodoAno}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Disciplina" />
+						</f:facet>
+						<h:outputText value="#{turma.disciplina.nome}"/>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Docentes" />
+						</f:facet>
+						<h:outputText value="#{turma.descricaoDocentesTurma}" escape="false"/>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Cursos" />
+						</f:facet>
+						<h:outputText value="#{turma.descricaoCursos}" escape="false"/>
+					</h:column>
+					
+				</h:dataTable>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{not empty resumoMigracaoProgramaMBean.controlador.obj.formularios}">
+				<br />
+				<h:dataTable id="formularios" styleClass="listagem" value="#{resumoMigracaoProgramaMBean.controlador.obj.formularios}" 
+					var="formulario">
+					
+					<f:facet name="caption">
+						Proposta do Programa
+					</f:facet>
+						
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Ano Base" />
+						</f:facet>
+						<h:outputText value="#{formulario.anoBase}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Nome" />
+						</f:facet>
+						<h:outputText value="#{formulario.nome}"/>
+					</h:column>
+					
+				</h:dataTable>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{not empty resumoMigracaoProgramaMBean.controlador.obj.discentes}">
+				<br />
+				<h:dataTable id="discentes" styleClass="listagem" value="#{resumoMigracaoProgramaMBean.controlador.obj.discentes}" 
+					var="discente">
+					
+					<f:facet name="caption">
+						Discente
+					</f:facet>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Nome" />
+						</f:facet>
+						<h:outputText value="#{discente.pessoa.nmPessoa}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Nível" />
+						</f:facet>
+						<h:outputText value="#{discente.grauAcademico.denominacao}"/>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Situação" />
+						</f:facet>
+						<h:outputText value="#{discente.situacaoAtual.discenteSituacao.denominacao}"/>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Data da Situação" />
+						</f:facet>
+						<h:outputText value="#{discente.situacaoAtual.data}" >
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</h:column>
+					
+				</h:dataTable>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{not empty resumoMigracaoProgramaMBean.controlador.obj.docentes}">
+				<br />
+				<h:dataTable id="docentes" styleClass="listagem" value="#{resumoMigracaoProgramaMBean.controlador.obj.docentes}"
+					var="docente">
+					
+					<f:facet name="caption">
+						Docente
+					</f:facet>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Nome" />
+						</f:facet>
+						<h:outputText value="#{docente.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Categoria" />
+						</f:facet>
+						<h:outputText value="#{docente.categoriaDocente.denominacao}"/>
+					</h:column>
+					
+				</h:dataTable>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{not empty resumoMigracaoProgramaMBean.controlador.obj.participantes}">
+				<br />
+				<h:dataTable id="participantes" styleClass="listagem" value="#{resumoMigracaoProgramaMBean.controlador.obj.participantes}"
+					var="participante">
+					
+					<f:facet name="caption">
+						Participante Externo
+					</f:facet>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Nome" />
+						</f:facet>
+						<h:outputText value="#{participante.pessoa.nmPessoa}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="País de Origem" />
+						</f:facet>
+						<h:outputText value="#{participante.pessoa.pais.nmPais}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Instituição de Origem" />
+						</f:facet>
+						<h:outputText value="#{participante.instituicaoEnsinoOrigem.nomeSigla}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Tipo de Participação" />
+						</f:facet>
+						<h:outputText value="#{participante.descricaoTipoParticipacao}"/>
+					</h:column>
+					
+				</h:dataTable>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{not empty resumoMigracaoProgramaMBean.controlador.obj.producoes}">
+				<br />
+				<h:dataTable id="producoes" styleClass="listagem" value="#{resumoMigracaoProgramaMBean.controlador.obj.producoes}" 
+					var="producao">
+					<f:facet name="caption">
+						Produção Intelectual
+					</f:facet>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Título" />
+						</f:facet>
+						<h:outputText value="#{producao.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Autor Principal" />
+						</f:facet>
+						<h:outputText value="#{producao.autorPrincipal.pessoa.nmPessoa}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Tipo de Produção" />
+						</f:facet>
+						<h:outputText value="#{producao.tipo.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Subtipo de Produção" />
+						</f:facet>
+						<h:outputText value="#{producao.subtipo.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Data da Produção" />
+						</f:facet>
+						<h:outputText value="#{producao.dataProducao}" >
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</h:column>
+					
+				</h:dataTable>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{not empty resumoMigracaoProgramaMBean.controlador.obj.producoesRelevantes}">
+				<br />
+				
+				<h:dataTable id="relevantes" styleClass="listagem" value="#{resumoMigracaoProgramaMBean.controlador.obj.producoesRelevantes}" 
+					var="producaoRelevante">
+					
+					<f:facet name="caption">
+						Produção Relevante
+					</f:facet>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Ordem" />
+						</f:facet>
+						<h:outputText value="#{producaoRelevante.nrOrdem}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Título" />
+						</f:facet>
+						<h:outputText value="#{producaoRelevante.producao.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Autor Principal" />
+						</f:facet>
+						<h:outputText value="#{producaoRelevante.producao.autorPrincipal.pessoa.nmPessoa}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Tipo de Produção" />
+						</f:facet>
+						<h:outputText value="#{producaoRelevante.producao.tipo.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Subtipo de Produção" />
+						</f:facet>
+						<h:outputText value="#{producaoRelevante.producao.subtipo.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Data da Produção" />
+						</f:facet>
+						<h:outputText value="#{producaoRelevante.producao.dataProducao}" >
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</h:column>
+					
+				</h:dataTable>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{not empty resumoMigracaoProgramaMBean.controlador.obj.trabalhosConclusao}">
+				<br />
+				<h:dataTable id="trabalhosConclusao" styleClass="listagem" value="#{resumoMigracaoProgramaMBean.controlador.obj.trabalhosConclusao}"
+					var="trabalhoConclusao">
+					
+					<f:facet name="caption">
+						Trabalho de Conclusão
+					</f:facet>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Título" />
+						</f:facet>
+						<h:outputText value="#{trabalhoConclusao.producao.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Autor Principal" />
+						</f:facet>
+						<h:outputText value="#{trabalhoConclusao.orientador.relacionamentoPessoa.pessoa.nmPessoa}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Subtipo de Produção" />
+						</f:facet>
+						<h:outputText value="#{trabalhoConclusao.producao.subtipo.nome}" />
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Data da Defesa" />
+						</f:facet>
+						<h:outputText value="#{trabalhoConclusao.producao.dataProducao}" >
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</h:column>
+					
+				</h:dataTable>
+			</h:panelGroup>
+			
+			<sucupira:confirmacaoCPFSenha/>
+			
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<navigationTabsButtons:navigationButtons nrAbaAtual="3" isSalvarContinuar="false" isOpcaoSalvar="false" 
+				managedBean="#{resumoMigracaoProgramaMBean.controlador}"/>
+		</ui:define>
+	</ui:composition>
+</html>

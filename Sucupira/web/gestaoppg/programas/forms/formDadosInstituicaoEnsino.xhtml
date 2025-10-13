@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:formPrograma="http://java.sun.com/jsf/composite/formPrograma">
+
+	<ui:composition template="/gestaoppg/programas/forms/baseFormPrograma.xhtml">
+		
+		<ui:define name="navigationTabs">
+			<formPrograma:navigationTabs nrAbaAtual="2"/>
+		</ui:define>
+	
+		<ui:define name="formContent">
+		
+			<div class="form-grid-2">
+			   <h:messages errorClass="mensagem erro" for="latitude"/>
+			   <h:messages errorClass="mensagem erro" for="longitude"/>
+			</div>
+							
+			<div class="titulo-demonstrativo">
+				Dados Básicos
+			</div>
+			
+			<h:panelGroup layout="block" styleClass="form-container" rendered="#{programaInstituicaoEnsinoMBean.moduloGestaoPPG}">
+				<div class="form-grid-2 obrigatorio">									
+					<h:outputLabel for="autocompleteIes" value="Instituição de Ensino Superior" />																				
+					
+					<sucupira:autocomplete id="autocompleteIes"
+					 		value="#{programaInstituicaoEnsinoMBean.obj.instituicaoEnsino.nmPessoa}" 
+					 		valueId="#{programaInstituicaoEnsinoMBean.obj.instituicaoEnsino.id}" 
+						 	completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+						 	listener="#{programaInstituicaoEnsinoMBean.selecionarInstituicaoEnsino}" 
+						 	reRender="	:form:cep 
+									 	:form:logradouro 
+									 	:form:numero 
+									 	:form:complemento 
+									 	:form:bairro 
+									 	:form:idUF 
+									 	:form:idMunicipio" />
+				
+				</div>
+			</h:panelGroup>
+			
+			<input type="hidden" id="sgIes" value="#{programaInstituicaoEnsinoMBean.obj.instituicaoEnsino.sgInstituicaoEnsino}" /> 
+			<h:panelGroup layout="block" styleClass="form-container" rendered="#{!programaInstituicaoEnsinoMBean.moduloGestaoPPG}">
+				<div class="form-grid-4">	
+					<b>Instituição de Ensino Superior: </b>
+					<h:outputText value="#{programaInstituicaoEnsinoMBean.obj.instituicaoEnsino.nmPessoa}"/>											
+				</div>													
+			</h:panelGroup>
+			
+			<a4j:region>
+			
+				<div class="form-container">
+					<div class="form-grid-1 obrigatorio">
+					 	<h:outputLabel for="cep" value="CEP: "/>						
+						<h:inputText alt="cep" id="cep" value="#{programaInstituicaoEnsinoMBean.obj.enderecoFisico.nrCep}" maxlength="9">
+							<f:converter converterId="cepConverter" />
+							<a4j:ajax event="blur" status="status_identificador_cep" listener="#{programaInstituicaoEnsinoMBean.atualizarEnderecoCEP}" 
+								render="form:logradouro,
+										form:numero,
+										form:complemento,
+										form:bairro,
+										form:idUF,
+										form:idMunicipio" />
+						</h:inputText>
+					</div>
+					<div class="form-grid-3">
+						<br/>
+						<span >
+							<h:graphicImage value="/images/ico-help.png" title="Ao preencher o CEP os dados do endereço serão preenchidos."/>
+						</span>
+						
+						<a4j:status name="status_identificador_cep">
+							<f:facet name="start">
+								<h:graphicImage url="/images/ajax-loader.gif" />
+							</f:facet>
+						</a4j:status>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-3 obrigatorio">
+							<h:outputLabel for="logradouro" value="Logradouro" />
+							<h:inputText  label="Logradouro" value="#{programaInstituicaoEnsinoMBean.obj.enderecoFisico.dsLogradouro}" id="logradouro" maxlength="100"/>											
+					</div>
+					<div class="form-grid-1 obrigatorio">
+						<h:outputLabel for="numero" value="Número" />
+						<h:inputText  label="Número" value="#{programaInstituicaoEnsinoMBean.obj.enderecoFisico.dsNumeroEndereco}" id="numero" 	maxlength="15"/>										
+					</div>
+				</div>
+				
+				
+				<div class="form-container">									
+					<div class="form-grid-4">	
+						<h:outputLabel for="complemento" value="Complemento" />							
+						<h:inputTextarea id="complemento" label="Complemento"
+							value="#{programaInstituicaoEnsinoMBean.obj.enderecoFisico.dsComplemento}" 
+							rows="6" maxlength="300" 
+							onkeydown="limitarCampo(this, 300);contarCaracteres(this, 'qtdComlemento');" 
+							onkeyup="limitarCampo(this, 300);contarCaracteres(this, 'qtdComlemento');"
+							onblur="limitarCampo(this, 300);contarCaracteres(this, 'qtdComlemento');"/>
+						Quantidade de caracteres digitados:
+						<span id="qtdComlemento">${empty programaInstituicaoEnsinoMBean.obj.enderecoFisico.dsComplemento.length() ? '0' : programaInstituicaoEnsinoMBean.obj.enderecoFisico.dsComplemento.length()}</span>/300
+					</div>												
+				</div>
+				
+				<div class="form-container">	
+					<div class="form-grid-2 obrigatorio">
+						<h:outputLabel for="bairro" value="Bairro" />
+						<h:inputText  label="Bairro" value="#{programaInstituicaoEnsinoMBean.obj.enderecoFisico.nmBairro}" id="bairro" maxlength="80" />
+					</div>
+					
+					<div class="form-grid-1 obrigatorio">	
+						<h:outputLabel for="idUF" value="UF" />
+						<h:selectOneMenu value="#{programaInstituicaoEnsinoMBean.obj.enderecoFisico.municipio.uf.id}" id="idUF">
+							<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+							<f:selectItems value="#{comboBoxMBean.ufs}" />
+							<f:ajax render="idMunicipio"></f:ajax>
+						</h:selectOneMenu>
+					</div>
+					
+					<div class="form-grid-1 obrigatorio">	
+						<h:outputLabel for="idMunicipio" value="Município" />
+						<h:selectOneMenu value="#{programaInstituicaoEnsinoMBean.obj.enderecoFisico.municipio.id}" id="idMunicipio">
+							<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+							<f:selectItems value="#{comboBoxMBean.getMunicipios(programaInstituicaoEnsinoMBean.obj.enderecoFisico.municipio.uf.id)}" />
+						</h:selectOneMenu>
+					</div>
+				</div>
+			
+			</a4j:region>
+			
+			<div class="form-container">									
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel for="url" value="URL" />
+					<h:inputText maxlength="254"  label="URL" value="#{programaInstituicaoEnsinoMBean.obj.url}" id="url" />		
+				</div>
+		
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel for="email" value="E-mail Institucional do Programa" />
+					<h:inputText  label="E-mail" value="#{programaInstituicaoEnsinoMBean.obj.correioEletronico.dsCorreioEletronico}" id="email"/>						
+				</div>
+				
+				<div class="form-grid-2">
+					<b><small><h:outputLabel value="Exemplo: http://www.site.com.br"/></small></b>
+				</div>
+
+				<div class="form-grid-2">
+					<b><small><h:outputLabel value="Exemplo: nome@capes.gov.br" /></small></b>
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="titulo-demonstrativo">
+					Localização
+				</div>
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel for="latitude" value="Latitude" />
+					<h:inputText id="latitude" label="Latitude" value="#{programaInstituicaoEnsinoMBean.obj.nrLatitude}" styleClass="lat" />
+				</div>				
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel for="longitude" value="Longitude" />
+					<h:inputText id="longitude" label="Longitude" value="#{programaInstituicaoEnsinoMBean.obj.nrLongitude}"  styleClass="lng" />
+				</div>
+				
+			</div>
+			<div class="form-container">
+				<div class="form-grid-4" style="text-align:center;">
+					<button id="abreMapa">Abrir Mapa</button>
+				</div>
+			</div>			
+			<h:panelGroup rendered="#{programaInstituicaoEnsinoMBean.moduloGestaoPPG}" >
+				
+				<br/>
+				<div class="titulo-demonstrativo">
+					Vinculação da Instituição de Ensino com o Programa
+				</div>
+				<br/>
+				<div class="area-legendas">
+					<span>
+						<h:outputText value="Legenda:"/>
+					</span>
+					<span>
+						<h:graphicImage value="/images/adicionar.png"/>: Adicionar
+					</span>								
+					<span>
+						<h:graphicImage value="/images/remover.png" />: Remover
+					</span>								
+				</div>
+				<h:panelGroup id="periododiv" style="width:100%;">
+					<div class="form-grid-4">
+						<h:messages for="btnAddPeriodo" errorClass="mensagem erro"/>
+					</div>
+					<div class="form-container" align="center">
+					<br/>
+					<div class="form-grid-1" style="width:23%;">
+					</div>
+					<div class="form-grid-1 obrigatorio" style="width:21%;text-align: left;">
+						<h:outputLabel for="inicio" value="Início" />
+						<rich:calendar converter="dateConverter" id="inicio"
+									   datePattern="dd/MM/yyyy" inputStyle="width: 80%;"
+									   value="#{programaInstituicaoEnsinoMBean.periodo.dataInclusao}"
+									   enableManualInput="true" 
+								   	   oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" />
+					</div>
+					<div class="form-grid-1" style="width:21%;text-align: left;">
+						<h:outputLabel for="fim" value="Fim" />
+						<rich:calendar converter="dateConverter" id="fim"
+										datePattern="dd/MM/yyyy" inputStyle="width:80%;"
+										value="#{programaInstituicaoEnsinoMBean.periodo.dataExclusao}"
+										enableManualInput="true" 
+								   		oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" />
+					</div>
+					<div class="form-grid-1" style="width:1%;" align="left">
+						<br/>
+						<h:commandLink title="Adicionar Período" id="btnAddPeriodo" >
+							<h:graphicImage  value="/images/adicionar.png" alt="Adicionar" title="Adicionar"/>
+							<a4j:ajax execute="form:periododiv" render="form:periododiv" listener="#{programaInstituicaoEnsinoMBean.adicionarPeriodo}"  />													
+						</h:commandLink>									
+					</div>
+				</div>
+				<br/>	
+				<div class="form-container" align="center">
+				
+					<h:panelGroup rendered="#{not empty programaInstituicaoEnsinoMBean.obj.periodos}">
+					
+						<table class="listagem" align="center" style="width: 50%;text-align: center;" >
+							<caption>Períodos</caption>
+							<thead>
+								<tr>
+									<th width="15%">Início</th>
+									<th width="15%">Fim</th>
+									<th width="1%"></th>
+								</tr>
+							</thead>
+							<tbody>
+								<c:forEach items="#{programaInstituicaoEnsinoMBean.obj.periodos}" var="periodosppg"  varStatus="status">
+								<tr>
+									<td style="vertical-align: middle; text-align: center;">
+										<rich:calendar converter="dateConverterPeriodo" 
+													   datePattern="dd/MM/yyyy" inputStyle="width: 80%;"
+													   value="#{periodosppg.dataInclusao}"
+													   enableManualInput="true" 
+													   oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" >
+										</rich:calendar>
+									</td>
+									<td style="vertical-align: middle; text-align: center;">
+										<rich:calendar converter="dateConverterPeriodo" 
+													   datePattern="dd/MM/yyyy" inputStyle="width: 80%;"
+													   value="#{periodosppg.dataExclusao}"
+													   enableManualInput="true" 
+													   oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" >
+										</rich:calendar>
+									</td>
+									<td width="1%" style="vertical-align: middle; text-align: center;" >
+										<ul class="acoes-tabela">													
+											<li>
+												<h:commandLink title="Remover Período" onclick="return confirm('Deseja realmente remover este período?');">
+													<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+													<a4j:ajax execute="periododiv" render="periododiv" listener="#{programaInstituicaoEnsinoMBean.removerPeriodo(status.index)}"/>													
+												</h:commandLink>
+											</li>
+										</ul>
+									</td>
+								</tr>
+								</c:forEach>
+							</tbody>
+						</table>
+					</h:panelGroup>
+				</div>
+				</h:panelGroup>
+				<br/>	
+			</h:panelGroup>
+			
+			<br/>						
+			
+			<div class="titulo-demonstrativo">
+				Telefones Institucionais do Programa
+			</div>
+			<br/>
+			<div class="area-legendas">
+				<span>
+					<h:outputText value="Legenda:"/>
+				</span>
+				<span>
+					<h:graphicImage value="/images/adicionar.png"/>: Adicionar
+				</span>								
+				<h:panelGroup rendered="#{not empty programaInstituicaoEnsinoMBean.obj.programaInstituicaoEnsinoTelefone}">
+					<span>
+						<h:graphicImage value="/images/remover.png" />: Remover
+					</span>								
+				</h:panelGroup>
+			</div>
+			<h:panelGroup styleClass="form-container" id="faxdiv" layout="block">
+				<div class="form-container">
+					<div class="form-grid-4">
+						<h:messages for="remFax" errorClass="mensagem erro"/>
+					</div>
+				</div>
+			
+				<h:panelGroup id="cadFax" rendered="#{!programaInstituicaoEnsinoMBean.faxPreenchido}" >
+					<rich:jQuery selector="#form:nrdddfax" query="setMask()"/>
+				
+					<div class="form-grid-1" style="width: 35px;">
+						<h:outputLabel for="nrdddfax" value="DDD" />
+						<h:inputText   label="DDD" value="#{programaInstituicaoEnsinoMBean.obj.fax.ddd}" id="nrdddfax"   maxlength="2" onkeyup="mascara_inteiro(this, event)" onkeydown="mascara_inteiro(this, event)"  />
+					</div>								
+					
+					<rich:jQuery selector="#form:nrfax" query="setMask()"/>
+					<div class="form-grid-1">
+						<h:outputLabel for="nrfax" value="FAX" />
+						<h:inputText   label="FAX" value="#{programaInstituicaoEnsinoMBean.obj.fax.numero}" id="nrfax"   maxlength="9" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"   />
+					</div>
+					<div class="form-grid-1">
+						<br/>
+						<h:commandLink title="Adicionar Telefone" id="remFax" >
+							<h:graphicImage  value="/images/adicionar.png" alt="Adicionar" title="Adicionar"/>
+							<a4j:ajax execute="form:faxdiv" render="form:faxdiv" listener="#{programaInstituicaoEnsinoMBean.adicionarFax}"  />													
+						</h:commandLink>									
+					</div>
+				</h:panelGroup>
+				<h:panelGroup id="listFax" rendered="#{programaInstituicaoEnsinoMBean.faxPreenchido}" >
+					<table class="listagem">
+						<thead>
+							<th>DDD</th>
+							<th>FAX</th>
+						</thead>
+						<tbody>
+							<tr>
+								<td><h:outputText  value="#{programaInstituicaoEnsinoMBean.obj.fax.ddd}" /></td>
+								<td><h:outputText  value="#{programaInstituicaoEnsinoMBean.obj.fax.numero}" /></td>
+								<td width="2%">
+									<ul class="acoes-tabela">													
+										<li>
+											<h:commandLink  title="Remover Telefone" onclick="return confirm('Deseja realmente remover este telefone?');">
+												<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+												<a4j:ajax execute="form:faxdiv" render="form:faxdiv" listener="#{programaInstituicaoEnsinoMBean.removerFax(programaInstituicaoEnsinoMBean.obj.fax)}"/>													
+											</h:commandLink>
+										</li>
+									</ul>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</h:panelGroup>			
+			</h:panelGroup> 
+				
+			<br/>
+			
+			<h:panelGroup layout="block" id="panel_telefones">
+			
+				<div class="form-container">
+					<div class="form-grid-4">
+						<h:messages for="btnAdd" errorClass="mensagem erro"/>
+					</div>
+				</div>
+
+				<div class="form-container">	
+					
+					<rich:jQuery selector="#form:discagemDireta" query="setMask()"/>
+				
+					<div class="form-grid-1 obrigatorio" style="width: 35px;">
+						<h:outputLabel for="discagemDireta" value="DDD" />
+						<h:inputText label="DDD" value="#{programaInstituicaoEnsinoMBean.programaInstituicaoEnsinoTelefone.ddd}" id="discagemDireta" maxlength="2" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" />						
+					</div>
+				
+					<rich:jQuery selector="#form:discagem" query="setMask()"/>	
+					<div class="form-grid-1 obrigatorio">
+						<h:outputLabel value="Telefone" for="discagem"/>
+						<h:inputText type="search" value="#{programaInstituicaoEnsinoMBean.programaInstituicaoEnsinoTelefone.numero}" id="discagem" maxlength="9" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"
+						 style="background: #d9d9d9 !important;	border: 1px solid #cbcbcb !important; border-bottom: none !important; border-top: 1px solid #b0b0b0 !important; -o-border-radius: 3px !important;
+							-khtml-border-radius: 3px !important; -moz-border-radius: 3px !important; -webkit-border-radius: 3px !important; border-radius: 3px !important;	padding: 5px !important; margin: 0 !important;"/>						
+					</div>
+						
+					<rich:jQuery selector="#form:ramal" query="setMask()"/>	
+						
+					<div class="form-grid-1">
+						<h:outputLabel for="ramal" value="Ramal" />
+						<h:inputText  label="Ramal"	value="#{programaInstituicaoEnsinoMBean.programaInstituicaoEnsinoTelefone.ramal}" id="ramal" maxlength="4" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+					</div>									
+					
+					<div class="form-grid-1">
+						<br/>																
+						<h:commandLink id="btnAdd" title="Adicionar"  style="width: 3%;">
+							<f:ajax execute="form:panel_telefones" render="form:panel_telefones" listener="#{programaInstituicaoEnsinoMBean.adicionarTelefone}"/>														
+							<h:graphicImage url="/images/adicionar.png"/>
+						</h:commandLink>													
+					</div>
+					
+				</div>
+				
+				<h:panelGroup layout="block" styleClass="form-container" rendered="#{not empty programaInstituicaoEnsinoMBean.obj.programaInstituicaoEnsinoTelefone}">
+					<div class="form-grid-4" align="center" >																
+						<table class="listagem">	
+							
+							<thead>													
+								<tr>											
+									<th>DDD</th>
+									<th>Telefone</th>
+									<th>Ramal</th>											
+									<th></th>											
+								</tr>
+							</thead>
+							
+							<tbody>
+								<ui:repeat var="tel" value="#{programaInstituicaoEnsinoMBean.obj.programaInstituicaoEnsinoTelefone}" varStatus="status">
+									<tr>											
+										<td><h:outputText value="#{tel.ddd}" /></td>
+										<td><h:outputText value="#{tel.numeroFormatado}" /></td>
+										<td><h:outputText value="#{tel.ramal}" /></td>												
+										<td width="2%">
+											<ul class="acoes-tabela">													
+												<li>
+													<h:commandLink title="Remover Telefone" onclick="return confirm('Deseja realmente remover este telefone?');">
+														<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+														<a4j:ajax execute="form:panel_telefones" render="form:panel_telefones" listener="#{programaInstituicaoEnsinoMBean.removerTelefone(status.index)}"/>													
+													</h:commandLink>
+												</li>
+											</ul>
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+							
+						</table>
+					</div>								
+				</h:panelGroup>
+			
+			</h:panelGroup>
+				
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+					<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{programaMBean.cancelarCadastrarProgramaInstituicaoEnsino}" 
+						immediate="true" style="width: 15%;" onclick="return cancelarOperacao();"/>
+					&nbsp;
+					<h:commandButton styleClass="btn" id="cadastrar" style="width: 17% !important;" 
+						value="#{programaInstituicaoEnsinoMBean.alterar ? 'Alterar' : 'Cadastrar'}" 
+						action="#{programaMBean.cadastrarProgramaInstituicaoEnsino}" />
+				</div>
+			</div>
+			<script type="text/javascript">
+				$(function(){
+					$("#abreMapa").click(function(){
+						    
+				      var coordenadas = {
+				        lat:parseFloat($(".lat").val()),
+				        lng:parseFloat($(".lng").val()),
+				        busca: $("#sgIes").val()
+				      };
+				      abrirMapa(coordenadas, contexto, false, function(coord){
+				        $(".lat").val(parseFloat(coord.lat).toFixed(5));
+				        $(".lng").val(parseFloat(coord.lng).toFixed(5));
+				      });
+				      return false; 
+				    });
+				});
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

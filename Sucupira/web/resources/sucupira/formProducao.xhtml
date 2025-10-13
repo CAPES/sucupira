@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+
+	<composite:interface>
+		<composite:attribute name="id" default="idFormProducao"
+			shortDescription="Indica o id do componente. Por padrão é idFormProducao." />
+
+		<composite:attribute name="value" required="true"
+			shortDescription="Indica o formulário que será utilizado." />
+
+		<composite:attribute name="rendered" default="true" 
+			shortDescription="Indica se o componente deve ser mostrado. Por padrão é TRUE." />
+			
+		<composite:attribute name="disableAutoCompleteId" default="0" 
+			shortDescription="Recebe  como parâmetro o id do autocomplete que funcionará como texto" type="java.lang.Long"/>
+			
+		<composite:attribute name="anexo" required="false"
+			shortDescription="Variável de anexo para manipulação de dados." />
+			
+	</composite:interface>
+
+	<composite:implementation>
+		<h:panelGroup id="itens" layout="block" rendered="#{cc.attrs.rendered}" >
+			
+				<br/>
+				<div class="titulo">
+					<h:outputText value="#{cc.attrs.value.nome}"/>
+				</div>
+				<c:forEach var="item" items="#{cc.attrs.value.itens}">
+					<h:panelGroup rendered="#{producaoMBean.isMostrarItemCondicional(item)}">
+						<div class="form-container">
+							<div class="form-grid-2 #{item.obrigatorio ? 'obrigatorio': ''}"
+								style="width: auto;">
+								<h:outputLabel value="#{item.label}" />
+							</div>
+							<div class="form-grid-1" style="margin-left: 0px;">
+								<h:graphicImage value="/images/ajuda.gif"
+									rendered="#{item.existeAjuda}" alt="#{item.textoAjuda}"
+									title="#{item.textoAjuda}" />
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<div class="form-grid-#{item.tamanhoGrid} #{item.obrigatorio ? 'obrigatorio': ''}" style="margin-top: 0px;">
+																				
+							<h:panelGroup layout="block" rendered="#{item.tipoDado.inteiro and producaoMBean.isMostrarItemCondicional(item)}">													
+								<h:inputText value="#{item.valor}"
+									size="#{item.qtCaracter}" id="in_#{item.id}" styleClass="in_#{item.id}" title="#{item.textoAjuda}" alt="inteiro"
+									onkeydown="limitarCampo(this, '#{item.getTamanhoCaracterCorreto(item.qtCaracter)}');" onkeyup="limitarCampo(this, '#{item.getTamanhoCaracterCorreto(item.qtCaracter)}');" onblur="limitarCampo(this, '#{item.getTamanhoCaracterCorreto(item.qtCaracter)}');"/>
+								
+								<script type="text/javascript">
+									jQuery('in_#{item.id}').setMask('#{item.mascara}');
+								</script>
+							
+							</h:panelGroup>
+
+							<h:panelGroup layout="block" rendered="#{item.tipoDado.numerico and producaoMBean.isMostrarItemCondicional(item)}">							
+								<h:inputText value="#{item.valor}" alt="decimal"
+									size="#{item.qtCaracter}" maxlength="#{item.qtCaracter}"
+									id="dec_#{item.id}" styleClass="dec_#{item.id}"/>									
+								<script type="text/javascript">
+									jQuery('dec_#{item.id}').setMask('#{item.mascara}');
+								</script>							
+							</h:panelGroup>
+
+
+							<h:panelGroup layout="block" rendered="#{item.tipoDado.string and producaoMBean.isMostrarItemCondicional(item)}">
+							
+								<c:if test="#{!item.textArea}">
+									<h:inputText value="#{item.valor}" size="#{item.qtCaracter}"
+										maxlength="#{item.qtCaracter}" id="tex_#{item.id}" styleClass="tex_#{item.id}"/>
+									
+									<script type="text/javascript">
+										jQuery('.tex_#{item.id}').setMask('#{item.mascara}');
+									</script>
+								</c:if>
+
+								<c:if test="#{item.textArea}">
+									<h:inputTextarea value="#{item.valor}"
+										id="textArea#{item.id}" rows="5" maxlength="#{item.qtCaracter}"
+										onkeydown="limitarCampo(this, #{item.qtCaracter});contarCaracteres(this, 'qtd#{item.id}');"
+										onkeyup="limitarCampo(this, #{item.qtCaracter});contarCaracteres(this, 'qtd#{item.id}');" 
+										onblur="limitarCampo(this, #{item.qtCaracter});contarCaracteres(this, 'qtd#{item.id}');"/>
+										Quantidade de caracteres digitados:
+										<span id="qtd#{item.id}">0</span>/#{item.qtCaracter}
+								</c:if>							
+							</h:panelGroup>
+
+
+							<h:panelGroup layout="block" rendered="#{item.tipoDado.data and producaoMBean.isMostrarItemCondicional(item)}">													
+								<rich:calendar converter="dateConverterData"  value="#{item.valorData}" datePattern="dd/MM/yyyy"
+									inputStyle="width: 45%;" enableManualInput="true" title="#{item.label}"
+									oninputkeypress="return formatarMascara(this,event,'##/##/####');"
+									/>					
+							</h:panelGroup>
+
+							<h:panelGroup layout="block" rendered="#{item.tipoDado.boolean and producaoMBean.isMostrarItemCondicional(item)}">							
+								<h:selectOneRadio value="#{item.valor}">
+									<f:selectItems value="#{componenteFormulario.simNao}" />
+									<a4j:ajax disabled="#{!producaoMBean.isItemCondicional(item)}" event="change" onbegin="iniciarLoading();" oncomplete="finalizarLoading();" execute="@form" render="itens" listener="#{producaoMBean.isMostrarItemCondicional(item)}"/>
+									<f:param name="idBo" value="#{item.id}" />
+								</h:selectOneRadio>							
+							</h:panelGroup>
+
+							
+							<h:panelGroup layout="block" rendered="#{item.tipoDado.combo and producaoMBean.isMostrarItemCondicional(item)}">							
+								<h:selectOneMenu value="#{item.idValor}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{componenteFormulario.getValoresCombo(item)}" />
+									<a4j:ajax disabled="#{!producaoMBean.isItemCondicional(item)}" event="change" onbegin="iniciarLoading();" oncomplete="finalizarLoading();" render="itens" execute="@all" listener="#{producaoMBean.isMostrarItemCondicional(item)}"/>
+								</h:selectOneMenu>							
+							</h:panelGroup>
+							
+							
+							<h:panelGroup layout="block" rendered="#{item.tipoDado.autocomplete and producaoMBean.isMostrarItemCondicional(item)}">
+								<ui:param name="seletor"
+									value="#{componenteFormulario.getSeletorAutoComplete(item.listaValor)}" />
+								
+								<h:panelGroup layout="block" rendered="#{cc.attrs.disableAutoCompleteId == 0 or item.listaValor.id != cc.attrs.disableAutoCompleteId}">
+									<sucupira:autocomplete value="#{item.valor}" size="#{item.qtCaracter}" 
+											valueId="#{item.idValor}" id="seletor_#{item.id}" completionItemsMethod="#{seletor.listaItens}"/>
+								</h:panelGroup>
+								<h:panelGroup layout="block" rendered="#{cc.attrs.disableAutoCompleteId != 0 and item.listaValor.id == cc.attrs.disableAutoCompleteId}">
+									<h:inputText value="#{item.valor}" size="#{item.qtCaracter}"
+										maxlength="#{item.qtCaracter}" id="auto_tex_#{item.id}" styleClass="tex_#{item.id}"/>
+									<h:inputHidden value="#{item.idValor}" id="in_tex_#{item.id}"/>
+									<script type="text/javascript">
+										jQuery('.tex_#{item.id}').setMask('#{item.mascara}');
+										jQuery(getId('in_tex_#{item.id}')).val(0);
+									</script>
+								</h:panelGroup>	
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" rendered="#{item.tipoDado.upload and producaoMBean.isMostrarItemCondicional(item)}" style="width: 100%;">
+								<c:if test="#{item.arquivo == null}">
+									<t:inputFileUpload size="46" id="anexo#{item.id}" styleClass="upload_file" value="#{cc.attrs.anexo}" style="width: 90%"/>
+									<h:commandLink action="#{componenteFormulario.adicionarAnexo(item, cc.attrs.anexo)}" title="Adicionar Documento"  style="width: 3%; margin-left: 10px; vertical-align: text-bottom;">														
+										<h:graphicImage url="/images/adicionar.png" style="width: 22px;"/>
+									</h:commandLink>										
+								</c:if>
+								<c:if test="#{item.arquivo != null}">
+									<table class="listagem">
+										<thead>
+											<tr>
+												<th class="table_header">Nome</th>
+												<th class="table_header">Tipo</th>
+												<th class="table_header">Tamanho</th>
+												<th class="table_header"></th>
+											</tr>
+										</thead>
+										<tr>
+											<td>
+												<h:commandLink action="#{arquivoMBean.recuperaArquivo(item.valorLong)}" disabled="true">
+													<h:outputText value="#{item.arquivo.nome}"/>
+												</h:commandLink>
+											</td>
+											
+											<td>
+												<h:outputText value="#{item.arquivo.contentType}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{item.arquivo.size}"/>
+											</td>
+											
+											<td style="text-align: center; width: 1%;">
+												<h:commandLink title="Remover">
+													<h:graphicImage value="/images/remover.png"/>
+													<f:ajax render="@form" execute="@form" listener="#{componenteFormulario.removerAnexo(item)}"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</table>
+								</c:if>
+							</h:panelGroup>	
+						</div>
+					</div>
+				</c:forEach>
+						
+		</h:panelGroup>
+		
+		<div id="overlay"></div>
+		
+		<style>
+			#overlay {
+			  position: fixed;
+			  display: none;
+			  width: 100%;
+			  height: 100%;
+			  top: 0;
+			  left: 0;
+			  right: 0;
+			  bottom: 0;
+			  background-color: rgba(0,0,0,0.3);
+			  z-index: 2;
+			  cursor: pointer;
+			}
+		</style>
+		
+		<h:outputScript library="javascript" name="autoComplete.js"	target="head" />
+		
+		<script type="text/javascript">
+		
+			function iniciarLoading() {
+			  document.getElementById("overlay").style.display = "block";
+			}
+
+			function finalizarLoading() {
+			  document.getElementById("overlay").style.display = "none";
+			}
+			
+		</script>
+	</composite:implementation>
+</ui:composition>

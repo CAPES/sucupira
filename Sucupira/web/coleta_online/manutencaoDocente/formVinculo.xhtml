@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:c="http://java.sun.com/jsp/jstl/core"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_coleta.xhtml">	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo >	
+				<li>Docente</li>
+				<li>Desvincular</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<h:form id="formConsulta" >					
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">				
+							
+		                	<div class="titulo">Dados Pessoais Docente</div>
+						
+							<div class="form-container">
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Programa:" /></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{manutencaoDocenteMBean.obj.programaInstituicaoEnsino.programa.descricao}" />
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Nome:" /></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{manutencaoDocenteMBean.obj.nome}" />
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputText value="Tipo de Documento:" /></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoDocenteMBean.obj.pessoa.CPFouPassaporte.tipoIdentificadorRegistrado.dsTipoIdentificador}" />
+								</div>
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Número do Documento:" /></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoDocenteMBean.obj.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}"  >
+									</h:outputText>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Nacionalidade:" /></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoDocenteMBean.obj.pessoa.pais.nmPais}" />
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Data de Nascimento:" /></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoDocenteMBean.obj.pessoa.dtNascimento}" >
+										<f:convertDateTime pattern="dd/MM/yyyy" />
+									</h:outputText>
+								</div>
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Sexo:" /></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoDocenteMBean.obj.pessoa.descricaoTpGenero}" />
+								</div>
+							</div>
+							
+							<br/>
+							<div class="titulo">Vínculo com a IES</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Tipo de Vínculo com a Instituição:" /></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoDocenteMBean.obj.vinculoAtual.dsTipoVinculo}" />
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Regime de Trabalho:" /></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoDocenteMBean.obj.vinculoAtual.dsTipoRegimeTrabalho}" />
+								</div>						
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Início do Vínculo:" /></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoDocenteMBean.obj.vinculoAtual.dataInicio}" />  
+								</div>
+							</div>		
+							
+							<br/>
+							<div class="titulo">Vínculo com o programa</div>
+							
+							<h:panelGroup rendered="#{not empty manutencaoDocenteMBean.obj.categorias}">
+								<table class="listagem">
+									<thead>
+										<tr>									
+											<th>
+												<h:outputText value="Categoria"/>
+											</th>
+											<th>
+												<h:outputText value="Carga Horária Semanal"/>
+											</th>
+											<th>
+												<h:outputText value="Início"/>
+											</th>
+											<th>
+												<h:outputText value="Fim"/>
+											</th>									
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat value="#{manutencaoDocenteMBean.obj.categorias}" var="cat">
+											<tr>
+												
+												<td>
+													<h:outputText value="#{ cat.categoriaDocente.denominacao }"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{ cat.cargaHorariaSemanal }"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{cat.dtInicio}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>						
+												</td>										
+												<td>											
+													<h:outputText value="#{cat.dtFim}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>											
+												</td>
+											</tr>
+										</ui:repeat>
+									</tbody>
+								</table>
+								
+								<br/>
+								<div class="form-container">
+									<h:panelGroup rendered="#{manutencaoDocenteMBean.vincular}">
+										<div class="form-grid-1 obrigatorio" style="width: 30%;">
+											<h:outputLabel value="Categoria do Docente no Programa" />
+											<h:selectOneMenu id="categoriaDocente" value="#{manutencaoDocenteMBean.categoriaVincular.id}">
+												<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+												<f:selectItems value="#{categoriaDocenteMBean.comboCategoriaDocenteAtivo}" />
+											</h:selectOneMenu>
+										</div>
+									</h:panelGroup>
+									<div class="form-grid-1 obrigatorio" style="width: 20%;">
+										<h:outputLabel value="#{manutencaoDocenteMBean.vincular ? 'Início do Vínculo' : 'Fim do Vínculo'}" />
+										<rich:calendar converter="dateConverter"  maxlength="10"
+											inputStyle="width:80%;"
+											onchange="atualizaBotao();" 
+											oninputkeyup="atualizaBotao();"
+											value="#{manutencaoDocenteMBean.dataVinculo}"
+											popup="true" datePattern="dd/MM/yyyy" id="dtVinculo" enableManualInput="true" title="Data"
+											oninputkeypress="return formatarMascara(this,event,'##/##/####');" /> 
+									<a4j:jsFunction name="atualizaBotao" render="botoes" execute="dtVinculo"/> 
+									</div>
+								</div>
+								
+							</h:panelGroup>
+							
+							<!--
+							<br/>
+							<div class="area-legendas-red">
+								<h:outputText escape="false" style="text-align: justify;" value="Atenção!"/>
+								<br/>
+								<h:outputText escape="false" style="text-align: justify;" value="Essa operação irá ocasionar no fechamento automático das vigências desse docente em projetos de pesquisa."/>
+								<br/>
+								<h:outputText escape="false" style="text-align: justify;" value="A data de fim do vínculo no projeto de pesquisa será a mesma data informada acima, caso o fim da vigência esteja em aberto ou seja posterior."/>
+							</div>
+							-->
+
+						<h:panelGroup id="botoes">
+							<div class="form-container" >
+								<div class="form-grid-4" style="align: center; text-align: center;">
+									<br/>											
+									<h:commandButton value="Vincular" styleClass="btn" style="width:15%;" id="botaoVincular" rendered="#{manutencaoDocenteMBean.vincular}" 
+										action="#{manutencaoDocenteMBean.vincular}"/>
+										
+										<h:commandButton value="Desvincular" styleClass="btn" style="width:15%;" id="botaoDesvincular" rendered="#{!manutencaoDocenteMBean.vincular}" 
+										action="#{manutencaoDocenteMBean.desvincular}" 
+										onclick="return caixaDialogo(#{manutencaoDocenteMBean.mostrarReferencia}, '#{manutencaoDocenteMBean.alertaReferencia}')"/>
+										
+									<h:commandButton id="btnCancelarOperacao" value="Cancelar" styleClass="btn" onclick="return cancelarOperacao();"
+										action="#{manutencaoDocenteMBean.voltarListagem}"/>																							
+								</div>
+							</div>
+						</h:panelGroup>
+						</div>
+					</div>
+				</div>
+			</h:form>
+			
+			<script type="text/javascript">
+			function caixaDialogo(mostrarReferencia, alertaReferencia) {
+				if(mostrarReferencia){
+					return confirm(alertaReferencia);
+				}
+				return true;
+			}
+			</script>
+		
+		</ui:define>
+	</ui:composition>
+</html>

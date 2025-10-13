@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				#{visualizacaoAvaliacaoMBean.gerarRelatorio()}
+				<h:panelGroup id="div_to_download" >
+				
+					<h:panelGroup id="div_sem_erro" rendered="#{!visualizacaoAvaliacaoMBean.erroRelatorio}" >
+						<center>
+						<h:commandLink 	action="#{visualizacaoAvaliacaoMBean.realizarDownload}" 
+										value="Clique aqui para realizar o download."
+										rendered="#{visualizacaoAvaliacaoMBean.relatorioPronto}"/>
+						<h:graphicImage value="/images/ajax-loader.gif" rendered="#{!visualizacaoAvaliacaoMBean.relatorioPronto}"/>
+						<br />
+			            <h:outputText 	id="texto"
+										value=" Por favor, aguarde enquanto o relatório está sendo gerado." 
+										rendered="#{!visualizacaoAvaliacaoMBean.relatorioPronto}" />
+						</center>
+										
+					</h:panelGroup>
+					
+					<h:panelGroup id="div_com_erro" rendered="#{visualizacaoAvaliacaoMBean.erroRelatorio}" >
+						<h:outputText 	id="texto_erro"
+										value="Ocorreu um erro na geração do relatório. O Setor responsável já foi notificado sobre este problema através de um e-mail automático e providenciará em breve sua correção."  />
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<a4j:region>
+					<a4j:poll id="poll" render="div_to_download, poll" enabled="#{!visualizacaoAvaliacaoMBean.erroRelatorio and !visualizacaoAvaliacaoMBean.relatorioPronto}" interval="5000"/>
+				</a4j:region>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Ficha de Avaliação</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.fichaAvaliacao.gerenciar')}">
+					<div class="grid_16 painel">
+						<div class="area-legendas destaque">
+							<h:commandLink id="cadastrarFicha" action="#{fichaAvaliacaoMBean.preCadastrar}">
+								<h:graphicImage value="/images/listagem.png"/>
+									Cadastrar Ficha de Avaliação
+							</h:commandLink>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipo" value="#{fichaAvaliacaoMBean.checkTipo}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Tipo da Avaliação:" onclick="check('form:checkTipo')"/>
+								<h:selectOneMenu id="tipoAvaliacao" value="#{fichaAvaliacaoMBean.tipo.id}" onchange="check('form:checkTipo')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{fichaAvaliacaoMBean.tiposAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{fichaAvaliacaoMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Período da Avaliação:" onclick="check('form:checkPeriodo')"/>
+								<h:selectOneMenu id="periodoAvaliacao"  value="#{fichaAvaliacaoMBean.periodo.id}" onchange="check('form:checkPeriodo')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{fichaAvaliacaoMBean.periodos}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkEtapa" value="#{fichaAvaliacaoMBean.checkEtapa}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Etapa da Avaliação:" onclick="check('form:checkEtapa')"/>
+								<h:selectOneMenu id="etapaAvaliacao" value="#{fichaAvaliacaoMBean.etapa.id}" onchange="check('form:checkEtapa')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{fichaAvaliacaoMBean.etapas}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkModalidade" value="#{fichaAvaliacaoMBean.checkModalidade}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Modalidade do Programa:" onclick="check('form:checkModalidade')"/>
+								<h:selectOneMenu id="modalidadePrograma" value="#{fichaAvaliacaoMBean.modalidade.id}" onchange="check('form:checkModalidade')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{fichaAvaliacaoMBean.modalidadesPrograma}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar" style="width: 15%;"
+									value="Consultar" action="#{fichaAvaliacaoMBean.consultar}"/>
+									
+								<h:commandButton styleClass="btn" id="cancelar" value="Cancelar" action="#{fichaAvaliacaoMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+							</div>									
+						</div>
+					</div>
+						
+					<h:panelGroup layout="block" rendered="#{not empty fichaAvaliacaoMBean.fichas}">
+						
+						<div class="conteudo-painel">
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/icones/gestao_mat_avaliacao2.png"/>: Copiar e Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/ico-ativo.png"/>: Ativo
+								</span>
+								<span>
+									<h:graphicImage value="/images/ico-inativo.png"/>: Inativo
+								</span>
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover
+								</span>
+							</div>
+							
+							<rich:dataTable style="width: 100%;" styleClass="listagem tablesorter" 
+								value="#{fichaAvaliacaoMBean.fichas}" var="f">
+								<f:facet name="header">
+	       							<rich:columnGroup>
+	       								<rich:column colspan="8">
+	       									<h:outputText value="Fichas de Avaliação"/>
+	       								</rich:column>
+	       							</rich:columnGroup>
+	       						</f:facet>
+	       						
+	       						<rich:column style="text-align: left;">
+									<f:facet name="header">
+										<div align="left">
+											<h:outputText value="Denominação"/>
+										</div>
+									</f:facet>
+									<h:outputText value="#{f.nome}"/>
+								</rich:column>
+	       						
+	       						<rich:column style="text-align: left;">
+									<f:facet name="header">
+										<div align="left">
+											<h:outputText value="Tipo da Avaliação"/>
+										</div>
+									</f:facet>
+									<h:outputText value="#{f.etapa.tipoAvaliacao.nmTipoAvaliacao}"/>
+								</rich:column>
+		           				
+		           				<rich:column style="text-align: left;">
+									<f:facet name="header">
+										<div align="left">
+											<h:outputText value="Período da Avaliação"/>
+										</div>
+									</f:facet>
+									<h:outputText value="#{f.etapa.periodoAvaliacao.nmPeriodoAvaliacao}"/>
+								</rich:column>
+	      							
+	      						<rich:column style="text-align: left;">
+									<f:facet name="header">
+										<div align="left">
+											<h:outputText value="Etapa da Avaliação"/>
+										</div>
+									</f:facet>
+									<h:outputText value="#{f.etapa.nmEtapaAvaliacao}"/>
+								</rich:column>
+								
+								<rich:column style="text-align: left;">
+									<f:facet name="header">
+										<div align="left">
+											<h:outputText value="Modalidade"/>
+										</div>
+									</f:facet>
+									<h:outputText value="#{f.modalidade.nome}"/>
+								</rich:column>
+								
+								<rich:column style="text-align: center; width: 1%;">
+									<h:link outcome="/avaliacao/fichaAvaliacao/viewFichaAvaliacao?popup=true&amp;idFicha=#{f.id}" rel="_blank" 
+										onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+										<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+									</h:link>
+								</rich:column>
+								
+								<rich:column style="text-align: center; width: 1%;">
+								
+								
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.fichaAvaliacao.gerenciar')}">
+										<h:commandLink action="#{fichaAvaliacaoMBean.preAlterar(f)}">
+											<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+										</h:commandLink>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.fichaAvaliacao.gerenciar')} 
+										AND #{segurancaMBean.isAutorizado('gestaoCursosNovos_fichaAvaliacao_listarVisualizar')}">
+										<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+									</h:panelGroup>
+								</rich:column>
+								
+								<rich:column style="text-align: center; width: 1%;">
+								
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.fichaAvaliacao.gerenciar')}">
+										<h:commandLink action="#{fichaAvaliacaoMBean.copiarFicha(f)}">
+											<h:graphicImage value="/images/icones/gestao_mat_avaliacao2.png" alt="Copiar e Alterar" title="Copiar e Alterar"/>
+										</h:commandLink>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.fichaAvaliacao.gerenciar')} 
+										AND #{segurancaMBean.isAutorizado('gestaoCursosNovos_fichaAvaliacao_listarVisualizar')}">
+										<h:graphicImage value="/images/icones/gestao_mat_avaliacao2_off.png" alt="Copiear e Alterar" title="Copiar e Alterar"/>
+									</h:panelGroup>
+									
+								</rich:column>
+								
+								<rich:column style="text-align: center; width: 1%;">
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.fichaAvaliacao.gerenciar')}">
+										<h:commandLink action="#{fichaAvaliacaoMBean.ativarInativar(f)}"
+										 	onclick="if(!desativarInformacao())return false" rendered="#{f.ativo}">
+											<h:graphicImage rendered="#{f.ativo}" value="/images/ico-ativo.png" alt="Ativo" title="Ativo"/>
+										</h:commandLink>
+										
+										<h:commandLink action="#{fichaAvaliacaoMBean.ativarInativar(f)}"
+										 	onclick="if(!ativarInformacao())return false" rendered="#{!f.ativo}">
+											<h:graphicImage rendered="#{!f.ativo}" value="/images/ico-inativo.png" alt="Inativo" title="Inativo"/>
+										</h:commandLink>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.fichaAvaliacao.gerenciar')} 
+										AND #{segurancaMBean.isAutorizado('gestaoCursosNovos_fichaAvaliacao_listarVisualizar')}">
+										<h:graphicImage rendered="#{f.ativo}" value="/images/ico-ativo.png" alt="Ativo" title="Ativo"/>
+										<h:graphicImage rendered="#{!f.ativo}" value="/images/ico-inativo.png" alt="Inativo" title="Inativo"/>
+									</h:panelGroup>
+								</rich:column>
+								
+								<rich:column style="text-align: center; width: 1%;">
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.fichaAvaliacao.gerenciar')}">
+										<h:commandLink action="#{fichaAvaliacaoMBean.remover(f)}" onclick="if(!removerInformacao()) return false">
+											<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+										</h:commandLink>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.fichaAvaliacao.gerenciar')} 
+										AND #{segurancaMBean.isAutorizado('gestaoCursosNovos_fichaAvaliacao_listarVisualizar')}">
+										<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover"/>
+									</h:panelGroup>
+								</rich:column>
+							</rich:dataTable>
+						</div>
+					</h:panelGroup>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+<h:head />
+
+<h:body>
+	<ui:composition>
+		<h:form>
+
+			<rich:toolbar height="26px">
+				<rich:dropDownMenu mode="server" rendered="#{portalColetaOnlineMBean.getVerificaProgramasProReitor()}">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="Coleta Online"/>
+						</h:panelGrid>
+					</f:facet>
+					
+					<rich:menuItem action="#{envioColetaMBean.entrarListagemEnvioColeta}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+						<h:outputText value="Homologar"/>
+						<f:param name="operacaoHomologarOuNegar" value="#{true}"/>
+					</rich:menuItem>
+					
+					<rich:menuItem action="#{envioColetaMBean.entrarListagemEnvioColeta}">
+						<h:outputText value="Listar"/>
+						<f:param name="operacaoHomologarOuNegar" value="#{false}"/>
+					</rich:menuItem>
+					
+					<rich:menuItem action="#{painelAcompanhamentoEnvioColetaMBean.entraPainelAcompanhamento}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+							<h:outputText value="Acompanhamento do Envio de Dados"/>
+					</rich:menuItem>
+					
+					<rich:menuItem id="linkVerificarEnviar" action="#{coletaDadosMBean.entrarVerificacao}" rendered="#{portalColetaOnlineMBean.permiteColeta and portalColetaOnlineMBean.isProgramaAtivo()}">
+						<h:outputText value="Verificar Dados"/>
+					</rich:menuItem>
+				</rich:dropDownMenu>
+
+				<rich:dropDownMenu mode="server" rendered="#{portalColetaOnlineMBean.getVerificaProgramasProReitor()}">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="Solicitações"/>
+						</h:panelGrid>
+					</f:facet>
+
+
+					<rich:menuGroup label="Cadastro de Veículos" style="min-width: 280px;">
+						<rich:menuItem label="Solicitar" action="#{solicitarCadastroVeiculoMBean.iniciarSolicitacao}" 
+							rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}"
+							disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroVeiculos}"/>
+						<rich:menuItem label="Listar" action="#{solicitarCadastroVeiculoMBean.iniciarConsulta}"
+							disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroVeiculos}"/>
+					</rich:menuGroup>
+
+
+					<rich:menuGroup label="Cadastro de Financiadores">
+						<rich:menuGroup label="Pessoa Física">
+							<rich:menuItem label="Solicitar"
+								action="#{solicitarFinanciadorMBean.iniciarSolicitacao}" 
+								rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}"
+								disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroFinanciadores}"/>
+							<rich:menuItem label="Listar"
+								action="#{solicitarFinanciadorMBean.iniciarConsulta}"
+								disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroFinanciadores}"/>
+						</rich:menuGroup>
+						<rich:menuGroup label="Pessoa Jurídica">
+							<rich:menuItem label="Solicitar"
+								action="#{solicitarFinanciadorMBean.iniciarSolicitacaoJuridica}" 
+								rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}"
+								disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroFinanciadores}"/>
+							<rich:menuItem label="Listar"
+								action="#{solicitarFinanciadorMBean.iniciarConsultaJuridica}"
+								disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroFinanciadores}"/>
+						</rich:menuGroup>
+						
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Cadastro de Programa de Fomento Externo">
+						<rich:menuItem label="Solicitar"
+							action="#{solicitacaoProgramaFomentoExternoMBean.iniciarSolicitacao}" 
+							rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}"
+							disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroPpgFomentoExterno}"/>
+						<rich:menuItem label="Listar"
+							action="#{solicitacaoProgramaFomentoExternoMBean.iniciarConsulta}"
+							disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroPpgFomentoExterno}"/>
+					</rich:menuGroup>
+					
+					
+					
+					<rich:menuGroup label="Desativação de Curso/Programa">
+						<rich:menuItem label="Solicitar"
+							action="#{solicitarDescredenciamentoMBean.iniciarSolicitacao}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}"/>
+						<rich:menuItem label="Homologar"
+							action="#{homologarDescredenciamentoMBean.iniciarConsulta}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+							<f:param name="homologar" value="#{true}"/>
+						</rich:menuItem>
+						<rich:menuItem label="Listar"
+							action="#{solicitarDescredenciamentoMBean.iniciarConsulta}"/>
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Mudança de Área Básica">
+						
+						<rich:menuItem label="Solicitar" action="#{solicitarMudancaAreaMBean.iniciarSolicitacao}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}"/>
+						
+						<rich:menuItem label="Homologar"	action="#{homologarMudancaAreaMBean.iniciarConsulta}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+							<f:param name="homologar" value="#{true}"/>
+						</rich:menuItem>
+						
+						<rich:menuItem label="Listar" action="#{solicitarMudancaAreaMBean.iniciarConsulta}"/>
+						
+					</rich:menuGroup>
+
+
+                    <rich:menuGroup label="Mudança de Nome do Programa/Curso">
+                        <rich:menuItem label="Solicitar"
+                                       action="#{solicitacaoProgramaCursoMBean.iniciarSolicitacao}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+                            <f:param name="tipo" value="mudancaNome"/>
+                        </rich:menuItem>
+
+                        <rich:menuItem label="Homologar"
+                                       action="#{homologarSolicitacaoProgCursoMBean.iniciarConsulta}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+                            <f:param name="tipo" value="mudancaNome"/>
+                            <f:param name="homologar" value="#{true}"/>
+                        </rich:menuItem>
+                        <rich:menuItem label="Listar"
+                                       action="#{solicitacaoProgramaCursoMBean.iniciarConsulta}">
+                            <f:param name="tipo" value="mudancaNome"/>
+                        </rich:menuItem>
+                    </rich:menuGroup>
+
+					
+					<!--
+                    <rich:menuGroup label="Mudança de Nome do Programa">
+						<rich:menuItem label="Solicitar"
+							action="#{solicitarAlteracaoProgCursoMBean.iniciarSolicitacao}">
+							<f:param name="tipo" value="mudancaNomePrograma"/>
+						</rich:menuItem>
+					
+						<rich:menuItem label="Homologar"
+							action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}">
+							<f:param name="tipo" value="mudancaNomePrograma"/>
+							<f:param name="homologar" value="#{true}"/>
+						</rich:menuItem>
+						<rich:menuItem label="Listar"
+							action="#{solicitarAlteracaoProgCursoMBean.iniciarConsulta}">
+							<f:param name="tipo" value="mudancaNomePrograma"/>
+						</rich:menuItem>
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Mudança de Nome do Curso">
+						<rich:menuItem label="Solicitar"
+							action="#{solicitarAlteracaoProgCursoMBean.iniciarSolicitacao}">
+							<f:param name="tipo" value="mudancaNomeCurso"/>
+						</rich:menuItem>					
+						<rich:menuItem label="Homologar"
+							action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}">
+							<f:param name="tipo" value="mudancaNomeCurso"/>
+							<f:param name="homologar" value="#{true}"/>
+						</rich:menuItem>
+						<rich:menuItem label="Listar"
+							action="#{solicitarAlteracaoProgCursoMBean.iniciarConsulta}">
+							<f:param name="tipo" value="mudancaNomeCurso"/>
+						</rich:menuItem>
+					</rich:menuGroup>
+					-->
+					
+					<rich:menuGroup label="Mudança de Data de Início do Curso">
+						<rich:menuItem label="Solicitar"
+							action="#{solicitarAlteracaoProgCursoMBean.iniciarSolicitacao}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+							<f:param name="tipo" value="mudancaDataCurso"/>
+						</rich:menuItem>
+						<rich:menuItem label="Homologar"
+							action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+							<f:param name="tipo" value="mudancaDataCurso"/>
+							<f:param name="homologar" value="#{true}"/>
+						</rich:menuItem>
+						<rich:menuItem label="Listar"
+							action="#{solicitarAlteracaoProgCursoMBean.iniciarConsulta}">
+							<f:param name="tipo" value="mudancaDataCurso"/>
+						</rich:menuItem>
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Registro de Início de Funcionamento">
+						<rich:menuItem label="Solicitar"
+							action="#{solicitarCadastroInicioFuncCursoMBean.iniciarSolicitacao}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+							<f:param name="tipo" value="mudancaDataCurso"/>
+						</rich:menuItem>
+						<rich:menuItem label="Homologar"
+							action="#{homologarInicioFuncCursoMBean.iniciarConsulta}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+							<f:param name="homologar" value="#{true}"/>
+						</rich:menuItem>
+						<rich:menuItem label="Listar"
+							action="#{solicitarCadastroInicioFuncCursoMBean.iniciarConsulta}">
+						</rich:menuItem>
+					</rich:menuGroup>
+					 
+					 <rich:menuGroup label="Projeto de Cooperação entre Instituições" rendered="#{solicitacaoProgramaMinterDinterHelper.autorizadoAutorizacao}">
+<!-- 						<rich:menuItem label="Homologar"
+							action="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.iniciaListagem}">
+						</rich:menuItem> -->
+						<rich:menuItem label="Listar"
+							action="#{consultadorSolicitacaoProgramaMinterDinterMBean.iniciaListagemProReitor}">
+						</rich:menuItem>
+					</rich:menuGroup>
+					 
+					<rich:menuGroup label="Início de Funcionamento de PCI - Minter/Dinter">
+						<rich:menuItem label="Homologar"
+							action="#{homologarDataMinterDinterMBean.iniciarConsulta}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+							<f:param name="homologar" value="#{true}"/>
+							<f:param name="inicio" value="#{true}"/>
+						</rich:menuItem>
+						<rich:menuItem label="Listar"
+							action="#{homologarDataMinterDinterMBean.iniciarConsulta}">
+							<f:param name="inicio" value="#{true}"/>
+						</rich:menuItem>
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Fim de Funcionamento de Projeto de Cooperação entre Instituições" style="min-width: 380px;">
+						<rich:menuItem label="Homologar"
+							action="#{homologarDataMinterDinterMBean.iniciarConsulta}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+							<f:param name="homologar" value="#{true}"/>
+							<f:param name="inicio" value="#{false}"/>
+						</rich:menuItem>
+						<rich:menuItem label="Listar"
+							action="#{homologarDataMinterDinterMBean.iniciarConsulta}">
+							<f:param name="inicio" value="#{false}"/>
+						</rich:menuItem>
+					</rich:menuGroup>
+          
+                    <rich:menuGroup label="Mudança de Modalidade de Programa">
+                      <rich:menuItem label="Solicitar" action="#{solicitarMudancaModalidadeMBean.iniciarSolicitacao}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}"/>
+                      <rich:menuItem label="Homologar" action="#{homologarMudancaModalidadeMBean.iniciarConsulta}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+                        <f:param name="homologar" value="#{true}"/>
+                      </rich:menuItem>
+                      <rich:menuItem label="Listar" action="#{solicitarMudancaModalidadeMBean.iniciarConsulta}"/>
+                    </rich:menuGroup>
+				
+				</rich:dropDownMenu>
+
+				<rich:dropDownMenu mode="server" rendered="#{portalColetaOnlineMBean.permiteColeta and portalColetaOnlineMBean.isProgramaAtivo()}">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="Importações"/>
+						</h:panelGrid>
+					</f:facet>
+					<rich:menuItem action="#{lattesMBean.iniciar}">
+						<h:outputText value="Currículo Lattes" />
+					</rich:menuItem>
+					<rich:menuItem action="#{processarArquivoIntegracaoIESMBean.entrarEnvioArquivo}" rendered="#{processarArquivoIntegracaoIESMBean.instituicaoSincronizacao}">
+						<h:outputText value="Dados Institucionais" />
+					</rich:menuItem>
+				</rich:dropDownMenu>
+				
+				<rich:dropDownMenu mode="server">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="Apoio ao preenchimento"/>
+							<h:panelGroup rendered="#{manualMBean.qtdNovosOficiosEBoletins > 0}" style="padding-right: 15px;">
+								<span class="badge">#{manualMBean.qtdNovosOficiosEBoletins}</span>
+							</h:panelGroup>
+						</h:panelGrid>
+					</f:facet>
+					<rich:menuItem label="Manual da Proposta de Cursos Novos"
+							action="#{manualMBean.abrirManualPCN}"/>
+					<rich:menuItem label="Tutorial (Treinamento Coleta)" onclick="window.open('#{manualMBean.linkTutorialTreinamentoColeta}', '_blank')"/>
+					<rich:menuItem rendered="#{manualMBean.qtdNovosBoletins > 0}"  action="#{manualMBean.listarManuais()}"> 
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2" style="vertical-align:middle">
+							<b>Boletins</b>
+							<span class="badge" style="top: 2px; font-size: x-small; padding: 0px 4px" >#{manualMBean.qtdNovosBoletins}</span>
+						</h:panelGrid>
+					</rich:menuItem>
+					<rich:menuItem rendered="#{manualMBean.qtdNovosBoletins == 0}" 
+							label="Boletins" action="#{manualMBean.listarManuais()}"/>
+					<rich:menuItem rendered="#{manualMBean.existeOficioPortal and manualMBean.qtdNovosOficios > 0}" action="#{manualMBean.listarOficios()}">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2" style="vertical-align:middle">
+							<b>Ofícios</b>
+							<span class="badge" style="top: 2px; font-size: x-small; padding: 0px 4px" >#{manualMBean.qtdNovosOficios}</span>
+						</h:panelGrid>
+					</rich:menuItem>
+					<rich:menuItem rendered="#{manualMBean.existeOficioPortal and manualMBean.qtdNovosOficios == 0}"
+							label="Ofícios" action="#{manualMBean.listarOficios()}"/>
+					<rich:menuItem rendered="#{manualMBean.showDocumentosAvaliacaoOption()}"
+								   label="Documentos de Avaliação" action="#{consultadorDocumentosCoordAreaMBean.iniciaListagem()}"/>
+				</rich:dropDownMenu>
+
+				<rich:dropDownMenu mode="server" rendered="#{portalColetaOnlineMBean.getVerificaProgramasProReitor()}" >
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="Submissão"/>
+						</h:panelGrid>
+					</f:facet>
+					
+					<rich:menuGroup label="Projetos de Cooperação entre Instituições" style="min-width: 280px;" >
+						<rich:menuItem label="Cadastrar" action="#{cadastroProjetoMinterDinterMBean.preCadastrar}"
+								 rendered="#{portalColetaOnlineMBean.habilitarMinterDinter and portalColetaOnlineMBean.iesPrincipal and portalColetaOnlineMBean.isProgramaAtivo()}"/>
+						<rich:menuItem label="Listar" action="#{cadastroProjetoMinterDinterMBean.listar}"/>
+					</rich:menuGroup>
+					
+				</rich:dropDownMenu>
+
+				<rich:dropDownMenu mode="server">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="Propostas"/>
+						</h:panelGrid>
+					</f:facet>
+
+					<rich:menuGroup label="Minter/Dinter" rendered="#{portalColetaOnlineMBean.getVerificaProgramasProReitor()}">
+						<rich:menuItem label="Homologar" action="#{homologarPropostaMinterDinterMBean.iniciarConsulta}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}"/>
+						<rich:menuItem label="Listar" action="#{homologarPropostaMinterDinterMBean.listar}"/>
+					</rich:menuGroup>
+
+					<rich:menuGroup label="Cursos Novos">
+						<rich:menuItem label="Homologar" action="#{homologarPropostaCoordenadorMBean.listarHomologar}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+							<f:param name="homologar" value="#{true}"/>
+						</rich:menuItem>
+						<rich:menuItem label="Listar" action="#{homologarPropostaCoordenadorMBean.iniciarConsulta}" />
+					</rich:menuGroup>
+					
+
+				</rich:dropDownMenu>
+
+				<rich:dropDownMenu mode="server" rendered="#{portalColetaOnlineMBean.getVerificaProgramasProReitor() and portalColetaOnlineMBean.isProgramaAtivo()}">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="Cadastros"/>
+						</h:panelGrid>
+					</f:facet>
+					
+					<rich:menuGroup label="Coordenador de Programa">
+						<rich:menuItem label="Cadastrar"
+							action="#{coordenadorProgramaMBean.preCadastrar}" >
+						</rich:menuItem>
+						<rich:menuItem label="Listar/Alterar"
+							action="#{coordenadorProgramaMBean.listar}"/>
+					</rich:menuGroup>
+				</rich:dropDownMenu>
+
+				<rich:dropDownMenu mode="server" rendered="#{portalColetaOnlineMBean.getVerificaProgramasProReitor()}">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="APCN"/>
+						</h:panelGrid>
+					</f:facet>
+					<rich:menuItem action="/cursos_novos/proposta/listaPropostaCursoNovo.xhtml">
+						<h:outputText value="Listar"/>
+					</rich:menuItem>
+				</rich:dropDownMenu>
+				<rich:dropDownMenu mode="server" rendered="#{portalColetaOnlineMBean.getVerificaProgramasProReitor()}">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+									 style="vertical-align:middle">
+							<h:outputText value="Regimento Interno"/>
+						</h:panelGrid>
+					</f:facet>
+					<rich:menuItem action="#{regimentoInternoProgramaMBean.iniciaCadastro()}" rendered="#{portalColetaOnlineMBean.permiteCadastroRegimentoInterno} and portalColetaOnlineMBean.isProgramaAtivo()}">
+						<h:outputText value="Cadastrar" />
+					</rich:menuItem>
+					<rich:menuItem action="#{regimentoInternoProgramaMBean.iniciaListagem()}">
+						<h:outputText value="Listar"/>
+					</rich:menuItem>
+				</rich:dropDownMenu>
+
+			</rich:toolbar>
+		</h:form>
+	</ui:composition>
+</h:body>
+</html>

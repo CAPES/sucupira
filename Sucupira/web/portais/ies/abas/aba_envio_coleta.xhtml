@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<h4 class="titulo-demonstrativo">Dados de Programas Pendentes de Homologação</h4>
+		
+		#{acompanhamentoEnvioColetaMBean.preencherDadosPendentesHomologacaoAbaColeta()}
+		
+		<h:panelGroup layout="block" rendered="#{not empty acompanhamentoEnvioColetaMBean.dadosPendentesHomologacaoAbaColeta}">
+			<table class="listagem tablesorter">
+				<thead>
+					<tr>
+						<th>Nome</th>
+						<th class="data">Data do Envio</th>
+						<th>Calendário</th>
+						<th>Situação</th>
+						<th class="noSorter"></th>
+						<th class="noSorter"></th>
+					</tr>
+				</thead>
+				<tbody>
+					<ui:repeat var="addPrograma" value="#{acompanhamentoEnvioColetaMBean.dadosPendentesHomologacaoAbaColeta}">
+						<tr>
+							<td>
+								<h:outputText value="#{addPrograma.nomeCodigoPrograma}"/>
+							</td>
+							<td>
+								<h:outputText value="#{addPrograma.dataFoto}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+							</td>
+							<td>
+								<h:outputText value="#{addPrograma.calendario.denominacao}"/>
+							</td>
+							<td>
+								<h:outputText value="#{addPrograma.situacaoAtual.nomeSituacao}"/>
+							</td>
+							<td>
+								<h:link outcome="/coleta_online/envioColeta/dadosFotoEnvioColeta">
+									<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" />
+									<f:param name="id_add_programa" value="#{addPrograma.id}" />
+								</h:link>
+							</td>
+							<td>
+								<h:commandLink action="#{envioColetaMBean.iniciarHomologacaoPortalProReitor(addPrograma)}" rendered="#{envioColetaMBean.isPermiteHomologar(addPrograma)}">
+									<h:graphicImage value="/images/selecionar.png" alt="Homologar" title="Homologar"/>
+								</h:commandLink>
+								
+								<h:graphicImage value="/images/selecionar_off.png" alt="Homologar" title="Homologar" rendered="#{!envioColetaMBean.isPermiteHomologar(addPrograma)}"/>
+							</td>
+						</tr>
+					</ui:repeat>
+				</tbody>
+			</table>
+		</h:panelGroup>
+		
+		<h:panelGroup layout="block" rendered="#{empty acompanhamentoEnvioColetaMBean.dadosPendentesHomologacaoAbaColeta}">
+			<div align="center">
+				<i>Não existem Dados de Programas Pendentes de Homologação</i>
+			</div>
+		</h:panelGroup>
+	</ui:composition>
+</html>

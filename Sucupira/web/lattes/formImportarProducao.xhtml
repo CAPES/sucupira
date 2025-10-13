@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:c="http://java.sun.com/jsp/jstl/core"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_coleta.xhtml">	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+			<li>Importação de Currículo Lattes</li>
+			<li>Importação da Produção</li>
+			</sucupira:linkModulo>
+	</ui:define> 
+		
+		<ui:define name="conteudo_portal">
+			<style>
+				.linhaVermelha td{
+					background-color: #f0a9a3  ;
+				}
+			</style>
+			<h:form id="form" >					
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">	
+						<div class="titulo">
+							Dados da Importação
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<b><h:outputText value="Docente:"/></b>
+							</div>
+							<div class="form-grid-3" >
+								<h:outputText value="#{importacaoLattesMBean.obj.papelPessoa.pessoa.nmPessoa}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<b><h:outputText value="Título:"/></b>
+							</div>
+							<div class="form-grid-3" >
+								<h:outputText value="#{importacaoLattesMBean.producaoLattes.producao.nome}" />
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" rendered="#{importacaoLattesMBean.producaoLattes.possuiPeriodico}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 13%;">
+									<b><h:outputText value="Veículo/ISSN:"/></b>
+								</div>
+								<div class="form-grid-3" >
+									<h:outputText value="#{importacaoLattesMBean.producaoLattes.nomePeriodico}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<b><h:outputText value="Tipo:"/></b>
+							</div>
+							<div class="form-grid-3" >
+								<h:outputText value="#{importacaoLattesMBean.producaoLattes.producao.tipo.nome}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<b><h:outputText value="Subtipo:"/></b>
+							</div>
+							<div class="form-grid-3" >
+								<h:outputText value="#{importacaoLattesMBean.producaoLattes.producao.subtipo.nome}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<b><h:outputText value="Ano da Publicação:"/></b>
+							</div>
+							<div class="form-grid-3" >
+								<h:outputText value="#{importacaoLattesMBean.producaoLattes.producao.dataProducao}" >
+									<f:convertDateTime pattern="yyyy"/>
+								</h:outputText>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" >
+								<rich:collapsiblePanel switchType="ajax" expanded="false" header="Detalhamento da Produção Lattes">
+									<div class="form-container">
+										<div class="form-grid-4">
+											<table class="listagem">
+												<ui:repeat value="#{importacaoLattesMBean.producaoLattes.formulario.itens}" var="item">
+													<tr>
+														<td>
+															<div class="form-container">
+																<div class="form-grid-1" style="width: 14%;">
+																	<b><h:outputText value="#{item.label}:"/></b>
+																</div>
+																<div class="form-grid-3">
+																	<h:outputText value="#{item.valor}"/>									
+																</div>
+															</div>
+														</td>
+													</tr>
+												</ui:repeat>
+											</table>
+										</div>
+									</div>
+								</rich:collapsiblePanel>
+							</div>
+						</div>
+					</div>
+				</div>
+					
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<h:panelGroup layout="block" id="producoesSemelhantes">
+							<div class="titulo">
+								Produções Semelhantes
+							</div>
+								
+							<div class="area-legendas">		
+								<span>
+			        				<h:outputText value="Legenda:"/>
+			        			</span>					
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover Associação
+								</span>
+							</div>
+							
+							<h:panelGroup rendered="#{!importacaoLattesMBean.existeProducaoPendenteAssociacao}">
+								<br/>
+								<i><h:outputText value="Nenhuma produção semelhante encontrada."/></i>
+								<br/><br/>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{importacaoLattesMBean.existeProducaoPendenteAssociacao}">
+								<div class="mensagem aviso">	
+									<h:outputText escape="false" style="text-align: justify;" 
+										value="#{importacaoLattesMBean.textoExplicativoAssociacaoProducao}"/>							
+								</div>
+									
+								<div class="form-container">
+									<table class="listagem tablesorter">
+										<thead>
+											<tr>
+												<th style="width: 1%; text-align: center;"/>
+												<th>Título</th>
+												<th>Tipo</th>
+												<th>Subtipo</th>
+												<th style="width: 5%; text-align: center;">Ano</th>
+												<th style="width: 1%; text-align: center;"/>
+											</tr>
+										</thead>
+										<c:forEach items="#{importacaoLattesMBean.producoesSemelhantes}" var="producao_semelhante">
+											<tbody>
+												<tr> 
+													<td style="width: 1%; text-align: center;">
+														<h:selectBooleanCheckbox value="#{producao_semelhante.selecionada}"/>
+													</td>
+													
+													<td>
+														 <h:outputText value="#{producao_semelhante.nome}" />
+													</td>
+													
+													<td>
+														<h:outputText value="#{producao_semelhante.tipo.nome}" />
+													</td>
+													
+													<td>
+														<h:outputText value="#{producao_semelhante.subtipo.nome}" />
+													</td>
+													
+													<td style="width: 5%; text-align: center;">
+														<h:outputText value="#{producao_semelhante.dataProducao}" >
+															<f:convertDateTime pattern="yyyy"/>
+														</h:outputText>
+													</td>
+													
+													<td style="width: 1%; text-align: center;">
+														<h:link outcome="/coleta_online/producaoIntelectual/viewProducao?popup=true&amp;idProducao=#{producao_semelhante.id}" rel="_blank" 
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:link>
+													</td>
+												</tr>
+											</tbody>
+										</c:forEach>
+									</table>
+								</div>
+								
+								<br/>
+								
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="bt_associar_producoes" style="align: center; text-align: center; width: 20%;"
+										value="Associar Produções" action="#{importacaoLattesMBean.associarProducoes}"/>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{not empty importacaoLattesMBean.producoesSemelhantesAssociadas}">
+								<div class="titulo cinza">
+									Produções Associadas
+								</div>
+								
+								<div class="form-container">
+									<table class="listagem tablesorter">
+										<thead>
+											<tr>
+												<th>Título</th>
+												<th>Tipo</th>
+												<th>Subtipo</th>
+												<th style="width: 5%; text-align: center;">Ano</th>
+												<th style="width: 1%; text-align: center;"/>
+												<th style="width: 1%; text-align: center;"/>
+											</tr>
+										</thead>
+										<tbody>
+											<c:forEach items="#{importacaoLattesMBean.producoesSemelhantesAssociadas}" var="p">
+												<tr> 
+													<td>
+														 <h:outputText value="#{p.producao.nome}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{p.producao.tipo.nome}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{p.producao.subtipo.nome}"/>
+													</td>
+													
+													<td style="width: 5%; text-align: center;">
+														<h:outputText value="#{p.producao.dataProducao}">
+															<f:convertDateTime pattern="yyyy"/>
+														</h:outputText>
+													</td>
+													
+													<td style="width: 1%; text-align: center;">
+														<h:link outcome="/coleta_online/producaoIntelectual/viewProducao?popup=true&amp;idProducao=#{p.producao.id}" rel="_blank" 
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:link>
+													</td>
+													
+													<td style="width: 1%; text-align: center;">
+														<h:commandLink action="#{importacaoLattesMBean.desassociarProducao(p)}">
+															<h:graphicImage value="/images/remover.png" alt="Remover Associação" title="Remover Associação"/>
+														</h:commandLink>
+													</td>
+												</tr>
+											</c:forEach>
+										</tbody>
+									</table>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" id="addTrabalho">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="form-container">
+								<div class="titulo">
+									Trabalho(s) de Conclusão Associado(s)
+								</div>
+								<div class="form-grid-2" style="width: 36%;">
+									<h:outputLabel value="A Produção é vinculada a Trabalho de Conclusão concluído?"/>
+								</div>
+								<div class="form-grid-1" style="width: 2%;">
+									<h:selectBooleanCheckbox id="checkTrabalhoConclusao" value="#{importacaoLattesMBean.producaoLattes.producao.trabalhoVinculado}"> 
+										<f:ajax event="change" render=":form:addTrabalho"/>
+									</h:selectBooleanCheckbox>
+								</div>
+							</div>
+							
+							<h:panelGroup styleClass="form-container" layout="block" rendered="#{!importacaoLattesMBean.producaoLattes.producao.trabalhoVinculado}">
+								<div class="form-container">
+									<div class="form-grid-2" style="width: 36%;">
+										<i><h:outputText value="Não existem trabalhos de conclusão associados"/></i>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" styleClass="form-container" rendered="#{importacaoLattesMBean.producaoLattes.producao.trabalhoVinculado}">
+								<div class="form-grid-2" style="width:80%;">
+									<h:outputLabel for="Trabalho de Conclusão" value="Discente - Trabalho de Conclusão">
+										<span> 
+											<h:graphicImage value="/images/ico-help.png" title="Informe o nome do discente para encontrar os trabalhos de conclusão associados a ele." />
+										</span>
+									</h:outputLabel>
+									
+									<sucupira:autocomplete id="nomeTcc" completionItemsMethod="#{producaoMBean.autoCompleteTccByDiscente}" 
+										value="#{importacaoLattesMBean.trabalhoVinculado.producao.nome}"
+										valueId="#{importacaoLattesMBean.trabalhoVinculado.id}"
+										reRender=":form:addTrabalho" />
+								</div>
+								<br/>
+								<div class="form-grid-1" style="width: auto;">
+									<h:commandButton action="#{importacaoLattesMBean.addTrabalhoAssociado}"
+										styleClass="btn btn-link"
+										style="background-color: white; width: auto; margin-left: -8px;"
+										id="addT" title="Adicionar Trabalho de Conclusão"
+										image="/images/adicionar.png">
+										<f:param name="id_trabalho" value="#{importacaoLattesMBean.trabalhoVinculado.id}" />
+									</h:commandButton>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup id="trabalhosAssociados" layout="block" rendered="#{not empty importacaoLattesMBean.producaoLattes.producao.trabalhosAssociados and importacaoLattesMBean.producaoLattes.producao.trabalhoVinculado}">
+								<br/>
+								<div class="area-legendas">
+									<span>
+										<h:outputText value="Legenda:"/>
+									</span> 
+									<span>
+										<h:graphicImage value="/images/remover.png" /> : Remover
+									</span>
+								</div>
+								
+								<table class="listagem">
+									<thead>
+										<tr>
+											<th>Discente</th>
+											<th>Nome</th>
+											<th width="1%"/>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat var="tcc" value="#{importacaoLattesMBean.producaoLattes.producao.trabalhosAssociados}">
+											<tr>
+												<td>
+													<h:outputText value="#{tcc.trabalhoConclusao.autorSelecionado.relacionamento.pessoa.nmPessoa}" />
+												</td>
+												<td>
+													<h:outputText value="#{tcc.trabalhoConclusao.producao.nome}" />
+												</td>
+												<td>
+													<h:commandLink onclick="return removerInformacao();">
+														<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" />
+														<f:ajax listener="#{importacaoLattesMBean.removerTrabalhoAssociado}" render=":form:addTrabalho :form:trabalhosAssociados"/>
+														<f:param name="id_trabalho" value="#{tcc.trabalhoConclusao.id}" />
+													</h:commandLink>
+												</td>
+											</tr>
+										</ui:repeat>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						<br/>
+						</div>
+					</div>
+				</h:panelGroup>
+					
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<h:panelGroup layout="block" id="autoresProduceos">
+							<h:panelGroup layout="block" styleClass="form-container">
+								<div class="titulo">
+									Identificação de Autores
+								</div>
+								
+								<div class="area-legendas">		
+									<span>
+				        				<h:outputText value="Legenda:"/>
+				        			</span>					
+									<span>
+										<h:graphicImage value="/images/desassociado.png"/>: Associar
+									</span>
+									<span>
+										<h:graphicImage value="/images/associado.png"/>: Desassociar
+									</span>
+								</div>
+								
+								<div class="mensagem aviso">
+									<h:outputText escape="false" style="text-align: justify;" value="#{importacaoLattesMBean.textoExplicativoAutores}"/>							
+								</div>
+								
+								<h:panelGroup layout="block" id="perguntas" style="border-style: solid; border-width: 1px; margin-top: 10px;">
+									<div class="form-container">
+										<div class="form-grid-1 obrigatorio" style="width: 13%; margin-right: 0%; margin-top: 12px;" >
+											<b><h:outputText value="Tipo de associação:"/></b> 
+										</div>
+										<div class="form-grid-1" style="margin-left: 0%;">
+											<span>
+												<h:graphicImage value="/images/ico-help.png" title="O Tipo de Associação deve ser selecionado antes da associação de autores."/>
+											</span>						
+										</div>
+									</div>	
+								
+<!-- 									<h:panelGroup layout="block" id="pergunta1" styleClass="form-container">						 -->
+<!-- 										<div class="form-grid-2" style="margin-right: 0px; width: 298px;">										 -->
+<!-- 											<h:outputText value="É uma produção em Grande Colaboração? "/> -->
+<!-- 										</div>								 -->
+<!-- 										<div class="form-grid-1"  style="margin-left: 0px; width: 50px;">	 -->
+<!-- 											<h:selectBooleanCheckbox id="subTipoProducao" value="#{importacaoLattesMBean.producaoLattes.grandeColaboracao}"> -->
+<!-- 												<f:ajax event="change" execute="@this" render="perguntas" listener="#{importacaoLattesMBean.respostaPerguntaGrandeRelevancia}"/> -->
+<!-- 											</h:selectBooleanCheckbox> -->
+<!-- 								        </div>					 -->
+<!-- 									</h:panelGroup> -->
+									
+									<h:panelGroup layout="block" id="pergunta2" styleClass="form-container">	
+										<div class="form-grid-4">
+											<h:selectOneRadio id="cadastrarTodos" value="#{importacaoLattesMBean.cadastroAutores}">
+										        <f:selectItem itemValue="1" itemLabel="Desejo Associar Apenas o Autor Responsável"/>
+										        <f:selectItem itemValue="2" itemLabel="Desejo Associar Todos os Autores"/>
+										        <f:selectItem itemValue="3" itemLabel="Desejo Associar Parcialmente os Autores"/>
+										        <f:ajax event="change" execute="@this" listener="#{importacaoLattesMBean.respostaPerguntaGrandeRelevancia}"/>
+									        </h:selectOneRadio>
+								        </div>
+									</h:panelGroup>
+									<br/>
+								</h:panelGroup>
+								
+								<table class="listagem tablesorter">
+									<thead>
+										<tr>
+											<th>Nome</th>
+											<th>Nome no Lattes</th>
+											<th>Abreviatura</th>
+											<th>Categoria</th>
+											<th width="1%"/>
+											<th width="10%">Status</th>
+										</tr>
+									</thead>
+									<tbody>
+										<c:forEach items="#{importacaoLattesMBean.autoresProdLattes}" var="autorLattes">
+											<tr class="${autorLattes.associado ? '' : 'linhaVermelha'}">
+												<td>
+													<h:outputText value="#{autorLattes.nomePessoaSucupira}" escape="false"/>
+												</td>
+												<td>
+													<h:outputText value="#{autorLattes.nome}"/>
+												</td>
+												<td>
+													<h:outputText value="#{autorLattes.abreviatura}"/>
+												</td>
+												<td>
+													<h:outputText value="#{autorLattes.pessoa.categoria}"/>
+												</td>
+												<td width="1%">													
+													<h:commandLink title="Associar" styleClass="botao" rendered="#{not autorLattes.associado}"
+														action="#{importacaoLattesMBean.selecionarAutor(autorLattes)}">
+														<h:graphicImage value="/images/desassociado.png"/>
+													</h:commandLink>
+													
+													<h:commandLink title="Desassociar" styleClass="botao" rendered="#{autorLattes.associado}"
+														action="#{importacaoLattesMBean.desassociarAutor(autorLattes.numeroOrdem)}">
+														<h:graphicImage value="/images/associado.png"/>
+													</h:commandLink>
+												</td>
+												<td width="10%">
+													<h:outputText value="#{autorLattes.descricaoAssociacao}"/>
+												</td>
+											</tr>
+										</c:forEach>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="bt_importar" style="width: 15%;" value="Importar"
+									rendered="#{importacaoLattesMBean.existeProducaoPendenteAssociacao}"
+									onclick="if(!verificarOperacao(#{importacaoLattesMBean.existeProducaoPendenteAssociacao})) return false" 
+									action="#{importacaoLattesMBean.importarProducao}"/>
+									
+								<h:commandButton styleClass="btn" id="bt_importar_2" style="width: 15%;" value="Importar"
+									rendered="#{!importacaoLattesMBean.existeProducaoPendenteAssociacao}" 
+									action="#{importacaoLattesMBean.importarProducao}"/>
+										
+								<h:commandButton styleClass="btn" id="bt_voltar_producoes" style="width: 15%;"
+									value="Cancelar" action="#{importacaoLattesMBean.voltarParaProducoes}"
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>									
+						</div>
+					</div>
+				</div>
+				
+				<script type="text/javascript">
+					function verificarOperacao(existeProducaoPendenteAssociacao){
+						if(existeProducaoPendenteAssociacao == true)
+							return confirm('A continuidade dessa operação poderá implicar na duplicidade do registro dessa produção. Deseja realmente continuar?');
+					};
+				</script>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

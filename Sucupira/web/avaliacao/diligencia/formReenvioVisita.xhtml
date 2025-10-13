@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Diligência</li>
+				<li>Reenviar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+							
+						<div class="titulo">
+							Dados da Diligência
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Número/Ano:" /></b>
+							</div>
+							<div class="form-grid-3" >
+								<h:outputText value="#{reenvioDiligenciaMBean.obj.diligencia.numeroAno}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Tipo de Etapa:" /></b>
+							</div>
+							<div class="form-grid-3" >
+								<h:outputText value="#{reenvioDiligenciaMBean.obj.diligencia.tipoEtapa.nmTipoEtapa}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Status da Diligência:" /></b>
+							</div>
+							<div class="form-grid-3" >
+								<h:outputText value="#{reenvioDiligenciaMBean.obj.diligencia.nomeStatus}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Data de Solicitação:" /></b>
+							</div>
+							<div class="form-grid-3" >
+								<h:outputText value="#{reenvioDiligenciaMBean.obj.diligencia.dataCadastro}" >
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+							</div>
+						</div>
+						<br />
+						
+						<div class="form-container">
+							<div class="titulo">
+								Dados da Proposta
+							</div>
+							
+							<c:set var="p" value="#{reenvioDiligenciaMBean.obj.proposta}" />
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 15%;">
+									<b><h:outputLabel value="Número/Ano:" /></b>
+								</div>
+								<div class="form-grid-3" >
+									<h:outputText value="#{p.numeroAno}" />
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Situação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{p.situacao.tipo.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Instituição de Ensino:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{p.intituicaoEnsino.instituicao.nmPessoa}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Pró-Reitor(a):"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{p.intituicaoEnsino.proReitor.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Programa:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{p.descricaoPrograma}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Área Básica:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{p.areaConhecimento.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Área de Avaliação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{p.areaAvaliacao.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4">
+									Para visualizar os dados gerais da proposta, 
+									<h:commandLink action="#{consultadorPropostaMBean.gerarRelatorio(p,false)}" target="_blank">
+										clique aqui
+									</h:commandLink>
+									 para gerar o relatório.
+								</div>
+							</div>
+							
+							<br />
+							
+							<center>
+								<div class="conteudo-painel" style="width: 97% ; text-align: center;" >
+									<div class="form-container">
+								
+										<div class="titulo">
+											Documentos Anexados a Proposta
+										</div>
+										<table class="listagem" >
+											<ui:repeat var="doc" value="#{p.documentos}">
+												<tr>
+												
+													<td>
+														<h:commandLink action="#{arquivoSucupiraMBean.recuperaArquivo(doc.idDocumento, p)}" 
+															value="#{arquivoSucupiraMBean.recuperaInformacoesArquivo(doc.idDocumento, p).nome}"/>
+													</td>
+													
+												</tr>
+											</ui:repeat>
+										</table>
+									</div>
+								</div>
+							</center>
+						</div>
+						
+						<br />
+						
+						
+						<div class="form-container">
+							<div class="titulo">
+								Diligência(s) Solicitada(s)
+							</div>
+							<div class="form-container">
+								<div class="form-grid-2">
+									<h:outputLabel for="tipoDiligenciaCombo" value="Tipo de Diligência:"/>
+									<h:selectOneMenu id="tipoDiligenciaCombo" label="tipoDiligenciaCombo" 
+										value="#{reenvioDiligenciaMBean.tipoSubDiligencia}"
+										valueChangeListener="#{reenvioDiligenciaMBean.selecionarSubDiligencia}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{reenvioDiligenciaMBean.tiposSubDiligencia}"/>
+										<a4j:ajax oncomplete="this.form.submit()" execute="form" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<h:panelGroup rendered="#{reenvioDiligenciaMBean.subDiligencia != null}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 15%;">
+										<b><h:outputText value="Parecer de Retorno:"/></b>
+									</div>
+									<div class="form-grid-3">
+										<h:outputText value="#{reenvioDiligenciaMBean.subDiligencia.situacaoSubDiligencia.descricao}"/>
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-4 obrigatorio">
+										<h:outputLabel value="Justificativa:"/>
+										<h:inputTextarea id="parecer" rows="5" maxlength="4000"  
+											value="#{reenvioDiligenciaMBean.obj.diligencia.justificativa}"
+											onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+											onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+											onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+										Quantidade de caracteres digitados:
+										<span id="qtdJustificativa">${empty reenvioDiligenciaMBean.obj.diligencia.justificativa.length() ? '0' : reenvioDiligenciaMBean.obj.diligencia.justificativa.length()}</span>/4000
+									</div>
+								</div>
+								
+								<sucupira:confirmacaoCPFSenha />
+							</h:panelGroup>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Reenviar" action="#{reenvioDiligenciaMBean.reenviarSolicitacao}"/>
+								
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" action="#{reenvioDiligenciaMBean.cancelar}"
+									onclick="if(!cancelarOperacao()) return false"/>
+								
+							</div>
+						</div>
+						
+					</div>
+				</div>
+			</h:form>
+			
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:justificativa")), function(i, val) {
+						 contarCaracteres(val, 'qtdJustificativa');
+					 });
+				});
+
+			</script>
+		</ui:define>
+		
+	</ui:composition>
+</html>

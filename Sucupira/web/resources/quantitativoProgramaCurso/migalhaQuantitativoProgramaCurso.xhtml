@@ -1,0 +1,85 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+	<composite:interface>
+		<composite:attribute name="linkAtual" default="#{null}"/>
+	</composite:interface>
+	<composite:implementation>
+
+		<h:panelGroup rendered="#{dadosQuantitativosProgramaPublicoMBean.existeConceito}">
+			<li>
+				<h:link value="Nota #{dadosQuantitativosProgramaPublicoMBean.conceito}" 
+					outcome="#{dadosQuantitativosProgramaPublicoMBean.listarConceito()}" >
+				</h:link>
+			</li>
+		</h:panelGroup>
+		<h:panelGroup rendered="#{dadosQuantitativosProgramaPublicoMBean.existeAreaAvaliacao}">
+			<li>
+				<h:link value="Área de Avaliação" 
+					outcome="#{dadosQuantitativosProgramaPublicoMBean.listarAreaAvaliacao()}">
+					
+						<f:param name="conceito" value="#{dadosQuantitativosProgramaPublicoMBean.conceito}"
+							rendered="#{dadosQuantitativosProgramaPublicoMBean.existeConceito}"/>
+				</h:link>
+			</li>
+		</h:panelGroup>
+		<h:panelGroup rendered="#{dadosQuantitativosProgramaPublicoMBean.existeAreaConhecimento}">
+			<li>
+				<h:link value="Área de Conhecimento" 
+					outcome="#{dadosQuantitativosProgramaPublicoMBean.listarAreaConhecimento()}">
+					
+					<f:param name="areaAvaliacao" value="#{dadosQuantitativosProgramaPublicoMBean.areaAvaliacao}" 
+							rendered="#{dadosQuantitativosProgramaPublicoMBean.existeAreaAvaliacao}"/>
+					<f:param name="conceito" value="#{dadosQuantitativosProgramaPublicoMBean.conceito}"
+						rendered="#{dadosQuantitativosProgramaPublicoMBean.existeConceito}"/>
+				</h:link>
+			</li>
+		</h:panelGroup>
+		<h:panelGroup rendered="#{dadosQuantitativosProgramaPublicoMBean.existeRegiao}">
+			<li>
+				<h:link value="Região" 
+					outcome="#{dadosQuantitativosProgramaPublicoMBean.listarRegiao()}">
+				</h:link>
+			</li>
+		</h:panelGroup>
+		<h:panelGroup rendered="#{dadosQuantitativosProgramaPublicoMBean.existeUf}">
+			<li>
+				<h:link value="UF" 
+					outcome="#{dadosQuantitativosProgramaPublicoMBean.listarUf()}">
+					
+					<f:param name="cdRegiao" value="#{dadosQuantitativosProgramaPublicoMBean.codigoRegiao}"
+						rendered="#{dadosQuantitativosProgramaPublicoMBean.existeRegiao}"/>
+				</h:link>
+			</li>
+		</h:panelGroup>
+		<h:panelGroup rendered="#{dadosQuantitativosProgramaPublicoMBean.existeIes}">
+			<li>
+				<h:link value="Instituição de Ensino" 
+					outcome="#{dadosQuantitativosProgramaPublicoMBean.listarIes()}">
+					
+					<f:param name="areaAvaliacao" value="#{dadosQuantitativosProgramaPublicoMBean.areaAvaliacao}" 
+						rendered="#{dadosQuantitativosProgramaPublicoMBean.existeAreaAvaliacao}"/>
+					<f:param name="areaConhecimento" value="#{dadosQuantitativosProgramaPublicoMBean.areaConhecimento}"
+						rendered="#{dadosQuantitativosProgramaPublicoMBean.existeAreaConhecimento}"/>
+					<f:param name="conceito" value="#{dadosQuantitativosProgramaPublicoMBean.conceito}"
+						rendered="#{dadosQuantitativosProgramaPublicoMBean.existeConceito}"/>
+					<f:param name="cdRegiao" value="#{dadosQuantitativosProgramaPublicoMBean.codigoRegiao}"
+						rendered="#{dadosQuantitativosProgramaPublicoMBean.existeRegiao}"/>
+					<f:param name="sgUf" value="#{dadosQuantitativosProgramaPublicoMBean.siglaUf}"
+						rendered="#{dadosQuantitativosProgramaPublicoMBean.existeUf}"/>
+				</h:link>
+			</li>
+		</h:panelGroup>
+		<h:panelGroup rendered="#{cc.attrs.linkAtual != null}">
+			<li>
+				<h:outputLabel value="#{cc.attrs.linkAtual}" />
+			</li>
+		</h:panelGroup>
+			
+	</composite:implementation>
+</html>

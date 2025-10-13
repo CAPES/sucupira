@@ -1,0 +1,214 @@
+package br.gov.capes.sucupira.pcn.relatoriogeral.enumerador;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public enum TabelasRelatorioGeralPropostaEnum {
+
+	ROOT_PROPOSTA_IES 
+		(1, " FROM PPG_PCN.PROP_PROGRAMA_IES PROPOSTAIES ", 
+				null, 
+				null),
+	JOIN_PROPOSTA 
+		(2, " INNER JOIN PPG_PCN.PROP_PROGRAMA PROPOSTA ON PROPOSTAIES.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA ", 
+				ROOT_PROPOSTA_IES, 
+				null),
+	JOIN_SITUACAO_PROPOSTA 
+		(3, " INNER JOIN PPG_PCN.PROP_SITUACAO SITUACAO ON PROPOSTA.ID_PROP_SITUACAO = SITUACAO.ID_PROP_SITUACAO ", 
+				JOIN_PROPOSTA, 
+				null),
+	JOIN_TIPO_SITUACAO_PROPOSTA 
+		(4, " INNER JOIN PPG_PCN.PROP_TP_SITUACAO TIPOSIT ON SITUACAO.ID_PROP_TP_SITUACAO = TIPOSIT.ID_PROP_TP_SITUACAO ", 
+				JOIN_SITUACAO_PROPOSTA, 
+				null),
+	JOIN_CALENDARIO 
+		(5, " INNER JOIN PPG_GESTAO.CALENDARIO_EVENTO CALENDARIO ON PROPOSTA.ID_CALENDARIO_EVENTO = CALENDARIO.ID_CALENDARIO_EVENTO ", 
+				JOIN_PROPOSTA, 
+				null),
+	JOIN_EVENTO
+		(6, " INNER JOIN PPG_GESTAO.EVENTO EVENTO ON CALENDARIO.ID_EVENTO = EVENTO.ID_EVENTO ", 
+				JOIN_CALENDARIO, 
+				null),
+	JOIN_IES
+		(7, " INNER JOIN CORPORATIVO.INSTITUICAO_ENSINO INSTITUICAO ON PROPOSTAIES.ID_INSTITUICAO_ENSINO = INSTITUICAO.ID_INSTITUICAO_ENSINO ", 
+				ROOT_PROPOSTA_IES, 
+				null),
+	JOIN_PESSOA_IES
+		(8, " INNER JOIN CORPORATIVO.PESSOA PESSOAIES ON INSTITUICAO.ID_INSTITUICAO_ENSINO = PESSOAIES.ID_PESSOA ", 
+				JOIN_IES, 
+				null),
+	JOIN_ENDERECO_IES
+		(9, " LEFT JOIN ENDERECO_IES ENDERECO_FISICO ON ENDERECO_FISICO.ID_PESSOA = PESSOAIES.ID_PESSOA AND ENDERECO_FISICO.SEQ = 1 ", 
+				JOIN_PESSOA_IES, 
+				TabelasClausulaWithRelatorioGeralPropostaEnum.ENDERECO_IES),
+	JOIN_MODALIDADE
+		(10, " INNER JOIN PPG_GESTAO.PROGRAMA_MODALIDADE MODALIDADE ON PROPOSTA.ID_PROGRAMA_MODALIDADE = MODALIDADE.ID_PROGRAMA_MODALIDADE ", 
+				JOIN_PROPOSTA, 
+				null),
+	JOIN_AREA_AVALIACAO
+		(11, " LEFT JOIN CORPORATIVO.AREA_AVALIACAO AREAAVALIACAO ON PROPOSTA.ID_AREA_AVALIACAO = AREAAVALIACAO.ID_AREA_AVALIACAO ", 
+				JOIN_PROPOSTA, 
+				null),
+	JOIN_AREA_CONHECIMENTO
+		(12, " LEFT JOIN CORPORATIVO.AREA_CONHECIMENTO AREACONHECIMENTO ON PROPOSTA.ID_AREA_CONHECIMENTO = AREACONHECIMENTO.ID_AREA_CONHECIMENTO ", 
+				JOIN_PROPOSTA, 
+				null),
+	JOIN_GRANDE_AREA
+		(13, " LEFT JOIN GRANDE_AREA GRANDE_AREA ON GRANDE_AREA.CHILD_ID = AREACONHECIMENTO.ID_AREA_CONHECIMENTO ", 
+				JOIN_AREA_CONHECIMENTO, 
+				TabelasClausulaWithRelatorioGeralPropostaEnum.GRANDE_AREA),
+	JOIN_COORDENADOR
+		(14, " INNER JOIN COORDENADOR COORDENADOR ON PROPOSTA.ID_PESSOA_FISICA_COORDENADOR = COORDENADOR.ID_PESSOA AND COORDENADOR.SEQ = 1 ", 
+				JOIN_PROPOSTA, 
+				TabelasClausulaWithRelatorioGeralPropostaEnum.COORDENADOR),
+	JOIN_PROGRAMA_VINCULADO
+		(15, " LEFT JOIN PPG_GESTAO.PROGRAMA_PPG PROG ON PROPOSTA.ID_PROGRAMA = PROG.ID_PROGRAMA ", 
+				JOIN_PROPOSTA, 
+				null),
+	JOIN_ETAPA
+		(16, " LEFT JOIN ETAPA ETAPA ON ETAPA.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA AND ETAPA.SEQ = 1 ", 
+				JOIN_PROPOSTA, 
+				TabelasClausulaWithRelatorioGeralPropostaEnum.ETAPA),
+	JOIN_PRO_REITOR
+		(17, " LEFT JOIN PRO_REITOR PRO_REITOR ON PRO_REITOR.ID_INSTITUICAO_ENSINO = INSTITUICAO.ID_INSTITUICAO_ENSINO AND PRO_REITOR.SEQ = 1 ", 
+				JOIN_IES, 
+				TabelasClausulaWithRelatorioGeralPropostaEnum.PRO_REITOR),
+	JOIN_FICHA_AVALIACAO
+		(18, " LEFT JOIN SITUACAO_FICHA SITUACAO_FICHA_AVALIACAO ON SITUACAO_FICHA_AVALIACAO.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA AND SITUACAO_FICHA_AVALIACAO.ID_TP_ETAPA = 1 ", 
+				JOIN_PROPOSTA, 
+				TabelasClausulaWithRelatorioGeralPropostaEnum.FICHA),
+//	JOIN_DILIGENCIA_AVALIACAO_ANALISE
+//		(19, " LEFT JOIN DILIGENCIAS DILIGENCIA_AVALIACAO_ANALISE   ON DILIGENCIA_AVALIACAO_ANALISE.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA AND DILIGENCIA_AVALIACAO_ANALISE.ID_TP_ETAPA = 1 AND DILIGENCIA_AVALIACAO_ANALISE.ID_SUBTP_ETAPA = 1 ", 
+//				JOIN_PROPOSTA, 
+//				TabelasClausulaWithRelatorioGeralPropostaEnum.DILIGENCIAS),
+//	JOIN_DILIGENCIA_AVALIACAO_HOMOLOGACAO
+//		(20, " LEFT JOIN DILIGENCIAS DILIGENCIA_HOMOLOGACAO_ANALISE ON DILIGENCIA_HOMOLOGACAO_ANALISE.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA AND DILIGENCIA_HOMOLOGACAO_ANALISE.ID_TP_ETAPA = 5 AND DILIGENCIA_HOMOLOGACAO_ANALISE.ID_SUBTP_ETAPA = 1 ", 
+//				JOIN_PROPOSTA, 
+//				TabelasClausulaWithRelatorioGeralPropostaEnum.DILIGENCIAS),
+//	JOIN_DILIGENCIA_RECONSIDERACAO_ANALISE
+//		(21, " LEFT JOIN DILIGENCIAS DILIGENCIA_AVALIACAO_RECONS    ON DILIGENCIA_AVALIACAO_RECONS.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA AND DILIGENCIA_AVALIACAO_RECONS.ID_TP_ETAPA = 5 AND DILIGENCIA_AVALIACAO_RECONS.ID_SUBTP_ETAPA = 2 ", 
+//				JOIN_PROPOSTA, 
+//				TabelasClausulaWithRelatorioGeralPropostaEnum.DILIGENCIAS),
+//	JOIN_DILIGENCIA_RECONSIDERACAO_HOMOLOGACAO
+//		(22, " LEFT JOIN DILIGENCIAS DILIGENCIA_HOMOLOGACAO_RECONS  ON DILIGENCIA_HOMOLOGACAO_RECONS.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA AND DILIGENCIA_HOMOLOGACAO_RECONS.ID_TP_ETAPA = 5 AND DILIGENCIA_HOMOLOGACAO_RECONS.ID_SUBTP_ETAPA = 2 ", 
+//				JOIN_PROPOSTA, 
+//				TabelasClausulaWithRelatorioGeralPropostaEnum.DILIGENCIAS),
+    JOIN_MUDANCA_AREA_AVALIACAO_ANALISE
+            (23, " LEFT JOIN MUDANCAS_AREA MUDANCA_AREA_ANALISE       ON MUDANCA_AREA_ANALISE.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA AND MUDANCA_AREA_ANALISE.ID_TP_ETAPA = 1 AND MUDANCA_AREA_ANALISE.ID_SUBTP_ETAPA = 1 ",
+                    JOIN_PROPOSTA,
+                    TabelasClausulaWithRelatorioGeralPropostaEnum.MUDANCAS_AREA),
+    JOIN_MUDANCA_AREA_AVALIACAO_HOMOLOGACAO
+            (24, " LEFT JOIN MUDANCAS_AREA MUDANCA_AREA_HOM_ANALISE   ON MUDANCA_AREA_HOM_ANALISE.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA AND MUDANCA_AREA_HOM_ANALISE.ID_TP_ETAPA = 5 AND MUDANCA_AREA_HOM_ANALISE.ID_SUBTP_ETAPA = 1 ",
+                    JOIN_PROPOSTA,
+                    TabelasClausulaWithRelatorioGeralPropostaEnum.MUDANCAS_AREA),
+    JOIN_MUDANCA_AREA_RECONSIDERACAO_ANALISE
+            (25, " LEFT JOIN MUDANCAS_AREA MUDANCA_AREA_RECONS        ON MUDANCA_AREA_RECONS.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA AND MUDANCA_AREA_RECONS.ID_TP_ETAPA = 1 AND MUDANCA_AREA_RECONS.ID_SUBTP_ETAPA = 2 ",
+                    JOIN_PROPOSTA,
+                    TabelasClausulaWithRelatorioGeralPropostaEnum.MUDANCAS_AREA),
+    JOIN_MUDANCA_AREA_RECONSIDERACAO_HOMOLOGACAO
+            (26, " LEFT JOIN MUDANCAS_AREA MUDANCA_AREA_HOM_RECONS    ON MUDANCA_AREA_HOM_RECONS.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA AND MUDANCA_AREA_HOM_RECONS.ID_TP_ETAPA = 5 AND MUDANCA_AREA_HOM_RECONS.ID_SUBTP_ETAPA = 2 ",
+                    JOIN_PROPOSTA,
+                    TabelasClausulaWithRelatorioGeralPropostaEnum.MUDANCAS_AREA),
+    JOIN_RECONSIDERACAO
+            (27, " LEFT JOIN RECONSIDERACOES RECONSIDERACAO ON RECONSIDERACAO.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA ",
+                    JOIN_PROPOSTA,
+                    TabelasClausulaWithRelatorioGeralPropostaEnum.RECONSIDERACOES),
+    JOIN_RECURSOS
+            (28, " LEFT JOIN RECURSOS RECURSO ON RECURSO.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA ",
+                    JOIN_PROPOSTA,
+                    TabelasClausulaWithRelatorioGeralPropostaEnum.RECURSOS),
+    JOIN_STATUS_ADMISSIBILIDADE
+            (29, " LEFT JOIN PPG_PCN.STATUS_ADMISSIBILIDADE STATUS ON STATUS.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA ",
+                    JOIN_PROPOSTA,
+                    null),
+    JOIN_MODALIDADE_ENSINO
+            (30, " INNER JOIN CORPORATIVO.MODALIDADE_ENSINO MODALIDADE_ENSINO ON PROPOSTA.ID_MODALIDADE_ENSINO = MODALIDADE_ENSINO.ID_MODALIDADE_ENSINO ",
+                    JOIN_PROPOSTA,
+                    null),
+    JOIN_STATUS_JURIDICO
+            (31, " 	LEFT JOIN PPG_GESTAO.PROGRAMA_INSTITUICAO_ENSINO pie ON pie.ID_PROGRAMA = programa.ID_PROGRAMA" +
+                    "	LEFT JOIN corporativo.INSTITUICAO_ENSINO ie ON ie.ID_INSTITUICAO_ENSINO = pie.ID_INSTITUICAO_ENSINO" +
+                    "	LEFT JOIN corporativo.pessoa pessoa_ies ON pessoa_ies.id_pessoa = ie.ID_INSTITUICAO_ENSINO",
+                    JOIN_IES,
+                    null),
+    JOIN_COLEGIO_AREA_AVALIACAO
+            (32, " LEFT JOIN corporativo.colegio_area_avaliacao CAREA ON CAREA.ID_AREA_AVALIACAO = AREAAVALIACAO.ID_AREA_AVALIACAO " +
+                    " LEFT JOIN corporativo.colegio COLEGIO ON CAREA.ID_COLEGIO = COLEGIO.ID_COLEGIO ",
+                    JOIN_AREA_AVALIACAO,
+                    null),
+
+
+    JOIN_CONCEITO
+            (33, " LEFT JOIN PPG_GESTAO.V_PROGRAMA_PPG_CONCEITO_ATUAL conceito ON conceito.ID_PROGRAMA = prog.id_programa ", JOIN_PROPOSTA, null),
+    JOIN_DATA_DILIGENCIA
+            (35, " LEFT JOIN PPG_AVALIACAO.DILIGENCIA_PROPOSTA dilProp ON dilProp.ID_PROP_PROGRAMA = PROPOSTA.ID_PROP_PROGRAMA " +
+                 " LEFT JOIN PPG_AVALIACAO.DILIGENCIA dil ON dilProp.ID_DILIGENCIA = dil.ID_DILIGENCIA ",
+                    null,
+                    null),
+
+    JOIN_DATA_DAV
+            (36, "LEFT JOIN PPG_AVALIACAO.SUB_DILIGENCIA subDiligencia " +
+                    "    ON siTSubDil.ID_SUB_DILIGENCIA = subDiligencia.ID_SUB_DILIGENCIA" +
+                    "JOIN PPG_AVALIACAO.SITUACAO_SUB_DILIGENCIA sitSubDil " +
+                    "    ON sitSubDil.ID_SUB_DILIGENCIA = subDiligencia.ID_SUB_DILIGENCIA" +
+                    "WHERE siTSubDil.ID_TP_SITUACAO_SUB_DILIGENCIA IN (1,8)" +
+                    "AND sitSubDil.DH_CADASTRO = (" +
+                    "    SELECT MAX(sitSubDilInner.DH_CADASTRO)" +
+                    "    FROM PPG_AVALIACAO.SITUACAO_SUB_DILIGENCIA sitSubDilInner" +
+                    "    WHERE sitSubDilInner.ID_SUB_DILIGENCIA = subDiligencia.ID_SUB_DILIGENCIA" +
+                    "    AND sitSubDilInner.ID_TP_SITUACAO_SUB_DILIGENCIA IN (1,8)" +
+                    ")",
+                   null,
+                    null);
+
+    private String clausulaJoin;
+    private TabelasRelatorioGeralPropostaEnum dependencia;
+    private TabelasClausulaWithRelatorioGeralPropostaEnum tabelaWith;
+    private Integer ordem;
+
+	private TabelasRelatorioGeralPropostaEnum(Integer ordem, String clausulaJoin, TabelasRelatorioGeralPropostaEnum dependencia, TabelasClausulaWithRelatorioGeralPropostaEnum tabelaWith) {
+		this.ordem = ordem;
+		this.clausulaJoin = clausulaJoin;
+		this.dependencia = dependencia; 
+		this.tabelaWith = tabelaWith;
+	}
+
+	public String getClausulaJoin() {
+		return clausulaJoin;
+	}
+
+	public TabelasRelatorioGeralPropostaEnum getDependencia() {
+		return dependencia;
+	}
+
+	public TabelasClausulaWithRelatorioGeralPropostaEnum getTabelaWith() {
+		return tabelaWith;
+	}
+
+	public static Set<TabelasClausulaWithRelatorioGeralPropostaEnum> getTabelasClausulaWithPorHierarquia(TabelasRelatorioGeralPropostaEnum tabela) {
+		Set<TabelasClausulaWithRelatorioGeralPropostaEnum> clausulasWith = new HashSet<>();
+		if (tabela.getTabelaWith() != null) {
+			clausulasWith.add(tabela.getTabelaWith());
+		}
+		if (tabela.getDependencia() != null) {
+			clausulasWith.addAll(getTabelasClausulaWithPorHierarquia(tabela.getDependencia()));
+		}
+		return clausulasWith;
+	}
+	
+	public static Set<TabelasRelatorioGeralPropostaEnum> getTabelasPorHierarquia(TabelasRelatorioGeralPropostaEnum tabela) {
+		Set<TabelasRelatorioGeralPropostaEnum> tabelas = new HashSet<>();
+		if (tabela != null) {
+			tabelas.add(tabela);
+		}
+		if (tabela.getDependencia() != null) {
+			tabelas.addAll(getTabelasPorHierarquia(tabela.getDependencia()));
+		}
+		return tabelas;
+	}
+
+	public Integer getOrdem() {
+		return ordem;
+	}
+	
+}

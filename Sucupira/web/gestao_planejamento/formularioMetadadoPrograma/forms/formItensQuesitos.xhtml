@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:formMetadadoPrograma="http://java.sun.com/jsf/composite/formMetadadoPrograma">
+
+	<ui:composition template="/gestao_planejamento/formularioMetadadoPrograma/forms/baseFormFormulario.xhtml">
+		
+		<ui:define name="navigationTabs">
+			<formMetadadoPrograma:navigationTabs nrAbaAtual="2"/>
+		</ui:define>
+	
+		<ui:define name="formContent">
+		
+			<div class="form-grid-4 mensagem aviso">
+				<p><b>IMPORTANTE!</b> Ao alterar o tipo de formulário os quesitos adicionados ao formulário atual serão perdidos.</p>
+			</div>
+			
+			<div class="titulo">
+				Tipo de Formulário
+			</div>
+			
+			<div class="form-container"> 
+				<h:selectOneRadio id="tipoFormulario" value="#{formularioMetadadoAvancadoMBean.tipoFormAvancado}" onclick="showPopUp();">
+					<f:ajax event="change" execute="@form" render="@form" 
+								listener="#{formularioMetadadoAvancadoMBean.alterarTipoForm}"/>
+			        <f:selectItem itemValue="false" itemLabel="Básico" />
+			        <f:selectItem itemValue="true" itemLabel="Avançado"/>
+			    </h:selectOneRadio>	
+			</div>
+			
+			<br />
+			
+			<h:panelGroup rendered="#{!formularioMetadadoAvancadoMBean.tipoFormAvancado}"  id="lista_quesitos" layout="block"  >
+				<h:panelGroup id="conteudo_quesito" layout="block" >
+					<ui:include src="/gestao_planejamento/formularioMetadadoPrograma/forms/partConteudoItem.xhtml" />
+				</h:panelGroup>
+				<h:panelGroup id="lista_quesitos_include" layout="block" rendered="#{formularioMetadadoProgramaMBean.obj.showItens}" >	
+					<ui:include src="/gestao_planejamento/formularioMetadadoPrograma/forms/partListaItens.xhtml" />
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{formularioMetadadoAvancadoMBean.tipoFormAvancado}"  id="lista_quesitos_avanc" layout="block"  >
+				<h:panelGroup id="conteudo_quesito_avanc" layout="block" >
+					<ui:include  src="/gestao_planejamento/formularioMetadadoPrograma/forms/partConteudoItemAvancado.xhtml"/>
+				</h:panelGroup>
+				<h:panelGroup id="lista_quesitos_avanc_include" layout="block"  >	
+					<ui:include src="/gestao_planejamento/formularioMetadadoPrograma/forms/partListaItensAvancados.xhtml"/>
+				</h:panelGroup>
+			</h:panelGroup>
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<formMetadadoPrograma:navigationButtons nrAbaAtual="2"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

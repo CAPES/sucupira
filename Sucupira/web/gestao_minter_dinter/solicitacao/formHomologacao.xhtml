@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+      xmlns:componenteFormulario="http://java.sun.com/jsf/composite/componenteFormulario"
+      xmlns:minterDinter="http://java.sun.com/jsf/composite/minterDinter"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>
+					Solicitações de Projetos de Cooperação entre Instituições
+				</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<minterDinter:viewSolicitacao obj="#{homologacaoSolicitacaoProgramaMinterDinterMBean.obj}" />
+						
+						<br/>
+						
+						<componenteVisualizacao:tituloPadrao valorCampo="Parecer" />
+						
+						<componenteFormulario:textArea labelCampo="Justificativa:" idCampo="justificativaAutorizacao" disabledValidator="true"
+							valorCampo="#{homologacaoSolicitacaoProgramaMinterDinterMBean.obj.solicitacao.observacao}" maxLengthCampo="4000"/>
+						
+						<componenteFormulario:uploadMultiploArquivo labelCampo="Anexo da Solicitação:" idCampo="anexoSolicitacao" 
+							mBeanAnexo="#{homologacaoSolicitacaoProgramaMinterDinterMBean}" renderTextoAjuda="true" 
+							textoAjuda="#{solicitacaoProgramaMinterDinterHelper.textoAjudaAnexo}" obrigatorio="false"/>
+						
+						<sucupira:confirmacaoCPFSenha/>
+						
+						<componenteFormulario:grupoBotoes acaoBotaoOperacao="#{homologacaoSolicitacaoProgramaMinterDinterMBean.homologar}" 
+							acaoBotaoCancelar="#{homologacaoSolicitacaoProgramaMinterDinterMBean.cancelar}" idBotaoCancelar="btCancelar" 
+							labelBotaoOperacao="Ciência" idBotaoOperacao="btHomologar">
+							
+							&nbsp;
+							<h:commandButton styleClass="btn" id="btRetornar" action="#{homologacaoSolicitacaoProgramaMinterDinterMBean.retornar}" 
+								value="Retornar" style="width: 15%;"/>	
+								
+							&nbsp;
+							<h:commandButton styleClass="btn" id="btRecusar" action="#{homologacaoSolicitacaoProgramaMinterDinterMBean.recusar}" 
+								value="Recusar" style="width: 15%;"/>
+									
+							&nbsp;
+							<h:commandButton styleClass="btn" id="btCancelarSol" action="#{homologacaoSolicitacaoProgramaMinterDinterMBean.cancelarSolicitacao}" 
+								value="Cancelar solicitação" style="width: 17% !important;"/>	
+							
+						</componenteFormulario:grupoBotoes>
+						
+						
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

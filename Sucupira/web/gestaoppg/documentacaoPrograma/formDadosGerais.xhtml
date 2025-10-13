@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:navigationTabsButtons="http://java.sun.com/jsf/composite/navigationTabsButtons">
+
+	<ui:composition template="/gestaoppg/documentacaoPrograma/template/baseCadastroDocumentacaoPrograma.xhtml">
+	
+		<ui:define name="navigationTabs">
+			<navigationTabsButtons:navigationTabs nrAbaAtual="1" managedBean="#{documentacaoProgramaMBean}" />
+		</ui:define>
+	
+		<ui:define name="formContent">
+		
+			<div class="form-container">
+				<div class="form-grid-3 obrigatorio">
+					<h:outputLabel value="Assunto:" />
+					<h:inputText id="assunto" value="#{documentacaoProgramaMBean.obj.assunto}" maxlength="1000" />
+				</div>
+			</div>
+		
+			<div class="form-container">
+				<div class="form-grid-1 obrigatorio" >
+					<h:outputLabel value="Ano Base:" />
+					<h:inputText id="anoBase" value="#{documentacaoProgramaMBean.obj.anoBase}" size="4" maxlength="4" alt="9999"
+                                 onkeyup="mascara_inteiro(this)"
+                                 converter="javax.faces.Integer" converterMessage="Ano Base: São aceitos apenas números." style="width: 25%;"/>
+				</div>
+			</div>
+			
+			<br />
+			
+			<div class="form-container">
+				<div class="titulo">Documentos</div>
+				
+				<div class="form-grid-4 obrigatorio">
+					<h:outputLabel value="Tipo do Documento:" />
+					<h:selectOneMenu id="tipoDocumento" style="width: 50%;" value="#{documentacaoProgramaMBean.documento.tipoDocumento.id}">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{documentacaoProgramaMBean.tiposDocumento}"/>
+					</h:selectOneMenu>
+				</div>
+				
+				<div class="form-grid-4" style="padding-top: 2%; padding-bottom: 2%;">
+					<h:selectBooleanCheckbox id="documentoAvaliacao" value="#{documentacaoProgramaMBean.documento.documentoAvaliacao}" style="width: 1%;" />
+					<h:outputText value="Documento utilizado na avaliação de programas"/>
+				</div>
+				
+				<div class="form-grid-4 obrigatorio">
+					<h:outputLabel value="Anexo:" />
+					<t:inputFileUpload id="anexo" style="width: 50%;" styleClass="upload_file" value="#{documentacaoProgramaMBean.anexo}" />
+				</div>
+				
+				<div class="form-grid-4">
+					<center>
+						<h:commandButton styleClass="btn" value="Anexar" style="width: 15%;" action="#{documentacaoProgramaMBean.anexarDocumento}">
+						</h:commandButton>
+					</center>
+				</div>
+		
+				<h:panelGroup id="documentos">
+					<h:panelGroup rendered="#{not empty documentacaoProgramaMBean.documentos}">
+					
+						<div class="titulo-demonstrativo">
+							Documentos Adicionados
+						</div>
+					
+						<center>
+							<div class="conteudo-painel" style="width: 75% ; text-align: center; " >
+								<div class="form-container">
+									
+									<div class="area-legendas" >
+										<span>
+											<h:graphicImage value="/images/remover.png" />: Remover Documento
+										</span>
+									</div>
+									
+									<table class="listagem" >
+										<thead>
+											<tr>
+												<th>Nome</th>
+												<th>Tipo do Documento</th>
+												<th width="15%">Utilizado na Avaliação?</th>
+											</tr>
+										</thead>
+										
+										<c:forEach var="d" items="#{documentacaoProgramaMBean.documentos}">
+											<tr>
+												<td>
+													<h:outputText value="#{d.arquivo.nome}" escape="false"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{d.tipoDocumento.nome}" escape="false"/>
+												</td>
+												
+												<td>
+													<h:selectBooleanCheckbox value="#{d.documentoAvaliacao}" />
+												</td>
+												
+												<td style="text-align: center; width: 1%;">
+													<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+														<h:graphicImage value="/images/remover.png"/>
+														<f:ajax render="documentos" listener="#{documentacaoProgramaMBean.removerDocumento(d)}"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+								
+								</div>
+							</div>
+						</center>
+						
+					</h:panelGroup>
+				</h:panelGroup>
+				
+			</div>
+		
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<navigationTabsButtons:navigationButtons nrAbaAtual="1" isSalvarContinuar="false" managedBean="#{documentacaoProgramaMBean}"/>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Consulta Solicitações</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+						
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkNumeroAno" value="#{homologarCadastroVeiculoMBean.checkNumAno}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Número/Ano da Solicitação:" onclick="check('form:checkNumeroAno')"/>
+									<h:inputText id="numero" value="#{homologarCadastroVeiculoMBean.numeroConsulta}" size="6" maxlength="6"
+										alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')"/>/
+									<h:inputText id="ano" value="#{homologarCadastroVeiculoMBean.anoConsulta}" size="4" maxlength="4"
+										alt="inteiro" style="width: 20%;" onclick="check('form:checkNumeroAno')"/>
+                                    <span>
+                                      <h:graphicImage value="/images/ico-help.png" title="É possível informar apenas o ano da solicitação ou a combinação de número e ano."/>
+                                    </span>
+                                    
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkNumeroAnoProp" value="#{homologarCadastroVeiculoMBean.checkNumAnoProp}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Número/Ano da Proposta:" onclick="check('form:checkNumeroPropAno')"/>
+									<h:inputText id="numeroProp" value="#{homologarCadastroVeiculoMBean.numeroPropConsulta}" size="6" maxlength="6"
+										alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAnoProp')"/>/
+									<h:inputText id="anoProp" value="#{homologarCadastroVeiculoMBean.anoPropConsulta}" size="4" maxlength="4"
+										alt="inteiro" style="width: 20%;" onclick="check('form:checkNumeroAnoProp')"/>
+                                    <span>
+                                      <h:graphicImage value="/images/ico-help.png" title="É possível informar apenas o ano da proposta ou a combinação de número e ano."/>
+                                    </span>
+								</div>
+							</div>
+					        
+					        <h:panelGroup layout="block" >
+								<div class="form-container">
+					        		<div class="form-grid-1" style="width: 3%;">
+										<br/>
+										<h:selectBooleanCheckbox id="checkIes" value="#{homologarCadastroVeiculoMBean.checkIes}"/>
+									</div>
+									
+									<div class="form-grid-3">
+										<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')"/>
+										<sucupira:autocomplete id="ies" 
+											completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+											value="#{homologarCadastroVeiculoMBean.ies.nmPessoa}" 
+											valueId="#{homologarCadastroVeiculoMBean.ies.id}" 
+											reRender=":form:divprog"
+					 						onclick="check('form:checkIes')"/>
+									</div>
+								</div>
+							</h:panelGroup>
+					        
+					        <h:panelGroup layout="block" id="divprog" >
+								<h:panelGroup layout="block" styleClass="form-container" id="prog" >
+					        		<div class="form-grid-1" style="width: 3%;">									
+										<br/>
+										<h:selectBooleanCheckbox id="checkPrograma" value="#{homologarCadastroVeiculoMBean.checkPrograma}"/>
+									</div>
+									<div class="form-grid-3">
+										<h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+										<h:inputText id="programa" value="#{homologarCadastroVeiculoMBean.nomeProgramaConsulta}" onclick="check('form:checkPrograma')"/>
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox value="#{homologarCadastroVeiculoMBean.checkTituloPeriodico}" id="checkTitulo"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="Título do periódico:" onclick="check('form:checkTitulo')"/>
+									<h:inputText id="titulo" value="#{homologarCadastroVeiculoMBean.tituloPeriodico}" 
+									onclick="check('form:checkTitulo')"/>
+								</div>									
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox value="#{homologarCadastroVeiculoMBean.checkIdentificadorPeriodico}" id="checkIdentificador"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="Identificador do periódico:" onclick="check('form:checkIdentificador')"/>
+									<h:inputText style="width: 25%;" id="identificador" value="#{homologarCadastroVeiculoMBean.identificadorPeriodico}" 
+									onclick="check('form:checkIdentificador')"/>
+								</div>									
+							</div>
+							<h:panelGroup layout="block" rendered="#{!consultadorSolicitacaoMBean.homologacao}">
+								<div class="form-container">
+					        		<div class="form-grid-1" style="width: 3%;">
+										<br/>
+										<h:selectBooleanCheckbox id="checkSituacao" value="#{homologarCadastroVeiculoMBean.checkSituacao}"/>
+									</div>
+									<div class="form-grid-3">
+										<h:outputLabel value="Situação:"	onclick="check('form:checkSituacao')"/>
+										<h:selectOneMenu id="situacao" value="#{homologarCadastroVeiculoMBean.situacaoConsulta}"
+											onchange="check('form:checkSituacao')">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{consultadorSolicitacaoMBean.situacoes}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkPeriodo" value="#{homologarCadastroVeiculoMBean.checkPeriodo}"/>
+								</div>
+								<div class="form-grid-2" onclick="check('form:checkPeriodo')" >
+									<h:outputLabel value="Período da Solicitação:" />
+									<rich:calendar converter="dateConverterPeriodo"  id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							        	value="#{homologarCadastroVeiculoMBean.dataInicio}"
+							        	enableManualInput="true" title="Data Inicial"
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10" /> a
+							   		<rich:calendar converter="dateConverterPeriodo"  id="final" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							        	value="#{homologarCadastroVeiculoMBean.dataFim}"
+							        	enableManualInput="true" title="Data Final"
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+								</div>
+							</div>
+							
+							<div class="form-container">								
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox value="#{homologarCadastroVeiculoMBean.checkModalidade}" id="checkModalidade"/>
+								</div>		
+								<div class="form-grid-1">									
+									<h:outputLabel for="idModaliade" value="Modalidade:" onclick="check('form:checkModalidade')"/>												
+									<h:selectOneMenu value="#{homologarCadastroVeiculoMBean.modalidade}" id="idModalidade" onclick="check('form:checkModalidade')">
+                                        <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{consultadorSolicitacaoMBean.modalidadeAcademica}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+										action="#{homologarCadastroVeiculoMBean.consultarSolicitacoesPublicas}" style="width: 15%;"/>																			
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{homologarCadastroVeiculoMBean.cancelar}" 
+										onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+				        </div>
+			       </div>
+				</div>
+				
+				<h:panelGroup layout="block" rendered="#{not empty homologarCadastroVeiculoMBean.solicitacoesPublico}" id="dadosEncontrados">
+					<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel">
+		        			<div class="area-legendas redirectResult">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<c:if test="#{!consultadorSolicitacaoMBean.homologacao}">
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</c:if>
+									
+									<c:if test="#{consultadorSolicitacaoMBean.homologacao}">
+										<h:graphicImage value="/images/selecionar.png"/>: Homologar
+									</c:if>
+									
+									<c:if test="#{consultadorSolicitacaoMBean.retorno}">
+										<h:graphicImage value="/images/selecionar.png"/>: Selecionar
+									</c:if>
+								</span>
+							</div>
+							
+							<div class="form-container">
+								<rich:dataTable id="solicitacoes" styleClass="listagem tablesorter"
+					        		value="#{homologarCadastroVeiculoMBean.solicitacoesPublico}" var="s">
+					        		
+					        		<f:facet name="caption">
+       									<h:outputText value="Solicitações"/>
+		       						</f:facet>
+		       						
+		       						<rich:column style="text-align: right; width: 1%;" headerClass="noSorter">
+										<f:facet name="header">
+											<div style="text-align: right;">
+												<h:outputText value="Número/Ano"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{s.nrSolicitacao}"/>/<h:outputText value="#{s.anoSolicitacao}"/>
+									</rich:column>
+					        		
+					        		<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Instituição de Ensino"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{s.nmIes}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Programa"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{s.nmPrograma}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Veículo"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{s.nomeIdentificadorVeiculo}" />
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 10%;" headerClass="data">
+										<f:facet name="header">
+											<div style="text-align: center;">
+												<h:outputText value="Data da Solicitação"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{s.dataSolicitacao}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Situação"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{s.status}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Modalidade"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{s.modalidade}"/>
+									</rich:column>
+									
+									<c:if test="#{!consultadorSolicitacaoMBean.homologacao}">
+										<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+											<h:commandLink action="#{homologarCadastroVeiculoMBean.visualizar}">
+												<f:param  name="idSolicitacao" value="#{s.idSolicitacao}"/>
+												<f:param  name="botaoVisualizar" value="#{true}" />
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" />
+											</h:commandLink>
+										</rich:column>
+									</c:if>
+									
+									<c:if test="#{consultadorSolicitacaoMBean.homologacao}">
+										<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+											<h:commandLink action="#{homologarCadastroVeiculoMBean.selecionar}">
+												<f:param  name="idSolicitacao" value="#{s.idSolicitacao}"/>
+												<h:graphicImage value="/images/selecionar.png" alt="Homologar" title="Homologar" />
+											</h:commandLink>
+										</rich:column>
+									</c:if>
+									
+									<c:if test="#{consultadorSolicitacaoMBean.retorno}">
+										<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+											<h:commandLink action="#{homologarCadastroVeiculoMBean.selecionar}" 
+												rendered="#{homologarCadastroVeiculoMBean.isSitRetornado(s.idStatus)}" >
+												<f:param  name="idSolicitacao" value="#{s.idSolicitacao}"/>
+												<h:graphicImage value="/images/selecionar.png" alt="Selecionar" title="Selecionar" />
+											</h:commandLink>
+										
+											<h:graphicImage value="/images/selecionar_off.png" alt="Selecionar" title="Selecionar" 
+												rendered="#{!homologarCadastroVeiculoMBean.isSitRetornado(s.idStatus)}"	/>
+										</rich:column>
+									</c:if>
+									
+					        	</rich:dataTable>
+					        	<sucupira:paginacaoListagem valueMBean="#{homologarCadastroVeiculoMBean.componentePaginacao}" reRender="form:solicitacoes" 
+                                         metodoCarregamentoDados="#{homologarCadastroVeiculoMBean.carregarDadosListagem}" /> 				
+                            </div>
+						</div>
+					</div>
+				</h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

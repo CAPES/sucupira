@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich">
+	
+	<ui:composition>
+		<div class="form-container">
+			
+        	<div class="conteudo-painel">
+        		<div class="form-container">
+        			<ui:repeat var="d" value="#{preenchimentoFichaAvaliacaoMBean.diligenciasPci}" varStatus="status">
+								
+						<div class="form-container">
+							<div class="form-grid-4 ">
+								<div class="titulo-demonstrativo">
+									<h:outputText value="#{d.descricaoTpDiligencia } #{status.index + 1}" />
+								</div>
+							</div>
+							<div class="form-grid-4 ">
+								<b><h:outputLabel value="Data de cadastro:"/></b>
+								<h:outputText value="#{d.dataCadastro}"/>
+							</div>
+							
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4 ">
+								<b><h:outputLabel value="Justificativa para solicitação da diligência:"/></b>
+								<h:inputTextarea id="justificativaSolicitacao" rows="5" maxlength="4000" disabled="true" 
+									value="#{d.justificativaSolicitacao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4 ">
+								<b><h:outputLabel value="Justificativa apresentada na resposta à diligência:"/></b>
+								<h:inputTextarea id="justificativaResposta" rows="5" maxlength="4000" disabled="true" 
+									value="#{d.justificativaResposta}"/>
+							</div>
+						</div>
+						
+						
+						<div class="form-container">
+							<div class="form-grid-4 ">
+								<b><h:outputLabel value="Documento Anexado na resposta à diligência:"/></b> 
+								<h:commandLink action="#{arquivoMBean.recuperaArquivo(d.idDocumento)}" 
+									value="#{arquivoMBean.recuperaInformacoesArquivo(d.idDocumento).nome}" />
+							</div>
+							<h:panelGroup rendered="#{empty d.idDocumento}">
+								<div class="form-grid-4 break-word" style="text-align: justify;">
+									<h:outputText value="Não foi anexado documento na resposta à diligência." />
+								</div>
+							</h:panelGroup>
+						</div>
+					</ui:repeat>
+				</div>
+        	
+        	</div>
+			
+		</div>
+	</ui:composition>
+</html>

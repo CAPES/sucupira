@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Visualizar Evento de Classificação</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Dados do Evento de Classificação
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 12%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{eventoClassificacaoMBean.evento.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 12%;">
+							<b><h:outputText value="Tipo de Produção:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{eventoClassificacaoMBean.evento.tipoProducao.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 12%;">
+							<b><h:outputText value="Período:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{eventoClassificacaoMBean.evento.dataInicial}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+							<h:outputText value=" à "/>
+							<h:outputText value="#{eventoClassificacaoMBean.evento.dataFinal}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</div>	
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							<table class="listagem tablesorter">
+								<caption>Anos Base</caption>
+							</table>
+							<div class="form-container">
+								<c:forEach var="a" items="#{eventoClassificacaoMBean.evento.anosEvento}">
+									<div class="form-grid-1" style="width: 5%;">
+										<b><h:outputText value="#{a.ano}"/></b>
+									</div>
+								</c:forEach>
+							</div>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 12%;">
+							<b><h:outputText value="Descrição:"/></b>
+						</div>
+						<div class="form-grid-3" style="word-wrap: break-word;">
+							<h:outputText value="#{eventoClassificacaoMBean.evento.descricao}" escape="false"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							<table class="listagem tablesorter">
+								<caption>Áreas de Avaliação</caption>
+								<thead>
+									<tr>
+										<th class="noSorter">Nome</th>
+									</tr>
+								</thead>
+								<c:forEach var="a" items="#{eventoClassificacaoMBean.evento.areas}">
+									<tr>
+										<td>
+											<h:outputText value="#{a.nome}"/>
+										</td>
+									</tr>
+								</c:forEach>
+							</table>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="voltar" value="Voltar" 
+								onclick="javascript:history.go(-1)" style="width: 15%;"/>										
+						</div>
+					</div>
+				</div>
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

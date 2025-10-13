@@ -1,0 +1,265 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:composite="http://java.sun.com/jsf/composite"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:a4j="http://richfaces.org/a4j"
+        xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao"
+        xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+        xmlns:c="http://java.sun.com/jsp/jstl/core">
+<ui:composition template="/layout/base_interna.xhtml">
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo>
+            <li>Consultar regimento de programas</li>
+        </sucupira:linkModulo>
+    </ui:define>
+    <ui:define name="conteudo">
+        <h:form id="form">
+            <h:panelGroup rendered="#{regimentoInternoProgramaMBean.isShowBotaoCadastrar()}">
+                <div class="grid_16 painel">
+                    <div class="area-legendas destaque">
+                        <h:commandLink id="btnListar" action="#{regimentoInternoProgramaMBean.iniciaCadastro}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+                            <h:graphicImage value="/images/adicionar.png" />
+                            Cadastrar regimento de Programa
+                        </h:commandLink>
+                        	<h:outputText value="Este programa encontra-se desativado e não permite alteração" 
+													rendered="#{!portalColetaOnlineMBean.isProgramaAtivo()}"/>
+                    </div>
+                </div>
+            </h:panelGroup>
+            <div class="grid_16 painel azul">
+                <div class="conteudo-painel">
+                    <div class="form-container">
+                        <h:panelGroup id="areaAvaliacao">
+
+						<h:panelGroup id="filtroListaRegimentoInterno" rendered="#{regimentoInternoProgramaMBean.exibirFiltroConsulta}">
+							<div class="titulo">Dados para Consulta</div>
+								<h:messages for="addAreaAvaliacao" errorClass="mensagem erro" />
+									<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+								<br />
+                                        <h:selectBooleanCheckbox id="checkArea" value="#{regimentoInternoProgramaMBean.checkArea}" />
+                                    </div>
+                                    <div class="form-grid-2">
+                                        <h:outputLabel value="Área de Avaliação:" onclick="check('form:checkArea')" />
+                                        <h:selectOneMenu id="area" onclick="check('form:checkArea')" value="#{regimentoInternoProgramaMBean.areaAvaliacao.id}">
+                                            <f:selectItem itemLabel="&#45;&#45; SELECIONE &#45;&#45;" itemValue="0" />
+                                            <f:selectItems value="#{regimentoInternoProgramaMBean.getAreasAvaliacao()}" />
+                                        </h:selectOneMenu>
+                                    </div>
+                                    <div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+                                        <br />
+                                        <a4j:commandLink id="addAreaAvaliacao" style="width: 1%;" actionListener="#{regimentoInternoProgramaMBean.addAreaAvaliacao}" render="areaAvaliacao">
+										<h:graphicImage url="/images/adicionar.png"
+											alt="Adicionar Área de Avaliação"
+											title="Adicionar Área de Avaliação" />
+									</a4j:commandLink>
+                                        
+                                    </div>
+                                </div>
+                                <h:panelGroup rendered="#{not empty regimentoInternoProgramaMBean.listaAreas}">
+                                    <div class="form-container">
+                                        <h:messages for="removeAreaAvaliacao" errorClass="mensagem erro" />
+                                       <div class="form-grid-1" style="width: 3%;">
+                                            <br />
+                                         </div>
+                                         <div class="form-grid-2">
+                                             <table class="listagem">
+                                                 <thead>
+                                                 <tr>
+                                                     <td colspan="2">
+                                                         <b><h:outputText value="Área(s) de Avaliação Adicionada(s)" /></b>
+                                                     </td>
+                                                 </tr>
+                                                 </thead>
+                                                 <ui:repeat var="area" value="#{regimentoInternoProgramaMBean.listaAreas}">
+                                                     <tr>
+                                                         <td><h:outputText value="#{area.nome}" /></td>
+                                                         <td style="width: 1%;">
+                                                             <a4j:commandLink id="removeAreaAvaliacao" actionListener="#{regimentoInternoProgramaMBean.removeAreaAvaliacao}" render="areaAvaliacao">
+                                                                 <a4j:param name="aAvaliacaoAdicionada" value="#{area.id}" />
+                                                                 <h:graphicImage value="/images/remover.png" alt="Remover Área de Avaliação" title="Remover Área de Avaliação" />
+                                                             </a4j:commandLink>
+                                                         </td>
+                                                     </tr>
+                                                 </ui:repeat>
+                                             </table>
+                                         </div>
+                                     </div>
+                                 </h:panelGroup>
+                                 <div class="form-container">
+                                     <div class="form-grid-1" style="width: 3%;">
+                                         <br />
+                                         <h:selectBooleanCheckbox id="checkIes" value="#{regimentoInternoProgramaMBean.checkIes}" />
+                                     </div>
+                                     <div class="form-grid-3">
+                                         <h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')" />
+                                         <sucupira:autocomplete
+                                                 id="ies"
+                                                 completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+                                                 value="#{regimentoInternoProgramaMBean.instituicaoEnsino.nmPessoa}"
+                                                 reRender=":form:programa"
+                                                 valueId="#{regimentoInternoProgramaMBean.instituicaoEnsino.id}"
+                                                 onclick="check('form:checkIes')"
+                                               	 listener="#{regimentoInternoProgramaMBean.atualizarProgramas}"/>
+                                     </div>
+                                 </div>
+                                 <h:panelGroup layout="block" styleClass="form-container" id="programa" >
+                                 
+                                 <c:if test="#{regimentoInternoProgramaMBean.instituicaoEnsino.id != 0}">
+	                                 <div class="form-container">
+	                                     <div class="form-grid-1" style="width: 3%;">
+	                                         <br/>
+	                                         <h:selectBooleanCheckbox id="checkPrograma" value="#{regimentoInternoProgramaMBean.checkPrograma}" disabled="#{regimentoInternoProgramaMBean.programas.size() == 1}"/>
+	                                     </div>
+	                                     <div class="form-grid-3">
+	                                         <h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+	                                         
+	                                         <h:selectOneMenu value="#{regimentoInternoProgramaMBean.programa.programa.id}" 
+	                                         id="programaCombo" onclick="check('form:checkPrograma')">
+	                                             <f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+	                                             <f:selectItems value="#{regimentoInternoProgramaMBean.programas}" />
+	                                         </h:selectOneMenu>
+	                                         
+	                                     </div>
+	                                 </div>
+                                 </c:if>
+                                 <c:if test="#{regimentoInternoProgramaMBean.instituicaoEnsino.id == 0}">
+									<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br/>
+										<h:selectBooleanCheckbox id="checkPrograma" value="#{regimentoInternoProgramaMBean.checkPrograma}"/>
+									</div>
+										<div class="form-grid-2" onclick="check('form:checkPrograma')">
+											<h:outputLabel value="Programa:" />
+											<sucupira:autocomplete id="programas" value="#{regimentoInternoProgramaMBean.programa.programa.nome}" valueId="#{regimentoInternoProgramaMBean.programa.programa.id}" 
+												completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}" />	
+										</div>
+									</div>	
+								</c:if>
+                                 </h:panelGroup>
+                                
+                                 <div class="form-container">
+                                     <div class="form-grid-1" style="width: 3%;">
+                                         <br />
+                                         <h:selectBooleanCheckbox id="checkModalidade" value="#{regimentoInternoProgramaMBean.checkModalidade}" />
+                                     </div>
+                                     <div class="form-grid-1">
+                                         <h:outputLabel value="Modalidade:" onclick="check('form:checkModalidade')" />
+                                         <h:selectOneMenu id="modalidade" onclick="check('form:checkModalidade')" value="#{regimentoInternoProgramaMBean.modalidade.id}">
+                                             <f:selectItem itemLabel="&#45;&#45; SELECIONE &#45;&#45;" itemValue="0" />
+                                             <f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />
+                                         </h:selectOneMenu>
+                                     </div>
+                                 </div>
+                                 <div class="form-grid-4" style="padding-top: 2%; padding-bottom: 2%;">
+                                     <h:selectBooleanCheckbox id="checkAcumulaBolsa" value="#{regimentoInternoProgramaMBean.checkAcumulaBolsa}" style="width: 1%;" />
+                                     <h:outputText value="Este documento refere-se à PORTARIA CAPES, nº133, Art. 3º, de 10 de julho de 2023, que regulamenta o acúmulo de bolsa de mestrado, doutorado e pós-doutorado concedida pela CAPES no país com atividade remunerada ou outros rendimentos." />
+                                 </div>
+                                 <div class="form-container">
+                                     <div class="form-grid-4" align="center">
+                                         <h:commandButton styleClass="btn" id="cadastrar" action="#{regimentoInternoProgramaMBean.consultar}" style="width: 15%;" value="Consultar" />
+                                         <h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" action="#{regimentoInternoProgramaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false" />
+                                     </div>
+                                 </div>
+                                 <br />
+                             </h:panelGroup>
+
+                            <h:panelGroup rendered="#{regimentoInternoProgramaMBean.listaResultado.size() > 0}">
+                                <div class="conteudo-painel redirectResult">
+                                    <div class="area-legendas">
+                                            <span>
+                                                <h:outputText value="Legenda:" />
+                                            </span>
+
+                                        <span> <h:graphicImage value="/images/alterar.png" />: Alterar regimento </span>
+                                        <span> <h:graphicImage value="/images/remover.png" />: Remover regimento </span>
+                                    </div>
+                                    <br/>
+                                    <ui:repeat value="#{regimentoInternoProgramaMBean.mapaProgramaIES.keySet().toArray()}" var="ies">
+                                       <div style="background: #dbdbdb; margin-bottom: 10px; padding: 2px; float: left; width: 100%;">
+                                           <h:outputLabel value="#{ies}"/>
+                                       </div>
+                                        <ui:repeat value="#{regimentoInternoProgramaMBean.mapaProgramaIES.get(ies)}" var="programaIes">
+                                            <table class="listagem tablesorter">
+                                              <h:outputLabel style="background: #dbdbdb; margin-bottom: 10px; padding: 2px; float: left; width: 100%;" value="#{programaIes}"/>
+                                              <caption>
+                                                 <h:outputText value="Regimentos do Programa" />
+                                              </caption>
+                                            <thead>
+                                                <tr>
+                                                    <th>Vigente?</th>
+                                                    <th>Início de vigência</th>
+                                                    <th>Data de Cadastro</th>
+                                                    <th>Responsável pelo Cadastro</th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <ui:repeat value="#{regimentoInternoProgramaMBean.mapRegimentoPrograma.get(programaIes)}" var="regimento">
+                                                    <tr>
+                                                        <td><h:outputLabel value="#{regimento.vigencia}" /></td>
+                                                        <td><h:outputLabel value="#{regimento.dtVigencia}" /></td>
+                                                        <td>
+                                                            <h:outputText value="#{regimento.dtCadastro}">
+                                                                <f:convertDateTime locale="pt,BR" dateStyle="long" pattern="dd/MM/yyyy HH:mm" />
+                                                            </h:outputText>
+                                                        </td>
+                                                        <td><h:outputText value="#{regimento.nmResponsavelCadastro}" /></td>
+                                                        
+                                                        <h:panelGroup rendered="#{regimentoInternoProgramaMBean.exibirFiltroConsulta and portalColetaOnlineMBean.isProgramaAtivo()}">
+                                                            <td style="width: 1%;">
+                                                                <h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar" />
+
+                                                            </td>
+                                                            <td style="width: 1%;">
+                                                                <h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover"  />
+                                                            </td>
+                                                            <td>
+                                                                <h:commandLink value="#{regimento.nmArquivo}" actionListener="#{arquivoMBean.recuperaArquivo(regimento.idDocumento)}" />
+                                                            </td>
+                                                        </h:panelGroup>
+                                                        
+                                                        <h:panelGroup rendered="#{not regimentoInternoProgramaMBean.exibirFiltroConsulta }">
+                                                            <td style="width: 1%;">
+                                                                <h:commandLink action="#{regimentoInternoProgramaMBean.preAlterar}">
+                                                                    <f:param name="idRegimento" value="#{regimento.idRegimento}" />
+                                                                    <h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar" rendered="#{regimentoInternoProgramaMBean.isVigente(regimento) and portalColetaOnlineMBean.isProgramaAtivo()}"/>
+                                                                </h:commandLink>
+                                                                <h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar" rendered="#{ not regimentoInternoProgramaMBean.isVigente(regimento) or not portalColetaOnlineMBean.isProgramaAtivo()}" />
+
+                                                            </td>
+                                                            <td style="width: 1%;">
+                                                                <h:commandLink action="#{regimentoInternoProgramaMBean.removeRegimento}">
+																	<f:param name="idRegimento" value="#{regimento.idRegimento}" />
+                                                                    <h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" rendered="#{regimentoInternoProgramaMBean.isVigente(regimento) and portalColetaOnlineMBean.isProgramaAtivo()}" />
+                                                                </h:commandLink>
+                                                                <h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover" rendered="#{ not regimentoInternoProgramaMBean.isVigente(regimento) or not portalColetaOnlineMBean.isProgramaAtivo() }" />
+                                                            </td>
+                                                            <td>
+                                                                <h:commandLink value="#{regimento.nmArquivo}" actionListener="#{arquivoMBean.recuperaArquivo(regimento.idDocumento)}" />
+                                                            </td>
+                                                        </h:panelGroup>
+                                                    </tr>
+                                                </ui:repeat>
+                                                </tbody>
+                                            </table>
+                                            <br/>
+                                        </ui:repeat>
+                                    </ui:repeat>
+
+                                    <sucupira:paginacao valueMBean="#{regimentoInternoProgramaMBean}" reRender="formConsulta" />
+                                </div>
+                            </h:panelGroup>
+                        </h:panelGroup>
+                    </div>
+                </div>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>

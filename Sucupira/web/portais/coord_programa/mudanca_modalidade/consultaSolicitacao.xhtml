@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:t="http://myfaces.apache.org/tomahawk"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_portal.xhtml">
+  <ui:define name="caminhoPagina">
+    <sucupira:linkModulo>
+      <li>Consulta Solicitações</li>
+    </sucupira:linkModulo>
+  </ui:define>
+  <ui:define name="conteudo">
+    <h:form id="form">
+      <div class="grid_16 painel azul">
+        <div class="conteudo-painel">
+          <div class="titulo">Dados para Consulta</div>
+          <div class="form-container">
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+                <h:selectBooleanCheckbox id="checkNumeroAno" value="#{solicitarMudancaModalidadeMBean.checkNumeroAno}"/>
+              </div>
+              <div class="form-grid-1">
+                <h:outputLabel value="Número/Ano:" onclick="check('form:checkNumeroAno')"/>
+                <h:inputText id="numero" value="#{solicitarMudancaModalidadeMBean.numero}" size="6" maxlength="6" alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')"/>/
+                <h:inputText id="ano" value="#{solicitarMudancaModalidadeMBean.ano}" size="4" maxlength="4" alt="inteiro" style="width: 20%;" onclick="check('form:checkNumeroAno')"/>
+                &nbsp;
+                <span><h:graphicImage value="/images/ico-help.png" title="É possível informar apenas o ano da solicitação ou a combinação de número e ano."/></span>
+              </div>
+            </div>
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+                <h:selectBooleanCheckbox id="checkTipo" value="#{solicitarMudancaModalidadeMBean.checkTipoSolicitacao}" disabled="#{solicitarMudancaModalidadeMBean.disableTipoSolicitacao}" />
+              </div>
+              <div class="form-grid-3">
+                <h:outputLabel value="Tipo da Solicitação:" />
+                <h:selectOneMenu id="tipo" value="#{solicitarMudancaModalidadeMBean.tipoSolicitacao.id}" disabled="#{solicitarMudancaModalidadeMBean.disableTipoSolicitacao}">
+                  <f:selectItem itemValue="#{solicitarMudancaModalidadeMBean.tipoSolicitacao.id}" itemLabel="#{solicitarMudancaModalidadeMBean.tipoSolicitacao.descricao}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+                <h:selectBooleanCheckbox id="checkAreaAv" value="#{solicitarMudancaModalidadeMBean.checkAreaAvaliacao}" />
+              </div>
+              <div class="form-grid-3">
+                <h:outputLabel for="autocompleteAreaAv" value="Área de Avaliação:" />
+                  <sucupira:autocomplete id="autocompleteAreaAv" onclick="check('form:checkAreaAv')" value="#{solicitarMudancaModalidadeMBean.areaAvaliacao.nome}" 
+                  valueId="#{solicitarMudancaModalidadeMBean.areaAvaliacao.id}" completionItemsMethod="#{areaAvaliacaoAutoComplete.autocomplete}" />
+              </div>
+            </div>
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+                <h:selectBooleanCheckbox id="checkSituacao" value="#{solicitarMudancaModalidadeMBean.checkSituacaoSolicitacao}" />
+              </div>
+              <div class="form-grid-3">
+                <h:outputLabel value="Situação:" onclick="check('form:checkSituacao')" />
+                <h:selectOneMenu id="situacao" value="#{solicitarMudancaModalidadeMBean.situacaoSolicitacao}" onchange="check('form:checkSituacao')">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                  <f:selectItems value="#{solicitarMudancaModalidadeMBean.situacoes}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+                <h:selectBooleanCheckbox id="checkPeriodo" value="#{solicitarMudancaModalidadeMBean.checkPeriodo}" />
+              </div>
+              <div class="form-grid-2" onclick="check('form:checkPeriodo')">
+                <h:outputLabel value="Período da Solicitação:" />
+                <rich:calendar converter="dateConverter" id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+                  value="#{solicitarMudancaModalidadeMBean.dataInicioPeriodo}" enableManualInput="true" title="Data Inicial"
+                  oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10" />
+                a 
+                <rich:calendar converter="dateConverter" id="final" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+                  value="#{solicitarMudancaModalidadeMBean.dataFimPeriodo}" enableManualInput="true" title="Data Final"
+                  oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10" />
+              </div>
+            </div>
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+                <h:selectBooleanCheckbox value="#{solicitarMudancaModalidadeMBean.checkModalidade}" id="checkModalidade"/>
+              </div>
+              <div class="form-grid-1">
+                <h:outputLabel for="idModaliade" value="Modalidade:" onclick="check('form:checkModalidade')" />
+                <h:selectOneMenu value="#{solicitarMudancaModalidadeMBean.modalidade.id}" id="idModalidade" onclick="check('form:checkModalidade')">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{solicitarMudancaModalidadeMBean.modalidades}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+            <div class="form-container">
+              <div class="form-grid-4" align="center">
+                <h:commandButton id="consultar" styleClass="btn" value="Consultar" action="#{solicitarMudancaModalidadeMBean.consultar}" style="width: 15%;" />
+                <h:commandButton id="cancelar" styleClass="btn" value="Cancelar" action="#{solicitarMudancaModalidadeMBean.cancelar}" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <h:panelGroup id="resultado" rendered="#{not empty solicitarMudancaModalidadeMBean.solicitacoes}">
+          <div class="conteudo-painel redirectResult">
+            <div class="area-legendas">
+              <span><h:outputText value="Legenda:"/></span>
+              <span>
+                <h:graphicImage value="/images/lupa.png"/>: Visualizar
+                <h:graphicImage value="/images/selecionar.png"/>: Reenviar Solicitação
+              </span>
+            </div>
+            <div class="titulo listagem">Solicitações</div>
+            <table class="listagem tablesorter">
+              <thead>
+                <tr>
+                  <th>Número/Ano</th>
+                  <th>Instituição de Ensino</th>
+                  <th>Programa</th>
+                  <th>Área de Avaliação</th>
+                  <th>Data da Solicitação</th>
+                  <th>Situação</th>
+                  <th>Modalidade</th>
+                  <th width="1%" class="noSorter"></th>
+                  <th width="1%" class="noSorter"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <ui:repeat var="s" value="#{solicitarMudancaModalidadeMBean.solicitacoes}">
+                  <tr>
+                    <td><h:outputText value="#{s.numero}/#{s.ano}" /></td>
+                    <td><h:outputText value="#{s.programaInstituicaoEnsino.instituicaoEnsino.nmPessoa}" /></td>
+                    <td><h:outputText value="#{s.programa.nome}" /></td>
+                    <td><h:outputText value="#{s.programa.areaConhecimento.areaAvaliacao.nome}" /></td>
+                    <td>
+                      <h:outputText value="#{s.dataSolicitacao}">
+                        <f:convertDateTime pattern="dd/MM/yyyy"/>
+                      </h:outputText>
+                    </td>
+                    <td><h:outputText value="#{s.situacao.descricaoStatus}" /></td>
+                    <td><h:outputText value="#{s.programa.modalidade.nome}" /></td>
+                    <td>
+                      <h:commandLink action="#{solicitarMudancaModalidadeMBean.visualizar(s)}">
+                        <h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" />
+                      </h:commandLink>
+                    </td>
+                    <td>
+                      <h:commandLink action="#{solicitarMudancaModalidadeMBean.iniciarReenvio(s)}" rendered="#{s.status.retornada}">
+                        <h:graphicImage value="/images/selecionar.png" alt="Reenviar Solicitação" title="Reenviar Solicitação" />
+                      </h:commandLink>
+                      <h:graphicImage value="/images/selecionar_off.png" alt="ReenviarSolicitacao" title="Reenviar Solicitação" rendered="#{!s.status.retornada}"/>
+                    </td>
+                  </tr>
+                </ui:repeat>
+              </tbody>
+            </table>
+            <sucupira:paginacao valueMBean="#{solicitarMudancaModalidadeMBean}" reRender="resultado" />
+          </div>
+        </h:panelGroup>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

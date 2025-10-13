@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:portaria="http://java.sun.com/jsf/composite/portaria">
+
+	<ui:composition template="/gestaoppg/atribuirAssuntoPortaria/forms/baseFormPortaria.xhtml">
+		
+		<ui:define name="navigationTabs">
+			<portaria:navigationTabs nrAbaAtual="2"/>
+		</ui:define>
+	
+		<ui:define name="formContent">
+			
+			<h:panelGroup id="filtros">
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%;">									
+						<br/>
+						<h:selectBooleanCheckbox id="checkInstituicao" value="#{atribuirAssuntoPortariaMBean.checkInstituicao}">
+							<a4j:ajax  event="change" render=":form:programa"/>
+						</h:selectBooleanCheckbox>
+					</div>
+					<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+						<h:outputLabel value="Instituição de Ensino Superior:" />
+						<sucupira:autocomplete 
+							value="#{atribuirAssuntoPortariaMBean.instituicaoEnsino.nmPessoa}" 
+							valueId="#{atribuirAssuntoPortariaMBean.instituicaoEnsino.id}" 
+							reRender=":form:programa" id="inst"
+							completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+							listener="#{atribuirAssuntoPortariaMBean.atualizarProgramas}"/>
+					</div>
+				</div>
+			
+				<h:panelGroup layout="block" styleClass="form-container" id="programa">
+				
+					<div class="form-grid-1" style="width: 3%;">									
+						<br/>
+						<h:selectBooleanCheckbox id="checkPrograma" value="#{atribuirAssuntoPortariaMBean.checkPrograma}"/>
+					</div>
+					
+					<c:if test="#{atribuirAssuntoPortariaMBean.checkInstituicao}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width:60%;" onclick="check('form:checkPrograma')">
+								<h:outputLabel value="Programa:"/>
+								<h:selectOneMenu id="programadoc" value="#{atribuirAssuntoPortariaMBean.programa.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{atribuirAssuntoPortariaMBean.programas}"/>
+								</h:selectOneMenu>
+							</div>
+							<div class="form-grid-1">
+								<br/>
+								<h:commandLink alt="Adicionar Programa" style="width: 3%; padding-left:2%" id="add_programa">
+									<h:graphicImage url="/images/adicionar.png"/>
+									<f:ajax listener="#{atribuirAssuntoPortariaMBean.adicionarPrograma}" render="programa programasSelecionados" execute="programa"/>
+								</h:commandLink>
+							</div>
+						</div>
+					</c:if>
+					
+					<c:if test="#{!atribuirAssuntoPortariaMBean.checkInstituicao}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width:60%;" onclick="check('form:checkPrograma')">
+								<h:outputLabel value="Programa:" />
+								<sucupira:autocomplete id="programaAutoComplete" 
+									value="#{atribuirAssuntoPortariaMBean.programa.nome}" 
+									valueId="#{atribuirAssuntoPortariaMBean.programa.id}" 
+									completionItemsMethod="#{programaAutoCompleteMBean.autocompleteSemRestricao}"/>
+									
+							</div>
+							<div class="form-grid-1">
+								<br/>
+								<h:commandLink alt="Adicionar Programa" style="width: 3%; padding-left:2%" id="add_programa">
+									<h:graphicImage url="/images/adicionar.png"/>
+									<f:ajax listener="#{atribuirAssuntoPortariaMBean.adicionarPrograma}" render="programa programasSelecionados" execute="programa"/>
+								</h:commandLink>
+							</div>
+						</div>
+					</c:if>
+					<h:panelGroup id="programasSelecionados" layout="block">
+						<h:panelGroup rendered="#{not empty atribuirAssuntoPortariaMBean.programasSelecionados}" layout="block" style="padding-left:6%; padding-right:33%;">
+							<br/>
+							<table class="listagem">
+								<ui:repeat value="#{atribuirAssuntoPortariaMBean.programasSelecionados.toArray()}" var="pro">
+									<tr>
+										<td>
+											<h:outputText value="#{pro.nome} (#{pro.codigo})" />
+										</td>
+										<td style="width:1%;">
+											<h:commandLink action="#{atribuirAssuntoPortariaMBean.removerPrograma(pro)}" onclick="return removerInformacao();">
+												<h:graphicImage title="Remover Programa" value="/images/remover.png"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</ui:repeat>
+							</table>	
+						</h:panelGroup>
+					</h:panelGroup>
+				</h:panelGroup>
+																				
+				<div class="form-container">
+	        		<div class="form-grid-1" style="width: 3%;">	
+	        			<br/>								
+						<h:selectBooleanCheckbox id="checkNivel" value="#{atribuirAssuntoPortariaMBean.checkNivel}"/>
+					</div>
+					<div class="form-grid-1">
+						<h:outputLabel value="Nível:"/>
+						<h:selectOneMenu id="nivel" onchange="check('form:checkNivel')"
+							value="#{atribuirAssuntoPortariaMBean.idNivel}">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+							<f:selectItems value="#{grauAcademicoMBean.grausPosGraduacao}"/>
+						</h:selectOneMenu>
+					</div>
+				</div>
+
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%;">
+						<br />
+						<h:selectBooleanCheckbox id="checkEtapaCTC" value="#{atribuirAssuntoPortariaMBean.checkEtapaCTC}" />
+					</div>
+					<div class="form-grid-1" style="width: 60%;">
+						<h:outputLabel value="Etapa de Avaliação:"/>
+						<h:selectOneMenu id="etapa" onchange="check('form:checkEtapaCTC')" 
+							value="#{atribuirAssuntoPortariaMBean.etapaCTC}">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+							<f:selectItems value="#{manutencaoEtapaAvaliacaoMBean.comboEtapasCTC}"/>
+						</h:selectOneMenu>
+					</div>
+				</div>
+				
+				
+				<!-- Adicionar novos filtros -->
+				
+				<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{atribuirAssuntoPortariaMBean.checkAreaConhecimento}" id="checkAreaConhecimento"/>
+							</div>
+							<div class="form-grid-1">									
+								<h:outputLabel for="autocompleteIes" value="Área Básica:" />																				
+								<sucupira:autocomplete id="autocompleteAreaBasica" onclick="check('checkAreaConhecimento')"
+								 		value="#{atribuirAssuntoPortariaMBean.areaConhecimento.nome}" 
+								 		valueId="#{atribuirAssuntoPortariaMBean.areaConhecimento.id}"
+									 	completionItemsMethod="#{autocompleteMBean.areaConhecimento}" />
+							
+							</div>									
+						</div>	
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{atribuirAssuntoPortariaMBean.checkAreaAvaliacao}" id="checkAreaAvaliacao"/>
+							</div>
+							<div class="form-grid-2">									
+								<h:outputLabel for="autocompleteAreaAv" value="Área de Avaliação:" />																				
+								<sucupira:autocomplete id="autocompleteAreaAv"  onclick="check('checkAreaAvaliacao')"
+								 		value="#{atribuirAssuntoPortariaMBean.areaAvaliacao.nome}" 
+								 		valueId="#{atribuirAssuntoPortariaMBean.areaAvaliacao.id}" 
+									 	completionItemsMethod="#{autocompleteMBean.areaAvaliacao}"/>									
+							</div>									
+						</div>	
+						
+						<h:panelGroup layout="block" id="combo_conceito" styleClass="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{atribuirAssuntoPortariaMBean.checkConceitoCurso}" id="checkConceitoCurso"/>
+							</div>
+							
+							<div class="form-grid-1" style="width: 90%;">									
+								<h:outputLabel for="conceitoCurso" value="Nota do Curso:"/>
+								<h:selectOneMenu value="#{atribuirAssuntoPortariaMBean.conceitoCurso}" id="conceitoCurso" style="width: 15%">
+									<f:selectItems value="#{comboBoxMBean.conceitosCurso}" />
+								</h:selectOneMenu>										
+								
+								<h:commandLink alt="Adicionar Conceito" style="width: 3%; padding-left:2%" id="add_conceito">
+									<h:graphicImage url="/images/adicionar.png"/>
+									<f:ajax listener="#{atribuirAssuntoPortariaMBean.adicionarConceito}" render="combo_conceito conceitosSelecionados" execute="combo_conceito"/>
+								</h:commandLink>
+							</div>		
+						</h:panelGroup>
+						
+						<h:panelGroup id="conceitosSelecionados" layout="block">
+							<h:panelGroup rendered="#{not empty atribuirAssuntoPortariaMBean.conceitosSelecionados}" layout="block" style="width: 18%; padding-left:6%; padding-right:33%;">
+								<br/>
+								<table class="listagem">
+									<ui:repeat value="#{atribuirAssuntoPortariaMBean.conceitosSelecionados.toArray()}" var="con">
+										<tr>
+											<td>
+												<h:outputText value="#{con}" />
+											</td>
+											<td style="width:1%;">
+												<h:commandLink action="#{atribuirAssuntoPortariaMBean.removerConceito(con)}" onclick="return removerInformacao();">
+													<h:graphicImage title="Remover Nota do Curso" value="/images/remover.png"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</ui:repeat>
+								</table>	
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{atribuirAssuntoPortariaMBean.checkSituacao}" id="checkSituacaoPrograma"/>
+							</div>								
+							
+							<div class="form-grid-1">									
+								<h:outputLabel for="idsituacao" value="Situação:" />										
+								<h:selectOneMenu value="#{atribuirAssuntoPortariaMBean.idSituacaoPrograma}" id="idsituacao" onchange="check('checkSituacaoPrograma')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.situacaoPrograma}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{atribuirAssuntoPortariaMBean.checkModalidade}" id="checkModalidade"/>
+							</div>		
+							<div class="form-grid-1">									
+								<h:outputLabel for="idModalidade" value="Modalidade:" />										
+								<h:selectOneMenu value="#{atribuirAssuntoPortariaMBean.idModalidade}" id="idModalidade" onchange="check('checkModalidade')">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{atribuirAssuntoPortariaMBean.checkSomenteProgramasMinterDinter}" id="checkSomenteMinterDinter"/>
+							</div>		
+							<div class="form-grid-3" style="padding-top: 20px;">									
+								<h:outputLabel value="Apenas programas que possuem Projetos de Cooperação entre Instituições" />
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{atribuirAssuntoPortariaMBean.checkApenasProgramaEmRede}" id="checkSomenteProgramaEmRede"/>
+							</div>		
+							<div class="form-grid-3" style="padding-top: 20px;">									
+								<h:outputLabel value="Apenas programas em rede" />
+							</div>
+						</div>
+						
+						<!-- Fim dos novos filtros -->
+				
+				
+				
+				
+				
+
+				<div class="form-container">
+					<div class="form-grid-4" align="center">
+						<h:commandButton styleClass="btn" style="width: 15%;" id="btnBuscar" value="Consultar">
+							<a4j:ajax status="statusConsultar" listener="#{atribuirAssuntoPortariaMBean.consultar}" 
+								render="lista_cursos" execute="filtros"/>
+						</h:commandButton>
+						<div class="form-grid" style="margin-top: 3%;">
+							<a4j:status name="statusConsultar">
+								<f:facet name="start">
+									<h:graphicImage url="/images/ajax-loader.gif" />
+								</f:facet>
+							</a4j:status>
+						</div>
+					</div>
+				</div>
+		</h:panelGroup>
+		
+			<h:panelGroup id="lista_cursos">
+	
+				<div class="form-grid-2">
+					<h:messages for="btnBuscar" errorClass="mensagem erro"/>
+				</div>
+				
+				<h:panelGroup layout="block" styleClass="form-container" rendered="#{empty atribuirAssuntoPortariaMBean.cursos}">
+					<div class="titulo">Cursos</div>
+					<i>Não há cursos a serem exibidos. Todos os cursos da pesquisa já foram adicionados ou o resultado da consulta é vazio.</i>
+					<br/>
+				</h:panelGroup>
+				
+				<h:panelGroup layout="block" styleClass="form-container" rendered="#{not empty atribuirAssuntoPortariaMBean.cursos}">
+					
+					<div class="area-legendas">
+						<span>
+	        				<h:outputText value="Legenda:"/>
+	        			</span>
+						<span>
+							<h:graphicImage value="/images/lupa.png"/>: Visualizar Curso
+						</span>
+						
+						<span>
+							<h:graphicImage value="/images/adicionar.png"/>: Adicionar Curso
+						</span>							
+					</div>
+				
+					<br/>
+							 	
+					<h:panelGroup layout="block" styleClass="form-container">						
+						<table class="listagem">
+							<caption>Cursos</caption>
+							<thead>
+								<tr>
+									<th>Instituição de Ensino</th>
+									<th>Código do Programa</th>
+									<th>Programa</th>
+									<th>Curso</th>
+									<th>Data Recomendação</th>
+									<th>Nível</th>
+									<th width="1%"/>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat var="curso" value="#{atribuirAssuntoPortariaMBean.cursos}">
+									<tr>
+										<td>
+											<h:outputText value="#{curso.programa.iesPrincipal.nmPessoa} - #{curso.programa.iesPrincipal.sgInstituicaoEnsino}"/>
+										</td>
+										<td>
+											<h:outputText value="#{curso.programa.codigo}"/>
+										</td>
+										<td>
+											<h:outputText value="#{curso.programa.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{curso.nome}"/>
+										</td>
+										<td style="text-align: center;">
+											<h:outputText value="#{curso.dataRecomendacao}" rendered="#{curso.dataRecomendacao != null}">
+												<f:convertDateTime pattern="dd/MM/yyyy" />
+											</h:outputText>
+											<h:outputText value="-" rendered="#{curso.dataRecomendacao == null}"/>
+										</td>
+										<td>
+											<h:outputText value="#{curso.grauAcademico.denominacao}"/>
+										</td>
+										<td>
+											<h:link outcome="/gestaoppg/programas/views/viewCurso?popup=true&amp;id_curso=#{curso.id}" rel="_blank"
+												onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" />
+												<f:param name="is_dav" value="true"/>
+											</h:link>
+										</td>
+										<td>	
+											<h:commandLink>
+												<h:graphicImage value="/images/adicionar.png" alt="Adicionar" title="Adicionar Curso"/>
+												<a4j:ajax status="statusAddTodos" listener="#{atribuirAssuntoPortariaMBean.addCurso(curso)}" render="lista_cursos lista_cursos_selecionados"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+						
+			        	<sucupira:paginacao valueMBean="#{atribuirAssuntoPortariaMBean}" reRender="lista_cursos" />
+			        	
+			        	<div class="form-container" style="text-align: center;">
+				        	<div class="form-container">
+				        		<h:commandButton styleClass="btn" style="width: 45%;" id="btnAdicionarTodos" value="Adicionar todos os registros da página">
+									<a4j:ajax status="statusAddTodos" listener="#{atribuirAssuntoPortariaMBean.addTodosCursos}" render="lista_cursos lista_cursos_selecionados"/>
+								</h:commandButton>
+								<br/>
+								<a4j:status name="statusAddTodos">
+									<f:facet name="start">
+										<h:graphicImage url="/images/ajax-loader.gif" />
+									</f:facet>
+								</a4j:status>
+							</div>		
+						</div>
+										
+					</h:panelGroup>
+				</h:panelGroup>
+			</h:panelGroup>
+		
+			<h:panelGroup id="lista_cursos_selecionados">
+			
+				<h:panelGroup layout="block" styleClass="form-container"  rendered="#{empty atribuirAssuntoPortariaMBean.obj.detalhes}">
+					<br/>
+					<div class="titulo">Cursos Selecionados</div>
+					<i>Nenhum curso foi selecionado até o momento.</i>
+				</h:panelGroup>
+			
+				<h:panelGroup layout="block" styleClass="form-container"  rendered="#{not empty atribuirAssuntoPortariaMBean.obj.detalhes}">
+					<br/>
+					<div class="area-legendas">
+						<span>
+	        				<h:outputText value="Legenda:"/>
+	        			</span>
+						<span>
+							<h:graphicImage value="/images/remover.png"/>: Remover Curso
+						</span>							
+					</div>
+					<br/>
+					
+					<table class="listagem">
+						<caption>Cursos Selecionados (#{atribuirAssuntoPortariaMBean.obj.detalhes.size()})</caption>
+						<thead>
+							<tr>
+								<th>Instituição de Ensino</th>
+								<th>Código do Programa</th>
+								<th>Programa</th>
+								<th>Curso</th>
+								<th>Data Recomendação</th>
+								<th>Nível</th>
+								<th width="1%"/>
+							</tr>
+						</thead>
+						<tbody>
+							<ui:repeat var="d" value="#{atribuirAssuntoPortariaMBean.obj.detalhes}">
+								<tr>
+									<td>
+										<h:outputText value="#{d.curso.programa.iesPrincipal.nmPessoa} - #{d.curso.programa.iesPrincipal.sgInstituicaoEnsino}"/>
+									</td>
+									<td>
+										<h:outputText value="#{d.curso.programa.codigo}"/>
+									</td>
+									<td>
+										<h:outputText value="#{d.curso.programa.nome}"/>
+									</td>
+									<td>
+										<h:outputText value="#{d.curso.nome}"/>
+									</td>
+									<td style="text-align: center;">
+										<h:outputText value="#{d.curso.dataRecomendacao}" rendered="#{d.curso.dataRecomendacao != null}">
+											<f:convertDateTime pattern="dd/MM/yyyy" />
+										</h:outputText>
+										<h:outputText value="-" rendered="#{d.curso.dataRecomendacao == null}"/>
+									</td>
+									<td>
+										<h:outputText value="#{d.curso.grauAcademico.denominacao}"/>
+									</td>
+									<td>
+										<h:commandLink onclick="return removerInformacao();">
+											<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover Curso"/>
+											<a4j:ajax listener="#{atribuirAssuntoPortariaMBean.removerCurso(d.curso)}" render="lista_cursos_selecionados" />
+										</h:commandLink>
+									</td>
+								</tr>
+							</ui:repeat>
+						</tbody>
+					</table>
+					
+					<div class="form-grid-4" align="center">
+						<h:commandButton styleClass="btn" style="width: 15%;" id="btnRemoverTodos" value="Remover Todos" onclick="return removerInformacao()">
+							<a4j:ajax status="statusRemoverTodos" listener="#{atribuirAssuntoPortariaMBean.removerTodosCurso}" render="lista_cursos lista_cursos_selecionados"/>
+						</h:commandButton>
+		        		<div class="form-grid" style="margin-top: 3%;">
+							<a4j:status name="statusRemoverTodos">
+								<f:facet name="start">
+									<h:graphicImage url="/images/ajax-loader.gif" />
+								</f:facet>
+							</a4j:status>
+						</div>
+					</div>
+					
+				</h:panelGroup>
+			</h:panelGroup>				
+			
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<portaria:navigationButtons nrAbaAtual="2"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

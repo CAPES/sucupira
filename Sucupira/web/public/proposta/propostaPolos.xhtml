@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+<ui:composition template="/layout/public/base_proposta.xhtml">
+
+	<ui:define name="pagina_atual">
+		<li>Polos EAD</li>
+	</ui:define>
+
+	<ui:define name="conteudo_proposta">
+	
+		<c:choose>
+			<c:when test="#{propostaPoloMBean.isPropostaEAD}">
+			
+				<h3>Incluir Polo</h3>
+
+				<div class="row">
+					<div class="col-md-3">
+						<div class="form-group required">
+							<label class="control-label"> 
+								<h:outputLabel value="UF:"/>
+							</label>
+							<div class="input-group padrao">
+								<h:selectOneMenu value="#{propostaPoloMBean.idUF}" styleClass="form-control input-sm" id="ufPolo">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.getUfs()}" />
+									<f:ajax event="change" execute="@this" render="municipios polos" listener="#{propostaPoloMBean.limparDadoDeMunicipio()}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</div>
+					<h:panelGroup id="municipios">
+						<div class="col-md-9">
+							<div class="form-group required">
+								<label class="control-label">
+									<h:outputLabel value="Município:" />
+								</label>
+								<div class="input-group padrao">
+									<h:selectOneMenu value="#{propostaPoloMBean.poloCadastro.municipio.id}" id="municipioPolo" styleClass="form-control input-sm" disabled="#{propostaPoloMBean.idUF eq 0}">
+										<c:choose>
+											<c:when test="#{propostaPoloMBean.idUF gt 0}">
+												<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+											</c:when>
+											<c:otherwise>
+												<f:selectItem itemLabel="-- SELECIONE UMA UF --" itemValue="0" />											
+											</c:otherwise>
+										</c:choose>	
+										<f:selectItems value="#{comboBoxMBean.getMunicipios(propostaPoloMBean.idUF)}"/>
+										<f:ajax event="change" execute="@this" render="polos" listener="#{propostaPoloMBean.definirComboDePolosSisuab()}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</div>
+					</h:panelGroup>
+				</div>
+				
+				<h:panelGroup id="polos">
+					
+					<div class="row">
+						<div class="col-md-12">
+							<div class="form-group required">
+								<label class="control-label"> 
+									<h:outputLabel value="Polo:"/>
+								</label>
+								<div class="input-group padrao">
+									<h:selectOneMenu value="#{propostaPoloMBean.poloCadastro.idPoloSisuab}" id="poloSisuab" styleClass="form-control input-sm"  disabled="#{propostaPoloMBean.poloCadastro.municipio.id eq 0 or not propostaPoloMBean.isPoloEncontrado}">
+										<c:choose>
+											<c:when test="#{propostaPoloMBean.poloCadastro.municipio.id gt 0}">
+												<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+											</c:when>
+											<c:otherwise>
+												<f:selectItem itemLabel="-- SELECIONE UM MUNICÍPIO --" itemValue="0" />											
+											</c:otherwise>
+										</c:choose>	
+										<f:selectItems itemLabel="#{poloSisuab.nomePolo}" itemValue="#{poloSisuab.idPolo}" value="#{propostaPoloMBean.polosSisuab}" var="poloSisuab"/>
+										<f:ajax event="change" execute="@this" render="novoCadastroPolo" listener="#{propostaPoloMBean.definirPoloEncontrado()}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<h:panelGroup id="novoCadastroPolo">
+					
+						<c:if test="#{propostaPoloMBean.poloCadastro.municipio.id gt 0}">
+						
+							<c:if test="#{propostaPoloMBean.poloCadastro.idPoloSisuab eq 0}">
+								
+								<div class="row" style="margin-top: 10px; margin-bottom: 10px;">
+									<div class="col-md-4 col-md-offset-3">
+										<label><h:outputLabel value="Encontrei o polo na lista acima?"/></label>
+								 	</div>
+									<div class="col-md-2">
+										<h:selectOneRadio value="#{propostaPoloMBean.isPoloEncontrado}" styleClass="toggle-radio-buttons" id="isPoloEncontrado">
+											 <f:selectItem itemValue="true" itemLabel="Sim"/>
+											 <f:selectItem itemValue="false" itemLabel="Não"/>
+											 <f:ajax event="change" execute="@this" render="polos"/>
+										</h:selectOneRadio>
+									</div>
+								</div>
+								
+								<c:if test="#{not propostaPoloMBean.isPoloEncontrado}">
+									
+									<h4>Endereço do Polo</h4>
+									
+									<div class="row">
+										<div class="col-md-8">
+											<div class="form-group required">
+												<label class="control-label"> 
+													<h:outputLabel value="Nome do Bairro:"/>
+												</label>
+												<div class="input-group padrao">
+													<h:inputText styleClass="form-control input-sm" value="#{propostaPoloMBean.poloCadastro.bairro}" maxlength="100" id="nomeBairroPoloNovo"/>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="form-group required">
+												<label class="control-label"> 
+													<h:outputLabel value="Tipo de Polo:"/>
+												</label>
+												<div class="input-group padrao">
+													<h:selectOneMenu value="#{propostaPoloMBean.poloCadastro.descricaoTipoPolo}" styleClass="form-control input-sm" id="tipoPoloNovo">
+														<f:selectItem itemLabel="-- SELECIONE --" itemValue="" />
+														<f:selectItems value="#{propostaPoloMBean.tiposPolo}" var="tipoPolo" itemValue="#{tipoPolo}"/>
+													</h:selectOneMenu>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-8">
+											<div class="form-group required">
+												<label class="control-label"> 
+													<h:outputLabel value="Logradouro:"/>
+												</label>
+												<div class="input-group padrao">
+													<h:inputText styleClass="form-control input-sm" value="#{propostaPoloMBean.poloCadastro.logradouro}" maxlength="100" id="logradouroNovo"/>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="form-group required">
+												<label class="control-label"> 
+													<h:outputLabel value="Número"/>
+												</label>
+												<div class="input-group padrao">
+													<h:inputText styleClass="form-control input-sm cep" value="#{propostaPoloMBean.poloCadastro.numeroEndereco}" maxlength="15" id="numeroEnderecoNovo"/>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-8">
+											<div class="form-group required">
+												<label class="control-label"> 
+													<h:outputLabel value="Complemento:"/>
+												</label>
+												<div class="input-group padrao">
+													<h:inputText styleClass="form-control input-sm" value="#{propostaPoloMBean.poloCadastro.complementoEndereco}" maxlength="100" id="complementoNovo"/>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="form-group required">
+												<label class="control-label"> 
+													<h:outputLabel value="CEP:"/>
+												</label>
+												<div class="input-group padrao">
+													<h:inputText styleClass="form-control input-sm cep" value="#{propostaPoloMBean.poloCadastro.cepEndereco}" maxlength="9" id="cepEnderecoNovo">
+														<f:converter converterId="cepConverter"/>
+													</h:inputText>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-4">
+											<div class="form-group required">
+												<label class="control-label"> 
+													<h:outputLabel value="Latitude:"/>
+												</label>
+												<div class="input-group padrao">
+													<h:inputText styleClass="form-control input-sm latitude" value="#{propostaPoloMBean.poloCadastro.latitude}" maxlength="100" id="latitudePoloNovo"/>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="form-group required">
+												<label class="control-label"> 
+													<h:outputLabel value="Longitude:"/>
+												</label>
+												<div class="input-group padrao">
+													<h:inputText styleClass="form-control input-sm longitude" value="#{propostaPoloMBean.poloCadastro.longitude}" maxlength="100" id="longitudePoloNovo"/>
+												</div>
+											</div>
+										</div>
+									</div>
+									
+									<h4>Mantenedor e Responsável</h4>
+									
+									<div class="row">
+										<div class="col-md-12">
+											<div class="form-group required">
+												<label class="control-label"> 
+													<h:outputLabel value="Mantenedor:"/>
+												</label>
+												<div class="input-group padrao">
+													<h:inputText styleClass="form-control input-sm" value="#{propostaPoloMBean.poloCadastro.nomeMantenedor}" maxlength="100" id="nomeMantenedorNovo"/>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-12">
+											<div class="form-group required">
+												<label class="control-label"> 
+													<h:outputLabel value="Nome do Responsável:"/>
+												</label>
+												<div class="input-group padrao">
+													<h:inputText styleClass="form-control input-sm" value="#{propostaPoloMBean.poloCadastro.nomeResponsavelPolo}" maxlength="255" id="nomeResponsavelNovo"/>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-8">
+											<div class="form-group required">
+												<label class="control-label"> 
+													<h:outputLabel value="E-mail do Responsável"/>
+												</label>
+												<div class="input-group padrao">
+													<h:inputText styleClass="form-control input-sm" value="#{propostaPoloMBean.poloCadastro.emailMantenedor}" maxlength="100" id="emailMantenedorNovo"/>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-4">
+											<div class="form-group required">
+												<label class="control-label"> 
+													<h:outputLabel value="Telefone do Responsável"/>
+												</label>
+												<div class="input-group padrao">
+													<h:inputText styleClass="form-control input-sm telefone" value="#{propostaPoloMBean.poloCadastro.telefoneMantenedor}" maxlength="100" id="telefoneMantenedorNovo"/>
+												</div>
+											</div>
+										</div>
+									</div>
+									
+								</c:if>
+								
+							</c:if>
+							
+						</c:if>
+					
+					</h:panelGroup>
+					
+				</h:panelGroup>
+
+				<div class="row">
+					<div class="col-md-12 controles text-center">
+						<div class="btn-group">
+							<h:commandButton styleClass="btn btn-primary" value="Adicionar Polo" action="#{propostaPoloMBean.adicionarPolo()}"/>
+						</div>
+					</div>
+				</div>
+				
+				<h3>Polos Adicionados</h3>
+				
+				<h:panelGroup id="polosAdicionados">
+				
+					<c:if test="#{empty propostaPoloMBean.polos}">
+					
+						<div class="alert alert-info">
+							Nenhum polo adicionado à proposta
+						</div>
+					
+					</c:if>
+
+					<c:if test="#{not empty propostaPoloMBean.polos}">
+						<div class="row">
+							<div class="col-md-12 table-responsive">
+								<div class="conteudo-container">
+									<div class="resultados">
+										<table class="table table-striped table-bordered">
+											<thead>
+												<tr>
+													<th>Nome</th>
+													<th style="width: 1%;"></th>
+												</tr>
+											</thead>
+											<c:forEach var="polo" items="#{propostaPoloMBean.polos}" varStatus="i">
+												<tr>
+													<td><h:outputText value="#{polo.nomePolo}" /></td>
+													<td style="width: 1%;">
+														<h:commandLink action="#{propostaPoloMBean.removerPolo(polo)}">
+															<span class="glyphicon glyphicon-remove" title="Remover" />
+														</h:commandLink>
+													</td>
+												</tr>
+												<tr>
+													<td colspan="2">
+														<div class="row">
+															<div class="col-md-12">
+																<b>Município/UF: </b>
+																<h:outputText value="#{polo.municipio.nmMunicipio}"/>/<h:outputText value="#{polo.municipio.uf.sgUf}"/>
+															</div>
+															<div class="col-md-12">
+																<b>Bairro: </b>
+																<h:outputText value="#{polo.bairro}" />	
+															</div>
+															<h:panelGroup rendered="#{polo.idPoloSisuab eq 0}">
+																<div class="col-md-6">	
+																	<b>Logradouro: </b>
+																	<h:outputText value="#{polo.logradouro}" />
+																</div>
+																<div class="col-md-6">
+																	<b>Número: </b>
+																	<h:outputText value="#{polo.numeroEndereco}" />
+																</div>
+																<div class="col-md-6">
+																	<b>Complemento: </b>
+																	<h:outputText value="#{polo.complementoEndereco}" />
+																</div>
+																<div class="col-md-6">
+																	<b>CEP: </b>
+																	<h:outputText value="#{polo.cepEndereco}">
+																		<f:converter converterId="cepConverter"/>
+																	</h:outputText>
+																</div>
+															</h:panelGroup>
+															<div class="col-md-6">
+																<b>Latitude: </b>
+																<h:outputText value="#{polo.latitude}" />
+															</div>
+															<div class="col-md-6">
+																<b>Longitude: </b>
+																<h:outputText value="#{polo.longitude}" />
+															</div> 	
+														</div>
+														<hr style="margin: 10px;"/>
+														<div class="row">
+															<div class="col-md-6">
+																<b>Mantenedor: </b>
+																<h:outputText value="#{polo.mantenedor.nmPessoa}" rendered="#{not empty polo.mantenedor}" />
+																<h:outputText value="#{polo.nomeMantenedor}" rendered="#{empty polo.mantenedor}" />
+															</div>
+															<h:panelGroup rendered="#{polo.idPoloSisuab eq 0}">
+																<div class="col-md-6">
+																	<b>E-mail do Responsável: </b>
+																	<h:outputText value="#{polo.emailMantenedor}"/>
+																</div>
+																<div class="col-md-6">
+																	<b>Responsável: </b>
+																	<h:outputText value="#{polo.nomeResponsavelPolo}"/>
+																</div>
+																<div class="col-md-6">
+																	<b>Telefone do Responsável: </b>
+																	<h:outputText value="#{polo.telefoneMantenedor}"/>
+																</div>															
+															</h:panelGroup>
+														</div>
+													
+													</td>
+												</tr>
+											</c:forEach>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</c:if>
+
+				</h:panelGroup>
+
+			</c:when>
+			<c:otherwise>
+				<div style="text-align: center; width: 100%; color: red;">
+					Somente é permitido o cadastro de pólos para propostas com a modalidade de ensino EAD (Educação a Distância).
+				</div>
+			</c:otherwise>
+		</c:choose>
+
+		<hr/>
+		
+		<div class="row">
+          <div class="col-md-12 controles text-center">
+            <div class="btn-group">
+				<h:commandButton styleClass="btn btn-primary" value="&lt;&lt; Voltar" action="#{propostaPoloMBean.voltar}"/>
+				
+				<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{solicitacaoPropostaProgramaMBean.minhasPropostas}"
+					onclick="if(!cancelarOperacao()) return false"/>
+					
+				<h:commandButton styleClass="btn btn-primary" value="Avançar >>" action="#{propostaPoloMBean.proximo}"/>
+			</div>
+		  </div>
+		</div>
+		
+	</ui:define>
+	
+</ui:composition>
+
+</html>

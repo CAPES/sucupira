@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:rich="http://richfaces.org/rich">
+
+<ui:composition template="/layout/base_interna.xhtml">
+  <ui:define name="caminhoPagina">
+    <sucupira:linkModulo>
+      <li>Mensagens</li>
+      <li>Mensagem Interna</li>
+      <li>Listar</li>
+    </sucupira:linkModulo>
+  </ui:define>
+
+  <ui:define name="conteudo">
+    <h:form id="form">
+      #{mensagemTipoPapelMBean.iniciarConsulta()}
+
+      <div class="grid_16 painel">
+        <div class="area-legendas destaque">
+          <h:link id="cadastrarMensagemTipoPapel" outcome="/mensagem/formMensagemTipoPapel">
+            <h:graphicImage value="/images/adicionar.png"/>
+            <h:outputText value="Cadastrar Mensagem Interna"/>
+          </h:link>
+        </div>
+      </div>
+
+      <div class="grid_16 painel azul">
+        <div class="conteudo-painel">
+          <div class="titulo">Dados para Consulta</div>
+
+          <div class="form-container">
+            <div class="form-grid-1" style="width: 3%;">
+              <br/>
+              <h:selectBooleanCheckbox value="#{mensagemTipoPapelMBean.checkTitulo}" id="checkTitulo" />
+            </div>
+            <div class="form-grid-3" onclick="check('form:checkTitulo')">
+              <h:outputLabel for="titulo" value="Título da Mensagem:" />
+              <h:inputText value="#{mensagemTipoPapelMBean.titulo}" />
+            </div>
+          </div>
+
+          <div class="form-container">
+            <h:panelGroup id="formTipoPapel">
+              <div class="form-grid-4">
+                <div class="form-grid-1" style="width: 3%">
+                  <h:selectBooleanCheckbox onclick="checkAll(this, 'tipoPapel')" />
+                </div>
+                <div class="form-grid-1" style="width: 15%">
+                  <b><h:outputLabel value="Selecionar todos" /></b>
+                </div>
+              </div>
+              <ul style="list-style: none">
+                <ui:repeat var="tP" value="#{mensagemTipoPapelMBean.listaTipoPapel}" varStatus="status">
+                  <li>
+                    <div class="form-grid-1" style="width: 2%">
+                      <h:selectBooleanCheckbox value="#{mensagemTipoPapelMBean.tiposPapeisSelecionados[tP]}" styleClass="tipoPapel">
+                        <f:ajax execute="@this" />
+                      </h:selectBooleanCheckbox>
+                    </div>
+                    <div class="form-grid-1" style="width: 19%">
+                      <h:outputLabel value="#{tP.descricao}" />
+                    </div>
+                  </li>
+                  <h:panelGroup rendered="#{(status.index+1) % 4 == 0}">
+                    <li class="clearfix"></li>
+                  </h:panelGroup>
+                </ui:repeat>
+              </ul>
+              <div class="form-grid-4">
+                <div class="form-grid-1" style="width: 3%">
+                  <h:selectBooleanCheckbox value="#{mensagemTipoPapelMBean.checkMsgVigente}" id="checkMsgVigente"/>
+                </div>
+                <div class="form-grid-1" style="width: 15%">
+                  <b><h:outputLabel value="Mensagens Vigentes" /></b>
+                </div>
+              </div>
+            </h:panelGroup>
+          </div>
+
+          <div class="form-container">
+            <div class="form-grid-4" align="center">
+              <a4j:commandButton id="consultar" value="Consultar" styleClass="btn" execute="@form" actionListener="#{mensagemTipoPapelMBean.consultar}"
+                                 status="carregamento" render="listaResultados :mensagensGeraisDoSistema" style="width: 15%;"/>
+              <h:commandButton value="Cancelar" id="cancelar" action="#{mensagemTipoPapelMBean.cancelar()}" styleClass="btn" onclick="if(!cancelarOperacao()) return false" style="width: 15%;" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <a4j:status name="carregamento">
+        <f:facet name="start">
+          <center><h:graphicImage value="/images/loading.gif" /></center>
+        </f:facet>
+        <f:facet name="stop">
+          <h:panelGroup id="listaResultados">
+            <h:panelGroup rendered="#{not empty mensagemTipoPapelMBean.listaMensagem}">
+              <div class="grid_16 painel azul">
+                <div class="conteudo-painel">
+
+                  <div class="area-legendas">
+                    <span><h:outputText value="Legenda:"/></span>
+                    <span><h:graphicImage value="/images/lupa.png" />: Visualizar</span>
+                    <span><h:graphicImage value="/images/alterar.png" />: Alterar</span>
+                    <span><h:graphicImage value="/images/remover.png" />: Remover</span>
+                  </div>
+
+                  <div class="titulo listagem">
+                    Mensagens
+                  </div>
+
+                  <h:panelGroup rendered="#{not empty mensagemTipoPapelMBean.listaMensagem}">
+                    <rich:dataTable id="mensagens" styleClass="listagem tablesorter"
+                                        style="width: 100%;"
+                                        value="#{mensagemTipoPapelMBean.listaMensagem}" var="mensagem">
+                          <rich:column>
+                            <f:facet name="header">
+                              <div align="left">
+                                <h:outputText value="Titulo" />
+                              </div>
+                            </f:facet>
+                            <h:outputText value="#{mensagem.titulo}" />
+                          </rich:column>
+                          <rich:column>
+                            <f:facet name="header">
+                              <div align="left">
+                                <h:outputText value="Tipo de papel associado" />
+                              </div>
+                            </f:facet>
+                            <h:outputText value="#{mensagem.papeisAssociados}" />
+                          </rich:column>
+                          <rich:column>
+                            <f:facet name="header">
+                              <div align="left">
+                                <h:outputText value="Data de inicio" />
+                              </div>
+                            </f:facet>
+                            <h:outputText
+                                    value="#{mensagem.dhInicio}" />
+                          </rich:column>
+                          <rich:column>
+                            <f:facet name="header">
+                              <div align="left">
+                                <h:outputText value="Data de Fim" />
+                              </div>
+                            </f:facet>
+                            <h:outputText value="#{mensagem.dhFim}">
+                            </h:outputText>
+                          </rich:column>
+                          <rich:column>
+                            <h:link outcome="/mensagem/viewMensagemTipoPapel?popup=true" rel="_blank"
+                                    onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                              <h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+                              <f:param name="idMensagem" value="#{mensagem.id}" />
+                            </h:link>
+                          </rich:column>
+                          <rich:column>
+                          <h:link outcome="/mensagem/formMensagemTipoPapel">
+                            <h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar" />
+                            <f:param name="idMensagem" value="#{mensagem.id}" />
+                          </h:link>
+                          </rich:column>
+                          <rich:column>
+                            <a4j:commandLink actionListener="#{mensagemTipoPapelMBean.remover(mensagem)}" onclick="if(!removerInformacao()) return false" render="listaResultados :mensagensGeraisDoSistema" status="carregamento">
+                              <h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" />
+                            </a4j:commandLink>
+                          </rich:column>
+                        </rich:dataTable>
+                        <sucupira:paginacaoRichOrdenacao id="paginacaoMensagem"
+                                                         reRender="mensagens"
+                                                         valueMBean="#{mensagemTipoPapelMBean.paginacaoMensagem}"
+                                                         metodoCarregamentoDados="#{mensagemTipoPapelMBean.carregarDadosListagem()}"
+                        />
+                    <div>
+                      Itens por página
+                      <ui:repeat var="item"  value="#{mensagemTipoPapelMBean.quantidadeDePaginas}">
+                        <h:commandLink action="#{mensagemTipoPapelMBean.setItensPorPagina(item)}" value="#{item}  " />
+                      </ui:repeat>
+                    </div>
+                      </h:panelGroup>
+
+                </div>
+              </div>
+
+            </h:panelGroup>
+          </h:panelGroup>
+        </f:facet>
+      </a4j:status>
+
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

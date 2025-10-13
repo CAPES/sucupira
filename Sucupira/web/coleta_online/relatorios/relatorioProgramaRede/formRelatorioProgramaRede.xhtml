@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">
+	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+			<li>Relatório de Programa em Rede</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div id="conteudo">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<div class="form-grid-2" style="padding-bottom: 10px">
+							<h:messages for="gerarRelatorio" errorClass="mensagem erro"/>
+						</div>
+							
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkIesPrincipal" value="#{relatorioProgramaRedeMBean.checkIesPrincipal}">
+									<a4j:ajax  event="change" render=":form:divprog"/>
+								</h:selectBooleanCheckbox>
+									
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkIesPrincipal')">
+								<h:outputLabel value="Instituição de Ensino Superior Principal:" />
+								<sucupira:autocomplete id="inst"
+									value="#{relatorioProgramaRedeMBean.iesPrincipal.nmPessoa}" 
+									valueId="#{relatorioProgramaRedeMBean.iesPrincipal.id}" 
+									reRender=":form:divprog" 
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{relatorioProgramaRedeMBean.atualizarProgramas}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="divprog">
+						
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{relatorioProgramaRedeMBean.checkPrograma}"/>
+							</div>
+							
+							<c:if test="#{relatorioProgramaRedeMBean.checkIesPrincipal}">
+								<div class="form-container">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programas" value="#{relatorioProgramaRedeMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{relatorioProgramaRedeMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!relatorioProgramaRedeMBean.checkIesPrincipal}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="progPpg"
+											value="#{relatorioProgramaRedeMBean.programa.nome}" 
+											valueId="#{relatorioProgramaRedeMBean.programa.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}"/>
+									</div>
+								</div>
+							</c:if>
+							
+						</h:panelGroup>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIesAssociada" value="#{relatorioProgramaRedeMBean.checkIesAssociada}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;">
+								<h:outputLabel for="ies" value="Instituição de Ensino Superior Associada: " onclick="check('form:checkIesAssociada')"/>	
+								<sucupira:autocomplete
+									value="#{relatorioProgramaRedeMBean.iesAssociada.nmPessoa}" 
+									valueId="#{relatorioProgramaRedeMBean.iesAssociada.id}" id="ies"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									onclick="check('form:checkIesAssociada')" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+				        	<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkCoordenador" value="#{relatorioProgramaRedeMBean.checkCoordenador}"/>
+							</div>
+							<div class="form-grid-3" style="width:61%;">
+								<h:outputLabel value="Coordenador:" onclick="check('form:checkCoordenador')"/>
+								<h:inputText id="nome" label="Nome" onclick="check('form:checkCoordenador')"
+									value="#{relatorioProgramaRedeMBean.nomeCoordenador}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkArea" value="#{relatorioProgramaRedeMBean.checkArea}"/>
+							</div>
+							<div class="form-grid-3" style="width:63%;">
+								<h:outputLabel for="area" value="Área de Avaliação:" onclick="check('form:checkArea')"/>	
+								<h:selectOneMenu value="#{relatorioProgramaRedeMBean.idAreaAvaliacao}" 
+									id="area" onclick="check('form:checkArea')" >
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{relatorioProgramaRedeMBean.allAreaAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+				        	<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkAnoInicial" value="#{relatorioProgramaRedeMBean.checkAnoInicial}"/>
+							</div>
+							<div class="form-grid-3" style="width:10%;">
+								<h:outputLabel value="Ano de Início:" onclick="check('form:checkAnoInicial')"/>
+								<h:inputText id="ano" maxlength="4" label="Ano" value="#{relatorioProgramaRedeMBean.anoInicio}" 
+									onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" onclick="check('form:checkAnoInicial')"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<h:selectBooleanCheckbox id="checkProgramaFunc" value="#{relatorioProgramaRedeMBean.checkProgramaEmFuncionamento}"/>
+							</div>
+							<div class="form-grid-4" style="width: 90%;">
+								<h:outputLabel value="Buscar somente programas em funcionamento"/>
+							</div>
+							<div class="form-grid-1" style="width: 3%;">
+								<h:selectBooleanCheckbox id="checkProgramaMulticampi" value="#{relatorioProgramaRedeMBean.checkProgramaMultiCampi}"/>
+							</div>
+							<div class="form-grid-4" style="width: 90%;">
+								<h:outputLabel value="Buscar somente programas Multicampi"/>
+							</div>
+							
+							
+						</div>
+						
+						<sucupira:exportacaoPDF submit="true" radioValue="#{relatorioProgramaRedeMBean.tipoExibicaoRelatorio}"/>
+										
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								
+								<h:commandButton styleClass="btn" style="width: 15%;" id="gerarRelatorioXls" value="Gerar Relatório" 
+									rendered="#{!relatorioProgramaRedeMBean.tipoExibicaoHtml}" 
+									action="#{relatorioProgramaRedeMBean.gerarRelatorioXls}" />
+								
+								<h:commandButton id="btnRel" styleClass="btn" value="Gerar Relatório" action="#{relatorioProgramaRedeMBean.irPaginaRelatorio}" style="width: 15%;" rendered="#{relatorioProgramaRedeMBean.tipoExibicaoHtml}">
+									<f:param name="RenderOutputType" value="#{relatorioProgramaRedeMBean.tipoExibicaoRelatorio}"/>
+								</h:commandButton>
+								
+								<h:commandLink action="#{relatorioProgramaRedeMBean.irPaginaRelatorio}" id="runReportLink" target="_blank" value="Run Report" style="display: none;"/>
+								
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{relatorioProgramaRedeMBean.cancelar}" immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" />
+									
+								<div class="form-grid" style="margin-top: 3%;">
+									<a4j:status name="gerarRelatorio">
+										<f:facet name="start">
+											<h:graphicImage url="/images/ajax-loader.gif" />
+										</f:facet>
+									</a4j:status>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

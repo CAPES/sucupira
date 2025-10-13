@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Chamadas de Atendimento</li>
+				<li>Responder Chamado</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{respostaChamadoMBean.preListar()}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Chamadas de Atendimento
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Chamada de Atendimento
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Solicitante:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{respostaChamadoMBean.obj.primeiraSituacao.pessoaFisica.nmPessoa}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Assunto:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{respostaChamadoMBean.obj.assunto}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Tipo do Chamado:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{respostaChamadoMBean.obj.tipo.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Data de Envio:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{respostaChamadoMBean.obj.primeiraSituacao.dataSituacao}"/>
+							</div>
+						</div>
+	
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Email confirmando leitura?"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="Sim" rendered="#{respostaChamadoMBean.obj.avisarLeitura}"/>
+								<h:outputText value="Não" rendered="#{!respostaChamadoMBean.obj.avisarLeitura}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Situação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{chamadoAtendimentoMBean.getDescricaoSituacao(respostaChamadoMBean.obj.situacaoAtual.situacao)}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Anexo:"/></b>
+							</div>
+							<h:panelGroup rendered="#{not empty respostaChamadoMBean.obj.arquivo}">
+								<div class="form-grid-3">
+									<h:commandLink id="btnAnexar" value="#{respostaChamadoMBean.obj.arquivo.nome}"
+										action="#{arquivoMBean.recuperaArquivo(respostaChamadoMBean.obj.arquivo.id)}"/>
+								</div>
+							</h:panelGroup>
+							<h:panelGroup rendered="#{empty respostaChamadoMBean.obj.arquivo}">
+								<div class="form-grid-3">
+									<h:outputText value="Sem anexo"/>
+								</div>
+							</h:panelGroup>
+						</div>
+							
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Mensagem:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{respostaChamadoMBean.obj.primeiraSituacao.descricao}" escape="false"/>
+							</div>
+						</div>
+						
+						<br/>
+						<div class="titulo">
+							Resposta
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">	
+								<h:outputLabel for="mensagem" value="Mensagem"/>
+								<h:inputTextarea id="mensagem" label="Mensagem" maxlength="4000" value="#{respostaChamadoMBean.obj.mensagem}" rows="6"
+									onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdMensagem');" 
+									onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdMensagem');"
+									onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdMensagem');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdMensagem">${empty respostaChamadoMBean.obj.mensagem.length() ? '0' : respostaChamadoMBean.obj.mensagem.length()}</span>/4000
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;"
+									value="Cadastrar" action="#{respostaChamadoMBean.responderChamado}" />
+									
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{respostaChamadoMBean.cancelar}" 
+								immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" />	
+									
+							</div>									
+						</div>
+					</div>
+				</div>
+			</h:form>
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:mensagem")), function(i, val) {
+						 contarCaracteres(val, 'qtdMensagem');
+					 });
+				});
+			</script>					
+		</ui:define>
+	</ui:composition>
+</html>

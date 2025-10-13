@@ -1,0 +1,792 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:rich="http://richfaces.org/rich"
+>
+	<composite:interface>
+	  <composite:attribute name="ficha" required="true" shortDescription="Ficha de avaliação"/>
+	  <composite:attribute name="preenchimento" required="true" shortDescription="Preenchimento da ficha de avaliação"/>
+	  <composite:attribute name="visualizacaoPublica" default="false" shortDescription="Indica se a visualização é pública." />
+	  <composite:attribute name="complementoTituloSecao" required="false" type="java.util.Map"
+	  	shortDescription="Texto de complemento para adição nos titulos das seções. Os valores serão concatenados logo em seguida do titulo. Os valores devem ser passador em um mapa cuja chave é a seção e o valor é o que deve ser exibido. Seções: 'quesitos', 'qualidadeDados', 'notaFinal', 'quesitosExcelencia', 'complementos', 'parecerCtc'" />
+	</composite:interface>
+	<composite:implementation>
+		<button type="button" class="accordion" onclick="toggleAccordion(this);">
+			QUESITOS
+			<h:panelGroup rendered="#{not empty cc.attrs.complementoTituloSecao and not empty cc.attrs.complementoTituloSecao['quesitos']}">
+				#{cc.attrs.complementoTituloSecao['quesitos']}
+			</h:panelGroup>
+		</button>
+		<div class="accordionPanel">
+			<c:forEach items="#{cc.attrs.preenchimento.preenchimentoQuesitos}" var="preenchimentoQuesito">
+				<div class="titulo-demonstrativo">
+					<h:outputText value="#{preenchimentoQuesito.quesito.quesito.nome}"/>
+				</div>
+				<div class="form-container">
+					<table class="listagem">
+						<thead class="header">
+							<tr>
+								<td><b>Itens de Avaliação</b></td>
+								<td style="text-align: center"><b>Peso</b></td>
+								<td style="text-align: center"><b>Avaliação</b></td>
+								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+									<td style="text-align: center"><b>Reconsideração</b></td>
+								</h:panelGroup>
+							</tr>
+						</thead>
+						<c:forEach items="#{preenchimentoQuesito.preenchimentoItens}" var="item">
+							<tr>
+								<td>
+									<h:outputText value="#{item.itemQuesito.itemQuesito.nome}"/>
+								</td>
+								
+								<td style="text-align: center; width: 4%">
+									<h:outputText value="#{item.itemQuesito.peso}" rendered="#{item.itemQuesito.peso > 0}"/>
+									<h:outputText value=" - " rendered="#{item.itemQuesito.peso == 0}"/>
+								</td>
+								
+								<td style="text-align: center; width: 10%">
+									<h:outputText value="#{item.avaliacao.nome}"/>
+								</td>
+								
+								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+									<td style="text-align: center; width: 10%">
+										<h:outputText value="#{item.avaliacaoReconsideracao.nome}"/>
+									</td>
+								</h:panelGroup>
+							</tr>
+						</c:forEach>
+					</table>
+				</div>
+				
+				<br />
+				
+				<table class="listagem">
+					<thead class="header">
+						<tr>
+							<td></td>
+							<td style="text-align: center"><b>Avaliação</b></td>
+							<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+								<td style="text-align: center"><b>Reconsideração</b></td>
+							</h:panelGroup>
+						</tr>
+					</thead>
+					
+					<tr>
+						<td>
+							<b><h:outputText value="Conceito da Comissão"/></b>
+						</td>
+						
+						<td style="text-align: center; width: 10%">
+							<center><h:outputText value="#{preenchimentoQuesito.conceitoComissao.nome}"/></center>
+						</td>
+						<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+							<td style="text-align: center; width: 10%">
+								<center><h:outputText value="#{preenchimentoQuesito.conceitoReconsideracao.nome}"/></center>
+							</td>
+						</h:panelGroup>
+					</tr>
+				</table>
+				
+				<br />
+				
+				<div class="form-container">
+					<div class="form-grid-4" style="width: 20%;">
+						<b><h:outputText value="Apreciação da Avaliação:"/></b>
+					</div>
+					<div class="form-grid-4 break-word" style="text-align: justify;">
+						<h:outputText value="#{preenchimentoQuesito.apreciacao}" escape="false"/>
+					</div>
+				</div>
+				<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+					<div class="form-container">
+						<div class="form-grid-4" style="width: 20%;">
+							<b><h:outputText value="Apreciação da Reconsideração:"/></b>
+						</div>
+						<div class="form-grid-4 break-word" style="text-align: justify;">
+							<h:outputText value="#{preenchimentoQuesito.apreciacaoReconsideracao}" escape="false"/>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<br/>
+			</c:forEach>
+		</div>
+		
+		<button type="button" class="accordion" onclick="toggleAccordion(this);">
+			QUALIDADE DE DADOS DO COLETA
+			<h:panelGroup rendered="#{not empty cc.attrs.complementoTituloSecao and not empty cc.attrs.complementoTituloSecao['qualidadeDados']}">
+				#{cc.attrs.complementoTituloSecao['qualidadeDados']}
+			</h:panelGroup>
+		</button>
+		<div class="accordionPanel">
+			<div class="form-container">
+				<table class="listagem">
+					<thead class="header">
+						<tr>
+							<td><b>Quesitos de Avaliação</b></td>
+							<td style="text-align: center"><b>Peso</b></td>
+							<td style="text-align: center"><b>Avaliação</b></td>
+							<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+								<td><b>Reconsideração</b></td>
+							</h:panelGroup>
+						</tr>
+					</thead>
+					<c:forEach items="#{cc.attrs.preenchimento.preenchimentoQualidade}" var="preenchimentoQualidade">
+						<tr>
+							<td>
+								<h:outputText value="#{preenchimentoQualidade.quesitoFicha.nome}"/>
+							</td>
+							
+							<td style="text-align: center; width: 4%">
+								<h:outputText value="#{preenchimentoQualidade.quesito.peso}" rendered="#{preenchimentoQualidade.quesito.peso > 0}"/>
+								<h:outputText value=" - " rendered="#{preenchimentoQualidade.quesito.peso == 0}"/>
+							</td>
+							
+							<td style="text-align: center; width: 10%">
+								<h:outputText value="#{preenchimentoQualidade.conceitoComissao.nome}"/>
+							</td>
+							
+							<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+								<td style="text-align: center; width: 10%;">
+									<h:outputText value="#{preenchimentoQualidade.conceitoReconsideracao.nome}"/>
+								</td>
+							</h:panelGroup>
+						</tr>
+					</c:forEach>
+				</table>
+			</div>
+			
+			<br />
+				
+			<table class="listagem">
+				<thead class="header">
+					<tr>
+						<td></td>
+						<td style="text-align: center"><b>Avaliação</b></td>
+						<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+							<td style="text-align: center"><b>Reconsideração</b></td>
+						</h:panelGroup>
+					</tr>
+				</thead>
+				
+				<tr>
+					<td>
+						<b><h:outputText value="Conceito da Comissão"/></b>
+					</td>
+					
+					<td style="text-align: center; width: 10%">
+						<center><h:outputText value="#{cc.attrs.preenchimento.conceitoQualidade.nome}"/></center>
+					</td>
+					<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+						<td style="text-align: center; width: 10%">
+							<center><h:outputText value="#{cc.attrs.preenchimento.reconsideracao.conceitoQualidade.nome}"/></center>
+						</td>
+					</h:panelGroup>
+				</tr>
+			</table>
+			
+			<br />
+			
+			<div class="form-container">
+				<div class="form-grid-4">
+					<b><h:outputText value="Apreciação da Avaliação:"/></b>
+				</div>
+				<div class="form-grid-4 break-word" style="text-align: justify;">
+					<h:outputText value="#{cc.attrs.preenchimento.qualidadeDados}" escape="false"/>
+				</div>
+			</div>
+			
+			<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+				<div class="form-container">
+					<div class="form-grid-4">
+						<b><h:outputLabel value="Apreciação da Reconsideração:"/></b>
+					</div>
+					<div class="form-grid-4 break-word" style="text-align: justify;">
+						<h:outputText value="#{cc.attrs.preenchimento.reconsideracao.qualidadeDados}" escape="false"/>
+					</div>
+				</div>
+			</h:panelGroup>
+		</div>
+		
+		<button type="button" class="accordion" onclick="toggleAccordion(this);">
+			NOTA FINAL
+			<h:panelGroup rendered="#{not empty cc.attrs.complementoTituloSecao and not empty cc.attrs.complementoTituloSecao['notaFinal']}">
+				#{cc.attrs.complementoTituloSecao['notaFinal']}
+			</h:panelGroup>
+		</button>
+		<div class="accordionPanel">
+			<div class="form-container">
+				<table class="listagem">
+					<thead class="header">
+						<tr>
+							<td><b>Quesitos de Avaliação</b></td>
+							<td style="text-align: center"><b>Peso</b></td>
+							<td style="text-align: center"><b>Avaliação</b></td>
+							<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+								<td style="text-align: center"><b>Reconsideração</b></td>
+							</h:panelGroup>
+						</tr>
+					</thead>
+					<c:forEach items="#{cc.attrs.preenchimento.preenchimentoQuesitos}" var="preenchimentoQuesito">
+						<tr>
+							<td>
+								<h:outputText value="#{preenchimentoQuesito.quesito.quesito.nome}"/>
+							</td>
+							
+							<td style="text-align: center; width: 4%">
+								<h:outputText value="#{preenchimentoQuesito.quesito.peso}" rendered="#{preenchimentoQuesito.quesito.peso > 0}"/>
+								<h:outputText value=" - " rendered="#{preenchimentoQuesito.quesito.peso == 0}"/>
+							</td>
+							
+							<td style="text-align: center; width: 10%">
+								<h:outputText value="#{preenchimentoQuesito.conceitoComissao.nome}"/>
+							</td>
+							
+							<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+								<td style="text-align: center; width: 10%">
+									<h:outputText value="#{preenchimentoQuesito.conceitoReconsideracao.nome}"/>
+								</td>
+							</h:panelGroup>
+						</tr>
+					</c:forEach>
+				</table>
+			</div>
+			
+			<h:panelGroup rendered="#{!cc.attrs.ficha.avaliacaoPrograma}">
+				
+				<h:panelGroup layout="block" styleClass="form-container" id="notas" rendered="#{cc.attrs.ficha.possuiMestrado}">
+					<h4 class="titulo-demonstrativo">Mestrado</h4>
+					
+					<div class="form-container">
+						<table class="listagem">
+							<thead class="header">
+								<tr>
+									<td></td>
+									<td style="text-align: center"><b>Avaliação</b></td>
+									<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+										<td style="text-align: center"><b>Reconsideração</b></td>
+									</h:panelGroup>
+								</tr>
+							</thead>
+							<h:panelGroup rendered="#{!cc.attrs.ficha.avaliacaoMinterDinter}" >
+								<tr>
+									<td>
+										<b><h:outputText value="Nota"/></b>
+									</td>
+									<td style="text-align: center; width: 10%">
+										<center><h:outputText value="#{cc.attrs.preenchimento.nota}" /></center>
+									</td>
+									<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+										<td style="text-align: center; width: 10%">
+											<center>
+												<h:outputText value="#{cc.attrs.preenchimento.reconsideracao.notaMestrado}" 
+													rendered="#{cc.attrs.preenchimento.reconsideracao.notaMestrado != 0}" />
+												<h:outputText value="-" rendered="#{cc.attrs.preenchimento.reconsideracao.notaMestrado == 0}" />
+											</center>
+										</td>
+									</h:panelGroup>
+								</tr>
+							</h:panelGroup>
+							<tr>
+								<td>
+									<b><h:outputText value="Conceito"/></b>
+								</td>
+								
+								<td style="text-align: center; width: 10%">
+									<center><h:outputText rendered="#{cc.attrs.preenchimento.aprovada}" value="Aprovado" /></center>
+									<center><h:outputText rendered="#{!cc.attrs.preenchimento.aprovada}" value="Não Aprovado" /></center>
+								</td>
+								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+									<td style="text-align: center; width: 10%">
+										<center>
+											<h:outputText rendered="#{cc.attrs.preenchimento.reconsideracao.aprovadaMestrado}" value="Aprovado" />
+											<h:outputText rendered="#{!cc.attrs.preenchimento.reconsideracao.aprovadaMestrado}" value="Não Aprovado" />
+										</center>
+									</td>
+								</h:panelGroup>
+							</tr>
+						</table>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup layout="block" styleClass="form-container" id="notasDoutorado" rendered="#{cc.attrs.ficha.possuiDoutorado}">
+					<h4 class="titulo-demonstrativo">Doutorado</h4>
+					
+					<div class="form-container">
+						<table class="listagem">
+							<thead class="header">
+								<tr>
+									<td></td>
+									<td style="text-align: center"><b>Avaliação</b></td>
+									<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+										<td style="text-align: center"><b>Reconsideração</b></td>
+									</h:panelGroup>
+								</tr>
+							</thead>
+							<h:panelGroup rendered="#{!cc.attrs.ficha.avaliacaoMinterDinter}" >
+								<tr>
+									<td>
+										<b><h:outputText value="Nota"/></b>
+									</td>
+									<td style="text-align: center; width: 10%">
+										<center><h:outputText value="#{cc.attrs.preenchimento.notaDoutorado}" /></center>
+									</td>
+									<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+										<td style="text-align: center; width: 10%">
+											<center>
+												<h:outputText rendered="#{cc.attrs.preenchimento.reconsideracao.notaDoutorado != 0}" 
+													value="#{cc.attrs.preenchimento.reconsideracao.notaDoutorado}" />
+												<h:outputText value="-" rendered="#{cc.attrs.preenchimento.reconsideracao.notaDoutorado == 0}" />
+											</center>
+										</td>
+									</h:panelGroup>
+								</tr>
+							</h:panelGroup>
+							<tr>
+								<td>
+									<b><h:outputText value="Conceito"/></b>
+								</td>
+								
+								<td style="text-align: center; width: 10%">
+									<center><h:outputText rendered="#{cc.attrs.preenchimento.aprovadaDoutorado}" value="Aprovado" /></center>
+									<center><h:outputText rendered="#{!cc.attrs.preenchimento.aprovadaDoutorado}" value="Não Aprovado" /></center>
+								</td>
+								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+									<td style="text-align: center; width: 10%">
+										<center>
+											<h:outputText rendered="#{cc.attrs.preenchimento.reconsideracao.aprovadaDoutorado}" value="Aprovado" />
+											<h:outputText rendered="#{!cc.attrs.preenchimento.reconsideracao.aprovadaDoutorado}" value="Não Aprovado" />
+										</center>
+									</td>
+								</h:panelGroup>
+							</tr>
+						</table>
+					</div>
+				</h:panelGroup>
+				
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{cc.attrs.ficha.avaliacaoPrograma}">
+				<div class="form-container">
+					<table class="listagem">
+						<thead class="header">
+							<tr>
+								<td></td>
+								<td style="text-align: center"><b>Avaliação</b></td>
+								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+									<td style="text-align: center"><b>Reconsideração</b></td>
+								</h:panelGroup>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>
+									<b><h:outputText value="Nota"/></b>
+								</td>
+								<td style="text-align: center; width: 10%">
+									<center><h:outputText value="#{cc.attrs.preenchimento.nota}" /></center>
+								</td>
+								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+									<td style="text-align: center; width: 10%">
+										<center>
+											<h:outputText rendered="#{cc.attrs.preenchimento.reconsideracao.notaMestrado != 0}" 
+												value="#{cc.attrs.preenchimento.reconsideracao.notaMestrado}" />
+											<h:outputText value="-" rendered="#{cc.attrs.preenchimento.reconsideracao.notaMestrado == 0}" />
+										</center>
+									</td>
+								</h:panelGroup>
+							</tr>
+							<tr>
+								<td><b><h:outputText value="Descredenciar curso de doutorado?" /></b></td>
+								<td style="text-align: center; width: 10%">
+									<h:outputText value="SIM" rendered="#{cc.attrs.ficha.desmembramentoCurso}" />
+									<h:outputText value="NÃO" rendered="#{!cc.attrs.ficha.desmembramentoCurso}" />
+								</td>
+								
+								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+									<td style="text-align: center; width: 10%">
+										<h:outputText value="SIM" rendered="#{cc.attrs.ficha.desmembramentoCursoReconsideracao}" />
+										<h:outputText value="NÃO" rendered="#{!cc.attrs.ficha.desmembramentoCursoReconsideracao}" />
+									</td>
+								</h:panelGroup>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</h:panelGroup>
+			
+			<div class="form-container">
+				<div class="form-grid-4">
+					<b><h:outputText value="Justificativa da Avaliação:"/></b>
+				</div>
+				<div class="form-grid-4 break-word" style="text-align: justify;">
+					<h:outputText value="#{cc.attrs.preenchimento.conceitoNota}" escape="false"/>
+				</div>
+			</div>
+			
+			<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+				<div class="form-container">
+					<div class="form-grid-4">
+						<b><h:outputText value="Justificativa da Reconsideração:"/></b>
+					</div>
+					<div class="form-grid-4 break-word" style="text-align: justify;">
+						<h:outputText value="#{cc.attrs.preenchimento.reconsideracao.justificativa}" escape="false"/>
+					</div>
+				</div>
+			</h:panelGroup>
+		</div>
+		
+		<h:panelGroup rendered="#{not empty cc.attrs.preenchimento.preenchimentoQuesitosExcelencia}">
+			<button type="button" class="accordion" onclick="toggleAccordion(this);">
+				QUESITOS DE EXCELÊNCIA
+				<h:panelGroup rendered="#{not empty cc.attrs.complementoTituloSecao and not empty cc.attrs.complementoTituloSecao['quesitosExcelencia']}">
+					#{cc.attrs.complementoTituloSecao['quesitosExcelencia']}
+				</h:panelGroup>
+			</button>
+			<div class="accordionPanel">
+				
+				<c:forEach items="#{cc.attrs.preenchimento.preenchimentoQuesitosExcelencia}" var="preenchimentoQuesitoExcelencia">
+					<div class="titulo-demonstrativo">
+						<h:outputText value="#{preenchimentoQuesitoExcelencia.quesito.quesito.nome}"/>
+					</div>
+					
+					<table class="listagem">
+						<thead class="header">
+							<tr>
+								<td><b>Itens de Avaliação</b></td>
+								<td style="text-align: center"><b>Peso</b></td>
+								<td style="text-align: center"><b>Avaliação</b></td>
+								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+									<td style="text-align: center"><b>Reconsideração</b></td>
+								</h:panelGroup>
+							</tr>
+						</thead>
+						<c:forEach items="#{preenchimentoQuesitoExcelencia.preenchimentoItens}" var="item">
+							<tr>
+								<td>
+									<h:outputText value="#{item.itemQuesito.itemQuesito.nome}"/>
+								</td>
+								
+								<td style="text-align: center; width: 4%">
+									<h:outputText value="#{item.itemQuesito.peso}" rendered="#{item.itemQuesito.peso > 0}"/>
+									<h:outputText value=" - " rendered="#{item.itemQuesito.peso == 0}"/>
+								</td>
+								
+								<td style="text-align: center; width: 10%">
+									<h:outputText value="#{item.avaliacao.nome}"/>
+								</td>
+								
+								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+									<td style="text-align: center; width: 10%">
+										<h:outputText value="#{item.avaliacaoReconsideracao.nome}"/>
+									</td>
+								</h:panelGroup>
+							</tr>
+						</c:forEach>
+					</table>
+					
+					<br />
+					
+					<table class="listagem">
+						<thead class="header">
+							<tr>
+								<td></td>
+								<td style="text-align: center"><b>Avaliação</b></td>
+								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+									<td style="text-align: center"><b>Reconsideração</b></td>
+								</h:panelGroup>
+							</tr>
+						</thead>
+						
+						<tr>
+							<td>
+								<b><h:outputText value="Conceito da Comissão"/></b>
+							</td>
+							
+							<td style="text-align: center; width: 10%">
+								<center><h:outputText value="#{preenchimentoQuesitoExcelencia.conceitoComissao.nome}"/></center>
+							</td>
+							
+							<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+								<td style="text-align: center; width: 10%">
+									<center><h:outputText value="#{preenchimentoQuesitoExcelencia.conceitoReconsideracao.nome}"/></center>
+								</td>
+							</h:panelGroup>
+						</tr>
+					</table>
+					
+					<br />
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							<b><h:outputText value="Apreciação da Avaliação:"/></b>
+						</div>
+						<div class="form-grid-4 break-word" style="text-align: justify;">
+							<h:outputText value="#{preenchimentoQuesitoExcelencia.apreciacao}" escape="false"/>
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+						<div class="form-container">
+							<div class="form-grid-4">
+								<b><h:outputText value="Apreciação da Reconsideração:"/></b>
+							</div>
+							<div class="form-grid-4 break-word" style="text-align: justify;">
+								<h:outputText value="#{preenchimentoQuesitoExcelencia.apreciacaoReconsideracao}" escape="false"/>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+				</c:forEach>
+				
+			</div>
+		</h:panelGroup>
+	  
+	    <button type="button" class="accordion" onclick="toggleAccordion(this);">
+	    	COMPLEMENTOS
+	    	<h:panelGroup rendered="#{not empty cc.attrs.complementoTituloSecao and not empty cc.attrs.complementoTituloSecao['complementos']}">
+				#{cc.attrs.complementoTituloSecao['complementos']}
+			</h:panelGroup>
+	    </button>
+		<div class="accordionPanel">
+	      <c:forEach var="c" items="#{cc.attrs.preenchimento.conteudoMetadados}">
+	        <div class="form-container">
+	          <div class="form-grid-4">
+	            <b><h:outputText value="#{c.detalhe.nmDetalheMetadadoPrograma}"/></b>
+	          </div>
+	          <h:panelGroup rendered="#{c.detalhe.inHabilitaConteudo}">
+	            <h:panelGroup rendered="#{not empty c.detalhe.descricao}">
+	              <h:panelGroup rendered="#{not empty c.conteudo}">
+	                <div class="form-grid-4">
+	                  <h:outputText value="Sim" />
+	                </div>
+	                <div class="form-grid-4">
+	                  <b><h:outputText value="#{c.detalhe.descricao}"/></b>
+	                </div>
+	                <div class="form-grid-4 break-word" style="text-align: justify;">
+	                  <h:outputText value="#{c.conteudo}" escape="false"/>
+	                </div>
+	              </h:panelGroup>
+	              <h:panelGroup rendered="#{empty c.conteudo}">
+	                <div class="form-grid-4">
+	                  <h:outputText value="Não" />
+	                </div>
+	              </h:panelGroup>
+	          </h:panelGroup>
+	          <h:panelGroup rendered="#{empty c.detalhe.descricao}">
+	            <div class="form-grid-4">
+	              <h:outputText value="#{c.conteudo}"/>
+	            </div>
+	          </h:panelGroup>
+	        </h:panelGroup>
+	        <h:panelGroup rendered="#{!c.detalhe.inHabilitaConteudo}">
+	          <div class="form-grid-4 break-word" style="text-align: justify;">
+	            <h:outputText value="#{c.conteudo}" escape="false"/>
+	          </div>
+	        </h:panelGroup>
+	      </div>
+	    </c:forEach>
+	  </div>
+		
+		<button type="button" class="accordion" onclick="toggleAccordion(this);">
+			NOTA/PARECER CTC
+			<h:panelGroup rendered="#{not empty cc.attrs.complementoTituloSecao and not empty cc.attrs.complementoTituloSecao['parecerCtc']}">
+				#{cc.attrs.complementoTituloSecao['parecerCtc']}
+			</h:panelGroup>
+		</button>
+		<div class="accordionPanel">
+			<div class="titulo">Parecer Final</div>
+			<h:panelGroup rendered="#{cc.attrs.ficha.avaliacaoCursosNovos}">
+				<h:panelGroup layout="block" styleClass="form-container" rendered="#{cc.attrs.ficha.possuiMestrado}">
+					<h4 class="titulo-demonstrativo">Mestrado</h4>
+					
+					<div class="form-container">
+						<table class="listagem">
+							<thead class="header">
+								<tr>
+									<td></td>
+									<td style="text-align: center"><b>Avaliação</b></td>
+									<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+										<td style="text-align: center"><b>Reconsideração</b></td>
+									</h:panelGroup>
+								</tr>
+							</thead>
+							<h:panelGroup rendered="#{cc.attrs.habilitaNotaCTC}">
+	   							<tr>
+	   								<td>
+	   									<b><h:outputText value="Nota"/></b>
+	   								</td>
+	   								<td style="text-align: center; width: 10%">
+	   									<center><h:outputText value="#{cc.attrs.preenchimento.notaCtc}" /></center>
+	   								</td>
+	   								
+	   								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+	   									<td style="text-align: center; width: 10%">
+	   										<center>
+	   											<h:outputText value="#{cc.attrs.preenchimento.reconsideracao.notaMestradoCtc}" 
+	   												rendered="#{cc.attrs.preenchimento.reconsideracao.notaMestradoCtc != 0}" />
+	   											<h:outputText value="-" rendered="#{cc.attrs.preenchimento.reconsideracao.notaMestradoCtc == 0}" />
+	   										</center>
+	   									</td>
+	   								</h:panelGroup>
+	   							</tr>
+	                           </h:panelGroup>
+							<tr>
+								<td>
+									<b><h:outputText value="Conceito"/></b>
+								</td>
+								
+								<td style="text-align: center; width: 10%">
+									<center><h:outputText rendered="#{cc.attrs.preenchimento.aprovadaCtc}" value="Aprovado" /></center>
+									<center><h:outputText rendered="#{!cc.attrs.preenchimento.aprovadaCtc}" value="Não Aprovado" /></center>
+								</td>
+								
+								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+									<td style="text-align: center; width: 10%">
+										<center>
+											<h:outputText rendered="#{cc.attrs.preenchimento.reconsideracao.aprovadaMestradoCtc}" value="Aprovado" />
+											<h:outputText rendered="#{!cc.attrs.preenchimento.reconsideracao.aprovadaMestradoCtc}" value="Não Aprovado" />
+										</center>
+									</td>
+								</h:panelGroup>
+							</tr>
+						</table>
+					</div>
+					
+				</h:panelGroup>
+				
+				<h:panelGroup layout="block" styleClass="form-container" rendered="#{cc.attrs.ficha.possuiDoutorado}">
+					<h4 class="titulo-demonstrativo">Doutorado</h4>
+					
+					<div class="form-container">
+						<table class="listagem">
+							<thead class="header">
+								<tr>
+									<td></td>
+									<td style="text-align: center"><b>Avaliação</b></td>
+									<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+										<td style="text-align: center"><b>Reconsideração</b></td>
+									</h:panelGroup>
+								</tr>
+							</thead>
+							<h:panelGroup rendered="#{cc.attrs.habilitaNotaCTC}">
+	   							<tr>
+	   								<td>
+	   									<b><h:outputText value="Nota"/></b>
+	   								</td>
+	   								<td style="text-align: center; width: 10%">
+	   									<center><h:outputText value="#{cc.attrs.preenchimento.notaDoutoradoCtc}" /></center>
+	   								</td>
+	   								
+	   								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+	   									<td style="text-align: center; width: 10%">
+	   										<center>
+	   											<h:outputText value="#{cc.attrs.preenchimento.reconsideracao.notaDoutoradoCtc}" 
+	   												rendered="#{cc.attrs.preenchimento.reconsideracao.notaDoutoradoCtc != 0}" />
+	   											<h:outputText value="-" rendered="#{cc.attrs.preenchimento.reconsideracao.notaDoutoradoCtc == 0}" />
+	   										</center>
+	   									</td>
+	   								</h:panelGroup>
+	   							</tr>
+	                           </h:panelGroup>
+							<tr>
+								<td>
+									<b><h:outputText value="Conceito"/></b>
+								</td>
+								
+								<td style="text-align: center; width: 10%">
+									<center><h:outputText rendered="#{cc.attrs.preenchimento.aprovadaDoutoradoCtc}" value="Aprovado" /></center>
+									<center><h:outputText rendered="#{!cc.attrs.preenchimento.aprovadaDoutoradoCtc}" value="Não Aprovado" /></center>
+								</td>
+								
+								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+									<td style="text-align: center; width: 10%">
+										<center>
+											<h:outputText rendered="#{cc.attrs.preenchimento.reconsideracao.aprovadaDoutoradoCtc}" value="Aprovado" />
+											<h:outputText rendered="#{!cc.attrs.preenchimento.reconsideracao.aprovadaDoutoradoCtc}" value="Não Aprovado" />
+										</center>
+									</td>
+								</h:panelGroup>
+							</tr>
+						</table>
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{cc.attrs.ficha.avaliacaoPrograma}">
+			
+				<div class="form-container">
+					<table class="listagem">
+						<thead class="header">
+							<tr>
+								<td></td>
+								<td style="text-align: center"><b>Avaliação</b></td>
+								<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+									<td style="text-align: center"><b>Reconsideração</b></td>
+								</h:panelGroup>
+							</tr>
+						</thead>
+						<tr>
+							<td>
+								<b><h:outputText value="Nota"/></b>
+							</td>
+							<td style="text-align: center; width: 10%">
+								<center><h:outputText value="#{cc.attrs.preenchimento.notaCtc}" /></center>
+							</td>
+							
+							<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+								<td style="text-align: center; width: 10%">
+									<center>
+										<h:outputText value="#{cc.attrs.preenchimento.reconsideracao.notaMestradoCtc}" 
+											rendered="#{cc.attrs.preenchimento.reconsideracao.notaMestradoCtc != 0}"/>
+										<h:outputText value="-" rendered="#{cc.attrs.preenchimento.reconsideracao.notaMestradoCtc == 0}" />
+									</center>
+								</td>
+							</h:panelGroup>
+						</tr>
+						<tr>
+							<td><b><h:outputText value="Descredenciar curso de doutorado?" /></b></td>
+							<td style="text-align: center; width: 10%">
+								<h:outputText value="SIM" rendered="#{cc.attrs.ficha.desmembramentoCursoCtc}" />
+								<h:outputText value="NÃO" rendered="#{!cc.attrs.ficha.desmembramentoCursoCtc}" />
+							</td>
+							<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+								<td style="text-align: center; width: 10%">
+									<h:outputText value="SIM" rendered="#{cc.attrs.ficha.desmembramentoCursoReconsideracaoCtc}" />
+									<h:outputText value="NÃO" rendered="#{!cc.attrs.ficha.desmembramentoCursoReconsideracaoCtc}" />
+								</td>
+							</h:panelGroup>
+						</tr>
+					</table>
+				</div>
+			
+			</h:panelGroup>
+			
+			<div class="form-container">
+				<div class="form-grid-4">
+					<b><h:outputText value="Justificativa da Avaliação:"/></b>
+				</div>
+				<div class="form-grid-4 break-word" style="text-align: justify;">
+					<h:outputText value="#{cc.attrs.preenchimento.justificativaCtc}" escape="false"/>
+				</div>
+			</div>
+			
+			<h:panelGroup rendered="#{cc.attrs.ficha.emReconsideracao}">
+				<div class="form-container">
+					<div class="form-grid-4">
+						<b><h:outputText value="Justificativa da Reconsideração:"/></b>
+					</div>
+					<div class="form-grid-4 break-word" style="text-align: justify;">
+						<h:outputText value="#{cc.attrs.preenchimento.reconsideracao.justificativaCtc}" escape="false"/>
+					</div>
+				</div>
+			</h:panelGroup>
+		</div>
+	</composite:implementation>
+</html>

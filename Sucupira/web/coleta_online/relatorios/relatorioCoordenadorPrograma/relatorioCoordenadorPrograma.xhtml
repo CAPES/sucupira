@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		
+		<ui:param name="tipoRelatorio" value="landscape" />
+	
+		<ui:define name="conteudo_relatorio">
+			<h2>Relatório de Coordenadores de Programas</h2>			
+			<ui:repeat var="ies" value="#{relatorioCoordenadorProgramaMBean.iesCoordenadorPrograma.keySet().toArray()}" >			
+				<br/>
+				<table>
+					<tbody>
+						<tr>
+							<td colspan="5">
+								<div class="titulo cinza">
+									#{ies.nomeSigla}
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<ui:repeat var="programa" value="#{relatorioCoordenadorProgramaMBean.iesCoordenadorPrograma.get(ies).keySet().toArray()}" >					
+					<table>
+						<tbody>
+							<tr>
+								<td colspan="5">
+									<h1 style="text-transform: uppercase;">
+										<b><h:outputText value="#{programa.descricao}"/><br/></b>
+									</h1>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<b><h:outputText value="Situacao: "/></b>
+									<h:outputText value="#{programa.situacaoPrograma.tipoSituacao.denominacao}"/>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<b><h:outputText value="Modalidade: "/></b>
+									<h:outputText value="#{programa.modalidade.nome}"/>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<b><h:outputText value="Área de Avaliação: "/></b>
+									<h:outputText value="#{programa.areaConhecimento.areaAvaliacao.nome}"/>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<b><h:outputText value="Área Básica: "/></b>
+									<h:outputText value="#{programa.areaConhecimento.nome}" />
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<b>Conceito Mestrado Acadêmico:</b>
+									<h:outputText value="#{relatorioCoordenadorProgramaMBean.getConceitoMestradoAcademico(programa.id)}" />
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<b>Conceito Doutorado:</b>
+									<h:outputText value="#{relatorioCoordenadorProgramaMBean.getConceitoDoutorado(programa.id)}" />
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<b>Conceito Mestrado Profissional:</b>
+									<h:outputText value="#{relatorioCoordenadorProgramaMBean.getConceitoMestradoProfissional(programa.id)}" />
+								</td>
+							</tr>
+						</tbody>
+					</table>									
+					<table class="listagem">
+						<thead>
+							<tr>
+								<h:panelGroup rendered="#{!infoUsuario.acesso.coordenadorArea}">
+									<th>Identificador</th>
+								</h:panelGroup>
+								<th>Coordenador</th>
+								<th>Gênero</th>
+								<th>Bolsa de Produtividade e Pesquisa</th>
+								<th>E-Mail</th>
+								<th>Início</th>
+								<th>Fim</th>
+							</tr>
+						</thead>
+						<tbody>
+							
+							<ui:repeat var="d"  value="#{relatorioCoordenadorProgramaMBean.iesCoordenadorPrograma.get(ies).get(programa)}">
+							
+								<tr> 
+									<h:panelGroup rendered="#{!infoUsuario.acesso.coordenadorArea}">
+										<td>
+											<h:outputText  value="#{d.pessoaFisica.dsIdentificadorRegistrado}" />
+										</td>
+									</h:panelGroup>
+									
+									<td>
+										<h:outputText  value="#{d.pessoaFisica.nmPessoa}" />
+									</td>
+									<td>
+										<h:outputText  value="#{d.pessoaFisica.tpGenero}" />
+									</td>
+									<td>
+										<h:outputText  value="#{d.sicaBolsaPessoa.sicaBolsa.categoria}" />
+									</td>
+									<td>
+										<h:panelGroup rendered="#{empty relatorioCoordenadorProgramaMBean.getEmailCoordenador(d.pessoaFisica.id)}">
+											<i><h:outputText  value="Não Definido" /></i>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{not empty relatorioCoordenadorProgramaMBean.getEmailCoordenador(d.pessoaFisica.id)}">
+											<h:outputText value="#{relatorioCoordenadorProgramaMBean.getEmailCoordenador(d.pessoaFisica.id)}"/>
+										</h:panelGroup>
+									</td>
+									<td>
+										<h:outputText  value="#{d.inicioVigencia}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</td>
+									<td>
+										<h:panelGroup rendered="#{empty d.fimVigencia}">
+											<h:outputText  value="-" />
+										</h:panelGroup>
+										<h:panelGroup rendered="#{not empty d.fimVigencia}">
+											<h:outputText  value="#{d.fimVigencia}" >
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</h:panelGroup>
+									</td>
+								</tr>
+							</ui:repeat>
+						</tbody>
+					</table>
+					<br/>
+				</ui:repeat>
+				
+			</ui:repeat>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:c="http://java.sun.com/jsp/jstl/core">
+<composite:interface>
+  <composite:attribute name="historico" shortDescription="Coleção contendo o histórico da diligência" />
+  <composite:attribute name="visualizarUsuario" default="true" shortDescription="Indica se deve ser exibido o usuário executor da operação." />
+  <composite:attribute name="visualizacaoPublica" default="false" shortDescription="Indica se a visualização é pública." />
+</composite:interface>
+<composite:implementation>
+<c:if test="#{cc.attrs.visualizacaoPublica}">
+  <br />
+  <rich:collapsiblePanel header="Histórico da Diligência" switchType="client" expanded="false">
+    <h:form>
+      <h:panelGroup rendered="#{!cc.attrs.visualizacaoPublica}">
+        <div class="row">
+		    <div class="col-xs-12 table-responsive">
+		      <div class="resultados">
+	  	        <table class="table table-bordered">
+				  <thead>
+				    <tr>
+                    <h:panelGroup rendered="#{cc.attrs.visualizarUsuario}">
+                      <th>Usuário</th>
+                    </h:panelGroup>
+                    <th>Data</th>
+                    <th>Situação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <ui:repeat var="h" value="#{cc.attrs.historico}">
+                    <tr>
+                      <h:panelGroup rendered="#{cc.attrs.visualizarUsuario}">
+                        <h:panelGroup rendered="#{h.tipo.prazoRespostaExpirado}">
+                          <td><h:outputText value="SITUAÇÃO GERADA PELO SISTEMA"/></td>
+                        </h:panelGroup>
+                        <h:panelGroup rendered="#{!h.tipo.prazoRespostaExpirado}">
+                          <td><h:outputText value="#{h.pessoa.nmPessoa}" /></td>
+                        </h:panelGroup>
+                      </h:panelGroup>
+                      <td><h:outputText value="#{h.dataCadastro}">
+                        <f:convertDateTime pattern="dd/MM/yyyy HH:mm" />
+                      </h:outputText></td>
+                      <td><h:outputText value="#{h.tipo.nome}" /></td>
+                    </tr>
+                    <tr>
+                      <td colspan="3">
+                        <b><h:outputText value="Descrição:"/></b> <h:outputText value="#{h.descricao}" /></td>
+                    </tr>
+                  </ui:repeat>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </h:panelGroup>
+      <h:panelGroup rendered="#{cc.attrs.visualizacaoPublica}">
+        <div class="row">
+          <c:if test="#{empty cc.attrs.historico}">
+            <div class="col-md-12">
+              <i><h:outputText value="A diligência foi analisada tecnicamente, não sendo tramitada para a próxima etapa." /></i>
+            </div>
+          </c:if>
+          <c:if test="#{not empty cc.attrs.historico}">
+		      <div class="col-xs-12 table-responsive">
+		        <div class="resultados">
+	  	          <table class="table table-bordered">
+				    <thead>
+				      <tr>
+                      <th>Data</th>
+                      <th>Situação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <ui:repeat var="h" value="#{cc.attrs.historico}">
+                      <tr>
+                        <td><h:outputText value="#{h.dataCadastro}">
+                          <f:convertDateTime pattern="dd/MM/yyyy HH:mm" />
+                        </h:outputText></td>
+                        <td><h:outputText value="#{h.tipo.nome}" /></td>
+                      </tr>
+                      <tr>
+                        <td colspan="3"><b><h:outputText value="Descrição:"/></b>
+                        <h:outputText value="#{h.descricao}" /></td>
+                      </tr>
+                    </ui:repeat>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </c:if>
+        </div>
+      </h:panelGroup>
+    </h:form>
+  </rich:collapsiblePanel>
+</c:if>
+<c:if test="#{!cc.attrs.visualizacaoPublica}">
+    <div class="form-container">
+      <br />
+      <rich:collapsiblePanel header="Histórico da Diligência" switchType="client" expanded="false">
+        
+        <h:panelGroup rendered="#{!cc.attrs.visualizacaoPublica}">
+          <table class="listagem">
+            <thead>
+              <tr>
+                <h:panelGroup rendered="#{cc.attrs.visualizarUsuario}">
+                  <th>Usuário</th>
+                </h:panelGroup>
+                <th>Data</th>
+                <th>Situação</th>
+              </tr>
+            </thead>
+            <ui:repeat var="h" value="#{cc.attrs.historico}">
+              
+              <tr>
+                <h:panelGroup rendered="#{cc.attrs.visualizarUsuario}">
+                  
+                  <h:panelGroup rendered="#{h.tipo.prazoRespostaExpirado}">
+                    <td>
+                      <h:outputText value="SITUAÇÃO GERADA PELO SISTEMA"/>
+                    </td>
+                  </h:panelGroup>
+                  <h:panelGroup rendered="#{!h.tipo.prazoRespostaExpirado}">
+                    <td>
+                      <h:outputText value="#{h.pessoa.nmPessoa}"/>
+                    </td>
+                  </h:panelGroup>
+                </h:panelGroup>
+                <td>
+                  <h:outputText value="#{h.dataCadastro}">
+                    <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+                  </h:outputText>
+                </td>
+              
+                <td>
+                  <h:outputText value="#{h.tipo.nome}"/>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="3">
+                  <b><h:outputText value="Descrição:"/> </b>
+                  <h:outputText value="#{h.descricao}"/>
+                </td>
+              </tr>
+                
+            </ui:repeat>
+          </table>
+        </h:panelGroup>
+        
+        <h:panelGroup rendered="#{cc.attrs.visualizacaoPublica}">
+          
+          <c:if test="#{empty cc.attrs.historico}">
+
+            <div class="form-container">
+              <div class="form-grid-3">
+                <i><h:outputText
+                    value="A diligência foi analisada tecnicamente, não sendo tramitada para a próxima etapa." /></i>
+              </div>
+            </div>
+
+          </c:if>
+
+          <c:if test="#{not empty cc.attrs.historico}">
+
+            <table class="listagem">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Situação</th>
+                </tr>
+              </thead>
+              <ui:repeat var="h" value="#{cc.attrs.historico}">
+
+                <tr>
+                  <td><h:outputText value="#{h.dataCadastro}">
+                      <f:convertDateTime pattern="dd/MM/yyyy HH:mm" />
+                    </h:outputText></td>
+
+                  <td><h:outputText value="#{h.tipo.nome}" /></td>
+                </tr>
+                <tr>
+                  <td colspan="3">
+                    <b><h:outputText value="Descrição:" /> </b> 
+                      <h:outputText value="#{h.descricao}" />
+                  </td>
+                </tr>
+
+              </ui:repeat>
+            </table>
+          </c:if>
+        </h:panelGroup>
+      </rich:collapsiblePanel>
+    </div>
+</c:if>
+</composite:implementation>
+</html>

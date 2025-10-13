@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Visualizar Processamento de Integração</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados do Processamento de Integração
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Instituição de Ensino:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{envioArquivoIntegracaoMBean.obj.ies.nomeSigla}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Programa:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{envioArquivoIntegracaoMBean.obj.programa.descricao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Nome do Arquivo:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{envioArquivoIntegracaoMBean.obj.nomeArquivoEnviado} "/>
+								
+								<h:commandLink style="font-weight: bold;" title="Download" rendered="#{envioArquivoIntegracaoMBean.obj.existeArquivoEnviado}"
+									action="#{arquivoMBean.recuperaArquivo(envioArquivoIntegracaoMBean.obj.idArquivoEnviado)}">
+									<h:graphicImage value="/images/download_16.png"/>
+								</h:commandLink>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Situação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{envioArquivoIntegracaoMBean.obj.situacao.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Calendário:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{envioArquivoIntegracaoMBean.obj.calendario.denominacao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Ano Base:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{envioArquivoIntegracaoMBean.obj.anoBase}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Data do Envio:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{envioArquivoIntegracaoMBean.obj.dataEnvioArquivo}">
+									<f:convertDateTime pattern="dd/MM/yyyy - HH:mm"/>
+								</h:outputText>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Data de Homologação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{envioArquivoIntegracaoMBean.obj.dataProcessamentoArquivo}">
+									<f:convertDateTime pattern="dd/MM/yyyy - HH:mm"/>
+								</h:outputText>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Arquivo de Retorno:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{envioArquivoIntegracaoMBean.obj.nomeArquivoRetorno} "/>
+								
+								<h:commandLink style="font-weight: bold;" title="Download" rendered="#{envioArquivoIntegracaoMBean.obj.existeArquivoRetorno}"
+									action="#{arquivoMBean.recuperaArquivo(envioArquivoIntegracaoMBean.obj.idRelatorioImportacao)}">
+									<h:graphicImage value="/images/download_16.png"/>
+								</h:commandLink>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" style="width: 10%;" action="#{envioArquivoIntegracaoMBean.voltarListagem}" value="Voltar"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

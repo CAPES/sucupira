@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Liberação de Acesso aos Programas Avaliados</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form>
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="titulo">
+							Dados da Clientela
+						</div>
+																
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Período de Avaliação"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="periodoAvaliacao" value="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.periodoAvaliacao.nmPeriodoAvaliacao}"/>
+							</div>
+						</div>
+													
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Etapa de Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="etapaAvaliacao" value="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.etapaAvaliacao.nmEtapaAvaliacao}"/>
+							</div>	
+						</div>	
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Área de Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="areaAvaliacao" value="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.areaAvaliacao.nome}"/>
+							</div>	
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Modalidade:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="modalidade" value="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.modalidade.nome}" rendered="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.modalidade != null}"/>
+								<h:outputText id="modalidadeAmbos" value="AMBOS" rendered="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.modalidade == null}"/>
+							</div>	
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Tipo de Comissão:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="tipoComissao" value="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.modalidadeSAE.nmModalidade}"/>
+							</div>	
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Evento Associado:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="eventoAssociado" value="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.eventoSAE.nmEvento}"/>
+								<h:outputText value="Não há evento associado." style="font-style: italic;"  rendered="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.eventoSAE == null}"/>
+							</div>	
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Período"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.dataInicial}">
+									<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+								</h:outputText>
+								<h:outputText value=" a "/>
+								<h:outputText value="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.dataFinal}">
+									<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+								</h:outputText>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								
+								<div class="titulo-demonstrativo">
+									<h:outputText value="Programas Associados"/>
+								</div>
+								
+								<rich:collapsiblePanel header="Programas - #{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.entidades.size()}"
+									switchType="client" expanded="false">
+									
+									<center>
+										<rich:dataScroller for="programasAssociados" fastStep="3"/>
+									</center>
+									<rich:dataTable styleClass="listagem" id="programasAssociados" var="entidade" rows="50"
+										value="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.entidades}" >
+										<rich:column>
+											<f:facet name="header">
+												Programa
+											</f:facet>
+											<h:outputText value="#{entidade.programa.descricao}" />
+										</rich:column>
+										
+										<rich:column>
+											<f:facet name="header">
+												Instituição de Ensino
+											</f:facet>
+											<h:outputText value="#{entidade.programa.iesPrincipal.nomeSigla}" />
+										</rich:column>
+										
+										<rich:column>
+											<f:facet name="header">
+												Área de Avaliação
+											</f:facet>
+											<h:outputText value="#{entidade.programa.areaConhecimento.areaAvaliacao.nome}"/>
+										</rich:column>
+										
+										<rich:column>
+											<f:facet name="header">
+												Área Básica
+											</f:facet>
+											<h:outputText value="#{entidade.programa.areaConhecimento.nome}" />
+										</rich:column>
+										
+										<rich:column>
+											<f:facet name="header">
+												Modalidade
+											</f:facet>
+											<h:outputText value="#{entidade.programa.modalidade.nome}" />
+										</rich:column>
+										
+										<rich:column>
+											<f:facet name="header">
+												Situação
+											</f:facet>
+											<h:outputText value="#{entidade.programa.situacaoPrograma.tipoSituacao.denominacao}" />
+										</rich:column>
+										
+										<rich:column>
+											<f:facet name="header">
+											</f:facet>
+											<h:link outcome="/gestaoppg/programas/views/viewPrograma?popup=true&amp;id_programa=#{entidade.programa.id}" rel="_blank"
+												onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+											</h:link>
+										</rich:column>
+									</rich:dataTable>
+									<center>
+										<rich:dataScroller for="programasAssociados" fastStep="3"/>
+									</center>
+									
+								</rich:collapsiblePanel>
+								
+								<br />
+								
+								<div class="titulo-demonstrativo">
+									<h:outputText value="Consultores Associados"/>
+						        </div>
+						        
+						        <rich:collapsiblePanel header="Comissão - #{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.consultores.size()}"
+									switchType="client" expanded="false">
+							       
+							        <table class="listagem">
+										<thead>
+											<tr>
+												<th>Documento</th>
+												<th>Nome do Consultor</th>
+												<th>Instituição de Ensino</th>
+											</tr>
+										</thead>
+										
+										<c:forEach items="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.clientela.consultores}" var="p">
+											
+											<tr>
+												<td>
+													<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+													-
+													<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.numeroIdentificadorRegistrado}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{p.subPapel.pessoa.nmPessoa} "/> 
+													<b><h:outputText value=" (Coordenador de Área)" rendered="#{liberacaoAcessoAvaliacaoProgramaMBean.isCoordenadorArea(p.subPapel.pessoa.id)}"/></b>
+													<b><h:outputText value=" (Coordenador Adjunto de Programas Acadêmicos)" rendered="#{liberacaoAcessoAvaliacaoProgramaMBean.isCoordenadorAreaAdjunto(p.subPapel.pessoa.id)}"/></b>
+													<b><h:outputText value=" (Coordenador Adjunto de Programas Profissionais)" rendered="#{liberacaoAcessoAvaliacaoProgramaMBean.isCoordenadorAreaAdjuntoProfissional(p.subPapel.pessoa.id)}"/></b>
+												</td>
+												
+												<td>
+													<h:outputText value="#{p.superPapel.pessoa.nmPessoa}"/>
+												</td>
+											</tr>
+		
+										</c:forEach>
+									</table>
+								</rich:collapsiblePanel>
+							</div>
+						</div>
+						
+						<br />
+						
+						<div class="form-container">
+							<div class="titulo">
+								<h:outputText value="Período de Acesso"/>
+					        </div>
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Início"/>
+								<rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" inputStyle="width: 50%;"
+						        	value="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.inicio}" enableManualInput="true" title="Período Inicial do Acesso"
+						        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Fim"/>
+									<rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" inputStyle="width: 50%;"
+							        	value="#{liberacaoAcessoAvaliacaoProgramaMBean.obj.fim}" enableManualInput="true" title="Período Final do Acesso"
+							        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						
+						<br />
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								
+								<h:commandButton styleClass="btn only-one-click" id="proximo" style="width: 17% !important;" 
+									value="Cancelar"  action="#{liberacaoAcessoAvaliacaoProgramaMBean.cancelar}" />
+									
+								<h:commandButton styleClass="btn only-one-click" id="proximoSalvar" style="width: 17% !important;" 
+									value="Liberar Acesso" action="#{liberacaoAcessoAvaliacaoProgramaMBean.cadastrarAcesso}" />
+									
+							</div>
+						</div>
+					</div>
+					
+					
+				</div>
+			</h:form>		
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<br/>
+						
+		<table class="listagem">
+			<caption>Disciplinas</caption>
+			<thead>
+				<tr>
+					<td><b><h:outputLabel value="Nome"/></b></td>
+					<td><b><h:outputLabel value="Créditos"/></b></td>
+					<td><b><h:outputLabel value="Local de Oferta"/></b></td>
+					<td><b><h:outputLabel value="Obrigatória"/></b></td>
+					<td></td>
+				</tr>
+			</thead>
+			<ui:repeat var="disciplina" value="#{visualizacaoProjetoMinterDinterMBean.obj.disciplinas}">
+				<tr>
+					<td><h:outputText value="#{disciplina.nome}" /></td>
+					<td><h:outputText value="#{disciplina.creditos}" /></td>
+					
+					<td>
+						<h:outputText value="IES Promotora" rendered="#{disciplina.localPromotora}"/>
+						<h:outputText value="IES Receptora" rendered="#{!disciplina.localPromotora}"/>					
+					</td>
+					
+					<td>
+						<h:outputText value="Sim" rendered="#{disciplina.obrigatoria}"/>
+						<h:outputText value="Não" rendered="#{!disciplina.obrigatoria}"/>
+					</td>
+					
+					<td style="width: 1%;">
+						<a4j:commandLink render="disciplina" oncomplete="openModalDisciplina();" action="#{disciplinasProjetoMinterDinterMBean.visualizar(disciplina)}">
+							<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+						</a4j:commandLink>
+					</td>
+				</tr>
+			</ui:repeat>
+			
+			
+		</table>
+
+		<h:form id="formModalDisciplina">
+			<div id="modalDisciplina" title="Disciplina">
+				<h:panelGroup id="disciplina">
+					
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="nome" value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputLabel for="nome" value="#{disciplinasProjetoMinterDinterMBean.objView.nome}"/>
+						</div>
+					</div>
+					
+					
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="obrigatoria" value="Obrigatória:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputText value="Sim" rendered="#{disciplinasProjetoMinterDinterMBean.objView.obrigatoria}"/>
+							<h:outputText value="Não" rendered="#{!disciplinasProjetoMinterDinterMBean.objView.obrigatoria}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="localOferta" value="Local de Oferta:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputText value="IES Promotora" rendered="#{disciplinasProjetoMinterDinterMBean.objView.localPromotora}"/>
+							<h:outputText value="IES Receptora" rendered="#{!disciplinasProjetoMinterDinterMBean.objView.localPromotora}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b><h:outputText value="Créditos:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="creditos" value="#{disciplinasProjetoMinterDinterMBean.objView.creditos}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b><h:outputText value="Ementa:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="ementa" value="#{disciplinasProjetoMinterDinterMBean.objView.ementa}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b><h:outputText value="Bibliografia:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="bibliografia" value="#{disciplinasProjetoMinterDinterMBean.objView.bibliografia}"/>
+						</div>
+					</div>
+					
+					<br/>
+					
+					<div class="titulo-demonstrativo" >
+						Áreas de Concentração
+					</div>
+					<h:panelGroup rendered="#{not empty disciplinasProjetoMinterDinterMBean.objView.disciplinaAreas}">
+						<table class="listagem">
+						
+							<ui:repeat var="discArea" value="#{disciplinasProjetoMinterDinterMBean.objView.disciplinaAreas}">
+								<tr>
+									<td><h:outputText value="#{discArea.areaConcentracao.nome}" /></td>								
+								</tr>
+							</ui:repeat>
+						</table>
+						
+						<br/>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{empty disciplinasProjetoMinterDinterMBean.objView.disciplinaAreas}">
+						<i><h:outputText value="A disciplina não possui associação com áreas de concentração."/></i>
+					</h:panelGroup>
+				
+					<div class="titulo-demonstrativo" >
+						Cursos
+					</div>	
+					<h:panelGroup rendered="#{not empty disciplinasProjetoMinterDinterMBean.objView.disciplinaCurso}">
+						<table class="listagem">
+						
+							<ui:repeat var="discCurso" value="#{disciplinasProjetoMinterDinterMBean.objView.disciplinaCurso}">
+								<tr>
+									<td><h:outputText value="#{discCurso.descricaoCurso}" /></td>								
+								</tr>
+							</ui:repeat>
+						</table>
+						
+						<br/>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{empty disciplinasProjetoMinterDinterMBean.objView.disciplinaCurso}">
+						<i><h:outputText value="A disciplina não possui associação com curso."/></i>
+					</h:panelGroup>
+					
+				</h:panelGroup>
+			</div>
+		</h:form>	
+		
+		
+		<script type="text/javascript">
+			jQuery(getId("modalDisciplina")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalDisciplina(){
+				jQuery(getId("modalDisciplina")).dialog("open");
+			};
+		</script>
+		
+	</ui:composition>
+	
+</html>

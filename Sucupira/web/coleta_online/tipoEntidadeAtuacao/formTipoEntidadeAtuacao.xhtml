@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Tipo de Entidade de Atuação</li>
+				<li>Cadastrar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form>	
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{tipoEntidadeAtuacaoMBean.listar()}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Tipo de Entidade de Atuação
+						</h:commandLink>
+					</div>
+				</div>				
+				<div id="conteudo">
+						<div class="grid_16 painel azul">
+						
+							<div class="conteudo-painel">							
+								<div class="titulo">
+									Dados do Tipo de Entidade de Atuação
+								</div>						
+								
+								<div class="form-container" >
+									<div class="form-grid-2 obrigatorio">	
+										<h:outputLabel for="nmTipoEntidadeAtuacao" value="Tipo de Entidade de Atuação" />
+										<h:inputText  label="Tipo de Entidade de Atuacao" maxlength="200"	value="#{tipoEntidadeAtuacaoMBean.obj.nmTipoEntidade}" id="nmEntidadeAtuacao" />
+										
+									</div>
+								</div>
+								
+								<div class="form-container">									
+									<div class="form-grid-4 obrigatorio" align="center">							
+										<h:commandButton styleClass="btn" id="btnAddEntAtuacao" action="#{tipoEntidadeAtuacaoMBean.cadastrar}"
+											value="Cadastrar" style="width: 15%;" rendered="#{!tipoEntidadeAtuacaoMBean.alterar}"/>	
+											
+										<h:commandButton styleClass="btn" id="alterar" style="width: 15%;"
+											value="Alterar" action="#{tipoEntidadeAtuacaoMBean.alterar}"
+											rendered="#{tipoEntidadeAtuacaoMBean.alterar}"/>
+										
+										<h:commandButton styleClass="btn" id="btnCancelar" style="width: 15%;" value="Cancelar"
+										action="#{tipoEntidadeAtuacaoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+										
+									</div>
+								</div>
+								<br/>		
+							</div>
+						</div>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

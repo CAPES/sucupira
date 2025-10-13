@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/public/base_publica_minter_dinter.xhtml">
+		<ui:define name="pagina_atual">
+			<li>Áreas de Concentração e Linhas de Pesquisa</li>
+		</ui:define>
+	
+		<ui:define name="conteudo_projeto">
+			<h3>
+				Áreas de Concentração
+				<span class="glyphicon glyphicon-question-sign" title="Informações recuperadas da última coleta de dados do programa na Plataforma Sucupira."/>
+			</h3>
+			
+			<h:panelGroup rendered="#{not empty areasConcentracaoProjetoMinterDinterMBean.areasConcentracaoMinterDinter}">
+			
+				<h:panelGroup id="linhasDaArea">
+					<div class="row">
+						<div class="col-md-12 table-responsive">
+							<table class="table table-bordered">											
+								<tbody>
+									<ui:repeat var="areaConcentracao" value="#{ areasConcentracaoProjetoMinterDinterMBean.areasConcentracaoMinterDinter}">
+										<tr>
+											<td style="text-align: center; width: 1%;">
+												<h:selectBooleanCheckbox value="#{areaConcentracao.selecionada}" 
+													disabled="#{areasConcentracaoProjetoMinterDinterMBean.idsPossuiVinculo.contains(areaConcentracao.id)}">
+													<f:ajax event="change" render=":form:linhasDaArea" />
+												</h:selectBooleanCheckbox>  
+											</td>							
+											<td>
+												<h:outputText value="#{areaConcentracao.nome}" />
+											</td>
+											<td width="2%" >
+												<div ui-popup="ui-popup" target="#modalArea">
+												  <h:commandLink >
+													<span class="icone glyphicon glyphicon-search" title="Visualizar"/>
+													<a4j:ajax render="areas" listener="#{areasConcentracaoProjetoMinterDinterMBean.visualizar(areaConcentracao)}"/>
+												  </h:commandLink>
+												</div>
+											</td>
+											<td width="2%" >
+												<h:commandLink action="#{areasConcentracaoProjetoMinterDinterMBean.preAlterarArea(areaConcentracao)}" >
+													<span class="glyphicon glyphicon-pencil" title="Alterar"/>
+												</h:commandLink>
+											</td>
+										</tr>
+										
+										<tr>
+											<td colspan="4">
+												<table class="table table-condensed">											
+													<tbody>
+														<tr>
+															<td colspan="4" style="color: #1695D4; text-align: center">LINHAS DE PESQUISA</td>
+														</tr>
+														<ui:repeat var="linha" value="#{areasConcentracaoProjetoMinterDinterMBean.areasLinhasPesquisa.get(areaConcentracao.idAreaConcentracao)}">
+															<tr>
+																<td>
+																	<h:selectBooleanCheckbox value="#{linha.selecionada}" rendered="#{areaConcentracao.selecionada}"/>
+																</td>
+																<td>
+																	<h:outputText value="#{linha.nome}" />
+																</td>
+																<td width="2%" >
+																	<div ui-popup="ui-popup" target="#modalLinha">
+																	  <h:commandLink >
+																		<span class="icone glyphicon glyphicon-search" title="Visualizar"/>
+																		<a4j:ajax render="linhas" listener="#{areasConcentracaoProjetoMinterDinterMBean.visualizarLinha(linha)}"/>
+																	  </h:commandLink>
+																	</div>
+																</td>
+																<td width="2%" >
+																	<h:commandLink action="#{areasConcentracaoProjetoMinterDinterMBean.preAlterarLinha(linha)}" >
+																		<span class="glyphicon glyphicon-pencil" title="Alterar"/>
+																	</h:commandLink>
+																</td>
+															</tr>
+														</ui:repeat>
+													</tbody>
+												</table>
+											</td>
+										</tr>
+										
+									</ui:repeat>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{empty areasConcentracaoProjetoMinterDinterMBean.areasConcentracaoMinterDinter}">
+				<i>Não foram encontradas áreas de concentração e linhas de pesquisa coletadas para o programa.</i>
+			</h:panelGroup>
+			
+			<div class="row">
+				<div class="col-md-12 text-center">
+					<div class="btn-group">
+						<h:commandButton styleClass="btn btn-primary" value="&lt;&lt; Voltar" action="#{areasConcentracaoProjetoMinterDinterMBean.voltar}"/>
+						
+						<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{projetoMinterDinterPublicoMBean.voltarListagem}"
+							onclick="if(!cancelarOperacao()) return false"/>
+							
+						<h:commandButton styleClass="btn btn-primary" value="Salvar e Avançar >>" action="#{areasConcentracaoProjetoMinterDinterMBean.proximo}"/>
+					</div>
+				</div>
+			</div>
+		</ui:define>
+		
+		<ui:define name="conteudo-modal">
+			<div class="group-bg-overlay"></div>
+		    
+		    <div class="group-views">
+		    	
+		    	<div id="modalArea" class="content-info">
+			
+		    	  <div class="content-box">
+			        <div class="box-header">
+			          <h3>Área de Concentração</h3>
+			        </div>
+			        <div class="box-body">
+				    	<h:panelGroup id="areas">
+							<div class="row">
+								<div class="col-md-2">
+									<h:outputLabel value="Nome:"/>
+								</div>
+								<div class="col-md-8">
+									<h:outputText value="#{areasConcentracaoProjetoMinterDinterMBean.areaConcentracaoView.nome}"/>
+								</div>
+							</div>
+							
+							<div class="row">
+								<div class="col-md-2">							
+									<h:outputLabel value="Data de Início:"/>
+								</div>
+								<div class="col-md-2">
+									<h:outputText value="#{areasConcentracaoProjetoMinterDinterMBean.areaConcentracaoView.dataInicio}"
+										rendered="#{not empty areasConcentracaoProjetoMinterDinterMBean.areaConcentracaoView.dataInicio}"> 
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+									<h:outputText value=" - " rendered="#{empty areasConcentracaoProjetoMinterDinterMBean.areaConcentracaoView.dataInicio}"/>
+								</div>
+								
+								<div class="col-md-2">
+									<h:outputLabel value="Data de Fim:"/>
+								</div>
+								<div class="col-md-2">
+									<h:outputText value="#{areasConcentracaoProjetoMinterDinterMBean.areaConcentracaoView.dataFim}" rendered="#{not empty areasConcentracaoProjetoMinterDinterMBean.areaConcentracaoView.dataFim}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+									<h:outputText value=" - " rendered="#{empty areasConcentracaoProjetoMinterDinterMBean.areaConcentracaoView.dataFim}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+					</div>
+				  </div>
+				</div>
+		    	
+		    	<div id="modalLinha" class="content-info">
+			
+		    	  <div class="content-box">
+			        <div class="box-header">
+			          <h3>Linha de Pesquisa</h3>
+			        </div>
+			        <div class="box-body">
+			        	<h:panelGroup id="linhas">
+							<div class="row">
+								<div class="col-md-2">
+									<h:outputLabel value="Linha de Pesquisa:"/>
+								</div>
+								<div class="col-md-8">
+									<h:outputText value="#{areasConcentracaoProjetoMinterDinterMBean.linhaView.nome}"/>
+								</div>
+							</div>
+							
+							
+							<div class="row">
+								<div class="col-md-2">							
+									<h:outputLabel value="Data de Início:"/>
+								</div>
+								<div class="col-md-2">
+									<h:outputText value="#{areasConcentracaoProjetoMinterDinterMBean.linhaView.dataInicio}" 
+										rendered="#{not empty areasConcentracaoProjetoMinterDinterMBean.linhaView.dataInicio}"> 
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+									<h:outputText value=" - " rendered="#{empty areasConcentracaoProjetoMinterDinterMBean.linhaView.dataInicio}"/>
+								</div>
+								
+								<div class="col-md-2">
+									<h:outputLabel value="Data de Fim:"/>
+								</div>
+								<div class="col-md-2">
+									<h:outputText value="#{areasConcentracaoProjetoMinterDinterMBean.linhaView.dataFim}" 
+										rendered="#{not empty areasConcentracaoProjetoMinterDinterMBean.linhaView.dataFim}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+									<h:outputText value=" - " rendered="#{empty areasConcentracaoProjetoMinterDinterMBean.linhaView.dataFim}"/>
+								</div>
+							</div>
+							
+							<div class="row">
+								<div class="col-md-2">
+									<h:outputLabel value="Descrição:"/>
+								</div>
+								<div class="col-md-8">
+									<h:outputText value="#{areasConcentracaoProjetoMinterDinterMBean.linhaView.descricao}"/>
+								</div>
+							</div>
+							
+							<div class="row">
+								<div class="col-md-2">
+									<h:outputLabel value="Área de Concentração:"/>
+								</div>
+								<div class="col-md-8">
+									<h:outputText value="#{areasConcentracaoProjetoMinterDinterMBean.linhaView.areaConcentracao.nome}"  
+										rendered="#{not empty areasConcentracaoProjetoMinterDinterMBean.linhaView.areaConcentracao.nome}"/>
+									<h:outputText value="Não Associado"  rendered="#{ empty areasConcentracaoProjetoMinterDinterMBean.linhaView.areaConcentracao.nome}" 
+										style="font-style: italic; "/>
+								</div>
+							</div>
+						</h:panelGroup>	
+			        </div>
+			      </div>
+			      
+			    </div>
+		    	
+			    <div class="close"><a href="#">X</a></div>
+		    
+		    </div>
+		    
+		    
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">	
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Solicitação do Cadastro de Financiadores</li>
+		</sucupira:linkModulo>
+	</ui:define>
+	
+	<ui:define name="conteudo">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Dados da Solicitação
+					</div>
+					
+					<!-- Area de visualização -->
+					<c:if test="#{solicitarFinanciadorMBean.alterar}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Número/Ano:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{solicitarFinanciadorMBean.obj.solicitacao.numeroAno}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Financiador Estrangeiro?"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="Sim" rendered="#{solicitarFinanciadorMBean.financiadorEstrangeiro}"/>
+								<h:outputText value="Não" rendered="#{!solicitarFinanciadorMBean.financiadorEstrangeiro}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Tipo de Solicitação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{solicitarFinanciadorMBean.obj.solicitacao.tipo.descricao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Data da Solicitação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{solicitarFinanciadorMBean.obj.solicitacao.dataSolicitacao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Situação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{solicitarFinanciadorMBean.obj.solicitacao.status.descricao}"/>
+							</div>
+						</div>
+						
+						<br/>
+					
+						<div class="titulo-demonstrativo">
+							Dados Básicos do Financiador
+						</div>
+						
+					</c:if>
+					
+					<!-- Area de cadastro -->
+					<c:if test="#{!solicitarFinanciadorMBean.alterar}">
+					<a4j:region>
+						<div class="form-grid-4">
+							<h:messages id="mensagem" for="form:cpf" errorClass="mensagem erro"/>
+						</div>
+						<div class="form-grid-4">
+							<h:messages id="mensagemm" for="form:cnpj" errorClass="mensagem erro"/>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;text-align:right;">
+								<h:outputLabel for="financiadorEstrangeiro" value="Financiador Estrangeiro?"/>
+							</div>
+							<div class="form-grid-1" style="width: 15%;">
+								<h:selectBooleanCheckbox id="financiadorEstrangeiro" 
+									value="#{solicitarFinanciadorMBean.financiadorEstrangeiro}">
+									<a4j:ajax event="click" render="@form" listener="#{solicitarFinanciadorMBean.limparTipoPessoa}" oncomplete="jQuery('input[type=&quot;text&quot;]').setMask();"/>
+								</h:selectBooleanCheckbox>
+							</div>
+						</div>
+						
+						<div class="form-container">
+						
+							<div class="form-grid-2 obrigatorio">
+							
+								<h:outputLabel for="tipoDocumento" value="Tipo de Documento"/>
+								
+								<h:selectOneMenu id="tipoDocumento" value="#{solicitarFinanciadorMBean.tipoDocumento.id}" >
+									<c:if test="#{solicitarFinanciadorMBean.financiadorEstrangeiro}" >
+										<f:selectItems value="#{solicitarFinanciadorMBean.comboFinanciadorEstrangeiro}"/>
+									</c:if>
+									
+									<c:if test="#{!solicitarFinanciadorMBean.financiadorEstrangeiro}" >
+										<f:selectItems value="#{solicitarFinanciadorMBean.comboFinanciadorNacional}"/>
+									</c:if>
+									
+									<a4j:ajax status="status_identificador" event="change" render="form"
+										listener="#{solicitarFinanciadorMBean.atualizarTipoPessoa}"
+										oncomplete="jQuery('input[type=&quot;text&quot;]').setMask();"/>
+									
+								</h:selectOneMenu>
+								
+							</div>
+							
+							<div class="form-grid-2" >
+								<br/>
+								<a4j:status name="status_identificador">
+									<f:facet name="start">
+										<h:graphicImage url="/images/ajax-loader.gif" />
+									</f:facet>
+								</a4j:status>
+							</div>
+							
+						</div>
+					</a4j:region>
+					</c:if>
+					<h:panelGroup id="importsPagina">
+						<h:panelGroup id="panelFisica">
+							<c:if id="ifJuridica" test="#{solicitarFinanciadorMBean.tipoPessoaJuridica}">
+								<ui:include src="camposPessoaJuridica.xhtml"/>
+							</c:if>
+							<c:if id="ifFisica" test="#{!solicitarFinanciadorMBean.tipoPessoaJuridica}">
+								<ui:include src="camposPessoaFisica.xhtml" />								
+							</c:if>
+						</h:panelGroup>
+					</h:panelGroup>
+					<div class="form-container">
+						<c:if test="#{solicitarFinanciadorMBean.permiteEnviar}">
+							<div class="form-grid-4 obrigatorio">
+								<h:outputLabel for="justificativa" value="Justificativa"/>
+								<h:inputTextarea id="justificativa" rows="5" maxlength="4000"  
+									value="#{solicitarFinanciadorMBean.obj.descricao}"
+									onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+									onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+									onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdJustificativa">${empty solicitarFinanciadorMBean.obj.descricao.length() ? '0' : solicitarFinanciadorMBean.obj.descricao.length()}</span>/4000
+							</div>
+						</c:if>
+						
+						<c:if test="#{!solicitarFinanciadorMBean.permiteEnviar}">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Justificativa:"/></b>
+							</div>
+							<div class="form-grid-3" style="text-align:justify">
+								<h:outputText value="#{solicitarFinanciadorMBean.obj.descricao}"/>
+							</div>
+						</c:if>
+					</div>
+					
+					<c:if test="#{solicitarFinanciadorMBean.alterar}">
+						<br/>
+													
+						<rich:collapsiblePanel header="Histórico" switchType="client" expanded="false">
+							<div class="form-container">
+								<div class="form-grid-4">
+									<table class="listagem">
+										<thead>
+											<tr>
+												<th>Usuário</th>
+												<th>Data</th>
+												<th>Situação</th>
+											</tr>
+										</thead>
+										<c:forEach items="#{solicitarFinanciadorMBean.obj.solicitacao.historicoSolicitacao}" var="h">
+											<tr>
+												<td>
+													<h:outputText value="#{h.nomePessoa} ( #{h.nomeFuncao} )"/>
+												</td>
+												<td>
+													<h:outputText value="#{h.dataCadastro}">
+														<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>   
+													</h:outputText>
+												</td>
+												<td>
+													<h:outputText value="#{h.descricaoStatus}"/>
+												</td>
+											</tr>
+											<tr>
+												<td colspan="3">
+													<b><h:outputText value="Justificativa/Parecer:"/> </b>
+													<h:outputText value="#{h.observacao}"/>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+								</div>
+							</div>
+							<br/>
+						</rich:collapsiblePanel>
+						
+					</c:if>
+					
+					<sucupira:confirmacaoCPFSenha rendered="#{solicitarFinanciadorMBean.permiteEnviar}"/>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="enviar" style="width: 15%;"
+								value="Enviar" action="#{solicitarFinanciadorMBean.cadastrar}"
+								rendered="#{!solicitarFinanciadorMBean.alterar and
+									solicitarFinanciadorMBean.permiteEnviar}"/>
+								
+							<h:commandButton styleClass="btn" id="reenviar" style="width: 15%;"
+								value="Enviar" action="#{solicitarFinanciadorMBean.reEnviar}"
+								rendered="#{solicitarFinanciadorMBean.alterar and
+									solicitarFinanciadorMBean.permiteEnviar}"/>
+							
+							<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+								rendered="#{solicitarFinanciadorMBean.permiteEnviar}"
+								action="#{solicitarFinanciadorMBean.cancelar}" 
+								onclick="if(!cancelarOperacao()) return false"/>
+                
+                            <h:commandButton styleClass="btn" id="voltar" style="width: 15%;" value="Voltar"
+                              rendered="#{not solicitarFinanciadorMBean.permiteEnviar}"
+                              action="#{solicitarFinanciadorMBean.cancelar}" />
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

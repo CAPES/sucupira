@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+<ui:composition template="/layout/public/base_proposta.xhtml">
+	<ui:define name="pagina_atual">
+		<li>Finalizar Proposta</li>
+	</ui:define>
+	
+	<ui:define name="conteudo_proposta">
+		<h3>Verificação dos Dados para Confirmação da Proposta</h3>
+		
+		<c:if test="#{!finalizacaoPropostaMBean.existePendencias}">
+			<div class="alert alert-success text-center">
+				<h:outputText value="Não existem pendências."/>
+			</div>
+		</c:if>
+		
+		<c:forEach var="p" items="#{finalizacaoPropostaMBean.pendencias}">
+			<c:if test="#{p.existePendencia}">
+				<h4><h:outputText value="#{p.denominacao}"/></h4>
+				
+				<c:forEach var="mensagem" items="#{p.mensagens}">
+					<p>
+						<h:outputText value="#{mensagem}" escape="false"/>
+					</p>
+				</c:forEach>
+				<br/>
+			</c:if>
+		</c:forEach>
+		
+		<div class="row">
+			<div class="col-md-12 controles text-center">
+            	<div class="btn-group">
+					<h:commandButton styleClass="btn btn-primary" value="&lt;&lt; Voltar" action="#{finalizacaoPropostaMBean.voltar}"/>
+					
+					<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{solicitacaoPropostaProgramaMBean.minhasPropostas}"
+						onclick="if(!cancelarOperacao()) return false"/>
+						
+					<h:commandButton styleClass="btn btn-primary" value="Enviar" action="#{finalizacaoPropostaMBean.enviar}"/>
+				</div>
+			</div>
+		</div>
+	</ui:define>
+</ui:composition>
+
+</html>

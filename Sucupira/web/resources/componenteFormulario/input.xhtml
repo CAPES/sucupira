@@ -1,0 +1,34 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+	<composite:interface>
+		<composite:attribute name="idCheck" default="idCheck" shortDescription="Identificador do checkbox que marca se o filtro será utilizado na consulta"/>
+		<composite:attribute name="valorCheck" default="false" shortDescription="Valor do checkbox que marca se o filtro será utilizado na consulta"/>
+		<composite:attribute name="disabledCheck" default="false" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será desabilitado."/>
+		<composite:attribute name="renderedCheck" default="true" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será renderizado."/>
+		
+		<composite:attribute name="idInput" required="true" default="idInput" shortDescription="Identificador do input."/>
+		<composite:attribute name="valorInput" required="true" shortDescription="Valor do input."/>
+		<composite:attribute name="disabledInput" default="false" shortDescription="Indica se o input será desabilitado."/>
+		<composite:attribute name="labelInput" required="true" shortDescription="Titulo do label do input."/>
+		
+		<composite:attribute name="obrigatorio" default="false" shortDescription="Indica se o campo é obrigatório" />
+	</composite:interface>
+	<composite:implementation>
+		<div class="form-container">
+          <div class="form-grid-1" style="width: 3%;">
+            <br/>
+            <h:selectBooleanCheckbox id="#{cc.attrs.idCheck}" value="#{cc.attrs.valorCheck}" disabled="#{cc.attrs.disabledCheck}" rendered="#{cc.attrs.renderedCheck}"/>
+          </div>
+          <div class="form-grid-2 #{cc.attrs.obrigatorio ? 'obrigatorio' : ''}">
+            <h:outputLabel value="#{cc.attrs.labelInput}" />
+            <h:inputText id="#{cc.attrs.idInput}" value="#{cc.attrs.valorInput}" disabled="#{cc.attrs.disabledInput}" onclick="check('form:#{cc.attrs.idCheck}')" />
+          </div>
+        </div>
+	</composite:implementation>
+</html>

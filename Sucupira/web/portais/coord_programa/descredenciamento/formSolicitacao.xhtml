@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Solicitação de Desativação de Curso/Programa</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados da Solicitação
+						</div>
+						
+						<c:if test="#{solicitarDescredenciamentoMBean.alterar}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Número/Ano:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitarDescredenciamentoMBean.obj.numeroAno}"/>
+								</div>
+							</div>
+						</c:if>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Instituição de Ensino:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{solicitarDescredenciamentoMBean.instituicaoEnsino}"
+									rendered="#{!solicitarDescredenciamentoMBean.alterar}"/>
+								
+								<h:outputText value="#{solicitarDescredenciamentoMBean.obj.ies.nomeSigla}"
+									rendered="#{solicitarDescredenciamentoMBean.alterar}"/>
+							</div>
+						</div>
+						
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Programa:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{solicitarDescredenciamentoMBean.programa}"
+									rendered="#{!solicitarDescredenciamentoMBean.alterar}"/>
+								
+								<h:outputText value="#{solicitarDescredenciamentoMBean.obj.programa.nome}"
+									rendered="#{solicitarDescredenciamentoMBean.alterar}"/>
+							</div>
+						</div>
+						
+						
+						
+						
+						<c:if test="#{solicitarDescredenciamentoMBean.alterar}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Tipo de Solicitação:" /></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitarDescredenciamentoMBean.obj.tipo.descricao}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Data da Solicitação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitarDescredenciamentoMBean.obj.dataSolicitacao}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Situação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitarDescredenciamentoMBean.obj.status.descricao}"/>
+								</div>
+							</div>
+						</c:if>
+						
+						<c:if test="#{!solicitarDescredenciamentoMBean.permiteEnviar}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Justificativa:"/></b>
+								</div>
+								<div class="form-grid-3" style="text-align:justify">
+									<h:outputText value="#{solicitarDescredenciamentoMBean.obj.descricao}"/>
+								</div>
+							</div>
+							
+							<c:if test="#{solicitarDescredenciamentoMBean.existeArquivoSolicitacao}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 14%;">
+										<b><h:outputText value="Anexo da Solicitação:"/></b>
+									</div>
+									<div class="form-grid-3">
+										<h:commandLink id="nomeArquivo" value="#{solicitarDescredenciamentoMBean.arquivoSolicitacaoAlteracao.nome}"
+											action="#{arquivoMBean.recuperaArquivo(solicitarDescredenciamentoMBean.arquivoSolicitacaoAlteracao.id)}"/>
+									</div>
+								</div>
+							</c:if>
+						</c:if>
+						
+						<div class="form-container">
+							<h:panelGroup layout="block" styleClass="form-grid-4" id="nivel">
+								<table class="listagem">
+									<caption>Cursos</caption>
+									<thead>
+										<tr>
+											<c:if test="#{solicitarDescredenciamentoMBean.permiteEnviar}">
+												<th width="1%"/>
+											</c:if>
+											<th width="35%">Nome</th>
+											<th>Nível</th>
+											<th>Data de Início</th>
+											<c:if test="#{solicitarDescredenciamentoMBean.obj.id != 0}">
+												<th>Data de Desativação</th>
+											</c:if>
+										</tr>
+									</thead>
+									
+									<c:forEach items="#{solicitarDescredenciamentoMBean.listaCursos}" var="curso">
+										<tr>
+											<c:if test="#{solicitarDescredenciamentoMBean.permiteEnviar}">
+												<td style="text-align: center; width: 1%;">
+													<h:selectBooleanCheckbox value="#{curso.selecionado}" disabled="#{curso.existeSolicitacao}">
+														<f:ajax event="change" execute="@form" render="nivel"/>
+													</h:selectBooleanCheckbox>
+												</td>
+											</c:if>
+											<td>
+												<h:outputText value="#{curso.nome}"/>
+												
+												<h:panelGroup layout="block" styleClass="form-container" rendered="#{curso.selecionado}">
+													<div class="form-grid-3 obrigatorio">
+														<h:outputLabel value="Data de Desativação: " /> 
+														<rich:calendar converter="dateConverter" 
+															maxlength="10" inputStyle="width: 30%;" 
+															enableManualInput="true" value="#{curso.dataDesativacao}"
+															popup="true" datePattern="dd/MM/yyyy" 
+															oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+													</div>
+												</h:panelGroup>
+											</td>
+											<td>
+												<h:outputText value="#{curso.grauAcademico.denominacao}"/>
+											</td>
+											<td>
+												<c:if test="#{curso.inicioFuncionamento == null}">
+												-
+												</c:if>
+												<c:if test="#{curso.inicioFuncionamento != null}">
+													<h:outputText value="#{curso.inicioFuncionamento}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</c:if>
+											</td>
+											
+											<c:if test="#{solicitarDescredenciamentoMBean.obj.id != 0}">
+												<td>
+													<c:if test="#{curso.situacao.dataAlteracaoSituacao == null}">
+													-
+													</c:if>
+													<c:if test="#{curso.situacao.dataAlteracaoSituacao != null}">
+														<h:outputText value="#{curso.situacao.dataAlteracaoSituacao}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>
+													</c:if>
+												</td>
+											</c:if>
+										</tr>
+									</c:forEach>
+								</table>
+							</h:panelGroup>
+						</div>
+						
+						<div class="form-container">
+							<c:if test="#{solicitarDescredenciamentoMBean.permiteEnviar}">
+								<div class="form-grid-4 obrigatorio">
+									<h:outputLabel for="justificativa" value="Justificativa"/>
+									<h:inputTextarea id="justificativa" rows="5" maxlength="4000"  
+										value="#{solicitarDescredenciamentoMBean.obj.descricao}"
+										onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+										onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+										onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty solicitarDescredenciamentoMBean.obj.descricao.length() ? '0' : solicitarDescredenciamentoMBean.obj.descricao.length()}</span>/4000
+								</div>
+								
+								<div class="form-container">
+									<c:if test="#{!solicitarDescredenciamentoMBean.existeArquivoSolicitacao}">
+										<div class="form-grid-2 obrigatorio" style="margin-right: 0px;">
+											<h:outputLabel for="anexoSolicitacao" value="Anexo da Solicitação:"/>
+											<t:inputFileUpload size="46" id="anexoSolicitacao" styleClass="upload_file" 
+												value="#{solicitarDescredenciamentoMBean.anexoSolicitacaoAlteracao}" />
+										</div>
+										<div class="form-grid-1">
+											<br/>
+											<h:commandLink action="#{solicitarDescredenciamentoMBean.anexarArquivoSolicitacaoAlteracao}" title="Anexar">
+												<h:graphicImage url="/images/adicionar.png"/>
+											</h:commandLink>								
+										</div>			
+									</c:if>
+									
+									<c:if test="#{solicitarDescredenciamentoMBean.existeArquivoSolicitacao}">
+										<h:panelGroup layout="block" styleClass="form-grid-4" id="anexos">
+											<table class="listagem">
+												<caption>Anexo</caption>
+												<thead>
+													<tr>
+														<th>Nome</th>
+														<th>Tipo</th>
+														<th>Tamanho</th>
+														<th></th>
+													</tr>
+												</thead>
+												<tr>
+													<td>
+														<h:outputText value="#{solicitarDescredenciamentoMBean.arquivoSolicitacaoAlteracao.nome}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{solicitarDescredenciamentoMBean.arquivoSolicitacaoAlteracao.contentType}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{solicitarDescredenciamentoMBean.arquivoSolicitacaoAlteracao.size}"/>
+													</td>
+													
+													<td style="text-align: center; width: 1%;">
+														<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+															<h:graphicImage value="/images/remover.png"/>
+															<f:ajax render="@form" execute="@form" 
+																listener="#{solicitarDescredenciamentoMBean.removerAnexoSolicitacaoAlteracao}"/>
+														</h:commandLink>
+													</td>
+												</tr>
+											</table>
+										</h:panelGroup>
+									</c:if>
+								</div>
+							</c:if>
+						</div>
+						
+						<c:if test="#{solicitarDescredenciamentoMBean.alterar}">
+							<br/>
+							<rich:collapsiblePanel header="Histórico" switchType="client" expanded="false">
+								<div class="form-container">
+									<div class="form-grid-4">
+										<table class="listagem">
+											<thead>
+												<tr>
+													<th>Usuário</th>
+													<th>Data</th>
+													<th>Situação</th>
+												</tr>
+											</thead>
+											<c:forEach items="#{solicitarDescredenciamentoMBean.obj.historicoSolicitacao}" var="h">
+												<tr>
+													<td>
+														<h:outputText value="#{h.nomePessoa} ( #{h.nomeFuncao} )"/>
+													</td>
+													<td>
+														<h:outputText value="#{h.dataCadastro}">
+															<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>  
+														</h:outputText>
+													</td>
+													<td>
+														<h:outputText value="#{h.descricaoStatus}"/>
+													</td>
+												</tr>
+												<tr>
+													<td colspan="3">
+														<b><h:outputText value="Justificativa/Parecer:"/> </b>
+														<h:outputText value="#{h.observacao}"/>
+													</td>
+												</tr>
+											</c:forEach>
+										</table>
+									</div>
+								</div>
+								<br/>
+							</rich:collapsiblePanel>
+						</c:if>
+						
+						<sucupira:confirmacaoCPFSenha rendered="#{solicitarDescredenciamentoMBean.permiteEnviar}"/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="enviar" style="width: 15%;"
+									value="Enviar" action="#{solicitarDescredenciamentoMBean.cadastrar}"
+									rendered="#{!solicitarDescredenciamentoMBean.alterar and
+										solicitarDescredenciamentoMBean.permiteEnviar}"/>
+								<h:commandButton styleClass="btn" id="reenviar" style="width: 15%;"
+									value="Enviar" action="#{solicitarDescredenciamentoMBean.reEnviar}"
+									rendered="#{solicitarDescredenciamentoMBean.alterar and
+										solicitarDescredenciamentoMBean.permiteEnviar}"/>
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" id="cancelar" 
+									rendered="#{solicitarDescredenciamentoMBean.permiteEnviar}"
+									action="#{solicitarDescredenciamentoMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+                  
+                                <h:commandButton styleClass="btn" id="voltar" style="width: 15%;" value="Voltar"
+                                  rendered="#{not solicitarDescredenciamentoMBean.permiteEnviar}"
+                                  action="#{solicitarDescredenciamentoMBean.cancelar}"/>
+                                  
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:justificativa")), function(i, val) {
+						 contarCaracteres(val, 'qtdJustificativa');
+					 });
+				});
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/base_minter_dinter.xhtml">
+		<ui:define name="conteudo_projeto">
+			<div class="titulo-demonstrativo" >
+				Plano Acadêmico do Projeto
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-3 obrigatorio">
+					<h:outputLabel value="Objetivos e Metas:"/>
+					<h:inputTextarea id="objetivos" rows="6" 
+						value="#{planoAcademicoProjetoMinterDinterMBean.obj.objetivos}"
+						onkeydown="limitarCampo(this, 4500);contarCaracteres(this,'qtdObjetivos');" 
+						onkeyup="limitarCampo(this, 4500);contarCaracteres(this,'qtdObjetivos');"
+						onblur="limitarCampo(this, 4500);contarCaracteres(this,'qtdObjetivos');"/>
+					Quantidade de caracteres digitados:
+					<span id="qtdObjetivos">${empty planoAcademicoProjetoMinterDinterMBean.obj.objetivos.length() ? 
+						'0' : planoAcademicoProjetoMinterDinterMBean.obj.objetivos.length()}</span>/4500
+				</div>
+			</div>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-3 obrigatorio">
+					<h:outputLabel value="Criterios e Sistemática de Seleção de Alunos:"/>
+					<h:inputTextarea id="criterios" rows="6" 
+						value="#{planoAcademicoProjetoMinterDinterMBean.obj.criteriosSelecao}"
+						onkeydown="limitarCampo(this, 4500);contarCaracteres(this,'qtdCriterios');" 
+						onkeyup="limitarCampo(this, 4500);contarCaracteres(this,'qtdCriterios');"
+						onblur="limitarCampo(this, 4500);contarCaracteres(this,'qtdCriterios');"/>
+					Quantidade de caracteres digitados:
+					<span id="qtdCriterios">${empty planoAcademicoProjetoMinterDinterMBean.obj.criteriosSelecao.length() ? 
+						'0' : planoAcademicoProjetoMinterDinterMBean.obj.criteriosSelecao.length()}</span>/4500
+				</div>
+			</div>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-3 obrigatorio">
+					<h:outputLabel value="Planejamento do estágio dos discentes junto ao Programa Promotor em conformidade com seu regulamento:"/>
+					<h:inputTextarea id="planejamento" rows="6" 
+						value="#{planoAcademicoProjetoMinterDinterMBean.obj.planejamentoEstagio}"
+						onkeydown="limitarCampo(this, 4500);contarCaracteres(this,'qtdPlanejamento');" 
+						onkeyup="limitarCampo(this, 4500);contarCaracteres(this,'qtdPlanejamento');"
+						onblur="limitarCampo(this, 4500);contarCaracteres(this,'qtdPlanejamento');"/>
+					Quantidade de caracteres digitados:
+					<span id="qtdPlanejamento">${empty planoAcademicoProjetoMinterDinterMBean.obj.planejamentoEstagio.length() ? 
+						'0' : planoAcademicoProjetoMinterDinterMBean.obj.planejamentoEstagio.length()}</span>/4500
+				</div>
+			</div>
+			
+			<br/>
+			
+			<h:panelGroup rendered="#{!planoAcademicoProjetoMinterDinterMBean.projeto.internacional}">
+				<div class="form-container">
+					<div class="form-grid-3 obrigatorio">
+						<h:outputLabel value="Ações voltadas para a minimização dos riscos de endogenia na formação de mestres ou doutores:"/>
+						<h:inputTextarea id="acoesMinimizacaoEndogenia" rows="6" 
+							value="#{planoAcademicoProjetoMinterDinterMBean.obj.acoesMinimizacaoEndogenia}"
+							onkeydown="limitarCampo(this, 2000);contarCaracteres(this,'qtdacoesMinimizacaoEndogenia');" 
+							onkeyup="limitarCampo(this, 2000);contarCaracteres(this,'qtdacoesMinimizacaoEndogenia');"
+							onblur="limitarCampo(this, 2000);contarCaracteres(this,'qtdacoesMinimizacaoEndogenia');"/>
+						Quantidade de caracteres digitados:
+						<span id="qtdacoesMinimizacaoEndogenia">${empty planoAcademicoProjetoMinterDinterMBean.obj.acoesMinimizacaoEndogenia.length() ? 
+							'0' : planoAcademicoProjetoMinterDinterMBean.obj.acoesMinimizacaoEndogenia.length()}</span>/2000
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<br/>
+			
+			<h:panelGroup id="areaUsoTecnologia">
+				<div class="form-container">
+					<div class="form-grid-3 obrigatorio">	
+						<h:outputLabel for="usoTecnologia" value="Haverá uso de recursos tecnológicos de educação à distância?"/>
+					</div>
+					<div class="form-grid-3">
+						<h:selectOneRadio value="#{planoAcademicoProjetoMinterDinterMBean.obj.usoTecnologia}" styleClass="radioleft" >
+							<f:selectItem itemValue="true" itemLabel="Sim"/>
+							<f:selectItem itemValue="false" itemLabel="Não"/>
+							<f:ajax event="change" execute="@this" render="areaUsoTecnologia"/>
+						</h:selectOneRadio>
+					</div>
+				</div>
+				
+				<br/>
+				<h:panelGroup rendered="#{planoAcademicoProjetoMinterDinterMBean.obj.usoTecnologia}">
+					<div class="form-container">
+						<div class="form-grid-3 obrigatorio">
+							<h:outputLabel value="Descreva Como se Aplica o Uso Desta Tecnologia no Projeto:"/>
+							<h:inputTextarea id="dsUsoTecnologia" rows="6" 
+								value="#{planoAcademicoProjetoMinterDinterMBean.obj.dsUsoTecnologia}"
+								onkeydown="limitarCampo(this, 2000);contarCaracteres(this,'qtddsUsoTecnologia');" 
+								onkeyup="limitarCampo(this, 2000);contarCaracteres(this,'qtddsUsoTecnologia');"
+								onblur="limitarCampo(this, 2000);contarCaracteres(this,'qtddsUsoTecnologia');"/>
+							Quantidade de caracteres digitados:
+							<span id="qtddsUsoTecnologia">${empty planoAcademicoProjetoMinterDinterMBean.obj.dsUsoTecnologia.length() ? 
+								'0' : planoAcademicoProjetoMinterDinterMBean.obj.dsUsoTecnologia.length()}</span>/2000
+						</div>
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+					
+					<h:commandButton styleClass="btn" style="width: 15%;" value="&lt;&lt; Voltar" action="#{planoAcademicoProjetoMinterDinterMBean.voltar}"/>
+					
+					<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" action="#{cadastroProjetoMinterDinterMBean.voltarListagem}"
+						onclick="if(!cancelarOperacao()) return false"/>
+						
+					<h:commandButton styleClass="btn" style="width: 22% !important;" value="Salvar e Avançar >>" action="#{planoAcademicoProjetoMinterDinterMBean.proximo}"/>
+				</div>
+			</div>
+			
+		</ui:define>
+	</ui:composition>
+</html>

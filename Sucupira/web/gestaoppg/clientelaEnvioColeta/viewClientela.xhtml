@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="#{clientelaEnvioColetaMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<div class="conteudo-painel">
+				
+				#{clientelaEnvioColetaMBean.visualizar()}
+				
+				<div class="titulo">
+					Clientela da Coleta de Dados
+				</div>
+				
+				<div class="titulo-demonstrativo">
+					Dados Básicos
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputText value="Denominação:"/></b>
+					</div>
+					<div class="form-grid-3">						
+						<h:outputText value="#{clientelaEnvioColetaMBean.objView.denominacao}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputText value="Calendário:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{clientelaEnvioColetaMBean.objView.calendario.denominacao}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputText value="Data de Início:"/></b>
+					</div>
+					<div class="form-grid-1" style="width: 10%;">
+						<h:outputText value="#{clientelaEnvioColetaMBean.objView.dataInicio}">
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</div>
+					
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputText value="Hora de Início:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{clientelaEnvioColetaMBean.objView.dataInicio}">
+							<f:convertDateTime pattern="HH:mm"/>
+						</h:outputText>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputText value="Data de Fim:"/></b>
+					</div>
+					<div class="form-grid-1" style="width: 10%;">
+						<h:outputText value="#{clientelaEnvioColetaMBean.objView.dataFim}">
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</div>
+					
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputText value="Hora de Fim:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{clientelaEnvioColetaMBean.objView.dataFim}">
+							<f:convertDateTime pattern="HH:mm"/>
+						</h:outputText>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputText value="Data Final para Homologação:"/></b>
+					</div>
+					<div class="form-grid-1" style="width: 10%;">
+						<h:outputText value="#{clientelaEnvioColetaMBean.objView.dataFinalHomologacao}">
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</div>
+					
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputText value="Hora Final para Homologação:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{clientelaEnvioColetaMBean.objView.dataFinalHomologacao}">
+							<f:convertDateTime pattern="HH:mm"/>
+						</h:outputText>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputText value="Observação:"/></b>
+					</div>
+					<div class="form-grid-3" style="text-align:justify">
+						<h:outputText value="#{clientelaEnvioColetaMBean.objView.observacao}"/>
+					</div>
+				</div>
+				
+				<br/>
+				<div class="titulo-demonstrativo">
+					Dados da Clientela
+				</div>
+				
+				<div class="form-container">
+					<table width="100%">
+						<ui:repeat value="#{clientelaEnvioColetaMBean.objView.listaInstituicoesMapa}" var="ies">
+							<tr>
+								<td>
+									<rich:collapsiblePanel switchType="client" header="#{ies.nomeSigla} - #{clientelaEnvioColetaMBean.objView.getListaProgramasMapa(ies).size()}" expanded="false">
+										<table width="100%" class="listagem">
+											<thead>
+												<tr>
+													<td><b>Código do Programa</b></td>
+													<td><b>Programa</b></td>
+													<td><b>Situação</b></td>
+													<td><b>Área de Avaliação</b></td>
+												</tr>
+											</thead>
+											<ui:repeat value="#{clientelaEnvioColetaMBean.objView.getListaProgramasMapa(ies)}" var="programa">
+												<tr>
+													<td>
+														<h:outputText value="#{programa.codigo}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{programa.nome}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{programa.situacaoPrograma.tipoSituacao.denominacao}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{programa.areaConhecimento.areaAvaliacao.nome}"/>
+													</td>
+												</tr>
+											</ui:repeat>
+										</table>
+									</rich:collapsiblePanel>
+								</td>
+							</tr>
+						</ui:repeat>
+					</table>
+				</div>
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

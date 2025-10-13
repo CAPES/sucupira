@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_portal.xhtml">
+
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo ultimoLink="true"/>
+	</ui:define>
+	
+	<ui:define name="dados_usuario">
+		<label><strong>Perfil:</strong> #{infoUsuario.acesso.coordenadorPrograma ? 'Coordenador de Programa' : 'Apoio ao Preenchimento de Programa'} </label>
+		<label><strong>Nome:</strong> #{infoUsuario.usuario.nome}</label>
+		<label><strong>E-mail:</strong>#{infoUsuario.usuario.email}</label>
+		
+		<c:if test="#{portalColetaOnlineMBean.moduloCoordenadorPrograma}">
+			<c:if test="#{infoUsuario.usuario.coordenador!=null}">
+				<label><strong>IES:</strong>#{infoUsuario.usuario.coordenador.programaIes.instituicaoEnsino.nomeSigla}</label>
+				<label><strong>Programa:</strong> #{infoUsuario.usuario.coordenador.programa.nome}</label>
+			</c:if>
+			<c:if test="#{infoUsuario.usuario.secretario!=null}">
+				<label><strong>IES:</strong>#{infoUsuario.usuario.secretario.programaIes.instituicaoEnsino.nomeSigla}</label>
+				<label><strong>Programa:</strong> #{infoUsuario.usuario.secretario.programa.nome}</label>
+			</c:if>
+		</c:if>
+	    
+		<c:if test="#{portalColetaOnlineMBean.moduloProReitor}">
+			<label><strong>IES:</strong>#{infoUsuario.usuario.proReitor.programaIes.instituicaoEnsino.nomeSigla}</label>
+		</c:if>
+	</ui:define>
+	
+	<ui:define name="menu_portal">
+		<ui:include src="/portais/coord_programa/menu_index.xhtml" />
+	</ui:define>
+	
+	<ui:define name="conteudo_portal_acima_aba">
+		<h:form styleClass="formAbas">
+			<h:panelGroup styleClass="form-container" layout="block" style="margin-left: 10px;" rendered="#{portalColetaOnlineMBean.coordenadorVariosProgramas}">
+				<div class="form-grid-4">
+					<h:outputLabel value="Programa"/>
+					<h:selectOneMenu id="programa" value="#{portalColetaOnlineMBean.programaIes.id}" style="width:95%;"
+						valueChangeListener="#{portalColetaOnlineMBean.selecionaProgramaCoordenador}" onchange="submit();">
+						<f:selectItems value="#{portalColetaOnlineMBean.programasCoordenador}"/>
+					</h:selectOneMenu>
+				</div>
+			</h:panelGroup>
+		</h:form>
+	</ui:define>
+	
+	<ui:define name="conteudo_portal">
+		<ul class="nav-tabs">
+			<li class="ativo"><a href="#aba1">Portal Coleta</a></li>
+			<li><a href="#aba2">Solicitações</a></li>
+			<li><a href="#aba3">Recursos</a></li>
+		</ul>
+		<div class="abas-conteudo sombra">
+			<div id="aba1" class="aba">
+				<h:form id="formAbaColeta" styleClass="formAbas">
+					<ui:include src="abas/aba_coleta.xhtml" />
+				</h:form>
+			</div>
+			<div id="aba2" class="aba">
+				<h:form id="formAbaSolicitacoes" styleClass="formAbas">
+					<ui:include src="abas/aba_solicitacoes.xhtml" />
+				</h:form>
+			</div>
+			<div id="aba3" class="aba">
+				<h:form id="formAbaRecursos" styleClass="formAbas">
+					<ui:include src="abas/aba_recursos.xhtml" />
+				</h:form>
+			</div>
+		</div>
+
+		<script type="text/javascript">
+			configurarAbas(".formAbas");
+		</script>
+		
+		<ui:param name="aba" value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba'): 'aba1'}" />
+		
+		<script type="text/javascript">
+			exibirAba(#{aba});
+		</script>		
+	</ui:define>
+</ui:composition>
+</html>

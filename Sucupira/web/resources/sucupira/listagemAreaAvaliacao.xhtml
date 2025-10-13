@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:rich="http://richfaces.org/rich">
+<composite:interface>
+	<composite:attribute name="controlador" type="br.gov.capes.sucupirabase.jsf.componente.ControladorListagemAreaAvaliacao" 
+		shortDescription="Controlador da listagem de área de avaliação"/>
+</composite:interface>
+<composite:implementation>
+	<h:form id="form">
+		<div class="grid_16 painel azul">
+			<div class="conteudo-painel">
+				<div class="area-legendas">
+					<span>
+			    		<h:outputText value="Legenda:"/>
+			    	</span>
+					<span>
+						<h:graphicImage value="/images/selecionar.png"/>: Selecionar
+					</span>
+				</div>
+				
+				<h:dataTable style="width: 100%;" styleClass="listagem" columnClasses="coluna_titulo,coluna_icone" value="#{cc.attrs.controlador.areasAvaliacao}" var="a">
+					<f:facet name="caption">
+						<h:outputText value="Áreas de Avaliação"/>
+					</f:facet>
+			  						
+			  		<h:column style="text-align: left;">
+						<f:facet name="header">
+							<div align="left">
+								<h:outputText value="Nome"/>
+							</div>
+						</f:facet>
+						<h:outputText value="#{a.nome}"/>
+					</h:column>
+					
+					<h:column>
+						<h:commandLink action="#{cc.attrs.controlador.selecionaAreaAvaliacao(a)}">
+							<h:graphicImage value="/images/selecionar.png" alt="Selecionar" title="Selecionar"/>
+						</h:commandLink>
+					</h:column>
+				</h:dataTable>
+			</div>
+		</div>
+	</h:form>
+</composite:implementation>
+</html>

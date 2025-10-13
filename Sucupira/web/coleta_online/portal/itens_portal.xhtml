@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<ui:composition>
+		<style type="text/css">
+			.container_16 .grid_11 {
+					width: 670px !important;
+			}
+			<c:if test="#{gestaoProducaoMBean.acessoNovoPortalHabilitado}">
+				.painel-pessoas {
+						height: 373px !important;
+				}
+			</c:if>
+		</style>
+
+		<div class="grid_11 painel cinza">
+			<div class="conteudo-painel">
+				<div class="titulo">Programa</div>
+				<ul class="modulos">
+					<li>
+						<h:commandLink id="btnDadosCadastrais" action="#{programaMBean.preAlterar}" styleClass="coleta" 
+								disabled="#{!iconesColetaHabilitado or infoUsuario.acesso.secretarioPpg or portalColetaOnlineMBean.desabilitarModuloDadosCadastrais}">
+							<f:param name="id_programa" value="#{programaMBean.programaAtual.id}"/>
+							<h:graphicImage value="/images/identidade_visual/ficha-cadastral.png" />
+							<span class="tituloModulo">Dados Cadastrais</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:commandLink id="btnProposta" action="#{conteudoMetadadoMBean.preencherConteudoMetadado}" styleClass="coleta" 
+								disabled="#{!iconesColetaHabilitado or infoUsuario.acesso.secretarioPpg or portalColetaOnlineMBean.desabilitarModuloProposta}">
+							<h:graphicImage value="/images/identidade_visual/proposta.png" />
+							<span class="tituloModulo">Proposta</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:commandLink id="btnFinanciadores" action="#{manutencaoFinanciadoresProgramaMBean.entrarManutencaoFinanciador}" styleClass="coleta" 
+								disabled="#{!iconesColetaHabilitado or portalColetaOnlineMBean.desabilitarModuloFinanciadores}">
+							<h:graphicImage value="/images/identidade_visual/moneybag_dollar.png" />
+							<span class="tituloModulo">Financiadores</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:commandLink id="btnLinhaPesquisa" action="#{linhaPesquisaMBean.entrarManutencaoLinhaPesquisa}" styleClass="coleta" 
+								disabled="#{!iconesColetaHabilitado or portalColetaOnlineMBean.desabilitarModuloLinhasPesquisa}">
+							<h:graphicImage value="/images/identidade_visual/microscopio.png" />
+							<span class="tituloModulo">Linhas de Pesquisa</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:commandLink id="btnProjetoPesquisa" action="#{projetoPesquisaMBean.entrarManutencaoProjetoPesquisa}" styleClass="coleta" 
+								disabled="#{!iconesColetaHabilitado or portalColetaOnlineMBean.desabilitarModuloProjetosPesquisa}">
+							<h:graphicImage value="/images/identidade_visual/projetos.png" />
+							<span class="tituloModulo">Projetos de Pesquisa</span>
+						</h:commandLink>
+					</li>
+					<li >
+						<h:commandLink id="btnDisciplinas" action="#{disciplinaMBean.entrarManutencaoDisciplina}" styleClass="coleta" 
+								disabled="#{!iconesColetaHabilitado or portalColetaOnlineMBean.desabilitarModuloDisciplinas}">
+							<h:graphicImage value="/images/identidade_visual/board.png" />
+							<span class="tituloModulo">Disciplinas</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:commandLink id="btnTurmas" action="#{turmaMBean.entrarManutencaoTurma}" styleClass="coleta" 
+								disabled="#{!iconesColetaHabilitado or portalColetaOnlineMBean.desabilitarModuloTurmas}">
+							<h:graphicImage value="/images/identidade_visual/turmas.png" />
+							<span class="tituloModulo">Turmas</span>
+						</h:commandLink>
+					</li>
+					
+					<li class="clearfix"></li>
+							
+					<li>
+						<h:commandLink id="btnMinterDinter" action="/coleta_online/minterDinter/listaMinterDinter" styleClass="coleta" 
+						  disabled="#{!iconesColetaHabilitado or !portalColetaOnlineMBean.isPossuiMinterDinterForaDeSede() 
+						  				or infoUsuario.acesso.secretarioPpg or portalColetaOnlineMBean.desabilitarModuloPci}">
+							<h:graphicImage alt="Projetos de Cooperação entre Instituições" title="Projetos de Cooperação entre Instituições" 
+								value="/images/icones_coleta/minterdinter.png"/>
+							<span style="height: 70px;" class="tituloModulo">Projetos de Cooperação entre Instituições</span>
+						</h:commandLink>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="grid_6 painel cinza" style="margin-right: 8px;">
+			<div class="conteudo-painel painel-pessoas">
+				<div class="titulo">Pessoas</div>
+				<ul class="modulos">
+					<li>
+						<h:commandLink id="btnDocentes" action="#{manutencaoDocenteMBean.entrarListagem}" styleClass="coleta"
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloDocentes}"> 
+							<h:graphicImage value="/images/identidade_visual/blusa-6.png"/>
+							<span class="tituloModulo">Docentes</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:link id="btnDiscente" styleClass="coleta" outcome="/coleta_online/discente/listagemManutencaoDiscente" 
+								disabled="#{!iconesColetaHabilitado or portalColetaOnlineMBean.desabilitarModuloDiscentes}">
+							<h:graphicImage value="/images/identidade_visual/blusa-1.png"/>
+							<span class="tituloModulo">Discentes</span>
+						</h:link>
+					</li>
+					<li>
+					 	<h:link styleClass="coleta"  outcome="/coleta_online/participanteExterno/listaParticipanteProgramaIes" 
+					 			disabled="#{!iconesColetaHabilitado or portalColetaOnlineMBean.desabilitarModuloParticipantes}">
+					 		<h:graphicImage value="/images/identidade_visual/blusa-4.png" />
+							<span class="tituloModulo">Participantes Externos</span>
+					 	</h:link>
+					</li>
+					<li>
+						<h:link id="btnPosDoc" styleClass="coleta" outcome="/coleta_online/posDoc/listagemManutencaoPosDoc" 
+								disabled="#{!iconesColetaHabilitado or portalColetaOnlineMBean.desabilitarModuloPosDoc}">
+							<h:graphicImage value="/images/identidade_visual/paleto-1-posdoc.png"/>
+							<span class="tituloModulo">Pós-Doc</span>
+						</h:link>
+					</li>
+
+                    <li>
+                        <h:commandLink id="btnEgressos" action="#{egressoMBean.listarEgressos}" styleClass="coleta" 
+                        		disabled="#{!iconesColetaHabilitado or portalColetaOnlineMBean.desabilitarModuloEgressos}">
+                            <h:graphicImage value="/images/identidade_visual/blusa-gravata.png" />
+                            <span class="tituloModulo">Egressos</span>
+                        </h:commandLink>
+                    </li>
+					<li>
+                       <h:link id="btnSecretarios" styleClass="coleta" outcome="/gestaoppg/secretarioPrograma/listaSecretarioPrograma" 
+                       		disabled="#{!iconesColetaHabilitado or portalColetaOnlineMBean.desabilitarModuloApoioPreenchimento}">
+                            <h:graphicImage value="/images/identidade_visual/blusa-4-t.png" />
+                            <span class="tituloModulo">Apoio ao Preenchimento</span>
+                       </h:link>
+                    </li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="grid_5 painel cinza" style="width: 45%; height: 100%">
+			<div class="conteudo-painel">
+				<div class="titulo">Produções Acadêmicas</div>
+				<ul class="modulos">
+					<li>
+						<h:commandLink id="btnTrabalhoConclusao" action="#{manutencaoTrabalhoConclusaoMBean.entrarListagem}" styleClass="coleta" 
+								disabled="#{!iconesColetaHabilitado or portalColetaOnlineMBean.desabilitarModuloTrabalhosConclusao}">
+							<h:graphicImage value="/images/identidade_visual/certificado.png" />
+							<span class="tituloModulo">Trabalhos de Conclusão</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:commandLink id="btnProducaoIntelectual" action="#{producaoMBean.entrarManutencaoProducao}" styleClass="coleta" 
+								disabled="#{!iconesColetaHabilitado or portalColetaOnlineMBean.desabilitarModuloProducaoIntelectual}">
+							<h:graphicImage value="/images/identidade_visual/ico_centralizado.png"/>
+							<span class="tituloModulo">Produção Intelectual</span>
+						</h:commandLink>
+					</li>
+					<!--https://redmine.capes.gov.br/issues/50741, nota 1.
+					<li>
+						<h:commandLink id="btnProducaoRelevante" action="#{producaoRelevanteMBean.entrarRelevanciaProducao}" styleClass="coleta" disabled="#{true}" title="Módulo substituído pelos destaques">
+							<h:graphicImage value="/images/identidade_visual/prod_mais_relevante.png" style="filter: grayscale(1);" />
+							<span class="tituloModulo">Produções Mais Relevantes</span>
+						</h:commandLink>
+					</li-->
+				</ul>
+			</div>
+		</div>
+		
+		<c:if test="#{gestaoProducaoMBean.acessoNovoPortalHabilitado}">
+			<div class="grid_5 painel cinza" style="width: 45%;">
+				<div class="conteudo-painel">
+					<div class="titulo">Destaques</div>
+					<ul class="modulos">
+						<c:if test="#{gestaoProducaoMBean.acessoDestaqueProducaoClassificacaoHabilitado}">
+							<li>
+								<h:outputLink id="moduloGestaoProducaoIntelectual" value="#{indicacaoProducaoIntelectualMBean.inicia()}" 
+										disabled="#{!iconesColetaHabilitado or infoUsuario.acesso.secretarioPpg}">
+									<img src="#{request.contextPath}/images/icones/classificacao_producao/icone_producoes_classificacao.png" alt="Produções para Classificação" />
+									<span class="tituloModulo">Produções para classificação</span>
+								</h:outputLink>
+							</li>
+						</c:if>
+						<c:if test="#{gestaoProducaoMBean.acessoDestaqueTccProducaoHabilitado}">
+							<li>
+								<h:commandLink id="indicacaoDestaqueTrabalhoConclusao" action="#{indicacaoTrabalhoConclusaoMBean.inicia}" 
+										disabled="#{!iconesColetaHabilitado or infoUsuario.acesso.secretarioPpg}">
+									<img src="#{request.contextPath}/images/icones/classificacao_producao/icone_trabalho_conclusao.png" alt="Indicação de Trabalho de Conclusão" />
+									<span class="tituloModulo">Trabalhos de conclusão / Produção</span>
+								</h:commandLink>
+							</li>
+						</c:if>
+						<c:if test="#{gestaoProducaoMBean.acessoDestaqueDocenteHabilitado}">
+							<li>
+								<h:commandLink id="indicacaoProducaoDocente" action="#{indicacaoDocenteMBean.inicia}" 
+									disabled="#{!iconesColetaHabilitado or infoUsuario.acesso.secretarioPpg}">
+									<img src="#{request.contextPath}/images/icones/classificacao_producao/icone_producoes_docentes.png" alt="Produções dos docentes"/>
+									<span class="tituloModulo">Produções dos docentes</span>
+								</h:commandLink>
+							</li>
+						</c:if>
+						<li class="clearfix"></li>
+						<c:if test="#{gestaoProducaoMBean.acessoDestaqueEgressoHabilitado}">
+							<li>
+								<h:commandLink id="indicacaoEgresso" action="#{indicacaoEgressoMBean.inicia}"
+									disabled="#{!iconesColetaHabilitado or infoUsuario.acesso.secretarioPpg}">
+									<img src="#{request.contextPath}/images/icones/classificacao_producao/icone_egressos.png" alt="Egressos"/>
+									<span class="tituloModulo">Egressos</span>
+								</h:commandLink>
+							</li>
+						</c:if>
+						<c:if test="#{gestaoProducaoMBean.acessoDestaqueCicloAvaliativoHabilitado}">
+							<li>
+								<h:commandLink id="indicacaoCicloAvaliativo" action="#{indicacaoProducaoCicloAvaliativoMBean.inicia}"
+									disabled="#{!iconesColetaHabilitado or infoUsuario.acesso.secretarioPpg}">
+									<img src="#{request.contextPath}/images/icones/classificacao_producao/icone_producoes_ciclo_avaliativo.png" alt="Produções do Ciclo Avaliativo"/>
+									<span class="tituloModulo">Produções do ciclo avaliativo</span>
+								</h:commandLink>
+							</li>
+						</c:if>
+					</ul>
+				</div>
+			</div>
+		</c:if>
+		
+		<div class="grid_11 painel cinza">
+			<div class="conteudo-painel">
+				<div class="titulo">Relatórios</div>
+				<ul class="modulos">
+					<li>
+						<h:commandLink id="btnFluxoDiscente" action="#{fluxoDiscenteMBean.preGerarFluxoDiscente}" styleClass="coleta" disabled="#{!iconesColetaHabilitado}">
+							<h:graphicImage value="/images/identidade_visual/relatorio.png" />
+							<span class="tituloModulo">Fluxo Discente</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:commandLink id="btnConsolidacaoDiscente" action="#{relConsolidacaoDocenteMBean.entrarFormRelatorioDocente}" styleClass="coleta" disabled="#{!iconesColetaHabilitado}">
+							<h:graphicImage value="/images/identidade_visual/relatorio.png" />
+							<span class="tituloModulo">Consolidação de Docente</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:commandLink id="btnConsolidacaoPrograma" action="#{relConsolidacaoProgramaMBean.entrarRelatorio}" styleClass="coleta" disabled="#{!iconesColetaHabilitado}">
+							<h:graphicImage value="/images/identidade_visual/relatorio.png" />
+							<span class="tituloModulo">Consolidação de Programa</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:commandLink id="btnConferenciaPrograma" action="#{relatorioConferenciaProgramaMBean.entrarRelatorio}" styleClass="coleta" disabled="#{!iconesColetaHabilitado}">
+							<h:graphicImage value="/images/identidade_visual/relatorio.png" />
+							<span class="tituloModulo">Conferência de Programa</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:commandLink id="btnProducaoParticipante" action="#{relatorioParticipanteExternoMBean.entrarRelatorio}" styleClass="coleta" disabled="#{!iconesColetaHabilitado}">
+							<h:graphicImage value="/images/identidade_visual/relatorio.png" />
+							<span class="tituloModulo">Produção dos Participantes Externos</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:commandLink id="btnDiscenteBolsista" action="/coleta_online/relDiscenteBolsista/consultadorDiscenteBolsista" styleClass="coleta" disabled="#{!iconesColetaHabilitado}">
+							<h:graphicImage value="/images/identidade_visual/relatorio.png" />
+							<span class="tituloModulo">Discentes Bolsistas</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:commandLink id="btnRelGeralEnvioColeta" action="/coleta_online/envioColeta/relatorioGeral/formRelatorioGeralEnvioColeta.xhtml" styleClass="coleta" disabled="#{!iconesColetaHabilitado}">
+							<h:graphicImage value="/images/identidade_visual/relatorio.png" />
+							<span class="tituloModulo">Dados Enviados do Coleta</span>
+						</h:commandLink>
+					</li>
+<!-- 					<li> -->
+<!-- 						<h:commandLink id="btnRelQualis" action="#{relQualisProdBiblMBean.entrarFormRelatorio}" styleClass="coleta" disabled="#{!iconesColetaHabilitado}"> -->
+<!-- 							<h:graphicImage value="/images/identidade_visual/relatorio.png" /> -->
+<!-- 							<span class="tituloModulo">Qualis da Produção Bibliográfica</span> -->
+<!-- 						</h:commandLink> -->
+<!-- 					</li> -->
+				<li>
+					<!-- Quando os ícones NÃO estão habilitados (programa em projeto) -->
+					<h:panelGroup rendered="#{!iconesColetaHabilitado}">
+						<h:commandLink id="btnRelQualisProdIntelectual_disabled"
+							action="#{relatorioClassificacaoProducaoIntelectualMBean.entrarConsultaRelatorio}"
+							styleClass="coleta" disabled="true">
+							<h:graphicImage value="/images/identidade_visual/relatorio.png" />
+							<span class="tituloModulo">Classificação de Produção
+								Intelectual</span>
+						</h:commandLink>
+					</h:panelGroup> <!-- Quando os ícones estão habilitados --> <h:panelGroup
+						rendered="#{iconesColetaHabilitado}">
+						<!-- Habilitado -->
+						<h:commandLink id="btnRelQualisProdIntelectual"
+							action="#{relatorioClassificacaoProducaoIntelectualMBean.entrarConsultaRelatorio}"
+							rendered="#{gestaoProducaoMBean.classificacaoProducaoIntelectualHabilitado}">
+							<h:graphicImage value="/images/identidade_visual/relatorio.png" />
+							<span class="tituloModulo">Classificação de Produção
+								Intelectual</span>
+						</h:commandLink>
+
+						<!-- Desabilitado (via parametro) -->
+						<h:panelGroup
+							rendered="#{!gestaoProducaoMBean.classificacaoProducaoIntelectualHabilitado}"
+							style="opacity:0.5; cursor:default;">
+							<h:graphicImage value="/images/identidade_visual/relatorio.png" />
+							<span class="tituloModulo">Classificação de Produção
+								Intelectual</span>
+						</h:panelGroup>
+
+					</h:panelGroup>
+				</li>
+				<li>
+						<h:commandLink id="btnRelConsolidadoProjetosCooperacaoInstituicao" 
+										action="#{relatorioConsolidadoPCIMBean.carregarFormularioDeConsulta}" disabled="#{!iconesColetaHabilitado}">
+							<h:graphicImage value="/images/identidade_visual/relatorio.png" />
+							<span class="tituloModulo">Consolidação de Projetos - PCI</span>
+						</h:commandLink>
+					</li>
+					<li>
+						<h:commandLink id="btnRelDestaques"
+										action="#{acompanhamentoIndicacaoDestaquesMBean.carregarFormularioDeConsulta}" disabled="#{!iconesColetaHabilitado}">
+							<h:graphicImage value="/images/identidade_visual/relatorio.png" />
+							<span class="tituloModulo">Destaques</span>
+						</h:commandLink>
+					</li>
+					
+				</ul>
+			</div>
+		</div>
+	</ui:composition>
+</html>

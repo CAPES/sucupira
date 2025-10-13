@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:t="http://myfaces.apache.org/tomahawk"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+  <ui:define name="caminhoPagina">
+    <sucupira:linkModulo>
+      <li>Editoras</li>
+      <li>Listar/Alterar</li>
+    </sucupira:linkModulo>
+  </ui:define>
+  <ui:define name="conteudo">
+    <h:form id="formConsulta">
+    
+      <h:panelGroup rendered="#{manutencaoEditoraMBean.autorizado}">
+        <div class="grid_16 painel">
+          <div class="area-legendas destaque">
+            <h:commandLink id="btnCadastro" action="#{manutencaoEditoraMBean.entrarCadastroEditora}">
+              <h:graphicImage value="/images/adicionar.png" /> Cadastrar Editora
+		    </h:commandLink>
+          </div>
+        </div>
+      </h:panelGroup>
+      
+      <div class="grid_16 painel azul">
+        <div class="conteudo-painel">
+          <div class="titulo">Dados para Consulta</div>
+
+          <div class="form-container">
+            <div class="form-grid-1" style="width: 3%;">
+              <h:selectBooleanCheckbox value="#{manutencaoEditoraMBean.checkSigla}" id="checkSigla" />
+            </div>
+            <div class="form-grid-1" style="width: 19%;">
+              <h:outputLabel value="Sigla: " />
+            </div>
+            <div class="form-grid-1" style="width: 30%; text-align: left;">
+              <h:inputText value="#{manutencaoEditoraMBean.sigla}" onclick="check('formConsulta:checkSigla')" />
+            </div>
+          </div>
+
+          <div class="form-container">
+            <div class="form-grid-1" style="width: 3%;">
+              <h:selectBooleanCheckbox value="#{manutencaoEditoraMBean.checkNome}" id="checkNome" />
+            </div>
+            <div class="form-grid-1" style="width: 19%;">
+              <h:outputLabel value="Nome: " />
+            </div>
+            <div class="form-grid-1" style="width: 60%; text-align: left;">
+              <h:inputText value="#{manutencaoEditoraMBean.nome}" onclick="check('formConsulta:checkNome')" />
+            </div>
+          </div>
+
+          <div class="form-container">
+            <div class="form-grid-1" style="width: 3%;">
+              <h:selectBooleanCheckbox value="#{manutencaoEditoraMBean.checkTpEditora}" id="checkTpEditora" />
+            </div>
+            <div class="form-grid-1" style="width: 19%;">
+              <h:outputLabel value="Tipo: " />
+            </div>
+            <div class="form-grid-1" style="width: 30%; text-align: left;">
+              <h:selectOneMenu value="#{manutencaoEditoraMBean.tpEditora}" onclick="check('formConsulta:checkTpEditora')">
+                <f:selectItem itemLabel="--SELECIONE--" itemValue="" />
+                <f:selectItems value="#{manutencaoEditoraMBean.comboTipoEditora}" var="tipoEditora" itemLabel="#{tipoEdito.dsTpEditora}" itemValue="#{tipoEdito}" />
+              </h:selectOneMenu>
+            </div>
+          </div>
+
+          <div class="form-container">
+            <div class="form-grid-1" style="width: 3%;">
+              <h:selectBooleanCheckbox value="#{manutencaoEditoraMBean.checkTpNatureza}" id="checkTpNatureza" />
+            </div>
+            <div class="form-grid-1" style="width: 19%;">
+              <h:outputLabel value="Natureza: " />
+            </div>
+            <div class="form-grid-1" style="width: 30%; text-align: left;">
+              <h:selectOneMenu value="#{manutencaoEditoraMBean.tpNatureza}" onclick="check('formConsulta:checkTpNatureza')">
+                <f:selectItem itemLabel="--SELECIONE--" itemValue=""  />
+                <f:selectItems value="#{manutencaoEditoraMBean.comboTipoNatureza}" var="tipoNature" itemLabel="#{tipoNature.dsTpNaturezaEditora}" itemValue="#{tipoNature}" />
+              </h:selectOneMenu>
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-grid-4" align="center">
+              <h:commandButton id="btnConsultar" action="#{manutencaoEditoraMBean.consultar}" value="Consultar" styleClass="btn" style="width: 15%" />
+              <h:commandButton id="cancelar" value="Cancelar" action="#{manutencaoEditoraMBean.cancelar}" onclick="return cancelarOperacao();" styleClass="btn" style="width: 15%" />
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <h:panelGroup rendered="${not empty manutencaoEditoraMBean.editoras}">
+        <div class="grid_16 painel azul">
+          <div class="conteudo-painel">
+            
+            <div class="area-legendas">
+              <span><h:outputText value="Legenda:"/></span>
+              <span><h:graphicImage value="/images/lupa.png" />: Visualizar</span>
+              <h:panelGroup rendered="#{manutencaoEditoraMBean.autorizado}">
+                <span><h:graphicImage value="/images/alterar.png" />: Alterar</span>
+                <span><h:graphicImage value="/images/remover.png" />: Remover</span>
+              </h:panelGroup>
+            </div>
+            
+            <div class="titulo listagem">Editoras</div>
+            <table class="listagem tablesorter">
+              <thead>
+                <tr>
+                  <th>Sigla</th>
+                  <th>Nome</th>
+                  <th>Tipo</th>
+                  <th>Natureza</th>
+                  <th>URL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <ui:repeat value="#{manutencaoEditoraMBean.editoras}" var="item">
+                  <tr>
+                    <td><h:outputLabel value="#{item.siglaEditora}" /></td>
+                    <td><h:outputLabel value="#{item.nomeEditora}" /></td>
+                    <td><h:outputText value="#{item.tipoEditora.dsTpEditora}" /></td>
+                    <td><h:outputText value="#{item.tipoNatureza.dsTpNaturezaEditora}" /></td>
+                    <td><h:outputText value="#{item.dsUrl}" /></td>
+                    <td style="width: 1%;">
+                      <h:link outcome="/coleta_online/manutencaoEditoras/viewEditoras?popup=true&amp;id_editora=#{item.id}" rel="_blank" 
+                        onclick="window.open(this.href, this.target, 'width=1024,height=750,scrollbars=yes,resizable=yes'); return false">
+                        <h:graphicImage title="Visualizar" value="/images/lupa.png" />
+                      </h:link>
+                    </td>
+                    <h:panelGroup rendered="#{manutencaoEditoraMBean.autorizado}">
+                      <td style="width: 1%;">
+                        <h:commandLink action="#{manutencaoEditoraMBean.preAlterar}">
+                          <f:param name="id_editora" value="#{item.id}" />
+                          <h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar" />
+                        </h:commandLink>
+                      </td>
+                      <td style="width: 1%;">
+                        <h:commandLink action="#{manutencaoEditoraMBean.remover}" title="Remover" onclick="return removerInformacao();">
+                          <h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" />
+                          <f:param name="id_editora" value="#{item.id}" />
+                        </h:commandLink>
+                      </td>
+                    </h:panelGroup>
+                  </tr>
+                </ui:repeat>
+              </tbody>
+            </table>
+            
+            <sucupira:paginacao valueMBean="#{manutencaoEditoraMBean}" reRender="formConsulta" />
+            
+          </div>
+        </div>
+      </h:panelGroup>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,874 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:navigationTabsButtons="http://java.sun.com/jsf/composite/navigationTabsButtons"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/avaliacao_programas/clientelaAvaliacaoPrograma/template/baseClientelaAvaliacaoPrograma.xhtml">
+	
+		<ui:define name="navigationTabs">
+				<navigationTabsButtons:navigationTabs nrAbaAtual="1"
+					managedBean="#{clientelaAvaliacaoProgramaMBean}" />
+		</ui:define>
+	
+		<ui:define name="formContent">
+		
+			<div class="form-container">
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel for="periodoAvaliacaoCombo" value="Período de Avaliação:"/>
+					<h:selectOneMenu id="periodoAvaliacaoCombo" label="periodoAvaliacaoCombo" disabled="#{clientelaAvaliacaoProgramaMBean.alterar}" 
+						value="#{clientelaAvaliacaoProgramaMBean.obj.periodoAvaliacao.id}">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{clientelaAvaliacaoProgramaMBean.periodosAvaliacao}"/>	
+						<!-- <f:ajax event="change" execute="@this" render="formClientela listaPrograma"
+							listener="#{clientelaAvaliacaoProgramaMBean.selecionaPeriodo}" onevent="onEventFunction"/> -->
+						<a4j:ajax execute="@this" event="change" render="formClientela listaPrograma"
+							listener="#{clientelaAvaliacaoProgramaMBean.selecionaPeriodo}" oncomplete="attchPanelEvents()"/>							
+					</h:selectOneMenu>
+				</div>
+			</div>
+			
+			<h:panelGroup id="formClientela">
+				<h:panelGroup rendered="#{clientelaAvaliacaoProgramaMBean.obj.periodoAvaliacao.id != 0}">
+			
+					<h:panelGroup styleClass="form-container" id="comboEtAvaliacao" >
+						<div class="form-grid-2 obrigatorio">
+							<h:outputLabel for="etapaAvaliacaoCombo" value="Etapa de Avaliação:"/>
+							<h:selectOneMenu id="etapaAvaliacaoCombo" label="etapaAvaliacaoCombo" disabled="#{clientelaAvaliacaoProgramaMBean.alterar}"
+								value="#{clientelaAvaliacaoProgramaMBean.obj.etapaAvaliacao.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{clientelaAvaliacaoProgramaMBean.etapasAvaliacao}"/>	
+								<f:ajax event="change" execute="@this"/>
+							</h:selectOneMenu>
+						</div>
+						<div class="form-grid-1" style="width: 5%;">
+							<br/>	
+							<span>
+								<h:graphicImage value="/images/ico-help.png" title="São listadas apenas etapas associadas ao período de avaliação selecionado."/>
+							</span>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup styleClass="form-container" id="comboAAvaliacao" >
+						<div class="form-grid-2 obrigatorio">
+							<h:outputLabel for="areaAvaliacaoCombo" value="Área de Avaliação:"/>
+							<h:selectOneMenu id="areaAvaliacaoCombo" label="areaAvaliacaoCombo" disabled="#{clientelaAvaliacaoProgramaMBean.alterar}" 
+								value="#{clientelaAvaliacaoProgramaMBean.obj.areaAvaliacao.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{clientelaAvaliacaoProgramaMBean.areasAvaliacao}"/>
+								<a4j:ajax execute="@this" event="change" render="listaPrograma" status="selecaoAvaliacao"
+									listener="#{clientelaAvaliacaoProgramaMBean.alterarAreaAvaliacao}" oncomplete="attchPanelEvents()"/>
+							</h:selectOneMenu>
+						</div>
+						<div class="form-grid-1" style="margin-top: 3%;">
+							<a4j:status name="selecaoAvaliacao">
+								<f:facet name="start">
+									<h:graphicImage url="/images/ajax-loader.gif" />
+								</f:facet>
+							</a4j:status>
+						</div>
+					</h:panelGroup>
+			
+					<div class="form-container">
+						<div class="form-grid-2 ">
+							<h:outputLabel for="modalidadeAvaliacaoCombo" value="Modalidade do Programa:"/>
+							<h:selectOneMenu id="modalidadeAvaliacaoCombo"   label="modalidadeAvaliacaoCombo"
+								disabled="#{clientelaAvaliacaoProgramaMBean.alterar}" value="#{clientelaAvaliacaoProgramaMBean.obj.modalidade.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{clientelaAvaliacaoProgramaMBean.modalidadesCadastro}"/>	
+								<a4j:ajax execute="@this" event="change" render="listaPrograma" status="selecaoModalidade"
+									listener="#{clientelaAvaliacaoProgramaMBean.alterarModalidade}" oncomplete="attchPanelEvents()"/>
+									
+							</h:selectOneMenu>
+						</div>
+						<div class="form-grid-1" style="margin-top: 3%;">
+							<a4j:status name="selecaoModalidade">
+								<f:facet name="start">
+									<h:graphicImage url="/images/ajax-loader.gif" />
+								</f:facet>
+							</a4j:status>
+						</div>
+					</div>
+							<div class="form-grid-2">
+								   <h:messages style="color:red" errorClass="Data Inicial: É necessário informar uma data de início válida para o período selecionado." for="dataInicial"/>
+								</div>
+								<div class="form-grid-2">
+								   <h:messages style="color:red" errorClass="Data Final: É necessário informar uma data fim válida para o período selecionado." for="dataFinal"/>
+								</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1 obrigatorio" style="width: 15%;">	
+							<h:outputLabel for="dataInicial" value="Data Inicial"/>
+							<rich:calendar converter="dateConverter" maxlength="10" id="dataInicial" datePattern="dd/MM/yyyy" inputStyle="width: 70%;"
+					        	value="#{clientelaAvaliacaoProgramaMBean.obj.dataInicial}" enableManualInput="true" title="Data Inicial"
+					        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+					        	
+						</div>
+						
+						<div class="form-grid-1 obrigatorio"  style="width: 15%;">
+							<h:outputLabel value="Hora de Início"/>
+							<h:inputText id="horaInicio" datePattern="HH:mm" size="4" maxlength="5" style="width: 30%;"
+								alt="time" value="#{clientelaAvaliacaoProgramaMBean.horaInicio}" enableManualInput="true" title="Hora Inicial"
+										 oninputkeypress="return formatarMascara(this,event,'##:##');"/>
+						</div>
+						
+						<div class="form-grid-1 obrigatorio" style="width: 15%;">	
+							<h:outputLabel for="dataFinal" value="Data Final"/>
+					   		<rich:calendar converter="dateConverter" maxlength="10" id="dataFinal" datePattern="dd/MM/yyyy" inputStyle="width: 70%;"
+					        	value="#{clientelaAvaliacaoProgramaMBean.obj.dataFinal}" enableManualInput="true" title="Data Final"
+					        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+						</div>
+						
+						<div class="form-grid-1 obrigatorio" style="width: 15%;">
+							<h:outputLabel value="Hora de Fim"/>
+							<h:inputText id="horaFim" datePattern="HH:mm" size="4" maxlength="5" style="width: 30%;"
+								alt="time" value="#{clientelaAvaliacaoProgramaMBean.horaFim}" enableManualInput="true" title="Hora Final"
+										 oninputkeypress="return formatarMascara(this,event,'##:##');"/>
+						</div>
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<div class="form-grid-4" >
+				<h:panelGroup id="listaPrograma">
+					<div class="form-container" >
+						<br/>
+						<h:panelGroup styleClass="area-legendas">
+							<span>
+   								<h:outputText value="Legenda:"/>
+   							</span>
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar
+							</span>
+						</h:panelGroup>
+						
+						<br />
+						
+						<rich:panel rendered="#{not empty clientelaAvaliacaoProgramaMBean.listaProgramasAssociados}" header="Programas Associados a Clientela - #{clientelaAvaliacaoProgramaMBean.listaProgramasAssociados.size()}"
+							switchType="client" expanded="false">
+								
+								<span style="text-align: center;">
+									<h5>
+										<h:selectBooleanCheckbox value="#{clientelaAvaliacaoProgramaMBean.marcarTodosAssociadas}">
+											<f:ajax event="change" execute="@this" listener="#{clientelaAvaliacaoProgramaMBean.selecionarTodosAssociados}" 
+												render="programasAssociados"/>
+										</h:selectBooleanCheckbox>
+										<b>
+											<h:outputText value="Marcar todos os programas habilitados."/>
+										</b>
+									</h5>
+								</span>
+								
+								<center>
+									<rich:dataScroller for="programasAssociados" fastStep="3"/>
+								</center>
+								<rich:dataTable id="programasAssociados" styleClass="listagem" var="entidade" rows="50"
+									value="#{clientelaAvaliacaoProgramaMBean.listaProgramasAssociados}"  >
+									<rich:column>
+										<f:facet name="header">
+										</f:facet>
+										<h:selectBooleanCheckbox disabled="#{!entidade.ativo}" id="checkCriterio"
+											value="#{clientelaAvaliacaoProgramaMBean.programaAssociadosMarcados[entidade.programa]}" >
+											<f:ajax event="change" execute="@this" render="programasAssociados"/>
+										</h:selectBooleanCheckbox>
+									</rich:column>
+								
+									<rich:column>
+										<f:facet name="header">
+											Programa
+										</f:facet>
+										<h:outputText value="#{entidade.programa.descricao}" />
+									</rich:column>
+									
+									<rich:column>
+										<f:facet name="header">
+											Instituição de Ensino
+										</f:facet>
+										<h:outputText value="#{entidade.programa.iesPrincipal.nomeSigla}" />
+									</rich:column>
+									
+									<rich:column>
+										<f:facet name="header">
+											Área de Avaliação
+										</f:facet>
+										<h:outputText value="#{entidade.programa.areaConhecimento.areaAvaliacao.nome}"/>
+									</rich:column>
+									
+									<rich:column>
+										<f:facet name="header">
+											Área Básica
+										</f:facet>
+										<h:outputText value="#{entidade.programa.areaConhecimento.nome}" />
+									</rich:column>
+									
+									<rich:column>
+										<f:facet name="header">
+											Modalidade
+										</f:facet>
+										<h:outputText value="#{entidade.programa.modalidade.nome}" />
+									</rich:column>
+									
+									<rich:column>
+										<f:facet name="header">
+											Situação
+										</f:facet>
+										<h:outputText value="#{entidade.programa.situacaoPrograma.tipoSituacao.denominacao}" />
+									</rich:column>
+									
+									<rich:column>
+										<f:facet name="header">
+											M
+										</f:facet>
+										<h:outputText value="#{entidade.programa.csConceitoMestradoAcademico}" />
+									</rich:column>
+									
+									<rich:column>
+										<f:facet name="header">
+											D
+										</f:facet>
+										<h:outputText value="#{entidade.programa.csConceitoDoutorado}" />
+									</rich:column>
+									
+									<rich:column>
+										<f:facet name="header">
+											F
+										</f:facet>
+										<h:outputText value="#{entidade.programa.csConceitoMestradoProfissional}" />
+									</rich:column>
+									
+									<rich:column>
+										<f:facet name="header">
+											Envios
+										</f:facet>
+										<ui:repeat var="calendario" value="#{clientelaAvaliacaoProgramaMBean.obj.periodoAvaliacao.calendarioEventos}">
+											<h:panelGroup rendered="#{clientelaAvaliacaoProgramaMBean.mapaColetaCalendario[entidade.programa].containsKey(calendario)}">
+												<h:link outcome="/coleta_online/envioColeta/dadosFotoEnvioColeta?popup=true" value="#{calendario.anoBase}" 
+													rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<f:param value="#{clientelaAvaliacaoProgramaMBean.mapaColetaCalendario[entidade.programa][calendario]}" 
+														name="id_add_programa" />
+												</h:link>
+												<br />
+											</h:panelGroup>
+										</ui:repeat>
+									</rich:column>
+									
+									<rich:column>
+										<f:facet name="header">
+										</f:facet>
+										<h:link outcome="/gestaoppg/programas/views/viewPrograma?popup=true&amp;id_programa=#{entidade.programa.id}" rel="_blank"
+											onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:link>
+									</rich:column>
+								</rich:dataTable>
+								<center>
+									<rich:dataScroller for="programasAssociados" fastStep="3"/>
+								</center>
+							
+						</rich:panel>
+						<br />
+						
+						<div class="titulo-demonstrativo">Programas Relacionados aos Filtros da Clientela</div>
+						<rich:panel header="Programas que ATENDEM aos critérios de avaliação - #{clientelaAvaliacaoProgramaMBean.paginacaoProgramaCriterio.paginacao.totalRegistros}"
+							switchType="client" expanded="false" headerClass="panel-header" bodyClass="panel-body">
+								
+								<h:messages for="aplicar" errorClass="mensagem erro"/>
+								<h:panelGroup>
+									<h:panelGroup id="situacaoPrograma">
+										<h:messages for="addSituacao" errorClass="mensagem erro"/>
+										<div class="form-container">
+											<div class="form-grid-1" style="width: 3%;">									
+												<br/>
+												<h:selectBooleanCheckbox value="#{clientelaAvaliacaoProgramaMBean.checkTpSituacao}" id="checkSituacao"/>
+											</div>	
+											<div class="form-grid-2">									
+												<h:outputLabel for="idsituacao" value="Situação do Programa:" />										
+												<h:selectOneMenu value="#{clientelaAvaliacaoProgramaMBean.tipoSituacaoCriterio.id}" id="idsituacao" >
+													<f:selectItems value="#{comboBoxMBean.situacaoPrograma}" />
+													<f:ajax event="change" execute="@this" />
+												</h:selectOneMenu>
+											</div>
+											<div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+												<br/>
+												<a4j:commandLink id="addSituacao" style="width: 1%;" actionListener="#{clientelaAvaliacaoProgramaMBean.addSituacaoPrograma}" 
+													render="situacaoPrograma">
+													<h:graphicImage url="/images/adicionar.png" alt="Adicionar Situação de Programa" title="Adicionar Situação de Programa"/>
+												</a4j:commandLink>
+											</div>
+										</div>
+										<h:panelGroup rendered="#{not empty clientelaAvaliacaoProgramaMBean.situacaoProgramaAdicionadas}">
+											<div class="form-container">
+											
+												<h:messages for="removeSituacao" errorClass="mensagem erro"/>
+												<div class="form-grid-1" style="width: 3%;">									
+													<br/>
+												</div>
+												<div class="form-grid-2" >
+													<table class="listagem">
+														<thead>
+															<tr>
+																<td colspan="2">
+																	<b><h:outputText value="Situações de Programa Adicionadas"/></b>
+																</td>
+															</tr>
+														</thead>
+														<ui:repeat var="situacao" value="#{clientelaAvaliacaoProgramaMBean.situacaoProgramaAdicionadas}">
+															<tr>
+																<td>
+																	<h:outputText value="#{situacao.denominacao}"/>
+																</td>
+																<td style="width: 1%;">
+																	<a4j:commandLink id="removeSituacao" actionListener="#{clientelaAvaliacaoProgramaMBean.removeSituacaoAdicionada}" 
+																		render="situacaoPrograma">
+																		<a4j:param name="idSituacao" value="#{situacao.id}" />
+																		<h:graphicImage value="/images/remover.png" alt="Remover Situação de Programa" title="Remover Situação de Programa"/>
+																	</a4j:commandLink>
+																</td>
+															</tr>
+														</ui:repeat>
+													</table>
+												</div>
+											</div>
+										</h:panelGroup>
+									</h:panelGroup>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 3%;">									
+											<br/>
+											<h:selectBooleanCheckbox value="#{clientelaAvaliacaoProgramaMBean.checkAssociacao}" id="checkAssociacao"/>
+										</div>
+										<div class="form-grid-2">									
+											<h:outputLabel for="idAssociacao" value="Programas em Associação?:" />										
+											<h:selectOneMenu value="#{clientelaAvaliacaoProgramaMBean.emAssociacaoCriterio}" id="idAssociacao" >
+												<f:selectItems value="#{comboBoxMBean.simNao}" />
+												<f:ajax event="change" execute="@this" />
+											</h:selectOneMenu>
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 3%;">									
+											<br/>
+											<h:selectBooleanCheckbox value="#{clientelaAvaliacaoProgramaMBean.checkDataInicio}" id="checkDataInicio"/>
+										</div>
+										<div class="form-grid-1">									
+											<h:outputLabel for="dataInicio" value="Data de Início:" />										
+											<h:selectOneMenu value="#{clientelaAvaliacaoProgramaMBean.operadorCriterio}" id="idOperador" >
+												<f:selectItems value="#{clientelaAvaliacaoProgramaMBean.operadoresComparacao}" />
+												<f:ajax event="change" execute="@this" />
+											</h:selectOneMenu>
+										</div>
+										<div class="form-grid-1">
+											<br />
+											<rich:calendar converter="dateConverter" maxlength="10" id="dataInicio" datePattern="dd/MM/yyyy" inputStyle="width: 50%;"
+									        	value="#{clientelaAvaliacaoProgramaMBean.dataInicioCriterio}" enableManualInput="true" title="Data de Início"
+									        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 3%;">									
+											<br/>
+											<h:selectBooleanCheckbox value="#{clientelaAvaliacaoProgramaMBean.checkQntColeta}" id="checkQntColeta"/>
+										</div>
+										<div class="form-grid-1">									
+											<h:outputLabel value="Quantidade de Coletas enviados:" />										
+											<h:selectOneMenu value="#{clientelaAvaliacaoProgramaMBean.operadorColeta}">
+												<f:selectItems value="#{clientelaAvaliacaoProgramaMBean.operadoresComparacao}" />
+												<f:ajax event="change" execute="@this" />
+											</h:selectOneMenu>
+										</div>
+										<div class="form-grid-1">									
+											<br />										
+											<h:selectOneMenu value="#{clientelaAvaliacaoProgramaMBean.qntColeta}">
+												<f:selectItems value="#{clientelaAvaliacaoProgramaMBean.quantidadesColeta}" />
+												<f:ajax event="change" execute="@this" />
+											</h:selectOneMenu>
+										</div>
+									</div>
+	                                
+	                                <c:if test="#{clientelaAvaliacaoProgramaMBean.tipoEtapa.homologacaoCTC}">
+	                                  <h:panelGroup id="notaAtual">
+	                                    <h:messages for="addNotaAtual" errorClass="mensagem erro" />
+	                                    <div class="form-container">
+	                                      <div class="form-grid-1" style="width: 3%;">
+	                                        <br/>
+	                                        <h:selectBooleanCheckbox value="#{clientelaAvaliacaoProgramaMBean.checkNotaAtual}" id="checkNotaAtual"/>
+	                                      </div>
+	                                      <div class="form-grid-1">
+	                                        <h:outputLabel for="idNotaAtual" value="Nota atual do Programa:" />
+	                                        <h:selectOneMenu value="#{clientelaAvaliacaoProgramaMBean.notaAtual}" id="idNotaAtual">
+	                                          <f:selectItems value="#{clientelaAvaliacaoProgramaMBean.comboCursoConceito}"/>
+	                                          <f:ajax event="change" execute="@this" />
+	                                        </h:selectOneMenu>
+	                                      </div>
+	                                      <div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+	                                        <br/>
+	                                        <a4j:commandLink id="addNotaAtual" style="width: 1%;" actionListener="#{clientelaAvaliacaoProgramaMBean.addNotaAtual}" render="notaAtual"
+	                                          onclick="check('form:checkNotaAtual')">
+	                                          <h:graphicImage url="/images/adicionar.png" alt="Adicionar Nota Atual do Programa" title="Adicionar Nota Atual do Programa"/>
+	                                        </a4j:commandLink>
+	                                      </div>
+	                                    </div>
+	                                    <h:panelGroup rendered="#{not empty clientelaAvaliacaoProgramaMBean.notaAtualAdicionadas}">
+	                                      <div class="form-container">
+	                                        <h:messages for="removeNotaAtual" errorClass="mensagem erro" />
+	                                        <div class="form-grid-1" style="width: 3%;">
+	                                          <br/>
+	                                        </div>
+	                                        <div class="form-grid-1">
+	                                          <table class="listagem">
+	                                            <thead>
+	                                              <tr>
+	                                                <td colspan="2">
+	                                                  <b><h:outputText value="Notas Atuais Adicionadas"/></b>
+	                                                </td>
+	                                              </tr>
+	                                            </thead>
+	                                            <ui:repeat var="nAtualAdicionada" value="#{clientelaAvaliacaoProgramaMBean.notaAtualAdicionadas}">
+	                                              <tr>
+	                                                <td>
+	                                                  <h:outputText value="#{nAtualAdicionada}"/>
+	                                                </td>
+	                                                <td style="width: 1%;">
+	                                                  <a4j:commandLink id="removeNotaAtual" actionListener="#{clientelaAvaliacaoProgramaMBean.removeNotaAtual}" render="notaAtual">
+	                                                    <a4j:param name="nAtualAdicionada" value="#{nAtualAdicionada}" />
+	                                                    <h:graphicImage value="/images/remover.png" alt="Remover Nota Atual do Programa" title="Remover Nota Atual do Programa"/>
+	                                                  </a4j:commandLink>
+	                                                </td>
+	                                              </tr>
+	                                            </ui:repeat>
+	                                          </table>
+	                                        </div>
+	                                      </div>
+	                                    </h:panelGroup>
+	                                  </h:panelGroup>
+	                                  
+	                                  <c:if test="#{clientelaAvaliacaoProgramaMBean.faseEtapa.analise}">
+	                                    <h:panelGroup id="notaAvaliacao">
+	                                      <h:messages for="addNotaAvaliacao" errorClass="mensagem erro" />
+	                                      <div class="form-container">
+	                                        <div class="form-grid-1" style="width: 3%;">
+	                                          <br/>
+	                                          <h:selectBooleanCheckbox value="#{clientelaAvaliacaoProgramaMBean.checkNotaAvaliacao}" id="checkNotaAvaliacao"/>
+	                                        </div>
+	                                        <div class="form-grid-1">
+	                                          <h:outputLabel for="idNotaAvaliacao" value="Nota da Avaliação:" />
+	                                          <h:selectOneMenu value="#{clientelaAvaliacaoProgramaMBean.notaAvaliacao}" id="idNotaAvaliacao">
+	                                            <f:selectItems value="#{clientelaAvaliacaoProgramaMBean.comboCursoConceito}"/>
+	                                            <f:ajax event="change" execute="@this" />
+	                                          </h:selectOneMenu>
+	                                        </div>
+	                                        <div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+	                                          <br/>
+	                                          <a4j:commandLink id="addNotaAvaliacao" style="width: 1%;" actionListener="#{clientelaAvaliacaoProgramaMBean.addNotaAvaliacao}" render="notaAvaliacao"
+	                                            onclick="check('form:checkNotaAvaliacao')">
+	                                            <h:graphicImage url="/images/adicionar.png" alt="Adicionar Nota da Avaliação de Programa" title="Adicionar Nota da Avaliação de Programa"/>
+	                                          </a4j:commandLink>
+	                                        </div>
+	                                      </div>
+	                                      <h:panelGroup rendered="#{not empty clientelaAvaliacaoProgramaMBean.notaAvaliacaoAdicionadas}">
+	                                        <div class="form-container">
+	                                          <h:messages for="removeNotaAvaliacao" errorClass="mensagem erro" />
+	                                          <div class="form-grid-1" style="width: 3%;">
+	                                            <br/>
+	                                          </div>
+	                                          <div class="form-grid-1">
+	                                            <table class="listagem">
+	                                              <thead>
+	                                                <tr>
+	                                                  <td colspan="2">
+	                                                    <b><h:outputText value="Notas da Avaliação Adicionadas"/></b>
+	                                                  </td>
+	                                                </tr>
+	                                              </thead>
+	                                              <ui:repeat var="nAvaliacaoAdicionada" value="#{clientelaAvaliacaoProgramaMBean.notaAvaliacaoAdicionadas}">
+	                                                <tr>
+	                                                  <td>
+	                                                    <h:outputText value="#{nAvaliacaoAdicionada}"/>
+	                                                  </td>
+	                                                  <td style="width: 1%;">
+	                                                    <a4j:commandLink id="removeNotaAvaliacao" actionListener="#{clientelaAvaliacaoProgramaMBean.removeNotaAvaliacao}" render="notaAvaliacao">
+	                                                      <a4j:param name="nAvaliacaoAdicionada" value="#{nAvaliacaoAdicionada}" />
+	                                                      <h:graphicImage value="/images/remover.png" alt="Remover Nota da Avaliação do Programa" title="Remover Nota da Avaliação do Programa"/>
+	                                                    </a4j:commandLink>
+	                                                  </td>
+	                                                </tr>
+	                                              </ui:repeat>
+	                                            </table>
+	                                          </div>
+	                                        </div>
+	                                      </h:panelGroup>
+	                                    </h:panelGroup>
+	                                  </c:if>
+	                                  
+	                                  <c:if test="#{clientelaAvaliacaoProgramaMBean.faseEtapa.reconsideracao}">
+	                                    <h:panelGroup id="notaAvaliacao">
+	                                      <h:messages for="addNotaAvaliacao" errorClass="mensagem erro" />
+	                                      <div class="form-container">
+	                                        <div class="form-grid-1" style="width: 3%;">
+	                                          <br/>
+	                                          <h:selectBooleanCheckbox value="#{clientelaAvaliacaoProgramaMBean.checkNotaAvaliacao}" id="checkNotaAvaliacao"/>
+	                                        </div>
+	                                        <div class="form-grid-1">
+	                                          <h:outputLabel for="idNotaAvaliacao" value="Nota da Reconsideração:" />
+	                                          <h:selectOneMenu value="#{clientelaAvaliacaoProgramaMBean.notaAvaliacao}" id="idNotaAvaliacao">
+	                                            <f:selectItems value="#{clientelaAvaliacaoProgramaMBean.comboCursoConceito}"/>
+	                                            <f:ajax event="change" execute="@this" />
+	                                          </h:selectOneMenu>
+	                                        </div>
+	                                        <div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+	                                          <br/>
+	                                          <a4j:commandLink id="addNotaAvaliacao" style="width: 1%;" actionListener="#{clientelaAvaliacaoProgramaMBean.addNotaAvaliacao}" render="notaAvaliacao"
+	                                            onclick="check('form:checkNotaAvaliacao')">
+	                                            <h:graphicImage url="/images/adicionar.png" alt="Adicionar Nota da Reconsideração de Avaliação de Programa" title="Adicionar Nota da Reconsideração de Avaliação de Programa"/>
+	                                          </a4j:commandLink>
+	                                        </div>
+	                                      </div>
+	                                      <h:panelGroup rendered="#{not empty clientelaAvaliacaoProgramaMBean.notaAvaliacaoAdicionadas}">
+	                                        <div class="form-container">
+	                                          <h:messages for="removeNotaAvaliacao" errorClass="mensagem erro" />
+	                                          <div class="form-grid-1" style="width: 3%;">
+	                                            <br/>
+	                                          </div>
+	                                          <div class="form-grid-1">
+	                                            <table class="listagem">
+	                                              <thead>
+	                                                <tr>
+	                                                  <td colspan="2">
+	                                                    <b><h:outputText value="Notas da Reconsideração de Avaliação Adicionadas"/></b>
+	                                                  </td>
+	                                                </tr>
+	                                              </thead>
+	                                              <ui:repeat var="nAvaliacaoAdicionada" value="#{clientelaAvaliacaoProgramaMBean.notaAvaliacaoAdicionadas}">
+	                                                <tr>
+	                                                  <td>
+	                                                    <h:outputText value="#{nAvaliacaoAdicionada}"/>
+	                                                  </td>
+	                                                  <td style="width: 1%;">
+	                                                    <a4j:commandLink id="removeNotaAvaliacao" actionListener="#{clientelaAvaliacaoProgramaMBean.removeNotaAvaliacao}" render="notaAvaliacao">
+	                                                      <a4j:param name="nAvaliacaoAdicionada" value="#{nAvaliacaoAdicionada}" />
+	                                                      <h:graphicImage value="/images/remover.png" alt="Remover Nota da Reconsideração de Avaliação do Programa" title="Remover Nota da Reconsideração de Avaliação do Programa"/>
+	                                                    </a4j:commandLink>
+	                                                  </td>
+	                                                </tr>
+	                                              </ui:repeat>
+	                                            </table>
+	                                          </div>
+	                                        </div>
+	                                      </h:panelGroup>
+	                                    </h:panelGroup>
+	                                  </c:if>
+	                                </c:if>
+									
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<a4j:commandButton id="limpa" styleClass="btn" style="width: 15%;" value="Limpar Critérios" status="executarCriterio"
+											 	actionListener="#{clientelaAvaliacaoProgramaMBean.limpaCriterios}" render="listaPrograma" oncomplete="attchPanelEvents(true)"/>
+											<a4j:commandButton styleClass="btn" id="aplicar" value="Aplicar Critérios" render="listaPrograma"
+												actionListener="#{clientelaAvaliacaoProgramaMBean.aplicaCriterios}" style="width: 15%;" oncomplete="attchPanelEvents(true)"/>
+										</div>
+									</div>
+									
+									<br />
+									
+									<a4j:status name="executarCriterio">
+										<f:facet name="start">
+											<h:graphicImage url="/images/ajax-loader.gif" />
+										</f:facet>
+										<f:facet name="stop">
+									
+											<h:panelGroup rendered="#{not empty clientelaAvaliacaoProgramaMBean.listaProgramasCriterio}">
+												
+												<span style="text-align: center;">
+													<h5>
+														<h:selectBooleanCheckbox value="#{clientelaAvaliacaoProgramaMBean.marcarTodosCriterio}">
+															<f:ajax event="change" execute="@this" listener="#{clientelaAvaliacaoProgramaMBean.selecionarTodosCriterio}" 
+																render="programasCriterio"/>
+														</h:selectBooleanCheckbox>
+														<b><h:outputText value="Selecionar todos os #{clientelaAvaliacaoProgramaMBean.paginacaoProgramaCriterio.paginacao.totalRegistros} programas." /></b>
+													</h5>
+												</span>
+												
+												<h:panelGroup id="programasCriterio">
+												
+													<h:dataTable styleClass="listagem" var="programa" value="#{clientelaAvaliacaoProgramaMBean.listaProgramasCriterio}" >
+														<h:column>
+															<f:facet name="header">
+															</f:facet>
+															<h:selectBooleanCheckbox id="checkCriterio" value="#{clientelaAvaliacaoProgramaMBean.programaCriterioMarcados[programa]}" 
+																styleClass="programaCriterio">
+															</h:selectBooleanCheckbox>
+														</h:column>
+													
+														<h:column>
+															<f:facet name="header">
+																Programa
+															</f:facet>
+															<h:outputText value="#{programa.descricao}" />
+														</h:column>
+														
+														<h:column>
+															<f:facet name="header">
+																Instituição de Ensino
+															</f:facet>
+															<h:outputText value="#{programa.iesPrincipal.nomeSigla}" />
+														</h:column>
+														
+														<h:column>
+															<f:facet name="header">
+																Área de Avaliação
+															</f:facet>
+															<h:outputText value="#{programa.areaConhecimento.areaAvaliacao.nome}"/>
+														</h:column>
+														
+														<h:column>
+															<f:facet name="header">
+																Área Básica
+															</f:facet>
+															<h:outputText value="#{programa.areaConhecimento.nome}" />
+														</h:column>
+														
+														<h:column>
+															<f:facet name="header">
+																Modalidade
+															</f:facet>
+															<h:outputText value="#{programa.modalidade.nome}" />
+														</h:column>
+														
+														<h:column>
+															<f:facet name="header">
+																Situação
+															</f:facet>
+															<h:outputText value="#{programa.situacaoPrograma.tipoSituacao.denominacao}" />
+														</h:column>
+														
+														<h:column>
+															<f:facet name="header">
+																M
+															</f:facet>
+															<h:outputText value="#{programa.csConceitoMestradoAcademico}" />
+														</h:column>
+														
+														<h:column>
+															<f:facet name="header">
+																D
+															</f:facet>
+															<h:outputText value="#{programa.csConceitoDoutorado}" />
+														</h:column>
+														
+														<h:column>
+															<f:facet name="header">
+																F
+															</f:facet>
+															<h:outputText value="#{programa.csConceitoMestradoProfissional}" />
+														</h:column>
+														
+														<h:column>
+															<f:facet name="header">
+																Envios
+															</f:facet>
+															<ui:repeat var="calendario" value="#{clientelaAvaliacaoProgramaMBean.obj.periodoAvaliacao.calendarioEventos}">
+																<h:panelGroup rendered="#{clientelaAvaliacaoProgramaMBean.mapaColetaCalendario[programa].containsKey(calendario)}">
+																	<h:link outcome="/coleta_online/envioColeta/dadosFotoEnvioColeta?popup=true" value="#{calendario.anoBase}" 
+																		rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																		<f:param value="#{clientelaAvaliacaoProgramaMBean.mapaColetaCalendario[programa][calendario]}" 
+																			name="id_add_programa" />
+																	</h:link>
+																	<br />
+																</h:panelGroup>
+															</ui:repeat>
+														</h:column>
+														
+														<h:column>
+															<f:facet name="header">
+															</f:facet>
+															<h:link outcome="/gestaoppg/programas/views/viewPrograma?popup=true&amp;id_programa=#{programa.id}" rel="_blank"
+																onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+															</h:link>
+														</h:column>
+													</h:dataTable>
+													
+												</h:panelGroup>
+												
+												<sucupira:paginacaoListagem valueMBean="#{clientelaAvaliacaoProgramaMBean.paginacaoProgramaCriterio}" reRender="programasCriterio" 
+													metodoCarregamentoDados="#{clientelaAvaliacaoProgramaMBean.carregarProgramasCriterios}">
+												</sucupira:paginacaoListagem>
+												
+										</h:panelGroup>
+									</f:facet>
+								</a4j:status>
+								
+								</h:panelGroup>
+						</rich:panel>
+						
+						<br />
+						
+						<rich:panel header="Programas que NÃO ATENDEM aos critérios de avaliação - #{clientelaAvaliacaoProgramaMBean.paginacaoProgramaExcecao.paginacao.totalRegistros}"
+							switchType="client" expanded="false" headerClass="panel-header-1" bodyClass="panel-body-1">
+								
+								<h:panelGroup rendered="#{not empty clientelaAvaliacaoProgramaMBean.listaProgramasExcecao}">
+								
+									<span style="text-align: center">
+										<h5>
+											<h:selectBooleanCheckbox value="#{clientelaAvaliacaoProgramaMBean.marcarTodosExcecao}">
+												<f:ajax event="change" execute="@this" listener="#{clientelaAvaliacaoProgramaMBean.selecionarTodosExcecao}" 
+													render="programasExcecao"/>
+											</h:selectBooleanCheckbox>
+											<b><h:outputText value="Selecionar todos os #{clientelaAvaliacaoProgramaMBean.paginacaoProgramaExcecao.paginacao.totalRegistros} programas." /></b>
+										</h5>
+									</span>
+								
+									<h:panelGroup id="programasExcecao">
+									
+										<h:dataTable styleClass="listagem" var="programa" value="#{clientelaAvaliacaoProgramaMBean.listaProgramasExcecao}" >
+											<h:column>
+												<f:facet name="header">
+												</f:facet>
+												<h:selectBooleanCheckbox id="checkExcecao" value="#{clientelaAvaliacaoProgramaMBean.programaExcecaoMarcados[programa]}" 
+													styleClass="programaExcecao">
+												</h:selectBooleanCheckbox>
+											</h:column>
+										
+											<h:column>
+												<f:facet name="header">
+													Programa
+												</f:facet>
+												<h:outputText value="#{programa.descricao}" />
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													Instituição de Ensino
+												</f:facet>
+												<h:outputText value="#{programa.iesPrincipal.nomeSigla}" />
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													Área de Avaliação
+												</f:facet>
+												<h:outputText value="#{programa.areaConhecimento.areaAvaliacao.nome}"/>
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													Área Básica
+												</f:facet>
+												<h:outputText value="#{programa.areaConhecimento.nome}" />
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													Modalidade
+												</f:facet>
+												<h:outputText value="#{programa.modalidade.nome}" />
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													Situação
+												</f:facet>
+												<h:outputText value="#{programa.situacaoPrograma.tipoSituacao.denominacao}" />
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													M
+												</f:facet>
+												<h:outputText value="#{programa.csConceitoMestradoAcademico}" />
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													D
+												</f:facet>
+												<h:outputText value="#{programa.csConceitoDoutorado}" />
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													F
+												</f:facet>
+												<h:outputText value="#{programa.csConceitoMestradoProfissional}" />
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													Envios
+												</f:facet>
+												<ui:repeat var="calendario" value="#{clientelaAvaliacaoProgramaMBean.obj.periodoAvaliacao.calendarioEventos}">
+													<h:panelGroup rendered="#{clientelaAvaliacaoProgramaMBean.mapaColetaCalendario[programa].containsKey(calendario)}">
+														<h:link outcome="/coleta_online/envioColeta/dadosFotoEnvioColeta?popup=true" value="#{calendario.anoBase}" 
+															rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<f:param value="#{clientelaAvaliacaoProgramaMBean.mapaColetaCalendario[programa][calendario]}" 
+																name="id_add_programa" />
+														</h:link>
+														<br />
+													</h:panelGroup>
+												</ui:repeat>
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+												</f:facet>
+												<h:link outcome="/gestaoppg/programas/views/viewPrograma?popup=true&amp;id_programa=#{programa.id}" rel="_blank"
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:link>
+											</h:column>
+										</h:dataTable>
+										
+									</h:panelGroup>
+									<sucupira:paginacaoListagem valueMBean="#{clientelaAvaliacaoProgramaMBean.paginacaoProgramaExcecao}" reRender="programasExcecao" 
+										metodoCarregamentoDados="#{clientelaAvaliacaoProgramaMBean.carregarProgramasExcecao}">
+									</sucupira:paginacaoListagem>
+							</h:panelGroup>
+							
+						</rich:panel>
+						
+					</div>
+				</h:panelGroup>
+			</div>
+			<script type="text/javascript">
+				function onEventFunction(data) {
+				    var status = data.status;
+				    if(status == "success"){
+				    	attchPanelEvents();
+					}
+				}
+
+				function attchPanelEvents(manterPanelBodyExpandido){
+					console.log(manterPanelBodyExpandido);
+					jQuery(".panel-header").on("click", function(){
+						jQuery(".panel-body").css("display", jQuery(".panel-body").css("display") == "none"?"block":"none");
+					});
+
+					jQuery(".panel-header-1").on("click", function(){
+						jQuery(".panel-body-1").css("display", jQuery(".panel-body-1").css("display") == "none"?"block":"none");
+					});
+
+					if(manterPanelBodyExpandido){
+						console.log("Expandindo panel com para metro passado");
+						jQuery(".panel-body").css("display", "block");	
+					}					
+				}
+				
+				attchPanelEvents();
+			</script>			
+		</ui:define>
+		
+		<br/>
+		<ui:define name="navigationButtons">
+			<navigationTabsButtons:navigationButtons nrAbaAtual="1" isSalvarContinuar="false" managedBean="#{clientelaAvaliacaoProgramaMBean}"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

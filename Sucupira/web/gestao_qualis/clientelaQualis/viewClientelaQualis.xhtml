@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Visualizar Agenda/Clientela Qualis</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					
+					<div class="titulo">
+						Dados da Clientela
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 15%;">
+							<b><h:outputText value="Evento de Classificação"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="eventoClassificacao" value="#{clientelaQualisMBean.obj.evento.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 15%;">
+							<b><h:outputText value="Área de Avaliação:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="areaAvaliacao" value="#{clientelaQualisMBean.obj.area.nome}"/>
+						</div>	
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 15%;">
+							<b><h:outputText value="Tipo de Comissão:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="tipoComissao" value="#{clientelaQualisMBean.tipoComissao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 15%;">
+							<b><h:outputText value="Evento Associado:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="eventoAssociado" value="#{clientelaQualisMBean.eventoSAE}"/>
+						</div>	
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 15%;">
+							<b><h:outputText value="Período:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{clientelaQualisMBean.obj.dataInicial}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+							<h:outputText value=" a "/>
+							<h:outputText value="#{clientelaQualisMBean.obj.dataFinal}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</div>	
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							<div class="titulo">
+								<h:outputText value="Consultores Associados"/>
+								-
+								<h:outputText value="#{clientelaQualisMBean.consultoresAssociados.size()}"/>
+					        </div>
+					        
+					        <table class="listagem">
+								<thead>
+									<tr>
+										<th>Documento</th>
+										<th>Nome do Consultor</th>
+										<th>Instituição de Ensino</th>
+									</tr>
+								</thead>
+								
+								<c:forEach items="#{clientelaQualisMBean.consultoresAssociados}" var="c">
+									<tr>
+										<td>
+											<h:outputText value="#{c.relacionamento.subPapel.pessoa.tipoIdentificador.dsTipoIdentificador}"/>
+											-
+											<h:outputText value="#{c.relacionamento.subPapel.pessoa.dsIdentificadorRegistrado}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{c.relacionamento.subPapel.pessoa.nmPessoa}"/>
+											<b><h:outputText value="#{clientelaQualisMBean.isCoordenadorArea(c.relacionamento.subPapel.pessoa.id)}" /></b>
+										</td>
+										
+										<td>
+											<h:outputText value="#{c.relacionamento.superPapel.pessoa.nmPessoa}"/>
+										</td>
+									</tr>
+								</c:forEach>
+							</table>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="voltar" value="Voltar" 
+								onclick="javascript:history.go(-1)" style="width: 15%;"/>										
+						</div>
+					</div>
+				</div>
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

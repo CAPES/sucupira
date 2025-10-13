@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Item de Formulário</li>
+				<li>Cadastrar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form>
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{listaValorItemMBean.irParaListar()}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Itens de Formulário
+						</h:commandLink>
+					</div>
+				</div>						
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">							
+							<div class="titulo">
+								Dados do Item de Formulário
+							</div>	
+							
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio">	
+									<h:outputLabel value="Item de Formulário" />
+									<h:inputText id="itemFormulario" label="Item de Formulário" maxlength="255" value="#{listaValorItemMBean.obj.nome}" />
+								</div>
+							</div>	
+							
+							<a4j:region>
+								<h:panelGroup layout="block" id="itensFormulario">
+									<div class="form-grid-2">
+										<h:messages for="add_item" errorClass="mensagem erro"/>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-2 obrigatorio">
+											<h:outputLabel value="Nome do Item" />
+											<h:inputText id="nomeItem" label="Nome do Item" maxlength="255" value="#{listaValorItemMBean.itemFormularioAdicionado.valor}" />
+										</div>
+										
+										<div class="form-grid-1">
+											<br/>
+											<h:commandLink title="Adicionar Valor do Item" id="add_item" style="width: 3%;" action="#{listaValorItemMBean.adicionarItem}" >														
+												<h:graphicImage url="/images/adicionar.png"/>
+											</h:commandLink>										
+										</div>
+									</div>
+									
+									<h:panelGroup layout="block" styleClass="form-container" id="itensAdicionados" 
+									rendered="#{not empty listaValorItemMBean.controladorOrdenacao.itens}">
+										<br/>
+										<div class="area-legendas" style="width: 50%;">
+											<span>
+						       					Segure e arraste os itens para movê-los.
+						       				</span>
+						       			</div>
+						       			<br/>
+						       			<table class="listagem" style="width: 51%;"> 
+											<caption>Nomes do Item</caption>
+						       			
+						       			</table>
+									
+										<rich:dragIndicator id="ind" draggingClass="default">
+									        Solte o item na posição desejada.
+									    </rich:dragIndicator>
+									    
+									    <div class="form-grid-4" id="item">
+							        		<h:dataTable id="itens" style="width: 50%;" styleClass="listagem" 
+							        		columnClasses="coluna_icone,, coluna_icone, coluna_icone" 
+							        		value="#{listaValorItemMBean.controladorOrdenacao.itens.toArray()}" var="i">
+							        		
+			           						<h:column style="width:1%;">
+<!-- 												<f:facet name="header"> -->
+<!-- 													<div> -->
+<!-- 														<h:outputText value="Ordem"/> -->
+<!-- 													</div> -->
+<!-- 												</f:facet> -->
+												
+												<rich:panel>
+													<a4j:outputPanel layout="block" styleClass="default">
+														<rich:dragSource type="item" dragValue="#{i.nrOrdem}" dragIndicator="ind"/>
+														<h:outputText value="#{i.nrOrdem}" />
+													</a4j:outputPanel>
+													<rich:dropTarget acceptedTypes="item" dropValue="#{i.nrOrdem}" dropListener="#{listaValorItemMBean.reordenaItens}" 
+														render="itensAdicionados"/>
+												</rich:panel>
+											</h:column>
+									
+											<h:column>
+<!-- 												<f:facet name="header"> -->
+<!-- 													<div align="left"> -->
+<!-- 														<h:outputText value="Nome"/> -->
+<!-- 													</div> -->
+<!-- 												</f:facet> -->
+												
+												<rich:panel>
+													<a4j:outputPanel layout="block" styleClass="default">
+														<rich:dragSource type="item" dragValue="#{i.nrOrdem}" dragIndicator="ind"/>
+														<h:outputText value="#{i.objeto.valor}"/>
+													</a4j:outputPanel>
+													<rich:dropTarget acceptedTypes="item" dropValue="#{i.nrOrdem}" dropListener="#{listaValorItemMBean.reordenaItens}" 
+														render="itensAdicionados"/>
+												</rich:panel>
+											</h:column>
+											
+											<h:column headerClass="noSorter" style="width:1%;">
+												<a4j:commandLink title="Alterar" action="#{listaValorItemMBean.preAlterarItem}" id="btnAlteraItem" render="@form">
+													<h:graphicImage value="/images/alterar.png" alt="Alterar"/>
+													<f:param name="index" value="#{i.nrOrdem}"/>
+												</a4j:commandLink>
+											</h:column>
+											
+											<h:column headerClass="noSorter" style="width:1%;">
+												<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false" action="#{listaValorItemMBean.removerItem}">
+													<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+													<f:param name="index" value="#{i.nrOrdem}"/>
+												</h:commandLink>
+											</h:column>
+							        	</h:dataTable>
+						        		</div>    
+									</h:panelGroup>								
+							</h:panelGroup>	
+							</a4j:region>	
+							
+							<div class="form-container">									
+								<div class="form-grid-4 obrigatorio" align="center">							
+									<h:commandButton styleClass="btn" id="btnCadastrar" action="#{listaValorItemMBean.cadastrarAlterar}" 
+										value="Cadastrar" style="width: 15%;" rendered="#{!listaValorItemMBean.alterar}"/>	
+									
+									<h:commandButton styleClass="btn" id="btnAlterar" action="#{listaValorItemMBean.cadastrarAlterar}" 
+										value="Alterar" style="width: 15%;" rendered="#{listaValorItemMBean.alterar}"/>	
+									
+									<h:commandButton styleClass="btn" id="btnCancelarAlterar" value="Cancelar" action="#{listaValorItemMBean.cancelarAlterar()}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{listaValorItemMBean.alterar}"/>	
+									
+									<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{listaValorItemMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{!listaValorItemMBean.alterar}"/>	
+								</div>
+							</div>
+						</div>
+					</div>
+					</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

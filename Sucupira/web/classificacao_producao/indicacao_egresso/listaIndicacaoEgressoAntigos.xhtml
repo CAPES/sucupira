@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/classificacao_producao/indicacao_egresso/indicacaoEgresso.xhtml">
+		
+		<ui:define name="formContent">
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 3%">
+				</div>
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel for="evento" value="Evento de indicação de egressos de destaque:"/>
+					<h:selectOneMenu id="evento" value="#{listagemIndicacaoEgressoAntigosMBean.idEvento}" 
+						valueChangeListener="#{listagemIndicacaoEgressoAntigosMBean.carregarFiltros}" >
+						<a4j:ajax event="change" execute="@this" render="form:filtros" />
+						<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+						<f:selectItems value="#{listagemIndicacaoEgressoAntigosMBean.eventosCombo}"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+			<h:panelGroup id="filtros">
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkAnoBase" value="#{listagemIndicacaoEgressoAntigosMBean.checkAnoBase}"/>
+					</div>
+					<div class="form-grid-1">
+						<h:outputLabel for="anoBase" value="Ano-base:"/>
+						<h:selectManyListbox id="anoBase" value="#{listagemIndicacaoEgressoAntigosMBean.anosBaseSelecionados}" 
+								style="background-color: #FAFAFA"
+								onclick="check('checkAnoBase')" size="4" >
+							<f:selectItems value="#{listagemIndicacaoEgressoAntigosMBean.anos}"/>
+						</h:selectManyListbox>
+					</div>
+					<div class="form-grid-1">
+						<br/>
+						<h:graphicImage
+								title="Para selecionar mais de um item, clique no primeiro item desejado, aperte a tecla &quot;ctrl&quot; (para windows) ou &quot;command&quot; (para Macintoch). Selecione os demais itens da mesma forma."
+								value="/images/ico-help.png" />
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkEgressos" value="#{listagemIndicacaoEgressoAntigosMBean.checkEgressos}"/>
+					</div>
+					<div class="form-grid-2">
+						<h:outputLabel for="egresso" value="Egresso:"/>
+						<h:selectManyListbox id="egresso" value="#{listagemIndicacaoEgressoAntigosMBean.idsEgressosSelecionados}" 
+								onclick="check('checkEgressos')" size="5" style="background-color: #FAFAFA" >
+							<f:selectItems value="#{listagemIndicacaoEgressoAntigosMBean.egressosCombo}"/>
+						</h:selectManyListbox>
+					</div>
+					<div class="form-grid-1">
+						<br/>
+						<h:graphicImage title="Para programas que passaram por migração/fusão estão sendo exibidos somente os egressos do programa de destino. Os egressos do programa de origem são exibidos na listagem abaixo."
+							value="/images/ico-help.png" />
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkNivel" value="#{listagemIndicacaoEgressoAntigosMBean.checkNivel}"/>
+					</div>
+					<div class="form-grid-1">
+						<h:outputLabel for="nivel" value="Nível:"/>
+						<h:selectOneMenu id="nivel" value="#{listagemIndicacaoEgressoAntigosMBean.nivel}" 
+								onclick="check('checkNivel')" >
+							<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+							<f:selectItems value="#{listagemIndicacaoEgressoAntigosMBean.grausAcademicos}"/>
+						</h:selectOneMenu>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%;">
+						<br/>
+						<h:selectBooleanCheckbox id="checkAnoTitulacao" value="#{listagemIndicacaoEgressoAntigosMBean.checkAnoTitulacao}"/>
+					</div>
+					<div class="form-grid-1">
+						<h:outputLabel for="anoTitulacao" value="Ano da titulação:" />
+						<h:inputText id="anoTitulacao" maxlength="4" label="Ano da Titulação" value="#{listagemIndicacaoEgressoAntigosMBean.anoTitulacao}" title="Ano da Titulação"
+							onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" onclick="check('checkAnoTitulacao')"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkPeriodo" value="#{listagemIndicacaoEgressoAntigosMBean.checkPeriodo}"/>
+					</div>
+					<div class="form-grid-1">
+						<h:outputLabel for="periodo" value="Período:"/>
+						<h:selectOneMenu id="periodo" value="#{listagemIndicacaoEgressoAntigosMBean.periodo}" 
+								onclick="check('checkPeriodo')" >
+							<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+							<f:selectItems value="#{listagemIndicacaoEgressoAntigosMBean.periodosCombo}"/>
+						</h:selectOneMenu>
+					</div>
+				</div>	
+			</h:panelGroup>		
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+				
+					<h:commandButton id="btn1" styleClass="btn" style="width: 15%;" value="Consultar" action="#{listagemIndicacaoEgressoAntigosMBean.consulta}"/>
+					
+					<h:commandButton id="btn2" styleClass="btn" style="width: 15%;" value="Cancelar" onclick="if(!cancelarOperacao()) return false"
+						action="/portais/coord_programa/index"/>
+				</div>
+			</div>
+			
+			<br/>
+			
+			<h:panelGroup rendered="#{listagemIndicacaoEgressoAntigosMBean.existeIndicados}" id="panelIndicados">
+			
+				<div class="area-legendas">
+       				<span>
+      						<h:outputText value="Legenda:"/>
+      					</span>
+       				<span>
+						<h:graphicImage value="/images/lupa.png"/>: Visualizar
+					</span>
+				</div>
+				
+				<br/>
+				
+				<div class="form-container">
+					<div class="form-grid-1" align="center">
+						<h:outputLabel for="periodoIndicacoes" value="Período da indicação:"/>
+						<h:selectManyListbox id="periodosIndicacoes" value="#{listagemIndicacaoEgressoAntigosMBean.periodosIndicacoes}" 
+								style="background-color: #FAFAFA" size="2"  valueChangeListener="#{listagemIndicacaoEgressoAntigosMBean.atualizaIndicados}" >
+							<a4j:ajax event="change" execute="@this" render="form:panelIndicados" />
+							<f:selectItems value="#{listagemIndicacaoEgressoAntigosMBean.periodosCombo}"/>
+						</h:selectManyListbox>
+					</div>
+					<div class="form-grid-1">
+						<br/>
+						<h:graphicImage title="Para selecionar mais de um item, clique no primeiro item desejado, aperte a tecla 'ctrl' (para windows) ou 'command' (para Macintosh) e selecione os demais" 
+							value="/images/ico-help.png" />
+					</div>
+				</div>
+				
+				<br/>
+				
+				<div class="titulo">
+					Egressos de destaque
+				</div>
+				
+				<h:panelGroup rendered="#{empty listagemIndicacaoEgressoAntigosMBean.egressosIndicados}">
+					<i>Não foram indicados Egressos para o(s) período(s) selecionado(s).</i>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{not empty listagemIndicacaoEgressoAntigosMBean.egressosIndicados}">
+					<h:dataTable styleClass="listagem" value="#{listagemIndicacaoEgressoAntigosMBean.egressosIndicados}" var="egresso" id="listaIndicados">
+						<h:column>
+							<f:facet name="header">
+								Nome
+							</f:facet>
+							<h:outputText value="#{egresso.nome}" />
+						</h:column>
+						
+						<h:column>
+							<f:facet name="header">
+								Nível
+							</f:facet>
+							<h:outputText value="#{egresso.nivel}" />
+						</h:column>
+						
+						<h:column>
+							<f:facet name="header">
+								Ano da titulação
+							</f:facet>
+							<h:outputText value="#{egresso.anoTitulacao}" />
+						</h:column>
+						
+						<h:column>
+							<f:facet name="header">
+								Período da indicação
+							</f:facet>
+							<h:outputText value="#{egresso.descricaoPeriodo}" />
+						</h:column>
+						
+						<h:column style="width: 3%">
+							<f:facet name="header">
+								Visualizar dados do egresso
+							</f:facet>
+							<h:link outcome="/classificacao_producao/indicacao_egresso/viewEgressoIndicacao.xhtml" rel="_blank"
+	                 				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+			                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+								<f:param name="idAddDiscente" value="#{egresso.idAddDiscente}"/>
+			                </h:link>
+						</h:column>
+						<h:column style="width: 3%">
+							<f:facet name="header">
+								Visualizar justificativa
+							</f:facet>
+							<h:link id="visualizar"  outcome="/classificacao_producao/indicacao_egresso/formJustificativaIndicacaoEgresso.xhtml" rel="_blank"
+									onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+								<f:param name="idIndicacao" value="#{egresso.idIndicacao}"/>
+								<f:param name="idAddDiscenteIndicado" value="#{egresso.idAddDiscente}"/>
+								<f:param name="visualizar" value="true"/>
+								<h:graphicImage value="/images/lupa.png" title="Visualizar Justificativa"/>
+							</h:link>
+						</h:column>
+					</h:dataTable>
+				</h:panelGroup>
+			</h:panelGroup>
+		</ui:define>
+	</ui:composition>
+</html>

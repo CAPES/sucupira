@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:trabalhoConclusao="http://java.sun.com/jsf/composite/trabalhoConclusao">
+
+	<ui:composition template="/coleta_online/manutencaoTrabalhoConclusao/forms/baseFormTrabalhoConclusao.xhtml">
+				
+		<ui:define name="navigationTabs">
+			<trabalhoConclusao:navigationTabs nrAbaAtual="4"/>
+		</ui:define>
+				
+		<ui:define name="formContent">
+
+			<h:panelGroup id="orientadores">
+				<h:panelGroup id="formOrientador">
+					
+					<h:panelGroup rendered="#{manutencaoTrabalhoConclusaoMBean.alterarOrientacao}">
+						<div class="form-container">
+							<div class="titulo">
+								Orientador Participante da Banca
+							</div>
+						</div>
+						
+						<div class="form-grid-2">
+							<h:messages for="add_orientador" errorClass="mensagem erro"/>
+						</div>
+							
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">											
+								<h:outputLabel value="Orientador"/>
+									<sucupira:autocomplete 	value="#{manutencaoTrabalhoConclusaoMBean.orientacaoAux.relacionamentoOrientador.subPapel.pessoa.nmPessoa}" 
+															valueId="#{manutencaoTrabalhoConclusaoMBean.orientacaoAux.relacionamentoOrientador.id}" 
+															completionItemsMethod="#{manutencaoDiscenteMBean.autocompleteDocente}" 
+															id="docente1"/>
+							</div>
+							<div class="form-grid-1" style="width: 1%">
+								<br/>					
+								<span>
+									<h:graphicImage value="/images/ico-help.png" 
+										title="Utilize este campo para alterar a orientação do discente associada ao trabalho de conclusão. O orientador atual associado ao trabalho é apresentado na tabela abaixo com um ícone demonstrativo junto ao seu nome."/>
+								</span>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">	
+								<h:outputLabel for="inicioOrientador1" value="Início da Orientação"/>
+								<rich:calendar converter="dateConverter"  id="inicioOrientador1" datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+						        	value="#{manutencaoTrabalhoConclusaoMBean.orientacaoAux.inicio}" enableManualInput="true" 
+						        	title="Início da Orientação" maxlength="10"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+							
+							<div class="form-grid-1">	
+								<h:outputLabel for="fimOrientador1" value="Fim da Orientação"/>
+						   		<rich:calendar converter="dateConverter"  id="fimOrientador1" datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+						        	value="#{manutencaoTrabalhoConclusaoMBean.orientacaoAux.fim}" enableManualInput="true" 
+						        	title="Fim da Orientação" maxlength="10"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton 	styleClass="btn" style="width: 15%;" id="add_orientador" 
+													value="Alterar Orientação">
+									
+									<a4j:ajax listener="#{manutencaoTrabalhoConclusaoMBean.alterarOrientador}" execute="formOrientador" render="orientadores"/>
+								</h:commandButton>
+								&nbsp;
+								<h:commandButton styleClass="btn" style="width: 15%;" id="cancelar" value="Cancelar"  onclick="if(!cancelarOperacao()) return false">
+									<f:ajax listener="#{manutencaoTrabalhoConclusaoMBean.cancelarAlterarOrientador}" render="orientadores"/>
+								</h:commandButton>
+							</div>
+						</div>
+						<br/>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				
+				<div class="form-container" align="center">
+					<h:panelGroup rendered="#{empty manutencaoTrabalhoConclusaoMBean.discenteAutor.orientadores}">
+						<i><h:outputText value="Não existem orientadores cadastrados"/></i>
+					</h:panelGroup>
+				
+					<h:panelGroup layout="block" rendered="#{not empty manutencaoTrabalhoConclusaoMBean.discenteAutor.orientadores}" >
+						<div class="area-legendas">
+							<span>
+       							<h:outputText value="Legenda:"/>
+       						</span>
+							<span>
+								<h:graphicImage value="/images/ico-ativo.png" />
+									: Orientador Principal
+								<h:graphicImage value="/images/alterar.png" />
+									: Alterar
+							</span>
+						</div>
+						<table id="tableOrientadores" class="listagem">
+							<caption>Orientador(es)</caption>
+							<thead>
+								<tr>
+									<th>Orientador</th>
+									<th>Categoria</th>
+									<th>Período de Orientação</th>
+									<th>Principal</th>
+									<th/>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat var="item" value="#{manutencaoTrabalhoConclusaoMBean.discenteAutor.orientadores}">
+									<tr>
+										<td>
+											<h:outputText value="#{item.relacionamentoOrientador.subPapel.pessoa.nmPessoa} " />
+											<h:panelGroup rendered="#{item.id == manutencaoTrabalhoConclusaoMBean.orientador.orientacao.id}"> 
+												<h:graphicImage value="/images/ico-ativo.png"/>
+											</h:panelGroup>
+										</td>
+										<td>
+											<h:outputText value="#{item.dsTipoOrientacaoOrientador()}" />
+										</td>
+										<td>
+											<h:outputText value="#{item.inicio}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText> a
+											<h:outputText value="#{item.fim}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</td>
+										<td>
+											<h:outputText value="Sim" rendered="#{item.inPrincipal}" />
+											<h:outputText value="Não" rendered="#{not item.inPrincipal}" />
+										</td>
+										<td>
+											<h:commandLink id="alterarOrientador" rendered="#{item.id == manutencaoTrabalhoConclusaoMBean.orientador.orientacao.id}">
+												<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+												<f:ajax listener="#{manutencaoTrabalhoConclusaoMBean.preAlterarOrientador}" render=":form:orientadores"/>
+											</h:commandLink>
+											
+											<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar" 
+												rendered="#{item.id != manutencaoTrabalhoConclusaoMBean.orientador.orientacao.id}"/>
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+					</h:panelGroup>
+				
+				</div>
+			</h:panelGroup>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="titulo">
+					Banca Examinadora
+				</div>
+			</div>
+			
+			<h:panelGroup id="inserirListarAutores">
+			
+				<div class="form-container">
+					<div class="form-grid-1 obrigatorio" style="width:40%;" >
+						<h:panelGroup layout="block" styleClass="form-container" id="select">
+							<h:outputLabel for="categoria" value="Categoria" />
+							<h:selectOneMenu id="categoria" value="#{manutencaoTrabalhoConclusaoMBean.membroBancaExaminadora.categoria.id}"  >
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{comboBoxMBean.categoriasPessoa}"/>
+								<f:ajax render=":form:inserirListarAutores" execute="@this" listener="#{manutencaoTrabalhoConclusaoMBean.resetDadosMembroBanca}"/>
+							</h:selectOneMenu>
+						</h:panelGroup>
+					</div>
+				</div>
+				<div class="form-container" >
+					<h:panelGroup class="form-container" layout="block" rendered="#{manutencaoTrabalhoConclusaoMBean.membroBancaExaminadora.categoria.id != 0}">
+					
+						<h:panelGroup layout="block" styleClass="form-grid-2 obrigatorio" style="width:80%;" id="autocompleteBancaExaminadora" >
+							<h:outputLabel for="nomeMembroBanca" value="Nome" />
+							<sucupira:autocomplete id="nomeMembroBanca"	value="#{manutencaoTrabalhoConclusaoMBean.membroBancaExaminadora.relacionamentoPessoa.subPapel.pessoa.nmPessoa}"
+												  valueId="#{manutencaoTrabalhoConclusaoMBean.membroBancaExaminadora.idPessoaCategoriaProgramaSelecionada}"
+													completionItemsMethod="#{manutencaoTrabalhoConclusaoMBean.autocompleteBancaExaminadora}" />
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" styleClass="form-grid-1" style="margin-left: 0px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+							<br/>
+							<h:commandLink style="width: 1%; margin-left: 10px;" title="Adicionar Membro" id="link_add_membro_banca">														
+								<h:graphicImage url="/images/adicionar.png" alt="Adicionar Membro" title="Adicionar Membro"/>
+								<f:ajax listener="#{manutencaoTrabalhoConclusaoMBean.addMembroBanca}" execute="@this" render="inserirListarAutores"/>
+							</h:commandLink>
+						</h:panelGroup>
+						
+					</h:panelGroup>
+
+					<div class="form-container">
+					    <div class="form-grid-3" style="width:31%;">
+					    <br />
+					     <span>O orientador principal compôs a banca do discente?</span>
+					    </div>
+						<div class="form-grid-3"
+							style="text-align: left; width: 25%">
+							<br />
+							<h:selectOneRadio
+									value="#{manutencaoTrabalhoConclusaoMBean.obj.orienPrincipalPartBanca}">
+									<f:selectItem itemLabel="Sim" itemValue="true" />
+									<f:selectItem itemLabel="Não" itemValue="false" />
+								</h:selectOneRadio>
+						</div>
+					</div>
+
+					<h:panelGroup layout="block" styleClass="form-container" id="msgErros"> 
+						<div class="form-grid-4">
+							<h:messages for="link_add_membro_banca" errorClass="mensagem erro"/>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" styleClass="form-container" id="membrosBanca">
+						<h:panelGroup layout="block" rendered="#{not empty manutencaoTrabalhoConclusaoMBean.obj.membrosBancaSemOrientador}">
+							<div class="area-legendas">
+								<span>
+       								<h:outputText value="Legenda:"/>
+       							</span>
+								<span>
+									<h:graphicImage value="/images/remover.png" /> : Remover
+								</span>
+							</div>
+							
+							
+							<table class="listagem">
+								<caption>Banca Examinadora</caption>
+								<thead>
+									<tr>
+										<th>Nome</th>
+										<th>Categoria</th>
+										<th width="1%"/>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat var="m" value="#{manutencaoTrabalhoConclusaoMBean.obj.membrosBancaSemOrientador}">
+										<tr>
+											<td>
+												<h:outputText value="#{m.relacionamentoPessoa.subPapel.pessoa.nmPessoa}"/>
+											</td>
+											<td>
+												<h:outputText value="#{m.descricaoCategoria}"/>
+											</td>
+											<td>
+												<h:commandLink onclick="return confirm('Deseja realmente remover esta informação?');">
+													<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover Membro da Banca"/>
+													<f:ajax listener="#{manutencaoTrabalhoConclusaoMBean.removerMembroBanca}" render=":form:membrosBanca"/>
+													<f:param name="id_relacionamento" value="#{m.relacionamentoPessoa.id}"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+		        	</h:panelGroup>
+		        </div>
+	        </h:panelGroup>
+	        
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<trabalhoConclusao:navigationButtons nrAbaAtual="4"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

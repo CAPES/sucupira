@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Consulta Geral de Financiadores</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkInstituicao" value="#{consultaGeralFinanciadoresMBean.checkIes}">
+									<a4j:ajax  event="change" render=":form:programa"/>
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+								<h:outputLabel value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete 
+									value="#{consultaGeralFinanciadoresMBean.instituicaoEnsino.nmPessoa}" 
+									valueId="#{consultaGeralFinanciadoresMBean.instituicaoEnsino.id}" 
+									reRender=":form" id="inst"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{consultaGeralFinanciadoresMBean.atualizarProgramas}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{consultaGeralFinanciadoresMBean.checkPrograma}"/>
+							</div>
+							
+							<c:if test="#{consultaGeralFinanciadoresMBean.checkIes}">
+								<div class="form-container">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programafin" value="#{consultaGeralFinanciadoresMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{consultaGeralFinanciadoresMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!consultaGeralFinanciadoresMBean.checkIes}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="programaAutoComplete"
+											value="#{consultaGeralFinanciadoresMBean.programa.nome}" 
+											valueId="#{consultaGeralFinanciadoresMBean.programa.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocompleteSemRestricao}"/>
+									</div>
+								</div>
+							</c:if>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="tpFinanciador" value="#{consultaGeralFinanciadoresMBean.filtroTpFinanciador}"/>
+							</div>
+						
+							<div class="form-grid-2" onclick="check('form:tpFinanciador')" style="width:16%;">
+								<h:outputLabel value="Tipo de Financiador:"/>
+								<h:selectOneMenu id="tipoFinanciador" value="#{consultaGeralFinanciadoresMBean.tpPessoa}">
+									<f:selectItems value="#{consultaGeralFinanciadoresMBean.comboTpPessoa}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkTitulo" value="#{consultaGeralFinanciadoresMBean.checkNome}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Financiador:" onclick="check('form:checkTitulo')"/>
+								<h:inputText id="financiador" value="#{consultaGeralFinanciadoresMBean.nomeFinanciador}" size="255" maxlength="255"
+									onclick="check('form:checkTitulo')"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkStatus" value="#{consultaGeralFinanciadoresMBean.checkStatusJuridico}"/>
+							</div>
+						
+							<div class="form-grid-2" onclick="check('form:checkStatus')">
+								<h:outputLabel value="Status Jurídico:"/>
+								<h:selectOneMenu id="statusJuridico" value="#{consultaGeralFinanciadoresMBean.statusJuridico}">
+									<f:selectItem itemLabel="-- SELECIONE --"/>
+									<f:selectItems value="#{consultaGeralFinanciadoresMBean.allStatusJuridicoCombo}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{consultaGeralFinanciadoresMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2"  onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverterPeriodo"  id="periodoInicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultaGeralFinanciadoresMBean.dataInicial}" enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+					        	à
+					        	<rich:calendar converter="dateConverterPeriodo"  id="periodoFinal" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultaGeralFinanciadoresMBean.dataFinal}" enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+							</div>
+						</div>
+						
+						
+						<sucupira:exportacaoPDF label="Gerar relatório em:" submit="true" 
+								exibir="#{consultaGeralFinanciadoresMBean.exibirTipoRelatorio}"
+								radioValue="#{consultaGeralFinanciadoresMBean.tipoExibicaoRelatorio}"/>
+								
+								
+								<div align="center">
+								<h:outputText escape="false" style="text-align: center;" rendered="#{consultaGeralFinanciadoresMBean.tipoExibicaoRelatorio == 'xls'}"   
+								  styleClass="area-legendas" value=" A consulta trará no máximo 300 registros também na geração do relatório xls."/>
+							    </div>
+						
+						
+ 						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{consultaGeralFinanciadoresMBean.consultar}" style="width: 15%;"/>																			
+								<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar" 
+									action="#{consultaGeralFinanciadoresMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+						
+						
+						<h:panelGroup layout="block" id="listaproducoes">
+							<h:panelGroup layout="block" rendered="#{not empty consultaGeralFinanciadoresMBean.resultadoConsulta}">
+								<br/>
+								<div class="area-legendas">
+									<span>
+		        						<h:outputText value="Legenda:"/>
+		        					</span>
+									<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</span>
+								</div>
+								<br/>
+								
+								<c:forEach items="#{consultaGeralFinanciadoresMBean.resultadoConsulta}" var="r" >
+									<div class="titulo">#{consultaGeralFinanciadoresMBean.mapIdNomeIes.get(r.key)}</div>
+									<c:forEach items="#{r.value}" var="programa" >
+										
+										<div class="titulo-demonstrativo">#{consultaGeralFinanciadoresMBean.mapIdNomePrograma.get(programa.key)}</div>
+										<br/>
+										<div class="titulo cinza">
+						                	<h:outputText value="Financiadores"/>
+						                </div>
+										
+										<table class="listagem tablesorter" >
+											<thead>
+												<tr>
+													<th>Tipo de Documento</th>
+													<th>Número do Documento</th>
+													<th>Financiador</th>																						
+													<th>Nacionalidade</th>
+													<th></th>
+												</tr>
+											</thead>
+											<tbody>
+												<c:forEach items="#{programa.value}" var="pf" >
+													<tr> 
+														<td >
+															<h:outputText value="#{pf.financiador.papelPessoa.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.getDescricao(pf.financiador.papelPessoa.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.id)}" />	
+														</td>
+														
+														<td>
+															<h:outputText value="#{pf.financiador.papelPessoa.pessoa.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}" />
+														</td>
+														
+														<td>
+															<h:outputText value="#{pf.financiador.papelPessoa.pessoa.nmPessoa}" />
+														</td>
+																							
+														<td>
+															<h:outputText value="#{pf.financiador.papelPessoa.pessoa.pais.nmPais}" rendered="#{pf.financiador.papelPessoa.pessoa.pais.nmPais != null}"/>
+															<h:outputText value="Desconhecido" rendered="#{pf.financiador.papelPessoa.pessoa.pais.nmPais == null}"/>
+														</td>
+														<td style="width: 3%;" >
+															<h:link outcome="/coleta_online/manutencaoFinanciadoresPrograma/viewDadosFinanciador?popup=true&amp;id_financiador=#{pf.financiador.id}" 
+																rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=750,scrollbars=yes,resizable=yes'); return false">
+																<f:param name="id_programa" value="#{pf.programa.id}"/>
+																<h:graphicImage title="Visualizar Dados do Financiador" value="/images/lupa.png"/>
+															</h:link>
+														</td>
+													</tr>
+												</c:forEach>
+											</tbody>
+										</table>
+										<br/>
+			               			</c:forEach>
+								</c:forEach>													
+							</h:panelGroup>
+						</h:panelGroup>					
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

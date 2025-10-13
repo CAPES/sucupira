@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+<ui:composition template="/layout/base_interna.xhtml">
+
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo>
+            <li>Documentos para programa</li>
+            <li>Consulta</li>
+        </sucupira:linkModulo>
+    </ui:define>
+
+    <ui:define name="conteudo">
+        <h:form id="form" prependId="false">
+            <div class="grid_16 painel azul">
+                <div class="area-legendas destaque">
+                    <h:commandLink id="btnListar"
+                                   action="#{cadastrarDocumentoAreaAvaliacaoMBean.iniciarCadastroDocumentoAreaAvaliacao}">
+                        <h:graphicImage value="/images/adicionar.png"/>
+                        Cadastrar documentos
+                    </h:commandLink>
+                </div>
+            </div>
+            <div class="grid_16 painel azul">
+                <div class="conteudo-painel">
+                    <div class="titulo">
+                        Dados para Consulta
+                    </div>
+
+                    <div class="form-container">
+                        <div class="form-grid-1" style="width: 3%;">
+                            <br/>
+                            <h:selectBooleanCheckbox value="#{cadastrarDocumentoAreaAvaliacaoMBean.checkAno}"
+                                                     id="checkAno"/>
+                        </div>
+                        <div class="form-grid-3" style="width: 10%;">
+                            <h:outputLabel for="anoDocumento" value="Ano:"/>
+                            <h:inputText value="#{cadastrarDocumentoAreaAvaliacaoMBean.anoDocumento}" id="anoDocumento"
+                                         onclick="check('checkAno')"/>
+                        </div>
+                    </div>
+
+                    <div class="form-container">
+                        <div class="form-grid-1" style="width: 3%;">
+                            <br/>
+                            <h:selectBooleanCheckbox value="#{cadastrarDocumentoAreaAvaliacaoMBean.checkAssunto}"
+                                                     id="checkAssunto"/>
+                        </div>
+                        <div class="form-grid-3" style="width: 61%;">
+                            <h:outputLabel for="assuntoDocumento" value="Assunto do documento:"/>
+                            <h:inputText value="#{cadastrarDocumentoAreaAvaliacaoMBean.assuntoDocumento}"
+                                         id="dsAssuntoDocumento" onclick="check('checkAssunto')"/>
+                        </div>
+                    </div>
+
+                    <div class="form-container">
+                        <div class="form-grid-1" style="width: 3%;">
+                            <br/>
+                            <h:selectBooleanCheckbox value="#{cadastrarDocumentoAreaAvaliacaoMBean.checkPalavraChave}"
+                                                     id="checkPalavraChave"/>
+                        </div>
+                        <div class="form-grid-3" style="width:61%;" onclick="check('checkPalavraChave')">
+                            <h:outputLabel value="Palavras-chave">
+                                <b/>
+                                <h:graphicImage value="/images/ico-help.png"
+                                                title="Inserir a palavra-chave com ; ou enter." height="16px"
+                                                width="16px" style="cursor:default;"/>
+                            </h:outputLabel>
+                            <h:inputText id="palavraschaves"
+                                         value="#{cadastrarDocumentoAreaAvaliacaoMBean.palavraChave}" maxlength="500"/>
+                            <div class="markuppalavraschave">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-container">
+
+                        <div class="form-grid-1" style="width: 3%;">
+                            <br/>
+                            <h:selectBooleanCheckbox id="checkPeriodoDocumento"
+                                                     value="#{cadastrarDocumentoAreaAvaliacaoMBean.checkPeriodo}"/>
+                        </div>
+
+                        <div class="form-grid-2" onclick="check('checkPeriodoDocumento')">
+                            <h:outputLabel value="Período:"/>
+                            <rich:calendar converter="dateConverterPeriodo" id="inicial" datePattern="dd/MM/yyyy"
+                                           inputStyle="width: 15%;"
+                                           value="#{cadastrarDocumentoAreaAvaliacaoMBean.dataInicio}"
+                                           enableManualInput="true" title="Data Inicial"
+                                           oninputkeypress="return formatarMascara(this,event,'##/##/####');"
+                                           maxlength="10"/> a
+                            <rich:calendar converter="dateConverterPeriodo" id="final" datePattern="dd/MM/yyyy"
+                                           inputStyle="width: 15%;"
+                                           value="#{cadastrarDocumentoAreaAvaliacaoMBean.dataFim}"
+                                           enableManualInput="true" title="Data Final"
+                                           oninputkeypress="return formatarMascara(this,event,'##/##/####');"
+                                           maxlength="10"/>
+                        </div>
+                    </div>
+
+
+                    <div class="form-container">
+                        <div class="form-grid-4" align="center">
+                            <h:commandButton id="btnBuscar" styleClass="btn" value="Consultar"
+                                             action="#{cadastrarDocumentoAreaAvaliacaoMBean.listarDocumentosAreaAvaliacao(false)}"
+                                             style="width: 15%;"/>
+                            &nbsp;
+                            <h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar"
+                                             action="#{cadastrarDocumentoAreaAvaliacaoMBean.cancelar}"
+                                             style="width: 15%;" onclick="return cancelarOperacao()"/>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <h:panelGroup layout="block" rendered="#{not empty cadastrarDocumentoAreaAvaliacaoMBean.listaDocumentos}"
+                          id="panel_listagem">
+                <div class="grid_16 painel azul">
+                    <div class="conteudo-painel redirectResult">
+                        <div class="area-legendas">
+							<span>
+								<h:graphicImage value="/images/lupa.png"/> : Visualizar
+							</span>
+
+                            <span>
+								<h:graphicImage value="/images/alterar.png"/>: Alterar
+							</span>
+
+                            <span>
+								<h:graphicImage value="/images/remover.png"/> : Remover
+							</span>
+                        </div>
+                        <br />
+                        <div class="form-container">
+                            <div class="titulo listagem" id="titulolistagem">
+                                Documentos para programas encontrados
+                            </div>
+                            <table class="listagem tablesorter">
+
+                                <thead>
+                                <tr>
+                                    <th>Assunto do documento</th>
+                                    <th align="center">Ano</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <c:forEach items="#{cadastrarDocumentoAreaAvaliacaoMBean.listaDocumentos}"
+                                           var="documento">
+                                    <tr>
+
+                                        <td>
+                                            <h:outputText value="#{documento.dsAssuntoDocumento}"/>
+
+                                        </td>
+                                        <td align="center" style="width: 10%;">
+                                        <h:outputText value="#{documento.anoDocumento}"/>
+
+                                        </td>
+                                        <td align="center" style="width: 3%;">
+                                            <h:link outcome="/portais/coord_area/documentoAreaAvaliacao/view_documento_area_avaliacao?popup=true&amp;id_documento=#{documento.id}"
+                                                    rel="_blank"
+                                                    onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false"
+                                                    style="padding-left: 1%;">
+                                                <h:graphicImage value="/images/lupa.png" alt="Visualizar"
+                                                                title="Visualizar" width="16px;" height="16px;"/>
+                                            </h:link>
+
+                                        </td>
+                                        <td align="center" style="width: 3%;">
+
+                                            <h:commandLink
+                                                    action="#{cadastrarDocumentoAreaAvaliacaoMBean.preAlterarDocumentoCoordenadorAreaAvaliacao}">
+                                                <f:param name="id_documento" value="#{documento.id}"/>
+                                                <h:graphicImage value="/images/alterar.png" alt="Alterar"
+                                                                title="Alterar"/>
+                                            </h:commandLink>
+                                        </td>
+                                        <td align="center" style="width: 3%;">
+                                            <h:commandLink
+                                                    onclick="return confirm('Deseja realmente remover este documento?');"
+                                                    action="#{cadastrarDocumentoAreaAvaliacaoMBean.excluirDocumentoCoordenadorAreaAvaliacao}">
+                                                <h:graphicImage value="/images/remover.png" alt="Remover"
+                                                                title="Remover documento"/>
+                                                <f:param name="id_documento" value="#{documento.id}"/>
+                                            </h:commandLink>
+                                        </td>
+                                    </tr>
+                                </c:forEach>
+                                </tbody>
+
+
+                            </table>
+
+                        </div>
+                        <sucupira:paginacao valueMBean="#{cadastrarDocumentoAreaAvaliacaoMBean}"
+                                            reRender="form:panel_listagem"/>
+                    </div>
+                </div>
+            </h:panelGroup>
+            <script>
+                $('#palavraschaves').inputosaurus({
+                    outputDelimiter: ';',
+                    change: function (ev) {
+                        $('#markuppalavraschave').val(ev.target.value);
+                    }
+                });
+
+                $('#keywords').inputosaurus({
+                    outputDelimiter: ';',
+                    change: function (ev) {
+                        $('#markupkeywords').val(ev.target.value);
+                    }
+                });
+
+                $('.markup').on('click', 'a', function (ev) {
+                    $(ev.currentTarget).next('div').toggle();
+                });
+            </script>
+        </h:form>
+    </ui:define>
+
+</ui:composition>
+</html>

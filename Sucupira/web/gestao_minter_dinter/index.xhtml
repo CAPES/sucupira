@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+		
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo ultimoLink="#{false}">
+			</sucupira:linkModulo>
+
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form styleClass="formAbas">
+				<div class="grid_16 painel">
+					<div class="conteudo-painel">
+						<ul class="nav-tabs">
+							<li><a href="#aba1">Avaliação</a></li>
+							<li><a href="#aba2">Configurações</a></li>
+							<li><a href="#aba3">Consultas e Relatórios</a></li>
+							<li><a href="#aba4">Resultados</a></li>
+						</ul>
+						
+						<div class="abas-conteudo">
+							
+							<div id="aba1" class="aba">
+								<span id="operacoes-subsistema" class="reduzido" >
+									<ul>
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('minterDinter_analiseTecnica_gerenciar')}">
+											<li>Análise Técnica
+												<ul>
+													<li>
+														<h:commandLink value="Analisar" action="#{analiseTecnicaPropostaMinterDinterMBean.listarAnalisar}">
+																<f:param name="analisar" value="#{true}"/>
+														</h:commandLink>
+														<h:outputText styleClass="notification"
+															value="(#{analiseTecnicaPropostaMinterDinterMBean.homologadosProReitor})"/>
+													</li>
+													<li>
+														<h:commandLink value="Listar" action="#{analiseTecnicaPropostaMinterDinterMBean.iniciarConsulta}">
+														<f:param name="analisar" value="#{false}"/>
+														</h:commandLink>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+											
+										<li>Agenda/Clientela de Avaliação
+											<ul>
+												<li>
+													<h:commandLink action="#{clientelaMinterDinterMBean.iniciarCadastro}" value="Cadastrar"/>
+												</li>
+												<li>
+													<h:commandLink action="#{clientelaMinterDinterMBean.iniciarConsulta}" value="Listar/Alterar"/>
+												</li>
+											</ul>
+										</li>
+										
+										<li>Agenda/Clientela de Reconsideração
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('minterDinter_agendaClientelaReconsideracao_gerenciar')}">
+													<li>
+														<h:commandLink action="#{clientelaReconsideracaoMinterDinterMBean.iniciarCadastro}" value="Cadastrar">
+															<f:param name="idTipoEtapa" value="4" />
+														</h:commandLink>
+													</li>
+												</h:panelGroup>
+												<li>
+													<h:commandLink action="#{clientelaReconsideracaoMinterDinterMBean.iniciarConsulta}" value="Listar/Alterar">
+														<f:param name="idTipoEtapa" value="4" />
+													</h:commandLink>
+												</li>
+											</ul>
+										</li>
+										
+										<!-- Inicio Redmine 62368 -->
+										<li>Agenda/Clientela de Homologação de Reconsideração
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('minterDinter_agendaClientelaReconsideracao_gerenciar')}">
+													<li>
+														<h:commandLink action="#{clientelaReconsideracaoMinterDinterMBean.iniciarCadastro}" value="Cadastrar">
+															<f:param name="idTipoEtapa" value="6" /> 
+														</h:commandLink>
+													</li>
+												</h:panelGroup>
+												<li>
+													<h:commandLink action="#{clientelaReconsideracaoMinterDinterMBean.iniciarConsulta}" value="Listar/Alterar">
+														<f:param name="idTipoEtapa" value="6" /> 
+													</h:commandLink>
+												</li>
+											</ul>
+										</li>
+										
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('minterDinter_ficha_estornar_chancela')}">
+											<li>Fichas Avaliadas
+												<ul>
+													<li> Retorno
+														<ul>
+															<h:panelGroup rendered="#{segurancaMBean.isAutorizado('minterDinter_ficha_estornar_chancela')}">
+																<li>
+																	<h:commandLink action="#{estornoMBean.iniciaListagemMinterDinter}" value="Avaliação"/>
+																</li>
+															</h:panelGroup>
+															<h:panelGroup rendered="#{segurancaMBean.isAutorizado('minterDinter_estornarFichaReconsideracao_gerenciar')}">
+																<li>
+																	<h:commandLink action="#{estornoReconsideracaoMBean.iniciaListagemMinterDinter}" value="Reconsideração"/>
+																</li>
+															</h:panelGroup>
+														</ul>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<li>Fichas Avaliadas pelo CTC
+											<ul>
+												<li> Retorno
+													<ul>
+														<li>
+															<h:commandLink action="#{estornoReconsideracaoMBean.iniciaListagemCtcMinterDinter}" value="Reconsideração"/>
+														</li>
+													</ul>
+												</li>
+											</ul>
+										</li>
+
+										<li class="linha-inteira">Cancelamento de Proposta
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('minterDinter_analiseTecnica_gerenciar')}">
+													<li>
+														<h:commandLink value="Cancelar" action="#{cancelarPropostasMBean.listarAnalisar}">
+																<f:param name="analisar" value="#{true}"/>
+														</h:commandLink>
+													</li>
+												</h:panelGroup>
+												<li>
+													<h:commandLink action="#{cancelarPropostasMBean.iniciarConsulta}" value="Consultar">
+														<f:param name="idTipoEtapa" value="4" />
+                                                        <f:param name="analisar" value="#{false}"/>
+													</h:commandLink>
+												</li>
+											</ul>
+										</li>
+
+									</ul>
+								</span>
+							</div>
+							
+							<div id="aba2" class="aba">
+								<span id="operacoes-subsistema" class="reduzido" >
+									<ul>
+									
+										<li>Configurações de Avaliação
+											<ul>
+												<li>
+													<h:commandLink action="#{configuracaoAvaliacaoMBean.iniciarListagem}" 
+														value="Listar/Alterar"/>
+												</li>
+											</ul>
+										</li>	
+									
+										<li>Acesso às Fichas de Avaliação
+											<ul>
+												<li>
+													<h:commandLink action="#{desbloquearFichaAvaliacaoMBean.desbloquearFichaAvaliacaoMinterDinter}" value="Desbloquear"/>
+												</li>
+												<li>
+													<h:commandLink value="Token de Acesso" action="/avaliacao/acessoFicha/listagem.xhtml" />
+												</li>
+											</ul>
+										</li>
+										
+										<h:panelGroup rendered="#{acessoPropostasMinterDinterCoordAreaMBean.autorizado}">
+											<li>Acesso aos Projetos para Coordenador de Área
+												<ul>
+													<li>
+														<h:commandLink action="#{acessoPropostasMinterDinterCoordAreaMBean.iniciarAcessoCoordenador}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{acessoPropostasMinterDinterCoordAreaMBean.autorizado}">
+											<li>Acesso aos Projetos para a Comissão
+												<ul>
+													<li>
+														<h:commandLink action="#{acessoPropostasMinterDinterCoordAreaMBean.iniciarAcessoComissao}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{manutencaoCalendarioMinterDinterMBean.autorizado}">
+											<li>Calendário de Projetos de Cooperação entre Instituições
+												<ul>
+													<li>
+														<h:commandLink action="#{manutencaoCalendarioMinterDinterMBean.carregarDadosCadastro}" value="Cadastrar"/>
+													</li>
+												
+													<li>
+														<h:commandLink action="#{manutencaoCalendarioMinterDinterMBean.listagem}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+									</ul>
+								</span>
+							</div>
+							
+							<div id="aba3" class="aba">
+								<span id="operacoes-subsistema" class="reduzido">
+									<ul>
+										<li>Consultas
+											<ul>
+												<li>
+													<h:commandLink action="#{consultadorPropostaMinterDinterMBean.iniciarConsulta}" 
+														value="Consulta Geral de Projetos"/>
+												</li>
+												
+												<li>
+													<h:commandLink action="#{consultadorAvaliacaoMBean.iniciarMinterDinter}" 
+														value="Ficha de Avaliação/Reconsideração"/>
+												</li>
+												
+												<li>
+													<h:commandLink action="#{propostasMinterDinteResultadoPublicadoMBean.inicioConsulta}" 
+														value="Resultados Publicados de Projetos"/>
+												</li>
+												
+												<li>
+													<h:commandLink value="Resultados Publicados de Projetos em Reconsideração"
+														action="#{resultadosPublicadosMBean.listarResultadosReconsideracaoMinterDinter}"/>
+												</li>
+												<li>
+													<h:commandLink value="Projetos Não Recomendados - Avaliação" action="#{concluirPropostaNaoRecomendadaMBean.iniciarMinterDinterRelatorio(false)}" />
+												</li>
+												<li>
+													<h:commandLink value="Projetos Não Recomendados - Reconsideração" action="#{concluirPropostaNaoRecomendadaMBean.iniciarMinterDinterRelatorio(true)}" />
+												</li>
+												<li>
+													<h:commandLink value="Acompanhamento de Fichas de Avaliação" 
+														action="#{acompanhamentoFichaAvaliacaoMBean.iniciaMinterDinter}" />
+												</li>
+											</ul>
+										</li>
+										
+										<li>Relatórios
+											<ul>
+												<li>
+													<h:commandLink action="#{relatorioPropostasMinterDinter.inicioConsulta}" 
+														value="Relatório Geral de Projetos"/>
+												</li>
+												<li> 
+													<h:commandLink action="#{relatorioConsultaConceitoMBean.iniciarMinterDinter}" value="Notas e Conceitos" /> 
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</span>
+							</div>
+							
+							<div id="aba4" class="aba">
+								<span id="operacoes-subsistema" class="reduzido">
+									<ul>
+										<h:panelGroup>
+											<li>Publicar Resultados
+												<ul>
+													<li>
+														<h:commandLink value="Avaliação" action="#{publicarResultadoMBean.iniciaMinterDinter}"/>
+													</li>
+													
+													<li>
+														<h:commandLink value="Reconsideração" action="#{publicarResultadoMBean.iniciaMinterDinterReconsideracao}"/>
+													</li>
+												</ul>
+											</li>
+											
+											<li>Concluir Projetos
+												<ul>
+													<li>
+														<h:commandLink value="Avaliação" action="#{concluirProjetoMinterDinterMBean.iniciar(false)}"/>
+													</li>
+													
+													<li>
+														<h:commandLink value="Reconsideração" action="#{concluirProjetoMinterDinterMBean.iniciar(true)}"/>
+													</li>
+												</ul>
+											</li>
+											
+											<li>Concluir Projetos Não Recomendados
+												<ul>
+													<li>
+														<h:commandLink value="Avaliação" action="#{concluirPropostaNaoRecomendadaMBean.iniciarMinterDinter(false)}"/>
+													</li>
+													
+													<li>
+														<h:commandLink value="Reconsideração" action="#{concluirPropostaNaoRecomendadaMBean.iniciarMinterDinter(true)}"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+									</ul>
+								</span>
+							</div>
+						</div>
+					</div>
+				</div> 
+			</h:form>
+			
+			<script type="text/javascript">
+				configurarAbas(".formAbas");
+			</script>
+		
+			<ui:param name="aba" value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba'): 'aba1'}" />
+		
+			<script type="text/javascript">
+				exibirAba(#{aba});
+			</script>		
+		
+		</ui:define>
+	</ui:composition>
+</html>

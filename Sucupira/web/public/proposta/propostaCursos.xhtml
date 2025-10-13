@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/public/base_proposta.xhtml">
+  <ui:define name="pagina_atual">
+    <li>Caracterização do Curso</li>
+  </ui:define>
+  <ui:define name="conteudo_proposta">
+    <h:outputStylesheet>
+      .marginFix {
+          margin-left: 0;
+      }
+    </h:outputStylesheet>
+    <h:panelGroup rendered="#{empty propostaCursosMBean.proposta.propostasCurso}">
+      <div class="row">
+        <div class="alert alert-warning">
+          <h:outputText value="Não será possível realizar o detalhamento do curso pois não há nenhum inserido." />
+        </div>
+      </div>
+    </h:panelGroup>
+
+    <h:panelGroup rendered="#{not empty propostaCursosMBean.proposta.propostasCurso}">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="alert alert-info">
+            <p>Para incluir as informações do(s) curso(s) da proposta, por exemplo nome, créditos, periodicidade e áreas de concentração, 
+               clique na barra abaixo. Estes dados serão utilizados nas próximas telas da proposta.</p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="alert alert-info">
+            <p>Não são permitidos cursos que contenham como parte do nome as seguintes palavras:
+				'Mestrado', 'Doutorado', 'Programa', 'Pós-Graduação', 'Curso de', 'Programa de', 'Profissional', 'Acadêmico'
+				'Profissionalizante', 'Doutorado acadêmico em', 'Mestrado acadêmico em'.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="col-md-12">
+          <div class="panel-group">
+            <ui:repeat var="c" value="#{propostaCursosMBean.proposta.propostasCurso}" id="cursos" varStatus="status">
+              <div class="panel panel-primary">
+                <div class="panel-heading">
+                  <div>
+                  <a href="#proposta-${status.index}" role="button" class="accordion">
+                    <h2 class="panel-title">
+                    
+                    	<span class="toggle-chevron${status.index} glyphicon glyphicon-chevron-down"/> 
+                    	#{c.grauAcademico.denominacao} - #{c.denominacaoSituacao} - #{c.tipo.descricao}
+                    
+                    </h2>
+                    </a>
+                  </div>
+                </div>
+                <div class="panel-body collapse" id="proposta-${status.index}">
+                    <h3>Detalhamento do Curso</h3>
+                    <div class="row">
+                      <div class="col-md-2">
+                        <label><h:outputText value="Nível:" /></label>
+                      </div>
+                      <div class="col-md-10">
+                        <h:outputText value="#{c.grauAcademico.denominacao}" />
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-12">
+                        <div class="form-group required">
+                          <label class="control-label"><h:outputLabel value="Nome:" /></label>
+                          <div class="input-group padrao">
+                            <h:inputText value="#{c.nomeCurso}" maxlength="255" styleClass="form-control" id="nomeCurso" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <h:panelGroup id="outro">
+                        <div id="comboPeriodicidade${status.index}" class="#{propostaCursosMBean.outro ? 'col-md-10' : 'col-md-12'}">
+                          <div class="form-group required">
+                            <label class="control-label"><h:outputLabel value="Periodicidade da seleção" /></label>
+                            <div class="input-group padrao">
+                              <h:selectOneMenu value="#{c.tipoRegime.id}" styleClass="form-control periodicidade" id="periodicidade">
+                                <f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+                                <f:selectItems value="#{propostaCursosMBean.periodicidades}" />
+                                <a4j:ajax event="change" execute="@this" render="outro" />
+                              </h:selectOneMenu>
+                            </div>
+                          </div>
+                        </div>
+                        <h:panelGroup rendered="#{propostaCursosMBean.outro}">
+                          <div class="col-md-2">
+                            <div class="form-group required">
+                              <label class="control-label"><h:outputLabel value="Frequência" /></label>
+                              <div class="input-group padrao">
+                                <h:inputText maxlength="2" value="#{c.outroTipoRegime}" styleClass="form-control" id="tipoRegime" />
+                              </div>
+                            </div>
+                          </div>
+                        </h:panelGroup>
+                      </h:panelGroup>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-12">
+                        <div class="form-group required">
+                          <label class="control-label"><h:outputLabel value="Objetivo do curso/perfil do egresso a ser formado" /></label>
+                          <div class="input-group padrao">
+                            <h:inputTextarea id="objetivo" rows="5" maxlength="4000" value="#{c.objetivo}" styleClass="form-control" style="resize: none;"
+                              onkeydown="limitarCampo(this, 4000);contarCaracteres(this,'qtdObjetivo');" onkeyup="limitarCampo(this, 4000);contarCaracteres(this,'qtdObjetivo');"
+                              onblur="limitarCampo(this, 4000);contarCaracteres(this,'qtdObjetivo');" />
+                          </div>
+                          Quantidade de caracteres digitados: <span id="qtdObjetivo${status.index}">${empty c.objetivo.length() ? '0' : c.objetivo.length()}</span>/4000
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-4">
+                        <div class="form-group required">
+                          <label class="control-label"><h:outputLabel value="Créditos Disciplinas" /></label>
+                          <div class="input-group padrao">
+                            <h:inputText alt="inteiro" onkeypress="return formatarMascara(this,event,'####');" id="creditosDisciplinas"
+                              maxlength="4" size="4" title="Créditos Disciplinas" value="#{c.creditoDisciplina}" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-4">
+                        <div class="form-group required">
+                          <label class="control-label"><h:outputLabel value="Créditos Tese/Dissertação" /></label>
+                          <div class="input-group padrao">
+                            <h:inputText alt="inteiro" onkeypress="return formatarMascara(this,event,'####');" id="creditosTese"
+                              maxlength="4" size="4" title="Créditos Tese/Dissertação" value="#{c.creditoConclusao}" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-4">
+                        <div class="form-group required">
+                          <label class="control-label"><h:outputLabel value="Outros Créditos" /></label>
+                          <div class="input-group padrao">
+                            <h:inputText alt="inteiro" onkeypress="return formatarMascara(this,event,'####');" id="outrosCreditos"
+                              maxlength="4" size="4" title="Outros Créditos" value="#{c.creditoOutraAtividade}" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-4">
+                        <div class="form-group required">
+                          <label class="control-label"><h:outputLabel value="Vagas por seleção" /></label>
+                          <div class="input-group padrao">
+                            <h:inputText alt="inteiro" onkeypress="return formatarMascara(this,event,'####');" id="vagasSelecao" 
+                            	maxlength="4" size="4" title="Vagas por seleção" value="#{c.vagasSelecao}" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-4">
+                        <div class="form-group required">
+                          <label class="control-label"><h:outputLabel value="Equivalência hora/crédito" /></label>
+                          <div class="input-group padrao">
+                            <h:inputText alt="inteiro" onkeypress="return formatarMascara(this,event,'####');" id="equivalenciaHoraCr"
+                              maxlength="4" size="4" title="Equivalência hora/crédito" value="#{c.qtdEquivalencia}" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-12">
+                        <div class="form-group">
+                          <label class="control-label"><h:outputLabel value="Descrição sintética do esquema de oferta de curso" /></label>
+                          <div class="input-group padrao">
+                            <h:inputTextarea id="oferta" rows="5" maxlength="4000" value="#{c.ofertaCurso}" styleClass="form-control" style="resize: none;"
+                              onkeydown="limitarCampo(this, 4000);contarCaracteres(this,'qtdOferta');" onkeyup="limitarCampo(this, 4000);contarCaracteres(this,'qtdOferta');" 
+                              onblur="limitarCampo(this, 4000);contarCaracteres(this,'qtdOferta');" />
+                          </div> Quantidade de caracteres digitados: <span id="qtdOferta${status.index}">${empty c.ofertaCurso.length() ? '0' : c.ofertaCurso.length()}</span>/4000
+                        </div>
+                      </div>
+                    </div>
+
+                    <h:panelGroup id="areas">
+                      <h3>Áreas de Concentração</h3>
+
+                      <div class="row">
+                        <div class="col-md-12">
+                          <div class="mensagem">
+                            <h:messages id="msgErros" for="addArea" errorClass="alert alert-danger" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-12">
+                          <div class="form-group required">
+                            <label class="control-label"><h:outputLabel value="Área de Concentração" /></label>
+                            <div class="input-group padrao">
+                              <h:selectOneMenu id="idArea" value="#{propostaCursosMBean.mapaArea[c].id}" styleClass="form-control">
+                                <f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+                                <f:selectItems value="#{propostaCursosMBean.areasConcentracao}" />
+                              </h:selectOneMenu>
+
+                              <h:commandLink id="addArea" style="padding-left: 2%;">
+                                <span class="glyphicon glyphicon-plus" style="font-size: 16px; top: 25%;"></span>
+                                <a4j:ajax listener="#{propostaCursosMBean.adicionarArea}" execute="@form" render=":areas" />
+                                <a4j:param name="cursoArea" value="#{c.id}"/>
+                              </h:commandLink>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <h:panelGroup rendered="#{not empty c.areas}">
+                        <br />
+                        <div class="row">
+                          <div class="col-md-12">
+                            <div class="panel panel-primary">
+                              <div class="panel-heading">
+                                <h2 class="panel-title">Áreas de Concentração Adicionadas</h2>
+                              </div>
+                              <table class="table table-bordered">
+                                <ui:repeat var="a" value="#{c.areas}">
+                                  <tr>
+                                    <td><h:outputText value="#{a.nome}" /></td>
+                                    <td style="width: 1%;">
+                                      <h:commandLink onclick="if(!removerArea()) return false" id="removerArea">
+                                        <span class="glyphicon glyphicon-remove" title="Remover" />
+                                        <a4j:ajax listener="#{propostaCursosMBean.removerArea(a)}" execute="@form" render=":areas" />
+                                        <a4j:param name="cursoArea" value="#{c.id}"/>
+                                      </h:commandLink>
+                                    </td>
+                                  </tr>
+                                </ui:repeat>
+                              </table>
+                            </div>
+                          </div>
+                        </div>
+                      </h:panelGroup>
+                    </h:panelGroup>
+                    <br />
+                    <div class="row">
+                      <div class="col-md-12 controles text-center">
+                        <div class="btn-group">
+                          <h:commandButton styleClass="btn btn-primary" value="Atualizar Dados do Curso" action="#{propostaCursosMBean.alterar(c)}" id="btnAtualizar" />
+                          <h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{propostaCursosMBean.cancelarAtualizarCurso(c)}" onclick="if(!cancelarOperacao()) return false" id="btnCancelarAtualizarCurso" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                
+              
+              </div>
+            </ui:repeat>
+            <script>
+              $(document).ready(function () {
+            	  const toggleIcon = function(icon) {
+            		  if(icon.hasClass("glyphicon-chevron-down")) {
+            			  icon.removeClass("glyphicon-chevron-down");
+            			  icon.addClass("glyphicon-chevron-up");
+            			  return;
+            		  }
+            		  icon.removeClass("glyphicon-chevron-up");
+        			  icon.addClass("glyphicon-chevron-down");
+            	  }
+            	  $(".accordion").on("click", function(){
+            		  const icon = $(this).find('.glyphicon');
+            		  const location = $(this).attr("href");
+
+            		 $(location ).slideToggle();
+            		 toggleIcon(icon);
+            		  
+            		  return false;
+            	  })
+              });
+              </script>
+            <hr />
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12 controles text-center">
+          <div class="btn-group">
+            <h:commandButton styleClass="btn btn-primary" value="&lt;&lt; Voltar" action="#{propostaCursosMBean.voltar}" id="btnVoltar"/>
+            <h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{solicitacaoPropostaProgramaMBean.minhasPropostas}" onclick="if(!cancelarOperacao()) return false" id="btnCancelar" />
+            <h:commandButton styleClass="btn btn-primary" value="Avançar >>" action="#{propostaCursosMBean.proximo}" id="btnProximo" />
+          </div>
+        </div>
+      </div>
+    </h:panelGroup>
+    <script>
+    function removerArea(){	
+    	return confirm('Deseja realmente remover essa área de concentração?');
+    };
+    
+    </script>
+  </ui:define>
+</ui:composition>
+</html>

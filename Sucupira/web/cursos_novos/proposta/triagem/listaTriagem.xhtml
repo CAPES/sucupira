@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>
+					<h:outputText value="Realizar Triagem" rendered="#{not realizarTriagemMBean.chancelar}"/>
+					<h:outputText value="Realizar/Chancelar Triagem" rendered="#{realizarTriagemMBean.chancelar}"/>
+				</li>
+				<li>Consultar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+							
+						<div class="form-container">
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkNumeroAno" value="#{realizarTriagemMBean.checkNumeroAno}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Número/Ano:" onclick="check('form:checkNumeroAno')"/>
+									<h:inputText id="numero" value="#{realizarTriagemMBean.numero}" size="6" maxlength="6"
+										alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')"/>/
+									<h:inputText id="ano" value="#{realizarTriagemMBean.ano}" size="4" maxlength="4"
+										alt="ano" style="width: 20%;" onclick="check('form:checkNumeroAno')"/>
+								</div>
+							</div>
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{realizarTriagemMBean.checkIes}">
+									<a4j:ajax  event="change" render=":form:programa"/>
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkIes')">
+								<h:outputLabel value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete 
+									value="#{realizarTriagemMBean.ies.nmPessoa}" 
+									valueId="#{realizarTriagemMBean.ies.id}" 
+									reRender=":form" id="inst"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{realizarTriagemMBean.atualizarProgramas}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+							<div class="form-container">	
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{realizarTriagemMBean.checkPrograma}"/>
+								</div>
+								
+								<c:if test="#{realizarTriagemMBean.checkIes}">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programadoc" value="#{realizarTriagemMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{realizarTriagemMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</c:if>
+								
+								<c:if test="#{!realizarTriagemMBean.checkIes}">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="programaAutoComplete" 
+											value="#{realizarTriagemMBean.programa.nome}" 
+											valueId="#{realizarTriagemMBean.programa.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}"/>
+									</div>
+								</c:if>
+							</div>
+						</h:panelGroup>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkModalidade" value="#{realizarTriagemMBean.checkModalidade}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Modalidade:" onclick="check('form:checkModalidade')"/>
+									<h:selectOneMenu id="modalidade" onclick="check('form:checkModalidade')"
+										value="#{realizarTriagemMBean.modalidade.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{realizarTriagemMBean.modalidades}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPeriodo" value="#{realizarTriagemMBean.checkPeriodo}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Período da Avaliação:" onclick="check('form:checkPeriodo')"/>
+									<h:selectOneMenu id="periodoAvaliacao"  value="#{realizarTriagemMBean.periodo.id}" onchange="check('form:checkPeriodo')">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{realizarTriagemMBean.periodosAvaliacao}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkEtapa" value="#{realizarTriagemMBean.checkEtapa}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Etapa da Avaliação:" onclick="check('form:checkEtapa')"/>
+									<h:selectOneMenu id="etapaAvaliacao" value="#{realizarTriagemMBean.etapa.id}" onchange="check('form:checkEtapa')">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{realizarTriagemMBean.etapasAvaliacao}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<c:if test="#{realizarTriagemMBean.chancelar}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">									
+										<br/>
+									</div>
+									<div class="form-grid-1 obrigatorio">
+										<h:outputLabel value="Situação:"/>
+										<h:selectOneMenu value="#{realizarTriagemMBean.situacao}">
+											<f:selectItems value="#{realizarTriagemMBean.situacoes}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+										action="#{realizarTriagemMBean.consultar}" style="width: 15%;"/>																			
+									
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{realizarTriagemMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" id="pendencias">
+					<c:if test="#{realizarTriagemMBean.pendenteEnquadramentoArea or realizarTriagemMBean.enquadramentoRealizado}">
+						<ui:include src="/cursos_novos/proposta/triagem/listaRealizarTriagem.xhtml"/>
+					</c:if>
+					<c:if test="#{realizarTriagemMBean.pendenteChancela }">
+						<ui:include src="/cursos_novos/proposta/triagem/listaRealizarChancela.xhtml"/>
+					</c:if>
+				</h:panelGroup>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

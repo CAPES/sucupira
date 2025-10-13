@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Consulta Geral de Pós-Doc</li>
+				<li>Alterar Datas</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">	
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">Dados do Pós-Doc</div>
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Programa:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{vinculosConsultaGeralPosDocMBean.obj.programa.nome}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Nome:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{vinculosConsultaGeralPosDocMBean.obj.pessoa.nmPessoa}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Tipo de Documento:" /></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{vinculosConsultaGeralPosDocMBean.obj.pessoa.CPFouPassaporte.tipoIdentificadorRegistrado.dsTipoIdentificador}" />
+							</div>
+							<div class="form-grid-1">
+								<b><h:outputText value="Número do Documento:" /></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{vinculosConsultaGeralPosDocMBean.obj.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Nacionalidade:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{vinculosConsultaGeralPosDocMBean.obj.pessoa.pais.nmNacionalidade}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Data de Nascimento:" /></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{vinculosConsultaGeralPosDocMBean.obj.pessoa.dtNascimento}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+							</div>
+							<div class="form-grid-1">
+								<b><h:outputText value="Sexo:" /></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{vinculosConsultaGeralPosDocMBean.obj.pessoaFisica.descricaoTpGenero}" />
+							</div>
+						</div>
+
+						<br/>
+						<div class="titulo">Outras Participações no Programa</div>
+						<h:panelGroup rendered="#{	not empty vinculosConsultaGeralPosDocMBean.obj.mapaDiscentePeriodos or 
+													not empty vinculosConsultaGeralPosDocMBean.obj.getParticipacoesPessoaPrograma().docente or 
+													not empty vinculosConsultaGeralPosDocMBean.obj.getParticipacoesPessoaPrograma().partExterno}">
+													
+							<div class="form-container">
+								<table class="listagem">
+									<thead>
+										<tr>
+											<th>Tipo de Participação</th>
+											<th>Período</th>
+										</tr>
+									</thead>
+									<tbody>
+										<h:panelGroup rendered="#{not empty vinculosConsultaGeralPosDocMBean.obj.mapaDiscentePeriodos}">
+											<ui:repeat var="grau" value="#{vinculosConsultaGeralPosDocMBean.obj.mapaDiscentePeriodos.keySet().toArray()}">
+												<tr>
+													<td>
+														<h:outputText value="Discente (#{grau})"/>
+													</td>
+													<td>
+														<h:outputText value="#{vinculosConsultaGeralPosDocMBean.obj.mapaDiscentePeriodos.get(grau)}"/>
+													</td>
+												</tr>
+											</ui:repeat>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{not empty vinculosConsultaGeralPosDocMBean.obj.getParticipacoesPessoaPrograma().docente}">
+											<ui:repeat var="categoriaDocente" value="#{vinculosConsultaGeralPosDocMBean.obj.getParticipacoesPessoaPrograma().docente.categorias}">
+												<tr>
+													<td>Docente <h:outputText value="(#{categoriaDocente.categoriaDocente.denominacao})" /></td>
+													<td>
+														<h:outputText value="#{categoriaDocente.dtInicio}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>
+														<h:outputText value=" a " />
+														<h:outputText value="#{categoriaDocente.dtFim}" rendered="#{not empty categoriaDocente.dtFim}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>
+													</td>
+												</tr>
+											</ui:repeat>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{not empty vinculosConsultaGeralPosDocMBean.obj.getParticipacoesPessoaPrograma().partExterno}">
+											<ui:repeat var="tipoParticipacao" value="#{vinculosConsultaGeralPosDocMBean.obj.getParticipacoesPessoaPrograma().partExterno.tiposParticipacao}">
+												<tr>
+													<td>Participante Externo (#{tipoParticipacao.tipoParticipacao.nome})</td>
+													<td>
+														<h:outputText value="#{tipoParticipacao.dataInicio}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>
+														<h:outputText value="a #{tipoParticipacao.dataFim}" rendered="#{not empty tipoParticipacao.dataInicio}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>
+													</td>
+												</tr>
+											</ui:repeat>
+										</h:panelGroup>
+									</tbody>
+								</table>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{	empty vinculosConsultaGeralPosDocMBean.obj.mapaDiscentePeriodos and 
+													empty vinculosConsultaGeralPosDocMBean.obj.getParticipacoesPessoaPrograma().docente and 
+													empty vinculosConsultaGeralPosDocMBean.obj.getParticipacoesPessoaPrograma().partExterno}">
+							<i><h:outputText value="O Pós-Doc não possui outras participações no programa"/> </i>
+							<br/>
+						</h:panelGroup>
+
+						<br/>
+						
+						
+						<h:panelGroup id="vinculos">
+							<h:panelGroup  layout="block" rendered="#{ not empty vinculosConsultaGeralPosDocMBean.obj.vinculos}">
+								<div class="titulo">Vínculos do Pós-Doc</div>
+								<table id="tableVinculos" class="listagem" style="width: 35%;">
+									<thead>
+										<tr>
+											<th>Início</th>
+											<th>Fim</th>
+											<th></th>										
+										</tr>
+									</thead>
+									<tbody>
+										<c:forEach var="vinculo" items="#{vinculosConsultaGeralPosDocMBean.obj.vinculos}" varStatus="status">
+											<tr>
+												<td>
+													<rich:calendar converter="dateConverter" datePattern="dd/MM/yyyy" inputStyle="width: 75%;"
+														value="#{vinculo.dataInicio}" 
+														enableManualInput="true" title="Data de Início"
+														oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" />	
+												</td>
+												
+												<td>															
+															
+													<rich:calendar converter="dateConverter" datePattern="dd/MM/yyyy" inputStyle="width: 75%;"
+														value="#{vinculo.dataFim}" 
+														enableManualInput="true" title="Data Fim"
+														oninputkeypress="return formatarMascara(this,event,'##/##/####',10);"/>
+												</td>	
+												
+												<td style="width: 3%;">
+													<h:commandLink  actionListener="#{vinculosConsultaGeralPosDocMBean.removerVinculo(status.index)}" onclick="if(!removerInformacao()) return false">
+														<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" style="padding-top: 30%;"/>																																									
+													</h:commandLink>
+												</td>										
+											</tr>
+										</c:forEach>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton value="Novo Vínculo" styleClass="btn" id="btnAddVinculo" actionListener="#{vinculosConsultaGeralPosDocMBean.adicionarVinculo}"/>
+							</div>
+						</div>
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" action="/coleta_online/consultaGeralPosDoc/listaConsultaGeralPosDoc" value="Cancelar"  onclick="if(!cancelarOperacao()) return false" />
+								<h:commandButton value="Salvar" styleClass="btn" id="btnSalvar" action="#{vinculosConsultaGeralPosDocMBean.cadastrar}"/>
+							</div>
+						</div>
+						
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+		
+	</ui:composition>
+</html>

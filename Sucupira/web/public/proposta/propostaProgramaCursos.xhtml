@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+<ui:composition template="/layout/public/base_proposta.xhtml">
+	<ui:define name="pagina_atual">
+		<li>Proposta/Curso</li>
+	</ui:define>
+
+	<ui:define name="conteudo_proposta">
+	  <h:panelGroup id="propostaCurso">
+		<h3>Dados da Proposta</h3>
+		<h:panelGroup rendered="#{propostaProgramaCursosMBean.novoCurso}">
+			<div class="row">
+				<div class="col-md-2">
+					<label><h:outputText value="Programa:"/></label>
+				</div>
+				<div class="col-md-10">
+					<h:outputText value="#{propostaProgramaCursosMBean.proposta.programa.descricao}"/>
+				</div>
+			</div>
+			
+			<div class="row">
+				<div class="col-md-2">
+					<label><h:outputText value="Área Básica:"/></label>
+				</div>
+				<div class="col-md-10">
+					<h:outputText value="#{propostaProgramaCursosMBean.proposta.areaConhecimentoSubmissao.nome}"/>
+				</div>
+			</div>
+			
+			<div class="row">
+				<div class="col-md-2">
+					<label><h:outputText value="Área de Avaliação:"/></label>
+				</div>
+				<div class="col-md-10">
+					<h:outputText value="#{propostaProgramaCursosMBean.proposta.areaAvaliacaoSubmissao.nome}"/>
+				</div>
+			</div>
+		</h:panelGroup>
+		
+		<h:panelGroup rendered="#{!propostaProgramaCursosMBean.novoCurso}">
+			<h:panelGroup rendered="#{!propostaProgramaCursosMBean.alterarCurso}" >
+				<div class="row">
+					<div class="col-md-2">
+						<label><h:outputText value="Programa:"/></label>
+					</div>
+					<div class="col-md-10">
+						<h:outputText value="#{propostaProgramaCursosMBean.proposta.nomePrograma}" />
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{propostaProgramaCursosMBean.alterarCurso}" >
+				<div class="row">
+				  <div class="col-md-12">
+					<div class="form-group required">
+						<label class="control-label"><h:outputLabel value="Programa" for="formBaseProposta:nomeProgr" /></label>
+						<div class="input-group padrao">
+							<h:inputText value="#{propostaProgramaCursosMBean.proposta.nomePrograma}" id="nomeProgr" maxlength="255" title="Programa" styleClass="form-control" />
+						</div>
+					</div>
+				</div>
+			  </div>
+			</h:panelGroup>
+			<br></br>
+				<div class="bg-info"
+					style="padding: 15px; border-radius: 5px; text-align: center">
+					<p style="text-align: justify; padding-bottom: 1%">
+						<b>Para detalhamento da organização e subdivisões da tabela de
+							Área de Conhecimento, acesse o link:</b> <a
+							href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/instrumentos/documentos-de-apoio-1/tabela-de-areas-de-conhecimento-avaliacao"
+							target="_blank">
+							https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/avaliacao/instrumentos/documentos-de-apoio-1/tabela-de-areas-de-conhecimento-avaliacao</a>
+					</p>
+				</div>
+				<br></br>
+				<h:panelGroup id="areaAva">
+				<div class="row">
+					<div class="col-md-12"> 
+						<sucupira:arvoreAreaConhecimentoPublico id="arvore"
+							afterSelection="#{propostaProgramaCursosMBean.selecionarArea}"
+							renderSelection=":formBaseProposta:areaAva"/>
+					</div> 
+				</div>
+				<div class="row">
+					<div class="col-md-3">
+						<label><h:outputText value="Área de Avaliação:"/></label>
+					</div>
+					<div class="col-md-9">
+						<h:outputText value="#{propostaProgramaCursosMBean.proposta.areaAvaliacaoSubmissao.nome}"/>
+					</div>
+				</div>
+			</h:panelGroup>
+		</h:panelGroup>
+		
+		<div class="row">
+			 <div class="col-md-5">
+				<label><h:outputLabel value="Tem graduação na área ou na área afim:"/></label>
+		 	</div>
+			<div class="col-md-2">
+				<h:selectOneRadio id="radioPossuiGraduacao" value="#{propostaProgramaCursosMBean.possuiGraduacao}" styleClass="toggle-radio-buttons">
+					 <f:selectItem itemValue="true" itemLabel="Sim"/>
+					 <f:selectItem itemValue="false" itemLabel="Não"/>
+					 <f:ajax listener="#{propostaProgramaCursosMBean.selecionaGraduacao}" execute="@this" render="anoInicio"/>
+				</h:selectOneRadio>
+			</div>
+		</div>
+		
+		<h:panelGroup id="anoInicio">
+			<h:panelGroup rendered="#{propostaProgramaCursosMBean.possuiGraduacao}">
+			  <div class="row">
+				  <div class="col-md-4">
+					<label class="label-control"><h:outputText value="Ano de Início:"/></label>
+					<h:inputText size="4" maxlength="4" id="inputAnoInicio" 
+						value="#{propostaProgramaCursosMBean.proposta.anoInicioGraduacao}" converterMessage="Ano de Início: O campo deve ser numérico">
+					</h:inputText>
+				  </div>
+			  </div>
+			</h:panelGroup>
+		</h:panelGroup>
+		
+		<br/>
+		
+		<div class="row">
+			<div class="col-md-12">
+				<div class="form-group required">
+					<label class="control-label">
+						<h:outputLabel value="Modalidade de Ensino" />
+					</label>
+					<div class="input-group padrao">
+						<h:selectOneMenu id="modalidadeEnsino" styleClass="form-control" value="#{propostaProgramaCursosMBean.proposta.modalidadeEnsino.id}">
+							<f:selectItems value="#{propostaProgramaCursosMBean.modalidadesEnsino}" />
+						</h:selectOneMenu>
+					</div>
+				</div>	
+			</div>
+		</div>
+		
+		<br/>
+		
+		<h3>Dados dos Cursos</h3>
+		
+		<div class="row">
+		  <div class="col-md-12">
+			<div class="form-group required">
+				<label class="control-label">
+					<h:outputLabel value="Nível do Curso Proposto:"/>
+				</label>
+				<div class="input-group padrao">
+					<h:selectOneMenu id="selectNivelCurso" value="#{propostaProgramaCursosMBean.propostaCurso.grauAcademico.id}" styleClass="form-control">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{propostaProgramaCursosMBean.graus}"/>
+						<f:ajax listener="#{propostaProgramaCursosMBean.selecionarGrau}" execute="@this" render="historico"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+		  </div>
+		</div>
+		
+		<h:panelGroup id="historico">
+			<h:panelGroup rendered="#{propostaProgramaCursosMBean.grauSelecionado}">
+				<div class="row">
+				  <div class="col-md-12">
+					<div class="form-group required">
+						<label class="control-label">
+							<h:outputLabel value="Histórico do Curso na CAPES:"/>
+						</label>
+						<div class="input-group padrao">
+							<h:selectOneMenu id="selectHistoricoCurso" value="#{propostaProgramaCursosMBean.propostaCurso.tipoHistorico}" styleClass="form-control">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{propostaProgramaCursosMBean.tiposHistorico}"/>
+								<f:ajax listener="#{propostaProgramaCursosMBean.selecionarHistorico}" execute="@this" render="dataFunc historico"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+				  </div>
+				</div>
+				
+				<h:panelGroup id="dataFunc">
+					<h:panelGroup rendered="#{propostaProgramaCursosMBean.emFuncionamento}">
+					  <div class="row">
+				  		<div class="col-md-6">
+						  <div class="form-group required">
+							<label class="control-label">
+								<h:outputLabel value="Início do Funcionamento:"/>
+							</label>
+							<div class="input-group padrao">
+								<rich:calendar id="calendarInicio" datePattern="dd/MM/yyyy" title="Início do Funcionamento" 
+									disabled="#{propostaProgramaCursosMBean.desabilitaInicioFuncionamento}"
+									popup="true"
+									converterMessage="Formato de data inválido." 
+									value="#{propostaProgramaCursosMBean.propostaCurso.inicioFuncionamento}" enableManualInput="true"
+									oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+							</div>
+						  </div>
+						</div>
+					  </div>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				 <div class="row">
+				  	<div class="mensagem">
+						<h:messages for="associarProg" errorClass="alert alert-danger"/>
+					</div>
+				</div>
+				
+				<h:panelGroup rendered="#{propostaProgramaCursosMBean.possuiAssociacao}">
+				
+					<div class="row">
+				  		<div class="col-md-12">
+						  <div class="form-group required">
+							<label class="control-label">
+								<h:outputLabel value="Código do Programa Original:"/>
+								<span class="glyphicon glyphicon-question-sign" title="Informe os programas que participarão do desmembramento/fusão. Será considerada a data de início de funcionamento mais antiga entre os programas informados. Caso todos os programas estejam com a situação em projeto a data de início de funcionamento será liberada para edição." />
+							</label>
+							<div class="input-group padrao">
+								<h:inputText id="inputCodigoPrograma" maxlength="13" value="#{propostaProgramaCursosMBean.programa.codigo}"/>
+								
+								<h:commandLink style="padding-left: 2%;" id="associarProg">
+									<span class="glyphicon glyphicon-plus" style="font-size: 16px; top: 25%;" />
+									<f:ajax listener="#{propostaProgramaCursosMBean.associarPrograma}" execute="@form" render="historico"/>
+								</h:commandLink>
+								
+							</div>
+						  </div>
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{not empty propostaProgramaCursosMBean.propostaCurso.associacoesCurso}">
+					  <div class="row">
+						<div class="col-md-10 col-md-offset-1">
+							<div class="row">
+								<div class="col-md-12 table-responsive">
+								  <div class="conteudo-container">
+  		  								<h1>Programas Associados</h1>
+									<div class="resultados">
+									  <table class="table table-striped table-bordered">
+										<thead>
+											<tr>
+												<td><b>Código</b></td>
+												<td><b>Programa</b></td>
+												<td><b>Nível</b></td>
+												<td><b>Situação</b></td>
+												<td style="width: 1%;"></td>
+											</tr>
+										</thead>
+										<c:forEach var="a" items="#{propostaProgramaCursosMBean.propostaCurso.associacoesCurso}">
+											<tr>
+												<td>
+													<h:outputText value="#{a.curso.programa.codigo}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{a.curso.programa.nome}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{a.curso.grauAcademico.denominacao}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{a.curso.programa.situacaoPrograma.tipoSituacao.denominacao}"/>
+												</td>
+														
+												<td style="width: 1%;">
+													<h:commandLink onclick="if(!removerInformacao()) return false">
+														<span class="glyphicon glyphicon-remove" style="font-size: 16px;"></span>
+														<f:ajax listener="#{propostaProgramaCursosMBean.desassociarPrograma(a)}" execute="@this" render="historico"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+								  </div>
+								</div>
+							  </div>
+							</div>
+						  </div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+			</h:panelGroup>
+		</h:panelGroup>
+		
+		<div class="row">
+          <div class="col-md-12 controles text-center">
+            <div class="btn-group">
+				<h:commandButton styleClass="btn btn-primary" value="#{propostaProgramaCursosMBean.descricaoBotaoCurso}" 
+					action="#{propostaProgramaCursosMBean.adicionarCurso}"/>
+					
+				<h:commandButton styleClass="btn btn-default" value="Cancelar" 
+					action="#{propostaProgramaCursosMBean.cancelarAtualizarPropostaCurso}"
+					rendered="#{propostaProgramaCursosMBean.alterarCurso}" onclick="if(!cancelarOperacao()) return false"/>
+			</div>
+		  </div>
+		</div>
+		
+		<br/>
+		
+		<h:panelGroup  id="cursos" >
+		
+			<h:panelGroup rendered="#{not empty propostaProgramaCursosMBean.proposta.propostasCurso}">
+				
+			  <div class="row">
+			    <div class="col-md-12 table-responsive">
+				  <div class="conteudo-container">
+	  			    <h1>Proposta de Cursos Cadastrados</h1>
+					<div class="resultados">
+					  <table class="table table-striped table-bordered">
+					
+						<thead>
+							<tr>
+								<th>Nível</th>
+								<th>Situação</th>
+								<th>Histórico</th>
+								<th colspan="2"></th>
+							</tr>
+						</thead>
+						<ui:repeat  var="c" value="#{propostaProgramaCursosMBean.proposta.propostasCurso}">
+							<tr>
+								<td>
+									<h:outputText value="#{c.grauAcademico.denominacao}"/>
+								</td>
+								
+								<td>
+									<h:outputText value="#{c.denominacaoSituacao}"/>
+								</td>
+								
+								<td>
+									<h:outputText value="#{c.tipo.descricao}"/>
+								</td>
+								
+								<td style="width: 1%;">
+									<h:commandLink >
+										<span class="glyphicon glyphicon-pencil" title="Alterar"/>
+										<f:ajax listener="#{propostaProgramaCursosMBean.atualizarPropostaCurso(c)}" execute="@this" render=":formBaseProposta:propostaCurso"/>
+									</h:commandLink>
+								</td>
+								
+								<td style="width: 1%;">
+									<h:commandLink onclick="if(!removerInformacao()) return false" action="#{propostaProgramaCursosMBean.removerPropostaCurso(c)}">
+										<span class=" glyphicon glyphicon-remove" title="Remover"/>
+									</h:commandLink>
+								</td>
+							</tr>
+						</ui:repeat>
+					</table>
+				  </div>
+				</div>
+			  </div>
+			</div>
+		  </h:panelGroup>
+		</h:panelGroup>
+		
+		<hr/>
+		</h:panelGroup>
+		<div class="row">
+          <div class="col-md-12 controles text-center">
+            <div class="btn-group">
+				<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{solicitacaoPropostaProgramaMBean.minhasPropostas}"
+					onclick="if(!cancelarOperacao()) return false"/>
+					
+				<h:commandButton styleClass="btn btn-primary" value="Avançar >>" action="#{propostaProgramaCursosMBean.proximo}"/>
+			</div>
+		  </div>
+		</div>
+	</ui:define>
+</ui:composition>
+
+</html>

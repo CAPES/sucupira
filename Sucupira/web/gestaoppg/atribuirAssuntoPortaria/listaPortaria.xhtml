@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Ato Normativo</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.portariasMec.gerenciar')}">
+						<div class="area-legendas destaque">
+							<h:commandLink id="btnCadastro" action="#{atribuirAssuntoPortariaMBean.preCadastrar}">
+								<h:graphicImage value="/images/adicionar.png" alt="Cadastrar Ato Normativo"/>  
+								Cadastrar Ato Normativo
+							</h:commandLink>
+						</div>
+					</h:panelGroup>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo"> Dados para Consulta </div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkNrPortaria" value="#{portariaMBean.checkNrPortaria}"/>
+							</div>
+							<div class="form-grid-1" onclick="check('form:checkNrPortaria')">
+								<h:outputLabel value="Número do Ato Normativo:"  />
+								<h:inputText style="width: 30%;" maxlength="4" value="#{portariaMBean.nrPortaria}" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+							</div>
+						</div>						
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkInstituicao" value="#{portariaMBean.checkInstituicao}">
+									<a4j:ajax  event="change" render=":form:programa"/>
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+								<h:outputLabel value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete 
+									value="#{portariaMBean.instituicaoEnsino.nmPessoa}" 
+									valueId="#{portariaMBean.instituicaoEnsino.id}" 
+									reRender=":form:programa" id="inst"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{portariaMBean.atualizarProgramas}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+						
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{portariaMBean.checkPrograma}"/>
+							</div>
+							
+							<c:if test="#{portariaMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programadoc" value="#{portariaMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{portariaMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!portariaMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="programaAutoComplete" 
+											value="#{portariaMBean.programa.nome}" 
+											valueId="#{portariaMBean.programa.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocompleteSemRestricao}"/>
+									</div>
+								</div>
+							</c:if>
+						
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkCurso" value="#{portariaMBean.checkCurso}" />
+							</div>
+							<div class="form-grid-1" onclick="check('form:checkCurso')" style="width: 65%;">
+								<h:outputLabel value="Curso:" />
+								<h:inputText value="#{portariaMBean.nomeCurso}" />
+							</div>							
+						</div>
+					
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkAssuntoNormativo" value="#{portariaMBean.checkAssuntoNormativo}"/>
+							</div>
+							<div class="form-grid-1" >
+								<h:outputLabel for="assunto" value="Assunto Normativo:" />
+								<h:selectOneMenu id="assunto" value="#{portariaMBean.idAssuntoNormativo}" onchange="check('form:checkAssuntoNormativo')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.assuntosNormativosAtivos}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipoAssuntoNormativo" value="#{portariaMBean.checkTipoAssuntoNormativo}"/>
+							</div>
+							<div class="form-grid-1" >
+								<h:outputLabel for="tipoAto" value="Tipo de Ato Normativo:" />
+								<h:selectOneMenu id="tipoAto" value="#{portariaMBean.idTipoAssuntoNormativo}" onchange="check('form:checkTipoAssuntoNormativo')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.tiposAssuntoNormativoAtivos}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+
+						<div class="form-container" >
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{portariaMBean.checkPeriodo}"/>
+							</div>
+								
+							<div class="form-grid-2" onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período de Publicação:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverter"  id="inicio" datePattern="dd/MM/yyyy" inputStyle="width: 19%;"
+									value="#{portariaMBean.dtInicio}" 
+									onchange="check('form:checkPeriodo')" 
+						        	enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+									à
+								<rich:calendar converter="dateConverter"  id="fim" datePattern="dd/MM/yyyy" inputStyle="width: 19%;"
+									value="#{portariaMBean.dtFim}"
+						        	onchange="check('form:checkPeriodo')" 
+						        	enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>	
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="btnConsultar" styleClass="btn" style="width: 15%;" value="Consultar" 
+									action="#{portariaMBean.consultar}"/>
+								&nbsp;
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{portariaMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup rendered="#{not empty portariaMBean.portarias}" id="lista_portarias">
+		        	<div class="grid_16 painel azul redirectResult">
+		        		<div class="conteudo-painel">
+		        			<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover
+								</span>
+							</div>
+
+							<br/>
+							<div class="form-container">
+								<table class="listagem tablesorter">
+									<caption>Atos Normativos</caption>
+									<thead>
+										<tr>
+											<th>Assunto Normativo</th>
+											<th>Número</th>
+											<th>Descrição</th>
+											<th>Data do Ato Normativo</th>
+											<th>Data da Publicação</th>
+											<th class="noSorter" width="1%"/>
+											<th class="noSorter" width="1%"/>
+											<th class="noSorter" width="1%"/>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat var="portaria" value="#{portariaMBean.portarias}">
+											<tr>
+												<td>
+													<h:outputText value="#{portaria.assuntoNormativo.nome}"/>
+												</td>
+												<td>
+													<h:outputText value="#{portaria.nrPortaria}"/>
+												</td>
+												<td>
+													<h:outputText value="#{portaria.descricao}" />
+												</td>
+												<td>
+													<h:outputText value="#{portaria.dataPortaria}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</td>
+												<td>
+													<h:outputText value="#{portaria.dataPubicacao}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</td>
+												<td>
+													<h:link outcome="/gestaoppg/atribuirAssuntoPortaria/viewPortaria?popup=true&amp;id_portaria=#{portaria.id}" rel="_blank" 
+														onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													</h:link>
+												</td>
+												<td>
+													<h:commandLink rendered="#{segurancaMBean.isAutorizado('gestaoppg.portariasMec.gerenciar')}" 
+														action="#{atribuirAssuntoPortariaMBean.preAlterar}">
+														<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+														<f:param name="id_portaria" value="#{portaria.id}"/>												
+													</h:commandLink>
+													
+													<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar" rendered="#{!segurancaMBean.isAutorizado('gestaoppg.portariasMec.gerenciar')}"/>
+												</td>
+												<td>
+													<h:commandLink rendered="#{segurancaMBean.isAutorizado('gestaoppg.portariasMec.gerenciar')}" 
+														action="#{portariaMBean.remover}" onclick="return removerInformacao();">
+														<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+														<f:param name="id_portaria" value="#{portaria.id}"/>
+													</h:commandLink>
+													
+													<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover" rendered="#{!segurancaMBean.isAutorizado('gestaoppg.portariasMec.gerenciar')}"/>
+												</td>
+											</tr>
+										</ui:repeat>
+									</tbody>
+								</table>
+								
+						        <sucupira:paginacao valueMBean="#{portariaMBean}" reRender="form" />
+					        </div>
+		        		</div>
+		        	</div>
+	        	</h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+<ui:composition id="coleta">
+  <h:form id="formColeta">
+	#{filtroConsultaColetaMBean.iniciarFiltros()}
+	<div class="content-box">
+      <div class="box-header">
+        <h2><h:outputText value="#{msg['texto.coleta.capes']}"/></h2>
+        <div class="pesquisa">
+          <p><h:outputText value="#{msg['texto.pesquise']}"/><span><h:outputText value="#{msg['texto.definir.filtros']}"/></span></p>
+          <div class="row">
+            <h:panelGroup id="filtrosConsulta">
+              <h:panelGroup id="ano">
+                <div class="col-md-2 col-xs-8">
+                  <div class="form-group">
+                    <label for="formColeta:anoFiltro"><h:outputText value="#{msg['label.ano']}"/></label>
+                    <h:selectOneMenu value="#{filtroConsultaColetaMBean.ano}"
+                      id="anoFiltro" styleClass="form-control">
+                      <f:selectItems value="#{comboBoxMBean.anosPaginaPublica}" />
+                      <f:ajax event="change" execute="@this" />
+                    </h:selectOneMenu>
+                  </div>
+                </div>
+              </h:panelGroup>
+              <div class="col-md-4 col-xs-12">
+                <div class="form-group">
+                  <h:outputLabel for="formColeta:inst:input"><h:outputText value="#{msg['label.instituicao.ensino']}"/></h:outputLabel>
+                  <sucupira:autocomplete id="inst"
+                    value="#{filtroConsultaColetaMBean.instituicaoEnsino.nmPessoa}"
+                    valueId="#{filtroConsultaColetaMBean.instituicaoEnsino.id}"
+                    reRender=":formColeta:programa" completionItemsMethod="#{instituicaoEnsinoMBean.autoCompletePublico}"
+                    styleInput="form-control" listener="#{filtroConsultaColetaMBean.atualizarProgramas}" />
+                </div>
+              </div>
+              <h:panelGroup id="programa">
+                <div class="col-md-4 col-xs-12">
+                  <div class="form-group">
+                    <h:panelGroup rendered="#{filtroConsultaColetaMBean.instituicaoEnsino.id > 0 and idiomaMBean.portugues}">
+                      <h:outputLabel for="comboPpgloaded" value="#{msg['label.programa']}" /> 
+                      <h:selectOneMenu id="comboPpgloaded" value="#{filtroConsultaColetaMBean.programa.id}" styleClass="form-control">
+                        <f:ajax event="change" execute="@this" render=":formColeta:programa" />
+                        <f:selectItem itemLabel="#{msg['label.selecione']}" itemValue="-1" />
+                        <f:selectItems value="#{filtroConsultaColetaMBean.programas}" />
+                      </h:selectOneMenu>
+                    </h:panelGroup>
+                    <h:panelGroup rendered="#{filtroConsultaColetaMBean.instituicaoEnsino.id > 0 and idiomaMBean.ingles}">
+                      <h:outputLabel for="comboPpgloadedEn" value="#{msg['label.programa']}" /> 
+                      <h:selectOneMenu id="comboPpgloadedEn" value="#{filtroConsultaColetaMBean.programa.id}" styleClass="form-control">
+                        <f:ajax event="change" execute="@this" render=":formColeta:programa" />
+                        <f:selectItem itemLabel="#{msg['label.selecione']}" itemValue="-1" />
+                        <f:selectItems value="#{filtroConsultaColetaMBean.programas}" />
+                      </h:selectOneMenu>
+                    </h:panelGroup>
+                    
+                    <h:panelGroup rendered="#{filtroConsultaColetaMBean.instituicaoEnsino.id == 0}">
+                      <h:outputLabel for="comboPpg" value="#{msg['label.programa']}" />
+                      <h:selectOneMenu id="comboPpg" styleClass="form-control" disabled="#{true}">
+                        <f:selectItem itemLabel="#{msg['label.selecione']}" itemValue="0" />
+                      </h:selectOneMenu>
+                    </h:panelGroup>
+                  </div>
+                </div>
+              </h:panelGroup>
+              <div class="col-md-2 col-xs-12">
+                <div class="form-group">
+                  <h:commandLink value="#{msg['label.salvar.filtros']}" styleClass="btn btn-primary">
+                    <f:ajax render="countBadges" listener="#{filtroConsultaColetaMBean.salvarFiltros()}" />
+                  </h:commandLink>&nbsp;
+                  <a4j:commandLink value="#{msg['label.limpar.filtros']}" actionListener="#{filtroConsultaColetaMBean.limpaFiltro()}"
+                    styleClass="btn btn-warning" render="filtrosConsulta countBadges" />
+                </div>
+              </div>
+            </h:panelGroup>
+          </div>
+        </div>
+      </div>
+      <div class="box-body pesquisa">
+        <div class="links links-2">
+          <h:panelGroup id="countBadges">
+            
+            <div style="padding:5px;"><h:outputText value="#{msg['texto.dados.em.atualizacao']}"/></div>
+            
+            
+            <ul>
+              <li>
+                <a4j:poll id="poll"
+                  enabled="#{filtroConsultaColetaMBean.mostraBadge and !filtroConsultaColetaMBean.mostraDados}"
+                  render="poll, dadosPrograma, discentes, disciplinas, docentes, egressos, financiadores, linhaPesquisa,
+                    participanteExterno, posdocs, prodIntelectual, projetoPesquisa, trabalhoConclusao, turma"
+                  interval="200" />
+                </li>
+                <li>
+                <h:link value="#{msg['label.dados.cadastrais.programa']}" outcome="/public/consultas/coleta/programa/listaPrograma.xhtml">
+                  <h:panelGroup rendered="#{filtroConsultaColetaMBean.mostraBadge}">
+                    <h:panelGroup id="dadosPrograma">
+                      <h:graphicImage value="/images/loading.gif" rendered="#{!filtroConsultaColetaMBean.observerPrograma}" />
+                      <h:outputText rendered="#{filtroConsultaColetaMBean.observerPrograma}"
+                        value="#{filtroConsultaColetaMBean.resultadoPrograma}" styleClass="badge" />
+                    </h:panelGroup>
+                  </h:panelGroup>
+                </h:link>
+                </li>
+                <li>
+                <h:link value="#{msg['label.discentes']}" outcome="/public/consultas/coleta/discente/listaDiscente.xhtml">
+                  <h:panelGroup rendered="#{filtroConsultaColetaMBean.mostraBadge}">
+                    <h:panelGroup id="discentes">
+                      <h:graphicImage value="/images/loading.gif" rendered="#{!filtroConsultaColetaMBean.observerDiscente}" />
+                      <h:outputText rendered="#{filtroConsultaColetaMBean.observerDiscente}"
+                        value="#{filtroConsultaColetaMBean.resultadoDiscente}" styleClass="badge" />
+                    </h:panelGroup>
+                  </h:panelGroup>
+                </h:link>
+                </li>
+                <li>
+                <h:link value="#{msg['label.disciplinas']}" outcome="/public/consultas/coleta/disciplina/listaDisciplina.xhtml">
+                  <h:panelGroup rendered="#{filtroConsultaColetaMBean.mostraBadge}">
+                    <h:panelGroup id="disciplinas">
+                      <h:graphicImage value="/images/loading.gif" rendered="#{!filtroConsultaColetaMBean.observerDisciplina}" />
+                      <h:outputText rendered="#{filtroConsultaColetaMBean.observerDisciplina}"
+                        value="#{filtroConsultaColetaMBean.resultadoDisciplina}" styleClass="badge" />
+                    </h:panelGroup>
+                  </h:panelGroup>
+                </h:link>
+                </li>
+                <li>
+                <h:link value="#{msg['label.docentes']}" outcome="/public/consultas/coleta/docente/listaDocente.xhtml">
+                  <h:panelGroup rendered="#{filtroConsultaColetaMBean.mostraBadge}">
+                    <h:panelGroup id="docentes">
+                      <h:graphicImage value="/images/loading.gif" rendered="#{!filtroConsultaColetaMBean.observerDocente}" />
+                      <h:outputText rendered="#{filtroConsultaColetaMBean.observerDocente}"
+                        value="#{filtroConsultaColetaMBean.resultadoDocente}" styleClass="badge" />
+                    </h:panelGroup>
+                  </h:panelGroup>
+                </h:link>
+                </li>
+                <li>
+	                <h:link value="#{msg['label.egressos']}" outcome="/public/consultas/coleta/egresso/listaEgresso.xhtml">
+	                  <h:panelGroup rendered="#{filtroConsultaColetaMBean.mostraBadge}">
+	                    <h:panelGroup id="egressos">
+	                      <h:graphicImage value="/images/loading.gif" rendered="#{!filtroConsultaColetaMBean.observerEgresso}" />
+	                      <h:outputText rendered="#{filtroConsultaColetaMBean.observerEgresso}"
+	                        value="#{filtroConsultaColetaMBean.resultadoEgresso}" styleClass="badge" />
+	                    </h:panelGroup>
+	                  </h:panelGroup>
+	                </h:link>
+                </li>
+                <li>
+                <h:link value="#{msg['label.financiadores']}" outcome="/public/consultas/coleta/financiadorPrograma/listaFinanciadorPrograma.xhtml">
+                  <h:panelGroup rendered="#{filtroConsultaColetaMBean.mostraBadge}">
+                    <h:panelGroup id="financiadores">
+                      <h:graphicImage value="/images/loading.gif" rendered="#{!filtroConsultaColetaMBean.observerFinanciador}" />
+                      <h:outputText rendered="#{filtroConsultaColetaMBean.observerFinanciador}"
+                        value="#{filtroConsultaColetaMBean.resultadoFinanciador}" styleClass="badge" />
+                    </h:panelGroup>
+                  </h:panelGroup>
+                </h:link>
+                </li>
+                <li>
+                <h:link value="#{msg['label.linhas.pesquisa']}" outcome="/public/consultas/coleta/linhaPesquisa/listaLinhaPesquisa.xhtml">
+                  <h:panelGroup rendered="#{filtroConsultaColetaMBean.mostraBadge}">
+                    <h:panelGroup id="linhaPesquisa">
+                      <h:graphicImage value="/images/loading.gif" rendered="#{!filtroConsultaColetaMBean.observerLinhaPesquisa}" />
+                      <h:outputText rendered="#{filtroConsultaColetaMBean.observerLinhaPesquisa}"
+                        value="#{filtroConsultaColetaMBean.resultadoLinhaPesquisa}" styleClass="badge" />
+                    </h:panelGroup>
+                  </h:panelGroup>
+                </h:link>
+                </li>
+                <li>
+                <h:link value="#{msg['label.participantes.externos']}" outcome="/public/consultas/coleta/participanteExterno/listaParticipanteExterno.xhtml">
+                  <h:panelGroup rendered="#{filtroConsultaColetaMBean.mostraBadge}">
+                    <h:panelGroup id="participanteExterno">
+                      <h:graphicImage value="/images/loading.gif" rendered="#{!filtroConsultaColetaMBean.observerParticipanteExterno}" />
+                      <h:outputText rendered="#{filtroConsultaColetaMBean.observerParticipanteExterno}"
+                        value="#{filtroConsultaColetaMBean.resultadoParticipanteExterno}" styleClass="badge" />
+                    </h:panelGroup>
+                  </h:panelGroup>
+                </h:link>
+                </li>
+                <li>
+	                <h:link value="#{msg['label.pos-doc']}" outcome="/public/consultas/coleta/pos-doc/listaPosDoc.xhtml">
+	                  <h:panelGroup rendered="#{filtroConsultaColetaMBean.mostraBadge}">
+	                    <h:panelGroup id="posdocs">
+	                      <h:graphicImage value="/images/loading.gif" rendered="#{!filtroConsultaColetaMBean.observerPosDoc}" />
+	                      <h:outputText rendered="#{filtroConsultaColetaMBean.observerPosDoc}"
+	                        value="#{filtroConsultaColetaMBean.resultadoPosDoc}" styleClass="badge" />
+	                    </h:panelGroup>
+	                  </h:panelGroup>
+	                </h:link>
+                </li>
+                <li>
+                <h:link value="#{msg['label.producoes.intelectuais']}" outcome="/public/consultas/coleta/producaoIntelectual/listaProducaoIntelectual.xhtml">
+                  <h:panelGroup rendered="#{filtroConsultaColetaMBean.mostraBadge}">
+                    <h:panelGroup id="prodIntelectual">
+                      <h:graphicImage value="/images/loading.gif" rendered="#{!filtroConsultaColetaMBean.observerProducaoIntelectual}" />
+                      <h:outputText rendered="#{filtroConsultaColetaMBean.observerProducaoIntelectual}"
+                        value="#{filtroConsultaColetaMBean.resultadoProducaoIntelectual}" styleClass="badge" />
+                    </h:panelGroup>
+                  </h:panelGroup>
+                </h:link>
+                </li>
+                <li>
+                <h:link value="#{msg['label.projetos.pesquisas']}" outcome="/public/consultas/coleta/projetoPesquisa/listaProjetoPesquisa.xhtml">
+                  <h:panelGroup rendered="#{filtroConsultaColetaMBean.mostraBadge}">
+                    <h:panelGroup id="projetoPesquisa">
+                      <h:graphicImage value="/images/loading.gif" rendered="#{!filtroConsultaColetaMBean.observerProjetoPesquisa}" />
+                      <h:outputText rendered="#{filtroConsultaColetaMBean.observerProjetoPesquisa}"
+                        value="#{filtroConsultaColetaMBean.resultadoProjetoPesquisa}" styleClass="badge" />
+                    </h:panelGroup>
+                  </h:panelGroup>
+                </h:link>
+                </li>
+                <li>
+                <h:link value="#{msg['label.proposta.programa']}" outcome="/public/consultas/coleta/propostaPrograma/listaProposta.xhtml" />
+                </li>
+                <li>
+                <h:link value="#{msg['label.trabalhos.conclusao']}" outcome="/public/consultas/coleta/trabalhoConclusao/listaTrabalhoConclusao.xhtml">
+                  <h:panelGroup rendered="#{filtroConsultaColetaMBean.mostraBadge}">
+                    <h:panelGroup id="trabalhoConclusao">
+                      <h:graphicImage value="/images/loading.gif" rendered="#{!filtroConsultaColetaMBean.observerTrabalhoConclusao}" />
+                      <h:outputText rendered="#{filtroConsultaColetaMBean.observerTrabalhoConclusao}"
+                        value="#{filtroConsultaColetaMBean.resultadoTrabalhoConclusao}" styleClass="badge" />
+                    </h:panelGroup>
+                  </h:panelGroup>
+                </h:link>
+                </li>
+                <li>
+                <h:link value="#{msg['label.turmas']}" outcome="/public/consultas/coleta/turma/listaTurma.xhtml">
+                  <h:panelGroup rendered="#{filtroConsultaColetaMBean.mostraBadge}">
+                    <h:panelGroup id="turma">
+                      <h:graphicImage value="/images/loading.gif" rendered="#{!filtroConsultaColetaMBean.observerTurma}" />
+                      <h:outputText rendered="#{filtroConsultaColetaMBean.observerTurma}"
+                        value="#{filtroConsultaColetaMBean.resultadoTurma}" styleClass="badge" />
+                    </h:panelGroup>
+                  </h:panelGroup>
+                </h:link>
+                </li>
+                <li>
+                <h:link value="#{msg['label.fluxo.discentes']}" outcome="/public/consultas/coleta/fluxoDiscente/listaFluxoDiscente.xhtml" />
+              </li>
+            </ul>
+          </h:panelGroup>
+        </div>
+        <div class="links links-2">
+          <div style="padding:5px;"><h:outputText value="#{msg['texto.dados.enviados.do.coleta']}"/></div>
+          <ul>
+            <li>
+              <h:link value="#{msg['label.dados.do.envio']}" outcome="/public/consultas/coleta/envioColeta/dadosFotoEnvioColeta.xhtml" />
+              </li>
+                <li> 
+              <h:link value="#{msg['label.relatorio.dados.do.envio.do.coleta']}" outcome="/public/relatorios/coleta/envioColeta/dadosBrutos/formRelatorioDadosBrutosEnvioColeta.xhtml" />
+            </li>
+          </ul>
+          <div style="padding:5px;"><h:outputText value="#{msg['texto.apoio.ao.preenchimento']}"/></div>
+          <ul>
+            <li><a href="#{manualMBean.linkTutorialTreinamentoColeta}" target="_blank"><h:outputText value="#{msg['label.tutorial.treinamento']}"/></a></li>
+            <li><a href="#{manualMBean.linkGlossarioColeta}" target="_blank"><h:outputText value="#{msg['label.glossario']}"/></a></li>
+            <li><a href="#{manualMBean.linkTutorialOrcid}" target="_blank"><h:outputText value="#{msg['label.tutorial.alinhamento.orcid.sucupira']}"/></a></li>
+          </ul>
+          <div style="padding:5px;"><h:outputText value="#{msg['texto.repositorio']}"/></div>
+          <ul>
+          	<li><a href="#{manualMBean.linkCatalogoTeses}" target="_blank"><h:outputText value="#{msg['label.catalogo.de.teses.e.dissertacoes']}"/></a></li>
+          </ul>
+          <div class="contatos">
+            <div class="contato-box">
+              <div style="padding:5px;font-weight:bold;"><h:outputText value="#{msg['texto.contato']}"/></div>
+              <div class="contato">
+                <h:outputLabel value="#{msg['texto.telefone']}" for="formColeta:telefoneColeta" />
+                <p><h:outputText value="#{msg['texto.numero.telefone']}" id="telefoneColeta" /></p>
+              </div>
+              <div class="contato">
+                <h:outputLabel value="#{msg['texto.email']}" for="formColeta:emailColeta" />
+                <p><h:outputText value="#{msg['texto.endereco.email']}" id="emailColeta" /></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </h:form>
+</ui:composition>
+</html>

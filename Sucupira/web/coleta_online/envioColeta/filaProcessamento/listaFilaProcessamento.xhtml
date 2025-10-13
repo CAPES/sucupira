@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Fila de Processamento do Envio do Coleta</li>
+				<li>Consultar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+				        
+		<ui:define name="conteudo_portal">
+			<style>
+				.linhaVermelha td{
+					background-color: #ff6721  ;
+				}
+				
+				.linhaVerde td{
+					background-color: #00f030  ;
+				}
+				
+				.linhaAmarela td{
+					background-color: #f6ff45  ;
+				}
+				
+			</style>
+			<h:form id="form">	
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								&nsbp;
+							</div>
+							<div class="form-grid-3 obrigatorio" style="width: 60%;" >
+								<h:outputLabel value="Calendário:"/>
+								<h:selectOneMenu value="#{filaProcessamentoMBean.calendario}" onchange="submit()" valueChangeListener="#{filaProcessamentoMBean.valueChangeMethod}">  
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.calendariosColeta}" /> 
+									
+								</h:selectOneMenu>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								&nsbp;
+							</div>
+							<div class="form-grid-3" style="width: 60%;" >
+								<h:outputLabel value="Clientela:"/>
+								<h:selectOneMenu id="clientela" value="#{filaProcessamentoMBean.idClientela}">  
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItem itemLabel="TODOS" itemValue="-1"/>
+									<f:selectItems value="#{filaProcessamentoMBean.listClientela}"/>
+								</h:selectOneMenu>
+							</div>
+							
+							
+							
+						</div>		
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkNumeroAno" value="#{filaProcessamentoMBean.checkNumeroAno}" />
+							</div>
+							<div class="form-grid-1" onclick="check('form:checkNumeroAno')" >
+								<h:outputLabel value="Número/Ano:" />
+								<h:inputText id="numero" maxlength="10" label="Ano" value="#{filaProcessamentoMBean.numero}"
+									onkeyup="mascara_inteiro(this)" style="width: 35%;" onkeydown="mascara_inteiro(this)"/> /
+								<h:inputText id="ano" maxlength="4" label="Ano" value="#{filaProcessamentoMBean.ano}"
+									onkeyup="mascara_inteiro(this)" style="width: 25%;" onkeydown="mascara_inteiro(this)"/> 
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkInstituicao" value="#{filaProcessamentoMBean.checkInstituicao}">
+									<a4j:ajax  event="change" render=":form:programa" listener="#{filaProcessamentoMBean.limparDadosPrograma}"/>
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+								<h:outputLabel value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete 
+									value="#{filaProcessamentoMBean.instituicaoEnsino.nmPessoa}" 
+									valueId="#{filaProcessamentoMBean.instituicaoEnsino.id}" 
+									reRender=":form" id="inst"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{filaProcessamentoMBean.atualizarProgramas}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{filaProcessamentoMBean.checkPrograma}"/>
+							</div>
+							
+							<c:if test="#{filaProcessamentoMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programadis" value="#{filaProcessamentoMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{filaProcessamentoMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!filaProcessamentoMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="programaAutoComplete"
+											value="#{filaProcessamentoMBean.programa.nome}" 
+											valueId="#{filaProcessamentoMBean.programa.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocompleteSemRestricao}"/>
+									</div>
+								</div>
+							</c:if>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkSituacao" value="#{filaProcessamentoMBean.checkSituacao}" />
+							</div>
+							<div class="form-grid-3" style="width:60%;" >
+								<h:outputLabel value="Situação:"/>
+							
+								<h:selectOneMenu value="#{filaProcessamentoMBean.situacao}" onchange="check('form:checkSituacao')" >  
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{filaProcessamentoMBean.comboSituacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						<!-- 27/07/21 - Incluir opção de filtro de filtragem coleta.-->
+						<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="ultimaVersao" value="#{filaProcessamentoMBean.checkSomenteUltimaVersao}"/>
+								</div>
+								<div class="form-grid-2">
+									<br/>
+									<h:outputText value="Considerar apenas a última versão enviada" />
+								</div>
+							</div>
+							
+							<sucupira:exportacaoPDF label="Exportar para:" submit="false" exibir="#{filaProcessamentoMBean.exibirTipoRelatorio}" radioValue="#{filaProcessamentoMBean.tipoExibicaoRelatorio}"/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{filaProcessamentoMBean.consultar}" style="width: 15%;" />	
+									 &nbsp;																		
+								<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar" 
+									action="#{filaProcessamentoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+		        </div>
+		        
+		        <h:panelGroup layout="block" rendered="#{not empty filaProcessamentoMBean.listaFila}">
+		        	<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel">
+		        			<div class="form-container">
+		        				<table class="listagem tablesorter" >
+									<caption>Fila de Processamento do Envio do Coleta</caption>
+									<thead>
+										<tr>
+											<th>Número/Ano</th>
+											<th>Instituicao de Ensino</th>
+											<th>Programa</th>
+											<th>Situação</th>
+											<th>Data</th>
+											<th>Hora</th>
+										</tr>
+									</thead>
+									<tbody>
+				        				<ui:repeat var="fila" value="#{filaProcessamentoMBean.listaFila}">
+				        					
+											<tr class="#{fila.situacaoErro ? 'linhaVermelha' : (fila.situacaoConcluido ? 'linhaVerde' : (fila.situacaoEmProcessamento ? 'linhaAmarela' : ''))}">
+												<td>
+													<h:outputText value="#{fila.numeroAno}"/>
+												</td>													
+												<td>	
+													<h:outputText value="#{fila.programa.iesPrincipal.sgInstituicaoEnsino}" />
+												</td>																										
+												<td>
+													<h:outputText value="#{fila.programa.descricao}"/>
+												</td>
+												<td>
+													<h:outputText value="#{fila.dsSituacao}"/>
+												</td>
+												<td>
+													<h:outputText value="#{fila.dhUltimaAlteracao}">
+														<f:convertDateTime type="date" pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</td>
+												<td>
+													<h:outputText value="#{fila.dhUltimaAlteracao}">
+														<f:convertDateTime type="date" pattern="HH:mm"/>
+													</h:outputText>
+												</td>
+											</tr>
+										</ui:repeat>
+									</tbody>	
+								</table>	
+					        	<sucupira:paginacao  valueMBean="#{filaProcessamentoMBean}" reRender="form" />
+					        </div>
+			        	</div>
+			        </div>
+		        </h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

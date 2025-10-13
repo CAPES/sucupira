@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/public/base_publica_interna_verde.xhtml">
+		<ui:define name="caminhoPagina">
+			Pró-Reitores
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="form-area">
+					<h3>Dados para Consulta</h3>
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkIes" value="#{proReitorPublicaMBean.checkIes}"/>
+						</div>
+						<div class="form-grid-3" onclick="check('form:checkIes')" style="width:74%;">
+								<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')"/>
+								<sucupira:autocomplete 
+									value="#{proReitorPublicaMBean.instituicaoEnsino.nmPessoa}" 
+									valueId="#{proReitorPublicaMBean.instituicaoEnsino.id}" 
+									id="inst"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									onclick="check('form:checkIes')"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkProReitor" value="#{proReitorPublicaMBean.checkProReitor}"/>
+		        		</div>
+		        		<div class="form-grid-3" style="width:75%;">
+							<h:outputLabel value="Pró-Reitor:" onclick="check('form:checkProReitor')"/>
+							<h:inputText id="proReitor" value="#{proReitorPublicaMBean.nomeProReitor}" maxlength="255" onclick="check('form:checkProReitor')"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton id="consultar" styleClass="btn" style="width: 15%;" value="Consultar" 
+								action="#{proReitorPublicaMBean.consultar}"/>																			
+							<h:commandButton id="cancelar"  styleClass="btn" style="width: 15%;" value="Cancelar" 
+								action="#{proReitorPublicaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" styleClass="grid_16 painel publico" rendered="#{not empty proReitorPublicaMBean.proReitores}">
+					<div class="conteudo-painel">
+						<div class="area-legendas">
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar
+							</span>
+						</div>
+						
+						<table class="listagem publico tablesorter">
+							<caption class="titulo">Pró-Reitores</caption>
+							<thead>
+								<tr>
+									<th>Instituição de Ensino</th>
+									<th>Pró-Reitor</th>
+									<th class="noSorter"></th>
+								</tr>
+							</thead>
+							<tbody>
+								<c:forEach items="#{proReitorPublicaMBean.proReitores}" var="p">
+									<tr>
+										<td>
+											<h:outputText value="#{p.nomeIes}"/>
+										</td>
+										
+										<td>
+											<h:outputText  value="#{p.nome}"/>
+										</td>
+										
+										<td style="width: 1%;" >
+											<h:link outcome="/public/consultas/coleta/proReitor/viewProReitor?popup=true&amp;id_proreitor=#{p.idPessoa}&amp;id_instituicao=#{p.idIes}" 
+												rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																						
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+											</h:link>
+										</td>
+										
+									</tr>
+								</c:forEach>
+							</tbody>
+						</table>
+						<sucupira:paginacao  valueMBean="#{proReitorPublicaMBean}" reRender="formConsulta" />
+					</div>
+				</h:panelGroup>
+						
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

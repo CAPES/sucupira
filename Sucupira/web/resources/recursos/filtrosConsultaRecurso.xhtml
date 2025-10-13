@@ -1,0 +1,233 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:a4j="http://richfaces.org/a4j"
+	  xmlns:rich="http://richfaces.org/rich"
+	  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	  
+	<composite:interface>
+		<composite:attribute name="controlador" shortDescription="Controlador dos filtros de busca relacionados a recurso." 
+			type="br.gov.capes.sucupira.avaliacao.jsf.recurso.ConsultadorRecursoMBean" required="true"/>
+			
+		<composite:attribute name="metodoConsulta" default="#{cc.attrs.controlador.consulta}" method-signature="java.lang.String action()"
+			shortDescription="Método utilizado para realizar a consulta dos recursos."/>
+		
+		<composite:attribute name="metodoCancelar" default="#{cc.attrs.controlador.cancelar}" method-signature="java.lang.String action()"
+			shortDescription="Método utilizado para realizar o cancelamento na consulta dos recursos."/>
+		
+		<composite:attribute name="textoBtnConsulta" default="Consultar" shortDescription="Método utilizado para realizar a consulta dos recursos."/>
+		
+		<composite:attribute name="textoBtnCancelar" default="Cancelar" shortDescription="Método utilizado para realizar o cancelamento na consulta dos recursos."/>
+	</composite:interface>
+	
+	<composite:implementation>
+		<div class="grid_16 painel azul">
+			<div class="conteudo-painel">
+				<div class="titulo">
+					Dados para Consulta
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%;">
+						<br/>
+					</div>
+					<div class="form-grid-1 obrigatorio">
+						<h:outputLabel value="Tipo de Recurso:" />
+						<h:selectOneMenu value="#{cc.attrs.controlador.tipo.id}" disabled="#{cc.attrs.controlador.disableTipoRecurso}">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+							<f:selectItems value="#{cc.attrs.controlador.tiposRecurso}"/>
+						</h:selectOneMenu>
+					</div>
+				</div>
+				
+				<h:panelGroup rendered="#{cc.attrs.controlador.exibeNumAnoRecurso}">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkNumAnoRecurso" value="#{cc.attrs.controlador.checkNumAnoRecurso}" 
+								disabled="#{cc.attrs.controlador.disableCheckNumAnoRecurso}"/>
+						</div>
+						<div class="form-grid-1" onclick="check('form:checkNumAnoRecurso')">
+							<h:outputLabel value="Número/Ano Recurso"/>
+							<h:inputText id="numAnoProposta" value="#{cc.attrs.controlador.numRecurso}" size="6" maxlength="6" alt="inteiro" style="width: 50%;" 
+								disabled="#{cc.attrs.controlador.disableNumRecurso}"/>
+				           	/
+				        	<h:inputText id="ano" value="#{cc.attrs.controlador.anoRecurso}" size="4" maxlength="4" alt="ano" style="width: 30%;"
+				        		disabled="#{cc.attrs.controlador.disableAnoRecurso}"/>
+						</div>
+						<div class="form-grid-1">
+							<br />
+							<h:graphicImage value="/images/ico-help.png" title="É possível informar apenas o ano do recurso ou a combinação de número e ano."/>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{cc.attrs.controlador.exibeInstituicao}">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox value="#{cc.attrs.controlador.checkInstituicao}" id="checkInstituicaoEnsino">
+								<f:ajax event="change" execute="@this" render="componentePrograma" disabled="#{cc.attrs.controlador.disableCheckInstituicao}"/>
+							</h:selectBooleanCheckbox>
+						</div>
+						<div class="form-grid-3">									
+							<h:outputLabel for="autocompleteIes" value="Instituição de Ensino Superior:" />																				
+							<sucupira:autocomplete id="autocompleteIes" onclick="check('checkInstituicaoEnsino')"
+							 		value="#{cc.attrs.controlador.instituicaoEnsino.nmPessoa}" 
+							 		valueId="#{cc.attrs.controlador.instituicaoEnsino.id}" 
+								 	completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+								 	reRender=":form:#{cc.attrs.id}:componentePrograma" execute=":form:#{cc.attrs.id}:checkInstituicaoEnsino"
+								 	disabled="#{cc.attrs.controlador.disableInstituicao}"/>									
+						</div>									
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{cc.attrs.controlador.exibePrograma}">
+					<div class="form-container">								
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox value="#{cc.attrs.controlador.checkPrograma}" id="checkPrograma" 
+								disabled="#{cc.attrs.controlador.disableCheckPrograma}"/>
+						</div>
+						<h:panelGroup id="componentePrograma">
+							<div class="form-grid-3">									
+								<h:outputLabel value="Programa:"/>
+								
+								<sucupira:autocomplete id="autocompletePrograma" completionItemsMethod="#{autocompleteMBean.programas}" 
+									onclick="check('checkPrograma')" valueId="#{cc.attrs.controlador.programa.id}" 
+									value="#{cc.attrs.controlador.programa.nome}" rendered="#{!cc.attrs.controlador.isExibeComboPrograma()}"
+									disabled="#{cc.attrs.controlador.disablePrograma}"/>
+									
+								<h:selectOneMenu id="comboPrograma" value="#{cc.attrs.controlador.programa.id}" onclick="check('checkPrograma')"
+									rendered="#{cc.attrs.controlador.isExibeComboPrograma()}" disabled="#{cc.attrs.controlador.disablePrograma}"> 
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+									<f:selectItems value="#{cc.attrs.controlador.programasPorIes}"/>
+								</h:selectOneMenu>
+							</div>									
+						</h:panelGroup>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{cc.attrs.controlador.exibeModalidade}">
+					<div class="form-container">								
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox value="#{cc.attrs.controlador.checkModalidade}" id="checkModalidade" 
+								disabled="#{cc.attrs.controlador.disableCheckModalidade}"/>
+						</div>		
+						<div class="form-grid-1">									
+							<h:outputLabel for="idModalidade" value="Modalidade:" />										
+							<h:selectOneMenu value="#{cc.attrs.controlador.modalidade.id}" id="idModalidade" onchange="check('checkModalidade')" 
+								disabled="#{cc.attrs.controlador.disableModalidade}">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+								<f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{cc.attrs.controlador.exibeAreaAvaliacao}">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox value="#{cc.attrs.controlador.checkAreaAvaliacao}" id="checkAreaAvaliacao" 
+								disabled="#{cc.attrs.controlador.disableCheckAreaAvaliacao}"/>
+						</div>
+						<div class="form-grid-2">									
+							<h:outputLabel for="comboAreaAvaliacao" value="Área de Avaliação:" />
+							<h:selectOneMenu id="comboAreaAvaliacao" value="#{cc.attrs.controlador.areaAvaliacao.id}"
+								onclick="check('checkAreaAvaliacao')" disabled="#{cc.attrs.controlador.disableAreaAvaliacao}">
+								<f:selectItem itemValue="0" itemLabel="--SELECIONE--"/>
+								<f:selectItems value="#{comboBoxMBean.areasAvaliacao}"/>
+							</h:selectOneMenu>																				
+						</div>									
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{cc.attrs.controlador.exibeNumProcessoSei}">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox value="#{cc.attrs.controlador.checkNumProcessoSei}" id="checkProcessoSei" 
+								disabled="#{cc.attrs.controlador.disableCheckNumProcessoSei}"/>
+						</div>
+						<div class="form-grid-1">									
+							<h:outputLabel for="campoProcessoSei" value="Número Processo SEI:" />
+							<h:inputText id="campoProcessoSei" value="#{cc.attrs.controlador.processoSei}" size="17" maxlength="17" 
+								onclick="check('checkProcessoSei')" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"
+								disabled="#{cc.attrs.controlador.disableNumProcessoSei}"/>																			
+						</div>									
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{cc.attrs.controlador.exibeNotaRecurso}">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox value="#{cc.attrs.controlador.checkNotaRecurso}" id="checkNotaRecurso" 
+								disabled="#{cc.attrs.controlador.disableCheckNotaRecurso}"/>
+						</div>		
+						<div class="form-grid-1">									
+							<h:outputLabel for="notaRecurso" value="Nota atribuida pelo recurso:" />										
+							<h:selectOneMenu value="#{cc.attrs.controlador.notaRecurso}" id="notaRecurso" onclick="check('checkNotaRecurso')"
+								disabled="#{cc.attrs.controlador.disableCheckNotaRecurso}">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+								<f:selectItems value="#{cc.attrs.controlador.conceitos}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{cc.attrs.controlador.exibeStatusRecurso}">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox value="#{cc.attrs.controlador.checkStatusRecurso}" id="checkStatusRecurso"
+								disabled="#{cc.attrs.controlador.disableCheckStatusRecurso}"/>
+						</div>		
+						<div class="form-grid-1">									
+							<h:outputLabel for="statusRecurso" value="Situação do Recurso:" />										
+							<h:selectOneMenu value="#{cc.attrs.controlador.statusRecurso}" id="statusRecurso" onchange="check('checkStatusRecurso')"
+								disabled="#{cc.attrs.controlador.disableStatusRecurso}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="#{null}"/>
+								<f:selectItems value="#{cc.attrs.controlador.statusRecursos}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{cc.attrs.controlador.exibeAlteradoNota}">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox value="#{cc.attrs.controlador.somenteAlteradoNota}" disabled="#{cc.attrs.controlador.disableAlteradoNota}"/>
+						</div>		
+						<div class="form-grid-2">									
+							<br />										
+							<h:outputLabel value="Exibir somente recursos que alteraram nota" />
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{cc.attrs.controlador.exibeRelatorio}">
+					<sucupira:componenteExportacao id="exportacao" radioValue="#{cc.attrs.controlador.opcaoExportacao}" 
+						listaDeTipoExportacao="#{cc.attrs.controlador.opcoesExportacao}"/>
+				</h:panelGroup>
+										
+				<div class="form-container">
+					<div class="form-grid-4" align="center">
+					
+						<h:commandButton id="btn1" styleClass="btn" style="width: 15%;" value="#{cc.attrs.textoBtnConsulta}" action="#{cc.attrs.metodoConsulta}"/>
+						
+						<h:commandButton id="btn2" styleClass="btn" style="width: 15%;" value="#{cc.attrs.textoBtnCancelar}" action="#{cc.attrs.metodoCancelar}"/>
+					</div>
+				</div>
+				
+			</div>
+		</div>
+	</composite:implementation>
+</html>

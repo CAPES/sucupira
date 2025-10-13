@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Homologação de Registro de Início de Funcionamento</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados da Solicitação
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Número/Ano:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarInicioFuncCursoMBean.obj.numeroAno}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Instituição de Ensino:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarInicioFuncCursoMBean.obj.ies.nomeSigla}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Programa:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarInicioFuncCursoMBean.obj.programa.nome} (#{homologarInicioFuncCursoMBean.obj.programa.codigo})"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Coordenador(a):"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarInicioFuncCursoMBean.obj.programa.coordenadorPrograma.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Tipo de Solicitação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarInicioFuncCursoMBean.obj.tipo.descricao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Data da Solicitação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarInicioFuncCursoMBean.obj.dataSolicitacao}"> 
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Situação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarInicioFuncCursoMBean.obj.status.descricao}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" 
+							rendered="#{homologarInicioFuncCursoMBean.obj.tipo.mudancaNomePrograma}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Novo Nome do Programa:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{homologarInicioFuncCursoMBean.obj.programa.novoNome}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Justificativa:"/></b>
+							</div>
+							<div class="form-grid-3" style="text-align:justify">
+								<h:outputText value="#{homologarInicioFuncCursoMBean.obj.descricao}"/>
+							</div>
+						</div>
+						
+						<c:if test="#{homologarInicioFuncCursoMBean.existeArquivoSolicitacao}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Anexo da Solicitação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:commandLink id="arquivoNome" value="#{homologarInicioFuncCursoMBean.arquivoSolicitacaoAlteracao.nome}"
+										action="#{arquivoMBean.recuperaArquivo(homologarInicioFuncCursoMBean.arquivoSolicitacaoAlteracao.id)}"/>
+								</div>
+							</div>
+						</c:if>
+						
+						<br/>
+						<div class="titulo">Cursos</div>
+						
+						<ui:repeat var="curso" value="#{homologarInicioFuncCursoMBean.obj.programa.cursos}">
+							<h:panelGroup rendered="#{curso.selecionado}">
+								
+								<div class="titulo-demonstrativo">
+									#{curso.descricao}
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 22%;">
+										<b><h:outputText value="Data da Recomendação:"/></b>
+									</div>
+									<div class="form-grid-2">
+										<h:outputText value="#{curso.dataRecomendacao}" rendered="#{curso.dataRecomendacao != null}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+										<h:outputText value="-" rendered="#{curso.dataRecomendacao == null}" />
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-2" style="width: 22%;">
+										<b><h:outputText value="Reunião CTC de recomendação:"/></b>
+									</div>
+									<div class="form-grid-2">
+										<h:outputText id="ultimoCTC" value="#{programaPublicoMBean.buscaUltimoCTC(curso)}"/>
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 22%;">
+										<b><h:outputText value="Data de Início de Funcionamento:"/></b>
+									</div>
+									<div class="form-grid-2">
+										<h:outputText value="#{curso.novaDataInicioFuncionamento}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</div>
+								</div>
+								
+								<br/>
+								<div class="titulo cinza">Portaria(s)</div>
+								
+								<h:panelGroup rendered="#{empty curso.portarias}">
+									<i>Não há portaria(s) associada(s) ao curso.</i>
+									<br/>
+									<br/>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{not empty curso.portarias}">
+									<table class="listagem">
+										<body>
+											<ui:repeat var="portaria" value="#{curso.portarias}">
+												<tr>
+													<td style="border-left: 0px; border-right: 0px;">
+														<div class="form-container">
+															<div class="form-grid-2" style="width: 15%;">
+																<b><h:outputText value="Número:" /></b>						
+															</div>
+															<div class="form-grid-2" style="width: 10%;">
+																<h:outputText value="#{portaria.nrPortaria}" />
+															</div>
+															
+															<div class="form-grid-2" style="width: 15%;">
+																<b><h:outputText value="Data da Publicação:" /></b>						
+															</div>
+															<div class="form-grid-2" style="width: 10%;">
+																<h:outputText value="#{portaria.dataPubicacao}" >
+																	<f:convertDateTime pattern="dd/MM/yyyy" />
+																</h:outputText>
+															</div>					
+														</div>
+														
+														<div class="form-container">
+															<div class="form-grid-2" style="width: 15%;">
+																<b><h:outputText value="Endereço Eletrônico:"/></b>
+															</div>
+															<div class="form-grid-2">
+																<h:outputLink value="#{portaria.urlPortaria}" target="_blank">
+																	<h:outputText  value="#{portaria.urlPortaria}"/>
+																	<h:outputText value="" rendered="#{empty portaria.urlPortaria}"/>
+																</h:outputLink>						
+															</div>
+														</div>
+														
+														<div class="form-container">
+															<div class="form-grid-2" style="width: 15%;">
+																<b><h:outputText value="Descrição:" /></b>						
+															</div>
+															<div class="form-grid-2" >
+																<h:outputText value="#{portaria.descricao}" rendered="#{portaria.descricao != null}" />
+																<h:outputText value="-" rendered="#{portaria.descricao == null}" />
+															</div>					
+														</div>
+													</td>
+												</tr>
+											</ui:repeat>
+										</body>
+									</table>
+								</h:panelGroup>
+								
+							</h:panelGroup>
+						</ui:repeat>
+						
+						<br/>													
+						<rich:collapsiblePanel header="Histórico" switchType="client" expanded="false">
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<table class="listagem">
+						
+									<thead>
+										<tr>
+											<th>Usuário</th>
+											<th>Data</th>
+											<th>Situação</th>
+										</tr>
+									</thead>
+									
+									<c:forEach items="#{homologarInicioFuncCursoMBean.obj.historicoSolicitacao}" var="s">
+										<tr>
+											<td>
+												<h:outputText value="#{s.nomePessoa} ( #{s.nomeFuncao} )"/>
+											</td>
+											<td>
+												<h:outputText value="#{s.dataCadastro}">
+													<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>  
+												</h:outputText>
+											</td>
+											<td>
+												<h:outputText value="#{s.descricaoStatus}"/>
+											</td>
+										</tr>
+										<tr>
+											<td colspan="3">
+												<b><h:outputText value="Justificativa/Parecer:"/> </b>
+												<h:outputText value="#{s.observacao}"/>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</div>
+						</div>
+						
+						
+						<br/>		            
+				       	</rich:collapsiblePanel>
+				       	<br/>
+						
+						<div class="form-container">
+							<h:panelGroup layout="block" styleClass="form-grid-4"
+								rendered="#{!homologarInicioFuncCursoMBean.apenasVisualizar}">
+								<div class="titulo">
+									Parecer
+								</div>
+								
+								<div class="form-container">
+									<div class="form-container">
+										<div class="${homologarInicioFuncCursoMBean.moduloGestaoPPG ? 'form-grid-4' : 'form-grid-4 obrigatorio'}">
+											<h:outputLabel for="parecer" value="Descrição"/>
+											<h:inputTextarea id="parecer" rows="5" maxlength="4000"  
+												value="#{homologarInicioFuncCursoMBean.obj.observacao}"
+												onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdObservacao');" 
+												onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdObservacao');"
+												onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdObservacao');"/>
+											Quantidade de caracteres digitados:
+											<span id="qtdObservacao">${empty homologarInicioFuncCursoMBean.obj.observacao.length() ? '0' : homologarInicioFuncCursoMBean.obj.observacao.length()}</span>/4000
+										</div>
+									</div>
+								</div>
+								
+								<sucupira:confirmacaoCPFSenha/>
+							</h:panelGroup>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<c:if test="#{!homologarInicioFuncCursoMBean.apenasVisualizar}">
+									<h:commandButton styleClass="btn" id="homologar" style="width: 15%;"
+										value="Homologar" action="#{homologarInicioFuncCursoMBean.homologar}">
+										<f:param name="operacao" value="#{homologarInicioFuncCursoMBean.operacaoHomologar}"/>
+									</h:commandButton>
+									
+									<h:commandButton styleClass="btn" id="retornar" style="width: 15%;"
+										value="Retornar" action="#{homologarInicioFuncCursoMBean.retornar}">
+										<f:param name="operacao" value="#{homologarInicioFuncCursoMBean.operacaoRetornar}"/>
+									</h:commandButton>
+										
+									<h:commandButton styleClass="btn" id="recusar" style="width: 15%;"
+										value="Recusar" action="#{homologarInicioFuncCursoMBean.recusar}">
+										<f:param name="operacao" value="#{homologarInicioFuncCursoMBean.operacaoRecusar}"/>
+									</h:commandButton>
+									
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+										action="#{homologarInicioFuncCursoMBean.cancelar}" 
+										onclick="if(!cancelarOperacao()) return false">
+									</h:commandButton>
+								</c:if>
+								
+								<c:if test="#{homologarInicioFuncCursoMBean.apenasVisualizar}">
+									<input type="button" class="btn" value="Voltar" onclick="javascript:history.go(-1)" style="width: 15%;"/>
+								</c:if>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+			<script type="text/javascript">
+
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:parecer")), function(i, val) {
+						 contarCaracteres(val, 'qtdObservacao');
+					 });
+				});
+		</script>
+		</ui:define>
+	</ui:composition>
+
+</html>

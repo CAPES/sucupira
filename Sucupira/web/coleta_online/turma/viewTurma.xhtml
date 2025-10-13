@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="#{turmaMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<div class="conteudo-painel">
+				#{turmaMBean.visualizar()}
+				
+				<div class="titulo">
+					Turma
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputText value="Programa:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{turmaMBean.objView.disciplina.programa.descricao}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputText value="Período/Ano:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{turmaMBean.objView.periodoAno}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width:10%;">
+						<b><h:outputText value="Nome da Turma:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{turmaMBean.objView.nome}"/>
+						<h:outputText value="-" rendered="#{turmaMBean.objView.nome == null}" />
+					</div>
+				</div>
+				<h:panelGroup styleClass="form-container" layout="block" rendered="#{turmaMBean.objView.minterDinter.id > 0}">
+					<div class="form-grid-1" style="width:10%;" >
+						<b><h:outputText value="Projeto de Cooperação entre Instituições - Instituição Receptora:" /> </b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{turmaMBean.objView.minterDinter.descricao}" escape="false"/>
+					</div>
+				</h:panelGroup>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputText value="Disciplina:"/></b>
+					</div>
+					<div class="form-grid-2">
+						<h:outputText value="#{turmaMBean.objView.disciplina.descricao}"/>
+					</div>
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputText value="Créditos:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{turmaMBean.objView.disciplina.creditos}"/>
+					</div>
+				</div>
+				
+				<ui:repeat value="#{turmaMBean.objView.turmaDisciplinaCurso}" var="tdc">
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 10%;">
+							<b><h:outputText value="Curso - Nível:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{tdc.curso.descricao}"/>
+						</div>
+						<div class="form-grid-1" style="width: 10%;">
+							<b><h:outputText value="Carga Horária:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{tdc.curso.getCargaHoraria(turmaMBean.objView.disciplina.creditos)}"/>
+						</div>
+					</div>
+				</ui:repeat>
+				
+				<div class="form-container">
+					<div class="form-grid-4">
+						
+						<div class="titulo">
+							Docentes
+						</div>
+						<table class="listagem">
+							<thead>
+								<tr>
+									<th>Nome</th>
+									<th>Categoria</th>
+									<th>Instituição de Ensino</th>
+									<th style="text-align: right;">Carga Horária</th>
+								</tr>
+							</thead>
+							 
+							 <ui:repeat value="#{turmaMBean.objView.docentesTurma}" var="dt">
+							 	<tr>
+									<td>
+										<h:outputText value="#{dt.pessoa.nmPessoa}"/>
+										<b><h:outputText value=" (Responsável)" rendered="#{dt.inResponsavel}"/></b>
+									</td>
+									
+									<td>
+										<h:outputText value="#{dt.descricaoCategoria}"/>
+									</td>
+									
+									<td>
+										<h:outputText value="#{dt.relacionamento.superPapel.pessoa.nmPessoa}"/>
+									</td>
+									
+									<td style="text-align: right;">
+										<h:outputText value="#{dt.cargaHoraria}"/>
+									</td>
+								</tr>
+							 </ui:repeat>
+							<tr>
+								<td colspan="4" style="text-align: right;">
+									<b><h:outputText value="Carga Horária Total: "/></b>
+									<h:outputText value="#{turmaMBean.objView.cargaHorariaDocentes}"/>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+				
+				<migracaoPrograma:viewMigracaoEntidade entidade="#{turmaMBean.objView}" programa="#{turmaMBean.objView.programa}" />
+			</div>	
+		</ui:define>
+	</ui:composition>
+</html>

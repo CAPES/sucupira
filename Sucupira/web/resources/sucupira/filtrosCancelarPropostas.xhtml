@@ -1,0 +1,239 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<composite:interface>
+    <composite:attribute name="consultar" default="#{cc.attrs.controlador.consultar}"
+                         method-signature="java.lang.String action()"
+                         shortDescription="Indica a ação do botão de consultar."/>
+
+    <composite:attribute name="controlador" required="true"
+                         type="br.gov.capes.sucupira.minter_dinter.jsf.ConsultadorCancelarPropostasMBean"/>
+</composite:interface>
+
+<composite:implementation>
+    <div class="grid_16 painel azul">
+        <div class="conteudo-painel">
+            <div class="titulo">
+                Dados para Consulta
+            </div>
+            <div class="form-container">
+
+                <div class="form-container">
+                    <div class="form-grid-1" style="width: 3%;">
+                        <br/>
+                        <h:selectBooleanCheckbox id="checkCalendario"
+                                                 value="#{cc.attrs.controlador.checkCalendario}"/>
+                    </div>
+                    <div class="form-grid-2">
+                        <h:outputLabel value="Calendário:"
+                                       onclick="getElementById('form:filtro:checkCalendario').checked=true;"/>
+                        <h:selectOneMenu id="calendario"
+                                         onclick="getElementById('form:filtro:checkCalendario').checked=true;"
+                                         value="#{cc.attrs.controlador.calendario.id}">
+                            <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                            <f:selectItems value="#{cc.attrs.controlador.calendarios}"/>
+                        </h:selectOneMenu>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <div class="form-grid-1" style="width: 3%;">
+                        <br/>
+                        <h:selectBooleanCheckbox id="checkNumeroAno"
+                                                 value="#{cc.attrs.controlador.checkNumeroAno}"/>
+                    </div>
+                    <div class="form-grid-1">
+                        <h:outputLabel value="Número/Ano da Proposta:"
+                                       onclick="getElementById('form:filtro:checkNumeroAno').checked=true;"/>
+                        <h:inputText id="numero" value="#{cc.attrs.controlador.obj.numeroProposta}" size="6"
+                                     maxlength="6"
+                                     alt="inteiro" style="width: 25%;"
+                                     onclick="getElementById('form:filtro:checkNumeroAno').checked=true;"
+                                     onkeyup="mascara_inteiro(this)"
+                                     onkeydown="mascara_inteiro(this)"/>/
+                        <h:inputText id="ano" value="#{cc.attrs.controlador.obj.anoProposta}" size="4" maxlength="4"
+                                     alt="ano" style="width: 20%;"
+                                     onclick="getElementById('form:filtro:checkNumeroAno').checked=true;"
+                                     onkeyup="mascara_inteiro(this)"
+                                     onkeydown="mascara_inteiro(this)"/>
+                        <span>
+								<h:graphicImage value="/images/ico-help.png"
+                                                title="Também é possível informar somente o número ou ano."/>
+							</span>
+                    </div>
+                </div>
+
+                <h:panelGroup rendered="#{cc.attrs.controlador.exibirIes}">
+                    <div class="form-container">
+                        <div class="form-grid-1" style="width: 3%;">
+                            <br/>
+                            <h:selectBooleanCheckbox id="checkIes" value="#{cc.attrs.controlador.checkIes}"
+                                                     disabled="#{cc.attrs.controlador.disableIes}"/>
+                        </div>
+                        <div class="form-grid-3">
+                            <h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')"/>
+                            <h:panelGroup rendered="#{cc.attrs.controlador.exibirIes}">
+
+                                <sucupira:autocomplete id="ies"
+                                                       completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+                                                       value="#{cc.attrs.controlador.ies.nmPessoa}"
+                                                       valueId="#{cc.attrs.controlador.ies.id}"
+                                                       onclick="getElementById('form:filtro:checkIes').checked=true;"/>
+
+                                <h:panelGroup rendered="#{!cc.attrs.controlador.exibirIes}">
+                                    <h:inputText value="#{cc.attrs.controlador.ies.nmPessoa}"
+                                                 disabled="#{cc.attrs.controlador.disableIes}"/>
+                                </h:panelGroup>
+                            </h:panelGroup>
+                        </div>
+                    </div>
+                </h:panelGroup>
+
+                <div class="form-container">
+                    <div class="form-grid-1" style="width: 3%;">
+                        <br/>
+                        <h:selectBooleanCheckbox id="checkPrograma" disabled="#{cc.attrs.controlador.disabledPrograma}"
+                                                 value="#{cc.attrs.controlador.checkPrograma}"/>
+                    </div>
+                    <div class="form-grid-3">
+                        <h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+
+                        <h:inputText id="programa" style="width: 100%; max-width: 100%;"
+                                     onclick="getElementById('form:filtro:checkPrograma').checked=true;"
+                                     value="#{cc.attrs.controlador.obj.programa.nome}"
+                                     disabled="#{cc.attrs.controlador.disabledPrograma}"/>
+                    </div>
+                </div>
+
+                <h:panelGroup rendered="#{cc.attrs.controlador.exibirModalidade}">
+                    <div class="form-container">
+                        <div class="form-grid-1" style="width: 3%;">
+                            <br/>
+                            <h:selectBooleanCheckbox id="checkModalidade"
+                                                     value="#{cc.attrs.controlador.checkModalidade}"/>
+                        </div>
+                        <div class="form-grid-1">
+                            <h:outputLabel value="Modalidade:"
+                                           onclick="getElementById('form:filtro:checkModalidade').checked=true;"/>
+                            <h:selectOneMenu id="modalidade"
+                                             onclick="getElementById('form:filtro:checkModalidade').checked=true;"
+                                             value="#{cc.attrs.controlador.modalidade.id}">
+                                <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                                <f:selectItems value="#{cc.attrs.controlador.modalidades}"/>
+                            </h:selectOneMenu>
+                        </div>
+                    </div>
+                </h:panelGroup>
+
+                <div class="form-container">
+                    <div class="form-grid-1" style="width: 3%;">
+                        <br/>
+                        <h:selectBooleanCheckbox id="checkAreaAvaliacao"
+                                                 disabled="#{cc.attrs.controlador.disabledAreaAvaliacao}"
+                                                 value="#{cc.attrs.controlador.checkAreaAvaliacao}"/>
+                    </div>
+                    <div class="form-grid-2">
+                        <h:outputLabel value="Área de Avaliação:"
+                                       onclick="getElementById('form:filtro:checkAreaAvaliacao').checked=true;"/>
+
+                        <h:selectOneMenu id="area"
+                                         onclick="getElementById('form:filtro:checkAreaAvaliacao').checked=true;"
+                                         disabled="#{cc.attrs.controlador.disabledAreaAvaliacao}"
+                                         rendered="#{empty cc.attrs.controlador.areas}"
+                                         value="#{cc.attrs.controlador.areaAvaliacao.id}">
+                            <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                            <f:selectItems value="#{cc.attrs.controlador.areasAvaliacao}"/>
+                        </h:selectOneMenu>
+
+                        <h:selectOneMenu id="areaR"
+                                         onclick="getElementById('form:filtro:checkAreaAvaliacao').checked=true;"
+                                         disabled="#{cc.attrs.controlador.disabledAreaAvaliacao}"
+                                         rendered="#{not empty cc.attrs.controlador.areas}"
+                                         value="#{cc.attrs.controlador.areaAvaliacao.id}">
+                            <f:selectItems value="#{cc.attrs.controlador.areasRestringidas}"/>
+                        </h:selectOneMenu>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <div class="form-grid-1" style="width: 3%;">
+                        <br/>
+                        <h:selectBooleanCheckbox id="checkPeriodo"
+                                                 disabled="#{cc.attrs.controlador.disableCheckPeriodo}"
+                                                 value="#{cc.attrs.controlador.checkPeriodo}"/>
+                    </div>
+                    <div class="form-grid-2">
+                        <h:outputLabel value="Período da Avaliação:" onclick="getElementById('form:filtro:checkPeriodo').checked=true;"/>
+                        <h:selectOneMenu id="periodoAvaliacao" value="#{cc.attrs.controlador.periodo.id}"
+                                         onclick="getElementById('form:filtro:checkPeriodo').checked=true;"
+                                         disabled="#{cc.attrs.controlador.disableCheckPeriodo}">
+                            <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                            <f:selectItems value="#{cc.attrs.controlador.periodosAvaliacao}"/>
+                        </h:selectOneMenu>
+                    </div>
+                </div>
+
+                <h:panelGroup rendered="#{cc.attrs.controlador.exibirEtapa}">
+                    <div class="form-container">
+                        <div class="form-grid-1" style="width: 3%;">
+                            <br/>
+                            <h:selectBooleanCheckbox id="checkEtapa"
+                                                     disabled="#{cc.attrs.controlador.disableCheckEtapa}"
+                                                     value="#{cc.attrs.controlador.checkEtapa}"/>
+                        </div>
+                        <div class="form-grid-2">
+                            <h:outputLabel value="Etapa da Avaliação:" onclick="getElementById('form:filtro:checkEtapa').checked=true;"/>
+                            <h:selectOneMenu id="etapaAvaliacao" value="#{cc.attrs.controlador.etapa.id}"
+                                             onclick="getElementById('form:filtro:checkEtapa').checked=true;"
+                                             disabled="#{cc.attrs.controlador.disableEtapa}">
+                                <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                                <f:selectItems value="#{cc.attrs.controlador.etapasAvaliacao}"/>
+                            </h:selectOneMenu>
+                        </div>
+                    </div>
+                </h:panelGroup>
+
+                <h:panelGroup rendered="#{cc.attrs.controlador.exibirSituacao}">
+                    <div class="form-container">
+                        <div class="form-grid-1" style="width: 3%;">
+                            <br/>
+                            <h:selectBooleanCheckbox id="checkSituacao"
+                                                     disabled="#{cc.attrs.controlador.disabledSituacao}"
+                                                     value="#{cc.attrs.controlador.checkSituacao}"/>
+                        </div>
+                        <div class="form-grid-2">
+                            <h:outputLabel value="Situação da Proposta:" onclick="getElementById('form:filtro:checkSituacao').checked=true;"/>
+                            <h:selectOneMenu id="situacao" value="#{cc.attrs.controlador.situacao.id}"
+                                             onclick="getElementById('form:filtro:checkSituacao').checked=true;"
+                                             disabled="#{cc.attrs.controlador.disabledSituacao}">
+                                <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                                <f:selectItems value="#{cc.attrs.controlador.comboSituacao}"/>
+                            </h:selectOneMenu>
+                        </div>
+                    </div>
+                </h:panelGroup>
+
+                <div class="form-container">
+                    <div class="form-grid-4" align="center">
+                        <h:commandButton styleClass="btn" id="consultar" value="Consultar"
+                                         action="#{cc.attrs.consultar}" style="width: 15%;">
+                        </h:commandButton>
+                        <h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+                                         action="#{cancelarPropostasMBean.cancelar()}"
+                                         onclick="if(!cancelarOperacao()) return false"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</composite:implementation>
+</html>

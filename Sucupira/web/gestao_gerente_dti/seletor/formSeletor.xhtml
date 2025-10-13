@@ -1,0 +1,236 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:componenteFormulario="http://java.sun.com/jsf/composite/componenteFormulario"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Seletor de Conteúdo</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							<h:outputText value="Dados Gerais" />
+						</div>
+						
+						<componenteFormulario:combo labelCampo="Entidade do Seletor" idCampo="comboTipos" itensCombo="#{manutencaoSeletorMBean.tipos}" 
+							valorCampo="#{manutencaoSeletorMBean.tipoSeletor}" execute="@this" listener="#{manutencaoSeletorMBean.adicionaBase}"
+							render=":form:panelAtributo" disabledCampo="#{manutencaoSeletorMBean.desabilitaCampos}">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="" />
+						</componenteFormulario:combo>
+						
+						<h:panelGroup id="panelAtributo">
+							<h:panelGroup rendered="#{not empty manutencaoSeletorMBean.consulta.classe}">
+								
+								<h:panelGroup rendered="#{not empty manutencaoSeletorMBean.consulta.projecao}">
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:dataTable styleClass="listagem" id="listaProjecao" value="#{manutencaoSeletorMBean.consulta.projecao}" var="projecao">
+												<f:facet name="caption">
+													Projeção
+												</f:facet>
+												<h:column>
+													<f:facet name="header">
+														Campo
+													</f:facet>
+													<h:outputText value="#{projecao.atributo}" />
+												</h:column>
+												<h:column>
+													<f:facet name="header">
+														Identificador
+													</f:facet>
+													<h:selectBooleanCheckbox styleClass="checkIdentificador" value="#{projecao.idSeletor}"
+														onclick="checkOnlyOne(this, 'checkIdentificador');" disabled="#{manutencaoSeletorMBean.desabilitaCampos}"/>
+												</h:column>
+												
+												<h:column>
+													<f:facet name="header">
+														Valor
+													</f:facet>
+													<h:selectBooleanCheckbox styleClass="checkValor" value="#{projecao.vlSeletor}" >
+														<f:ajax event="change" execute="@this" render=":form:expressaoRetorno"/>
+													</h:selectBooleanCheckbox>
+												</h:column>
+											</h:dataTable>
+										</div>
+									</div>
+									
+									<h:panelGroup id="expressaoRetorno">
+										<div class="form-container">
+											<div class="form-grid-1">
+												<h:outputLabel value="Parâmetros de Retorno:" />
+											</div>
+											<div class="form-grid-3">
+												<h:outputText value="#{manutencaoSeletorMBean.textoParametros}" />
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-4">
+												<h:outputLabel value="Expressão de Retorno:" />
+												
+												<h:inputText value="#{manutencaoSeletorMBean.consulta.expressao}" />
+												
+											</div>
+										</div>
+									</h:panelGroup>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{not empty manutencaoSeletorMBean.consulta.classe}">
+									<componenteFormulario:combo id="comp" labelCampo="Clausulas" idCampo="comboAtributos" itensCombo="#{manutencaoSeletorMBean.atributos}" 
+										valorCampo="#{manutencaoSeletorMBean.atributoSeletor}" disabledValidator="true">
+									</componenteFormulario:combo>
+								
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<h:commandButton styleClass="btn" value="Adiciona Clausula" action="#{manutencaoSeletorMBean.adicionaAtributo}"/>
+										</div>
+									</div>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{not empty manutencaoSeletorMBean.consulta.clausulas}">
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:dataTable styleClass="listagem" id="listaClausula" value="#{manutencaoSeletorMBean.consulta.clausulas}" var="clausula">
+												<f:facet name="caption">
+													Clausula
+												</f:facet>
+												<h:column>
+													<f:facet name="header">
+														Tipo de Clausula
+													</f:facet>
+													<h:selectOneMenu value="#{clausula.tipo}">
+														<f:selectItems value="#{manutencaoSeletorMBean.tiposClausula}"/>
+													</h:selectOneMenu>
+												</h:column>
+												<h:column>
+													<f:facet name="header">
+														Atributo
+													</f:facet>
+													<h:outputText value="#{clausula.atributo}" />
+												</h:column>
+												<h:column>
+													<f:facet name="header">
+														Tipo do Atributo
+													</f:facet>
+													<h:outputText value="#{manutencaoSeletorMBean.getTipoAtributo(manutencaoSeletorMBean.consulta.classe, clausula.atributo)}" />
+												</h:column>
+												<h:column>
+													<f:facet name="header">
+														Operador
+													</f:facet>
+													<h:selectOneMenu value="#{clausula.comparador}">
+														<f:selectItems value="#{manutencaoSeletorMBean.operadoresComparacao}"/>
+													</h:selectOneMenu>
+												</h:column>
+												
+												<h:column>
+													<f:facet name="header">
+														Campo de filtragem
+													</f:facet>
+													<h:selectBooleanCheckbox styleClass="checkCampoFiltragem" value="#{clausula.filtro}">
+														<f:ajax event="change" execute="@this"/>
+													</h:selectBooleanCheckbox>
+												</h:column>
+												
+												<h:column>
+													<f:facet name="header">
+														Valor do Campo
+													</f:facet>
+													<h:inputText id="valorParametro" value="#{clausula.param}" disabled="#{clausula.filtro}">
+														<f:ajax event="change" execute="@this"/>
+													</h:inputText>
+												</h:column>
+												
+												<h:column>
+													<h:commandLink action="#{manutencaoSeletorMBean.removeClausula}">
+														<f:param name="clausula" value="#{clausula.atributo}"/>
+														<h:graphicImage value="/images/remover.png" title="Remover Cláusula" />
+													</h:commandLink>
+												</h:column>
+											</h:dataTable>
+										</div>
+									</div>
+								</h:panelGroup>
+								
+								<div class="form-container">
+									<div class="form-grid-4" align="center">
+										<h:commandButton styleClass="btn" style="width: 25%;" value="Testar Seletor" action="#{manutencaoSeletorMBean.compilaSeletor}"/>
+									</div>
+								</div>
+								
+								<h:panelGroup rendered="#{not empty manutencaoSeletorMBean.resultQuery()}">
+									<div class="conteudo-painel">
+									
+										<div class="titulo">
+											<h:outputText value="Teste do Seletor" />
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-1">
+												<h:outputLabel value="Query:" />
+											</div>
+											<div class="form-grid-3">
+												<h:outputText value="#{manutencaoSeletorMBean.resultQuery()}" />
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-1">
+												Teste:
+											</div>
+											<div class="form-grid-3">
+												<sucupira:autocomplete id="autocompleteBase" value="#{manutencaoSeletorMBean.autocomplete}"
+													valueId="#{manutencaoSeletorMBean.autocompleteId}" completionItemsMethod="#{manutencaoSeletorMBean.getItensAutocomplete}"
+													reRender=":form:itemSelecionado"/>
+											</div>
+										</div>
+										
+										<h:panelGroup id="itemSelecionado">
+											<div class="form-container">
+												<div class="form-grid-1">
+													Identificador:
+												</div>
+												<div class="form-grid-3">
+													<h:outputText value="#{manutencaoSeletorMBean.autocompleteId}" />
+												</div>
+											</div>
+											<div class="form-container">
+												<div class="form-grid-1">
+													Valor:
+												</div>
+												<div class="form-grid-3">
+													<h:outputText value="#{manutencaoSeletorMBean.autocomplete}" />
+												</div>
+											</div>
+										</h:panelGroup>
+									</div>
+								</h:panelGroup>
+								
+								<div class="form-container">
+									<div class="form-grid-4" align="center">
+										<h:commandButton styleClass="btn" style="width: 25%;" value="Cancelar" 
+											onclick="if(!cancelarOperacao()) return false" action="#{manutencaoSeletorMBean.cancela}"/>
+										<h:commandButton styleClass="btn" style="width: 25%;" value="Cadastrar Seletor" action="#{manutencaoSeletorMBean.cadastro}"/>
+									</div>
+								</div>
+								
+							</h:panelGroup>
+						</h:panelGroup>
+						
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

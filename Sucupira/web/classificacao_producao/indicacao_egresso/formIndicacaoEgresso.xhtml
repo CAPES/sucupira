@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/classificacao_producao/indicacao_egresso/indicacaoEgresso.xhtml">
+			
+		<ui:define name="formContent">
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 3%">
+					<br/>
+					<h:selectBooleanCheckbox id="checkAnoBase" value="#{formularioIndicacaoDestaqueEgressoMBean.checkAnoBase}"/>
+				</div>
+				<div class="form-grid-1">
+					<h:outputLabel for="anoBase" value="Ano-base:"/>
+					<h:selectManyListbox id="anoBase" value="#{formularioIndicacaoDestaqueEgressoMBean.anosBaseSelecionados}" 
+							style="background-color: #FAFAFA"
+							onclick="check('checkAnoBase')" size="4" >
+						<f:selectItems value="#{formularioIndicacaoDestaqueEgressoMBean.anos}"/>
+					</h:selectManyListbox>
+				</div>
+				<div class="form-grid-1">
+					<br/>
+					<h:graphicImage
+							title="Para selecionar mais de um item, clique no primeiro item desejado, aperte a tecla &quot;ctrl&quot; (para windows) ou &quot;command&quot; (para Macintoch). Selecione os demais itens da mesma forma."
+							value="/images/ico-help.png" />
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 3%">
+					<br/>
+					<h:selectBooleanCheckbox id="checkEgressos" value="#{formularioIndicacaoDestaqueEgressoMBean.checkEgressos}"/>
+				</div>
+				<div class="form-grid-2">
+					<h:outputLabel for="egresso" value="Egresso:"/>
+					<h:selectManyListbox id="egresso" value="#{formularioIndicacaoDestaqueEgressoMBean.idsEgressosSelecionados}" 
+							onclick="check('checkEgressos')" size="5" style="background-color: #FAFAFA" >
+						<f:selectItems value="#{formularioIndicacaoDestaqueEgressoMBean.egressosCombo}"/>
+					</h:selectManyListbox>
+				</div>
+				<div class="form-grid-1">
+					<br/>
+					<h:graphicImage title="Para programas que passaram por migração/fusão estão sendo exibidos somente os egressos do programa de destino. Os egressos do programa de origem são exibidos na listagem abaixo."
+						value="/images/ico-help.png" />
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 3%">
+					<br/>
+					<h:selectBooleanCheckbox id="checkNivel" value="#{formularioIndicacaoDestaqueEgressoMBean.checkNivel}"/>
+				</div>
+				<div class="form-grid-1">
+					<h:outputLabel for="nivel" value="Nível:"/>
+					<h:selectOneMenu id="nivel" value="#{formularioIndicacaoDestaqueEgressoMBean.nivel}" 
+							onclick="check('checkNivel')" >
+						<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+						<f:selectItems value="#{formularioIndicacaoDestaqueEgressoMBean.grausAcademicos}"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 3%;">
+					<br/>
+					<h:selectBooleanCheckbox id="checkAnoTitulacao" value="#{formularioIndicacaoDestaqueEgressoMBean.checkAnoTitulacao}"/>
+				</div>
+				<div class="form-grid-1">
+					<h:outputLabel for="anoTitulacao" value="Ano da titulação:" />
+					<h:inputText id="anoTitulacao" maxlength="4" label="Ano da Titulação" value="#{formularioIndicacaoDestaqueEgressoMBean.anoTitulacao}" title="Ano da Titulação"
+						onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" onclick="check('checkAnoTitulacao')"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 3%">
+					<br/>
+					<h:selectBooleanCheckbox id="checkPeriodo" value="#{formularioIndicacaoDestaqueEgressoMBean.checkPeriodo}"/>
+				</div>
+				<div class="form-grid-1">
+					<h:outputLabel for="periodo" value="Período:"/>
+					<h:selectOneMenu id="periodo" value="#{formularioIndicacaoDestaqueEgressoMBean.periodo}" 
+							onclick="check('checkPeriodo')" >
+						<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+						<f:selectItems value="#{formularioIndicacaoDestaqueEgressoMBean.periodosCombo}"/>
+					</h:selectOneMenu>
+				</div>
+			</div>			
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+				
+					<h:commandButton id="btn1" styleClass="btn" style="width: 15%;" value="Consultar" action="#{formularioIndicacaoDestaqueEgressoMBean.consulta}"/>
+					
+					<h:commandButton id="btn2" styleClass="btn" style="width: 15%;" value="Cancelar" onclick="if(!cancelarOperacao()) return false"
+						action="/portais/coord_programa/index"/>
+				</div>
+			</div>
+			
+			<h:panelGroup id="resultados">
+				<br/>
+				<h:panelGroup rendered="#{not empty formularioIndicacaoDestaqueEgressoMBean.egressos}">
+					<div class="area-legendas">
+	       				<span>
+	      						<h:outputText value="Legenda:"/>
+	      					</span>
+	       				<span>
+							<h:graphicImage value="/images/lupa.png"/>: Visualizar egresso
+						</span>
+						<span>
+							<h:graphicImage value="/images/selecionar.png"/>: Selecionar
+						</span>
+					</div>
+					
+					<h:panelGroup rendered="#{formularioIndicacaoDestaqueEgressoMBean.programaDestinoMigracao}">
+						<div align="center">
+							<table class="listagem tablesorter" style="width: 100%;" >
+								<tr style="background-color: #b8fffe">
+									<td style="text-align: center; width: 3%;">
+										As produções intelectuais/TCC destacados em cores são oriundos do programa de origem
+									 </td>
+								</tr>
+							</table>							
+						</div>
+					</h:panelGroup>
+					
+					<div class="titulo">
+						Egressos
+					</div>
+					
+					<table class="listagem tablesorter">
+						<thead>
+							<tr>
+								<th>Nome</th>
+								<th>Nível</th>
+								<th>Ano da titulação</th>
+								<th>Período da indicação</th>
+								<th class="noSorter"></th>
+								<th class="noSorter"></th>
+							</tr>
+						</thead>
+						<ui:repeat value="#{formularioIndicacaoDestaqueEgressoMBean.egressos}" var="egresso">
+							<tr style="#{egresso.idProgramaOrigem > 0 ? 'background-color: #b8fffe' : '' }">
+
+								<td>
+									<h:outputText value="#{egresso.nome}"/>
+								</td>
+								<td>
+									<h:outputText value="#{egresso.nivel}" />
+								</td>
+								<td>
+									<h:outputText value="#{egresso.anoTitulacao}" />
+								</td>
+								<td>
+									<h:outputText value="#{egresso.descricaoPeriodo}" />
+								</td>
+								
+								<td>
+									<h:link outcome="/classificacao_producao/indicacao_egresso/viewEgressoIndicacao.xhtml" rel="_blank"
+		                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+					                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										<f:param name="idAddDiscente" value="#{egresso.idAddDiscente}"/>
+					                </h:link>
+								</td>
+								
+								<td>
+									<h:commandLink action="#{formularioIndicacaoDestaqueEgressoMBean.entrarFormJustificativa}">
+										<f:param name="idAddDiscente" value="#{egresso.idAddDiscente}"/>
+										<f:param name="idEvento" value="#{formularioIndicacaoDestaqueEgressoMBean.evento.id}"/>
+										<f:param name="filtroUsado" value="#{formularioIndicacaoDestaqueEgressoMBean.filtroUsado}"/>
+										<f:param name="idProgramaMigracao" value="#{egresso.idProgramaOrigem}"/>
+										<f:param name="idPessoa" value="#{egresso.idPessoa}"/>
+										
+										<h:graphicImage value="/images/selecionar.png" title="Selecionar"/>
+									</h:commandLink>
+								</td>
+							</tr>
+						</ui:repeat>
+					</table>
+					
+					<sucupira:paginacaoListagem valueMBean="#{formularioIndicacaoDestaqueEgressoMBean.controladorPaginacao}" 
+						metodoCarregamentoDados="#{formularioIndicacaoDestaqueEgressoMBean.carregaDados}" reRender="resultados"/>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<br/>
+			
+			<h:panelGroup rendered="#{formularioIndicacaoDestaqueEgressoMBean.existeIndicados}" id="panelIndicados">
+				
+				<div class="area-legendas">
+       				<span>
+      						<h:outputText value="Legenda:"/>
+      					</span>
+       				<span>
+						<h:graphicImage value="/images/lupa.png"/>: Visualizar egresso
+					</span>
+					<span>
+						<h:graphicImage value="/images/alterar.png"/>: Alterar
+					</span>
+					<span>
+						<h:graphicImage value="/images/remover.png"/>: Remover
+					</span>
+				</div>
+				
+				<h:panelGroup rendered="#{formularioIndicacaoDestaqueEgressoMBean.programaDestinoMigracao}">
+					<div align="center">
+						<table class="listagem tablesorter" style="width: 100%;" >
+							<tr style="background-color: #b8fffe">
+								<td style="text-align: center; width: 3%;">
+									As produções intelectuais/TCC destacados em cores são oriundos do programa de origem
+								 </td>
+							</tr>
+						</table>							
+					</div>
+				</h:panelGroup>
+				
+				<br/>
+				
+				<div class="form-container">
+					<div class="form-grid-1">
+						<h:outputLabel for="periodoIndicacoes" value="Período da indicação:"/>
+						<h:selectManyListbox id="periodosIndicacoes" value="#{formularioIndicacaoDestaqueEgressoMBean.periodosIndicacoes}" 
+								style="background-color: #FAFAFA" size="2"  valueChangeListener="#{formularioIndicacaoDestaqueEgressoMBean.atualizaIndicados}" >
+							<a4j:ajax event="change" execute="@this" render="form:panelIndicados" />
+							<f:selectItems value="#{formularioIndicacaoDestaqueEgressoMBean.periodosCombo}"/>
+						</h:selectManyListbox>
+					</div>
+					<div class="form-grid-1">
+						<br/>
+						<h:graphicImage title="Para selecionar mais de um item, clique no primeiro item desejado, aperte a tecla 'ctrl' (para windows) ou 'command' (para Macintosh) e selecione os demais" 
+							value="/images/ico-help.png" />
+					</div>
+				</div>
+				
+				<br/>
+				
+				<div class="titulo">
+					Egressos de destaque
+				</div>
+				<h:panelGroup rendered="#{empty formularioIndicacaoDestaqueEgressoMBean.egressosIndicados}">
+					<i>Não foram indicados Egressos para o(s) período(s) selecionado(s).</i>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{not empty formularioIndicacaoDestaqueEgressoMBean.egressosIndicados}">
+					<table class="listagem tablesorter">
+						<thead>
+							<tr>
+								<th>Nome</th>
+								<th>Nível</th>
+								<th>Ano da titulação</th>
+								<th>Período da indicação</th>
+								<th class="noSorter"></th>
+								<th class="noSorter"></th>
+								<th class="noSorter"></th>
+							</tr>
+						</thead>
+						<ui:repeat value="#{formularioIndicacaoDestaqueEgressoMBean.egressosIndicados}" var="egresso">
+							<tr style="#{egresso.idProgramaOrigem > 0 ? 'background-color: #b8fffe' : '' }">
+
+								<td>
+									<h:outputText value="#{egresso.nome}"/>
+								</td>
+								<td>
+									<h:outputText value="#{egresso.nivel}" />
+								</td>
+								<td>
+									<h:outputText value="#{egresso.anoTitulacao}" />
+								</td>
+								<td>
+									<h:outputText value="#{egresso.descricaoPeriodo}" />
+								</td>
+								
+								<td>
+									<h:link outcome="/classificacao_producao/indicacao_egresso/viewEgressoIndicacao.xhtml" rel="_blank"
+		                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+					                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										<f:param name="idAddDiscente" value="#{egresso.idAddDiscente}"/>
+										<f:param name="idIndicacao" value="#{egresso.idIndicacao}"/>
+					                </h:link>
+								</td>
+								
+								<td>
+									<h:commandLink action="/classificacao_producao/indicacao_egresso/formJustificativaIndicacaoEgresso.xhtml">
+										<f:param name="idIndicacao" value="#{egresso.idIndicacao}"/>
+										<f:param name="idAddDiscenteIndicado" value="#{egresso.idAddDiscente}"/>
+										<h:graphicImage value="/images/alterar.png" title="Alterar"/>
+									</h:commandLink>
+								</td>
+								<td>
+									<h:commandLink action="#{formularioIndicacaoDestaqueEgressoMBean.removeIndicacao(egresso.idIndicacao)}"
+										onclick="if(!removerInformacao()) return false">
+										<h:graphicImage value="/images/remover.png" title="Remover"/>
+									</h:commandLink>
+								</td>
+							</tr>
+						</ui:repeat>
+					</table>
+				</h:panelGroup>
+			</h:panelGroup>
+		</ui:define>
+	</ui:composition>
+</html>

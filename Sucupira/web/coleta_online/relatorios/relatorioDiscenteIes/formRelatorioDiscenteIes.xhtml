@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Relatório Sintetizado de Discentes</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+
+		<h:form id="form">
+
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">Dados para Consulta</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkInstituicao"
+								value="#{relatorioDiscenteIesMBean.checkIes}">
+								<a4j:ajax event="change" render=":form:programa" />
+							</h:selectBooleanCheckbox>
+						</div>
+						<div class="form-grid-3" style="width: 60%;"
+							onclick="check('form:checkInstituicao')">
+							<h:outputLabel value="Instituição de Ensino Superior:" />
+							<sucupira:autocomplete
+								value="#{relatorioDiscenteIesMBean.instituicaoEnsino.nmPessoa}"
+								valueId="#{relatorioDiscenteIesMBean.instituicaoEnsino.id}"
+								reRender=":form" id="inst"
+								completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+								listener="#{relatorioDiscenteIesMBean.atualizarProgramas}" />
+						</div>
+					</div>
+
+					<h:panelGroup layout="block" styleClass="form-container"
+						id="programa">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkPrograma"
+								value="#{relatorioDiscenteIesMBean.checkPrograma}" />
+						</div>
+
+						<c:if test="#{relatorioDiscenteIesMBean.checkIes}">
+							<div class="form-container">
+								<div class="form-grid-3" onclick="check('form:checkPrograma')">
+									<h:outputLabel value="Programa:" />
+									<h:selectOneMenu id="programadis"
+										value="#{relatorioDiscenteIesMBean.programa.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+										<f:selectItems value="#{relatorioDiscenteIesMBean.programas}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</c:if>
+
+						<c:if test="#{!relatorioDiscenteIesMBean.checkIes}">
+							<div class="form-container">
+								<div class="form-grid-3" style="width: 60%;"
+									onclick="check('form:checkPrograma')">
+									<h:outputLabel value="Programa:" />
+									<sucupira:autocomplete id="programaAutoComplete"
+										value="#{relatorioDiscenteIesMBean.programa.nome}"
+										valueId="#{relatorioDiscenteIesMBean.programa.id}"
+										completionItemsMethod="#{relatorioDiscenteIesMBean.autocompleteProgramas}" />
+								</div>
+							</div>
+						</c:if>
+					</h:panelGroup>
+
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkDiscente"
+								value="#{relatorioDiscenteIesMBean.checkNome}" />
+						</div>
+						<div class="form-grid-3" style="width: 60%;"
+							onclick="check('form:checkDiscente')">
+							<h:outputLabel value="Discente:" />
+							<h:inputText id="nomeDiscente"
+								value="#{relatorioDiscenteIesMBean.nomeDiscente}" />
+						</div>
+					</div>
+
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkNivel"
+								value="#{relatorioDiscenteIesMBean.checkNivel}" />
+						</div>
+						<div class="form-grid-1">
+							<h:outputLabel value="Nível:" for="nivel"
+								onclick="check('form:checkNivel')" />
+							<h:selectOneMenu id="nivel" onchange="check('form:checkNivel')"
+								value="#{relatorioDiscenteIesMBean.nivel}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+								<f:selectItems value="#{grauAcademicoMBean.grausTitulacao}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkSituacao"
+								value="#{relatorioDiscenteIesMBean.checkSituacao}" />
+						</div>
+						<div class="form-grid-1">
+							<h:outputLabel value="Situação:" for="situacao"
+								onclick="check('form:checkSituacao')" />
+							<h:selectOneMenu id="situacao"
+								onchange="check('form:checkSituacao')"
+								value="#{relatorioDiscenteIesMBean.situacao}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+								<f:selectItems
+									value="#{relatorioDiscenteIesMBean.allSituacaoDiscente}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkGenero"
+								value="#{relatorioDiscenteIesMBean.checkGenero}" />
+						</div>
+						<div class="form-grid-1" style="width: 26%;">
+							<h:outputLabel value="Gênero:" for="genero"
+								onclick="check('form:checkGenero')" />
+							<h:selectOneMenu id="genero"
+								onchange="check('form:checkGenero')"
+								value="#{relatorioDiscenteIesMBean.genero}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="" />
+								<f:selectItems
+									value="#{relatorioDiscenteIesMBean.sexo}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<h:selectBooleanCheckbox id="checkProgramasEmRede"
+								value="#{relatorioDiscenteIesMBean.checkProgramasEmRede}" />
+						</div>
+						<div class="form-grid-1" style="width: 26%;">
+							<h:outputLabel for="ProgramasEmRede"
+								value="Apenas Programas em Rede" />
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<h:selectBooleanCheckbox id="checkMinterDinter"
+								value="#{relatorioDiscenteIesMBean.checkMinterDinter}" />
+						</div>
+						<div class="form-grid-1" style="width: 26%;">
+							<h:outputLabel for="MinterDinter"
+								value="Apenas Discentes de Projetos de Cooperação entre Instituições" />
+						</div>
+					</div>
+
+					<sucupira:exportacaoPDF submit="false"
+						radioValue="#{relatorioDiscenteIesMBean.tipoExibicaoRelatorio}" />
+
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="consultar"
+								value="Gerar Relatório"
+								action="#{relatorioDiscenteIesMBean.gerarRelatorio}"
+								style="width: 15%;" />
+							<h:commandButton styleClass="btn" id="cancelar"
+								style="width: 15%;" value="Cancelar"
+								action="#{relatorioDiscenteIesMBean.cancelar}"
+								onclick="if(!cancelarOperacao()) return false" />
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

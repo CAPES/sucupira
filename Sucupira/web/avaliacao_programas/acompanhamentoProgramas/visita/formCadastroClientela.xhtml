@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Clientela de Visita de Acompanhamento</li>
+				<li>
+					<h:outputText value="Alterar" rendered="#{clientelaVisitaAcompanhamentoMBean.alterar}" />
+					<h:outputText value="Cadastrar" rendered="#{!clientelaVisitaAcompanhamentoMBean.alterar}" />
+				</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="form-container">
+							<div class="titulo_azul" style="width:32%">
+								(1)Dados da Clientela
+							</div>
+							<div class="titulo_cinza" style="width:34%">
+								(2)Consultores
+							</div>
+							<div class="titulo_cinza" style="width:32%">
+								(3)Informações Gerais
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="periodoAvaliacaoCombo" value="Período de Avaliação:"/>
+								<h:selectOneMenu id="periodoAvaliacaoCombo" label="periodoAvaliacaoCombo" valueChangeListener="#{clientelaVisitaAcompanhamentoMBean.selecionaPeriodoAvaliacao}"
+									value="#{clientelaVisitaAcompanhamentoMBean.periodoAvaliacao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{clientelaVisitaAcompanhamentoMBean.periodosAvaliacao}"/>	
+									<f:ajax  event="change" execute="@this" render="comboEtAvaliacao"/>
+								</h:selectOneMenu>
+							</div>
+							<!-- 
+							<div class="form-grid-1" style="width: 5%;">
+								<br/>	
+								<span>
+									<h:graphicImage value="/images/ico-help.png" title="#{clientelaVisitaAcompanhamentoMBean.msgPeriodo}"/>
+								</span>
+							</div>
+							 -->
+						</div>
+						
+						<h:panelGroup styleClass="form-container" id="comboEtAvaliacao" >
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="etapaAvaliacaoCombo" value="Etapa de Avaliação:"/>
+								<h:selectOneMenu id="etapaAvaliacaoCombo" label="etapaAvaliacaoCombo" valueChangeListener="#{clientelaVisitaAcompanhamentoMBean.selecionaEtapaAvaliacao}"
+									value="#{clientelaVisitaAcompanhamentoMBean.etapaAvaliacao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{clientelaVisitaAcompanhamentoMBean.etapasAvaliacao}"/>	
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" id="comboAAvaliacao" >
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="areaAvaliacaoCombo" value="Área de Avaliação:"/>
+								<h:selectOneMenu id="areaAvaliacaoCombo" label="areaAvaliacaoCombo" valueChangeListener="#{clientelaVisitaAcompanhamentoMBean.selecionaAreaAvaliacao}" 
+									value="#{clientelaVisitaAcompanhamentoMBean.areaAvaliacao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{clientelaVisitaAcompanhamentoMBean.areasAvaliacao}"/>
+									<f:ajax execute="@this" render="programa"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="modalidadeAvaliacaoCombo" value="Modalidade do Programa:"/>
+								<h:selectOneMenu id="modalidadeAvaliacaoCombo"   label="modalidadeAvaliacaoCombo" valueChangeListener="#{clientelaVisitaAcompanhamentoMBean.selecionaModalidade}" 
+									 value="#{clientelaVisitaAcompanhamentoMBean.modalidade.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{clientelaVisitaAcompanhamentoMBean.modalidadesPrograma}"/>	
+									<f:ajax execute="@this" render="programa"/>
+										
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+						
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{clientelaVisitaAcompanhamentoMBean.checkIes}" 
+									valueChangeListener="#{clientelaVisitaAcompanhamentoMBean.selecionaIes}">
+									<f:ajax execute="@this" render="autocompleteIes programa"/>
+								</h:selectBooleanCheckbox>
+							</div>
+						<h:panelGroup id="autocompleteIes">
+							<div class="form-grid-2">
+								<h:outputLabel for="iesCombo" value="Instituição de Ensino Superior:"/>
+								<sucupira:autocomplete id="iesCombo" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									value="#{clientelaVisitaAcompanhamentoMBean.instituicao.nmPessoa}" 
+									valueId="#{clientelaVisitaAcompanhamentoMBean.instituicao.id}" reRender=":form:programa" 
+									disabled="#{!clientelaVisitaAcompanhamentoMBean.checkIes}"/>
+										
+							</div>
+						</h:panelGroup>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+							
+							<c:if test="#{clientelaVisitaAcompanhamentoMBean.instituicao.id != 0}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br/>
+									</div>
+									<div class="form-grid-2 obrigatorio" >
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programas" value="#{clientelaVisitaAcompanhamentoMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{clientelaVisitaAcompanhamentoMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{clientelaVisitaAcompanhamentoMBean.instituicao.id == 0}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br/>
+									</div>
+									<div class="form-grid-2 obrigatorio" >
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="progPpg"
+											value="#{clientelaVisitaAcompanhamentoMBean.programa.nome}" 
+											valueId="#{clientelaVisitaAcompanhamentoMBean.programa.id}" 
+											completionItemsMethod="#{clientelaVisitaAcompanhamentoMBean.autocompletePrograma}"/>
+									</div>
+								</div>
+							</c:if>
+							
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+						
+							<div class="form-grid-1 obrigatorio" style="width: 10%;">	
+								<h:outputLabel for="dataInicial" value="Data Inicial"/>
+								<rich:calendar converter="dateConverter" maxlength="10" id="dataInicial" datePattern="dd/MM/yyyy" inputStyle="width: 80%;"
+						        	value="#{clientelaVisitaAcompanhamentoMBean.dataInicial}" enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+							
+							
+							<div class="form-grid-1 obrigatorio" style="width: 10%;">	
+								<h:outputLabel for="dataFinal" value="Data Final"/>
+						   		<rich:calendar converter="dateConverter" maxlength="10" id="dataFinal" datePattern="dd/MM/yyyy" inputStyle="width: 80%;"
+						        	value="#{clientelaVisitaAcompanhamentoMBean.dataFinal}" enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+							
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+									
+								<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" action="#{clientelaVisitaAcompanhamentoMBean.cancelar()}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" />		
+								
+								<h:commandButton styleClass="btn" id="btnAvancar" action="#{clientelaVisitaAcompanhamentoMBean.avancarPrograma}" rendered="#{!clientelaVisitaAcompanhamentoMBean.alterar}"
+								value="Avançar &gt;" style="width: 15%;" />	
+								
+								<h:commandButton styleClass="btn" id="btnAvancarAlterar" action="#{clientelaVisitaAcompanhamentoMBean.avancarPrograma}" rendered="#{clientelaVisitaAcompanhamentoMBean.alterar}"
+								value="Avançar &gt;" style="width: 15%;" />	
+							</div>									
+						</div>
+						
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

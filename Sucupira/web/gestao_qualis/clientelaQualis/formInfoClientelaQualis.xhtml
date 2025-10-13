@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Agenda/Clientela Qualis</li>
+				<li>
+					<h:outputText value="Alterar" rendered="#{clientelaQualisMBean.alterar}" />
+					<h:outputText value="Cadastrar" rendered="#{!clientelaQualisMBean.alterar}" />
+				</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="form-container">
+							<div class="titulo_cinza" style="width:32%">
+								(1)Dados Gerais
+							</div>
+							<div class="titulo_cinza" style="width:32%">
+								(2)Consultores
+							</div>
+							<div class="titulo_azul" style="width:34%">
+								(3)Informações Gerais
+							</div>
+						</div>
+						
+						<div class="titulo">
+							Dados da Clientela
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputText value="Evento de Classificação"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="eventoClassificacao" value="#{clientelaQualisMBean.obj.evento.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputText value="Área de Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="areaAvaliacao" value="#{clientelaQualisMBean.obj.area.nome}"/>
+							</div>	
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputText value="Tipo de Comissão:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="tipoComissao" value="#{clientelaQualisMBean.tipoComissao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputText value="Evento Associado:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="eventoAssociado" value="#{clientelaQualisMBean.eventoSAE}"/>
+							</div>	
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputText value="Período:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{clientelaQualisMBean.obj.dataInicial}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+								<h:outputText value=" a "/>
+								<h:outputText value="#{clientelaQualisMBean.obj.dataFinal}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+							</div>	
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<div class="titulo">
+									<h:outputText value="Consultores Associados"/>
+									-
+									<h:outputText value="#{clientelaQualisMBean.consultoresSelecionados.size()}"/>
+						        </div>
+						        
+						        <table class="listagem">
+									<thead>
+										<tr>
+											<th>Documento</th>
+											<th>Nome do Consultor</th>
+											<th>Instituição de Ensino</th>
+										</tr>
+									</thead>
+									
+									<c:forEach items="#{clientelaQualisMBean.consultoresSelecionados}" var="p">
+										<tr>
+											<td>
+												<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+												-
+												<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.numeroIdentificadorRegistrado}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.subPapel.pessoa.nmPessoa}"/>
+												<b><h:outputText value="#{clientelaQualisMBean.isCoordenadorArea(p.subPapel.pessoa.id)}"/></b>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.superPapel.pessoa.nmPessoa}"/>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnVoltar" action="#{clientelaQualisMBean.voltarConsultores}" 
+									value="&lt; Voltar" style="width: 15%;"/>
+									
+								<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" action="#{clientelaQualisMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{!clientelaQualisMBean.alterar}"/>
+								
+								<h:commandButton id="btnCancelarAlterar" styleClass="btn" value="Cancelar" action="#{clientelaQualisMBean.voltarListagem}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{clientelaQualisMBean.alterar}"/>
+								
+								<h:commandButton styleClass="btn" id="btnCadastrar" action="#{clientelaQualisMBean.cadastrar}" 
+									value="Cadastrar" style="width: 15%;" rendered="#{!clientelaQualisMBean.alterar}"/>
+								
+								<h:commandButton styleClass="btn" id="btnAlterar" action="#{clientelaQualisMBean.alterar}" 
+									value="Alterar" style="width: 15%;" rendered="#{clientelaQualisMBean.alterar}"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

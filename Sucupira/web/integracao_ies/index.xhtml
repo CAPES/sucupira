@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo ultimoLink="#{true}">
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form styleClass="formAbas">
+				<div class="grid_16 painel">
+					<div class="conteudo-painel">
+						<ul class="nav-tabs">
+							<li><a id="aba1" href="#aba1">Cadastros</a></li>
+						</ul>
+						
+						<div class="abas-conteudo">
+                    		<div id="aba1" class="aba">
+								<span id="operacoes-subsistema" class="reduzido">
+									<h:panelGroup rendered="#{permissaoUCSIntegracaoIesMBean.acessoServicosIntegracao}">
+										<ul>
+											<li>Acesso Serviços de Integração
+												<ul>
+													<li>
+														<h:commandLink action="#{acessoServicoIntegracaoMBean.preCadastrar}" value="Cadastrar"/>
+													</li>
+													<li>
+														<h:commandLink action="#{acessoServicoIntegracaoMBean.listar}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{permissaoUCSIntegracaoIesMBean.acessoImportacaoExportacao}">
+										<ul>
+											<li>Importação de Arquivo
+												<ul>
+													<li>
+														<h:commandLink action="#{envioArquivoIntegracaoMBean.iniciar}" value="Dados Institucionais"/>
+													</li>
+													<li>
+														<h:commandLink action="#{envioArquivoIntegracaoMBean.listar}" value="Listar Arquivos Importados"/>
+													</li>
+												</ul>
+											</li>
+										</ul>
+										
+										<ul>
+											<li>Exportação de Arquivo
+												<ul>
+													<li>
+														<h:commandLink action="#{extracaoArquivoIntegracaoMBean.iniciar}" value="Dados Institucionais"/>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</h:panelGroup>
+									
+									<ul>
+										<li>Testar Serviços de Integração
+											<ul>
+												<li>
+													<h:commandLink action="#{testeServicoMBean.testarImportacaoDiscente}" value="Importação Discente"/>
+												</li>
+												<li>
+													<h:commandLink action="#{testeServicoMBean.testarExportacaoDiscente}" value="Exportação Discente"/>
+												</li>
+												
+												
+												<li>
+													<h:commandLink action="#{testeServicoMBean.testarImportacaoProducao}" value="Importação Produção"/>
+												</li>
+												<li>
+													<h:commandLink action="#{testeServicoMBean.testarExportacaoProducao}" value="Exportação Produção"/>
+												</li>
+												<li>
+													<h:commandLink action="#{testeServicoMBean.testarImportacaoLinha}" value="Importação Linha" />
+												</li>												
+												<li>
+													<h:commandLink action="#{testeServicoMBean.testarExportacaoLinha}" value="Exportação Linha" />
+												</li>
+												<li>
+													<h:commandLink action="#{testeServicoMBean.testarImportacaoProjeto}" value="Importação Projeto" />
+												</li>												
+												<li>
+													<h:commandLink action="#{testeServicoMBean.testarExportacaoProjeto}" value="Exportação Projeto" />
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+			
+			<script type="text/javascript">
+				configurarAbas(".formAbas");
+			</script>
+			
+			<ui:param name="aba" value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba'): 'aba1'}" />
+			
+			<script type="text/javascript">
+				exibirAba(#{aba});
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

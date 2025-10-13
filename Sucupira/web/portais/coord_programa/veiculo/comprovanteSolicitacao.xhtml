@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Solicitação do Cadastro de Veículos</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Comprovante da Solicitação
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Número/Ano da Solicitação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{solicitarCadastroVeiculoMBean.obj.solicitacao.numeroAno}"/>
+							</div>
+						</div>
+						
+  						<c:if test="${solicitarCadastroVeiculoMBean.obj.propostaPrograma != null}">
+    						<div class="form-container">
+    							<div class="form-grid-1" style="width: 17%;">
+    								<b><h:outputText value="Número/Ano da Proposta:"/></b>
+    							</div>
+    							<div class="form-grid-3">
+    								<h:outputText value="#{solicitarCadastroVeiculoMBean.obj.propostaPrograma.numeroAno}"/>
+    							</div>
+    						</div>
+  						</c:if>
+              			
+              			
+    					<c:if test="${!solicitarCadastroVeiculoMBean.mostrarSimplificado}">	
+  						<c:if test="#{solicitarCadastroVeiculoMBean.moduloCoordenadorPrograma}">
+  							<div class="form-container">
+  								<div class="form-grid-1" style="width: 17%;">
+  									<b><h:outputText value="Instituição de Ensino:"/></b>
+  								</div>
+  								<div class="form-grid-3">
+  									<h:outputText value="#{solicitarCadastroVeiculoMBean.obj.solicitacao.ies.nomeSigla}"/>
+  								</div>
+  							</div>
+  							
+  							<div class="form-container">
+  								<div class="form-grid-1" style="width: 17%;">
+  									<b><h:outputText value="Programa:"/></b>
+  								</div>
+  								<div class="form-grid-3">
+  									<h:outputText value="#{solicitarCadastroVeiculoMBean.obj.solicitacao.programa.nome}"/>
+  								</div>
+  							</div>
+  						</c:if>
+  						
+  						
+  						<div class="form-container">
+  							<div class="form-grid-1" style="width: 17%;">
+  								<b><h:outputText value="Tipo da Solicitação:"/></b>
+  							</div>
+  							<div class="form-grid-3">
+  								<h:outputText value="#{solicitarCadastroVeiculoMBean.obj.solicitacao.tipo.descricao}"/>
+  							</div>
+  						</div>
+  						
+  						<div class="form-container">
+  							<div class="form-grid-1" style="width: 17%;">
+  								<b><h:outputText value="Data da Solicitação:"/></b>
+  							</div>
+  							<div class="form-grid-3">
+  								<h:outputText value="#{solicitarCadastroVeiculoMBean.obj.solicitacao.dataSolicitacao}">
+  									<f:convertDateTime pattern="dd/MM/yyyy"/>
+  								</h:outputText>
+  							</div>
+  						</div>
+                        </c:if> 
+                        
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Situação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{solicitarCadastroVeiculoMBean.obj.solicitacao.status.descricao}"/>
+							</div>
+						</div>						
+						
+						
+                        <br />
+                        
+                        <c:if test="${!solicitarCadastroVeiculoMBean.mostrarSimplificado}">
+  						<div class="titulo-demonstrativo">
+  							Dados do Veículo
+  						</div>
+  						
+  						<div class="form-container">
+  							<div class="form-grid-1" style="width: 17%;">
+  								<b><h:outputText value="Título:"/></b>
+  							</div>
+  							<div class="form-grid-3">
+  								<h:outputText value="#{solicitarCadastroVeiculoMBean.obj.nmVeiculo}"/>
+  							</div>
+  						</div>
+  						
+  					
+  						
+  						
+  						<div class="form-container">
+  							<div class="form-grid-1" style="width: 17%;">
+  								<b><h:outputText value="Subtipo de Produção - Tipo de Veículo:"/></b>
+  							</div>
+  							<div class="form-grid-3">
+  								<h:outputText value="#{solicitarCadastroVeiculoMBean.obj.stringTipoVeiculo}"/>
+  							</div>
+  						</div>
+  						
+  						<div class="form-container">
+  							<div class="form-grid-1" style="width: 17%;">
+  								<b><h:outputText value="Tipo do Identificador:"/></b>
+  							</div>
+  							<div class="form-grid-3">
+  								<h:outputText value="#{solicitarCadastroVeiculoMBean.obj.identificadorSolicitacaoCadastroVeiculo.tipoIdentificadorVeiculo.sigla}"/>
+  							</div>
+  						</div>
+  						
+  						
+  						
+  						<div class="form-container">
+  							<div class="form-grid-1" style="width: 17%;">
+  								<b><h:outputText value="Valor do Identificador:"/></b>
+  							</div>
+  							<div class="form-grid-3">
+  								<h:outputText value="#{solicitarCadastroVeiculoMBean.obj.identificadorSolicitacaoCadastroVeiculo.cdIdentificadorRegistrado}"/>
+  							</div>
+  						</div>
+  						
+  						
+  						<div class="form-container">
+  							<div class="form-grid-1" style="width: 17%;">
+  								<b><h:outputText value="Justificativa:"/></b>
+  							</div>
+  							<div class="form-grid-3">
+  								<h:outputText value="#{solicitarCadastroVeiculoMBean.obj.descricao}"/>
+  							</div>
+  						</div>
+						</c:if>
+						
+                        <c:if test="#{solicitarCadastroVeiculoMBean.moduloCoordenadorPrograma}">
+							<sucupira:link label="Portal do Coordenador"/>
+						</c:if>
+						<c:if test="#{solicitarCadastroVeiculoMBean.moduloProReitor}">
+							<sucupira:link label="Portal da Instituição de Ensino"/>
+						</c:if>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+
+</html>

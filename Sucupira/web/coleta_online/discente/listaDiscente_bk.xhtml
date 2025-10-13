@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Discentes</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+				        
+		<ui:define name="conteudo_portal">
+			<h:form id="form">	
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnCadastro" action="#{discenteMBean.preCadastrar}">
+							<h:graphicImage value="/images/adicionar.png"/>
+							Cadastrar Discente
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-1 obrigatorio" style="width: 5%;" >
+								<h:outputLabel value="Ano:" />
+								<h:inputText id="ano" maxlength="4" label="Ano" value="#{discenteMBean.ano}"
+									onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+							</div>
+						</div>
+						
+						<h:panelGroup rendered="#{discenteMBean.programaEmRede}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkInstituicao" value="#{discenteMBean.checkInstituicao}" />
+								</div>								
+	
+								<div class="form-grid-3">	
+									<h:outputLabel for="ies" value="Instituição de Ensino Superior" />																				
+									<h:selectOneMenu id="ies" 	label="Instituição de Ensino Superior"
+																value="#{discenteMBean.idIes}"
+																onclick="check('form:checkInstituicao')"
+																disabled="#{!discenteMBean.programaEmRede}">
+										
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{discenteMBean.comboIes}" id="selectIES"/>
+									</h:selectOneMenu>									
+								</div>	
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkDiscente" value="#{discenteMBean.checkDiscente}"/>
+							</div>
+							<div class="form-grid-3" style="width: 71.83%;">
+								<h:outputLabel value="Discente:" onclick="check('form:checkDiscente')"/>
+								<h:inputText id="nome" label="Nome" onclick="check('form:checkDiscente')"
+									value="#{discenteMBean.nomeDiscente}"/>
+							</div>
+						</div>
+						
+				        <h:panelGroup layout="block" rendered="#{not empty discenteMBean.comboMinterDinter}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkMinterDinter" value="#{discenteMBean.checkMinterDinter}"/>
+								</div>
+								<div class="form-grid-1" style="width: 80%;" >
+									<h:outputLabel for="minterdinter" value="Projeto de Cooperação entre Instituições - Instituição Receptora"/>
+									<h:selectOneMenu id="minterdinter" value="#{discenteMBean.idMinterDinter}" 
+										onclick="check('form:checkMinterDinter')">
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems value="#{discenteMBean.comboMinterDinter}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkNivel" value="#{discenteMBean.checkNivel}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Nível:" for="nivel" onclick="check('form:checkNivel')"/>
+								<h:selectOneMenu id="nivel" onchange="check('form:checkNivel')"
+									value="#{discenteMBean.idNivel}">
+									
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{comboBoxMBean.getGrausDiscente(discenteMBean.programaAtual.id)}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkSituacao" value="#{discenteMBean.checkSituacao}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Situação:" for="situacao" onclick="check('form:checkSituacao')"/>
+								<h:selectOneMenu id="situacao" onchange="check('form:checkSituacao')"
+									value="#{discenteMBean.idSituacao}">
+									
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{discenteMBean.comboSituacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{discenteMBean.consultar}" style="width: 15%;" />	
+									 &nbsp;																		
+								<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar" 
+									action="#{discenteMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+		        </div>
+		        
+		        <h:panelGroup layout="block" rendered="#{not empty discenteMBean.mapDiscentes}">
+		        	<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel">
+		        			<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/money.png"/>: Associar Bolsa
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/gerenciar_referencias.png" />: Gerenciar Referências
+								</span>
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover
+								</span>
+							</div>
+		        			&nbsp;
+		        			<div class="form-container">
+		        				<table class="listagem" >
+									<caption>Discentes</caption>
+									<thead>
+										<tr>
+											<th>Discente</th>
+											<th>Orientador</th>
+											<th>Nível</th>
+											<th>Situação</th>
+											<th width="1%"/>
+											<th width="1%"/>
+											<th width="1%"/>
+										</tr>
+									</thead>
+									<tbody>
+				        				<ui:repeat var="idIesTable" value="#{discenteMBean.mapDiscentes.keySet().toArray()}">
+											<ui:repeat var="d" value="#{discenteMBean.mapDiscentes.get(idIesTable)}" varStatus="status">
+												<h:panelGroup rendered="#{status.index == 0 and discenteMBean.programaEmRede}">
+													<tr>
+														<td colspan="10">
+															<b><h:outputText value="#{d.associacaoIesDiscenteAtual.instituicaoEnsino.nmPessoa}"/></b>
+														</td>
+													</tr>
+												</h:panelGroup>
+												
+												<tr>
+													<td>
+														<h:outputText value="#{d.nome}"/>
+													</td>													
+													<td>	
+														<h:outputText value="#{d.orientador.pessoaOrientador.nmPessoa}" rendered="#{not empty d.orientador}"/>
+														<i><h:outputText value="Sem orientador principal" rendered="#{d.orientador.id == 0}"/></i>												
+													</td>																										
+													<td>
+														<h:outputText value="#{d.grauAcademico.denominacao}"/>
+													</td>
+													<td>
+														<h:outputText value="#{d.situacao.denominacao}"/>
+													</td>
+													
+													<td width="1%">
+														<h:link outcome="/coleta_online/discente/viewDiscente?popup=true&amp;idDiscente=#{d.id}" rel="_blank"
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:link>
+													</td>
+													
+													<td width="1%">
+														<h:commandLink action="#{bolsaDeclaratoriaMBean.preAssociar}" rendered="#{!d.grauAcademico.graduacao and not discenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) }">
+															<f:param name="id_discente" value="#{d.id}"/>
+															<h:graphicImage value="/images/money.png" alt="Associar Bolsa" title="Associar Bolsa"/>
+														</h:commandLink>
+														
+														<h:graphicImage value="/images/money_off.png" alt="Associar Bolsa" title="Associar Bolsa"
+															rendered="#{d.grauAcademico.graduacao or discenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d)}"/>
+													</td>
+													
+													<td width="1%">
+														<h:commandLink action="#{discenteMBean.preAlterar}" rendered="#{not discenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d)}">
+															<f:param name="id_discente" value="#{d.id}"/>
+															<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+														</h:commandLink>
+														
+														<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar" rendered="#{discenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d)}"/>
+													</td>
+													
+													<td width="1%">
+														<h:commandLink action="#{discenteMBean.preGerenciarReferencias}" title="Gerenciar Referências" rendered="#{not discenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d)}" >
+															<h:graphicImage value="/images/gerenciar_referencias.png" />
+															<f:param name="id_discente" value="#{d.id}" />															
+														</h:commandLink>
+														<h:graphicImage value="/images/gerenciar_referencias_off.png" rendered="#{discenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d)}" />																																										
+													</td>
+													
+													<td width="1%">
+														<h:commandLink action="#{discenteMBean.remover}" onclick="return removerInformacao();" rendered="#{not discenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d)}" >
+															<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>											 
+															<f:param name="id_discente" value="#{d.id}"/>
+														</h:commandLink>
+														<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover" rendered="#{discenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d)}"/>
+													</td>
+												</tr>
+											</ui:repeat>
+										</ui:repeat>
+									</tbody>	
+								</table>	
+					        	<sucupira:paginacao  valueMBean="#{discenteMBean}" reRender="form" />
+					        </div>
+			        	</div>
+			        </div>
+		        </h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

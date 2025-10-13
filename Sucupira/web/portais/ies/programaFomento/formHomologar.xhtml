@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Homologação do Cadastro de Programa de Fomento Externo</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados da Solicitacão
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Número/Ano:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarProgFomentoExternoMBean.obj.solicitacao.numeroAno}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Instituição de Ensino:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarProgFomentoExternoMBean.obj.solicitacao.ies.nomeSigla}"/>
+							</div>
+						</div>
+						
+						<c:if test="#{homologarProgFomentoExternoMBean.obj.solicitacao.solicitacaoCoordenador }">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Programa:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{homologarProgFomentoExternoMBean.obj.solicitacao.programa.descricao}"/>
+								</div>
+							</div>
+						</c:if>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="#{homologarProgFomentoExternoMBean.obj.solicitacao.relacionamento.subPapel.tipoPapel.descricao }:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarProgFomentoExternoMBean.obj.solicitacao.relacionamento.subPapel.pessoa.nmPessoa}"/>								
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Tipo de Solicitação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarProgFomentoExternoMBean.obj.solicitacao.tipo.descricao}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Data da Solicitação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarProgFomentoExternoMBean.obj.solicitacao.dataSolicitacao}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Situação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarProgFomentoExternoMBean.obj.solicitacao.status.descricao}"/>
+							</div>
+						</div>
+						
+						<br/>
+						<div class="titulo-demonstrativo">
+							Dados do Financiador
+						</div>
+						
+						<c:if test="#{!homologarProgFomentoExternoMBean.financiadorSelecionado.pessoaFisicaSelecionada}">
+							<ui:include src="dadosPessoaJuridica.xhtml" />
+						</c:if>
+						<c:if test="#{homologarProgFomentoExternoMBean.financiadorSelecionado.pessoaFisicaSelecionada}">
+							<ui:include src="dadosPessoaFisica.xhtml" />
+						</c:if>
+						
+						<br/>
+						<rich:collapsiblePanel header="Programas Fomento Externo do Financiador" switchType="client" expanded="false">
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<table class="listagem">
+						
+									<thead>
+										<tr>
+											<th>Nome</th>
+											<th>Sigla</th>
+										</tr>
+									</thead>
+									
+									<c:forEach items="#{homologarProgFomentoExternoMBean.progFomByFinanciador}" var="pfe">
+										<tr>
+											<td>
+												<h:outputText value="#{pfe.nmProgramaExterno}"/>
+											</td>
+											<td>
+												<h:outputText value="#{pfe.sgProgramaExterno}"/>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</div>
+						</div>
+						
+						<br/>		            
+				       	</rich:collapsiblePanel>
+				       	<br/>
+				       	
+						<div class="titulo-demonstrativo">
+							Dados do Programa de Fomento Externo
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Programa de Fomento Externo:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarProgFomentoExternoMBean.obj.nmProgramaExterno}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Sigla:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarProgFomentoExternoMBean.obj.sgProgramaExterno}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Justificativa:"/></b>
+							</div>
+							<div class="form-grid-3" style="text-align:justify">
+								<h:outputText value="#{homologarProgFomentoExternoMBean.obj.solicitacao.descricao}"/>
+							</div>
+						</div>			
+						
+						<br/>
+						
+						
+						
+						<h:panelGroup layout="block" 
+							rendered="#{homologarProgFomentoExternoMBean.capes and 	not empty homologarProgFomentoExternoMBean.obj.programasInteressados}">
+							<div class="titulo listagem">
+								<h:outputText value="Programas Interessados"/>
+							</div>
+							
+							<div class="form-container">
+								<rich:dataTable id="solicitacoesCoord" styleClass="listagem"
+					        		value="#{homologarProgFomentoExternoMBean.obj.programasInteressados}" var="i">
+					        		<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Instituição de Ensino"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{i.ies}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Programa"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{i.programa}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Coordenador"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{i.relacionamento.subPapel.pessoa.nmPessoa }"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Data da Solicitação"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{i.dataSolicitacao}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</rich:column>
+					        	</rich:dataTable>
+							</div>
+						</h:panelGroup>
+						
+						<br/>
+						
+						<h:panelGroup layout="block" 
+							rendered="#{homologarProgFomentoExternoMBean.capes and 
+								not empty homologarProgFomentoExternoMBean.obj.instituicoesInteressadas}">
+							<div class="titulo listagem">
+								<h:outputText value="Instituições de Ensino Interessadas"/>
+							</div>
+							
+							<div class="form-container">
+								<rich:dataTable id="solicitacoes" styleClass="listagem"
+					        		value="#{homologarProgFomentoExternoMBean.obj.instituicoesInteressadas}" var="i">
+					        		<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Instituição de Ensino"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{i.ies}"/>
+									</rich:column>
+									
+								
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Pro-Reitor"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{i.relacionamento.subPapel.pessoa.nmPessoa }"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Data da Solicitação"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{i.dataSolicitacao}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</rich:column>
+					        	</rich:dataTable>
+							</div>
+						</h:panelGroup>
+						
+						
+						
+						<h:panelGroup layout="block" style="text-align: center; align: center;" 
+							rendered="#{homologarProgFomentoExternoMBean.capes and empty homologarProgFomentoExternoMBean.obj.programasInteressados and empty homologarProgFomentoExternoMBean.obj.instituicoesInteressadas}">							
+							<div class="titulo listagem">
+								<h:outputText value="Instituições de Ensino ou Programas Interessados"/>
+							</div>
+							
+							<div class="form-container"  align="center" style="text-align: center;">
+								<div class="form-grid-4" style="text-align: center;">
+									<h:outputLabel value="Não há interessados para este financiador" style="text-align: center;"/>
+								</div>
+							</div>
+							<br/>
+						</h:panelGroup>
+						
+						<br/>
+																		
+						<rich:collapsiblePanel header="Histórico" switchType="client" expanded="false">
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<table class="listagem">
+						
+									<thead>
+										<tr>
+											<th>Usuário</th>
+											<th>Data</th>
+											<th>Situação</th>
+										</tr>
+									</thead>
+									
+									<c:forEach items="#{homologarProgFomentoExternoMBean.obj.solicitacao.historicoSolicitacao}" var="h">
+										<tr>
+											<td>
+												<h:outputText value="#{h.nomePessoa} ( #{h.nomeFuncao} )"/>
+											</td>
+											<td>
+												<h:outputText value="#{h.dataCadastro}">
+													<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>  
+												</h:outputText>
+											</td>
+											<td>
+												<h:outputText value="#{h.descricaoStatus}"/>
+											</td>
+										</tr>
+										<tr>
+											<td colspan="3">
+												<b><h:outputText value="Justificativa/Parecer:"/> </b>
+												<h:outputText value="#{h.observacao}"/>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</div>
+						</div>
+						
+						<br/>		            
+				       	</rich:collapsiblePanel>
+				       	<br/>
+						
+						<c:if test="#{!homologarProgFomentoExternoMBean.apenasVisualizar}">
+							<div class="titulo">
+								Parecer
+							</div>
+							
+							<div class="form-container">
+								<div class="form-container">
+									<div class="${homologarProgFomentoExternoMBean.moduloGestaoPPG ? 'form-grid-4' : 'form-grid-4 obrigatorio'}">
+										<h:outputLabel for="parecer" value="Descrição"/>
+										<h:inputTextarea id="parecer" rows="5" maxlength="4000"  
+											value="#{homologarProgFomentoExternoMBean.obj.solicitacao.observacao}"
+											onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdObservacao');" 
+											onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdObservacao');"
+											onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdObservacao');"/>
+										Quantidade de caracteres digitados:
+											<span id="qtdObservacao">${empty homologarProgFomentoExternoMBean.obj.solicitacao.observacao.length() ? '0' : homologarProgFomentoExternoMBean.obj.solicitacao.observacao.length()}</span>/4000
+									</div>
+								</div>
+							</div>
+							
+							<sucupira:confirmacaoCPFSenha/>
+						</c:if>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<c:if test="#{!homologarProgFomentoExternoMBean.apenasVisualizar}">
+									<h:commandButton styleClass="btn" id="homologar" style="width: 15%;"
+										value="Homologar" action="#{homologarProgFomentoExternoMBean.homologar}">
+										<f:param name="operacao" value="#{homologarProgFomentoExternoMBean.operacaoHomologar}"/>
+									</h:commandButton>
+									
+									<h:commandButton styleClass="btn" id="retornar" style="width: 15%;"
+										value="Retornar" action="#{homologarProgFomentoExternoMBean.retornar}">
+										<f:param name="operacao" value="#{homologarProgFomentoExternoMBean.operacaoRetornar}"/>
+									</h:commandButton>
+										
+									<h:commandButton styleClass="btn" id="recusar" style="width: 15%;"
+										value="Recusar" action="#{homologarProgFomentoExternoMBean.recusar}">
+										<f:param name="operacao" value="#{homologarProgFomentoExternoMBean.operacaoRecusar}"/>
+									</h:commandButton>
+								</c:if>
+								
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+									rendered="#{!homologarProgFomentoExternoMBean.apenasVisualizar}"
+									action="#{homologarProgFomentoExternoMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							
+								<c:if test="#{homologarProgFomentoExternoMBean.apenasVisualizar}">
+									<input type="button" class="btn" value="Voltar" onclick="javascript:history.go(-1)" style="width: 15%;"/>	
+								</c:if>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+			<script type="text/javascript">
+
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:parecer")), function(i, val) {
+						 contarCaracteres(val, 'qtdObservacao');
+					 });
+				});
+		</script>
+		</ui:define>
+	</ui:composition>
+
+</html>

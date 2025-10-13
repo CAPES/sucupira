@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:ui="http://java.sun.com/jsf/facelets"
+			xmlns:h="http://java.sun.com/jsf/html"
+			xmlns:f="http://java.sun.com/jsf/core">
+
+<ui:composition template="/layout/base_view.xhtml">
+	<ui:define name="conteudo_relatorio">
+		<div class="conteudo-painel">
+			<div id="secaoPosDoc" class="titulo">Pós-Doc</div>
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>Programa:</b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{visualizacaoPosDocMBean.objView.programa.nome}" />
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>Tipo de Documento:</b>
+				</div>
+				<div class="form-grid-1">
+					<h:outputText value="#{visualizacaoPosDocMBean.objView.pessoa.CPFouPassaporte.tipoIdentificadorRegistrado.dsTipoIdentificador}" />
+				</div>
+				<div class="form-grid-1">
+					<b>Número do Documento:</b>
+				</div>
+				<div class="form-grid-1">
+					<h:outputText value="#{visualizacaoPosDocMBean.objView.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}" />
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>Nome:</b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{visualizacaoPosDocMBean.objView.pessoa.nmPessoa}" />
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>Data de Nascimento:</b>
+				</div>
+				<div class="form-grid-1">
+					<h:outputText value="#{visualizacaoPosDocMBean.objView.pessoa.dtNascimento}">
+						<f:convertDateTime pattern="dd/MM/yyyy"/>
+					</h:outputText>
+				</div>
+				<div class="form-grid-1">
+					<b>Sexo:</b>
+				</div>
+				<div class="form-grid-1">
+					<h:outputText value="#{visualizacaoPosDocMBean.objView.pessoaFisica.descricaoTpGenero}" />
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>Nacionalidade:</b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{visualizacaoPosDocMBean.objView.pessoa.pais.nmNacionalidade}" />
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>ORCid:</b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{visualizacaoPosDocMBean.orcid.numeroIdentificadorRegistrado}" rendered="#{not empty visualizacaoPosDocMBean.orcid}">
+						<f:converter converterId="orcidConverter"/>
+					</h:outputText>
+					<h:outputText value="-" rendered="#{empty visualizacaoPosDocMBean.orcid}"/>
+					<img src="#{request.contextPath}/images/orcid-logo.png" alt="ORCid" title="ORCid" style="height: 20px; margin-left: 10px; margin-top: -6px;"/>
+				</div>
+			</div>
+			<!--<div class="form-container">-->
+				<!--<div class="form-grid-1">-->
+					<!--<b>Bolsa:</b>-->
+				<!--</div>-->
+				<!--<div class="form-grid-1">-->
+
+				<!--</div>-->
+				<!--<div class="form-grid-1">-->
+					<!--<b>Período:</b>-->
+				<!--</div>-->
+				<!--<div class="form-grid-1">-->
+
+				<!--</div>-->
+			<!--</div>-->
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>Abreviaturas:</b>
+				</div>
+				<div class="form-grid-3">
+					<h:dataTable value="#{visualizacaoPosDocMBean.objView.pessoaFisica.nomesAbreviados}" var="abreviatura">
+						<h:column>
+							<h:outputText value="#{abreviatura.nmAbreviadoAbnt}" />
+						</h:column>
+						<h:column>
+							&nbsp;
+						</h:column>
+						<h:column>
+							<h:outputText value="(Principal)" rendered="#{abreviatura.nomeAbntPrincipal}" />
+						</h:column>
+					</h:dataTable>
+				</div>
+			</div>
+
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>E-mail:</b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{visualizacaoPosDocMBean.objView.pessoa.correioEletronico.dsCorreioEletronico}" />
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b>Instituição de Origem:</b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{visualizacaoPosDocMBean.objView.instituicaoEnsinoOrigem.nomeSigla}" rendered="#{not empty visualizacaoPosDocMBean.objView.instituicaoEnsinoOrigem}" />
+					<h:outputText value="-" rendered="#{empty visualizacaoPosDocMBean.objView.instituicaoEnsinoOrigem}" />
+				</div>
+			</div>
+
+			<br/>
+			<div class="titulo">Participação no Programa</div>
+			<div class="form-container">
+				<table class="listagem">
+					<thead>
+						<tr>
+							<th>Tipo de Participação</th>
+							<th>Período</th>
+						</tr>
+					</thead>
+					<tbody>
+						<ui:repeat var="vinculo" value="#{visualizacaoPosDocMBean.objView.vinculos}">
+							<tr>
+								<td>Pós-Doc</td>
+								<td>
+									<h:outputText value="#{vinculo.dataInicio}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+									<h:panelGroup rendered="#{not empty vinculo.dataFim}">
+										<h:outputText value=" a " />
+										<h:outputText value="#{vinculo.dataFim}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</h:panelGroup>
+								</td>
+							</tr>
+						</ui:repeat>
+						<h:panelGroup rendered="#{not empty visualizacaoPosDocMBean.objView.mapaDiscentePeriodos}">
+							<ui:repeat var="grau" value="#{visualizacaoPosDocMBean.objView.mapaDiscentePeriodos.keySet().toArray()}">
+							
+								<tr>
+									<td>
+										<h:outputText value="#{grau}"/>
+									</td>
+									<td>
+										<h:outputText value="#{visualizacaoPosDocMBean.objView.mapaDiscentePeriodos.get(grau)}"/>
+									</td>
+								</tr>
+							</ui:repeat>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{not empty visualizacaoPosDocMBean.objView.getParticipacoesPessoaPrograma().docente}">
+							<ui:repeat var="categoriaDocente" value="#{visualizacaoPosDocMBean.objView.getParticipacoesPessoaPrograma().docente.categorias}">
+								<tr>
+									<td>Docente <h:outputText value="(#{categoriaDocente.categoriaDocente.denominacao})" 
+										rendered="#{not empty categoriaDocente.categoriaDocente.denominacao}"/>
+									</td>
+									<td>
+										<h:outputText value="#{categoriaDocente.dtInicio}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+										<h:outputText value=" a " />
+										<h:outputText value="#{categoriaDocente.dtFim}" rendered="#{not empty categoriaDocente.dtFim}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</td>
+								</tr>
+							</ui:repeat>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{not empty visualizacaoPosDocMBean.objView.getParticipacoesPessoaPrograma().partExterno}">
+							<ui:repeat var="tipoParticipacao" value="#{visualizacaoPosDocMBean.objView.getParticipacoesPessoaPrograma().partExterno.tiposParticipacao}">
+								<tr>
+									<td>Participante Externo (#{tipoParticipacao.tipoParticipacao.nome})</td>
+									<td>
+										<h:outputText value="#{tipoParticipacao.dataInicio}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+										<h:outputText value=" a " />
+										<h:outputText value="#{tipoParticipacao.dataFim}" rendered="#{not empty tipoParticipacao.dataInicio}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</td>
+								</tr>
+							</ui:repeat>
+						</h:panelGroup>
+					</tbody>
+				</table>
+			</div>
+
+			<h:panelGroup rendered="#{not empty visualizacaoPosDocMBean.objView.pessoaFisica.tituloPessoaFisica}">
+				<br/>
+				<div class="titulo">Titulação</div>
+				<div class="form-container">
+					<div class="form-grid-1">
+						<b>Nível:</b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{visualizacaoPosDocMBean.objView.pessoaFisica.tituloPessoaFisica.grauAcademico.denominacao}" />
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1">
+						<b>Ano da Titulação:</b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{visualizacaoPosDocMBean.objView.pessoaFisica.tituloPessoaFisica.dataFimTitulo}">
+							<f:convertDateTime pattern="yyyy"/>
+						</h:outputText>
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1">
+						<b>Área de Conhecimento:</b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{visualizacaoPosDocMBean.objView.pessoaFisica.tituloPessoaFisica.areaConhecimento.nome}" />
+					</div>
+					<div class="form-grid-1">
+						<b>País da Instituição da Titulação:</b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{visualizacaoPosDocMBean.objView.pessoaFisica.tituloPessoaFisica.instituicaoEnsino.pais.nmPais}" />
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1">
+						<b>Instituição da Titulação:</b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{visualizacaoPosDocMBean.objView.pessoaFisica.tituloPessoaFisica.instituicaoEnsino.nomeSigla}" />
+					</div>
+				</div>
+			</h:panelGroup>
+
+			<h:panelGroup rendered="true">
+				<br/>
+				<div class="titulo">Quantidade de Orientações</div>
+				<div class="form-container">
+					<table class="listagem">
+						<tbody>
+							<tr>
+								<td style="text-align:center;"><b>Ano</b></td>
+								<td style="text-align:right;"><b>Mestrado Acadêmico</b></td>
+								<td style="text-align:right;"><b>Mestrado Profissional</b></td>
+								<td style="text-align:right;"><b>Doutorado Acadêmico</b></td>
+								<td style="text-align:right;"><b>Doutorado Profissional</b></td>
+							</tr>
+							<tr>
+								<td style="text-align:center;">
+									<h:outputText value="#{visualizacaoPosDocMBean.anoVisualizacao}" />
+								</td>
+								<td style="text-align:right;">
+									<h:outputText value="#{visualizacaoPosDocMBean.qtdOrientacoesMestradoAcademico}" />
+								</td>
+								<td style="text-align:right;">
+									<h:outputText value="#{visualizacaoPosDocMBean.qtdOrientacoesMestradoProfissional}" />
+								</td>
+								<td style="text-align:right;">
+									<h:outputText value="#{visualizacaoPosDocMBean.qtdOrientacoesDoutoradoAcademico}" />
+								</td>
+								<td style="text-align:right;">
+									<h:outputText value="#{visualizacaoPosDocMBean.qtdOrientacoesDoutoradoProfissional}" />
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</h:panelGroup>
+
+			<br/>
+			<div class="titulo">
+				<h:outputText value="Participação em Turmas" />
+				<h:outputText value=" (Ano: #{visualizacaoPosDocMBean.anoVisualizacao})" rendered="#{visualizacaoPosDocMBean.anoVisualizacao > 0}"/>
+			</div>
+			<h:panelGroup rendered="#{empty visualizacaoPosDocMBean.objView.docentesTurma}">
+				<div class="form-container">
+					<i><h:outputLabel value="Não existem turmas associadas ao Pós-Doc." /></i>
+				</div>
+			</h:panelGroup>
+			<h:panelGroup layout="block" rendered="#{not empty visualizacaoPosDocMBean.objView.docentesTurma}">
+				<table class="listagem">
+					<thead>
+						<tr>
+							<th width="10%;"><h:outputText value="Responsável"/></th>
+							<th><h:outputText value="Período/Ano"/></th>
+							<th><h:outputText value="Nome"/></th>
+							<th><h:outputText value="Disciplina"/></th>
+							<th><h:outputText value="Projeto de Cooperação entre Instituições"/></th>
+						</tr>
+					</thead>
+					<tbody>
+						<ui:repeat value="#{visualizacaoPosDocMBean.objView.docentesTurma}" var="dt">
+							<tr>
+								<td>
+									<h:outputText value="Sim" rendered="#{dt.inResponsavel}"/>
+									<h:outputText value="Não" rendered="#{!dt.inResponsavel}"/>
+								</td>
+								<td>
+									<h:outputText value="#{dt.turma.periodoAno}"/>
+								</td>
+								<td>
+									<h:outputText value="#{dt.turma.nome}"/>
+								</td>
+								<td>
+									<h:outputText value="#{dt.turma.disciplina.nome}"/>
+								</td>
+								<td>
+									<h:outputText value="-" rendered="#{dt.turma.minterDinter.id == 0}"/>
+									<h:outputText value="#{dt.turma.minterDinter.descricao}" rendered="#{dt.turma.minterDinter.id > 0}"/>
+								</td>
+							</tr>
+						</ui:repeat>
+					</tbody>
+				</table>
+			</h:panelGroup>
+			
+
+			<br/>
+			<div class="titulo">
+				<h:outputText value="Participação em Projetos de Pesquisa" />
+				<h:outputText value=" (Ano: #{visualizacaoPosDocMBean.anoVisualizacao})" rendered="#{visualizacaoPosDocMBean.anoVisualizacao > 0}"/>
+			</div>
+			<h:panelGroup rendered="#{empty visualizacaoPosDocMBean.objView.projetos}">
+				<div class="form-container">
+					<i><h:outputLabel value="Não existem projetos de pesquisa associados ao Pós-Doc." /></i>
+				</div>
+			</h:panelGroup>
+			<h:panelGroup layout="block" rendered="#{not empty visualizacaoPosDocMBean.objView.projetos}">
+				<table class="listagem">
+					<thead>
+						<tr>
+							<th>Projeto de Pesquisa</th>
+							<th>Linha de Pesquisa</th>
+							<th>Área de Concentração</th>
+							<th>Natureza do Projeto</th>
+							<th>Situação</th>
+						</tr>
+					</thead>
+					<tbody>
+						<ui:repeat var="projetoPesquisa" value="#{visualizacaoPosDocMBean.objView.projetos}">
+							<tr>
+								<td><h:outputText value="#{projetoPesquisa.nome}"/></td>
+								<td><h:outputText value="#{projetoPesquisa.linhaPesquisa.nome}"/></td>
+								<td><h:outputText value="#{projetoPesquisa.linhaPesquisa.areaConcentracaoPrograma.nome}"/></td>
+								<td><h:outputText value="#{projetoPesquisa.natureza.nome}"/></td>
+								<td><h:outputText value="#{projetoPesquisa.situacao.nome}"/></td>
+							</tr>
+						</ui:repeat>
+					</tbody>
+				</table>
+			</h:panelGroup>
+
+			<br/>
+			<div class="titulo">
+				<h:outputText value="Participação em Produções Intelectuais" />
+				<h:outputText value=" (Ano: #{visualizacaoPosDocMBean.anoVisualizacao})" rendered="#{visualizacaoPosDocMBean.anoVisualizacao > 0}"/>
+			</div>
+			<h:panelGroup rendered="#{empty visualizacaoPosDocMBean.objView.producoes}">
+				<div class="form-container">
+					<i><h:outputLabel value="Não existem produções intelectuais associadas ao Pós-Doc." /></i>
+				</div>
+			</h:panelGroup>
+			<h:panelGroup rendered="#{not empty visualizacaoPosDocMBean.objView.producoes}">
+				<table class="listagem">
+					<thead>
+						<tr>
+							<th>Título</th>
+							<th>Tipo da Produção</th>
+							<th>Subtipo da Produção</th>
+							<th>Ano da Produção</th>
+						</tr>
+					</thead>
+					<tbody>
+						<ui:repeat var="producao" value="#{visualizacaoPosDocMBean.objView.producoes}">
+							<tr>
+								<td><h:outputText value="#{producao.nome}"/></td>
+								<td><h:outputText value="#{producao.tipo.nome}"/></td>
+								<td><h:outputText value="#{producao.subtipo.nome}"/></td>
+								<td>
+									<h:outputText value="#{producao.dataProducao}">
+										<f:convertDateTime pattern="yyyy"/>
+									</h:outputText>
+								</td>
+							</tr>
+						</ui:repeat>
+					</tbody>
+				</table>
+			</h:panelGroup>
+
+			<br/>
+			<div class="titulo">
+				<h:outputText value="Participação em Bancas de Trabalho de Conclusão" />
+				<h:outputText value=" (Ano: #{visualizacaoPosDocMBean.anoVisualizacao})" rendered="#{visualizacaoPosDocMBean.anoVisualizacao > 0}"/>
+			</div>
+			<h:panelGroup rendered="#{empty visualizacaoPosDocMBean.objView.trabalhosConclusao}">
+				<div class="form-container">
+					<i><h:outputLabel value="Não existem participações em banca de trabalho de conclusão associadas ao Pós-Doc." /></i>
+				</div>
+			</h:panelGroup>
+			<h:panelGroup rendered="#{not empty visualizacaoPosDocMBean.objView.trabalhosConclusao}">
+				<table class="listagem">
+					<thead>
+						<tr>
+							<th>Título</th>
+							<th>Autor</th>
+							<th>Tipo de Trabalho</th>
+							<th>Data da Defesa</th>
+						</tr>
+					</thead>
+					<tbody>
+						<ui:repeat var="trabalhoConclusao" value="#{visualizacaoPosDocMBean.objView.trabalhosConclusao}">
+							<tr>
+								<td><h:outputText value="#{trabalhoConclusao.producao.nome}"/></td>
+								<td><h:outputText value="#{trabalhoConclusao.autorSelecionado.relacionamento.subPapel.pessoa.nmPessoa}"/></td>
+								<td><h:outputText value="#{trabalhoConclusao.producao.subtipo.nome}"/></td>
+								<td>
+									<h:outputText value="#{trabalhoConclusao.producao.dataProducao}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+								</td>
+							</tr>
+						</ui:repeat>
+					</tbody>
+				</table>
+			</h:panelGroup>
+
+		</div>
+	</ui:define>
+</ui:composition>
+</html>

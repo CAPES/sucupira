@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>#{acessoPropostasMinterDinterCoordAreaMBean.descricao}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<sucupira:filtrosConsultasMinterDinter renderedd="#{!acessoPropostasMinterDinterCoordAreaMBean.moduloGestaoPPG}"
+					consultar="#{acessoPropostasMinterDinterCoordAreaMBean.consultarPropostas}" 
+					restringirAreas="#{not empty acessoPropostasMinterDinterCoordAreaMBean.areas}"/>
+				
+				<sucupira:filtrosConsultasMinterDinter renderedd="#{acessoPropostasMinterDinterCoordAreaMBean.moduloGestaoPPG}" 
+					consultar="#{acessoPropostasMinterDinterCoordAreaMBean.consultarPropostas}"
+					renderedCancelar="{!acessoPropostasMinterDinterCoordAreaMBean.coordenadorArea}"/>
+				
+				<h:panelGroup class="block" id="listaProposta">
+					<h:panelGroup layout="block" rendered="#{not empty consultadorPropostaMinterDinterMBean.mapaPropostas}">
+						<div class="grid_16 painel azul">
+				        	<div class="conteudo-painel">
+				        		<div class="area-legendas">
+				        			<span>
+		        						<h:outputText value="Legenda:"/>
+		        					</span>
+									<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</span>
+									<c:if test="#{acessoPropostasCoordAreaMBean.coordenadorArea or acessoPropostasCoordAreaMBean.consultorArea}">
+										<span>
+											<h:graphicImage value="/images/relatorio.png"/>: Relatório do Projeto
+										</span>
+									</c:if>
+								</div>
+								
+								<div class="form-container">
+									<table class="listagem tablesorter">
+										<caption>Projetos</caption>
+									</table>
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<b><h:outputText value="Total de projetos: #{consultadorPropostaMinterDinterMBean.qteTotalPropostas}"/></b>
+										</div>
+									</div>
+									<table class="listagem tablesorter">
+										
+										<thead>
+											<tr>
+												<c:if test="#{!acessoPropostasMinterDinterCoordAreaMBean.coordenadorArea and !acessoPropostasMinterDinterCoordAreaMBean.consultorArea}">
+													<th class="noSorter">
+														<h:selectBooleanCheckbox value="#{acessoPropostasMinterDinterCoordAreaMBean.marcarTodas}" 
+															checked="#{acessoPropostasMinterDinterCoordAreaMBean.marcarTodas}" valueChangeListener="#{acessoPropostasMinterDinterCoordAreaMBean.marcarPropostas}">
+															<f:ajax event="change" execute="@this" render="listaProposta"/>
+														</h:selectBooleanCheckbox>
+													</th>
+												</c:if>
+												<th class="noSorter">Número/Ano</th>
+												<th>Programa</th>
+												<th>IES</th>
+												<th>Coordenador</th>
+												<th>Área de Avaliação</th>
+												<th>Tipo Projeto</th>
+												<c:if test="#{consultadorPropostaMinterDinterMBean.exibirHistorico()}">
+													<th>Situação</th>
+												</c:if>
+												<th class="noSorter"></th>
+												<c:if test="#{acessoPropostasMinterDinterCoordAreaMBean.coordenadorArea or acessoPropostasMinterDinterCoordAreaMBean.consultorArea}">
+													<th class="noSorter"></th>
+												</c:if>
+											</tr>
+										</thead>
+										
+										<c:forEach items="#{consultadorPropostaMinterDinterMBean.mapaPropostas}" var="mapa">
+											<c:set var="ies" value="#{mapa.key}"/>
+															
+											<c:forEach items="#{mapa.value}" var="p">
+												<tr>
+													<c:if test="#{!acessoPropostasMinterDinterCoordAreaMBean.coordenadorArea and !acessoPropostasMinterDinterCoordAreaMBean.consultorArea}">
+														<td>
+															<h:selectBooleanCheckbox value="#{acessoPropostasMinterDinterCoordAreaMBean.checkedPropostas[p]}"/>
+														</td>
+													</c:if>
+													<td>
+														<h:outputText value="#{p.numeroAno}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.descricaoPrograma}"/>
+													</td>
+													<td>
+														<h:outputText value="#{ies.sgInstituicaoEnsino}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.coordenadorPromotora.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.areaAvaliacao.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.tipo.denominacao}"/>
+													</td>
+													<c:if test="#{consultadorPropostaMinterDinterMBean.exibirHistorico()}">
+														<td>
+															<h:outputText value="#{p.situacao.tipo.nome}"/>
+														</td>
+													</c:if>
+													<td class="noSorter">
+														<h:commandLink action="#{consultadorPropostaMinterDinterMBean.visualizar(p)}">
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:commandLink>
+													</td>
+													<c:if test="#{acessoPropostasMinterDinterCoordAreaMBean.coordenadorArea or acessoPropostasMinterDinterCoordAreaMBean.consultorArea}">
+														<td class="noSorter">
+															<h:commandLink action="#{consultadorPropostaMinterDinterMBean.gerarRelatorio(p,false)}" target="_blank" rendered="#{!p.projetoAntigo}">
+																<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório" />
+																<f:param name="RenderOutputType" value="html"/>
+															</h:commandLink>
+															<h:graphicImage value="/images/relatorio_off.png" alt="Gerar Relatório" title="Gerar Relatório" rendered="#{p.projetoAntigo}"/>
+														</td>
+													</c:if>
+												</tr>
+											</c:forEach>
+										</c:forEach>
+									</table>
+						        </div>
+					        </div>
+						</div>
+						
+						<h:panelGroup layout="form-container" rendered="#{!acessoPropostasMinterDinterCoordAreaMBean.coordenadorArea and !acessoPropostasMinterDinterCoordAreaMBean.consultorArea}">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnVoltar" style="width: 15%;" value="&lt;&lt; Voltar" 
+									action="#{acessoPropostasMinterDinterCoordAreaMBean.consultarAreas}"/>
+								
+								<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar"
+									action="#{acessoPropostasMinterDinterCoordAreaMBean.consultarAreas}" onclick="if(!cancelarOperacao()) return false"/>
+								
+								<h:commandButton styleClass="btn" id="cadastrarCoordArea" style="width: 15%;" value="Avançar >>"
+									 action="#{acessoPropostasMinterDinterCoordAreaMBean.preCadastrar}" rendered="#{acessoPropostasMinterDinterCoordAreaMBean.acessoCoordenadorArea}"/>
+									 
+								<h:commandButton styleClass="btn" id="cadastrarComissao" style="width: 15%;" value="Avançar >>"
+									 action="#{acessoPropostasMinterDinterCoordAreaMBean.consultarEventosSAE}" rendered="#{!acessoPropostasMinterDinterCoordAreaMBean.acessoCoordenadorArea}"/>
+
+							</div>
+						</h:panelGroup>			
+					</h:panelGroup>
+				</h:panelGroup>
+			</h:form>
+			
+					
+		</ui:define>
+	</ui:composition>
+
+</html>

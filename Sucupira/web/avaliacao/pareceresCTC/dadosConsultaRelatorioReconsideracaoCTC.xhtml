@@ -1,0 +1,219 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:composite="http://java.sun.com/jsf/composite"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Relatório de Pareceres do CTC - Reconsideração</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">Dados para Consulta</div>
+					<div class="form-container">
+
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes"
+									value="#{relatorioPareceresCTCMBean.checkIes}" />
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Instituição de Ensino Superior:"
+									onclick="check('form:checkIes')" />
+								<sucupira:autocomplete id="ies"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									value="#{relatorioPareceresCTCMBean.instituicaoEnsino.nmPessoa}"
+									valueId="#{relatorioPareceresCTCMBean.instituicaoEnsino.id}"
+									onclick="check('form:checkIes')" />
+							</div>
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma"
+									value="#{relatorioPareceresCTCMBean.checkPrograma}" />
+							</div>
+							<div class="form-grid-3" onclick="check('form:checkPrograma')">
+								<h:outputLabel value="Programa:" />
+								<sucupira:autocomplete id="programa"
+									value="#{relatorioPareceresCTCMBean.programa.nome}"
+									valueId="#{relatorioPareceresCTCMBean.programa.id}"
+									completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}" />
+							</div>
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkModalidade"
+									value="#{relatorioPareceresCTCMBean.checkModalidade}" />
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Modalidade:"
+									onclick="check('form:checkModalidade')" />
+								<h:selectOneMenu id="modalidade"
+									onclick="check('form:checkModalidade')"
+									value="#{relatorioPareceresCTCMBean.modalidade.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+
+						<h:panelGroup id="areaAvaliacao">
+							<h:messages for="addAreaAvaliacao" errorClass="mensagem erro" />
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br />
+									<h:selectBooleanCheckbox id="checkArea"
+										value="#{relatorioPareceresCTCMBean.checkArea}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Área de Avaliação:"
+										onclick="check('form:checkArea')" />
+									<h:selectOneMenu id="area" onclick="check('form:checkArea')"
+										value="#{relatorioPareceresCTCMBean.areaAvaliacao.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+										<f:selectItems value="#{areaAvaliacaoMBean.areasAvaliacao}" />
+									</h:selectOneMenu>
+								</div>
+								<div class="form-grid-1"
+									style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+									<br />
+									<a4j:commandLink id="addAreaAvaliacao" style="width: 1%;"
+										actionListener="#{relatorioPareceresCTCMBean.addAreaAvaliacao}"
+										render="areaAvaliacao" onclick="check('form:checkArea')">
+										<h:graphicImage url="/images/adicionar.png"
+											alt="Adicionar Área de Avaliação"
+											title="Adicionar Área de Avaliação" />
+									</a4j:commandLink>
+								</div>
+							</div>
+							<h:panelGroup
+								rendered="#{not empty relatorioPareceresCTCMBean.listaAreas}">
+								<div class="form-container">
+									<h:messages for="removeAreaAvaliacao"
+										errorClass="mensagem erro" />
+									<div class="form-grid-1" style="width: 3%;">
+										<br />
+									</div>
+									<div class="form-grid-2">
+										<table class="listagem">
+											<thead>
+												<tr>
+													<td colspan="2"><b><h:outputText
+																value="Área(s) de Avaliação Adicionada(s)" /></b></td>
+												</tr>
+											</thead>
+											<ui:repeat var="area"
+												value="#{relatorioPareceresCTCMBean.listaAreas}">
+												<tr>
+													<td><h:outputText value="#{area.nome}" /></td>
+													<td style="width: 1%;"><a4j:commandLink
+															id="removeAreaAvaliacao"
+															actionListener="#{relatorioPareceresCTCMBean.removeAreaAvaliacao}"
+															render="areaAvaliacao">
+															<a4j:param name="aAvaliacaoAdicionada" value="#{area.id}" />
+															<h:graphicImage value="/images/remover.png"
+																alt="Remover Área de Avaliação"
+																title="Remover Área de Avaliação" />
+														</a4j:commandLink></td>
+												</tr>
+											</ui:repeat>
+										</table>
+									</div>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkPeriodo"
+									value="#{relatorioPareceresCTCMBean.checkPeriodo}"
+									disabled="true" />
+							</div>
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Período da Avaliação:"
+									onclick="check('form:checkPeriodo')" />
+								<h:selectOneMenu id="periodoAvaliacao"
+									value="#{relatorioPareceresCTCMBean.periodo.id}"
+									onchange="check('form:checkPeriodo')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems
+										value="#{relatorioPareceresCTCMBean.periodosAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkEtapa"
+									value="#{relatorioPareceresCTCMBean.checkEtapa}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Etapa da Avaliação:"
+									onclick="check('form:checkEtapa')" />
+								<h:selectOneMenu id="etapaAvaliacao"
+									value="#{relatorioPareceresCTCMBean.etapa.id}"
+									onchange="check('form:checkEtapa')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems
+										value="#{relatorioPareceresCTCMBean.etapas}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkSituacaoFicha"
+									value="#{relatorioPareceresCTCMBean.checkSituacaoFicha}" />
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Situação da Ficha:"
+									onclick="check('form:checkSituacaoFicha')" />
+								<h:selectOneMenu id="situacaoFicha"
+									value="#{relatorioPareceresCTCMBean.situacaoFicha.id}"
+									onchange="check('form:checkSituacaoFicha')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems
+										value="#{relatorioPareceresCTCMBean.situacoesFichas}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="gerarXls"
+									value="Gerar XLS"
+									action="#{relatorioPareceresCTCMBean.gerarXls(true)}"
+									style="width: 15%;">
+								</h:commandButton>
+								<h:commandButton id="cancelar" styleClass="btn"
+									style="width: 15%;" value="Cancelar"
+									action="#{relatorioPareceresCTCMBean.cancelar}"
+									onclick="if(!cancelarOperacao()) return false" />
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

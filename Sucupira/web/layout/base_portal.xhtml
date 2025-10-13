@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:t="http://myfaces.apache.org/tomahawk"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+  <ui:composition template="/layout/base_interna.xhtml">
+    <ui:define name="cabecalho_rodape">
+	  <div class="migalha grid_16 fundo-cabecalho">
+	    <ul>
+		  <ui:insert name="caminhoPagina"/>
+		</ul>
+	  </div>
+	  <!--
+        <div class="visualizacoes grid_4">
+    	  <ul class="caixa-cinza-arredondada">
+		    <li class="label">Ver por: </li>
+  			<li><a href="#" class="ativo">Aplicativo</a></li>
+  			<li><a href="#" class="ativo">Portal</a></li>
+  		  </ul>
+    	</div>
+      -->
+    </ui:define>
+	<ui:define name="conteudo">
+	  <!-- ****** INICIO - estrutura do portal ****** -->
+      <!-- INICIO - menu -->
+      <div class="grid_16 painel">
+    	<div class="conteudo-painel area-menu">
+    	  <ui:insert name="menu_portal"/>
+  		</div>
+  	  </div>
+	  <!-- FIM - menu -->
+  	  <!-- INICIO - abas e conteudo -->
+      <div class="grid_12 painel sem-sombra" style="margin-top: 5px;">
+  	    <div style="margin-bottom: 10px;">
+  		  <ui:insert name="conteudo_portal_acima_aba"/>
+	    </div>
+	    <ui:insert name="conteudo_portal"/>
+      </div>
+      <!-- FIM - abas e conteudo -->
+      <!-- INICIO - dados do usuario -->
+      <div class="grid_4 painel azul">
+        <div class="conteudo-painel">
+	      <div class="titulo">
+		    Dados do usuário
+          </div>
+	      <div class="dados-usuario">
+            <h:graphicImage value="Sem Foto Definida" url="/images/default-avatar.png" rendered="#{empty infoUsuario.usuario.pessoaFisica.perfilPessoaFisica}"/>
+            <a4j:mediaOutput element="img" cacheable="false" session="true" id="img" createContent="#{arquivoMBean.recuperaFotoArquivo(infoUsuario.usuario.pessoaFisica.perfilPessoaFisica.idArquivo)}"
+	          mimeType="image/jpeg" alt="Foto do Usuário" style="height: 200px; width:200px;" rendered="#{not empty infoUsuario.usuario.pessoaFisica.perfilPessoaFisica}"/>
+            <p>
+	          <infos>
+                <ui:insert name="dados_usuario"/>
+                <!-- 
+                  <label><strong>Perfil:</strong> Gestor Avaliação</label>
+              	  <label><strong>Email:</strong>teste@ufrn.br</label>
+                  <label><strong>IES:</strong> Nome da categoria</label>
+                  <label><strong>Vínculo:</strong> Ativo</label>
+                  <label><strong>Lotação:</strong> Reitoria</label>
+                  <label><strong>Designações Ativas:</strong> Opção 1 (alguma coisa), Opção 2 (outra coisa)</label>
+                 -->
+              </infos>
+            </p>
+          </div>
+	    </div>
+      </div>
+      <!-- FIM - dados do usuario -->
+	  <!-- ****** FIM - estrutura do portal ********* -->
+	</ui:define>
+  </ui:composition>
+</html>

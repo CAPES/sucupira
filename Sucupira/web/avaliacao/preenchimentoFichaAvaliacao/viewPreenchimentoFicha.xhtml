@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:t="http://myfaces.apache.org/tomahawk">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li><h:outputText value="#{consultadorFichaAvaliacaoMBean.titulo}"/></li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.ficha.nome}"/>
+						</div>
+						
+						<ui:include src="/avaliacao/preenchimentoFichaAvaliacao/viewIdentificacaoFicha.xhtml"/>
+						
+						<br/>
+						
+						<ui:include src="/avaliacao/preenchimentoFichaAvaliacao/viewInfoFicha.xhtml"/>
+						
+						<ui:include src="/avaliacao/preenchimentoFichaAvaliacao/formAnaliseMeritoCTC.xhtml"/>
+					
+				
+						<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.chancelar}">
+							<sucupira:confirmacaoCPFSenha/>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton id="alterar" styleClass="btn" style="width: 15%;" value="Alterar" 
+										action="#{preenchimentoFichaAvaliacaoMBean.selecionar(consultadorFichaAvaliacaoMBean.obj)}"/>
+										
+									 <h:commandButton styleClass="btn" id="consultar" value="Homologar" 
+										action="#{chancelarPreenchimentoFichaMBean.chancelar}" style="width: 15%;"/>
+										
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{preenchimentoFichaAvaliacaoMBean.cancelar(consultadorFichaAvaliacaoMBean.obj)}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" rendered="#{consultadorFichaAvaliacaoMBean.estorno}">
+							<div class="form-container">
+								<div class="form-grid-4 obrigatorio">
+									<h:outputLabel for="justificativa2" value="Justificativa:"/>
+									<h:inputTextarea id="justificativa2" rows="15" maxlength="32000"  
+										value="#{estornoMBean.justificativa}"
+										onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+										onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+										onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty estornarMBean.justificativa.length() ? '0' : estornarMBean.justificativa.length()}</span>/32000
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton id="voltarEstorno" styleClass="btn" style="width: 15%;" value="Voltar" 
+										action="#{consultadorFichaAvaliacaoMBean.voltarListagem}"/>
+										
+									<h:commandButton id="cancelarEstorno" styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{estornoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+			
+									 <h:commandButton styleClass="btn" id="estornar" value="Estornar" 
+										action="#{estornoMBean.estornar}" style="width: 15%;"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" rendered="#{consultadorFichaAvaliacaoMBean.parecerAdicionalFicha}">
+							<div class="form-grid-4" align="center">
+								<h:commandButton id="voltarParecerAdicional" styleClass="btn" style="width: 15%;" value="Voltar" 
+									action="#{consultadorFichaAvaliacaoMBean.voltarListagem}"/>
+									
+								 <h:commandButton styleClass="btn" id="liberarParecerAdicional" value="Liberar Parecer" 
+									action="#{parecerAdicionalFichaMBean.liberarParecerAdicional}" style="width: 15%;"/>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" rendered="#{consultadorFichaAvaliacaoMBean.reconsideracao}">
+							<div class="form-container">
+								<div class="form-grid-4 obrigatorio">
+									<h:outputLabel for="justificativa3" value="Justificativa:"/>
+									<h:inputTextarea id="justificativa3" rows="15" maxlength="32000"  
+										value="#{reconsideracaoMBean.justificativa}"
+										onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+										onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+										onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty reconsideracaoMBean.justificativa.length() ? '0' : reconsideracaoMBean.justificativa.length()}</span>/32000
+								</div>
+							</div>
+							
+							<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.existeReconsideracao}">
+								<div class="form-container">
+									<div class="form-grid-4">
+										<h:outputLabel for="justificativa4" value="Justificativa do Pró-Reitor para o Retorno da Reconsideração:"/>
+										<h:inputTextarea id="justificativa4" rows="15" maxlength="32000"  
+											value="#{reconsideracaoMBean.justificativaProReitor}"
+											onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+											onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+											onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+											disabled="#{consultadorFichaAvaliacaoMBean.desabilitarJustificativa}"/>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-3" style="margin-right: 0px;">
+									<h:outputLabel value="Documentos:"/>
+									
+									<t:inputFileUpload styleClass="upload_file" value="#{reconsideracaoMBean.anexoDocumento}" />
+								</div>
+								
+								<div class="form-grid-1" style="margin-left: 0px; margin-bottom: 0px; margin-right: 0px; width: 15%;">
+									<br/>
+									<h:commandButton value="Anexar" action="#{reconsideracaoMBean.anexarDocumento}"/>
+								</div>
+							</div>
+							
+							<br />
+							
+							<h:panelGroup id="documentos">
+								<h:panelGroup rendered="#{reconsideracaoMBean.existemDocumentos}">
+								<center>
+									<div class="conteudo-painel" style="width: 97% ; text-align: center;" >
+										<div class="form-container">
+										
+										<div class="titulo">
+											Documentos Adicionados
+										</div>
+										
+										<div class="area-legendas" >
+											<span>
+												<h:graphicImage value="/images/remover.png" />: Remover Documento
+												<h:graphicImage value="/images/download.png" rendered="#{d.id > 0}" />: Download
+											</span>
+										</div>
+										
+										<table class="listagem publico">
+											<c:forEach var="d" items="#{reconsideracaoMBean.documentos}">
+												<tr>
+													<td>
+														<h:outputText value="#{d.nome}" escape="false"/>
+													</td>
+													
+													<td style="text-align: center; width: 1%;" >
+														<h:commandLink style="font-weight: bold;" title="Download" action="#{arquivoMBean.recuperaArquivo(d.id)}" rendered="#{d.id > 0}"  >
+															<h:graphicImage value="/images/download_16.png" />
+														</h:commandLink>
+													</td>
+													
+													<td style="text-align: center; width: 1%;">
+														<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+															<h:graphicImage value="/images/remover.png"/>
+															<f:ajax render="documentos" listener="#{reconsideracaoMBean.removerDocumento(d)}"/>
+														</h:commandLink>
+													</td>
+												</tr>
+											</c:forEach>
+										</table>
+										
+										</div>
+									</div>
+								</center>
+									
+								</h:panelGroup>
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton id="voltar3" styleClass="btn" style="width: 15%;" value="Voltar"
+													 rendered="#{consultadorFichaAvaliacaoMBean.avaliacaoPrograma}"
+										action="#{publicarResultadoMBean.listaResultadoAvaliacaoProgramaCoordenador}"/>
+									<h:commandButton id="voltarMD" styleClass="btn" style="width: 15%;" value="Voltar"
+													 rendered="#{!consultadorFichaAvaliacaoMBean.avaliacaoPrograma}"
+													 action="#{publicarResultadoMBean.preencherListaResultadoByMinterDinterCoordenador()}"/>
+										
+									<h:commandButton id="cancelarReconsideracao" styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{reconsideracaoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+									
+									 <h:panelGroup rendered="#{!consultadorFichaAvaliacaoMBean.existeReconsideracao}">
+										 <h:commandButton styleClass="btn" id="solicitarReconsideracao" value="Solicitar" 
+											action="#{reconsideracaoMBean.solicitarReconsideracao}" style="width: 15%;"/>
+									 </h:panelGroup>
+									 <h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.existeReconsideracao}">
+									 	<h:commandButton styleClass="btn" id="responderReconsideracao" value="Responder"
+									 		action="#{reconsideracaoMBean.responderReconsideracao}" style="width: 15%;"/>
+							 		 </h:panelGroup>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.exibirBtnVoltar and !consultadorFichaAvaliacaoMBean.reconsideracao and !consultadorFichaAvaliacaoMBean.parecerAdicionalFicha and !consultadorFichaAvaliacaoMBean.estorno and !consultadorFichaAvaliacaoMBean.chancelar and !consultadorFichaAvaliacaoMBean.homologarCtc and !consultadorCtcMBean.consultar}">
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton id="voltar" styleClass="btn" style="width: 15%;" value="Voltar" 
+										onclick="javascript:history.back(-1)" type="button" />
+								</div>
+							</div>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{consultadorCtcMBean.consultar}">
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton id="voltar121" styleClass="btn" style="width: 15%;" value="Voltar" action="#{consultadorCtcMBean.voltarListagem}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{!consultadorFichaAvaliacaoMBean.exibirBtnVoltar}">
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="fechar" value="Fechar" 
+										onclick="javascript:window.close()" style="width: 15%;"/>										
+								</div>
+							</div>
+						</h:panelGroup>	
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Clientela da Coleta de Dados</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.clientelaColetaDados.gerenciar')}">
+					<div class="grid_16 painel">
+						<div class="area-legendas destaque">
+							<h:commandLink id="btnCadastro" action="#{clientelaEnvioColetaMBean.preCadastrar}">
+								<h:graphicImage value="/images/adicionar.png"/>
+								Cadastrar Clientela  
+							</h:commandLink>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+							
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkInstituicaoEnsino" value="#{clientelaEnvioColetaMBean.executorListagem.checkInstituicaoEnsino}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel for="autocompleteIes" value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete id="autocompleteIes" onclick="check('checkInstituicaoEnsino')"
+							 		value="#{clientelaEnvioColetaMBean.executorListagem.instituicaoEnsino.nmPessoa}" 
+							 		valueId="#{clientelaEnvioColetaMBean.executorListagem.instituicaoEnsino.id}" 
+								 	completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"/>	
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{clientelaEnvioColetaMBean.executorListagem.checkPrograma}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Programa:" />
+								<h:inputText id="nomePrograma" value="#{clientelaEnvioColetaMBean.executorListagem.nomePrograma}" onclick="check('form:checkPrograma')" maxlength="255"/>	
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkDenominacao" value="#{clientelaEnvioColetaMBean.executorListagem.checkDenominacao}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Denominação:" />
+								<h:inputText id="denominacao" value="#{clientelaEnvioColetaMBean.executorListagem.denominacao}" onclick="check('form:checkDenominacao')" maxlength="255"/>	
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkCalendario" value="#{clientelaEnvioColetaMBean.executorListagem.checkCalendario}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Calendário:" />
+								<h:selectOneMenu id="calendario" value="#{clientelaEnvioColetaMBean.executorListagem.idCalendario}" onchange="check('form:checkCalendario')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{comboBoxMBean.calendariosColeta}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{clientelaEnvioColetaMBean.executorListagem.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputLabel value="Período:" />
+								<rich:calendar converter="dateConverter" id="dataInicio" datePattern="dd/MM/yyyy" inputStyle="width: 18%;"
+							        value="#{clientelaEnvioColetaMBean.executorListagem.dataInicio}" enableManualInput="true" title="Data Inicial"							        
+							        oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a 
+						        <rich:calendar converter="dateConverter" id="dataFim" datePattern="dd/MM/yyyy" inputStyle="width: 18%;"
+							        value="#{clientelaEnvioColetaMBean.executorListagem.dataFim}" enableManualInput="true" title="Data Final"							        
+							        oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkArea" value="#{clientelaEnvioColetaMBean.executorListagem.checkAreaAvaliacao}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Área de Avaliação:" />
+								<sucupira:autocomplete id="area" onclick="check('form:checkArea')"
+							 		value="#{clientelaEnvioColetaMBean.executorListagem.areaAvaliacao.nome}" 
+							 		valueId="#{clientelaEnvioColetaMBean.executorListagem.areaAvaliacao.id}" 
+								 	completionItemsMethod="#{areaAvaliacaoMBean.autocomplete}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									style="width: 15%;" action="#{clientelaEnvioColetaMBean.executorListagem.consultar}"/>
+								&nbsp;
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" 
+									style="width: 15%;" onclick="if(!cancelarOperacao()) return false"
+									action="#{clientelaEnvioColetaMBean.executorListagem.cancelar}"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" id="painel_listagem" styleClass="grid_16 painel azul" rendered="#{not empty clientelaEnvioColetaMBean.executorListagem.listaClientela}">
+					<div class="conteudo-painel">
+					
+						<div class="area-legendas redirectResult">
+							<span>
+		        				<h:outputText value="Legenda:"/>
+		        			</span>
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar
+							</span>
+							<span>
+								<h:graphicImage value="/images/alterar.png"/>: Alterar
+							</span>
+							<span>
+								<h:graphicImage value="/images/icones/gestao_mat_avaliacao2.png"/>: Copiar
+							</span>
+							<span>
+								<h:graphicImage value="/images/remover.png"/>: Remover
+							</span>
+						</div>
+						
+						<table class="listagem tablesorter">									
+							<caption>Clientelas</caption>		
+							<thead>													
+								<tr>											
+									<th>Denominação</th>
+									<th>Calendário</th>
+									<th class="noSorter">Período</th>											
+									<th>Quantidade de Programas</th>
+									<th width="1%" class="noSorter"/>
+									<th width="1%" class="noSorter"/>
+									<th width="1%" class="noSorter"/>
+									<th width="1%" class="noSorter"/>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat var="c" value="#{clientelaEnvioColetaMBean.executorListagem.listaClientela}">
+									<tr>
+										<td>
+											<h:outputText value="#{c.denominacao}"/>
+										</td>
+										<td>
+											<h:outputText value="#{c.calendario.denominacao}"/>
+										</td>
+										<td>
+											<h:outputText value="#{c.descricaoPeriodo}"/>
+										</td>
+										<td>
+											<h:outputText value="#{c.quantidadeProgramas}"/>
+										</td>
+										<td>
+											<h:link outcome="/gestaoppg/clientelaEnvioColeta/viewClientela?popup=true&amp;id_clientela=#{c.id}" rel="_blank" 
+												onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+											</h:link>			
+										</td>
+										<td>
+											<h:commandLink action="#{clientelaEnvioColetaMBean.preAlterar}" rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.clientelaColetaDados.gerenciar')}">
+												<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+												<f:param name="id_clientela" value="#{c.id}"/>
+											</h:commandLink>
+											<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar" rendered="#{!segurancaMBean.isAutorizado('gestaoPlanejamento.clientelaColetaDados.gerenciar')}"/>
+										</td>
+										<td>
+											<h:commandLink action="#{clientelaEnvioColetaMBean.preCopiar}" rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.clientelaColetaDados.gerenciar')}">
+												<h:graphicImage value="/images/icones/gestao_mat_avaliacao2.png" alt="Copiar" title="Copiar"/>
+												<f:param name="id_clientela" value="#{c.id}"/>
+											</h:commandLink>
+											<h:graphicImage value="/images/icones/gestao_mat_avaliacao2_off.png" alt="Copiar" title="Copiar" rendered="#{!segurancaMBean.isAutorizado('gestaoPlanejamento.clientelaColetaDados.gerenciar')}"/>
+										</td>
+										<td>
+											<h:commandLink action="#{clientelaEnvioColetaMBean.removerClientela}"
+												rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.clientelaColetaDados.gerenciar')}" 
+												onclick="if(!removerInformacao()) return false">
+												<f:param name="id_clientela" value="#{c.id}"/>
+												<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+											</h:commandLink>
+											<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover" rendered="#{!segurancaMBean.isAutorizado('gestaoPlanejamento.clientelaColetaDados.gerenciar')}"/>
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+						
+						<sucupira:paginacao  valueMBean="#{clientelaEnvioColetaMBean.executorListagem}" reRender="painel_listagem" />
+						
+			        </div>
+				</h:panelGroup>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

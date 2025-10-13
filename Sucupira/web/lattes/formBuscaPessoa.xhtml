@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:c="http://java.sun.com/jsp/jstl/core"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	
+	<ui:composition template="/layout/base_coleta.xhtml">	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+			<li>Importação de Currículo Lattes</li>
+			<li>Importação da Produção</li>
+			</sucupira:linkModulo>
+	</ui:define> 
+		
+		<ui:define name="conteudo_portal">
+			<style>
+				.linhaVermelha td{
+					background-color: #f0a9a3  ;
+				}
+			</style>
+			<h:form id="form" >					
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">	
+						<div class = "titulo">
+							Participações
+						</div>
+						
+						<h:panelGroup rendered="#{not empty importacaoLattesMBean.producoesAutorSelecionado}">
+							<table class="listagem" >
+								<thead>
+									<tr>
+										<th>Titulo da Produção</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat var="item" value="#{importacaoLattesMBean.producoesAutorSelecionado}">
+										<tr>
+											<td>
+												<h:outputText value="#{item.producao.nome}"/>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+							
+						<br/>									
+						<div class="titulo">
+							Pessoas Semelhantes no Programa - #{importacaoLattesMBean.autorProdLattes.nome}
+						</div>
+						
+						<h:panelGroup rendered="#{empty importacaoLattesMBean.pessoasSemelhanteAutorSelecionado}">
+							<i><h:outputText value="Nenhuma pessoa semelhante foi encontrada no programa." /></i>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{not empty importacaoLattesMBean.pessoasSemelhanteAutorSelecionado}">
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>Instituição de Ensino</th>
+										<th>Documento</th>
+										<th>Nome</th>
+										<th>Abreviatura</th>
+										<th>Categoria</th>
+										<th width="1%">Associar</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat var="item" value="#{importacaoLattesMBean.pessoasSemelhanteAutorSelecionado}">
+										<tr>
+											<td>
+												<h:outputText value="#{item.subPapel.pessoa.instituicaoEnsino.nmPessoa}"/>
+											</td>
+											<td>
+												<h:outputText value="#{importacaoLattesMBean.getDsTipoIdentificador(item.subPapel.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.id)}"/>
+												-
+												<h:outputText value="#{item.subPapel.pessoa.identificadorRegistrado.numeroIdentificadorRegistrado}"/>
+											</td>
+											<td>
+												<h:outputText value="#{item.subPapel.pessoa.nmPessoa}"/>
+											</td>
+											<td>
+												<h:outputText value="#{item.subPapel.pessoa.abreviatura.nmAbreviadoAbnt}"/>
+											</td>
+											<td>
+												<h:outputText value="#{item.categoria}"/>
+											</td>
+											<td>
+											<div align="center">
+												<h:commandLink title="Associar" action="#{importacaoLattesMBean.associarAutorPrograma(item)}">
+													<h:graphicImage value="/images/desassociado.png"/>
+												</h:commandLink>
+											</div>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<br/>
+							<div class="form-grid-2" style="width: 30%;">
+								<h:outputLabel value="Deseja buscar o autor em todos os programas? "/>								
+							</div>						
+							<div class="form-grid-1" style="width: 5%;">							
+								<h:selectBooleanCheckbox id="checkBuscarTodos" value="#{importacaoLattesMBean.buscaTodosProgramas}" >
+									<f:ajax event="change" render="painelBuscaTodosAutores" execute="@all" />
+								</h:selectBooleanCheckbox>													
+							</div>							
+						</div>
+						
+						<h:panelGroup id="painelBuscaTodosAutores">
+							<h:panelGroup  layout="block" rendered="#{importacaoLattesMBean.buscaTodosProgramas}">
+								<br/>
+								
+								<div class="titulo">
+									Busca de Pessoas em Todos os Programas
+								</div>
+								
+								<div class="mensagem aviso">	
+									<h:outputText escape="false" style="text-align: justify;" 
+										value="#{importacaoLattesMBean.textoExplicativoBuscaPessoasFora}"/>							
+								</div>
+								
+								<div class="form-container obrigatorio">
+									<div class="form-grid-1" style="width: 3%;">
+										<br/>
+									</div>
+									<div class="form-grid-1">
+										<h:outputLabel for="categoria" value="Categoria:"/>
+										<h:selectOneMenu id="categoria" value="#{importacaoLattesMBean.idCategoriaPessoa}" onchange="check('form:checkCategoria')">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>										
+											<f:selectItems value="#{comboBoxMBean.categoriasPessoa}"/>										
+										</h:selectOneMenu>
+									</div>
+								</div>
+								
+								<div class="form-container obrigatorio">
+									<div class="form-grid-1" style="width: 3%;">
+										<br/>
+									</div>
+									<div class="form-grid-3" style="width:90%;">									
+										<h:outputLabel value="Nome:"/>
+										<h:inputText id="nome_fora" value="#{importacaoLattesMBean.nomeCpfFora}" maxlength="255"/>
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br />
+										<h:selectBooleanCheckbox id="checkInstituicao" value="#{importacaoLattesMBean.checkInstituicao}"/>
+									</div>
+									<div class="form-grid-3" style="width: 88%;" onclick="check('form:checkInstituicao')">
+										<h:outputLabel value="Instituição de Ensino Superior:" />
+										<sucupira:autocomplete id="inst"
+											value="#{importacaoLattesMBean.instituicaoEnsino.nmPessoa}"
+											valueId="#{importacaoLattesMBean.instituicaoEnsino.id}"
+											completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}" />
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br />
+										<h:selectBooleanCheckbox id="checkPrograma" value="#{importacaoLattesMBean.checkPrograma}"/>
+									</div>
+									<div class="form-grid-3" style="width:90%;" onclick="check('form:checkPrograma')">									
+										<h:outputLabel value="Programa: "/>
+										<h:inputText id="nome_programa" value="#{importacaoLattesMBean.nomePrograma}" maxlength="255" />
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br/>
+										<h:selectBooleanCheckbox id="checkBuscaNomeExato" value="#{importacaoLattesMBean.buscarNomeExato}"/>
+									</div>
+									<div class="form-grid-3" style="width:90%">
+										<br/>
+										<h:outputText value="Apresentar os resultados que contenham os termos na ordem informada"/>
+									</div>
+								</div>
+									
+								<div class="form-container">
+									<div class="form-grid-4" align="center">
+										<h:commandButton class="btn" id="btnVoltarAutores" action="#{importacaoLattesMBean.voltarParaAutores}" value="&#60;&#60; Voltar" style="width:15%;"/>
+										<h:commandButton class="btn" id="btnConsultarPessoa" value="Consultar" action="#{importacaoLattesMBean.consultarPessoas}" style="width:15%;"/>
+									</div>
+								</div>		
+									
+								<h:panelGroup rendered="#{not empty importacaoLattesMBean.pessoasForaPrograma}">
+									<br/>
+									<table class="listagem">
+										<thead>
+											<tr>
+												<th>Instituição de Ensino</th>
+												<th>Programa</th>												
+												<th>Documento</th>
+												<th>Nome</th>
+												<th>Abreviatura</th>
+												<th>Categoria</th>
+												<th width="1%">Associar</th>
+												<h:panelGroup rendered="#{importacaoLattesMBean.existeParticipanteDesvinculado}">
+													<th width="1%">Vincular</th>
+												</h:panelGroup>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="pessoa" value="#{importacaoLattesMBean.pessoasForaPrograma}">
+												<tr>
+													<td>
+														<h:outputText value="#{pessoa.nomeIes}"/>
+													</td>
+													<td>
+														<h:outputText value="#{pessoa.nomePrograma}"/>
+													</td>
+													<td>
+														<h:outputText value="#{pessoa.documento}"/>
+													</td>
+													<td>
+														<h:outputText value="#{pessoa.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{pessoa.nomeAbreviatura}"/>
+													</td>
+													<td>
+														<h:outputText value="#{pessoa.categoria}"/>
+													</td>
+													<td>
+														<div align="center">
+															<h:commandLink title="Associar" action="#{importacaoLattesMBean.associarAutorForaPrograma(pessoa)}" >
+																<h:graphicImage value="/images/desassociado.png"/>
+															</h:commandLink>
+														</div>
+													</td>
+													<h:panelGroup rendered="#{pessoa.exibirBtnVinculo}">
+														<td>
+															<div align="center">
+																<h:commandLink onclick="return confirm('Gostaria de reativar o participante externo?');" 
+																				title="Refazer a vinculação do participante externo no programa" 
+																				action="#{importacaoLattesMBean.vincularParticipante(pessoa)}" >
+																	<h:graphicImage value="/images/vincular.png" />
+																</h:commandLink>
+															</div>
+														</td>
+													</h:panelGroup>
+													<h:panelGroup rendered="#{importacaoLattesMBean.existeParticipanteDesvinculado and !pessoa.exibirBtnVinculo}">
+														<td></td>
+													</h:panelGroup>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+								</h:panelGroup>
+								
+								<br/>
+								
+								<div class="titulo">
+									Outras opções para a associação de (co)autor não cadastrado na Plataforma Sucupira
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-4" align="center">
+										<h:commandLink id="btnAdiconar2" title="Adicionar" action="#{importacaoLattesMBean.preCadastrarAutor}" >
+											Clique aqui para adicionar uma pessoa ao programa como participante externo
+										</h:commandLink>
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<br/>								
+									
+									<div class="form-grid-1" style="width: 3%; margin-left: 20%;">							
+										<h:selectBooleanCheckbox id="checkSemAssociacao" value="#{importacaoLattesMBean.cadastroSemAssociacao}" >
+											<f:ajax event="change" render="painelCadastroSemAssociacao" execute="@all" />
+										</h:selectBooleanCheckbox>													
+									</div>
+									
+									<div class="form-grid-2" style="width: 55%;">									
+										<h:outputLabel value="Adicionar esse (co)autor como Sem Categoria"/>								
+									</div>						
+								</div>
+								<br/>
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" id="painelCadastroSemAssociacao">
+								<h:panelGroup layout="block" rendered="#{importacaoLattesMBean.cadastroSemAssociacao}" >
+									
+									<div class="form-container">
+										<div class="form-grid-2 obrigatorio">									
+											<h:outputLabel value="País da Instituição" />						
+											<h:selectOneMenu value="#{importacaoLattesMBean.autorProdLattes.autor.pais.id}">
+												<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>							
+												<f:selectItems value="#{paisMBean.allCombo}" />							
+											</h:selectOneMenu>
+										</div>
+										
+										<div class="form-grid-2" style="width: 8%;">
+											<br/>	
+											<span >
+												<h:graphicImage value="/images/ico-help.png" title="País da instituição na qual trabalha atualmente."/>
+											</span>
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-2 obrigatorio">									
+											<h:outputLabel value="Natureza da Atuação" />						
+											<h:selectOneMenu value="#{importacaoLattesMBean.autorProdLattes.autor.naturezaAtuacao.id}">
+												<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>							
+												<f:selectItems value="#{importacaoLattesMBean.allNaturezaAtuacao}"/>							
+											</h:selectOneMenu>
+										</div>
+									</div>
+									
+									<sucupira:treeAreaConhecimento id="arvore" label="Área de Atuação"/>
+									
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<h:commandButton class="btn" action="#{importacaoLattesMBean.voltarParaAutores}"  value="&#60;&#60; Voltar" style="width:15%;"/>
+											<h:commandButton class="btn" action="#{importacaoLattesMBean.preCadastrarAutorSemRelacionamento}" value="Associar"/>
+										</div>
+									</div>
+									
+									<br/>
+								</h:panelGroup>
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" rendered="#{not importacaoLattesMBean.buscaTodosProgramas}">
+								<div class="form-container">
+									<div class="form-grid-4" align="center">
+										<h:commandButton class="btn" action="#{importacaoLattesMBean.voltarParaAutores}" value="&#60;&#60; Voltar" style="width:15%;"/>
+									</div>
+								</div>
+								<br/>
+							</h:panelGroup>
+						</h:panelGroup>	
+					</div>
+					<script>
+						function mensagemOrientacao(){	
+							return confirm(	"A a\u00e7\u00e3o de n\u00e3o cadastrar o coautor como participante externo implica em n\u00e3o associar um registro " +
+									"de pessoa ao programa e, desta forma, n\u00e3o poder\u00e1 ser relacionado a nenhuma atividade do programa. " +
+									"Deseja continuar?");
+						}
+					</script>
+				</div>
+			</h:form>
+			<h:panelGroup layout="block" rendered="#{importacaoLattesMBean.verificaSelecionado()}"/>
+		</ui:define>
+	</ui:composition>
+</html>

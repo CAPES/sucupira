@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Indicar Coordenador de Área</li>
+				<li>Indicar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="mensagem aviso">	
+								<h:outputText value="#{indicarCoordenadorAreaMBean.textoExplicativoIndicacao}" style="text-align: justify;"/>							
+							</div>
+					</div>
+				</div>
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="form-container">
+							<div class="titulo">
+								Indicar Coordenador de Área
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 5%;">
+									<b><h:outputText value="Evento:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{indicarCoordenadorAreaMBean.eventoSelecionado.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 5%;">
+									<b><h:outputText value="Período:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{indicarCoordenadorAreaMBean.eventoSelecionado.periodo}"/>
+								</div>
+							</div>
+							
+							<h:panelGroup rendered="#{indicarCoordenadorAreaMBean.moduloCoordenadorPrograma}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 5%;">
+										<b><h:outputText value="Programa:"/></b>
+									</div>
+									<div class="form-grid-3">
+										<h:outputText value="#{indicarCoordenadorAreaMBean.programaSelecionado.descricao}"/> 
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 5%;">
+									<b><h:outputText value="Área de Avaliação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{indicarCoordenadorAreaMBean.areaSelecionada.nome}"/>
+								</div>
+							</div>
+							
+							<br/>
+							
+							<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+		        				<span>
+									<h:graphicImage value="/images/note_view.png"/>: Visualizar Lattes
+								</span>
+		        				<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover Indicação
+								</span>
+							</div>
+							
+							<h:panelGroup styleClass="form-container" id="elegiveisDiv" layout="block">
+								<h:panelGroup id="addElegiveis">
+									<div class="form-container">
+										<div class="form-grid-3 obrigatorio">
+											<h:outputLabel value="Nome ou CPF do Indicado"/>
+											<sucupira:autocomplete id="autocompleteElegiveis" 
+										 		value="#{indicarCoordenadorAreaMBean.pessoaElegivel.pessoa.nmPessoa}" 
+										 		valueId="#{indicarCoordenadorAreaMBean.pessoaElegivel.dados.docente.id}" 
+											 	completionItemsMethod="#{indicarCoordenadorAreaMBean.pessoasElegiveis}"
+											 	maxlength="200" style="width: 85%;" />
+										</div>
+									</div>
+								</h:panelGroup>
+								
+								<h:panelGroup id="btnAdicionar">
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<h:commandButton styleClass="btn" style="width: 15%;" id="addElegivel" value="Adicionar" 
+												action="#{indicarCoordenadorAreaMBean.adicionarIndicacao}"
+												onclick="return verificaDocente(this.form);"  />
+										</div>
+									</div>
+								</h:panelGroup>
+								
+								<h:panelGroup id="listElegiveis" rendered="#{not empty indicarCoordenadorAreaMBean.indicacoes}">
+									<br/>
+									
+									<div class="titulo-demonstrativo">
+										Indicados
+									</div>
+									
+									<table class="listagem">
+										<thead>
+											<th>CPF</th>
+											<th>Nome</th>
+											<th>Vínculo</th>
+											<th>Instituição de Ensino</th>
+											<th>Programa</th>
+											<th>Área de Avaliação</th>
+											<th style="width:1%;"/>
+											<th style="width:1%;"/>
+										</thead>
+										<tbody>
+											<c:forEach items="#{indicarCoordenadorAreaMBean.indicacoes}" var="i">
+												<tr>
+													<td>
+														<h:outputText value="#{i.elegivel.dados.identificador}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{i.elegivel.pessoa.nmPessoa}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{i.elegivel.dados.categoriaDocente}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{i.elegivel.dados.ies.nomeSigla}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{i.elegivel.dados.programa.descricao}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{i.area.nome}"/>
+													</td>
+													
+													<td width="1%">
+														<h:link outcome="/lattes/viewCurriculoLattes?popup=true&amp;id_pessoa=#{i.elegivel.pessoa.id}" rel="_blank" 
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<h:graphicImage value="/images/note_view.png" alt="Visualizar Lattes" title="Visualizar Lattes"/>
+														</h:link>
+													</td>
+													
+													<td width="1%">
+														<h:commandLink title="removerElegivel" actionListener="#{indicarCoordenadorAreaMBean.removerIndicacao(i)}">
+															<h:graphicImage value="/images/remover.png" alt="Remover Indicação" title="Remover Indicação"/>													
+														</h:commandLink>
+													</td>
+												</tr>
+											</c:forEach>
+										</tbody>
+									</table>
+								</h:panelGroup>
+							</h:panelGroup>
+							<br/>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Salvar" action="#{indicarCoordenadorAreaMBean.cadastrar}"/>
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" id ="btnCancelar"
+									action="#{indicarCoordenadorAreaMBean.iniciar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+					
+				</div>
+			</h:form>
+			<script>
+				function verificaDocente(form){	
+					
+					var docente = document.getElementById('form:autocompleteElegiveis:valueId').value;
+					if (docente == 0){
+						alert("Não é possível adicionar sem selecionar um Indicado");
+						return false;
+					}
+				}
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

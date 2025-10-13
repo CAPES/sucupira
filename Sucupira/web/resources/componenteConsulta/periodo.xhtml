@@ -1,0 +1,56 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:rich="http://richfaces.org/rich"
+      >
+
+	<composite:interface>
+		<composite:attribute name="idCheck" required="true" default="idCheck" shortDescription="Identificador do checkbox que marca se o filtro será utilizado na consulta"/>
+		<composite:attribute name="valorCheck" required="true" default="false" shortDescription="Valor do checkbox que marca se o filtro será utilizado na consulta"/>
+		<composite:attribute name="disabledCheck" default="false" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será desabilitado."/>
+		<composite:attribute name="renderedCheck" default="true" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será renderizado."/>
+		
+		<composite:attribute name="labelCampo" default="Período:" shortDescription="Label exibido no campo"/>
+		
+		<composite:attribute name="labelCampoInicio" default="Data de Início do Período" shortDescription="Label exibido no campo"/>
+		<composite:attribute name="labelCampoFim" default="Data de Fim do Período" shortDescription="Label exibido no campo"/>
+		
+		<composite:attribute name="idCampoInicio" required="true" default="idCombo" shortDescription="Identificador do campo de inicio do período"/>
+		<composite:attribute name="valorCampoInicio" required="true" shortDescription="Valor do campo de inicio do período"/>
+		<composite:attribute name="disabledCampoInicio" default="false" shortDescription="Indica se o campo de inicio do período será desabilitado."/>
+		
+		<composite:attribute name="idCampoFim" required="true" default="idCombo" shortDescription="Identificador do campo de fim do período"/>
+		<composite:attribute name="valorCampoFim" required="true" shortDescription="Valor do campo de fim do período"/>
+		<composite:attribute name="disabledCampoFim" default="false" shortDescription="Indica se o campo de fim do período será desabilitado."/>
+		
+	</composite:interface>
+	<composite:implementation>
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 3%;">
+				<br/>
+				<h:selectBooleanCheckbox id="#{cc.attrs.idCheck}" value="#{cc.attrs.valorCheck}" disabled="#{cc.attrs.disabledCheck}" rendered="#{cc.attrs.renderedCheck}">
+					<f:ajax execute="@this"/>
+				</h:selectBooleanCheckbox>
+			</div>								
+	
+			<div class="form-grid-3">	
+				<h:outputLabel value="#{cc.attrs.labelCampo}" />
+				<rich:calendar converter="dateConverter" maxlength="10" id="#{cc.attrs.idCampoInicio}" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+		        	value="#{cc.attrs.valorCampoInicio}" enableManualInput="true" disabled="#{cc.attrs.disabledCampoInicio}"
+		        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" >
+		        	<f:attribute name="title" value="#{cc.attrs.labelCampoInicio}"/>
+		        </rich:calendar>
+	        	a
+	        	<rich:calendar converter="dateConverter" maxlength="10" id="#{cc.attrs.idCampoFim}" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+		        	value="#{cc.attrs.valorCampoFim}" enableManualInput="true" disabled="#{cc.attrs.disabledCampoFim}"
+		        	oninputkeypress="return formatarMascara(this,event,'##/##/####');">
+		        	<f:attribute name="title" value="#{cc.attrs.labelCampoFim}"/>
+		        </rich:calendar>
+			</div>	
+		</div>
+	</composite:implementation>
+</html>

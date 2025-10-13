@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Projetos de Cooperação entre Instituições</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipo" value="#{programaMinterDinterMBean.checkTipo}"/>
+							</div>
+							<div class="form-grid-1">	
+								<h:outputLabel value="Tipo do Projeto:" onclick="check('form:checkTipo')"/>
+								<h:selectOneMenu id="tipo" value="#{programaMinterDinterMBean.tipo.id}"
+									onchange="check('form:checkTipo')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{programaMinterDinterMBean.tipos}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+				        <div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkIesMantenedora" value="#{programaMinterDinterMBean.checkIesMantenedora}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Instituição de Ensino Promotora:" onclick="check('form:checkIesMantenedora')"/>
+								<sucupira:autocomplete id="iesMantenedora" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									value="#{programaMinterDinterMBean.iesPromotora.nmPessoa}" 
+									valueId="#{programaMinterDinterMBean.iesPromotora.id}" 
+			 						onclick="check('form:checkIesMantenedora')"/>
+							</div>
+						</div>
+				        
+						<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{programaMinterDinterMBean.checkPrograma}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+									<h:inputText id="nome" onclick="check('form:checkPrograma')"
+										value="#{programaMinterDinterMBean.nomePrograma}"/>
+								</div>
+						</div>
+				        
+				        <div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkIesReceptora" value="#{programaMinterDinterMBean.checkIesReceptora}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Instituição de Ensino Receptora:" onclick="check('form:checkIesReceptora')"/>
+								<sucupira:autocomplete id="iesReceptora" completionItemsMethod="#{autocompleteMBean.pessoasJuridicas}"
+									value="#{programaMinterDinterMBean.iesReceptora.nmPessoa}" 
+									valueId="#{programaMinterDinterMBean.iesReceptora.id}" 
+			 						onclick="check('form:checkIesReceptora')"/>
+							</div>
+						</div>
+						
+				        <div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{programaMinterDinterMBean.checkAreaAvaliacao}" id="checkAreaAvaliacao"/>
+							</div>
+							<div class="form-grid-2">									
+								<h:outputLabel for="autocompleteAreaAv" value="Área de Avaliação:" />																				
+								<sucupira:autocomplete id="autocompleteAreaAv" onclick="check('checkAreaAvaliacao')"
+								 		value="#{programaMinterDinterMBean.areaAvaliacao.nome}" 
+								 		valueId="#{programaMinterDinterMBean.areaAvaliacao.id}" 
+									 	completionItemsMethod="#{autocompleteMBean.areaAvaliacao}"/>									
+							</div>									
+						</div>
+				        
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{programaMinterDinterMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período de Vigência:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverter"  id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{programaMinterDinterMBean.inicio}"
+						        	onchange="check('form:checkPeriodo')" 
+						        	enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+						   		
+						   		<rich:calendar converter="dateConverter"  id="final" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{programaMinterDinterMBean.fim}"
+						        	onchange="check('form:checkPeriodo')" 
+						        	enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						
+						<sucupira:exportacaoPDF label="Exibir resultado em:" submit="false" 
+						exibir="#{programaMinterDinterMBean.exibirTipoRelatorio}"
+						radioValue="#{programaMinterDinterMBean.tipoExibicao}"/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{programaMinterDinterMBean.consultar}" style="width: 15%;"/>																			
+								<h:commandButton styleClass="btn" id="btnCancelar1" style="width: 15%;" value="Cancelar" 
+									action="#{programaMinterDinterMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" rendered="#{not empty programaMinterDinterMBean.programas}" id="panel_listagem">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel redirectResult">
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover
+								</span>
+							</div>
+							<div class="titulo listagem">
+								Projetos de Cooperação entre Instituições 
+							</div>
+							<table class="listagem tablesorter">
+								<thead>
+									<tr>
+										<th>Tipo</th>
+										<th>Programa</th>
+										<th>Área de Avaliação</th>
+										<th>Instituição Promotora</th>
+										<th>Instituição(ões) Receptora</th>
+										<th>Período de Vigência</th>
+										<th width="1%" class="noSorter"/>
+										<th width="1%" class="noSorter"/>
+										<th width="1%" class="noSorter"/>
+									</tr>
+								</thead>
+								<tbody>
+									<c:forEach items="#{programaMinterDinterMBean.programas}" var="p">
+										<tr>
+											<td><h:outputText value="#{p.tipoPrograma.descricao}" /></td>
+											<td><h:outputText value="#{p.programa.descricao}"/></td>
+											<td><h:outputText value="#{p.programa.areaConhecimento.areaAvaliacao.nome}"/></td>
+											<td><h:outputText value="#{p.iesMantenedora.nomeSigla}"/></td>
+											<td><h:outputText value="#{p.descricaoIesReceptora}" escape="false" /></td>
+											
+											<td>
+												<h:outputText value="#{p.inicio}"><f:convertDateTime pattern="dd/MM/yyyy"/></h:outputText>
+												<h:outputLabel value=" a " rendered="#{p.inicio != null}"/>
+												<h:outputText value="#{p.fim}"><f:convertDateTime pattern="dd/MM/yyyy"/></h:outputText>
+											</td>
+											
+											<td>
+												<h:link outcome="/gestaoppg/minter_dinter/viewMinterDinter"
+													rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=768,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													<f:param name="id_programa_minter_dinter" value="#{p.id}"/>
+													<f:param name="popup" value="true"/>
+													<f:param name="operacao" value="visualizacao"/>
+												</h:link>
+											</td>
+											
+											<c:if test="#{segurancaMBean.isAutorizado('gestaoppg.minterDinter.gerenciar')}">
+												<td>
+													<h:commandLink action="/gestaoppg/minter_dinter/formMinterDinter">
+														<f:param name="id_programa_minter_dinter" value="#{p.id}"/>
+														<f:param name="operacao" value="alteracao"/>
+														<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+													</h:commandLink>
+												</td>
+											</c:if>
+											<c:if test="#{!segurancaMBean.isAutorizado('gestaoppg.minterDinter.gerenciar') and segurancaMBean.isAutorizado('gestaoppg_minterDinter_listarVisualizar')}">
+												<td>
+													<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+												</td>
+											</c:if>
+											
+											<c:if test="#{segurancaMBean.isAutorizado('gestaoppg.minterDinter.gerenciar')}">
+												<td>
+													<h:commandLink action="#{programaMinterDinterMBean.remover}" onclick="if(!removerInformacao()) return false">
+														<f:param name="id_programa_minter_dinter" value="#{p.id}"/>
+														<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+													</h:commandLink>
+												</td>
+											</c:if>
+											<c:if test="#{!segurancaMBean.isAutorizado('gestaoppg.minterDinter.gerenciar') and segurancaMBean.isAutorizado('gestaoppg_minterDinter_listarVisualizar')}">
+												<td>
+													<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover"/>
+												</td>
+											</c:if>
+										</tr>
+									</c:forEach>
+								</tbody>
+							</table>
+							<sucupira:paginacao valueMBean="#{programaMinterDinterMBean}" reRender="panel_listagem" />
+						</div>
+					</div>
+				</h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

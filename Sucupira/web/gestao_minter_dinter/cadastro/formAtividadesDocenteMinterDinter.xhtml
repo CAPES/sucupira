@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/base_minter_dinter.xhtml">
+		<ui:define name="conteudo_projeto">
+			<div class="titulo-demonstrativo" >
+				Atividades dos Docentes
+				<span style="padding-left: 520px;">
+					<h:graphicImage value="/images/ico-help.png" title="Informações declaradas no Módulo Coleta da Plataforma Sucupira. Os dados apresentados referem-se apenas aos quantitativos do último ano base."/>
+				</span>
+			</div>
+			#{atividadesDocenteProjetoMinterDinterMBean.atualizarDados()}
+			<div class="form-container">
+				<div class="form-grid-1">	
+					<h:outputLabel for="docente" value="Docente no Projeto:"/>
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-4 " >
+					<h:selectOneMenu id="docente" 
+						value="#{atividadesDocenteProjetoMinterDinterMBean.docente.id}"
+						onchange="submit()">
+						<f:selectItems value="#{atividadesDocenteProjetoMinterDinterMBean.allDocentesProjeto}"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+			
+			<br/>
+			
+			<c:if test="${atividadesDocenteProjetoMinterDinterMBean.docente.id > 0}">
+				<div class="form-container">
+					<div class="form-grid-1">
+						<b><h:outputLabel value="Categoria:" /></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{atividadesDocenteProjetoMinterDinterMBean.docente.docente.categoriaDocente.denominacao}" />
+					</div>
+				</div>
+			</c:if>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-1 " style="width: 22%;">
+					<h:outputLabel value="Mestrado Acadêmico:"/>
+					<h:inputText id="mestradoAcademico" maxlength="3" size="3" alt="inteiro3" style="width: 15%;" disabled="true" 
+						value="#{atividadesDocenteProjetoMinterDinterMBean.quantitativo.qtOrientandoMestrado}"/>
+				</div>
+				
+				<div class="form-grid-1 " style="width: 22%;">
+					<h:outputLabel value="Mestrado Profissional:"/>
+					<h:inputText id="mestradoProfissional" maxlength="3" size="3" alt="inteiro3" style="width: 15%;" disabled="true" 
+						value="#{atividadesDocenteProjetoMinterDinterMBean.quantitativo.qtOrientandoMestradoProf}"/>
+				</div>
+				
+				<div class="form-grid-1 " style="width: 22%;">
+					<h:outputLabel value="Doutorado:"/>
+					<h:inputText id="doutorado" maxlength="3" size="3" alt="inteiro3" style="width: 15%;" disabled="true" 
+						value="#{atividadesDocenteProjetoMinterDinterMBean.quantitativo.qtOrientandoDoutorado}"/>
+				</div>
+			</div>
+
+			<div class="form-container">
+				<div class="form-grid-1 " style="width: 22%;">
+					<h:outputLabel value="Tutoria:"/>
+					<h:inputText id="tutoria" maxlength="3" size="3" alt="inteiro3" style="width: 15%;" disabled="true" 
+						value="#{atividadesDocenteProjetoMinterDinterMBean.quantitativo.qtOrientandoTutoria}"/>
+				</div>
+				
+				<div class="form-grid-1 " style="width: 22%;">
+					<h:outputLabel value="Monografia em Graduação:"/>
+					<h:inputText id="monografiaGraduacao" maxlength="3" size="3" alt="inteiro3" style="width: 15%;" disabled="true" 
+						value="#{atividadesDocenteProjetoMinterDinterMBean.quantitativo.qtOrientandoProjetoFinal}"/>
+				</div>
+				
+				<div class="form-grid-1 " style="width: 22%;">
+					<h:outputLabel value="Iniciação Científica:"/>
+					<h:inputText id="iniciacaoCientifica" maxlength="3" size="3" alt="inteiro3" style="width: 15%;" disabled="true" 
+						value="#{atividadesDocenteProjetoMinterDinterMBean.quantitativo.qtOrientandoIniciacaoCientifica}"/>
+				</div>
+			</div>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+				
+					<h:commandButton styleClass="btn" style="width: 15%;" value="&lt;&lt; Voltar" action="#{atividadesDocenteProjetoMinterDinterMBean.voltar}"/>
+					
+					<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" action="#{cadastroProjetoMinterDinterMBean.voltarListagem}"
+						onclick="if(!cancelarOperacao()) return false"/>
+						
+					<h:commandButton styleClass="btn" style="width: 22% !important;" value="Salvar e Avançar >>" action="#{atividadesDocenteProjetoMinterDinterMBean.proximo}"/>
+				</div>
+			</div>
+			
+		</ui:define>
+	</ui:composition>
+</html>

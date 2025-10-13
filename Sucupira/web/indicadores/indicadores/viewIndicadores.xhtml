@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Visualizar Indicador</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Dados do Indicador
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 6%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{indicadoresMBean.obj.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 6%;">
+							<b><h:outputText value="Categoria:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{indicadoresMBean.obj.categoria.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 6%;">
+							<b><h:outputText value="Situação:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{indicadoresMBean.obj.situacaoAtual.tipo.nome}"/>
+						</div>
+					</div>
+										
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 6%;">
+							<b><h:outputText value="URL:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{indicadoresMBean.url}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							<div class="titulo">Parâmetros</div>
+							
+							<c:forEach var="p" items="#{indicadoresMBean.obj.parametros}">
+								<div class="titulo-demonstrativo">#{p.parametro.nome}</div>
+								
+								<div class="form-container">
+									<div class="form-grid-2">
+										<table class="listagem">
+											<thead>
+												<tr>
+													<th width="1%">Padrão</th>
+													<th>Valor</th>
+												</tr>
+											</thead>
+											<tbody>
+												<ui:repeat var="v" value="#{p.valores}">
+													<tr>
+														<td style="width: 1%;">
+															<h:selectBooleanCheckbox disabled="true" value="#{v.padrao}"/>
+														</td>
+														<td>
+															<b><h:outputText value="#{v.valor}"/></b>
+														</td>
+													</tr>
+												</ui:repeat>
+											</tbody>
+										</table>
+									</div>
+								</div>
+								<br/>
+							</c:forEach>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="voltar" value="Voltar" 
+								onclick="javascript:history.go(-1)" style="width: 15%;"/>										
+						</div>
+					</div>
+				</div>
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

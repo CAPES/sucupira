@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_coleta.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Importação de Currículo Lattes</li>
+			<li>Importação da Produção</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo_portal">
+		<h:form id="formConsulta">
+			<div id="conteudo">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 5%;">
+								<b><h:outputText value="Ano:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{importacaoLattesMBean.ano}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 5%;">
+								<b><h:outputText value="Docente:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{importacaoLattesMBean.obj.nome}"/>
+							</div>
+						</div>
+					</div>
+				</div>
+						
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="form-container" align="center">
+							<div class="area-legendas">
+								<h:outputText escape="false" style="text-align: justify;" value="#{importacaoLattesMBean.textoExplicativoProducao}"/>
+							</div>
+						</div>
+						
+						<br/>
+						
+						<div class="conteudo-painel" id="topos" style="padding-left: 0; padding-right: 0; border: 0;border-radius: 0;">
+							<div id="bloco"/>
+							
+							<div class="nav-container">
+								<div class="form-container" align="center">
+									<div class="area-legendas">
+										<span>
+											<h:graphicImage value="/images/arrow_down.png"/>: <a href="#producoes_importadas_1">Clique aqui para ir para as Produções Importadas</a> 
+										</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-container" align="center">
+							<div class="area-legendas">
+								<span>
+									<h:outputText value="Legenda:" />
+								</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/> : Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/imp.png"/> : Importar
+								</span>
+								<span>
+									<h:graphicImage value="/images/ico-ativo.png"/> : Importada
+								</span>
+							</div>
+						</div>
+						
+						<h:panelGroup id="producoes_pendentes" rendered="#{not empty importacaoLattesMBean.producoesLattesPendentes}">
+							<br/>
+							<div class="titulo">
+								Produções Pendentes
+							</div>
+							<div class="form-container">
+								<table class="listagem tablesorter">
+									<thead>
+										<tr>
+											<th>Título</th>
+											<th width="22%">Autor(es)</th>
+											<th>Tipo</th>
+											<th>Subtipo</th>
+											<th style="width: 5%; text-align: center;">Ano da Publicação</th>
+											<th style="width: 1%; text-align: center;"/>
+											<th style="width: 1%; text-align: center;"/>
+										</tr>
+									</thead>
+									<tbody>
+										<c:forEach items="#{importacaoLattesMBean.producoesLattesPendentes}" var="p">
+											<tr>
+												<td>
+													<h:outputText value="#{p.titulo}"/>
+												</td>
+												
+												<td>
+													<h:outputText escape="false" value="#{p.nomeAutores}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{p.producao.tipo.nome}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{p.producao.subtipo.nome}"/>
+												</td>
+												
+												<td style="width: 5%; text-align: center;">
+													<h:outputText value="#{p.producao.dataProducao}">
+														<f:convertDateTime pattern="yyyy"/>
+													</h:outputText>
+												</td>
+												
+												<td style="width: 1%; text-align: center;">
+													<h:link
+														outcome="/lattes/viewHistoricoProducao?popup=true&amp;nm_producao=#{p.producao.nome}&amp;tp_producao=#{p.producao.tipo.id}&amp;subtp_producao=#{p.producao.subtipo.id}&amp;dtProducao=#{p.producao.dataProducao}&amp;idProducaoLattes=#{p.producao.idProducaoLattes}"
+														rel="_blank"
+														onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													</h:link>
+												</td>
+												
+												<td style="width: 1%; text-align: center;">
+													<h:commandLink title="Importar" action="#{importacaoLattesMBean.preAlterarImportacao(p)}">
+														<h:graphicImage value="/images/imp.png"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</c:forEach>
+									</tbody>
+								</table>
+								<sucupira:paginacaoListagem metodoCarregamentoDados="#{importacaoLattesMBean.getProducoesLattesPendentes()}" 
+									valueMBean="#{importacaoLattesMBean.controladorPaginacao1}" 
+									reRender="producoes_pendentes" habilitaImmediate="true" habilitaComboPagina="false"/>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup id="producoes_importadas" rendered="#{not empty importacaoLattesMBean.producoesLattesImportadas}">
+							<br/>
+							<div class="titulo">
+								Produções Importadas
+							</div>
+							<div class="form-container" id="producoes_importadas_1">
+								<table class="listagem tablesorter">
+									<thead>
+										<tr>
+											<th>Título</th>
+											<th width="22%">Autor(es)</th>
+											<th>Tipo</th>
+											<th>Subtipo</th>
+											<th style="width: 5%; text-align: center;">Ano da Publicação</th>
+											<th style="width: 1%; text-align: center;"/>
+											<th style="width: 1%; text-align: center;"/>
+										</tr>
+									</thead>
+									<tbody>
+										<c:forEach items="#{importacaoLattesMBean.producoesLattesImportadas}" var="p">
+											<tr>
+												<td>
+													<h:outputText value="#{p.titulo}"/>
+												</td>
+												
+												<td>
+													<h:outputText escape="false" value="#{p.nomeAutores}"/>
+												</td>
+														
+												<td>
+													<h:outputText value="#{p.producao.tipo.nome}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{p.producao.subtipo.nome}"/>
+												</td>
+												
+												<td style="width: 5%; text-align: center;">
+													<h:outputText value="#{p.producao.dataProducao}">
+														<f:convertDateTime pattern="yyyy"/>
+													</h:outputText>
+												</td>
+												
+												<td style="width: 1%; text-align: center;">
+													<h:link
+														outcome="/lattes/viewHistoricoProducao?popup=true&amp;nm_producao=#{p.producao.nome}&amp;tp_producao=#{p.producao.tipo.id}&amp;subtp_producao=#{p.producao.subtipo.id}&amp;dtProducao=#{p.producao.dataProducao}&amp;idProducaoLattes=#{p.producao.idProducaoLattes}"
+														rel="_blank"
+														onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													</h:link>
+												</td>
+												
+												<td style="width: 1%; text-align: center;">
+													<h:commandLink title="Importada" action="#{importacaoLattesMBean.preAlterarImportacao(p)}">
+														<h:graphicImage value="/images/ico-ativo.png"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</c:forEach>
+									</tbody>
+								</table>
+								<sucupira:paginacaoListagem metodoCarregamentoDados="#{importacaoLattesMBean.getProducoesLattesImportadas()}" 
+									valueMBean="#{importacaoLattesMBean.controladorPaginacao2}" 
+									reRender="producoes_importadas" habilitaImmediate="true" habilitaComboPagina="false"/>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup>
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="btnConcluir" immediate="true" style="width: 15%;" 
+										value="Concluir" action="#{importacaoLattesMBean.voltar}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+					</div>
+				</div>
+			</div>
+			<script type="text/javascript">
+				jQuery("document").ready(function($){
+					
+					var nav = $('.nav-container');
+					var legenda = $('#topos');
+					var bloco = $('#bloco');
+					
+					$(window).scroll(function () {
+						if ($(this).scrollTop() > legenda.offset().top) {
+							bloco.css("margin-top",nav.height());
+							nav.addClass("h-nav");
+							nav.css("width",bloco.width());
+						} else {
+							nav.removeClass("h-nav");
+							bloco.css("margin-top","0");
+						}
+					});
+	
+				});
+			</script>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

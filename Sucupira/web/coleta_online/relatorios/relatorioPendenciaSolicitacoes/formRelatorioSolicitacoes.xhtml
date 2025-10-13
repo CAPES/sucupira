@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">
+	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+			<li>Relatório de Solicitações</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div id="conteudo">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+
+			        		<div class="form-grid-1" style="width: 3%;">
+                                <!--
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipo" value="#{relatorioPendenciasSolicitacoesMBean.checkTipo}"/>
+								-->
+							</div>
+
+							<div class="form-grid-3 obrigatorio" style="width:60%;">
+								<h:outputLabel for="tipo" value="Tipo da Solicitação:" onclick="check('form:checkTipo')"/>	
+								<h:selectOneMenu value="#{relatorioPendenciasSolicitacoesMBean.tipoSolicitacao.id}" 
+									id="tipo" onclick="check('form:checkTipo')" >
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{relatorioPendenciasSolicitacoesMBean.allTipoSolicitacoes}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{relatorioPendenciasSolicitacoesMBean.checkIes}">
+									<f:ajax event="change" render=":form:divprog" />
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-3" style="width:59%;">
+								<h:outputLabel for="ies" value="Instituição de Ensino Superior:" onclick="check('form:checkIes')"/>	
+								<sucupira:autocomplete reRender=":form:divprog" 
+									value="#{relatorioPendenciasSolicitacoesMBean.ies.nmPessoa}" 
+									valueId="#{relatorioPendenciasSolicitacoesMBean.ies.id}" id="ies"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{relatorioPendenciasSolicitacoesMBean.atualizarProgramas}"
+									onclick="check('form:checkIes')" />
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" id="divprog">
+							<h:panelGroup layout="block" styleClass="form-container" id="prog" >
+				        		<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{relatorioPendenciasSolicitacoesMBean.checkPrograma}"/>
+								</div>
+								<c:choose>
+									<c:when test="#{relatorioPendenciasSolicitacoesMBean.checkIes}">
+										<h:panelGroup layout="block" styleClass="form-grid-3" style="width:60%;">
+											<h:outputLabel for="programaCombo" value="Programa:" onclick="check('form:checkPrograma')"/>	
+											<h:selectOneMenu value="#{relatorioPendenciasSolicitacoesMBean.programa.id}" 
+												id="programaCombo" onclick="check('form:checkPrograma')" >
+												<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+												<f:selectItems value="#{relatorioPendenciasSolicitacoesMBean.comboProgramas}" />
+											</h:selectOneMenu>
+										</h:panelGroup>
+									</c:when>
+									<c:otherwise>
+										<h:panelGroup layout="block" styleClass="form-grid-3" style="width:59%;">
+											<h:outputLabel for="programa" value="Programa:" onclick="check('form:checkPrograma')"/>	
+											<sucupira:autocomplete value="#{relatorioPendenciasSolicitacoesMBean.programa.nome}" 
+												valueId="#{relatorioPendenciasSolicitacoesMBean.programa.id}" id="programa"
+												completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}"
+												onclick="check('form:checkPrograma')"/>
+										</h:panelGroup>
+									</c:otherwise>
+								</c:choose>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkArea" value="#{relatorioPendenciasSolicitacoesMBean.checkArea}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;">
+								<h:outputLabel for="area" value="Área de Avaliação:" onclick="check('form:checkArea')"/>	
+								<h:selectOneMenu value="#{relatorioPendenciasSolicitacoesMBean.areaAvaliacao.id}" 
+									id="area" onclick="check('form:checkArea')" >
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{relatorioPendenciasSolicitacoesMBean.allAreaAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkSituacao" value="#{relatorioPendenciasSolicitacoesMBean.checkSituacao}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;">
+								<h:outputLabel for="situacao" value="Situação:" onclick="check('form:checkSituacao')"/>	
+								<h:selectOneMenu value="#{relatorioPendenciasSolicitacoesMBean.statusSituacao}" 
+									id="situacao" onclick="check('form:checkSituacao')" >
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{relatorioPendenciasSolicitacoesMBean.allTipoSituacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{relatorioPendenciasSolicitacoesMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2" style="width:60%;">
+								<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverter"  id="inicio" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{relatorioPendenciasSolicitacoesMBean.dataInicio}"
+						        	onchange="check('form:checkPeriodo')" 
+						        	enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+						   		<rich:calendar converter="dateConverter"  id="fim" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{relatorioPendenciasSolicitacoesMBean.dataFim}"
+						        	onchange="check('form:checkPeriodo')" 
+						        	enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						
+						<sucupira:exportacaoPDF
+							label="Exportar relatório para:" 
+							submit="true"
+							radioValue="#{relatorioPendenciasSolicitacoesMBean.tipoExibicaoRelatorio}" />
+										
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="btnConsultar" style="width: 15%;" value="Consultar" 
+									action="#{relatorioPendenciasSolicitacoesMBean.gerarRelatorio}">
+									<f:param name="RenderOutputType" value="#{relatorioPendenciasSolicitacoesMBean.tipoExibicaoRelatorio}"/>
+								</h:commandButton>
+								
+								<h:commandButton styleClass="btn" id="btnCancelar" style="width: 15%;" value="Cancelar" 
+									action="#{relatorioPendenciasSolicitacoesMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

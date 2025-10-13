@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Solicitar Diligência/Analisar Resposta à Diligência</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<h:form id="formDiligencia">
+						<div class="titulo">
+							<h:outputText value="#{diligenciaDocumentalPciMBean.fichaPci.ficha.nome}"/>
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Instituição de Ensino Promotora:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{diligenciaDocumentalPciMBean.fichaPci.proposta.iesPromotora.nomeSigla}" />
+							</div>
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Instituição de Ensino Receptora:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{diligenciaDocumentalPciMBean.fichaPci.proposta.iesReceptora.nomeSigla}" />
+							</div>
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Programa:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{diligenciaDocumentalPciMBean.fichaPci.proposta.programa.descricao}" />
+							</div>
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Número/Ano:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{diligenciaDocumentalPciMBean.fichaPci.proposta.numeroAno}" />
+									&nbsp;
+									 
+								<h:link outcome="/gestao_minter_dinter/views/viewPropostaPopUp?popup=true&amp;idProposta=#{diligenciaDocumentalPciMBean.fichaPci.proposta.id}" 
+									rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+									<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" width="16px;" height="16px;"/>
+								</h:link>	
+							</div>
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Área de Avaliação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{diligenciaDocumentalPciMBean.fichaPci.proposta.areaAvaliacao.nome}" />
+							</div>
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Período de Avaliação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{diligenciaDocumentalPciMBean.fichaPci.ficha.etapa.periodoAvaliacao.nmPeriodoAvaliacao}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Modalidade:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{diligenciaDocumentalPciMBean.fichaPci.modalidade}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Tipo de Projeto:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{diligenciaDocumentalPciMBean.fichaPci.proposta.tipo.descricao}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Situação do Projeto:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{diligenciaDocumentalPciMBean.fichaPci.proposta.situacao.tipo.nome}" />
+							</div>
+						</div>
+						
+						<br/>
+						
+						<rich:collapsiblePanel header="QUESITOS" switchType="client" expanded="false">
+							<c:forEach items="#{diligenciaDocumentalPciMBean.fichaPci.preenchimentoFicha.preenchimentoQuesitos}" var="preenchimentoQuesito">
+								<div class="titulo-demonstrativo">
+									<h:outputText value="#{preenchimentoQuesito.quesito.quesito.nome}"/>
+								</div>
+								<div class="form-container">
+									<table class="listagem">
+										<thead class="header">
+											<tr>
+												<td><b>Itens de Avaliação</b></td>
+												<td style="text-align: center"><b>Peso</b></td>
+												<td style="text-align: center"><b>Avaliação</b></td>
+											</tr>
+										</thead>
+										<c:forEach items="#{preenchimentoQuesito.preenchimentoItens}" var="item">
+											<tr>
+												<td>
+													<h:outputText value="#{item.itemQuesito.itemQuesito.nome}"/>
+												</td>
+												
+												<td style="text-align: center; width: 4%">
+													<h:outputText value="#{item.itemQuesito.peso}" rendered="#{item.itemQuesito.peso > 0}"/>
+													<h:outputText value=" - " rendered="#{item.itemQuesito.peso == 0}"/>
+												</td>
+												
+												<td style="text-align: center; width: 10%">
+													<h:outputText value="#{item.avaliacao.nome}"/>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 15%;">
+										<b><h:outputText value="Conceito da Comissão:"/></b>
+									</div>
+									<div class="form-grid-3">
+										<h:outputText value="#{preenchimentoQuesito.conceitoComissao.nome}"/>
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 7%;">
+										<b><h:outputText value="Apreciação:"/></b>
+									</div>
+									<div class="form-grid-3 break-word" style="text-align: justify;">
+										<h:outputText value="#{preenchimentoQuesito.apreciacao}"/>
+									</div>
+								</div>
+								
+								<br/>
+							</c:forEach>
+						</rich:collapsiblePanel>
+						
+						<rich:collapsiblePanel header="NOTA FINAL" switchType="client" expanded="false">
+							<div class="form-container">
+								<table class="listagem">
+									<thead class="header">
+										<tr>
+											<td><b>Quesitos de Avaliação</b></td>
+											<td style="text-align: center"><b>Peso</b></td>
+											<td style="text-align: center"><b>Avaliação</b></td>
+										</tr>
+									</thead>
+									<c:forEach items="#{diligenciaDocumentalPciMBean.fichaPci.preenchimentoFicha.preenchimentoQuesitos}" var="preenchimentoQuesito">
+										<tr>
+											<td>
+												<h:outputText value="#{preenchimentoQuesito.quesito.quesito.nome}"/>
+											</td>
+											
+											<td style="text-align: center; width: 4%">
+												<h:outputText value="#{preenchimentoQuesito.quesito.peso}" rendered="#{preenchimentoQuesito.quesito.peso > 0}"/>
+												<h:outputText value=" - " rendered="#{preenchimentoQuesito.quesito.peso == 0}"/>
+											</td>
+											
+											<td style="text-align: center; width: 10%">
+												<h:outputText value="#{preenchimentoQuesito.conceitoComissao.nome}"/>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</div>
+							
+							<h:panelGroup>
+							
+								<h:panelGroup layout="block" styleClass="form-container" id="notas" rendered="#{diligenciaDocumentalPciMBean.fichaPci.possuiMestrado}">
+									<h4 class="titulo-demonstrativo">"#{diligenciaDocumentalPciMBean.fichaPci.proposta.tipo.descricao}"</h4>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 5%;">
+											<b><h:outputText value="Conceito:"/></b>
+										</div>
+										<div class="form-grid-1">
+											<h:outputText value="Aprovado" rendered="#{diligenciaDocumentalPciMBean.fichaPci.preenchimentoFicha.aprovada}"/>
+											<h:outputText value="Não Aprovado" rendered="#{!diligenciaDocumentalPciMBean.fichaPci.preenchimentoFicha.aprovada}"/>
+										</div>
+									</div>
+								</h:panelGroup>
+								
+								<h:panelGroup layout="block" styleClass="form-container" id="notasDoutorado" rendered="#{diligenciaDocumentalPciMBean.fichaPci.possuiDoutorado}">
+									<h4 class="titulo-demonstrativo">Doutorado</h4>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 5%;">
+											<b><h:outputText value="Conceito:"/></b>
+										</div>
+										<div class="form-grid-1">
+											<h:outputText value="Aprovado" rendered="#{diligenciaDocumentalPciMBean.fichaPci.preenchimentoFicha.aprovadaDoutorado}"/>
+											<h:outputText value="Não Aprovado" rendered="#{!diligenciaDocumentalPciMBean.fichaPci.preenchimentoFicha.aprovadaDoutorado}"/>
+										</div>
+									</div>
+								</h:panelGroup>
+								
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 7%;">
+									<b><h:outputText value="Justificativa:"/></b>
+								</div>
+								<div class="form-grid-3 break-word" style="text-align: justify;">
+									<h:outputText value="#{diligenciaDocumentalPciMBean.fichaPci.preenchimentoFicha.conceitoNota}"/>
+								</div>
+							</div>
+						</rich:collapsiblePanel>
+	
+						<rich:collapsiblePanel header="COMPLEMENTOS" switchType="client" expanded="false">
+							<ui:repeat var="c" value="#{diligenciaDocumentalPciMBean.fichaPci.preenchimentoFicha.conteudoMetadados}">
+								<div class="form-container">
+									<div class="form-grid-4">
+										<b><h:outputText value="#{c.detalhe.nmDetalheMetadadoPrograma}" /></b>
+									</div>
+									<h:panelGroup rendered="#{c.detalhe.inHabilitaConteudo}">
+										<h:panelGroup rendered="#{not empty c.detalhe.descricao}">
+											<h:panelGroup rendered="#{not empty c.conteudo}">
+												<div class="form-grid-4">
+													<h:outputText value="Sim" />
+												</div>
+												<div class="form-grid-4">
+													<b><h:outputText value="#{c.detalhe.descricao}" /></b>
+												</div>
+												<div class="form-grid-4 break-word"
+													style="text-align: justify;">
+													<h:outputText value="#{c.conteudo}" />
+												</div>
+											</h:panelGroup>
+											<h:panelGroup rendered="#{empty c.conteudo}">
+												<div class="form-grid-4">
+													<h:outputText value="Não" />
+												</div>
+											</h:panelGroup>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{empty c.detalhe.descricao}">
+											<div class="form-grid-4">
+												<h:outputText value="#{c.conteudo}" />
+											</div>
+										</h:panelGroup>
+									</h:panelGroup>
+									<h:panelGroup rendered="#{!c.detalhe.inHabilitaConteudo}">
+										<div class="form-grid-4 break-word" style="text-align: justify;">
+											<h:outputText value="#{c.conteudo}" />
+										</div>
+									</h:panelGroup>
+								</div>
+							</ui:repeat>
+						</rich:collapsiblePanel>
+						
+						<rich:collapsiblePanel header="DILIGÊNCIA DOCUMENTAL" switchType="client" expanded="false">
+							<ui:repeat var="d" value="#{diligenciaDocumentalPciMBean.diligencias}" varStatus="status">
+								
+								<div class="form-container">
+									<div class="form-grid-4 ">
+										<div class="titulo-demonstrativo">
+											<h:outputText value="#{d.descricaoTpDiligencia } #{status.index + 1}" />
+										</div>
+									</div>
+									<div class="form-grid-4 ">
+										<b><h:outputLabel value="Data de cadastro:"/></b>
+										<h:outputText value="#{d.dataCadastro}"/>
+									</div>
+									
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-4 ">
+										<b><h:outputLabel value="Justificativa para solicitação da diligência:"/></b>
+										<h:inputTextarea id="justificativaSolicitacao" rows="5" maxlength="4000" disabled="true" 
+											value="#{d.justificativaSolicitacao}"/>
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-4 ">
+										<b><h:outputLabel value="Justificativa apresentada na resposta à diligência:"/></b>
+										<h:inputTextarea id="justificativaResposta" rows="5" maxlength="4000" disabled="true" 
+											value="#{d.justificativaResposta}"/>
+									</div>
+								</div>
+								
+								
+								<div class="form-container">
+									<div class="form-grid-4 ">
+										<b><h:outputLabel value="Documento Anexado na resposta à diligência:"/></b> 
+										<h:commandLink action="#{arquivoMBean.recuperaArquivo(d.idDocumento)}" 
+											value="#{arquivoMBean.recuperaInformacoesArquivo(d.idDocumento).nome}" />
+									</div>
+									<h:panelGroup rendered="#{empty d.idDocumento}">
+										<div class="form-grid-4 break-word" style="text-align: justify;">
+											<h:outputText value="Não foi anexado documento na resposta à diligência." />
+										</div>
+									</h:panelGroup>
+								</div>
+							</ui:repeat>
+						</rich:collapsiblePanel>
+						
+						<br/>
+						<h:panelGroup rendered="#{diligenciaDocumentalPciMBean.exibirBotaoCriar}">
+							<div class="form-container">
+								<div class="form-grid-4 obrigatorio">
+									<h:outputLabel value="Justificativa para solicitação da diligência:"/>
+									<h:inputTextarea id="justificativaSolicitacao" rows="5" maxlength="4000"  
+										value="#{diligenciaDocumentalPciMBean.obj.justificativaSolicitacao}"
+										onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+										onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+										onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+										Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty diligenciaDocumentalPciMBean.obj.justificativaSolicitacao.length() ? '0' : diligenciaDocumentalPciMBean.obj.justificativaSolicitacao.length()}</span>/4000
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+							
+								<h:commandButton styleClass="btn" id="aceitar" style="width: 20%; font-size: xx-small;"
+									rendered="#{diligenciaDocumentalPciMBean.exibirBotaoAceitar}"
+									value="Aceitar resposta à diligência" action="#{diligenciaDocumentalPciMBean.aceitarCancelarDiligencia(true)}">
+								</h:commandButton>
+								
+								<h:commandButton styleClass="btn" id="criar" style="width: 15%; font-size: small;" 
+									rendered="#{diligenciaDocumentalPciMBean.exibirBotaoCriar}"
+									value="Criar diligência" action="#{diligenciaDocumentalPciMBean.criarDiligencia}">
+								</h:commandButton>
+								
+								<h:commandButton styleClass="btn" id="cancelarDiligencia" style="width: 15% !important; font-size: small;" 
+									rendered="#{diligenciaDocumentalPciMBean.exibirBotaoCancelar}"
+									value="Cancelar diligência" action="#{diligenciaDocumentalPciMBean.aceitarCancelarDiligencia(false)}"
+									onclick="if(!recusarProjeto()) return false">
+								</h:commandButton>
+								
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%; font-size: small;" 
+									value="Cancelar" action="#{diligenciaDocumentalPciMBean.iniciarListagem(true)}" 
+									onclick="if(!cancelarOperacao()) return false">
+								</h:commandButton>
+								
+							</div>
+						</div>
+					</h:form>
+				</div>
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

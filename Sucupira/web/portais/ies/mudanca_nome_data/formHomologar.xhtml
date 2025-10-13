@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Homologação de #{homologarAlteracaoProgCursoMBean.tituloSolicitacao}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados da Solicitação
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Número/Ano:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarAlteracaoProgCursoMBean.obj.numeroAno}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Instituição de Ensino:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarAlteracaoProgCursoMBean.obj.ies.nomeSigla}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Programa:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarAlteracaoProgCursoMBean.obj.programa.nome} (#{homologarAlteracaoProgCursoMBean.obj.programa.codigo})"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="#{homologarAlteracaoProgCursoMBean.obj.relacionamento.subPapel.tipoPapel.descricao   }:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarAlteracaoProgCursoMBean.obj.relacionamento.subPapel.pessoa.nmPessoa}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Tipo de Solicitação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarAlteracaoProgCursoMBean.obj.tipo.descricao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Data da Solicitação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarAlteracaoProgCursoMBean.obj.dataSolicitacao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Situação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{homologarAlteracaoProgCursoMBean.obj.status.descricao}"/>
+							</div>
+						</div>
+						
+						<!-- MUDANÇA DE NOME DO PROGRAMA -->
+						
+						<h:panelGroup layout="block" styleClass="form-container" 
+							rendered="#{homologarAlteracaoProgCursoMBean.obj.tipo.mudancaNomePrograma}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Antigo Nome do Programa:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{homologarAlteracaoProgCursoMBean.obj.solicitacaoAlteracaoPrograma.nomeAntigoPrograma}"/>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Novo Nome do Programa:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{homologarAlteracaoProgCursoMBean.obj.programa.novoNome}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Justificativa:"/></b>
+							</div>
+							<div class="form-grid-3" style="text-align:justify">
+								<h:outputText value="#{homologarAlteracaoProgCursoMBean.obj.descricao}"/>
+							</div>
+						</div>
+						
+						<c:if test="#{homologarAlteracaoProgCursoMBean.existeArquivoSolicitacao}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 16%;">
+									<b><h:outputText value="Anexo da Solicitação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:commandLink value="#{homologarAlteracaoProgCursoMBean.arquivoSolicitacaoAlteracao.nome}"
+										action="#{arquivoMBean.recuperaArquivo(homologarAlteracaoProgCursoMBean.arquivoSolicitacaoAlteracao.id)}"/>
+								</div>
+							</div>
+						</c:if>
+						
+						<h:panelGroup rendered="#{homologarAlteracaoProgCursoMBean.apenasVisualizar}">
+							<c:if test="#{homologarAlteracaoProgCursoMBean.existeArquivoPortariaCNE}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 16%;">
+										<b><h:outputText value="Anexo da Portaria do CNE:"/></b>
+									</div>
+									<div class="form-grid-3">
+										<h:commandLink value="#{homologarAlteracaoProgCursoMBean.arquivoPortariaCNE.nome}"
+											action="#{arquivoMBean.recuperaArquivo(homologarAlteracaoProgCursoMBean.arquivoPortariaCNE.id)}"/>
+									</div>
+								</div>
+							</c:if>
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" rendered="#{homologarAlteracaoProgCursoMBean.obj.tipo.mudancaNomeOrDataCurso}">
+							<br/>
+							<div class="titulo">
+								Cursos
+							</div>
+						</h:panelGroup>
+						
+						<!-- MUDANÇA DE NOME DO CURSO -->
+						<h:panelGroup layout="block" rendered="#{homologarAlteracaoProgCursoMBean.obj.tipo.mudancaNomeCurso}">
+							<ui:repeat var="curso" value="#{homologarAlteracaoProgCursoMBean.obj.programa.cursos}">
+								<h:panelGroup rendered="#{curso.selecionado}">
+									
+									<div class="titulo-demonstrativo">
+										#{curso.descricao}
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 14%;">
+											<b><h:outputText value="Nome Atual do Curso:"/></b>
+										</div>
+										<div class="form-grid-2">
+											<h:outputText value="#{curso.nome}"/>
+										</div>
+									</div>				
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 14%;">
+											<b><h:outputText value="Novo Nome do Curso:"/></b>
+										</div>
+										<div class="form-grid-2">
+											<h:outputText value="#{curso.novoNome}"/>
+										</div>
+									</div>
+									<br/>
+									
+								</h:panelGroup>
+							</ui:repeat>
+						</h:panelGroup>
+						
+						<!-- MUDANÇA DE DATA DE INÍCIO DO CURSO -->
+						<h:panelGroup layout="block" rendered="#{homologarAlteracaoProgCursoMBean.obj.tipo.mudancaDataCurso}">
+						
+							<ui:repeat var="curso" value="#{homologarAlteracaoProgCursoMBean.obj.programa.cursos}">
+								<h:panelGroup rendered="#{curso.selecionado}">
+									
+									<div class="titulo-demonstrativo">
+										#{curso.descricao}
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 20%;">
+											<b><h:outputText value="Data da Recomendação:"/></b>
+										</div>
+										<div class="form-grid-2">
+											<h:outputText value="#{curso.dataRecomendacao}" rendered="#{curso.dataRecomendacao != null}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+											<h:outputText value="-" rendered="#{curso.dataRecomendacao == null}" />
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-2" style="width: 20%;">
+											<b><h:outputText value="Reunião CTC de recomendação:"/></b>
+										</div>
+										<div class="form-grid-2">
+											<h:outputText id="ultimoCTC" value="#{programaPublicoMBean.buscaUltimoCTC(curso)}"/>
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 20%;">
+											<b><h:outputText value="Data de Início Anterior:"/></b>
+										</div>
+										<div class="form-grid-2">
+											<h:outputText value="-" rendered="#{curso.inicioFuncionamento == null}"/>
+											<h:outputText value="#{curso.inicioFuncionamento}"
+												rendered="#{curso.inicioFuncionamento != null}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</div>
+									</div>				
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 20%;">
+											<b><h:outputText value="Nova Data de Início:"/></b>
+										</div>
+										<div class="form-grid-2">
+											<h:outputText value="#{curso.novaDataInicioFuncionamento}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</div>
+									</div>
+									
+									<br/>
+									<div class="titulo cinza">Portaria(s)</div>
+									
+									<h:panelGroup rendered="#{empty curso.portarias}">
+										<i>Não há portaria(s) associada(s) ao curso.</i>
+										<br/>
+										<br/>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{not empty curso.portarias}">
+										<table class="listagem">
+											<body>
+												<ui:repeat var="portaria" value="#{curso.portarias}">
+													<tr>
+														<td style="border-left: 0px; border-right: 0px;">
+															<div class="form-container">
+																<div class="form-grid-2" style="width: 15%;">
+																	<b><h:outputText value="Número:" /></b>						
+																</div>
+																<div class="form-grid-2" style="width: 10%;">
+																	<h:outputText value="#{portaria.nrPortaria}" />
+																</div>
+																
+																<div class="form-grid-2" style="width: 15%;">
+																	<b><h:outputText value="Data da Publicação:" /></b>						
+																</div>
+																<div class="form-grid-2" style="width: 10%;">
+																	<h:outputText value="#{portaria.dataPubicacao}" >
+																		<f:convertDateTime pattern="dd/MM/yyyy" />
+																	</h:outputText>
+																</div>					
+															</div>
+															
+															<div class="form-container">
+																<div class="form-grid-2" style="width: 15%;">
+																	<b><h:outputText value="Endereço Eletrônico:"/></b>
+																</div>
+																<div class="form-grid-2">
+																	<h:outputLink value="#{portaria.urlPortaria}" target="_blank">
+																		<h:outputText  value="#{portaria.urlPortaria}"/>
+																		<h:outputText value="" rendered="#{empty portaria.urlPortaria}"/>
+																	</h:outputLink>						
+																</div>
+															</div>
+															
+															<div class="form-container">
+																<div class="form-grid-2" style="width: 15%;">
+																	<b><h:outputText value="Descrição:" /></b>						
+																</div>
+																<div class="form-grid-2" >
+																	<h:outputText value="#{portaria.descricao}" rendered="#{portaria.descricao != null}" />
+																	<h:outputText value="-" rendered="#{portaria.descricao == null}" />
+																</div>					
+															</div>
+														</td>
+													</tr>
+												</ui:repeat>
+											</body>
+										</table>
+									</h:panelGroup>
+									
+								</h:panelGroup>
+							</ui:repeat>
+						</h:panelGroup>
+						
+						<br/>
+						<rich:collapsiblePanel header="Histórico" switchType="client" expanded="false">
+						
+							<div class="form-container">
+								<div class="form-grid-4">
+									<table class="listagem">
+										
+										<thead>
+											<tr>
+												<th>Usuário</th>
+												<th>Data</th>
+												<th>Situação</th>
+											</tr>
+										</thead>
+										
+										<c:forEach items="#{homologarAlteracaoProgCursoMBean.obj.historicoSolicitacao}" var="s">
+											<tr>
+												<td>
+													<h:outputText value="#{s.nomePessoa} ( #{s.nomeFuncao} )"/>
+												</td>
+												<td>
+													<h:outputText value="#{s.dataCadastro}">
+														<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>  
+													</h:outputText>
+												</td>
+												<td>
+													<h:outputText value="#{s.descricaoStatus}"/>
+												</td>
+											</tr>
+											<tr>
+												<td colspan="3">
+													<b><h:outputText value="Justificativa/Parecer:"/> </b>
+													<h:outputText value="#{s.observacao}"/>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+								</div>
+							</div>
+						
+						
+						
+				       	<br/>		            
+				       	</rich:collapsiblePanel>
+				       	<br/>
+				       
+						
+						<div class="form-container">
+							<h:panelGroup layout="block" styleClass="form-grid-4"
+								rendered="#{!homologarAlteracaoProgCursoMBean.apenasVisualizar}">
+								<div class="titulo">
+									Parecer
+								</div>
+								
+								<div class="${homologarInicioFuncCursoMBean.moduloGestaoPPG ? 'form-grid-4' : 'form-grid-4 obrigatorio'}">
+									<h:outputLabel for="parecer" value="Descrição"/>
+									<h:inputTextarea id="parecer" rows="5" maxlength="4000"  
+										value="#{homologarAlteracaoProgCursoMBean.obj.observacao}"
+										onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdObservacao');" 
+										onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdObservacao');"
+										onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdObservacao');"/>
+									Quantidade de caracteres digitados:
+								<span id="qtdObservacao">${empty homologarAlteracaoProgCursoMBean.obj.observacao.length() ? '0' : homologarAlteracaoProgCursoMBean.obj.observacao.length()}</span>/4000
+								</div>
+								
+								<c:if test="#{homologarAlteracaoProgCursoMBean.mostrarAnexoPortaria}">
+									<c:if test="#{!homologarAlteracaoProgCursoMBean.existeArquivoPortariaCNE}">
+										<div class="form-grid-4">
+											<h:outputLabel for="anexoPortariaCNE" value="Anexo da Portaria do CNE:"/>
+											<div class="form-container">
+												<t:inputFileUpload size="46" style="width:46%" styleClass="upload_file" value="#{homologarAlteracaoProgCursoMBean.anexoPortariaCNE}" id="anexoPortariaCNE"/>
+												<h:commandLink action="#{homologarAlteracaoProgCursoMBean.anexarArquivoPortariaCNE}" title="Anexar">
+													<h:graphicImage url="/images/adicionar.png"/>
+												</h:commandLink>
+												<h:graphicImage value="/images/ico-help.png" style="margin-left: 5px;" title="Deve ser anexado o documento da Portaria do CNE associado à mudança do nome do curso ou do programa."/>
+											</div>
+										</div>
+									</c:if>
+									<c:if test="#{homologarAlteracaoProgCursoMBean.existeArquivoPortariaCNE}">
+										<h:panelGroup layout="block" styleClass="form-grid-4" id="anexos">
+											<div class="area-legendas">
+												<span>
+													<h:graphicImage value="/images/remover.png"/>: Remover
+												</span>
+											</div>
+											<table class="listagem">
+												<caption>Anexo da Portaria do CNE</caption>
+												<thead>
+													<tr>
+														<th>Nome</th>
+														<th>Tipo</th>
+														<th>Tamanho</th>
+														<th></th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><h:outputText value="#{homologarAlteracaoProgCursoMBean.arquivoPortariaCNE.nome}" escape="false" /></td>
+														<td><h:outputText value="#{homologarAlteracaoProgCursoMBean.arquivoPortariaCNE.contentType}"/></td>
+														<td><h:outputText value="#{homologarAlteracaoProgCursoMBean.arquivoPortariaCNE.size}"/></td>
+														<td style="text-align: center; width: 1%;">
+															<h:commandLink title="Remover" onclick="return confirm('Deseja realmente remover este arquivo?');">
+																<h:graphicImage value="/images/remover.png"/>
+																<f:ajax render="@form" execute="@form" listener="#{homologarAlteracaoProgCursoMBean.removerAnexoPortariaCNE}"/>
+															</h:commandLink>
+														</td>
+													</tr>
+												</tbody>
+											</table>
+										</h:panelGroup>
+									</c:if>
+								</c:if>
+								
+								<sucupira:confirmacaoCPFSenha/>
+							</h:panelGroup>
+						</div>
+						
+                        <br />
+                        
+						<div class="form-container">
+							<div align="center">
+								<c:if test="#{!homologarAlteracaoProgCursoMBean.apenasVisualizar}">
+									<h:commandButton styleClass="btn" id="homologar" style="width: 15%;"
+										value="Homologar" action="#{homologarAlteracaoProgCursoMBean.homologar}">
+										<f:param name="operacao" value="#{homologarAlteracaoProgCursoMBean.operacaoHomologar}"/>
+									</h:commandButton>									
+									
+									<h:commandButton styleClass="btn" id="retornar" style="width: 15%;"
+										value="Retornar" action="#{homologarAlteracaoProgCursoMBean.retornar}"
+										rendered="#{homologarAlteracaoProgCursoMBean.mostrarBotaoRetornar }">
+										<f:param name="operacao" value="#{homologarAlteracaoProgCursoMBean.operacaoRetornar}"/>
+									</h:commandButton>
+										
+									<h:commandButton styleClass="btn" id="recusar" style="width: 15%;"
+										value="Recusar" action="#{homologarAlteracaoProgCursoMBean.recusar}"
+										rendered="#{homologarAlteracaoProgCursoMBean.mostrarBotaoRecusar}">
+										<f:param name="operacao" value="#{homologarAlteracaoProgCursoMBean.operacaoRecusar}"/>
+									</h:commandButton>
+									
+									<h:commandButton styleClass="btn" id="retornarCoordAreaAv" style="width: 18%;"
+										value="Retornar para Área" action="#{homologarAlteracaoProgCursoMBean.retornar}"
+										rendered="#{homologarAlteracaoProgCursoMBean.mostrarBotaoRetornarCAPES }">
+										<f:param name="operacao" value="#{homologarAlteracaoProgCursoMBean.operacaoRetornar}"/>
+									</h:commandButton>
+									
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+										action="#{homologarAlteracaoProgCursoMBean.cancelar}" 
+										onclick="if(!cancelarOperacao()) return false">
+									</h:commandButton>
+								</c:if>
+								
+								<c:if test="#{homologarAlteracaoProgCursoMBean.apenasVisualizar}">
+									<input type="button" class="btn" value="Voltar" onclick="javascript:history.go(-1)" style="width: 15%;"/>
+								</c:if>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+			<script type="text/javascript">
+
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:parecer")), function(i, val) {
+						 contarCaracteres(val, 'qtdObservacao');
+					 });
+				});
+		</script>
+		</ui:define>
+	</ui:composition>
+
+</html>

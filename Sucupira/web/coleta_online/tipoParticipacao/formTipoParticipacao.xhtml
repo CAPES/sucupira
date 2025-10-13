@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Participação do Participante Externo</li>
+				<li>Cadastrar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form>
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{tipoParticipacaoMBean.irParaListar()}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Participações do Participante Externo
+						</h:commandLink>
+					</div>
+				</div>						
+				<div id="conteudo">
+						<div class="grid_16 painel azul">
+							<div class="conteudo-painel">							
+								<div class="titulo">
+									Dados da Participação do Participante Externo
+								</div>						
+								
+								<div class="form-container">
+									<div class="form-grid-3 obrigatorio">	
+										<h:outputLabel value="Participação do Participante Externo" />
+										<h:inputText id="nomeParticipante" label="Participação do Participante Externo"	value="#{tipoParticipacaoMBean.obj.nome}" />
+									</div>
+								</div>
+								
+								<div class="form-container">									
+									<div class="form-grid-4 obrigatorio" align="center">							
+										<h:commandButton styleClass="btn" id="btnCadastrar" action="#{tipoParticipacaoMBean.cadastrar}" 
+											value="Cadastrar" style="width: 15%;" rendered="#{!tipoParticipacaoMBean.alterar}"/>	
+										
+										<h:commandButton styleClass="btn" id="btnAlterar" action="#{tipoParticipacaoMBean.alterar}" 
+											value="Alterar" style="width: 15%;" rendered="#{tipoParticipacaoMBean.alterar}"/>	
+										
+										<h:commandButton styleClass="btn" id="btnCancelarAlterar" value="Cancelar" action="#{tipoParticipacaoMBean.cancelarAlterar()}" 
+										immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{tipoParticipacaoMBean.alterar}"/>	
+										
+										<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{tipoParticipacaoMBean.cancelar}" 
+										immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{!tipoParticipacaoMBean.alterar}"/>	
+									</div>
+								</div>
+								<br/>		
+							</div>
+						</div>
+					</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

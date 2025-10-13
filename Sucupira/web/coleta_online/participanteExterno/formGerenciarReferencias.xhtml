@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+		"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:ui="http://java.sun.com/jsf/facelets"
+	  xmlns:h="http://java.sun.com/jsf/html"
+	  xmlns:f="http://java.sun.com/jsf/core"
+	  xmlns:c="http://java.sun.com/jsp/jstl/core"
+	  xmlns:a4j="http://richfaces.org/a4j"
+	  xmlns:rich="http://richfaces.org/rich"
+	  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_coleta.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Participante Externo</li>
+			<li>Gerenciar Referências</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo_portal">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Dados do Participante Externo
+					</div>
+					<div class="form-container">
+						<div class="form-grid-4">
+							<b><h:outputText value="Programa: " /></b>
+							<h:outputText value="#{manutencaoParticipanteProgramaIesMBean.obj.programaInstituicaoEnsino.programa.nome}" />
+						</div>
+						<div class="form-grid-4">
+							<b><h:outputText value="Nome: " /></b>
+							<h:outputText value="#{manutencaoParticipanteProgramaIesMBean.obj.pessoa.nmPessoa}" />
+						</div>
+						<div class="form-grid-4">
+							<b><h:outputText value="Documento: " /></b>
+							<h:outputText value="#{manutencaoParticipanteProgramaIesMBean.obj.pessoa.tipoIdentificador.dsTipoIdentificador}" /> -
+							<h:outputText value="#{manutencaoParticipanteProgramaIesMBean.obj.pessoa.dsIdentificadorRegistrado}" />
+						</div>
+						<div class="form-grid-4">
+							<b><h:outputText value="E-mail: " /></b>
+							<h:outputText value="#{manutencaoParticipanteProgramaIesMBean.obj.pessoa.correioEletronico.dsCorreioEletronico}" />
+						</div>
+						<div class="form-grid-4">
+							<b><h:outputText value="Tipos de Participação no Programa: " /></b>
+							<c:forEach items="#{manutencaoParticipanteProgramaIesMBean.obj.tiposParticipacao}" var="tipo" varStatus="tipoStatus">
+								<c:if test="${tipoStatus.index > 0}">
+									<h:outputText value=", " />
+								</c:if>
+								<h:outputText value="#{tipo.tipoParticipacao.nome}" />
+							</c:forEach>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 3%;">
+					<br/>
+					<h:selectBooleanCheckbox id="checkAno" value="#{manutencaoParticipanteProgramaIesMBean.checkAno}"
+											 onclick="check('form:checkAno'), notcheck('form:checkPeriodo')">
+						<f:ajax event="change" execute="@form" listener="#{manutencaoParticipanteProgramaIesMBean.limpaPeriodo()}" render="form:periodoInicial form:periodoFinal form:ano"/>
+					</h:selectBooleanCheckbox>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-3" style="width: 12%;" >
+						<h:outputLabel for="ano" value="Ano"/>
+						<h:inputText id="ano" label="Ano" value="#{manutencaoParticipanteProgramaIesMBean.anoReferencias}"
+									 maxlength="4" alt="9999" onclick="check('form:checkAno'), notcheck('form:checkPeriodo')">
+							<f:ajax event="focus" execute="@form" listener="#{manutencaoParticipanteProgramaIesMBean.limpaPeriodo()}" render="form:periodoInicial form:periodoFinal form:ano "/>
+						</h:inputText>
+					</div>
+				</div>
+				<h:panelGroup>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkPeriodo" value="#{manutencaoParticipanteProgramaIesMBean.checkPeriodo}"
+													 onclick="check('form:checkPeriodo'), notcheck('form:checkAno'), limparCampo('form:ano')"/>
+						</div>
+						<div class="form-grid-2"  onclick="check('form:checkPeriodo'), notcheck('form:checkAno'), limparCampo('form:ano')">
+							<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+							<rich:calendar converter="dateConverterPeriodo"  id="periodoInicial" datePattern="dd/MM/yyyy" inputStyle="width: 20%;"
+										   value="#{manutencaoParticipanteProgramaIesMBean.dataInicial}" enableManualInput="true" title="Data Inicial"
+										   oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+							à
+							<rich:calendar converter="dateConverterPeriodo"  id="periodoFinal" datePattern="dd/MM/yyyy" inputStyle="width: 20%;"
+										   value="#{manutencaoParticipanteProgramaIesMBean.dataFinal}" enableManualInput="true" title="Data Final"
+										   oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+						</div>
+					</div>
+				</h:panelGroup>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+					<h:commandButton styleClass="btn" id="consultar" value="Consultar"
+									 action="#{manutencaoParticipanteProgramaIesMBean.atualizarReferencias}" style="width: 15%;" />
+					&nbsp;
+					<h:commandButton styleClass="btn" id="btnCancelar1" style="width: 15%;" value="Cancelar"
+									 action="#{manutencaoParticipanteProgramaIesMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+				</div>
+			</div>
+
+			<!--				<div class="form-container">-->
+			<!--						<div class="form-grid-1 obrigatorio" style="width: 2%;">-->
+			<!--							<h:outputLabel value="Ano:"/>-->
+			<!--						</div>-->
+			<!--						-->
+			<!--						<div class="form-grid-1" style="width: 5%;">-->
+			<!--							<h:inputText id="ano" maxlength="4" size="4" alt="inteiro" value="#{manutencaoParticipanteProgramaIesMBean.anoReferencias}"/>-->
+			<!--						</div>-->
+			<!--						-->
+			<!--						<div class="form-grid-1" style="width: 6%;">-->
+			<!--							<h:commandLink style="width: 17%;" id="btn_form_ano" action="#{manutencaoParticipanteProgramaIesMBean.atualizarReferencias}">-->
+			<!--								<h:graphicImage value="/images/refresh.png" title="Clique aqui para atualizar as referências do participante externo conforme o ano informado."/>-->
+			<!--								<f:param name="acao" value="referencias" />-->
+			<!--								<f:param name="id_participante" value="#{manutencaoParticipanteProgramaIesMBean.obj.id}" />-->
+			<!--							</h:commandLink>-->
+			<!--						</div>-->
+			<!--					</div>-->
+			<!--				<br/>-->
+			<rich:collapsiblePanel header="Referências de Produção (${manutencaoParticipanteProgramaIesMBean.producoes.size()})" switchType="client" expanded="false">
+				<h:panelGroup rendered="#{not empty manutencaoParticipanteProgramaIesMBean.producoes}">
+					<table class="listagem">
+						<thead>
+						<tr>
+							<th>Tipo de Produção</th>
+							<th>Nome da Produção</th>
+							<th></th>
+						</tr>
+						</thead>
+
+						<c:forEach items="#{manutencaoParticipanteProgramaIesMBean.producoes}" var="p">
+							<tr>
+								<td>
+									<h:outputText value="#{p.tipo.nome}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.nome}"/>
+								</td>
+								<td width="1%">
+									<h:commandLink action="#{producaoMBean.preAlterar}">
+										<h:graphicImage value="/images/selecionar.png" alt="Alterar" title="Alterar"/>
+										<f:param name="idProducao" value="#{p.id}"/>
+									</h:commandLink>
+								</td>
+							</tr>
+						</c:forEach>
+					</table>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{empty manutencaoParticipanteProgramaIesMBean.producoes}">
+					<b>Não existem Referências de Produção para o Participante Externo</b>
+				</h:panelGroup>
+				<br/>
+			</rich:collapsiblePanel>
+			<br/>
+			<rich:collapsiblePanel header="Referências de Projeto de Pesquisa (${manutencaoParticipanteProgramaIesMBean.projetosPesquisa.size()})" switchType="client" expanded="false">
+				<div class="form-container">
+					<div class="form-grid-4">
+						<h:panelGroup rendered="#{not empty manutencaoParticipanteProgramaIesMBean.projetosPesquisa}">
+							<table class="listagem">
+								<thead>
+								<tr>
+									<th>Projeto de Pesquisa</th>
+									<th>Situação</th>
+									<th>Inicio</th>
+									<th>Período de Atuação</th>
+									<th></th>
+								</tr>
+								</thead>
+
+								<c:forEach items="#{manutencaoParticipanteProgramaIesMBean.projetosPesquisa}" var="p">
+									<tr>
+										<td>
+											<h:outputText value="#{p.nome}"/>
+										</td>
+										<td style="width:15%;">
+											<h:outputText value="#{p.situacaoAtual.situacao.nome}"/>
+										</td>
+										<td style="width:15%;">
+											<h:outputText value="#{p.dataInicio}">
+											   <f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</td>
+
+										<td>
+											<h:outputText value="#{manutencaoParticipanteProgramaIesMBean.getMembroDataInicio(p.id)}"/> a
+											<h:outputText rendered="#{manutencaoParticipanteProgramaIesMBean.getMembroDataFim(p.id) != null}" value="#{manutencaoParticipanteProgramaIesMBean.getMembroDataFim(p.id)}"/>
+											<h:outputText rendered="#{manutencaoParticipanteProgramaIesMBean.getMembroDataFim(p.id) == null}" value="-"/>
+										</td>
+										<td width="1%">
+											<h:commandLink action="#{projetoPesquisaMBean.preAlterar}">
+												<h:graphicImage value="/images/selecionar.png" alt="Alterar" title="Alterar"/>
+												<f:param name="id_projeto" value="#{p.id}"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</c:forEach>
+							</table>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{empty manutencaoParticipanteProgramaIesMBean.projetosPesquisa}">
+							<b>Não existem Referências de Projeto de Pesquisa para o Participante Externo</b>
+						</h:panelGroup>
+					</div>
+				</div>
+				<br/>
+			</rich:collapsiblePanel>
+			<br/>
+			<rich:collapsiblePanel header="Referências de trabalho de Conclusão (${manutencaoParticipanteProgramaIesMBean.trabalhosConclusao.size()})" switchType="client" expanded="false">
+
+				<div class="form-container">
+					<div class="form-grid-4">
+						<h:panelGroup rendered="#{not empty manutencaoParticipanteProgramaIesMBean.trabalhosConclusao}">
+							<table class="listagem">
+								<thead>
+								<tr>
+									<th>Tipo de Participação</th>
+									<th>Trabalho de Conclusão</th>
+									<th>Tipo de Trabalho</th>
+									<th></th>
+								</tr>
+								</thead>
+
+								<c:forEach items="#{manutencaoParticipanteProgramaIesMBean.trabalhosConclusao}" var="t">
+									<tr>
+										<td>
+											Membro da Banca
+										</td>
+										<td>
+											<h:outputText value="#{t.producao.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{t.producao.subtipo.nome}"/>
+										</td>
+										<td width="1%">
+											<h:commandLink action="#{manutencaoTrabalhoConclusaoMBean.preAlterar}" title="Alterar" >
+												<f:param name="id_trabalho" value="#{t.id}" />
+												<h:graphicImage value="/images/selecionar.png" />
+											</h:commandLink>
+										</td>
+									</tr>
+								</c:forEach>
+							</table>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{empty manutencaoParticipanteProgramaIesMBean.trabalhosConclusao}">
+							<b>Não existem Referências de Trabalho de Conclusão para o Participante Externo</b>
+						</h:panelGroup>
+					</div>
+				</div>
+				<br/>
+			</rich:collapsiblePanel>
+			<br/>
+			<rich:collapsiblePanel header="Referências de Discente (${manutencaoParticipanteProgramaIesMBean.orientacoes.size()})" switchType="client" expanded="false">
+				<div class="form-container">
+					<div class="form-grid-4">
+						<h:panelGroup rendered="#{not empty manutencaoParticipanteProgramaIesMBean.orientacoes}">
+							<table class="listagem">
+								<thead>
+								<tr>
+									<th>Discente</th>
+									<th>Tipo de Participação</th>
+									<th>Nível</th>
+									<th>Período</th>
+									<th></th>
+								</tr>
+								</thead>
+
+								<c:forEach items="#{manutencaoParticipanteProgramaIesMBean.orientacoes}" var="o">
+									<tr>
+										<td>
+											<h:outputText value="#{o.discente.nome}"/>
+										</td>
+										<td>
+											<c:if test="${o.inPrincipal}">
+												<h:outputText value="Orientador Principal"/>
+											</c:if>
+											<c:if test="${!o.inPrincipal}">
+												<h:outputText value="Coorientador"/>
+											</c:if>
+										</td>
+										<td>
+											<h:outputText value="#{o.discente.grauAcademico.denominacao}"/>
+										</td>
+										<td>
+											<h:outputText value="#{o.inicio}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText> a
+											<h:outputText value="#{o.fim}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</td>
+										<td width="1%">
+											<h:commandLink action="#{manutencaoDiscenteMBean.preAlterar}">
+												<f:param name="id_discente" value="#{o.discente.id}"/>
+												<h:graphicImage value="/images/selecionar.png" alt="Alterar" title="Alterar"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</c:forEach>
+							</table>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{empty manutencaoParticipanteProgramaIesMBean.orientacoes}">
+							<b>Não existem Referências de Discente para o Participante Externo</b>
+						</h:panelGroup>
+					</div>
+				</div>
+				<br/>
+			</rich:collapsiblePanel>
+			<br/>
+			<rich:collapsiblePanel header="Referências de Turmas (${manutencaoParticipanteProgramaIesMBean.turmas          .size()})" switchType="client" expanded="false">
+				<div class="form-container">
+					<div class="form-grid-4">
+						<h:panelGroup rendered="#{not empty manutencaoParticipanteProgramaIesMBean.turmas}">
+							<table class="listagem">
+								<thead>
+								<tr>
+									<th>Período/Ano</th>
+									<th>Nome</th>
+									<th>Disciplina</th>
+									<th>Nível</th>
+									<th></th>
+								</tr>
+								</thead>
+
+								<c:forEach items="#{manutencaoParticipanteProgramaIesMBean.turmas}" var="t">
+									<tr>
+										<td>
+											<h:outputText value="#{t.turma.periodoAno}"/>
+										</td>
+										<td>
+											<h:outputText value="#{t.turma.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{t.turma.disciplina.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{t.turma.descricaoGrauTurma}"/>
+										</td>
+										<td width="1%">
+											<h:commandLink action="#{turmaMBean.preAlterar}" >
+												<h:graphicImage value="/images/selecionar.png" alt="Alterar" title="Alterar"/>
+												<f:param name="id_turma" value="#{t.turma.id}"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</c:forEach>
+							</table>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{empty manutencaoParticipanteProgramaIesMBean.turmas}">
+							<b>Não existem Referências de Turmas para o Participante Externo</b>
+						</h:panelGroup>
+					</div>
+				</div>
+				<br/>
+			</rich:collapsiblePanel>
+			<br/>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

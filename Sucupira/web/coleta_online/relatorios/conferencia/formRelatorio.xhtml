@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de Conferência</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="titulo">
+								Dados para Consulta
+							</div>
+							
+												
+							<div class="form-container obrigatorio">
+								<div class="form-grid-4">
+									<h:messages id="mensagem" for="form:subtipo" errorClass="mensagem erro"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Categoria:"/>
+									<h:selectOneMenu id="subtipo" value="#{relatorioConferenciaProgramaMBean.valor}" style="width:40%;">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{relatorioConferenciaProgramaMBean.itens}"/>
+										<f:ajax event="change" render="@form"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<h:panelGroup layout="block" id="anoReferencia">
+								<h:panelGroup styleClass="form-container obrigatorio" rendered="#{relatorioConferenciaProgramaMBean.exibirAnoReferencia}">
+									<div class="form-grid-1" style="width: 12%;">
+										<h:outputLabel value="Ano de Referência:"/>
+										<h:inputText id="ano" maxlength="4" size="4" alt="ano" value="#{relatorioConferenciaProgramaMBean.ano}" style="width:40%;"/>
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+	
+							<h:panelGroup layout="block" styleClass="form-container" id="linhaPesquisa">
+								<c:if test="#{relatorioConferenciaProgramaMBean.checkProjetoPesquisa}">
+									<div class="form-container">
+										<div class="form-grid-2">
+											<h:outputLabel value="Linha de Pesquisa - Área de Concentração: "/>
+											<h:selectOneMenu id="idLinhaPesquisa" value="#{relatorioProjetoPesquisaConferenciaMBean.idLinhaPesquisa}" >
+												<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+												<f:selectItems value="#{relatorioConferenciaProgramaMBean.linhasPesquisa}"/>
+											</h:selectOneMenu>
+										</div>
+									</div>
+								</c:if>
+							</h:panelGroup>
+							
+							<c:if test="#{relatorioConferenciaProgramaMBean.checkProducaoIntelectual}">
+								<h:panelGroup layout="block" styleClass="form-container" id="tipoProducao">
+									<div class="form-container">
+										<div class="form-grid-2">
+											<h:outputLabel value="Tipo da Produção:" />
+											<h:selectOneMenu id="idTipos" value="#{relatorioConferenciaProgramaMBean.idTipoProducao}" >
+												<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+												<f:selectItems value="#{relatorioConferenciaProgramaMBean.tiposProducaoIntelectual}" />
+												<f:ajax event="change" render="subTipoProducao" />
+											</h:selectOneMenu>
+										</div>
+									</div>
+								</h:panelGroup>
+								<h:panelGroup layout="block" styleClass="form-container" id="subTipoProducao">
+									<div class="form-container">
+										<div class="form-grid-2">
+											<h:outputLabel value="Subtipo da Produção:" />
+											<h:selectOneMenu id="idSubtipos" value="#{relatorioConferenciaProgramaMBean.idSubTipoProducao}" 
+											disabled="#{relatorioConferenciaProgramaMBean.desativarSubtipoProducao}">
+												<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+												<f:selectItems value="#{relatorioConferenciaProgramaMBean.subtiposProducaoIntelectual}"/>
+											</h:selectOneMenu>
+										</div>
+										
+									</div>
+								<br />
+								</h:panelGroup>
+							</c:if>
+							
+							<h:panelGroup id="panelBotoes">
+							
+								<h:panelGroup layout="block" styleClass="form-container" id="agruparPor" rendered="#{!relatorioConferenciaProgramaMBean.xls}">
+									<c:if test="#{relatorioConferenciaProgramaMBean.checkCategoriaDocente}">
+										<div class="form-container obrigatorio">
+											<div class="form-grid-2">
+												<h:outputLabel value="Agrupar por: "/>
+												<h:selectOneMenu id="agrupar" value="#{relatorioConferenciaProgramaMBean.valorAgruparDocente}" >
+													<f:selectItems value="#{relatorioConferenciaProgramaMBean.agruparDocente}"/>
+												</h:selectOneMenu>
+											</div>
+										</div>
+									</c:if>
+								</h:panelGroup>
+							
+								<h:panelGroup id="panelTipos" rendered="#{relatorioConferenciaProgramaMBean.exibirTipos}">
+									<div class="form-container">
+										<div class="form-grid-2 obrigatorio" style="width:40%;" >
+											<h:outputLabel value="Exportar relatório para:"/>
+											<h:selectOneRadio value="#{relatorioConferenciaProgramaMBean.tipoExibicaoRelatorio}" styleClass="radioSimNao">
+												<f:selectItems value="#{relatorioConferenciaProgramaMBean.tiposExibicaoRelatorio}" />
+												<a4j:ajax render=":form:panelBotoes" execute="@this"/>
+											</h:selectOneRadio>
+										</div>
+									</div>
+									
+									<h:panelGroup  rendered="#{relatorioConferenciaProgramaMBean.xls}">
+									
+										<c:if test="#{relatorioConferenciaProgramaMBean.checkLinhaPesquisa}">
+											<div class="form-container">
+												<div class="form-grid-2">
+													<h:outputLabel value="Tipo de Relatório XLS:"/>
+													<h:selectOneRadio id="tipoRelatorioDiscenteXLS" value="#{relatorioLinhaPesquisaConferenciaMBean.tipoRelatorioXLS}" layout="pageDirection">
+												        <f:selectItem itemValue="1" itemLabel="Lista de linhas de pesquisa com projetos" />
+												        <f:selectItem itemValue="2" itemLabel="Lista de linhas de pesquisa com produções intelectuais" />
+												        <f:selectItem itemValue="3" itemLabel="Lista de linhas de pesquisa com trabalhos de conclusão" />
+												    </h:selectOneRadio>	
+												</div>
+											</div>
+										</c:if>
+									
+										<c:if test="#{relatorioConferenciaProgramaMBean.checkDiscente}">
+											<div class="form-container">
+												<div class="form-grid-2">
+													<h:outputLabel value="Tipo de Relatório XLS:"/>
+													<h:selectOneRadio id="tipoRelatorioDiscenteXLS" value="#{relatorioDiscenteConferenciaMBean.tipoRelatorioXLS}" layout="pageDirection">
+												        <f:selectItem itemValue="1" itemLabel="Lista simples de discente, sem informação de Orientador(es)" />
+												        <f:selectItem itemValue="2" itemLabel="Lista replicada de discente, com informação de Orientador(es)" />
+												    </h:selectOneRadio>	
+												</div>
+											</div>
+										</c:if>
+										
+										<c:if test="#{relatorioConferenciaProgramaMBean.checkProjetoPesquisa}">
+											<div class="form-container">
+												<div class="form-grid-2">
+													<h:outputLabel value="Tipo de Relatório XLS:"/>
+													<h:selectOneRadio id="tipoRelatorioProjetoPesquisaXLS" value="#{relatorioProjetoPesquisaConferenciaMBean.tipoRelatorioXLS}" layout="pageDirection">
+												        <f:selectItem itemValue="1" itemLabel="Lista simples de projetos de pesquisa" />
+												        <f:selectItem itemValue="2" itemLabel="Lista replicada de projetos de pesquisa com informação de membros" />
+												        <f:selectItem itemValue="3" itemLabel="Lista replicada de projetos de pesquisa com informação de financiadores" />
+												    </h:selectOneRadio>	
+												</div>
+											</div>
+										</c:if>
+										
+										<c:if test="#{relatorioConferenciaProgramaMBean.checkTrabalhoConclusao}">
+											<div class="form-container">
+												<div class="form-grid-4">
+													<h:outputLabel value="Tipo de Relatório XLS:"/>
+													<h:selectOneRadio id="tipoRelatorioTrabalhoConclusaoXLS" value="#{relatorioTrabalhoConclusaoConferenciaMBean.tipoRelatorioXLS}" layout="pageDirection">
+												        <f:selectItem itemValue="1" itemLabel="Lista simples de trabalhos de conclusão" />
+												        <f:selectItem itemValue="2" itemLabel="Lista replicada de trabalhos de conclusão com informação da banca examinadora" />
+												        <f:selectItem itemValue="3" itemLabel="Lista replicada de trabalhos de conclusão com informação de financiadores" />
+												    </h:selectOneRadio>	
+												</div>
+											</div>
+										</c:if>
+										
+										<c:if test="#{relatorioConferenciaProgramaMBean.checkProducaoIntelectual}">
+											<div class="form-container">
+												<div class="form-grid-2">
+													<h:outputLabel value="Tipo de Relatório XLS:"/>
+													<h:selectOneRadio id="tipoRelatorioProducaoIntelectualXLS" value="#{relatorioProducaoIntelectualConferenciaMBean.tipoRelatorioXLS}" layout="pageDirection">
+												        <f:selectItem itemValue="1" itemLabel="Lista simples de produções intelectuais" />
+												        <f:selectItem itemValue="2" itemLabel="Lista replicada de produções intelectuais com informação de autores" />
+												        <f:selectItem itemValue="3" itemLabel="Lista replicada de produções intelectuais com detalhes da produção" />
+												    </h:selectOneRadio>	
+												</div>
+											</div>
+										</c:if>
+									
+										<c:if test="#{relatorioConferenciaProgramaMBean.proReitor}">
+											<div class="form-container">
+												<div class="form-grid-1" style="width: 3%; margin-left: 0px;">
+													<h:selectBooleanCheckbox id="checkTodos" value="#{relatorioConferenciaProgramaMBean.todosProReitor}">
+													<a4j:ajax render=":form:panelBotoes" execute="@this"/>
+													</h:selectBooleanCheckbox>
+												</div>
+												<div class="form-grid-1" style="width: 25%;"> 
+													Todos os programas da Instituição
+												</div>
+											</div>
+										</c:if>
+									</h:panelGroup>
+								</h:panelGroup>
+							
+								<div class="form-container">
+									<div class="form-grid-4" align="center">
+										<c:if test="#{!relatorioConferenciaProgramaMBean.checkProducaoIntelectual and !relatorioConferenciaProgramaMBean.abrirNovaAba}">
+											<h:commandButton styleClass="btn" id="gerarRelatorio" style="width: 15%;"
+												value="Gerar Relatório" action="#{relatorioConferenciaProgramaMBean.gerarRelatorio}"
+															 onclick="this.form.target='_blank'">
+											</h:commandButton>
+										</c:if>
+										<c:if test="#{!relatorioConferenciaProgramaMBean.checkProducaoIntelectual and relatorioConferenciaProgramaMBean.abrirNovaAba}">
+											<h:commandButton styleClass="btn" id="gerarRelatorio" style="width: 15%;"
+												value="Gerar Relatório" action="#{relatorioConferenciaProgramaMBean.gerarRelatorio}"
+												onclick="this.form.target='_blank'">									
+											</h:commandButton>
+										</c:if>
+										<c:if test="#{relatorioConferenciaProgramaMBean.checkProducaoIntelectual}">
+											<h:commandButton styleClass="btn" id="gerarRelatorio" style="width: 15%;"
+												value="Gerar Relatório" action="#{relatorioConferenciaProgramaMBean.preGerarRelProducao}"
+												onclick="this.form.target='_blank'">
+											</h:commandButton>
+										</c:if>		
+											&nbsp;
+										<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{relatorioConferenciaProgramaMBean.cancelar()}" 
+											immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false; this.form.target='_self'"/>
+									</div>
+								</div>
+								
+								<div class="form-container" style="margin-top: 20px;">
+									<div class="form-grid-4">
+										<h:commandLink value="Gerar excel único com os dados do programa."
+													   action="#{relatorioConferenciaProgramaMBean.gerarExcelUnicoDoPrograma(false)}"
+													   target="_blank">
+										</h:commandLink>
+									</div>
+									<c:if test="#{relatorioConferenciaProgramaMBean.proReitor}">
+										<div class="form-grid-4">
+											<h:commandLink value="Gerar excel único com os dados de todos os programas."
+														   action="#{relatorioConferenciaProgramaMBean.gerarExcelUnicoDoPrograma(true)}"
+														   target="_blank">
+											</h:commandLink>
+										</div>
+									</c:if>
+								</div>
+							
+							</h:panelGroup>
+				       </div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

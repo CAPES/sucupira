@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition>
+	
+		<h:panelGroup rendered="#{empty projetoMinterDinterPublicoMBean.projetos}">
+			<div class="row">
+			  <div class="col-md-12">
+				<div>
+					<em>Este usuário não possui nenhuma solicitação de projeto de Cooperação entre Instituições em andamento.</em>
+				</div>
+			  </div>
+			</div>
+		</h:panelGroup>
+	
+		<h:panelGroup rendered="#{not empty projetoMinterDinterPublicoMBean.projetos}">
+			
+			<div class="row">
+				<div class="col-md-12 table-responsive">
+					<div class="resultados">
+					  <table class="table table-striped table-bordered">
+					
+						<thead>
+							<tr>
+								<th class="noSorter">Número/Ano</th>
+								<th>Programa Promotor</th>
+								<th>IES Receptora</th>
+								<th>Modalidade</th>
+								<th>Tipo</th>
+								<th>Situação</th>
+								<th colspan="3"></th>
+							</tr>
+						</thead>
+						<c:forEach items="#{projetoMinterDinterPublicoMBean.projetos}" var="p">
+							<tr>
+								<td>
+									<h:outputText value="#{p.numeroAno}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.programa.nome}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.iesReceptora.nmPessoa}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.programa.modalidade.nome}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.tipo.denominacao}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.situacao.tipo.nome}"/>
+								</td>
+								<td align="center">
+									<h:commandLink action="#{consultadorPropostaMinterDinterMBean.visualizar(p, true)}" >
+										<span class="icone glyphicon glyphicon-search" title="Visualizar"/>
+									</h:commandLink>
+								</td>
+								
+								<td align="center">
+									<h:commandLink action="#{consultadorPropostaMinterDinterMBean.gerarRelatorio(p,true)}" target="_blank">
+										<span class="icone glyphicon glyphicon-save-file" title="Gerar Relatório"/>
+									</h:commandLink>
+								</td>
+								
+								<td align="center">
+									<h:commandLink action="#{projetoMinterDinterPublicoMBean.selecionarProjeto(p)}" rendered="#{projetoMinterDinterPublicoMBean.isPodeEditar(p)}">
+										<span class="icone glyphicon glyphicon-play-circle" title="Selecionar"/>
+									</h:commandLink>
+									<c:if test="#{!projetoMinterDinterPublicoMBean.isPodeEditar(p)}">
+										<span class="iconeDisabled glyphicon glyphicon-play-circle" title="Selecionar"/>
+									</c:if>
+								</td>
+							</tr>
+						</c:forEach>
+					</table>
+				 </div>
+			  </div>
+	        </div>
+        </h:panelGroup>
+		
+	</ui:composition>
+</html>

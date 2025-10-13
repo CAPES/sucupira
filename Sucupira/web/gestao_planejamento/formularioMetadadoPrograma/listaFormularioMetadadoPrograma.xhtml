@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Formulário Dinâmico</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+
+				<h:panelGroup rendered="#{formularioMetadadoProgramaMBean.autorizadoGerenciar}">
+					<div class="grid_16 painel">
+						<div class="area-legendas destaque">
+							<h:commandLink id="btnCadastro" action="#{formularioMetadadoProgramaMBean.preCadastrarFormulario}">
+								<h:graphicImage value="/images/adicionar.png"/> 
+								Cadastrar Formulário Dinâmico
+							</h:commandLink> 
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkAnoBase" value="#{formularioMetadadoProgramaMBean.checkAnoBase}" />
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkAnoBase')">
+								<h:outputLabel value="Ano Base" for="anoBaseConsulta"/>
+								<h:selectOneMenu id="anoBaseConsulta" value="#{formularioMetadadoProgramaMBean.anoBaseConsulta}" >
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{formularioMetadadoProgramaMBean.anosConsulta}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkEvento" value="#{formularioMetadadoProgramaMBean.checkEvento}" />
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkEvento')">
+								<h:outputLabel value="Evento" for="eventoConsulta"/>
+								<h:selectOneMenu id="eventoConsulta" value="#{formularioMetadadoProgramaMBean.idEventoConsulta}" >
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.eventosFormulario}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkModalidade" value="#{formularioMetadadoProgramaMBean.checkModalidade}" />
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkModalidade')">
+								<h:outputLabel value="Modalidade" for="modalidadeConsulta"/>
+								<h:selectOneMenu id="modalidadeConsulta" value="#{formularioMetadadoProgramaMBean.idModalidadeConsulta}" >
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{formularioMetadadoProgramaMBean.modalidadesConsulta}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkEmRede" value="#{formularioMetadadoProgramaMBean.checkEmRede}" />
+							</div>
+							<div class="form-grid-1" onclick="check('form:checkEmRede')">
+								<h:outputLabel value="Programa em Forma Associativa" for="emRedeConsulta"/>
+								<h:selectOneMenu id="emRedeConsulta" value="#{formularioMetadadoProgramaMBean.emRedeConsulta}" >
+									<f:selectItems value="#{formularioMetadadoProgramaMBean.simNao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkFormacao" value="#{formularioMetadadoProgramaMBean.checkFormacao}" />
+							</div>
+							<div class="form-grid-1" onclick="check('form:checkFormacao')">
+								<h:outputLabel value="Programa de Formação (PROFs)" for="formacaoConsulta"/>
+								<h:selectOneMenu id="formacaoConsulta" value="#{formularioMetadadoProgramaMBean.formacaoConsulta}" >
+									<f:selectItems value="#{formularioMetadadoProgramaMBean.simNao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+							
+								<h:commandButton styleClass="btn" id="consultar" style="width: 15%;"
+									value="Consultar" action="#{formularioMetadadoProgramaMBean.consultar}"/>
+							
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{formularioMetadadoProgramaMBean.cancelar()}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>		
+							
+										
+							</div>									
+						</div>
+						
+					</div>
+				</div>
+				<br />
+				<h:panelGroup id="listaFormularios">
+					<h:panelGroup layout="block" rendered="#{not empty formularioMetadadoProgramaMBean.formularios}">
+			        	<div class="grid_16 painel azul">
+			        		<div class="conteudo-painel">
+			        			<div class="area-legendas">
+			        				<span>
+			        					<h:outputText value="Legenda:"/>
+			        				</span>
+									<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</span>
+									<span>
+										<h:graphicImage value="/images/alterar.png"/>: Alterar
+									</span>
+									<span>
+										<h:graphicImage value="/images/icones/gestao_mat_avaliacao2.png"/>: Copiar
+									</span>
+									<span>
+										<h:graphicImage value="/images/remover.png"/>: Remover
+									</span>
+								</div>
+								<br/>
+								<div class="titulo listagem">
+									Formulários Dinâmicos
+								</div>
+								<div class="form-container" align="center">
+									
+									<table class="listagem tablesorter">
+										<thead>
+											<tr>
+												<th>Nome</th>
+												<th>Evento</th>
+												<th>Modalidade</th>
+												<th>Programa em Forma Associativa?</th>
+												<th>Programa de Formação (PROFs)?</th>
+												<th>Ano Base</th>
+												<th class="noSorter"/>
+												<th class="noSorter"/>
+												<th class="noSorter"/>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="f" value="#{formularioMetadadoProgramaMBean.formularios}">
+												<tr>
+													<td>
+														<h:outputText value="#{f.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{f.evento.denominacao}"/>
+													</td>
+													<td>
+														<h:outputText value="Todas" rendered="#{f.modalidade == null}"/>
+														<h:outputText value="#{f.modalidade.nome}" rendered="#{f.modalidade != null}"/>
+													</td>
+													<td>
+														<h:outputText rendered="#{f.emRede}" value="SIM"/>
+														<h:outputText rendered="#{!f.emRede}" value="NÃO"/>
+													</td>
+													<td>
+														<h:outputText rendered="#{f.programaFormacao}" value="SIM"/>
+														<h:outputText rendered="#{!f.programaFormacao}" value="NÃO"/>
+													</td>
+													<td>
+														<h:outputText value="#{f.descricaoAnoBase}"/>
+													</td>
+													<td width="1%">
+														<h:link outcome="/gestao_planejamento/formularioMetadadoPrograma/viewFormularioMetadadoPrograma?popup=true&amp;id_formulario=#{f.id}" rel="_blank"
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:link>
+													</td>
+													<td width="1%">
+														<h:commandLink action="#{formularioMetadadoProgramaMBean.preAlterarFormulario}" rendered="#{formularioMetadadoProgramaMBean.autorizadoGerenciar}">
+															<f:param name="id_formulario" value="#{f.id}"/>
+															<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+														</h:commandLink>
+														<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar" 
+															rendered="#{!formularioMetadadoProgramaMBean.autorizadoGerenciar}"/>
+													</td>
+													<td width="1%" >
+														<a4j:commandLink oncomplete="openModal();" title="Copiar" action="#{formularioMetadadoProgramaMBean.preCopiarFormulario(f)}" 
+															disabled="#{!f.evento.coletaInformacao}" rendered="#{formularioMetadadoProgramaMBean.autorizadoGerenciar}">
+															<h:graphicImage value="/images/icones/gestao_mat_avaliacao2.png" rendered="#{formularioMetadadoProgramaMBean.isPermiteCopiar(f)}"/>
+															<h:graphicImage value="/images/icones/gestao_mat_avaliacao2_off.png" rendered="#{!formularioMetadadoProgramaMBean.isPermiteCopiar(f)}"/>																								
+														</a4j:commandLink>	
+														
+														<h:graphicImage value="/images/icones/gestao_mat_avaliacao2_off.png" 
+															rendered="#{!formularioMetadadoProgramaMBean.autorizadoGerenciar}"/>																												
+														
+													</td>
+													<td width="1%">
+														<h:commandLink action="#{formularioMetadadoProgramaMBean.removerFormulario}" onclick="return removerInformacao();" 
+															rendered="#{formularioMetadadoProgramaMBean.autorizadoGerenciar}">
+															<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>											 
+															<f:param name="id_formulario" value="#{f.id}"/>
+														</h:commandLink>
+														<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover" 
+															rendered="#{!formularioMetadadoProgramaMBean.autorizadoGerenciar}"/>
+													</td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+									<sucupira:paginacaoListagem valueMBean="#{formularioMetadadoProgramaMBean.controladorPaginacao}" reRender="listaFormularios"
+										metodoCarregamentoDados="#{formularioMetadadoProgramaMBean.carregarDadosListagem}" />
+						        </div>
+			        		</div>
+			        	</div>
+			        </h:panelGroup>
+				</h:panelGroup>
+			</h:form>
+			
+			<div id="modalCopiarFormulario"  title="Ano de destino">
+				<h:form prependId="false" >
+					<h:panelGroup id="divProd">
+					
+						<div class="form-container">
+							<div class="form-container" >
+								<div class="form-grid-4" style="align: center; text-align: center;">																				
+									<h:selectOneMenu id="ano" value="#{formularioMetadadoProgramaMBean.anoDestino}" >
+										<f:selectItems value="#{comboBoxMBean.anosColeta}"/>
+									</h:selectOneMenu>																							
+								</div>
+							</div>									
+						</div>	
+						
+						<br/>					
+						<div class="form-container">
+							<div class="form-container" >
+								<div class="form-grid-4" style="align: center; text-align: center;">																				
+									<a4j:commandButton id="btnContinuar" value="Copiar >>" styleClass="btn" style="width: 40% !important;"
+										action="#{formularioMetadadoProgramaMBean.copiarFormulario}" >										
+									</a4j:commandButton>																							
+								</div>
+							</div>									
+						</div>	
+					</h:panelGroup>	
+				</h:form>
+			</div>
+			
+			<script type="text/javascript">
+
+				jQuery( getId("modalCopiarFormulario")).dialog({
+					width: 300,
+					height: 170,
+					resizable: false,
+			    	modal: true,
+			        autoOpen: false
+			    });
+
+				function openModal() {		 		    
+					jQuery( getId("modalCopiarFormulario")).dialog( "open" );
+				};			
+				
+				function closeModal(){
+					jQuery( getId("modalCopiarFormulario")).dialog("destroy");
+				};
+			</script>
+			
+		</ui:define>
+	</ui:composition>
+</html>

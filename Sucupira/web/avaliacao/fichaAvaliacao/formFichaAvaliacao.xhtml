@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Ficha de Avaliação</li>
+				<li>Cadastrar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="listarFichas" action="#{fichaAvaliacaoMBean.listar}">
+							<h:graphicImage value="/images/listagem.png"/>
+								Listar Fichas de Avaliação
+						</h:commandLink>
+					</div>
+				</div>
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="form-container">
+							<div class="titulo_azul" style="width:32%">
+								(1)Ficha de Avaliação
+							</div>
+							<div class="titulo_cinza" style="width:34%">
+								(2)Quesito
+							</div>
+							<div class="titulo_cinza" style="width:32%;">
+								(3)Resumo			
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel value="Denominação"/>
+								<h:inputText id="nomeDenominacao" value="#{fichaAvaliacaoMBean.obj.nome}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup class="form-container" id="tipoAvaliacao">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Tipo da Avaliação"/>
+								<h:selectOneMenu id="comboTipoAvaliacao" value="#{fichaAvaliacaoMBean.tipoAvaliacao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{fichaAvaliacaoMBean.tiposAvaliacao}"/>
+									<f:ajax event="change" execute="@this" render="periodoAvaliacao etapaAvaliacao"
+										listener="#{fichaAvaliacaoMBean.selecionaTipoAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup class="form-container" id="periodoAvaliacao">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Período de Avaliação"/>
+								<h:selectOneMenu id="comboPeriodoAvaliacao" value="#{fichaAvaliacaoMBean.periodoAvaliacao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{fichaAvaliacaoMBean.periodosAvaliacao}"/>
+									<f:ajax event="change" execute="@this" render="etapaAvaliacao"
+										listener="#{fichaAvaliacaoMBean.selecionaPeriodoAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup class="form-container" id="etapaAvaliacao">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Etapa da Avaliação"/>
+								<h:selectOneMenu id="comboEtapaAvaliacao" value="#{fichaAvaliacaoMBean.obj.etapa.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{fichaAvaliacaoMBean.etapasAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Modalidade do Programa"/>
+								<h:selectOneMenu id="modalidadePrograma" value="#{fichaAvaliacaoMBean.obj.modalidade.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{fichaAvaliacaoMBean.modalidadesPrograma}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Grupo de Conceito"/>
+								<h:selectOneMenu id="grupoConceito" value="#{fichaAvaliacaoMBean.obj.grupoConceito.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{fichaAvaliacaoMBean.gruposConceito}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{fichaAvaliacaoMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+							
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;"
+									value="Avançar >>" action="#{fichaAvaliacaoMBean.avancarItemQuesito}"/>
+							</div>									
+						</div>
+					</div>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

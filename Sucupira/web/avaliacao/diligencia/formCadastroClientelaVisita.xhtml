@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li><h:outputText value="Clientela de Visita"/></li>
+				<li>
+					<h:outputText value="Alterar" rendered="#{manutencaoClientelaVisitaMBean.alterar}" />
+					<h:outputText value="Cadastrar" rendered="#{!manutencaoClientelaVisitaMBean.alterar}" />
+				</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="form-container">
+							<div class="titulo_azul" style="width:32%">
+								(1)Dados e Diligências
+							</div>
+							<div class="titulo_cinza" style="width:34%">
+								(2)Consultores
+							</div>
+							<div class="titulo_cinza" style="width:32%">
+								(3)Informações Gerais
+							</div>
+						</div>
+
+						<h:panelGroup styleClass="form-container" id="comboAAvaliacao" >
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="areaAvaliacaoCombo" value="Área de Avaliação:"/>
+								<h:selectOneMenu id="areaAvaliacaoCombo" label="areaAvaliacaoCombo"  
+									value="#{manutencaoClientelaVisitaMBean.obj.areaAvaliacao.id}" disabled="#{manutencaoClientelaVisitaMBean.disableArea}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{manutencaoClientelaVisitaMBean.areasAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" id="comboIES" >
+
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIesCadastro" value="#{manutencaoClientelaVisitaMBean.checkIesCadastro}"/>
+							</div>
+							<div class="form-grid-2">
+								
+								<h:outputLabel for="iesCombo" value="Instituição de Ensino Superior:"/>
+								<sucupira:autocomplete id="iesCombo" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									value="#{manutencaoClientelaVisitaMBean.obj.instituicao.nmPessoa}" 
+									valueId="#{manutencaoClientelaVisitaMBean.obj.instituicao.id}" onclick="check('form:checkIesCadastro')"/>
+								
+							</div>
+						</h:panelGroup>
+						
+						<br />
+						
+						<div class="form-grid-4"  align="center">
+								
+								<h:commandButton styleClass="btn" id="btnConsultar" action="#{manutencaoClientelaVisitaMBean.consultaCadastro}"
+								value="Consultar" style="width: 15%;" />	
+								
+								<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" action="#{manutencaoClientelaVisitaMBean.cancelar()}" 
+								immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" />
+						</div>
+						
+						
+						
+						<div class="form-grid-4" >
+						
+							<br/>
+							<div class="area-legendas">
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/relatorio.png" />: Gerar Relatório
+								</span>
+								<span>
+									<h:graphicImage value="/images/selecionar.png" />: Selecionar
+								</span>
+							</div>
+							<br/>
+						
+							<h:panelGroup rendered="#{manutencaoClientelaVisitaMBean.diligencia != null and manutencaoClientelaVisitaMBean.alterar}">
+								<div class="form-container painel">
+									<div class="titulo">Proposta Associada</div>
+									<table class="listagem tablesorter">
+										<thead>
+											<tr>
+												<th class="noSorter">Número/Ano</th>
+												<th>Programa</th>
+												<th>Instituição de Ensino</th>
+												<th>Área de Avaliação</th>
+												<th>Modalidade</th>
+												<th>Situação</th>
+												<th class="noSorter"></th>
+												<th class="noSorter"></th>
+											</tr>
+										</thead>
+										
+										<tr>
+											<td>
+												<h:outputText value="#{manutencaoClientelaVisitaMBean.diligencia.proposta.numeroAno}"/>
+											</td>
+											<td>
+												<h:outputText value="#{manutencaoClientelaVisitaMBean.diligencia.proposta.descricaoPrograma}"/>
+											</td>
+											<td>
+												<h:outputText value="#{manutencaoClientelaVisitaMBean.diligencia.proposta.intituicaoEnsino.instituicao.nomeSigla}"/>
+											</td>
+											<td>
+												<h:outputText value="#{manutencaoClientelaVisitaMBean.diligencia.proposta.areaAvaliacao.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{manutencaoClientelaVisitaMBean.diligencia.proposta.modalidade.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{manutencaoClientelaVisitaMBean.diligencia.proposta.situacao.tipo.nome}"/>
+											</td>
+											<td class="noSorter">
+												<h:commandLink action="#{consultadorPropostaMBean.visualizar(manutencaoClientelaVisitaMBean.diligencia.proposta)}">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:commandLink>
+											</td>
+											<td class="noSorter">
+												<h:commandLink action="#{relatorioGeralPropostaMBean.gerarRelatorio(manutencaoClientelaVisitaMBean.diligencia.proposta,false)}">
+													<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+												</h:commandLink>
+											</td>
+										</tr>
+										
+										<tr>
+											<td colspan="9">
+											
+												<table class="listagem" align="center">
+												
+													<caption>Diligências Solicitadas à Proposta</caption>
+												
+													<thead>
+														<tr>
+															<th class="noSorter">Número/Ano</th>
+															<th class="noSorter">Tipo de Etapa</th>
+															<th class="noSorter">Tipo de Diligência</th>
+															<th class="noSorter">Status da Diligência</th>
+															<th class="noSorter">Data da Solicitação</th>
+															<th class="noSorter">Situação</th>
+															<th class="noSorter"></th>
+															<th class="noSorter"></th>
+														</tr>
+													</thead>
+												
+														<tr>
+															<td>
+																<h:outputText value="#{manutencaoClientelaVisitaMBean.diligencia.diligencia.numeroAno}"/>
+															</td>
+															<td>
+																<h:outputText value="#{manutencaoClientelaVisitaMBean.diligencia.diligencia.tipoEtapa.nmTipoEtapa}"/>
+															</td>
+															<td>
+																<h:outputText value="#{manutencaoClientelaVisitaMBean.diligencia.tiposSubDiligencia}" />
+															</td>
+															<td>
+																<h:outputText value="#{manutencaoClientelaVisitaMBean.diligencia.diligencia.nomeStatus}"/>
+															</td>
+															<td>
+																<h:outputText value="#{manutencaoClientelaVisitaMBean.diligencia.diligencia.dataCadastro}">
+																	<f:convertDateTime pattern="dd/MM/yyyy"/>
+																</h:outputText>
+															</td>
+															<td>
+																<h:outputText value="#{manutencaoClientelaVisitaMBean.diligencia.subDiligencias[0].situacaoSubDiligencia.tipo.nome}" />
+															</td>
+															
+															<td class="noSorter">
+																<h:commandLink action="#{consultadorDiligenciaMBean.visualizar(manutencaoClientelaVisitaMBean.diligencia,false)}">
+																	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+																</h:commandLink>
+															</td>
+															
+															<td class="noSorter">
+																<h:commandLink action="#{manutencaoClientelaVisitaMBean.selecionar(manutencaoClientelaVisitaMBean.diligencia)}">
+																	<h:graphicImage value="/images/selecionar.png" alt="Selecionar" 
+																		title="Selecionar"/>
+																</h:commandLink>
+															</td>
+															
+														</tr>
+												</table>
+											</td>
+										</tr>
+										
+									</table>
+								</div>
+								<br />
+							</h:panelGroup>
+						
+							<h:panelGroup class="form-container" id="listaProposta" rendered="#{not empty manutencaoClientelaVisitaMBean.listaPropostas}">
+								
+								<div class="form-container" >
+									
+									<div class="form-container painel">
+									
+										<div class="titulo">Propostas Disponíveis</div>
+										
+										<c:forEach items="#{manutencaoClientelaVisitaMBean.listaPropostas}" var="proposta">
+												
+												<table class="listagem tablesorter">
+													<thead>
+														<tr>
+															<th class="noSorter">Número/Ano</th>
+															<th>Programa</th>
+															<th>Instituição de Ensino</th>
+															<th>Área de Avaliação</th>
+															<th>Modalidade</th>
+															<th>Situação</th>
+															<th class="noSorter"></th>
+															<th class="noSorter"></th>
+														</tr>
+													</thead>
+													
+													<tr>
+														<td>
+															<h:outputText value="#{proposta.numeroAno}"/>
+														</td>
+														<td>
+															<h:outputText value="#{proposta.descricaoPrograma}"/>
+														</td>
+														<td>
+															<h:outputText value="#{proposta.intituicaoEnsino.instituicao.nomeSigla}"/>
+														</td>
+														<td>
+															<h:outputText value="#{proposta.areaAvaliacao.nome}"/>
+														</td>
+														<td>
+															<h:outputText value="#{proposta.modalidade.nome}"/>
+														</td>
+														<td>
+															<h:outputText value="#{proposta.situacao.tipo.nome}"/>
+														</td>
+														<td class="noSorter">
+															<h:commandLink action="#{consultadorPropostaMBean.visualizar(proposta)}">
+																<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+															</h:commandLink>
+														</td>
+														<td class="noSorter">
+															<h:commandLink action="#{relatorioGeralPropostaMBean.gerarRelatorio(proposta,false)}">
+																<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+															</h:commandLink>
+														</td>
+													</tr>
+													
+													<tr>
+														<td colspan="9">
+														
+															<table class="listagem" align="center">
+															
+																<caption>Diligências Solicitadas à Proposta</caption>
+															
+																<thead>
+																	<tr>
+																		<th class="noSorter">Número/Ano</th>
+																		<th class="noSorter">Tipo de Etapa</th>
+																		<th class="noSorter">Tipo de Diligência</th>
+																		<th class="noSorter">Status da Diligência</th>
+																		<th class="noSorter">Data da Solicitação</th>
+																		<th class="noSorter">Situação</th>
+																		<th class="noSorter"></th>
+																		<th class="noSorter"></th>
+																	</tr>
+																</thead>
+															
+																<c:forEach items="#{manutencaoClientelaVisitaMBean.mapaDiligencias[proposta]}" var="diligencia" >
+																	<tr>
+																		<td>
+																			<h:outputText value="#{diligencia.diligencia.numeroAno}"/>
+																		</td>
+																		<td>
+																			<h:outputText value="#{diligencia.diligencia.tipoEtapa.nmTipoEtapa}"/>
+																		</td>
+																		<td>
+																			<h:outputText value="#{diligencia.tiposSubDiligencia}" />
+																		</td>
+																		<td>
+																			<h:outputText value="#{diligencia.diligencia.nomeStatus}"/>
+																		</td>
+																		<td>
+																			<h:outputText value="#{diligencia.diligencia.dataCadastro}">
+																				<f:convertDateTime pattern="dd/MM/yyyy"/>
+																			</h:outputText>
+																		</td>
+																		<td>
+																			<h:outputText value="#{diligencia.subDiligencias[0].situacaoSubDiligencia.tipo.nome}" />
+																		</td>
+																		
+																		<td class="noSorter">
+																			<h:commandLink action="#{consultadorDiligenciaMBean.visualizar(diligencia,false)}">
+																				<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+																			</h:commandLink>
+																		</td>
+																		
+																		<td class="noSorter">
+																			<h:commandLink action="#{manutencaoClientelaVisitaMBean.selecionar(diligencia)}">
+																				<h:graphicImage value="/images/selecionar.png" alt="Selecionar" 
+																					title="Selecionar"/>
+																			</h:commandLink>
+																		</td>
+																		
+																	</tr>
+																</c:forEach>
+															</table>
+														</td>
+													</tr>
+													
+												</table>
+										
+										</c:forEach>
+								
+									</div>
+								
+								</div>
+							</h:panelGroup>
+						</div>
+										
+						
+
+					</div>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

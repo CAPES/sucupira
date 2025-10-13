@@ -1,0 +1,190 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:a4j="http://richfaces.org/a4j">
+	
+	<composite:interface>
+		<composite:attribute name="metodoConsultar" default="#{cc.attrs.controlador.controladorFiltrosAvaliacao.consultar}" 
+			method-signature="java.lang.String action()" shortDescription="Indica a ação do botão de consultar." />
+		<composite:attribute name="metodoCancelar" default="#{cc.attrs.controlador.controladorFiltrosAvaliacao.cancelar}" 
+			method-signature="java.lang.String action()" shortDescription="Indica a ação do botão de cancelar." />
+		<composite:attribute name="controlador" required="true" type="br.gov.capes.sucupira.avaliacao.jsf.ConsultadorFichaAvaliacaoProgramaMBean" />
+	</composite:interface>
+	<composite:implementation>
+		<avaliacao:filtrosComponenteAvaliacao controlador="#{cc.attrs.controlador.controladorFiltrosAvaliacao}" 
+			metodoConsultar="#{cc.attrs.metodoConsultar}">
+		
+	        <div class="form-container">
+	          <div class="form-grid-1" style="width: 3%;">
+	            <br />
+	            <h:selectBooleanCheckbox id="checkAssociacao" value="#{cc.attrs.controlador.checkAssociacao}" />
+	          </div>
+	          <div class="form-grid-1">
+	            <h:outputLabel value="Programas em Forma Associativa?" onclick="check('form:checkAssociacao')" />
+	            <h:selectOneMenu id="associacao" value="#{cc.attrs.controlador.emAssociacao}" onchange="check('form:checkAssociacao')" >
+	              <f:selectItems value="#{comboBoxMBean.simNao}" />
+	              <f:ajax event="change" execute="@this" />
+	            </h:selectOneMenu>
+	          </div>
+	        </div>
+	
+	        <div class="form-container">
+	          <div class="form-grid-1" style="width: 3%;">
+	            <br />
+	            <h:selectBooleanCheckbox id="checkDataInicio" value="#{cc.attrs.controlador.checkDataInicio}" />
+	          </div>
+	          <div class="form-grid-1">
+	            <h:outputLabel for="dataInicio" value="Data de Início:" />
+	            <h:selectOneMenu value="#{cc.attrs.controlador.operadorDataInicio}" id="operadorDataInicio" onchange="check('form:checkDataInicio')" >
+	              <f:selectItems value="#{cc.attrs.controlador.operadoresComparacao}" />
+	              <f:ajax event="change" execute="@this" />
+	            </h:selectOneMenu>
+	          </div>
+	          <div class="form-grid-1">
+	            <br />
+	            <rich:calendar converter="dateConverterData" maxlength="10" id="dataInicio" datePattern="dd/MM/yyyy" inputStyle="width: 50%;" 
+	            	value="#{cc.attrs.controlador.dataInicio}" enableManualInput="true" title="Data de Início" 
+	            	oninputkeypress="return formatarMascara(this,event,'##/##/####');" onchange="check('form:checkDataInicio')" />
+	          </div>
+	        </div>
+	      
+	        <div class="form-container">
+	          <div class="form-grid-1" style="width: 3%;">
+	            <br />
+	            <h:selectBooleanCheckbox id="checkQntColeta" value="#{cc.attrs.controlador.checkQntColeta}" />
+	          </div>
+	          <div class="form-grid-1">
+	            <h:outputLabel for="qntColeta" value="Quantidade de Coletas enviados:" />
+	            <h:selectOneMenu value="#{cc.attrs.controlador.operadorQntColeta}" id="operadorQntColeta" onchange="check('form:checkQntColeta')" >
+	              <f:selectItems value="#{cc.attrs.controlador.operadoresComparacao}" />
+	              <f:ajax event="change" execute="@this" />
+	            </h:selectOneMenu>
+	          </div>
+	          <div class="form-grid-1">
+	            <br />
+	            <h:selectOneMenu value="#{cc.attrs.controlador.qntColeta}" id="qntColeta" onchange="check('form:checkQntColeta')">
+	              <f:selectItems value="#{cc.attrs.controlador.quantidadesColeta}" />
+	              <f:ajax event="change" execute="@this" />
+	            </h:selectOneMenu>
+	          </div>
+	        </div>
+	
+	        <h:messages id="msgNotaAtual" for="addNotaAtual" errorClass="mensagem erro" />
+	        <div class="form-container">
+	          <div class="form-grid-1" style="width: 3%;">
+	            <br />
+	            <h:selectBooleanCheckbox id="checkNotaAtual" value="#{cc.attrs.controlador.checkNotaAtual}" />
+	          </div>
+	          <div class="form-grid-2">
+	            <h:outputLabel value="Nota do Programa Anterior à Avaliação no Período:" onclick="check('form:checkNotaAtual')" />
+	            <h:selectOneMenu id="notaAtualConsulta" value="#{cc.attrs.controlador.notaAtual}" onchange="check('form:checkNotaAtual')" style="width: 30%;">
+	              <f:selectItems value="#{cc.attrs.controlador.comboCursoConceito}" />
+	            </h:selectOneMenu>
+	          
+	            <a4j:commandLink id="addNotaAtual" style="width: 1%; margin: 3%;" actionListener="#{cc.attrs.controlador.addNotaAtual}" 
+	            	render="notaAtual msgNotaAtual" onclick="check('form:checkNotaAtual')">
+	              <h:graphicImage url="/images/adicionar.png" alt="Adicionar Nota Atual do Programa" title="Adicionar Nota Atual do Programa"/>
+	            </a4j:commandLink>
+	          </div>
+	        </div>
+	        <h:panelGroup id="notaAtual">
+		        <h:panelGroup rendered="#{not empty cc.attrs.controlador.notasAtuaisAdicionadas}">
+		          <div class="form-container">
+		            <h:messages for="removeNotaAtual" errorClass="mensagem erro" />
+		            <div class="form-grid-1" style="width: 3%;">
+		              <br/>
+		            </div>
+		            <div class="form-grid-1">
+		              <table class="listagem">
+		                <thead>
+		                  <tr>
+		                    <td colspan="2">
+		                      <b><h:outputText value="Notas Atuais Adicionadas"/></b>
+		                    </td>
+		                  </tr>
+		                </thead>
+		                <ui:repeat var="nAtualAdicionada" value="#{cc.attrs.controlador.notasAtuaisAdicionadas}">
+		                  <tr>
+		                    <td>
+		                      <h:outputText value="#{nAtualAdicionada}"/>
+		                    </td>
+		                    <td style="width: 1%;">
+		                      <a4j:commandLink id="removeNotaAtual" actionListener="#{cc.attrs.controlador.removeNotaAtual}" render="notaAtual">
+		                        <a4j:param name="nAtualAdicionada" value="#{nAtualAdicionada}" />
+		                        <h:graphicImage value="/images/remover.png" alt="Remover Nota Atual do Programa" title="Remover Nota Atual do Programa"/>
+		                      </a4j:commandLink>
+		                    </td>
+		                  </tr>
+		                </ui:repeat>
+		              </table>
+		            </div>
+		          </div>
+		        </h:panelGroup>
+	        </h:panelGroup>
+	      
+	        <h:messages id="msgNotaAvaliacao" for="addNotaAvaliacao" errorClass="mensagem erro" />
+	        <div class="form-container">
+	          <div class="form-grid-1" style="width: 3%;">
+	            <br />
+	            <h:selectBooleanCheckbox id="checkNotaAvaliacao" value="#{cc.attrs.controlador.checkNotaAvaliacao}" />
+	          </div>
+	          <div class="form-grid-2">
+	            <h:outputLabel value="Nota da Avaliação:" onclick="check('form:checkNotaAvaliacao')" />
+	            <h:selectOneMenu id="notaAvaliacaoConsulta" value="#{cc.attrs.controlador.notaAvaliacao}" onchange="check('form:checkNotaAvaliacao')" 
+	            	style="width: 30%;">
+	              <f:selectItems value="#{cc.attrs.controlador.comboCursoConceito}" />
+	            </h:selectOneMenu>
+	          
+	            <a4j:commandLink id="addNotaAvaliacao" style="width: 1%; margin: 3%;" actionListener="#{cc.attrs.controlador.addNotaAvaliacao}" 
+	            	render="notaAvaliacao msgNotaAvaliacao" onclick="check('form:checkNotaAvaliacao')">
+	              <h:graphicImage url="/images/adicionar.png" alt="Adicionar Nota da Avaliação do Programa" title="Adicionar Nota da Avaliação do Programa"/>
+	            </a4j:commandLink>
+	          </div>
+	        </div>
+	        <h:panelGroup id="notaAvaliacao">
+		        <h:panelGroup rendered="#{not empty cc.attrs.controlador.notasAvaliacaoAdicionadas}">
+		          <div class="form-container">
+		            <h:messages for="removeNotaAvaliacao" errorClass="mensagem erro" />
+		            <div class="form-grid-1" style="width: 3%;">
+		              <br/>
+		            </div>
+		            <div class="form-grid-1">
+		              <table class="listagem">
+		                <thead>
+		                  <tr>
+		                    <td colspan="2">
+		                      <b><h:outputText value="Notas da Avaliação Adicionadas"/></b>
+		                    </td>
+		                  </tr>
+		                </thead>
+		                <ui:repeat var="nAvaliacaoAdicionada" value="#{cc.attrs.controlador.notasAvaliacaoAdicionadas}">
+		                  <tr>
+		                    <td>
+		                      <h:outputText value="#{nAvaliacaoAdicionada}"/>
+		                    </td>
+		                    <td style="width: 1%;">
+		                      <a4j:commandLink id="removeNotaAvaliacao" actionListener="#{cc.attrs.controlador.removeNotaAvaliacao}" render="notaAvaliacao">
+		                        <a4j:param name="nAvaliacaoAdicionada" value="#{nAvaliacaoAdicionada}" />
+		                        <h:graphicImage value="/images/remover.png" alt="Remover Nota da Avaliação do Programa" title="Remover Nota da Avaliação do Programa"/>
+		                      </a4j:commandLink>
+		                    </td>
+		                  </tr>
+		                </ui:repeat>
+		              </table>
+		            </div>
+		          </div>
+		        </h:panelGroup>
+	        </h:panelGroup>
+		
+			<composite:insertChildren/>
+		
+		</avaliacao:filtrosComponenteAvaliacao>
+	</composite:implementation>
+
+</html>

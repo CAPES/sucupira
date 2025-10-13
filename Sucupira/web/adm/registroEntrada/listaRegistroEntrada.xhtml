@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<style>
+				.centralizar{
+					text-align:center;
+				}
+			</style>
+			<sucupira:linkModulo>
+				<li>Registros de Entrada</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkId" value="#{registroEntradaMBean.checkId}"/>
+							</div>
+							<div class="form-grid-3" style="width:7%;" onclick="check('form:checkId')">
+								<h:outputLabel value="ID:" />
+								<h:inputText id="id" value="#{registroEntradaMBean.numId}" maxlength="9"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkUsuario" value="#{registroEntradaMBean.checkUsuario}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkUsuario')">
+								<h:outputLabel value="Usuário:" />
+								<h:inputText id="usuario" value="#{registroEntradaMBean.nomeUsuario}" />
+							</div>
+						</div>
+							
+						<div class="form-container">
+				        	<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{registroEntradaMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2"  onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverter"  id="periodoEntrada" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							        value="#{registroEntradaMBean.dataEntrada}" enableManualInput="true" title="Data Inicial"
+							        oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+						        a
+						        <rich:calendar converter="dateConverter"  id="periodoSaida" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							        value="#{registroEntradaMBean.dataSaida}" enableManualInput="true" title="Data Final"
+							        oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkErro" value="#{registroEntradaMBean.checkErro}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkErro')">
+								<h:outputLabel value="Erro da Operação:" rows="6"/>
+								<h:inputText id="erroOperacao" value="#{registroEntradaMBean.erroOperacao}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkRegistroErro" value="#{registroEntradaMBean.checkRegistroErro}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkRegistroErro')">
+								<br/>
+								<h:outputLabel value="Registro de Entrada com Erro" />
+							</div>
+						</div>
+								
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="btnConsultar" styleClass="btn" style="width: 15%;" value="Consultar" 
+									action="#{registroEntradaMBean.realizarConsulta}"/>																			
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{registroEntradaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+							<h:panelGroup layout="block" rendered="#{not empty registroEntradaMBean.registroEntrada}">
+								<br/>
+								<div class="area-legendas">
+									<span>
+		        						<h:outputText value="Legenda:"/>
+		        					</span>
+									<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+										<h:graphicImage value="/images/ico-erro.png"/>: Registro de Entrada com Erro(s)
+									</span>
+								</div>
+								<br/>
+							<div class="titulo">
+								Registros de Entrada
+							</div>
+								<table class="listagem tablesorter" >
+									<thead>
+										<tr>
+											<th>ID</th>
+											<th>Nome</th>
+											<th class="centralizar">Data de Entrada</th>
+											<th class="centralizar">Data de Saída</th>
+											<th></th>												
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat value="#{registroEntradaMBean.registroEntrada}" var="registro">
+											<tr> 
+												<td style="width: 5%;">
+													<h:outputText  value="#{registro.id}" />
+												</td>
+												<td style="width: 63%;">
+													<h:outputText  value="#{registro.pessoaFisica.nmPessoa}" />		
+												</td>
+												<td class="centralizar" style="width: 13%;">
+													<h:outputText value="#{registro.dataEntrada}">
+														<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+													</h:outputText>
+												</td>
+												<td class="centralizar" style="width: 13%;">
+													<h:outputText  value="#{registro.dataSaida}">
+														<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+													</h:outputText>
+													<h:outputText value="-" rendered = "#{empty registro.dataSaida }"/>
+												</td>	
+												<td style="width: 3%;">
+													<h:graphicImage value="/images/ico-erro.png" alt="Erro" title="Registro de Entrada com Erro(s)" 
+														rendered = "#{registro.existeErro}"/>
+												</td>
+												<td style="width: 3%;">
+													<h:link outcome= "/adm/registroEntrada/viewRegistroEntrada?popup=true&amp;idRegistroEntrada=#{registro.id}" rel="_blank" 
+														onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													</h:link>
+												</td>
+											</tr>
+										</ui:repeat>
+									</tbody>
+								</table>
+								<br/>
+							<sucupira:paginacao  valueMBean="#{registroEntradaMBean}" reRender="form" />
+						</h:panelGroup>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>						
+	</ui:composition>							
+</html>

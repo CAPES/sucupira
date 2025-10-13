@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:navigationTabsButtons="http://java.sun.com/jsf/composite/navigationTabsButtons">
+
+	<ui:composition template="/avaliacao_programas/clientelaAvaliacaoPrograma/template/baseClientelaAvaliacaoPrograma.xhtml">
+	
+		<ui:define name="navigationTabs">
+			<navigationTabsButtons:navigationTabs nrAbaAtual="2" managedBean="#{clientelaAvaliacaoProgramaMBean}" />
+		</ui:define>
+	
+		<ui:define name="formContent">
+						
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Período de Avaliação:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{clientelaAvaliacaoProgramaMBean.obj.periodoAvaliacao.nmPeriodoAvaliacao}"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Área de Avaliação:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{clientelaAvaliacaoProgramaMBean.obj.areaAvaliacao.nome}"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel for="tipoComissaoCombo" value="Tipo de Comissão:"/>
+					<h:selectOneMenu id="tipoComissaoCombo" label="tipoComissaoCombo" value="#{clientelaAvaliacaoProgramaMBean.obj.modalidadeSAE.id}">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{clientelaAvaliacaoProgramaMBean.tiposComissao}"/>
+						<f:ajax execute="@this" render="listaEventosSAE listaConsultores"
+							listener="#{clientelaAvaliacaoProgramaMBean.alterarTipoComissao}"/>
+					</h:selectOneMenu>
+					
+				</div>
+			</div>
+
+			<h:panelGroup id="listaEventosSAE">
+				<div class="form-container">
+					<div class="form-grid-2 obrigatorio">
+						
+						<h:outputLabel value="Eventos Associados:"/>
+						
+						<h:panelGroup rendered="#{not empty clientelaAvaliacaoProgramaMBean.eventosSAE}">
+							<h:selectOneMenu id="eventoSAECombo" label="eventoSAECombo" value="#{clientelaAvaliacaoProgramaMBean.obj.idEventoSAE}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{clientelaAvaliacaoProgramaMBean.eventosSAE}"/>
+								<a4j:ajax status="status" execute="@this" render="listaConsultores"
+									listener="#{clientelaAvaliacaoProgramaMBean.listarConsultoresRelacionados}"/>
+							</h:selectOneMenu>
+						</h:panelGroup>
+						<h:outputText value="Não existe eventos associados aos dados selecionados." rendered="#{empty clientelaAvaliacaoProgramaMBean.eventosSAE}" />
+															
+					</div>
+					
+					<div class="form-grid" style="margin-top: 3%;">
+						<a4j:status name="status">
+							<f:facet name="start">
+								<h:graphicImage url="/images/ajax-loader.gif" />
+							</f:facet>
+						</a4j:status>
+					</div>
+				</div>
+				
+				<br/>
+				
+				<div class="form-grid-4" align="center">
+					<h:commandButton styleClass="btn only-one-click" id="atualizarComissao" 
+									style="width: 15%;" value="Atualizar comissão" 
+									action="#{clientelaAvaliacaoProgramaMBean.atualizarComissao}" >
+						<f:ajax execute="@this" render="listaConsultores" onevent="complete"/>
+					</h:commandButton>
+				</div>
+			</h:panelGroup>
+
+			<div class="form-grid-4" >
+				<h:panelGroup id="listaConsultores">
+													
+					<h:panelGroup rendered="#{not empty clientelaAvaliacaoProgramaMBean.listaConsultores}">
+						<div class="form-container" >
+							<br/>
+							<div class="form-container">
+								<table class="listagem tablesorter">
+									<caption>Consultores Encontrados - <h:outputText value="#{clientelaAvaliacaoProgramaMBean.listaConsultores.size()}"/></caption>
+									
+									<thead>
+										<tr>
+											<th class="noSorter">
+												<h:selectBooleanCheckbox onclick="checkAll(this, 'consultor')"/>
+											</th>
+											<h:panelGroup rendered="#{clientelaAvaliacaoProgramaMBean.tipoEtapa.homologacaoCTC}">
+												<th align="center">Relator</th>
+											</h:panelGroup>
+											<th>Documento</th>
+											<th>Nome do Consultor</th>
+											<th>Instituição de Ensino</th>
+										</tr>
+									</thead>
+									
+									<ui:repeat var="p" value="#{clientelaAvaliacaoProgramaMBean.listaConsultores}">
+										<tr>
+											<td>
+												<h:selectBooleanCheckbox styleClass="consultor" value="#{p.selecionado}"/>
+											</td>
+											<h:panelGroup rendered="#{clientelaAvaliacaoProgramaMBean.tipoEtapa.homologacaoCTC}">
+												<td align="center">
+													<h:selectBooleanCheckbox styleClass="consultorCtc" value="#{p.relator}"/>
+												</td>
+											</h:panelGroup>
+											<td>
+												<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+												-
+												<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.numeroIdentificadorRegistrado}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.subPapel.pessoa.nmPessoa}"/> 
+												<b><h:outputText value=" (Coordenador de Área)" rendered="#{clientelaAvaliacaoProgramaMBean.isCoordenadorArea(p.subPapel.pessoa.id)}"/></b>
+												<b><h:outputText value=" (Coordenador Adjunto de Programas Acadêmicos)" rendered="#{clientelaAvaliacaoProgramaMBean.isCoordenadorAreaAdjunto(p.subPapel.pessoa.id)}"/></b>
+												<b><h:outputText value="  (Coordenador Adjunto de Programas Profissionais)" rendered="#{clientelaAvaliacaoProgramaMBean.isCoordenadorAreaAdjuntoProfissional(p.subPapel.pessoa.id)}"/></b>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.superPapel.pessoa.nmPessoa}"/>
+											</td>
+										</tr>
+									</ui:repeat>
+								</table>
+					        </div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+			</div>		
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<navigationTabsButtons:navigationButtons nrAbaAtual="2" isSalvarContinuar="false" managedBean="#{clientelaAvaliacaoProgramaMBean}"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Desbloquear ficha de avaliação de destaques</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form id="form">
+
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">Dados para Consulta</div>
+					<div class="form-container">
+						<div class="form-grid-2 obrigatorio">
+			        		<div class="form-grid-2" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkEvento" value="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.checkEvento}"/>
+							</div>						
+							<div class="form-grid-2">
+								<h:outputLabel value="Evento de indicação de destaques" onclick="check('form:checkEvento')" />
+								<h:selectOneMenu id="comboEventoIndicacao" value="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.filtroIdEvento}" onchange="check('form:checkEvento')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.eventosIndicacaoDestaque}" />
+									<f:ajax event="change" execute="@this" render="panelConsultores"/>		
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-2 obrigatorio">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkArea" value="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.checkArea}"/>
+							</div>						
+							<div class="form-grid-2">
+								<h:outputLabel value="Área de avaliação" onclick="check('form:checkArea')" />
+								<h:selectOneMenu id="comboAreaAvaliacao" value="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.filtroIdArea}" onchange="check('form:checkArea')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.areasAvaliacao}" />
+									<f:ajax event="change" execute="@this" render="panelConsultores"/>
+									<!-- <a4j:ajax event="change" execute=":form" render="panelConsultores" listener="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.carregaConsultores}" /> -->
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-2">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkSituacao" value="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.checkSituacao}"/>
+							</div>
+							<div class="form-grid-2">					
+								<h:outputLabel value="Situação da ficha" />
+								<h:selectOneMenu id="comboSituacaoFicha" value="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.filtroIdSituacao}" onchange="check('form:checkSituacao')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.tiposSituacaoFichaDestaquePreenchida}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</div>
+					<h:panelGroup id="panelConsultores">
+						<div class="form-container">
+							<div class="form-grid-2">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkConsultor" value="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.checkConsultor}"/>
+								</div>
+								<div class="form-grid-2">					
+									<h:outputLabel value="Consultor associado" />
+									<h:selectOneMenu id="comboConsultorAssociado" value="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.filtroIdPessoaConsultor}" onchange="check('form:checkConsultor')">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+										<f:selectItems value="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.consultoresAssociados}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</div>
+					</h:panelGroup>
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="btnConsultar" style="width: 15%;" value="Consultar" action="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.consultar()}" />
+							<h:commandButton styleClass="btn" id="btnCancelar" style="width: 15%;" value="Cancelar" action="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.cancelar()}" immediate="true"  onclick="if(!cancelarOperacao()) return false" />
+						</div>
+					</div>
+				<h:panelGroup id="tableFichas">
+					<h:panelGroup layout="block" styleClass="painel azul" rendered="#{not empty listagemDesbloqueioFichaAvaliacaoDestaqueMBean.listParaBloqueioEDesbloqueio}">
+						<div class="conteudo-painel">
+							<div class="titulo">
+								Fichas de avaliação
+							</div>
+							<div class="area-legendas">
+								<span> <h:outputText value="Legenda:" /> </span> 
+								<span> <h:graphicImage value="/images/lupa.png" />: Visualizar ficha </span> 
+								<span> <h:graphicImage value="/images/selecionar.png" />: Selecionar </span> 
+								<span> <h:graphicImage value="/images/relatorio.png" />: Relatório</span>
+							</div>							
+							<table class="listagem">
+								<thead>
+									<tr>
+										<td width="25%" align="center"><b>#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.descricaoColunaTitulo} </b></td>
+										<c:if test="${listagemDesbloqueioFichaAvaliacaoDestaqueMBean.exibeColunaDocente}">
+											<th>Docente</th>
+										</c:if>
+										<c:if test="${listagemDesbloqueioFichaAvaliacaoDestaqueMBean.exibeColunaAutor}">
+											<th>Autor principal</th>
+										</c:if>
+										<td width="10%"><b>IES</b></td>
+										<td width="10%"><b>Programa</b></td>
+										<td width="15%"><b>Situação da ficha</b></td>
+										<td width="15%"><b>Responsável pelo preenchimento</b></td>										
+										<th class="noSorter" style="width:3%;"><b>Ações</b></th>
+										<th class="noSorter" style="width:3%;"></th>
+										<th class="noSorter" style="width:3%;"></th>
+												
+									</tr>
+									</thead>
+								<tbody>
+									<ui:repeat var="l" value="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.listParaBloqueioEDesbloqueio}">
+										<tr>
+											<td><h:outputText value="#{l.nomeProducaoEgresso}"/></td>
+												<c:if test="${listagemDesbloqueioFichaAvaliacaoDestaqueMBean.exibeColunaDocente}">
+													<td>
+														<h:outputText value="#{l.nomeDocente}"/>
+													</td>
+												</c:if>
+												
+												<c:if test="${listagemDesbloqueioFichaAvaliacaoDestaqueMBean.exibeColunaAutor}">
+													<td>
+														<h:outputText value="#{l.nomeAutorPrincipal}"/>
+													</td>
+												</c:if>
+												<td>
+													<h:outputText value="#{l.sgIes}"/>
+												</td>
+												<td>
+													<h:outputText value="#{l.nomeCodigoPrograma}"/>
+												</td>
+												<td>
+													<h:outputText value="#{l.situacaoFicha}"/>
+												</td>
+												<td>
+													<h:outputText value="#{l.responsavelPreenchimento}"/>
+												</td>
+
+											<td width="1%">
+												<h:link outcome="/classificacao_producao/preencher_ficha_destaque/viewPreencherFichaDestaque"
+                                                        rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                                                        <h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+                                                        <f:param name="idIndicacaoVisualizar" value="#{l.idIndicacao}" />
+                                                        <f:param name="idEvento" value="#{l.idEvento}" />
+                                                        <f:param name="idArea" value="#{l.idArea}" />
+                                                        <f:param name="isIndicacaoEgresso" value="#{l.eventoEgresso}" />
+                                                        <f:param name="isExisteFicha" value="#{l.idFichaDestaquePreenchida > 0}" />
+                                                    </h:link>
+											</td>
+											<td>
+<!--														target="_blank"-->
+												<h:commandLink
+														action="#{preenchimentoFichaAvaliacaoDestaqueMBean.gerarRelatorio(l)}">
+													<h:graphicImage value="/images/relatorio.png" alt="Relatório de envio"/>
+													<f:param name="idIndicacaoVisualizar" value="#{l.idIndicacao}" />
+													<f:param name="idEvento" value="#{l.idEvento}" />
+													<f:param name="idArea" value="#{l.idArea}" />
+													<f:param name="isIndicacaoEgresso" value="#{l.eventoEgresso}" />
+													<f:param name="isExisteFicha" value="#{l.idFichaDestaquePreenchida > 0}"/>
+												</h:commandLink>
+											</td>
+											<td width="1%">
+												<h:commandLink 	onclick="return confirm('Confirma o desbloqueio da ficha de avaliação? ')"
+																action="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.alterar(l)}">
+													<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Desbloquear" />
+												</h:commandLink> 
+											</td>
+										</tr>
+									</ui:repeat>									
+								</tbody>
+							</table>
+									<sucupira:paginacaoListagem valueMBean="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.componentePaginacao}" reRender=":form:tableFichas" metodoCarregamentoDados="#{listagemDesbloqueioFichaAvaliacaoDestaqueMBean.carregaProducoesParaDesbloqueio}"/>
+						</div>		
+					</h:panelGroup>			
+				</h:panelGroup>	
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

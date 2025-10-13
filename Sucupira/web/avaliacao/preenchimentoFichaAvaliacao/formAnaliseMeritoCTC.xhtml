@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition>
+	<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.homologarCtc}" id="homologarCtc">
+		<br/>
+		<div class="titulo">
+			Análise de Mérito do CTC
+		</div>
+		
+		<div class="form-container">
+			<div class="form-grid-1 obrigatorio">
+				<h:outputLabel value="Nota"/>
+				<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.nota}">
+					<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+					<f:selectItems value="#{homologarPreenchimentoFichaMBean.notasAvaliacao}"/>
+					<f:ajax event="change" render="homologarCtc" execute="@form" listener="#{homologarPreenchimentoFichaMBean.atualizarComboSimNao}"/>
+				</h:selectOneMenu>
+			</div>
+			
+			<div class="form-grid-1 obrigatorio">
+				<h:outputLabel value="Aprovar?"/>
+				<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.aprovar}" disabled="true">
+					<f:selectItems value="#{homologarPreenchimentoFichaMBean.simNao}"/>
+					<f:ajax event="change" execute="@form"/>
+				</h:selectOneMenu>
+			</div>
+			
+			<h:panelGroup styleClass="form-grid-1 obrigatorio">
+				<h:outputLabel value="Data da Homologação"/>
+				<rich:calendar converter="dateConverter" datePattern="dd/MM/yyyy" inputStyle="width: 50%;"
+					value="#{homologarPreenchimentoFichaMBean.dataHomologacao}" oninputkeypress="return formatarMascara(this,event,'##/##/####');"
+					enableManualInput="true" maxlength="10"/>
+			</h:panelGroup>
+		</div>
+		
+		<div class="form-container">
+			<div class="form-grid-4 obrigatorio">
+				<h:outputLabel for="justificativa" value="Justificativa:"/>
+				<h:inputTextarea id="justificativa" rows="15" maxlength="32000"  
+					value="#{homologarPreenchimentoFichaMBean.justificativa}"
+					onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+					onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+					onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"/>
+				Quantidade de caracteres digitados:
+				<span id="qtdJustificativa">${empty homologarPreenchimentoFichaMBean.justificativa.length() ? '0' : homologarPreenchimentoFichaMBean.justificativa.length()}</span>/32000
+			</div>
+		</div>
+		
+		<div class="form-container">
+			<div class="form-grid-1 obrigatorio">
+				<h:outputLabel value="Recomendação"/>
+				<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.recomendacao}">
+					<f:selectItems value="#{homologarPreenchimentoFichaMBean.recomendacoes}"/>
+					<f:ajax execute="@this" event="change" render="areas botoes" listener="#{homologarPreenchimentoFichaMBean.selecionaRestricao}"/>
+				</h:selectOneMenu>
+			</div>
+		</div>
+		<h:panelGroup id="areas" layout="block">
+			<h:panelGroup styleClass="block" rendered="#{homologarPreenchimentoFichaMBean.mudancaArea}">
+			
+				<sucupira:treeAreaConhecimento id="arvore" renderSelection=":form:areaAvaliacaoAtual" 
+					label="Nova Área de Conhecimento" afterSelection="#{homologarPreenchimentoFichaMBean.recuperaAreaAvaliacao}" />
+				
+				<div class="form-container">
+					<div class="form-grid-2">
+						<h:outputLabel for="areaAvaliacaoAtual" value="Nova Área de Avaliação"/>
+						<h:inputText disabled="true" id="areaAvaliacaoAtual" value="#{homologarPreenchimentoFichaMBean.area.areaAvaliacao.nome}" />
+					</div>
+				</div>
+			</h:panelGroup>
+		</h:panelGroup>
+		<!-- 	
+		<div class="form-container">
+			<div class="form-grid-1 " style="width: 2%;">
+				<h:selectBooleanCheckbox value="#{homologarPreenchimentoFichaMBean.necessitaDiligencia}" 
+					valueChangeListener="#{homologarPreenchimentoFichaMBean.selecionaDiligencia}" id="checkDiligencia">
+				</h:selectBooleanCheckbox>
+			</div>
+			<div class="form-grid-1">
+				<h:outputLabel value="Necessita de Diligência"/>
+	        </div>
+		</div>
+		 -->
+		<h:panelGroup id="botoes" styleClass="form-container">
+			<div class="form-grid-4" align="center">
+				<h:commandButton styleClass="btn" id="salvar" value="Salvar" 
+					action="#{homologarPreenchimentoFichaMBean.salvar}" style="width: 15%;" rendered="#{homologarPreenchimentoFichaMBean.semRestricoes or homologarPreenchimentoFichaMBean.recomendacao == 0}"/>
+					
+				<h:commandButton styleClass="btn" id="homologar" value="Homologar" 
+					action="#{homologarPreenchimentoFichaMBean.homologar}" style="width: 15%;"/>
+					
+				<h:commandButton id="cancelar1" styleClass="btn" style="width: 15%;" value="Cancelar" 
+								action="#{consultadorCtcMBean.consultar}" onclick="if(!cancelarOperacao()) return false"/>
+			</div>
+		</h:panelGroup>
+	</h:panelGroup>
+</ui:composition>
+</html>

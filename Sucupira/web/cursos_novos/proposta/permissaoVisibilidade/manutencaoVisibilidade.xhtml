@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Manutenção da Visibilidade de Situação de Proposta</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<div class="form-container">
+						
+							<div class="form-grid-2">
+								<h:outputLabel value="Evento" />
+							
+								<h:selectOneMenu value="#{manutencaoVisibilidadeSituacaoMBean.evento.id}" 
+									valueChangeListener="#{manutencaoVisibilidadeSituacaoMBean.eventoSelecionado}">
+									
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{manutencaoVisibilidadeSituacaoMBean.eventos}"/>
+									<f:ajax event="change" render="listaCalendarios listaTiposSituacoes" />
+								</h:selectOneMenu>
+							</div>
+						
+						</div>
+
+						<h:panelGroup id="listaCalendarios" styleClass="form-container" layout="block">
+							<h:panelGroup rendered="#{not empty manutencaoVisibilidadeSituacaoMBean.listaCalendarios}">
+							
+								<div class="form-grid-2">
+									<h:outputLabel value="Calendário" />
+								
+									<h:selectOneMenu value="#{manutencaoVisibilidadeSituacaoMBean.calendarioEvento.id}" 
+										valueChangeListener="#{manutencaoVisibilidadeSituacaoMBean.calendarioEventoSelecionado}">
+										
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{manutencaoVisibilidadeSituacaoMBean.calendariosEvento}"/>
+										<f:ajax event="change" render="listaTiposSituacoes" />
+									</h:selectOneMenu>
+								</div>
+							
+							</h:panelGroup>
+						</h:panelGroup>
+						<br />
+
+						<h:panelGroup layout="block" id="listaTiposSituacoes">
+							<h:panelGroup rendered="#{not empty manutencaoVisibilidadeSituacaoMBean.situacaoCalendario}">
+								<div class="conteudo-painel">
+									
+									<table class="listagem tablesorter">
+										
+										<caption>Tipos de Situação de Proposta</caption>
+										
+										<thead>
+											<tr>
+												<th>Situação</th>
+												<th style="width: 10%; text-align: center;">Visível</th>
+												<th style="width: 10%; text-align: center;">Descrição Visível</th>
+											</tr>							
+										</thead>								
+										
+										<ui:repeat var="visibilidade" varStatus="status" value="#{manutencaoVisibilidadeSituacaoMBean.situacaoCalendario}">
+											<tr>											
+												<td>
+													<h:outputText value="#{visibilidade.tipo.nome}"/>
+												</td>					
+												<td>
+													<center>
+														<h:selectBooleanCheckbox value="#{visibilidade.visivel}"> 
+															<f:ajax event="change" render="descr"/>
+														</h:selectBooleanCheckbox>
+													</center>
+												</td>
+												<td>
+													<center><h:selectBooleanCheckbox id="descr" disabled="#{!visibilidade.visivel}" value="#{visibilidade.descricaoVisivel}"/></center>
+												</td>									
+											</tr>		
+										</ui:repeat>
+										
+									</table>											
+								</div>
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" style="width: 15%;" value="Alterar"
+										action="#{manutencaoVisibilidadeSituacaoMBean.alterar}">										
+									</h:commandButton>
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+										action="#{manutencaoVisibilidadeSituacaoMBean.cancelar}"
+										onclick="if(!cancelarOperacao()) return false">							
+									</h:commandButton>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+					</div>			
+				</div>
+			</h:form>				
+		</ui:define>
+	</ui:composition>
+</html>

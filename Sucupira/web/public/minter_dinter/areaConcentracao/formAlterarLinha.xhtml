@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/public/base_publica_minter_dinter.xhtml">
+		<ui:define name="pagina_atual">
+			<li>Áreas de Concentração e Linhas de Pesquisa</li>
+		</ui:define>
+	
+		<ui:define name="conteudo_projeto">
+			<h3>
+				Alteração de Linha de Pesquisa
+			</h3>
+			<h:form id="alterarArea">			
+				<div class="row">
+					<div class="col-md-12">
+					  <div class="form-group required">
+						<h:outputLabel class="control-label" value="Nome:" />
+						<div class="input-group padrao">
+							<h:inputText value="#{areasConcentracaoProjetoMinterDinterMBean.linhaPesquisa.nome}" styleClass="form-control"/>
+						</div>
+					  </div>
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="col-md-6">
+					  <div class="form-group required">
+						<h:outputLabel class="control-label" value="Data de Início:" />
+						<div class="input-group padrao">
+						  <rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" 
+				        	value="#{areasConcentracaoProjetoMinterDinterMBean.linhaPesquisa.dataInicio}" enableManualInput="true" title="Data de Início"
+				        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+				        </div>
+				      </div>
+					</div>
+					<div class="col-md-6">
+					  <div class="form-group">
+						<h:outputLabel class="control-label" value="Data de Fim:" />
+						<div class="input-group padrao">
+						  <rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" 
+				        	value="#{areasConcentracaoProjetoMinterDinterMBean.linhaPesquisa.dataFim}" enableManualInput="true" title="Data de Fim"
+				        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+				        </div>
+				      </div>
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="col-md-12">
+					  <div class="form-group required">
+						<h:outputLabel class="control-label" value="Descrição:" />
+						<div class="input-group padrao">
+							<h:inputTextarea rows="6" value="#{areasConcentracaoProjetoMinterDinterMBean.linhaPesquisa.descricao}" styleClass="form-control"/>
+						</div>
+					  </div>
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="col-md-12 text-center">
+					  <div class="btn-group">
+						<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{areasConcentracaoProjetoMinterDinterMBean.cancelarAlteracao}"
+						onclick="if(!cancelarOperacao()) return false"/>
+						
+						<h:commandButton styleClass="btn btn-primary" value="Alterar" action="#{areasConcentracaoProjetoMinterDinterMBean.alterarLinha}"/>
+					  </div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

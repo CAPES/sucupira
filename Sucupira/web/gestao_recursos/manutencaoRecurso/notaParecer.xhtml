@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:navigationTabsButtons="http://java.sun.com/jsf/composite/navigationTabsButtons">
+
+	<ui:composition template="/gestao_recursos/manutencaoRecurso/template/baseManutencaoRecurso.xhtml">
+		<ui:define name="navigationTabs">
+				<navigationTabsButtons:navigationTabs nrAbaAtual="3"
+					managedBean="#{controladorManterRecursoMBean}" />
+		</ui:define>
+		
+		<ui:define name="formContent">
+			
+			<h:panelGroup rendered="#{manterRecursoNotaParecerMBean.obj.tipoAvaliacao.programa}">
+			
+				<div class="form-container">
+					<div class="form-grid-2">
+						<h:outputLabel value="Houve alteração da nota?" />
+						<h:selectOneMenu value="#{manterRecursoNotaParecerMBean.alteraNotaMestrado}" style="width: 25%;">
+							<f:selectItems value="#{manterRecursoNotaParecerMBean.simNao}"/>
+							<f:ajax event="change" render="campoNota campoDescredenciamento" listener="#{manterRecursoNotaParecerMBean.resetaNotaMestrado()}"/>
+						</h:selectOneMenu>
+					</div>
+				</div>
+				
+				<h:panelGroup id="campoNota" >
+					<h:panelGroup rendered="#{manterRecursoNotaParecerMBean.alteraNotaMestrado}">
+						<div class="form-container">
+							<div class="form-grid-2">
+								<h:outputLabel value="Nota atribuida pelo recurso:" />
+								<h:selectOneMenu value="#{manterRecursoNotaParecerMBean.notaMestrado}" style="width: 25%;">
+									<f:selectItems value="#{manterRecursoNotaParecerMBean.conceitos}"/>
+									<f:ajax event="change" render="campoDescredenciamento" listener="#{manterRecursoNotaParecerMBean.resetaDescredenciamento()}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<h:panelGroup id="campoDescredenciamento" >
+					<h:panelGroup rendered="#{manterRecursoNotaParecerMBean.exibeDescredenciamento}">
+						<div class="form-container">
+							<div class="form-grid-2">
+								<h:outputLabel value="Descredenciar curso de doutorado?" />
+								<h:selectOneMenu value="#{manterRecursoNotaParecerMBean.descredenciaDoutorado}" style="width: 25%;">
+									<f:selectItems value="#{manterRecursoNotaParecerMBean.simNao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+			
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{manterRecursoNotaParecerMBean.obj.tipoAvaliacao.cursosNovos}">
+			
+				<h:panelGroup rendered="#{manterRecursoNotaParecerMBean.possuiMestrado}">
+					<div class="form-container">
+						<div class="form-grid-2">
+							<h:outputLabel value="Houve alteração da nota do mestrado?" />
+							<h:selectOneMenu value="#{manterRecursoNotaParecerMBean.alteraNotaMestrado}" style="width: 25%;">
+								<f:selectItems value="#{manterRecursoNotaParecerMBean.simNao}"/>
+								<f:ajax event="change" render="campoNotaMestrado" listener="#{manterRecursoNotaParecerMBean.resetaNotaMestrado()}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<h:panelGroup id="campoNotaMestrado" >
+						<h:panelGroup rendered="#{manterRecursoNotaParecerMBean.alteraNotaMestrado}">
+							<div class="form-container">
+								<div class="form-grid-2">
+									<h:outputLabel value="Nota atribuida pelo recurso ao mestrado:" />
+									<h:selectOneMenu value="#{manterRecursoNotaParecerMBean.notaMestrado}" style="width: 25%;">
+										<f:selectItems value="#{manterRecursoNotaParecerMBean.conceitos}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{manterRecursoNotaParecerMBean.possuiDoutorado}">
+					<div class="form-container">
+						<div class="form-grid-2">
+							<h:outputLabel value="Houve alteração da nota do doutorado?" />
+							<h:selectOneMenu value="#{manterRecursoNotaParecerMBean.alteraNotaDoutorado}" style="width: 25%;">
+								<f:selectItems value="#{manterRecursoNotaParecerMBean.simNao}"/>
+								<f:ajax event="change" render="campoNotaDoutorado" listener="#{manterRecursoNotaParecerMBean.resetaNotaDoutorado()}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<h:panelGroup id="campoNotaDoutorado" >
+						<h:panelGroup rendered="#{manterRecursoNotaParecerMBean.alteraNotaDoutorado}" >
+							<div class="form-container">
+								<div class="form-grid-2">
+									<h:outputLabel value="Nota atribuida pelo recurso ao doutorado:" />
+									<h:selectOneMenu value="#{manterRecursoNotaParecerMBean.notaDoutorado}" style="width: 25%;">
+										<f:selectItems value="#{manterRecursoNotaParecerMBean.conceitos}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+					</h:panelGroup>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<div class="form-container">
+				<div class="form-grid-4">
+					<h:outputLabel value="Parecer da Comissão Assessora:" />
+					<h:inputTextarea id="parecerComissao" rows="10" maxlength="32000" 
+					value="#{manterRecursoNotaParecerMBean.parecerComissao}" 
+					onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdParecerComissao');"
+					onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdParecerComissao');"
+					onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdParecerComissao');"/>
+				Quantidade de caracteres digitados:
+				<span id="qtdParecerComissao">${empty manterRecursoNotaParecerMBean.parecerComissao.length() ? '0' : manterRecursoNotaParecerMBean.parecerComissao.length()}</span>/32000
+				</div>
+			</div>
+		
+			<div class="form-container">
+				<div class="form-grid-4">
+					<h:outputLabel value="Parecer Final do Mérito:" />
+					<h:inputTextarea id="parecerFinal" rows="10" maxlength="32000" 
+					value="#{manterRecursoNotaParecerMBean.parecerFinal}" 
+					onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdParecerFinal');"
+					onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdParecerFinal');"
+					onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdParecerFinal');"/>
+				Quantidade de caracteres digitados:
+				<span id="qtdParecerFinal">${empty manterRecursoNotaParecerMBean.parecerFinal.length() ? '0' : manterRecursoNotaParecerMBean.parecerFinal.length()}</span>/32000
+				</div>
+			</div>
+		
+			<sucupira:confirmacaoCPFSenha/>
+		
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<navigationTabsButtons:navigationButtons nrAbaAtual="3" isSalvarContinuar="false" isOpcaoSalvar="true" managedBean="#{controladorManterRecursoMBean}"/>
+		</ui:define>
+	</ui:composition>
+</html>

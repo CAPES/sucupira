@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Relatórios</li>
+			<li>Indicados por Área</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Dados para Consulta
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-2 obrigatorio">
+							<h:outputLabel for="evento" value="Evento de Indicação"/>
+							<h:selectOneMenu id="evento" label="evento" value="#{relatorioIndicacaoAreaMBean.evento.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{relatorioIndicacaoAreaMBean.eventos}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-2">
+							<h:outputLabel for="areas" value="Área de Avaliação"/>
+							<h:selectOneMenu id="areas" label="areas" value="#{relatorioIndicacaoAreaMBean.area.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{relatorioIndicacaoAreaMBean.areas}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<sucupira:exportacaoPDF submit="false" radioValue="#{relatorioIndicacaoAreaMBean.tipoExibicaoRelatorio}"/>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							 <h:commandButton styleClass="btn" id="relatorio" value="Gerar Relatório" 
+								action="#{relatorioIndicacaoAreaMBean.consultar}" style="width: 15%;"/>
+								
+							<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+								action="#{relatorioIndicacaoAreaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<h:panelGroup layout="block" rendered="#{not empty relatorioIndicacaoAreaMBean.indicacoes}" >
+	        	<div class="grid_16 painel azul">
+	        		<div class="conteudo-painel">
+	        			<div class="form-container">
+		        			<table class="listagem">
+								<caption>Docentes</caption>
+								<thead>
+									<tr>
+										<th>Vínculo</th>
+										<th>Instituição de Ensino</th>
+										<th>Programa</th>
+										<th>Indicações</th>
+									</tr>
+								</thead>
+								
+								<ui:repeat var="p" value="#{relatorioIndicacaoAreaMBean.indicacoes.keySet().toArray()}">
+									<ui:repeat var="i" value="#{relatorioIndicacaoAreaMBean.indicacoes.get(p)}"  varStatus="status">
+										
+										<h:panelGroup rendered="#{status.index == 0}">
+											<tr>
+												<td colspan="3" style="background-color: #028cd0; color:white;">
+													<b>
+														<h:outputText value="#{i.nomePessoa}"/>  
+													   	<h:outputText value=" - (#{i.identificador})"/>
+													</b>
+												</td>
+												<td style="background-color: #028cd0; color:white; text-align: center;">
+													<h:outputText value="Total: #{relatorioIndicacaoAreaMBean.qtTotalIndicacoesByPessoa.get(p)} "/>
+													<h:link outcome="/eleicao/relatorios/indicacaoArea/viewRelatorioIndicacaoArea?popup=true&amp;cpf_pessoa=#{p}&amp;id_evento=#{i.idEvento}&amp;id_area=#{i.idArea}" rel="_blank" 
+														onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													</h:link>
+												</td>
+											</tr>
+										</h:panelGroup>
+										
+										<tr>
+																			
+											<td>
+												<h:outputText value="#{i.categoriaDocente}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{i.instituicao}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{i.programa}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{i.indicacoes}"/>
+											</td>
+										</tr>
+									</ui:repeat>
+								</ui:repeat>
+							</table>
+						</div>
+					</div>
+	        	</div>
+	        </h:panelGroup>
+		</h:form>			
+	</ui:define>
+</ui:composition>
+</html>

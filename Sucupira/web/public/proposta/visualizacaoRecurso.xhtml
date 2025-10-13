@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+		"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:ui="http://java.sun.com/jsf/facelets"
+			xmlns:h="http://java.sun.com/jsf/html"
+			xmlns:f="http://java.sun.com/jsf/core">
+
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+	<ui:define name="conteudo_publico">
+		#{consultadorRecursoMBean.iniciaVisualizacao()}
+		<div class="container">
+			<div class="conteudo-container">
+				<div class="panel panel-default">
+					<div class="panel-heading" style="padding: 0;">
+						<h1 class="panel-title">Visualização dos Dados do Recurso</h1>
+					</div>
+					<div class="panel-body">
+						<div class="conteudo">
+
+							<h1>Dados da Proposta de Programa</h1>
+
+							<div class="row">
+								<div class="col-md-3">
+									<b><h:outputText value="Nº/Ano da Proposta:" /></b>
+								</div>
+								<div class="col-md-9">
+									<h:outputText value="#{consultadorRecursoMBean.objView.fichaAvaliacao.numeroAno}" />
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col-md-3">
+									<b><h:outputText value="Instituição de Ensino:" /></b>
+								</div>
+								<div class="col-md-9">
+									<h:outputText value="#{consultadorRecursoMBean.objView.instituicaoEnsino.nomeSigla}" />
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col-md-3">
+									<b><h:outputText value="Programa:" /></b>
+								</div>
+								<div class="col-md-9">
+									<h:outputText value="#{consultadorRecursoMBean.objView.nomePrograma}" />
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col-md-3">
+									<b><h:outputText value="Modalidade:" /></b>
+								</div>
+								<div class="col-md-9">
+									<h:outputText value="#{consultadorRecursoMBean.objView.modalidade.nome}" />
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col-md-3">
+									<b><h:outputText value="Área de Avaliação:" /></b>
+								</div>
+								<div class="col-md-9">
+									<h:outputText value="#{consultadorRecursoMBean.objView.areaAvaliacao.nome}" />
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col-md-3">
+									<b><h:outputText value="Coordenador(a):" /></b>
+								</div>
+								<div class="col-md-9">
+									<h:outputText value="#{consultadorRecursoMBean.objView.fichaProposta.proposta.pessoa.nmPessoa}" />
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col-md-3">
+									<b><h:outputText value="Situação:" /></b>
+								</div>
+								<div class="col-md-9">
+									<h:outputText value="#{consultadorRecursoMBean.objView.fichaProposta.proposta.situacao.tipo.nome}" />
+								</div>
+							</div>
+
+							<br/>
+							<h1>Cursos</h1>
+							<div class="resultados">
+								<table class="table table-bordered table-condensed">
+									<thead>
+										<tr>
+											<th>Nome</th>
+											<th>Nível</th>
+											<th>Resultado Reconsideração</th>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat value="#{consultadorRecursoMBean.objView.fichaProposta.proposta.propostasCurso}" var="curso">
+											<tr>
+												<td><h:outputText value="#{curso.nomeCurso}" /></td>
+												<td><h:outputText value="#{curso.grauAcademico.denominacao}" /></td>
+												<td>
+													<h:outputText rendered="#{curso.grauAcademico.mestradoAcademicoOrProfissional and consultadorRecursoMBean.objView.fichaAvaliacao.preenchimentoFicha.reconsideracao.notaMestradoCtc ge 3}" value="Aprovado" />
+													<h:outputText rendered="#{curso.grauAcademico.mestradoAcademicoOrProfissional and consultadorRecursoMBean.objView.fichaAvaliacao.preenchimentoFicha.reconsideracao.notaMestradoCtc lt 3}" value="Reprovado" />
+
+													<h:outputText rendered="#{curso.grauAcademico.doutoradoAcademicoOrProfissional and consultadorRecursoMBean.objView.fichaAvaliacao.preenchimentoFicha.reconsideracao.notaDoutoradoCtc ge 3}" value="Aprovado" />
+													<h:outputText rendered="#{curso.grauAcademico.doutoradoAcademicoOrProfissional and consultadorRecursoMBean.objView.fichaAvaliacao.preenchimentoFicha.reconsideracao.notaDoutoradoCtc lt 3}" value="Reprovado" />
+												</td>
+											</tr>
+										</ui:repeat>
+									</tbody>
+								</table>
+							</div>
+
+							<h1>Dados do Recurso</h1>
+							<div class="row">
+								<div class="col-md-3">
+									<b><h:outputText value="Nº Processo SEI:" /></b>
+								</div>
+								<div class="col-md-9">
+									<h:outputText value="#{consultadorRecursoMBean.objView.numeroProcessoSei}" />
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col-md-3">
+									<b><h:outputText value="Data do Recurso:" /></b>
+								</div>
+								<div class="col-md-9">
+									<h:outputText value="#{consultadorRecursoMBean.objView.dataRecurso}" >
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col-md-3">
+									<b><h:outputText value="Tipo de Recurso:" /></b>
+								</div>
+								<div class="col-md-9">
+									<h:outputText value="#{consultadorRecursoMBean.objView.tipoAvaliacao.nmTipoAvaliacao}" />
+								</div>
+							</div>
+
+							<h:panelGroup rendered="#{consultadorRecursoMBean.objView.fichaAvaliacao.possuiMestrado}">
+								<!--<div class="row">-->
+									<!--<div class="col-md-3">-->
+										<!--<b><h:outputText value="Alterou nota do Mestrado?" /></b>-->
+									<!--</div>-->
+									<!--<div class="col-md-9">-->
+										<!--<h:outputText rendered="#{consultadorRecursoMBean.objView.alteraNotaMestrado}" value="SIM"/>-->
+										<!--<h:outputText rendered="#{!consultadorRecursoMBean.objView.alteraNotaMestrado}" value="NÃO"/>-->
+									<!--</div>-->
+								<!--</div>-->
+
+								<h:panelGroup rendered="#{consultadorRecursoMBean.objView.alteraNotaMestrado}">
+									<div class="row">
+										<div class="col-md-3">
+											<b><h:outputText value="Resultado atribuído ao Mestrado:" /></b>
+										</div>
+										<div class="col-md-9">
+											<h:outputText rendered="#{consultadorRecursoMBean.objView.notaMestradoRecurso ge 3}" value="Aprovado" />
+											<h:outputText rendered="#{consultadorRecursoMBean.objView.notaMestradoRecurso lt 3}" value="Reprovado" />
+										</div>
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+
+							<h:panelGroup rendered="#{consultadorRecursoMBean.objView.fichaAvaliacao.possuiDoutorado}">
+								<!--<div class="row">-->
+									<!--<div class="col-md-3">-->
+										<!--<b><h:outputText value="Alterou nota do Doutorado?" /></b>-->
+									<!--</div>-->
+									<!--<div class="col-md-9">-->
+										<!--<h:outputText rendered="#{consultadorRecursoMBean.objView.alteraNotaDoutorado}" value="SIM"/>-->
+										<!--<h:outputText rendered="#{!consultadorRecursoMBean.objView.alteraNotaDoutorado}" value="NÃO"/>-->
+									<!--</div>-->
+								<!--</div>-->
+
+								<h:panelGroup rendered="#{consultadorRecursoMBean.objView.alteraNotaDoutorado}">
+									<div class="row">
+										<div class="col-md-3">
+											<b><h:outputText value="Resultado atribuído ao Doutorado:" /></b>
+										</div>
+										<div class="col-md-9">
+											<h:outputText rendered="#{consultadorRecursoMBean.objView.notaDoutoradoRecurso ge 3}" value="Aprovado" />
+											<h:outputText rendered="#{consultadorRecursoMBean.objView.notaDoutoradoRecurso lt 3}" value="Reprovado" />
+										</div>
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+
+							<h:panelGroup rendered="#{not empty consultadorRecursoMBean.objView.documentos}">
+								<br/>
+								<h:form id="form">
+									<h1>Documentos</h1>
+									<div class="resultados">
+										<table class="table table-bordered table-condensed">
+											<thead>
+											<tr>
+												<th>Nome</th>
+												<th>Tipo do Documento</th>
+											</tr>
+											</thead>
+											<tbody>
+											<ui:repeat value="#{consultadorRecursoMBean.objView.documentos}" var="d">
+												<tr>
+													<td><h:commandLink action="#{arquivoMBean.recuperaArquivo(d.idDocumento)}" value="#{arquivoMBean.recuperaInformacoesArquivo(d.idDocumento).nome}" /></td>
+													<td><h:outputText value="#{d.tituloTipoRecursoDocumento}" /></td>
+												</tr>
+											</ui:repeat>
+											</tbody>
+										</table>
+									</div>
+								</h:form>
+							</h:panelGroup>
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-md-5"></div>
+				<div class="col-md-2">
+					<input type="button" onclick="javascript:self.close();" value="Fechar" class="btn btn-default" />
+				</div>
+				<div class="col-md-5"></div>
+			</div>
+			<br/>
+
+		</div>
+	</ui:define>
+</ui:composition>
+
+</html>

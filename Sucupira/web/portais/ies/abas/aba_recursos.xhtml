@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html	xmlns:ui="http://java.sun.com/jsf/facelets"
+			 xmlns:h="http://java.sun.com/jsf/html"
+			 xmlns:f="http://java.sun.com/jsf/core">
+
+<ui:composition>
+	<h4 class="titulo-demonstrativo">Recursos de Avaliação de Programa da Instituição de Ensino</h4>
+	#{consultadorRecursoMBean.preencherListaRecursosByProReitor()}
+
+	<h:panelGroup rendered="#{empty consultadorRecursoMBean.listaRecursosProgramas}">
+		<div style="text-align: center;">
+			<i>Não existem Recursos de Avaliação de Programa.</i>
+		</div>
+	</h:panelGroup>
+
+	<h:panelGroup rendered="#{not empty consultadorRecursoMBean.listaRecursosProgramas}">
+		<table class="listagem tablesorter">
+			<thead>
+			<tr>
+				<th>Nº Processo SEI</th>
+				<th>Programa</th>
+				<th>Instituição de Ensino</th>
+				<th>Área de Avaliação</th>
+				<th></th>
+			</tr>
+			</thead>
+			<tbody>
+			<ui:repeat value="#{consultadorRecursoMBean.listaRecursosProgramas}" var="recurso">
+				<tr>
+					<td><h:outputText value="#{consultadorRecursoMBean.buscarProcessoSeiAtualizado(recurso)}" /></td>
+					<td><h:outputText value="#{recurso.nomePrograma}" /></td>
+					<td><h:outputText value="#{recurso.instituicaoEnsino.nomeSigla}" /></td>
+					<td><h:outputText value="#{recurso.areaAvaliacao.nome}" /></td>
+					<td>
+						<h:link outcome="/gestao_recursos/manutencaoRecurso/visualizacao?popup=true" rel="_blank"
+										onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+							<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+							<f:param name="recurso" value="#{recurso.id}"/>
+							<f:param name="tipo" value="#{recurso.tipoAvaliacao.id}"/>
+						</h:link>
+					</td>
+				</tr>
+			</ui:repeat>
+			</tbody>
+		</table>
+	</h:panelGroup>
+
+	<br/>
+	<h4 class="titulo-demonstrativo">Recursos de Avaliação de Cursos Novos da Instituição de Ensino</h4>
+	<h:panelGroup rendered="#{empty consultadorRecursoMBean.listaRecursosPropostas}">
+		<div style="text-align: center;">
+			<i>Não existem Recursos de Avaliação de Cursos Novos.</i>
+		</div>
+	</h:panelGroup>
+
+	<h:panelGroup rendered="#{not empty consultadorRecursoMBean.listaRecursosPropostas}">
+		<table class="listagem tablesorter">
+			<thead>
+			<tr>
+				<th>Nº Processo SEI</th>
+				<th>Programa</th>
+				<th>Instituição de Ensino</th>
+				<th>Área de Avaliação</th>
+				<th></th>
+			</tr>
+			</thead>
+			<tbody>
+			<ui:repeat value="#{consultadorRecursoMBean.listaRecursosPropostas}" var="recurso">
+				<tr>
+					<td><h:outputText value="#{consultadorRecursoMBean.buscarProcessoSeiAtualizado(recurso)}" /></td>
+					<td><h:outputText value="#{recurso.nomePrograma}" /></td>
+					<td><h:outputText value="#{recurso.instituicaoEnsino.nomeSigla}" /></td>
+					<td><h:outputText value="#{recurso.areaAvaliacao.nome}" /></td>
+					<td>
+						<h:link outcome="/gestao_recursos/manutencaoRecurso/visualizacao?popup=true" rel="_blank"
+										onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+							<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+							<f:param name="recurso" value="#{recurso.id}"/>
+							<f:param name="tipo" value="#{recurso.tipoAvaliacao.id}"/>
+						</h:link>
+					</td>
+				</tr>
+			</ui:repeat>
+			</tbody>
+		</table>
+	</h:panelGroup>
+
+</ui:composition>
+</html>

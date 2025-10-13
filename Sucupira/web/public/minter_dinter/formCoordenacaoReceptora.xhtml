@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/public/base_publica_minter_dinter.xhtml">
+		<ui:define name="pagina_atual">
+			<li>Coordenação na Instituição Receptora</li>
+		</ui:define>
+	
+		<ui:define name="conteudo_projeto">
+			<h3>
+				Coordenação na Receptora
+				<span class="glyphicon glyphicon-question-sign" title="Informações declaradas no Módulo Coleta da Plataforma Sucupira."/>
+			</h3>
+			
+			<h:panelGroup rendered="#{empty coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora}">
+				
+				<i>Nenhuma Instituição de Ensino Receptora foi selecionada</i>
+				
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{not empty coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora}">
+			
+				<h:panelGroup rendered="#{!coordenacaoReceptoraProjetoMinterDinterMBean.projeto.internacional}">
+					<h4>1. Dados do Pró-Reitor</h4>
+					<h:panelGroup rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.id != 0}">
+						<div class="row">
+							<div class="col-md-3">	
+								<h:outputLabel value="Tipo do Documento:"/>
+							</div>
+							<div class="col-md-2">	
+								<h:outputText value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+							</div>
+
+							<div class="col-md-3" style="padding-right: 0;">	
+								<h:outputLabel value="Número do Documento:"/>
+							</div>
+							<div class="col-md-2">	
+								<h:outputText value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}"/>
+							</div>
+						</div>
+						
+						<div class="row">
+							<div class="col-md-3 ">	
+								<h:outputLabel for="nome" value="Nome:"/>
+							</div>
+							<div class="col-md-8 ">
+								<h:outputText for="nome" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.nmPessoa}"/>
+							</div>
+						</div>
+						
+						<div class="row">
+							<div class="col-md-3 ">	
+								<h:outputLabel for="dataNascimento" value="Data de Nascimento:"/>
+							</div>
+							<div class="col-md-2 ">
+								<h:outputText for="dtNascimento" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.dtNascimento}"/>
+							</div>
+							<div class="col-md-1 ">	
+								<h:outputLabel for="sexo" value="Sexo:"/>
+							</div>
+							<div class="col-md-2 ">
+								<h:outputText value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.descricaoTpGenero}"/>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-3 ">	
+								<h:outputLabel for="nacionalidade" value="Nacionalidade:"/>
+							</div>
+							<div class="col-md-8 ">
+								<h:outputText value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.pais.nmPais}" />
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-3 ">	
+								<h:outputLabel for="email" value="E-mail Institucional:"/>
+							</div>
+							<div class="col-md-8 ">
+								<h:outputText value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.correioEletronico.dsCorreioEletronico}"/>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.id == 0}">
+						<i>A instituição de ensino receptora não possui um pró-reitor vigente.</i>
+					</h:panelGroup>
+					
+					<br/>
+					
+					<h4>2. Dados do Coordenador do Projeto na Receptora</h4>
+					
+				</h:panelGroup>
+
+				<h:panelGroup rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.projeto.internacional}">
+					<h4>1. Dados do Coordenador do Projeto na Receptora</h4>
+				</h:panelGroup>
+				<h:panelGroup id="dadosCoord">
+						
+					<sucupira:componenteCadastroPessoaPublico value="#{coordenacaoReceptoraProjetoMinterDinterMBean.pessoa}" />
+					
+					<div class="row">
+						<div class="col-md-12">	
+							<div class="form-group required">
+								<h:outputLabel class="control-label" for="cargo" value="Cargo/Função:"/>
+								<div class="input-group padrao">
+									<h:selectOneMenu id="cargofuncao" styleClass="form-control"
+										value="#{coordenacaoReceptoraProjetoMinterDinterMBean.obj.tipoCargo.id}">
+										<f:selectItems value="#{coordenacaoReceptoraProjetoMinterDinterMBean.cargosCombo}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{!coordenacaoReceptoraProjetoMinterDinterMBean.projeto.internacional}">
+					<h4>3. Endereço/Contato da Instituição Receptora</h4>
+					
+					<div class="row">
+						<div class="col-md-2">
+							<h:outputLabel value="Logradouro:"/>
+						</div>
+						<div class="col-md-6">
+							<h:outputText id="logradouro" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.dsLogradouro}"/>
+						</div>
+
+						<div class="col-md-1">
+							<h:outputLabel value="Número:"/>
+						</div>
+						<div class="col-md-1">
+							<h:outputText id="numPies" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.dsNumeroEndereco}"/>
+							<h:outputText id="numPiesVazio" value="-" rendered="#{empty coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.dsNumeroEndereco}"/>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-2">
+							<h:outputLabel value="Complemento:"/>
+						</div>
+						<div class="col-md-6">
+							<h:outputText id="complemento" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.dsComplemento}"/>
+							<h:outputText id="complementoVazio" value="-" rendered="#{empty coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.dsComplemento}"/>
+						</div>
+
+						<div class="col-md-1">
+							<h:outputLabel value="CEP:"/>
+						</div>
+						<div class="col-md-1">
+							<h:outputText id="cep" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.nrCep}"/>
+						</div>
+					</div>
+					
+					
+					<div class="row">
+						<div class="col-md-2">
+							<h:outputLabel value="Bairro:"/>
+						</div>
+						<div class="col-md-8">
+							<h:outputText id="bairro" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.nmBairro}"/>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-2">
+							<h:outputLabel value="Município:"/>
+						</div>
+						<div class="col-md-6">
+							<h:outputText id="cidade" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.municipio.nmMunicipio}"/>
+						</div>
+
+						<div class="col-md-1">
+							<h:outputLabel value="UF:"/>
+						</div>
+						<div class="col-md-1">
+							<h:outputText id="uf" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.municipio.uf.sgUf}"/>
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-md-8 table-responsive">
+							<div class="panel panel-primary">
+								<div class="panel-heading">
+									<h2 class="panel-title">Telefones</h2>
+								</div>
+							
+								<table class="table table-striped table-bordered table-condensed">
+									
+									<thead>													
+										<tr>											
+											<th>DDD</th>
+											<th>Número</th>
+											<th>Ramal</th>											
+										</tr>
+									</thead>
+									
+									<tbody>
+											<tr>											
+												<td><h:outputText value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.telefone.cdPrefixoNacional}" /></td>
+												<td><h:outputText value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.telefone.nrTelefone}" /></td>
+												<td><h:outputText value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.telefone.dsRamal}" /></td>										
+											</tr>
+									</tbody>
+									
+								</table>
+							</div>								
+						</div>
+					</div>
+			
+					<br/>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<div class="row">
+				<div class="col-md-12 text-center">
+					<div class="btn-group">
+						<h:commandButton styleClass="btn btn-primary" value="&lt;&lt; Voltar" action="#{coordenacaoReceptoraProjetoMinterDinterMBean.voltar}"/>
+						
+						<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{projetoMinterDinterPublicoMBean.voltarListagem}"
+							onclick="if(!cancelarOperacao()) return false"/>
+							
+						<h:commandButton styleClass="btn btn-primary" value="Salvar e Avançar >>" action="#{coordenacaoReceptoraProjetoMinterDinterMBean.proximo}"/>
+					</div>
+				</div>
+			</div>
+			
+		</ui:define>
+	</ui:composition>
+</html>

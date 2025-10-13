@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<br/>
+						
+		<table class="listagem">
+			<caption>Polos EAD</caption>
+			<thead>
+				<tr>
+					<td><b>Nome do Polo</b></td>
+					<td><b>Mantenedor</b></td>
+					<td style="width: 1%;"></td>
+				</tr>
+			</thead>
+			<ui:repeat var="polo" value="#{consultadorPropostaMBean.obj.polos}">
+				<tr>
+					<td>
+						<h:outputText value="#{polo.nomePolo}"/>
+					</td>
+					<td>
+						<h:outputText value="#{polo.mantenedor.nmPessoa}" rendered="#{not empty polo.mantenedor}"/>
+						<h:outputText value="#{polo.nomeMantenedor}" rendered="#{empty polo.mantenedor}"/>
+						<td style="width: 1%;">
+							<a4j:commandLink render="polos" oncomplete="openModalPolos();" action="#{propostaPoloMBean.visualizar(polo)}">
+								<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+							</a4j:commandLink>
+						</td>
+					</td>
+				</tr>
+			</ui:repeat>
+		</table>
+		
+		<h:form id="formModalPolos">
+			<div id="modalPolos" title="Polo EAD">
+				<h:panelGroup id="polos">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Nome do Polo:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{propostaPoloMBean.poloVisualizacao.nomePolo}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Município/UF:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{propostaPoloMBean.poloVisualizacao.municipio.nmMunicipio}"/>/<h:outputText value="#{propostaPoloMBean.poloVisualizacao.municipio.uf.sgUf}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Bairro"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{propostaPoloMBean.poloVisualizacao.bairro}"/>
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{propostaPoloMBean.poloVisualizacao.idPoloSisuab eq 0}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Logradouro:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{propostaPoloMBean.poloVisualizacao.logradouro}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Número:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{propostaPoloMBean.poloVisualizacao.numeroEndereco}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Complemento:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{propostaPoloMBean.poloVisualizacao.complementoEndereco}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="CEP:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{propostaPoloMBean.poloVisualizacao.cepEndereco}"/>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Latitude:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{propostaPoloMBean.poloVisualizacao.latitude}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Longitude:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{propostaPoloMBean.poloVisualizacao.longitude}"/>
+						</div>
+					</div>
+				
+					<hr style="margin: 10px;"/>
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Mantenedor:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{propostaPoloMBean.poloVisualizacao.mantenedor.nmPessoa}" rendered="#{not empty propostaPoloMBean.poloVisualizacao.mantenedor}" />
+							<h:outputText value="#{propostaPoloMBean.poloVisualizacao.nomeMantenedor}" rendered="#{empty propostaPoloMBean.poloVisualizacao.mantenedor}" />
+						</div>
+					</div>
+				
+					<h:panelGroup rendered="#{propostaPoloMBean.poloVisualizacao.idPoloSisuab eq 0}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Responsável:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{propostaPoloMBean.poloVisualizacao.nomeResponsavelPolo}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="E-mail do Responsável:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{propostaPoloMBean.poloVisualizacao.emailMantenedor}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Telefone do Responsável:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{propostaPoloMBean.poloVisualizacao.telefoneMantenedor}"/>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+			</div>
+		</h:form>
+		
+		<script type="text/javascript">
+			jQuery(getId("modalPolos")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalPolos(){
+				jQuery(getId("modalPolos")).dialog("open");
+			};
+		</script>
+		
+	</ui:composition>
+</html>

@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Diligência</li>
+				<li>Consultar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+			
+				<div class="grid_16 painel azul">
+				
+					<div class="conteudo-painel">
+					
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+				        	
+			        	<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkNumeroAno" value="#{consultadorDiligenciaMBean.checkNumeroAno}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Número/Ano:" onclick="check('form:checkNumeroAno')"/>
+								<h:inputText id="numero" value="#{consultadorDiligenciaMBean.numero}" size="6" maxlength="6"
+									alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')"/>/
+								<h:inputText id="ano" value="#{consultadorDiligenciaMBean.ano}" size="4" maxlength="4"
+									alt="ano" style="width: 20%;" onclick="check('form:checkNumeroAno')"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkNumeroAnoProposta" value="#{consultadorDiligenciaMBean.checkNumeroAnoProposta}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Número/Ano da Proposta:" onclick="check('form:checkNumeroAnoProposta')"/>
+								<h:inputText id="numeroProposta" value="#{consultadorDiligenciaMBean.numeroProposta}" size="6" maxlength="6"
+									alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAnoProposta')"/>/
+								<h:inputText id="anoProposta" value="#{consultadorDiligenciaMBean.anoProposta}" size="4" maxlength="4"
+									alt="ano" style="width: 20%;" onclick="check('form:checkNumeroAnoProposta')"/>
+							</div>						
+						</div>
+																
+	
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{consultadorDiligenciaMBean.checkIes}" disabled="#{consultadorDiligenciaMBean.disabledIes}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')" />
+								
+								<h:panelGroup rendered="#{!consultadorDiligenciaMBean.exibirComboIes}">	
+									<sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+										value="#{consultadorDiligenciaMBean.ies.nmPessoa}" 
+										valueId="#{consultadorDiligenciaMBean.ies.id}" 
+				 						onclick="check('form:checkIes')"/>
+			 					</h:panelGroup>
+			 					
+			 					<h:panelGroup rendered="#{consultadorDiligenciaMBean.exibirComboIes}">	
+									<h:selectOneMenu id="iesCombo" value="#{consultadorDiligenciaMBean.ies.id}" 
+													 disabled="#{consultadorDiligenciaMBean.disabledIes}" 
+													 onclick="check('form:checkIes')">
+													
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems value="#{consultadorDiligenciaMBean.comboIes}" />
+									</h:selectOneMenu>
+								</h:panelGroup>	
+			 					
+		 					</div>
+						</div>
+						
+							
+						<h:panelGroup rendered="#{consultadorDiligenciaMBean.exibirAreaCombo}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkAreaCombo" disabled="#{consultadorDiligenciaMBean.bloquearArea}" value="#{consultadorDiligenciaMBean.checkArea}" styleClass="checkBoxBusca"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Área de Avaliação:" onclick="check('form:checkArea')" rendered="#{!consultadorDiligenciaMBean.exibeAreaAvaliacaoSubmissao}"/>
+									<h:outputLabel value="Área de Avaliação da Submissão:" onclick="check('form:checkArea')" rendered="#{consultadorDiligenciaMBean.exibeAreaAvaliacaoSubmissao}"/>
+									<h:selectOneMenu disabled="#{consultadorDiligenciaMBean.bloquearArea}" onclick="check('form:checkArea')"
+										value="#{consultadorDiligenciaMBean.areaAvaliacao.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{consultadorDiligenciaMBean.areasCombo}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+					
+						<h:panelGroup layout="block" id="areas" rendered="#{!consultadorDiligenciaMBean.exibirAreaCombo}">
+							<div class="form-container">
+								<div class="form-grid-4">
+									<h:messages for="addArea" errorClass="mensagem erro"/>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkArea" disabled="#{consultadorDiligenciaMBean.bloquearArea}" value="#{consultadorDiligenciaMBean.checkArea}" styleClass="checkBoxBusca" rendered="#{consultadorDiligenciaMBean.exibirAreaCombo}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Área de Avaliação:" onclick="check('form:checkArea')" rendered="#{!consultadorDiligenciaMBean.exibeAreaAvaliacaoSubmissao}"/>
+									<h:outputLabel value="Área de Avaliação da Submissão:" onclick="check('form:checkArea')" rendered="#{consultadorDiligenciaMBean.exibeAreaAvaliacaoSubmissao}"/>
+									
+									<sucupira:autocomplete id="autocompleteArea" onclick="check('form:checkArea')"
+								 		value="#{consultadorDiligenciaMBean.areaAvaliacao.nome}" 
+								 		valueId="#{consultadorDiligenciaMBean.areaAvaliacao.id}" 
+									 	completionItemsMethod="#{areaAvaliacaoMBean.autocomplete}"/>
+								</div>
+									
+								<div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+									<br/>
+									<h:commandLink id="addArea" style="width: 1%;">
+										<h:graphicImage url="/images/adicionar.png" alt="Adicionar Área de Avaliação" title="Adicionar Área de Avaliação"/>
+										<f:ajax listener="#{consultadorDiligenciaMBean.addAreaAvaliacao}" execute="@this" render="areas"/>
+									</h:commandLink>
+								</div>
+								
+								<h:panelGroup layout="block" rendered="#{not empty consultadorDiligenciaMBean.areas}">
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 3%;">
+											<br/>
+										</div>
+										<div class="form-grid-3" align="left">
+											<table class="listagem">
+												<thead>
+													<tr>
+														<td colspan="2">
+															<b><h:outputText value="Área(s) de Avaliação considerada(s) na consulta"/></b>
+														</td>
+													</tr>
+												</thead>
+												<c:forEach var="area" items="#{consultadorDiligenciaMBean.areas}">
+													<tr>
+														<td>
+															<h:outputText value="#{area.nome}"/>
+														</td>
+														<td style="width: 1%;">
+															<h:commandLink>
+																<h:graphicImage value="/images/remover.png" alt="Remover Área de Avaliação" title="Remover Área de Avaliação"/>
+																<f:ajax listener="#{consultadorDiligenciaMBean.removerAreaAvaliacao}" execute="@this" render="areas"/>
+																<f:param name="id_area_avaliacao" value="#{area.id}"/>
+															</h:commandLink>
+														</td>
+													</tr>
+												</c:forEach>
+											</table>
+										</div>
+									</div>
+								</h:panelGroup>
+							</div>
+						</h:panelGroup>
+														
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipo" disabled="#{consultadorDiligenciaMBean.bloquearTipo}" 
+									value="#{consultadorDiligenciaMBean.checkTipo}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Tipo de Diligência:" onclick="check('form:checkTipo')"/>
+								<h:selectOneMenu disabled="#{consultadorDiligenciaMBean.bloquearTipo}" id="tipo" onclick="check('form:checkTipo')"
+									value="#{consultadorDiligenciaMBean.tipo.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{consultadorDiligenciaMBean.tiposDiligencia}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+							
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkStatus" disabled="#{consultadorDiligenciaMBean.disabledStatus}" 
+									value="#{consultadorDiligenciaMBean.checkStatus}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Status da Diligência:" onclick="check('form:checkStatus')"/>
+								<h:selectOneMenu id="status" onclick="check('form:checkStatus')" disabled="#{consultadorDiligenciaMBean.disabledStatus}"
+									value="#{consultadorDiligenciaMBean.statusDiligencia}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{consultadorDiligenciaMBean.listaStatusDiligencia}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+							
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipoEtapa" disabled="#{consultadorDiligenciaMBean.disabledTipoEtapa}" 
+									value="#{consultadorDiligenciaMBean.checkTipoEtapa}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Tipo de Etapa:" onclick="check('form:checkTipoEtapa')"/>
+								<h:selectOneMenu disabled="#{consultadorDiligenciaMBean.disabledTipoEtapa}" id="etapa" onclick="check('form:checkTipoEtapa')"
+									value="#{consultadorDiligenciaMBean.tipoEtapa.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{consultadorDiligenciaMBean.tiposEtapa}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkSubtipoEtapa" disabled="#{consultadorDiligenciaMBean.disabledSubtipoEtapa}" 
+									value="#{consultadorDiligenciaMBean.checkSubtipoEtapa}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Fase da Etapa:" onclick="check('form:checkSubtipoEtapa')"/>
+								<h:selectOneMenu disabled="#{consultadorDiligenciaMBean.disabledSubtipoEtapa}" id="subetapa" onclick="check('form:checkSubtipoEtapa')"
+									value="#{consultadorDiligenciaMBean.subtipoEtapa.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{consultadorDiligenciaMBean.subtiposEtapa}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+							
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{consultadorDiligenciaMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2" style="width:60%;" onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período da Solicitação:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverterData" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultadorDiligenciaMBean.dataInicial}" enableManualInput="true" title="Período Inicial"
+						        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"  /> a
+						   		<rich:calendar converter="dateConverterData" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultadorDiligenciaMBean.dataFinal}" enableManualInput="true" title="Período Final"
+						        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+							</div>
+						</div>
+							
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{consultadorDiligenciaMBean.consultar}" style="width: 15%;"/>
+								
+								<h:commandButton styleClass="btn" id="cancelar" value="Cancelar" 
+									action="#{consultadorDiligenciaMBean.cancelar}" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+									
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" rendered="#{not empty consultadorDiligenciaMBean.mapaDiligencias}">
+					<div class="grid_16 painel azul">
+			        	<div class="conteudo-painel redirectResult">
+			        		<div class="area-legendas">
+			        			<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+			        			<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									<h:panelGroup rendered="#{consultadorDiligenciaMBean.operacao}">
+										<h:graphicImage value="/images/selecionar.png"/>:<h:outputText value="#{consultadorDiligenciaMBean.textoOperacao}" />
+									</h:panelGroup>
+								</span>
+			        		</div>
+			        	
+			        		<div class="form-container">
+								<table class="listagem tablesorter">
+									<caption>Diligências Encontradas</caption>
+								</table>	
+								
+								<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<b><h:outputText value="Total de Diligências: #{consultadorDiligenciaMBean.qteTotalDiligencias}"/></b>											
+										</div>										
+								</div>
+								<ui:repeat var="ies" value="#{consultadorDiligenciaMBean.listaInstituicao}">									
+									
+									<c:set var="diligencias" value="#{consultadorDiligenciaMBean.mapaDiligencias[ies]}"/>
+								
+									<tr>
+										<td>
+											<div class="titulo cinza">
+												<b><h:outputText value="#{ies.nomeSigla} - #{diligencias.size()}"/></b>
+											</div>
+										</td>
+									</tr>
+									
+									
+									<tr>	
+										<td>
+											<table class="listagem tablesorter">
+												<thead>
+													<tr>
+														<th>Número/Ano da Proposta</th>
+														<th class="noSorter">Número/Ano</th>
+														<h:panelGroup rendered="#{consultadorDiligenciaMBean.exibeAreaAvaliacaoSubmissao}">
+															<th>Área de Avaliação da Submissão</th>
+														</h:panelGroup>
+														<h:panelGroup rendered="#{!consultadorDiligenciaMBean.exibeAreaAvaliacaoSubmissao}">
+															<th>Área de Avaliação</th>
+														</h:panelGroup>
+														<th>Tipo de Etapa</th>
+														<th>Subtipo de Etapa</th>
+														<th>Status da Diligência</th>
+														<th>Data de Cadastro</th>
+														<th>Tipo de Diligência</th>
+														<th class="noSorter"></th>
+														<h:panelGroup rendered="#{consultadorDiligenciaMBean.operacao}">
+															<th class="noSorter"></th>
+														</h:panelGroup>
+													</tr>
+												</thead>
+												
+												<ui:repeat var="d" value="#{diligencias}">
+												
+													<tr>
+														<td>
+															<h:outputText value="#{d.proposta.numeroAno}"/>
+														</td>
+														<td>
+															<h:outputText value="#{d.diligencia.numeroAno}"/>
+														</td>
+														<h:panelGroup rendered="#{consultadorDiligenciaMBean.exibeAreaAvaliacaoSubmissao}">
+															<td>
+																<h:outputText value="#{d.proposta.areaAvaliacaoSubmissao.nome}"/>
+															</td>
+														</h:panelGroup>
+														<h:panelGroup rendered="#{!consultadorDiligenciaMBean.exibeAreaAvaliacaoSubmissao}">
+															<td>
+																<h:outputText value="#{d.proposta.areaAvaliacao.nome}"/>
+															</td>
+														</h:panelGroup>
+														<td>
+															<h:outputText value="#{d.diligencia.tipoEtapa.nmTipoEtapa}"/>
+														</td>
+														<td>
+															<h:outputText value="#{d.diligencia.subtipoEtapa.nmSubtipoEtapa}"/>
+														</td>
+														<td>
+															<h:outputText value="#{d.diligencia.nomeStatus}"/>
+														</td>
+														<td>
+															<h:outputText value="#{d.diligencia.dataCadastro}">
+																<f:convertDateTime pattern="dd/MM/yyyy"/>
+															</h:outputText>
+														</td>
+														<td>
+															<h:outputText value="#{d.tiposSubDiligencia}" />
+														</td>
+														<td class="noSorter">
+															<h:commandLink action="#{consultadorDiligenciaMBean.visualizar(d,false)}">
+																<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+															</h:commandLink>
+														</td>
+														
+														<h:panelGroup rendered="#{consultadorDiligenciaMBean.operacao}">
+															<td class="noSorter">
+																<h:commandLink action="#{consultadorDiligenciaMBean.selecionaOperacaoConsultador(d)}">
+																	<h:graphicImage value="/images/selecionar.png" alt="#{consultadorDiligenciaMBean.textoOperacao}" 
+																		title="#{consultadorDiligenciaMBean.textoOperacao}"/>
+																</h:commandLink>
+															</td>
+														</h:panelGroup>
+														
+													</tr>
+												
+												</ui:repeat>
+											</table>
+										</td>
+									</tr>
+								
+								</ui:repeat>
+								
+								<sucupira:paginacao  valueMBean="#{consultadorDiligenciaMBean}" reRender="form" />
+							</div>
+			        	
+			        	</div>
+			        </div>
+			    </h:panelGroup>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

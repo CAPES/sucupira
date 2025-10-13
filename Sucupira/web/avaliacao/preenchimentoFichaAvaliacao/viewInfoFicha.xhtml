@@ -1,0 +1,799 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition>
+	<rich:collapsiblePanel header="QUESITOS" switchType="client" expanded="false">
+		<c:forEach items="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQuesitos}" var="preenchimentoQuesito">
+			<div class="titulo-demonstrativo">
+				<h:outputText value="#{preenchimentoQuesito.quesito.quesito.nome}"/>
+			</div>
+			<div class="form-container">
+				<table class="listagem">
+					<thead class="header">
+						<tr>
+							<td><b>Itens de Avaliação</b></td>
+							<td style="text-align: center"><b>Peso</b></td>
+							<td style="text-align: center"><b>Avaliação</b></td>
+							<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.diligencia}">
+								<td style="text-align: center"><b>Avaliação Após Diligência</b></td>
+							</h:panelGroup>
+						</tr>
+					</thead>
+					<c:forEach items="#{preenchimentoQuesito.preenchimentoItens}" var="item">
+						<tr>
+							<td>
+								<h:outputText value="#{item.itemQuesito.itemQuesito.nome}"/>
+							</td>
+							
+							<td style="text-align: center; width: 4%">
+								<h:outputText value="#{item.itemQuesito.peso}" rendered="#{item.itemQuesito.peso > 0}"/>
+								<h:outputText value=" - " rendered="#{item.itemQuesito.peso == 0}"/>
+							</td>
+							
+							<td style="text-align: center; width: 10%">
+								<h:outputText value="#{item.avaliacao.nome}"/>
+							</td>
+							
+							<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.diligencia}">
+								<td style="text-align: center; width: 10%">
+									<h:outputText value="#{item.avaliacaoAposDiligencia.nome}"/>
+								</td>
+							</h:panelGroup>
+						</tr>
+					</c:forEach>
+				</table>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 15%;">
+					<b><h:outputText value="Conceito da Comissão:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{preenchimentoQuesito.conceitoComissao.nome}"/>
+				</div>
+			</div>
+			
+			<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.diligencia}">
+				<div class="form-container">
+					<div class="form-grid-3" style="width: 15%;">
+						<b><h:outputText value="Conceito da Comissão Após Diligência:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{preenchimentoQuesito.conceitoComissaoAposDiligencia.nome}"/>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 7%;">
+					<b><h:outputText value="Apreciação:"/></b>
+				</div>
+				<div class="form-grid-3 break-word" style="text-align: justify;">
+					<h:outputText value="#{preenchimentoQuesito.apreciacao}"/>
+				</div>
+			</div>
+			
+			<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.diligencia}">
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 15%;">
+						<b><h:outputText value="Apreciação Após Diligência:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{preenchimentoQuesito.apreciacaoAposDiligencia}"/>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<br/>
+		</c:forEach>
+	</rich:collapsiblePanel>
+	
+	
+	<rich:collapsiblePanel header="QUALIDADE DE DADOS DO COLETA" rendered="#{consultadorFichaAvaliacaoMBean.obj.avaliacaoPrograma}" switchType="client" expanded="false">
+		<div class="form-container">
+			<table class="listagem">
+				<thead class="header">
+					<tr>
+						<td><b>Quesitos de Avaliação</b></td>
+						<td style="text-align: center"><b>Peso</b></td>
+						<td style="text-align: center"><b>Avaliação</b></td>
+					</tr>
+				</thead>
+				<ui:repeat value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQualidade}" var="preenchimentoQualidade">
+					<tr>
+						<td>
+							<h:outputText value="#{preenchimentoQualidade.quesitoFicha.nome}"/>
+						</td>
+						
+						<td style="text-align: center; width: 4%">
+							<h:outputText value="#{preenchimentoQualidade.quesito.peso}" rendered="#{preenchimentoQualidade.quesito.peso > 0}"/>
+							<h:outputText value=" - " rendered="#{preenchimentoQualidade.quesito.peso == 0}"/>
+						</td>
+						
+						<td style="text-align: center; width: 10%">
+							<h:outputText value="#{preenchimentoQualidade.conceitoComissao.nome}"/>
+						</td>
+					</tr>
+				</ui:repeat>
+			</table>
+		</div>
+		
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 15%;">
+				<b><h:outputText value="Conceito da Comissão:"/></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.conceitoQualidade.nome}"/>
+			</div>
+		</div>
+		
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 7%;">
+				<b><h:outputText value="Justificativa:"/></b>
+			</div>
+			<div class="form-grid-3 break-word" style="text-align: justify;">
+				<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.qualidadeDados}"/>
+			</div>
+		</div>
+	</rich:collapsiblePanel>
+	
+	<rich:collapsiblePanel header="NOTA FINAL" switchType="client" expanded="false">
+		<div class="form-container">
+			<table class="listagem">
+				<thead class="header">
+					<tr>
+						<td><b>Quesitos de Avaliação</b></td>
+						<td style="text-align: center"><b>Peso</b></td>
+						<td style="text-align: center"><b>Avaliação</b></td>
+						<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.diligencia}">
+							<td style="text-align: center"><b>Avaliação Após Diligência</b></td>
+						</h:panelGroup>
+					</tr>
+				</thead>
+				<c:forEach items="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQuesitos}" var="preenchimentoQuesito">
+					<tr>
+						<td>
+							<h:outputText value="#{preenchimentoQuesito.quesito.quesito.nome}"/>
+						</td>
+						
+						<td style="text-align: center; width: 4%">
+							<h:outputText value="#{preenchimentoQuesito.quesito.peso}" rendered="#{preenchimentoQuesito.quesito.peso > 0}"/>
+							<h:outputText value=" - " rendered="#{preenchimentoQuesito.quesito.peso == 0}"/>
+						</td>
+						
+						<td style="text-align: center; width: 10%">
+							<h:outputText value="#{preenchimentoQuesito.conceitoComissao.nome}"/>
+						</td>
+						
+						<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.diligencia}">
+							<td style="text-align: center; width: 10%">
+								<h:outputText value="#{preenchimentoQuesito.conceitoComissaoAposDiligencia.nome}"/>
+							</td>
+						</h:panelGroup>
+						
+					</tr>
+				</c:forEach>
+			</table>
+		</div>
+		
+		<h:panelGroup rendered="#{!consultadorFichaAvaliacaoMBean.avaliacaoPrograma}">
+		
+			<h:panelGroup layout="block" styleClass="form-container" id="notas" rendered="#{consultadorFichaAvaliacaoMBean.obj.possuiMestrado}">
+				<h4 class="titulo-demonstrativo">Mestrado</h4>
+				
+				<div class="form-container">
+
+					<a4j:region rendered="#{!consultadorFichaAvaliacaoMBean.avaliacaoMinterDinter and consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.nota > 0}" >
+						<div class="form-grid-1" style="width: 3%;">
+							<b><h:outputText value="Nota:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.nota}"/>
+						</div>
+					</a4j:region>
+					
+					<div class="form-grid-1" style="width: 5%;">
+						<b><h:outputText value="Conceito:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="Aprovado" rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovada}"/>
+						<h:outputText value="Não Aprovado" rendered="#{!consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovada}"/>
+					</div>
+					
+					<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.diligencia}">
+						<div class="form-grid-3">
+							<b><h:outputText value="Conceito Após Diligência:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="Aprovado" rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaAposDiligencia}"/>
+							<h:outputText value="Não Aprovado" rendered="#{!consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaAposDiligencia}"/>
+						</div>
+					</h:panelGroup>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup layout="block" styleClass="form-container" id="notasDoutorado" rendered="#{consultadorFichaAvaliacaoMBean.obj.possuiDoutorado}">
+				<h4 class="titulo-demonstrativo">Doutorado</h4>
+				
+				<div class="form-container">
+				
+					<a4j:region rendered="#{!consultadorFichaAvaliacaoMBean.avaliacaoMinterDinter and consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.notaDoutorado > 0}" >
+						<div class="form-grid-1" style="width: 3%;">
+							<b><h:outputText value="Nota:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.notaDoutorado}"/>
+						</div>
+					</a4j:region>
+				
+					<div class="form-grid-1" style="width: 5%;">
+						<b><h:outputText value="Conceito:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="Aprovado" rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutorado}"/>
+						<h:outputText value="Não Aprovado" rendered="#{!consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutorado}"/>
+					</div>
+					
+					<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.diligencia}">
+						<div class="form-grid-1">
+							<b><h:outputText value="Conceito Após Diligência:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="Aprovado" rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoAposDiligencia}"/>
+							<h:outputText value="Não Aprovado" rendered="#{!consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoAposDiligencia}"/>
+						</div>
+					</h:panelGroup>
+					
+				</div>
+			</h:panelGroup>
+			
+		</h:panelGroup>
+		
+		<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.avaliacaoPrograma}">
+		
+			<div class="form-container">
+				
+				<div class="form-grid-1" style="width: 3%;">
+					<b><h:outputText value="Nota:"/></b>
+				</div>
+				<div class="form-grid-1">
+					<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.nota}"/>
+				</div>
+				
+			</div>
+		
+			<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.exibiDesmembramentoCurso}">
+				<div class="form-container">
+					
+					<div class="form-grid-1">
+						<b><h:outputText value="Descredenciar curso de doutorado?"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="SIM" rendered="#{consultadorFichaAvaliacaoMBean.fichaPrograma.desmembramentoCurso}"/>
+						<h:outputText value="NÃO" rendered="#{!consultadorFichaAvaliacaoMBean.fichaPrograma.desmembramentoCurso}"/>
+					</div>
+					
+				</div>
+			</h:panelGroup>
+		
+		</h:panelGroup>
+		
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 7%;">
+				<b><h:outputText value="Justificativa:"/></b>
+			</div>
+			<div class="form-grid-3 break-word" style="text-align: justify;">
+				<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.conceitoNota}"/>
+			</div>
+		</div>
+		<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.diligencia}">
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 7%;">
+					<b><h:outputText value="Justificativa Após Diligência:"/></b>
+				</div>
+				<div class="form-grid-3 break-word" style="text-align: justify;">
+					<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.conceitoNotaAposDiligencia}"/>
+				</div>
+			</div>
+		</h:panelGroup>
+		
+	</rich:collapsiblePanel>
+	
+	<h:panelGroup rendered="#{not empty consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQuesitosExcelencia}">
+		<rich:collapsiblePanel header="QUESITOS DE EXCELÊNCIA" switchType="client" expanded="false">
+			<ui:repeat value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQuesitosExcelencia}" var="preenchimentoQuesitoExcelencia">
+				<div class="titulo-demonstrativo">
+					<h:outputText value="#{preenchimentoQuesitoExcelencia.quesito.quesito.nome}"/>
+				</div>
+				
+				<table class="listagem">
+					<thead class="header">
+						<tr>
+							<td><b>Itens de Avaliação</b></td>
+							<td style="text-align: center"><b>Peso</b></td>
+							<td style="text-align: center"><b>Avaliação</b></td>
+						</tr>
+					</thead>
+					<ui:repeat value="#{preenchimentoQuesitoExcelencia.preenchimentoItens}" var="item">
+						<tr>
+							<td>
+								<h:outputText value="#{item.itemQuesito.itemQuesito.nome}"/>
+							</td>
+							
+							<td style="text-align: center; width: 4%">
+								<h:outputText value="#{item.itemQuesito.peso}" rendered="#{item.itemQuesito.peso > 0}"/>
+								<h:outputText value=" - " rendered="#{item.itemQuesito.peso == 0}"/>
+							</td>
+							
+							<td style="text-align: center; width: 10%">
+								<h:outputText value="#{item.avaliacao.nome}"/>
+							</td>
+						</tr>
+					</ui:repeat>
+				</table>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 15%;">
+						<b><h:outputText value="Conceito da Comissão:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{preenchimentoQuesitoExcelencia.conceitoComissao.nome}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 7%;">
+						<b><h:outputText value="Apreciação:"/></b>
+					</div>
+					<div class="form-grid-3 break-word" style="text-align: justify;">
+						<h:outputText value="#{preenchimentoQuesitoExcelencia.apreciacao}"/>
+					</div>
+				</div>
+				
+			</ui:repeat>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+    <rich:collapsiblePanel  header="COMPLEMENTOS" switchType="client" expanded="false">
+      <ui:repeat var="c" value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.conteudoMetadados}">
+        <div class="form-container">
+          <div class="form-grid-4">
+            <b><h:outputText value="#{c.detalhe.nmDetalheMetadadoPrograma}"/></b>
+          </div>
+          <h:panelGroup rendered="#{c.detalhe.inHabilitaConteudo}">
+            <h:panelGroup rendered="#{not empty c.detalhe.descricao}">
+              <h:panelGroup rendered="#{not empty c.conteudo}">
+                <div class="form-grid-4">
+                  <h:outputText value="Sim" />
+                </div>
+                <div class="form-grid-4">
+                  <b><h:outputText value="#{c.detalhe.descricao}"/></b>
+                </div>
+                <div class="form-grid-4 break-word" style="text-align: justify;">
+                  <h:outputText value="#{c.conteudo}"/>
+                </div>
+              </h:panelGroup>
+              <h:panelGroup rendered="#{empty c.conteudo}">
+                <div class="form-grid-4">
+                  <h:outputText value="Não" />
+                </div>
+              </h:panelGroup>
+          </h:panelGroup>
+          <h:panelGroup rendered="#{empty c.detalhe.descricao}">
+            <div class="form-grid-4">
+              <h:outputText value="#{c.conteudo}"/>
+            </div>
+          </h:panelGroup>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{!c.detalhe.inHabilitaConteudo}">
+          <div class="form-grid-4 break-word" style="text-align: justify;">
+            <h:outputText value="#{c.conteudo}"/>
+          </div>
+        </h:panelGroup>
+      </div>
+    </ui:repeat>
+  </rich:collapsiblePanel>
+	
+	<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.justificativaCtc != null}">
+		<rich:collapsiblePanel header="NOTA/PARECER CTC" switchType="client" expanded="false">
+			
+			<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator != null}">
+				<div class="conteudo-painel">
+					<div class="titulo">Parecer do Primeiro Relator</div>
+					<div class="form-container">
+						<h:panelGroup rendered="#{!consultadorFichaAvaliacaoMBean.avaliacaoPrograma}">
+							<h:panelGroup layout="block" styleClass="form-container" rendered="#{consultadorFichaAvaliacaoMBean.obj.possuiMestrado}">
+								<h4 class="titulo-demonstrativo">Mestrado</h4>
+								
+								<div class="form-container">
+									<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.notaMestrado > 0}">
+										<div class="form-grid-1" style="width: 3%;">
+											<b><h:outputText value="Nota:"/></b>
+										</div>
+										<div class="form-grid-1">
+											<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.notaMestrado}"/>
+										</div>
+									</h:panelGroup>
+									<div class="form-grid-1" style="width: 5%;">
+										<b><h:outputText value="Conceito"/></b>
+									</div>
+									<div class="form-grid-1">
+										<h:outputText value="Aprovado" rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.aprovacaoMestrado}"/>
+										<h:outputText value="Não Aprovado" rendered="#{!consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.aprovacaoMestrado}"/>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" styleClass="form-container" rendered="#{consultadorFichaAvaliacaoMBean.obj.possuiDoutorado}">
+								<h4 class="titulo-demonstrativo">Doutorado</h4>
+								
+								<div class="form-container">
+									<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.notaDoutorado > 0}">
+										<div class="form-grid-1" style="width: 3%;">
+											<b><h:outputText value="Nota:"/></b>
+										</div>
+										<div class="form-grid-1">
+											<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.notaDoutorado}"/>
+										</div>
+									</h:panelGroup>
+									<div class="form-grid-1" style="width: 5%;">
+										<b><h:outputText value="Conceito"/></b>
+									</div>
+									<div class="form-grid-1">
+										<h:outputText value="Aprovado" rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.aprovacaoDoutorado}"/>
+										<h:outputText value="Não Aprovado" rendered="#{!consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.aprovacaoDoutorado}"/>
+									</div>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.avaliacaoPrograma}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<b><h:outputText value="Nota:"/></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.notaMestrado}"/>
+								</div>
+								
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 7%;">
+								<b><h:outputText value="Justificativa:"/></b>
+							</div>
+							<div class="form-grid-3 break-word" style="text-align: justify;">
+								<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.texto}"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			<br />
+			</h:panelGroup>
+		
+		
+			<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator != null}">
+			
+				<div class="conteudo-painel">
+					<div class="titulo">Parecer do Segundo Relator</div>
+					
+					<div class="form-container">
+						<h:panelGroup rendered="#{!consultadorFichaAvaliacaoMBean.avaliacaoPrograma}">
+							<h:panelGroup layout="block" styleClass="form-container" rendered="#{consultadorFichaAvaliacaoMBean.obj.possuiMestrado}">
+								<h4 class="titulo-demonstrativo">Mestrado</h4>
+								
+								<div class="form-container">
+									<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.notaMestrado > 0}">
+										<div class="form-grid-1" style="width: 3%;">
+											<b><h:outputText value="Nota:"/></b>
+										</div>
+										<div class="form-grid-1">
+											<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.notaMestrado}"/>
+										</div>
+									</h:panelGroup>
+									<div class="form-grid-1" style="width: 5%;">
+										<b><h:outputText value="Conceito"/></b>
+									</div>
+									<div class="form-grid-1">
+										<h:outputText value="Aprovado" rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.aprovacaoMestrado}"/>
+										<h:outputText value="Não AProvado" rendered="#{!consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.aprovacaoMestrado}"/>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" styleClass="form-container" rendered="#{consultadorFichaAvaliacaoMBean.obj.possuiDoutorado}">
+								<h4 class="titulo-demonstrativo">Doutorado</h4>
+								
+								<div class="form-container">
+									<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.notaDoutorado > 0}">
+										<div class="form-grid-1" style="width: 3%;">
+											<b><h:outputText value="Nota:"/></b>
+										</div>
+										<div class="form-grid-1">
+											<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.notaDoutorado}"/>
+										</div>
+									</h:panelGroup>
+									<div class="form-grid-1" style="width: 5%;">
+										<b><h:outputText value="Conceito"/></b>
+									</div>
+									<div class="form-grid-1">
+										<h:outputText value="Aprovado" rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.aprovacaoDoutorado}"/>
+										<h:outputText value="Não Aprovado" rendered="#{!consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.aprovacaoDoutorado}"/>
+									</div>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.avaliacaoPrograma}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<b><h:outputText value="Nota:"/></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.notaMestrado}"/>
+								</div>
+								
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 7%;">
+								<b><h:outputText value="Justificativa:"/></b>
+							</div>
+							<div class="form-grid-3 break-word" style="text-align: justify;">
+								<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.texto}"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			
+				<br />
+			</h:panelGroup>
+
+			
+			<div class="titulo">Parecer Final</div>
+			<div class="form-container">
+				<h:panelGroup rendered="#{!consultadorFichaAvaliacaoMBean.avaliacaoPrograma}">
+					<h:panelGroup layout="block" styleClass="form-container" rendered="#{consultadorFichaAvaliacaoMBean.obj.possuiMestrado}">
+						<h4 class="titulo-demonstrativo">Mestrado</h4>
+						
+						<div class="form-container">
+							<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.notaCtc > 0}">
+								<div class="form-grid-1" style="width: 3%;">
+									<b><h:outputText value="Nota:"/></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.notaCtc}"/>
+								</div>
+							</h:panelGroup>
+							<div class="form-grid-1" style="width: 5%;">
+								<b><h:outputText value="Conceito"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="Aprovado" rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaCtc}"/>
+								<h:outputText value="Não Aprovado" rendered="#{!consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaCtc}"/>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" styleClass="form-container" rendered="#{consultadorFichaAvaliacaoMBean.obj.possuiDoutorado}">
+						<h4 class="titulo-demonstrativo">Doutorado</h4>
+						
+						<div class="form-container">
+							<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.notaDoutoradoCtc > 0}">
+								<div class="form-grid-1" style="width: 3%;">
+									<b><h:outputText value="Nota:"/></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.notaDoutoradoCtc}"/>
+								</div>
+							</h:panelGroup>
+							<div class="form-grid-1" style="width: 5%;">
+								<b><h:outputText value="Conceito"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="Aprovado" rendered="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoCtc}"/>
+								<h:outputText value="Não Aprovado" rendered="#{!consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoCtc}"/>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.avaliacaoPrograma}">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<b><h:outputText value="Nota:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.notaCtc}"/>
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.exibiDesmembramentoCursoCTC}">
+						<div class="form-container">
+							
+							<div class="form-grid-1">
+								<b><h:outputText value="Descredenciar curso de doutorado?"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="SIM" rendered="#{consultadorFichaAvaliacaoMBean.fichaPrograma.desmembramentoCursoCtc}"/>
+								<h:outputText value="NÃO" rendered="#{!consultadorFichaAvaliacaoMBean.fichaPrograma.desmembramentoCursoCtc}"/>
+							</div>
+							
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 7%;">
+						<b><h:outputText value="Justificativa:"/></b>
+					</div>
+					<div class="form-grid-3 break-word" style="text-align: justify;">
+						<h:outputText value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.justificativaCtc}"/>
+					</div>
+				</div>
+			</div>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+	<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.avaliacaoPrograma and consultadorFichaAvaliacaoMBean.relatorioArea != null }">
+		<rich:collapsiblePanel header="RELATÓRIO DE AVALIAÇÃO DA ÁREA" switchType="client" expanded="false">
+			<div class="form-grid-4">
+				<h:commandLink value="#{consultadorFichaAvaliacaoMBean.relatorioArea.arquivo.nome}" 
+					actionListener="#{arquivoMBean.recuperaArquivo(consultadorFichaAvaliacaoMBean.relatorioArea.idDocumento)}" />
+			</div>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+	<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.avaliacaoPrograma and not empty consultadorFichaAvaliacaoMBean.relatorioAreaReconsideracao}">
+		<rich:collapsiblePanel header="RELATÓRIO DE RECONSIDERAÇÃO DA ÁREA" switchType="client" expanded="false">
+			<div class="form-grid-4">
+				<h:commandLink value="#{consultadorFichaAvaliacaoMBean.relatorioAreaReconsideracao.arquivo.nome}" 
+					actionListener="#{arquivoMBean.recuperaArquivo(consultadorFichaAvaliacaoMBean.relatorioAreaReconsideracao.idDocumento)}" />
+			</div>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+	<h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.exibirHistoricoFicha and (consultadorFichaAvaliacaoMBean.moduloGestaoCursosNovos or consultadorFichaAvaliacaoMBean.moduloGestaoMinterDinter)}">
+		<rich:collapsiblePanel header="HISTÓRICO" switchType="client" expanded="false">
+			<div class="form-container">
+				<table class="listagem">
+					<thead class="header">
+						<tr>
+							<th>Usuário</th>
+							<th>Data</th>
+							<th>Situação</th>
+						</tr>
+					</thead>
+					<c:forEach items="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.historico}" var="h">
+						<tr>
+							<td>
+								<h:outputText value="#{h.consultor.subPapel.pessoa.nmPessoa}"/>
+							</td>
+							<td>
+								<h:outputText value="#{h.dataSituacao}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+							</td>
+							<td>
+								<h:outputText value="#{h.tipo.descricao}"/>
+							</td>
+						</tr>
+					</c:forEach>
+				</table>
+			</div>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+	<h:panelGroup rendered="#{not empty consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.diligenciasAvaliacao}">
+		<rich:collapsiblePanel header="DILIGÊNCIA(S) DA AVALIAÇÂO" switchType="client" expanded="false">
+			<div class="form-container">
+				<table class="listagem">
+						<thead>
+							<tr>
+								<th class="noSorter">Número/Ano Diligência</th>
+								<th>Tipo de Etapa</th>
+								<th>Status da Diligência</th>
+								<th>Data de Cadastro</th>
+								<th>Tipo de Diligência</th>
+								<th class="noSorter"></th>
+							</tr>
+						</thead>
+						
+						<ui:repeat var="d" value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.diligenciasAvaliacao}">
+						
+							<tr>
+								<td>
+									<h:outputText value="#{d.diligencia.numeroAno}"/>
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.tipoEtapa.nmTipoEtapa}"/>
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.nomeStatus}"/>
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.dataCadastro}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+								</td>
+								<td>
+									<h:outputText value="#{d.tiposSubDiligencia}" />
+								</td>
+								<td class="noSorter">
+									<h:commandLink target="_blank" action="#{consultadorDiligenciaMBean.visualizar(d,false)}">
+										<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										<f:param name="blank_page" value="true"/>
+									</h:commandLink>
+								</td>
+								
+							</tr>
+						
+						</ui:repeat>
+					</table>
+			</div>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+	<h:panelGroup rendered="#{not empty consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.diligenciasCTC}">
+		<rich:collapsiblePanel header="DILIGÊNCIA(S) CTC" switchType="client" expanded="false">
+			<div class="form-container">
+				<table class="listagem">
+						<thead>
+							<tr>
+								<th class="noSorter">Número/Ano Diligência</th>
+								<th>Tipo de Etapa</th>
+								<th>Status da Diligência</th>
+								<th>Data de Cadastro</th>
+								<th>Tipo de Diligência</th>
+								<th class="noSorter"></th>
+							</tr>
+						</thead>
+						
+						<ui:repeat var="d" value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.diligenciasCTC}">
+						
+							<tr>
+								<td>
+									<h:outputText value="#{d.diligencia.numeroAno}"/>
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.tipoEtapa.nmTipoEtapa}"/>
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.nomeStatus}"/>
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.dataCadastro}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+								</td>
+								<td>
+									<h:outputText value="#{d.tiposSubDiligencia}" />
+								</td>
+								<td class="noSorter">
+									<h:commandLink target="_blank" action="#{consultadorDiligenciaMBean.visualizar(d,false)}">
+										<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										<f:param name="blank_page" value="true"/>
+									</h:commandLink>
+								</td>
+								
+							</tr>
+						
+						</ui:repeat>
+					</table>
+			</div>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+</ui:composition>
+</html>

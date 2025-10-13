@@ -1,0 +1,110 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+  xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:h="http://java.sun.com/jsf/html">
+
+<ui:composition>
+  <ui:repeat value="#{viewDiscenteMBean.dadosBolsa.bolsasSacLegadoDTO}" var="bolsasSacLegado" varStatus="ordem">
+    <h:form id="formModalPagamentosSacLegado${ordem.index}">
+      <div id="modalPagamentosSacLegado${ordem.index}" title="Dados da Bolsa">
+        <h:panelGroup id="pagamentosSacLegado">
+          <div class="form-container">
+            <div class="form-grid-1">
+              <b><h:outputText value="Nome da Bolsa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSacLegado.nomeBolsa}" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Sigla da Bolsa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="-" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Instituição de Ensino:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSacLegado.siglaIes}" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Modalidade:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSacLegado.modalidadeBolsa}" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Situação da Bolsa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSacLegado.situacaoBolsa}" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Período:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSacLegado.inicioBolsa}">
+                <f:converter converterId="xmlGregorianCalendarConverter" />
+              </h:outputText>
+              a
+              <h:outputText value="#{bolsasSacLegado.fimBolsa}">
+                <f:converter converterId="xmlGregorianCalendarConverter" />
+              </h:outputText>
+            </div>
+
+            <table class="listagem">
+              <caption>Pagamentos</caption>
+              <thead>
+                <tr>
+                  <th><h:outputText value="Valor" /></th>
+                  <th><h:outputText value="Status do Pagamento" /></th>
+                  <th><h:outputText value="Data do Pagamento" /></th>
+                  <th><h:outputText value="Data de Referência" /></th>
+                  <th><h:outputText value="Tipo do Pagamento" /></th>
+                  <th><h:outputText value="Tipo de Lançamento" /></th>
+                </tr>
+              </thead>
+              <tbody>
+                <ui:repeat value="#{bolsasSacLegado.listaPagamentos}" var="pagamentoSacLegado">
+                  <tr>
+                    <td><h:outputText value="#{pagamentoSacLegado.moeda} #{pagamentoSacLegado.valor}" /></td>
+                    <td><h:outputText value="#{pagamentoSacLegado.statusPagamento}" /></td>
+                    <td><h:outputText value="-" /></td>
+                    <td>
+                      <h:outputText value="#{pagamentoSacLegado.dataReferencia}">
+                        <f:converter converterId="xmlGregorianCalendarConverter" />
+                      </h:outputText>
+                    </td>
+                    <td><h:outputText value="#{pagamentoSacLegado.tipoPagamento}" /></td>
+                    <td><h:outputText value="#{pagamentoSacLegado.tipoLancamento}" /></td>
+                  </tr>
+                </ui:repeat>
+              </tbody>
+            </table>
+          </div>
+        </h:panelGroup>
+      </div>
+    </h:form>
+
+    <script type="text/javascript">
+  	jQuery(getId("modalPagamentosSacLegado${ordem.index}")).dialog({
+  		width: 800,
+  		height: 400,
+  		resizable: false,
+      	modal: true,
+          autoOpen: false
+      });
+  
+  	$(function(){
+  	    $('#linkPagamentosSacLegado${ordem.index}').click(function() {
+  	    	jQuery(getId("modalPagamentosSacLegado${ordem.index}")).dialog("open");
+  	    });
+  	});
+    </script>
+  </ui:repeat>
+</ui:composition>
+</html>

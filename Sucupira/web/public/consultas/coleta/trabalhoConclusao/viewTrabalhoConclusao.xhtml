@@ -1,0 +1,455 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:t="http://myfaces.apache.org/tomahawk"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+  <ui:define name="pos_barra_topo">
+    <div class="container-fluid" id="cabecalho">
+      <div class="row">
+        <div class="col-sm-8 col-md-8 col-lg-9">
+          <h1 class="logo logo-img">
+            <a>Plataforma Sucupira</a>
+          </h1>
+        </div>
+      </div>
+    </div>
+  </ui:define>
+  <ui:define name="conteudo-relatorio">
+	#{trabalhoConclusaoPublicoMBean.visualizar()}
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="conteudo-container">
+          <h1>Dados do Trabalhos de Conclusão</h1>
+          <div class="conteudo">
+            <fieldset>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="ies">Instituição
+                    de Ensino Superior:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="ies"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.ies}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="programa">Programa:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="programa"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.nomePrograma} (#{trabalhoConclusaoPublicoMBean.trabalho.codigoPrograma})" />
+                </div>
+              </div>
+               <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="nome">Modalidade de Ensino:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="modalidade"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.nmModalidadeEnsino}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="nome">Título:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="nome"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.titulo}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="autor">Autor:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="autor"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.autor}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="tipo">Tipo
+                    de Trabalho de Conclusão:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="tipo"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.tipoTrabalho}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="data">Data
+                    Defesa:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="data"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.dataDefesa}">
+                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                  </h:outputText>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="resumo">Resumo:</label>
+                </div>
+                <div class="col-md-10">
+                  <p align="justify">
+                    <h:outputText id="resumo"
+                      value="#{trabalhoConclusaoPublicoMBean.trabalho.resumo}" />
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="palavras">Palavras-Chave:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="palavras"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.palavrasChave}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="abstract">Abstract:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText
+                    rendered="#{not empty trabalhoConclusaoPublicoMBean.trabalho.abstract}"
+                    id="abstract"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.abstract}" />
+                  <h:outputText
+                    rendered="#{empty trabalhoConclusaoPublicoMBean.trabalho.abstract}"
+                    id="abstractVazio" value="-" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="keyword">Keyword:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText
+                    rendered="#{ not empty trabalhoConclusaoPublicoMBean.trabalho.keyword}"
+                    id="keyword"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.keyword}" />
+                  <h:outputText
+                    rendered="#{empty trabalhoConclusaoPublicoMBean.trabalho.keyword}"
+                    id="keywordVazio" value="-" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="volume">Volume:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="volume"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.volume}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="paginas">Páginas:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="paginas"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.paginas}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="idioma">Idioma:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="idioma"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.idioma}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="biblioteca">Biblioteca
+                    Depositária:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="biblioteca"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.ies}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="biblioteca">Autorização de divulgação:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="sigiloso"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.divulgacaoAutorizada ? 'O trabalho possui divulgação autorizada' : 'O trabalho não possui divulgação autorizada'}" />
+                </div>
+              </div>
+              <h:panelGroup
+                rendered="#{trabalhoConclusaoPublicoMBean.trabalho.divulgacaoAutorizada}">
+                <h:form id="download">
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Anexo:</label>
+                    </div>
+                    <div class="col-md-10">
+                      <h:panelGroup
+                        rendered="#{not empty trabalhoConclusaoPublicoMBean.trabalho.arquivo}">
+                        <h:commandLink id="link_download_arquivo"
+                          value="#{trabalhoConclusaoPublicoMBean.trabalho.arquivo.nome}"
+                          action="#{arquivoMBean.recuperaArquivo(trabalhoConclusaoPublicoMBean.trabalho.arquivo.id)}" />
+                      </h:panelGroup>
+                      <h:panelGroup
+                        rendered="#{empty trabalhoConclusaoPublicoMBean.trabalho.arquivo}">
+                        <h:outputText value="Sem anexo" />
+                      </h:panelGroup>
+                    </div>
+                  </div>
+                </h:form>
+              </h:panelGroup>
+            </fieldset>
+          </div>
+          <h1>Contexto</h1>
+          <div class="conteudo">
+            <fieldset>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="area">Área
+                    de Concentração:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="area"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.areaConcentracao}" />
+                  <h:outputText
+                    rendered="#{empty trabalhoConclusaoPublicoMBean.trabalho.areaConcentracao}"
+                    id="AreaVazio" value="-" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="linha">Linha
+                    de Pesquisa:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="linha"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.linhaPesquisa}" />
+                  <h:outputText
+                    rendered="#{empty trabalhoConclusaoPublicoMBean.trabalho.linhaPesquisa}"
+                    id="linhaVazio" value="-" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="projeto">Projeto
+                    de Pesquisa:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText
+                    rendered="#{not empty trabalhoConclusaoPublicoMBean.trabalho.projeto}"
+                    id="projeto"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.projeto}" />
+                  <h:outputText
+                    rendered="#{empty trabalhoConclusaoPublicoMBean.trabalho.projeto}"
+                    id="projeroVazio" value="-" />
+                </div>
+              </div>
+            </fieldset>
+          </div>
+          <h1>Banca Examinadora</h1>
+          <div class="conteudo">
+            <fieldset>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label">Orientador:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="orientador"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.nomeOrientador}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label">Categoria:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText value="#{trabalhoConclusaoPublicoMBean.trabalho.categoriaOrientador}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label">O orientador
+                    principal compôs a banca do discente?</label>
+                </div>
+                <div class="col-md-10">
+                  <h:panelGroup
+                    rendered="#{trabalhoConclusaoPublicoMBean.trabalho.orienPrincipalPartBanca != null}">
+                    <h:outputText value="Sim"
+                      rendered="#{trabalhoConclusaoPublicoMBean.trabalho.orienPrincipalPartBanca}" />
+                    <h:outputText value="Não"
+                      rendered="#{!trabalhoConclusaoPublicoMBean.trabalho.orienPrincipalPartBanca}" />
+                  </h:panelGroup>
+                </div>
+              </div>
+              <h:panelGroup
+                rendered="#{not empty trabalhoConclusaoPublicoMBean.trabalho.membrosBanca}">
+                <div class="col-xs-12 table-responsive">
+                  <div class="resultados">
+                    <table class="table table-striped table-bordered">
+                      <caption />
+                      <thead>
+                        <tr>
+                          <td>Nome</td>
+                          <td>Categoria</td>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <ui:repeat value="#{trabalhoConclusaoPublicoMBean.trabalho.membrosBanca}" var="b">
+                          <tr>
+                            <td><h:outputText value="#{b.pessoa.nmPessoa}" /></td>
+                            <td><h:outputText value="#{b.descricaoCategoriaPortalPublico}" /></td>
+                          </tr>
+                        </ui:repeat>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </h:panelGroup>
+            </fieldset>
+          </div>
+          <h:panelGroup
+            rendered="#{not empty trabalhoConclusaoPublicoMBean.trabalho.financiadores}">
+            <h1>Financiadores</h1>
+            <div class="conteudo">
+              <fieldset>
+                <div class="col-xs-12 table-responsive">
+                  <div class="resultados">
+                    <table class="table table-striped table-bordered">
+                      <caption />
+                      <thead>
+                        <tr>
+                          <th>Financiador - Programa Fomento</th>
+                          <th>Número de Meses</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <ui:repeat
+                          value="#{trabalhoConclusaoPublicoMBean.trabalho.financiadores}"
+                          var="financiador">
+                          <tr>
+                            <td><h:outputText id="descricao"
+                                value="#{financiador.nomeFinanciador} - #{financiador.programaFomento}#{financiador.programaCapes}" /></td>
+                            <td><h:outputText
+                                value="#{financiador.qtMeses}" /></td>
+                          </tr>
+                        </ui:repeat>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </h:panelGroup>
+          <h1>Vínculo</h1>
+          <div class="conteudo">
+            <fieldset>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="tp_vinc">Tipo
+                    de Vínculo Empregatício:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="tp_vinc"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.tipoVinculo}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="tp_ies">Tipo
+                    de Instituição:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="tp_ies"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.tipoIes}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="tp_expc">Expectativa
+                    de Atuação:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="tp_expc"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.tipoExpec}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label" for="m_area">Mesma
+                    Área de Atuação:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText id="m_area"
+                    value="#{trabalhoConclusaoPublicoMBean.trabalho.mesmaArea}" />
+                </div>
+              </div>
+            </fieldset>
+          </div>
+          
+          <h:panelGroup rendered="#{trabalhoConclusaoPublicoMBean.trabalho.programaModalidade.profissional}">
+	          <h1>Produções Intelectuais Associadas</h1>
+	          <div class="conteudo">
+	            <fieldset>
+	              <h:panelGroup rendered="#{not empty trabalhoConclusaoPublicoMBean.trabalho.producoesAssociadas}">
+	                <div class="col-xs-12 table-responsive">
+	                  <div class="resultados">
+	                    <table class="table table-striped table-bordered">
+	                      <caption />
+	                      <thead>
+	                        <tr>
+	                          <td>Nome</td>
+	                          <td>Tipo da Produção</td>
+	                          <td>Subtipo da Produção</td>
+	                          <td></td>
+	                        </tr>
+	                      </thead>
+	                      <tbody>
+	                        <ui:repeat value="#{trabalhoConclusaoPublicoMBean.trabalho.producoesAssociadas}" var="b">
+	                          <tr>
+	                            <td><h:outputText value="#{b.producao.nome}" /></td>
+	                            <td><h:outputText value="#{b.producao.tipo.nome}" /></td>
+	                            <td><h:outputText value="#{b.producao.subtipo.nome}" /></td>
+	                            <td width="1%">
+	                            	<h:link outcome="/public/consultas/coleta/producaoIntelectual/viewProducaoIntelectual?popup=true&amp;id_producao=#{b.producao.id}"
+	                                    rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=750,scrollbars=yes,resizable=yes'); return false">
+	                                  	<span class="icone glyphicon glyphicon-search"/>
+	                               	</h:link>
+	                             </td>
+	                          </tr>
+	                        </ui:repeat>
+	                      </tbody>
+	                    </table>
+	                  </div>
+	                </div>
+	              </h:panelGroup>
+	              <h:panelGroup rendered="#{empty trabalhoConclusaoPublicoMBean.trabalho.producoesAssociadas or trabalhoConclusaoPublicoMBean.trabalho.producoesAssociadas == null}">
+	              	 <div class="conteudo">
+	            		<fieldset>
+			              <div class="row">
+			              	<i>Não existem produções associadas ao trabalho de conclusão.</i>
+			              </div>
+			            </fieldset>
+			         </div>
+	              </h:panelGroup>
+	            </fieldset>
+	          </div>
+			</h:panelGroup>
+        </div>
+      </div>
+    </div>
+  </ui:define>
+</ui:composition>
+</html>

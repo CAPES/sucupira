@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Programa de Fomento Externo</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.programaFomentoExterno.gerenciar')}">
+					<div class="grid_16 painel">
+						<div class="area-legendas destaque">
+							<h:commandLink id="btnCadastro" action="#{programaFomentoExternoMBean.preCadastrar}">
+								<h:graphicImage value="/images/adicionar.png"/> 
+								Cadastrar Programa de Fomento Externo
+							</h:commandLink>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkNomeProgramaFomento" value="#{programaFomentoExternoMBean.checkNomeProgramaFomento}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Programa de Fomento Externo" onclick="check('form:checkNomeProgramaFomento')"/>
+								<h:inputText maxlength="200" id="nomeProgramaFomento" label="Programa Fomento" onclick="check('form:checkNomeProgramaFomento')"
+									value="#{programaFomentoExternoMBean.nomeProgramaFomentoConsulta}"/>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkFinanciador" value="#{programaFomentoExternoMBean.checkFinanciador}"/>
+							</div>
+							<div class="form-grid-3" onclick="check('form:checkFinanciador')">
+								<h:outputLabel value="Financiador:" onclick="check('form:checkFinanciador')"/>
+								<sucupira:autocomplete id="finaciadorAutoComplete" value="#{programaFomentoExternoMBean.financiadorSelecionadoConsulta.papelPessoa.pessoa.nmPessoa}" 
+									valueId="#{programaFomentoExternoMBean.financiadorSelecionadoConsulta.id}" 
+									completionItemsMethod="#{autocompleteMBean.financiadores}" 
+									listener="#{programaFomentoExternoMBean.selecionarFinanciadorConsulta}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">	
+							<div class="form-grid-1" style="width: 3%;text-align:right;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAtivos" value="#{programaFomentoExternoMBean.checkAtivos}"/>
+							</div>							
+							<div class="form-grid-2" style="width: 12%;">									
+								<h:outputLabel for="situacao" value="Situação: "/>
+								<div class="form-grid-3" >
+									<h:selectOneMenu id="situacao" value="#{programaFomentoExternoMBean.situacaoConsulta}" onclick="check('form:checkAtivos')">
+										<f:selectItem itemLabel="Ativo" itemValue="true" />
+										<f:selectItem itemLabel="Inativo" itemValue="false" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="btnConsultar" styleClass="btn" style="width: 15%;" value="Consultar" 
+									action="#{programaFomentoExternoMBean.consultar}"/>																			
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{programaFomentoExternoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				
+				<h:panelGroup layout="block" id="listPro">
+				<h:panelGroup layout="block" rendered="#{not empty programaFomentoExternoMBean.programasFomentoExterno}">
+		        	<div class="grid_16 painel azul" id="list">
+		        		<div class="conteudo-painel">
+		        			<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/ico-ativo.png"/>: Ativo
+								</span>
+								<span>
+									<h:graphicImage value="/images/ico-inativo.png"/>: Inativo
+								</span>
+							</div>
+							
+							<div class="titulo listagem">
+								Programas de Fomento Externo
+							</div>
+							<div class="form-container" align="center">
+					        	<rich:dataTable id="programasFomentoExterno" style="width: 100%;" styleClass="listagem tablesorter"
+					        		value="#{programaFomentoExternoMBean.model}" var="t">
+					        		
+					        		<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Programa de Fomento Externo"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{t.nmProgramaExterno}"/>
+									</rich:column>
+									
+					        		<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Documento do Financiador"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{t.financiador.papelPessoa.pessoa.tipoIdentificador.dsTipoIdentificador}: #{t.financiador.papelPessoa.pessoa.dsIdentificadorRegistradoFormatado}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Financiador"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{t.financiador.papelPessoa.pessoa.nmPessoa}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Situação"/>
+											</div>
+										</f:facet>
+										<h:outputText value="Ativo" rendered="#{t.dataFim == null}"/>
+										<h:outputText value="Inativo" rendered="#{t.dataFim != null}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:link outcome="/gestaoppg/programaFomentoExterno/viewProgramaFomentoExterno?popup=true&amp;idProgramaFomentoExterno=#{t.id}" rel="_blank" 
+											onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:link>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.programaFomentoExterno.gerenciar')}">
+											<h:commandLink action="#{programaFomentoExternoMBean.preAlterar}">
+												<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+											</h:commandLink>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{!segurancaMBean.isAutorizado('coletaOnline.programaFomentoExterno.gerenciar') and segurancaMBean.isAutorizado('coletaOnline_programaFomentoExterno_ListarVisualizar')}">
+											<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+										</h:panelGroup>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.programaFomentoExterno.gerenciar')}">
+											<h:commandLink action="#{programaFomentoExternoMBean.ativarDesativar()}"
+												rendered="#{t.dataFim != null}" onclick="if(!ativarInformacao()) return false" >
+												<h:graphicImage value="/images/ico-inativo.png" alt="Ativar" title="Ativar"/>
+											</h:commandLink>
+											
+											<h:commandLink action="#{programaFomentoExternoMBean.ativarDesativar()}" 
+												rendered="#{t.dataFim == null}"
+												onclick="if(!desativarInformacao()) return false" >
+												<h:graphicImage value="/images/ico-ativo.png" alt="Desativar" title="Desativar"/>
+											</h:commandLink>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{!segurancaMBean.isAutorizado('coletaOnline.programaFomentoExterno.gerenciar') and segurancaMBean.isAutorizado('coletaOnline_programaFomentoExterno_ListarVisualizar')}">
+											<h:graphicImage value="/images/ico-inativo.png" alt="Ativar" title="Ativar" rendered="#{t.dataFim != null}"/>
+											<h:graphicImage value="/images/ico-ativo.png" alt="Desativar" title="Desativar" rendered="#{t.dataFim == null}"/>
+										</h:panelGroup>
+									</rich:column>
+									
+					        	</rich:dataTable>
+					        	
+					        </div>
+		        		</div>
+		        		<sucupira:paginacao valueMBean="#{programaFomentoExternoMBean}" reRender="form:listPro"/>
+		        	</div>
+		        </h:panelGroup>
+		        </h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

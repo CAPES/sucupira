@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<composite:interface componentType="componente">
+	<composite:attribute name="classDivCombo" default="form-grid-3"/>
+
+	<composite:attribute name="idCheck" required="true" default="idCheck" shortDescription="Identificador do checkbox que marca se o filtro será utilizado na consulta"/>
+	<composite:attribute name="valorCheck" required="true" default="false" shortDescription="Valor do checkbox que marca se o filtro será utilizado na consulta"/>
+	<composite:attribute name="disabledCheck" default="false" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será desabilitado."/>
+	<composite:attribute name="renderedCheck" default="true" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será renderizado."/>
+	
+	<composite:attribute name="idAutocomplete" required="true" default="idAutocomplete" shortDescription="Identificador do autocomplete"/>
+	<composite:attribute name="idValorAutocomplete" required="true" shortDescription="Identificador do valor do autocomplete"/>
+	<composite:attribute name="valorAutocomplete" required="true" shortDescription="Valor do autocomplete"/>
+	<composite:attribute name="labelAutocomplete" required="true" shortDescription="Label exibido no autocomplete"/>
+	<composite:attribute name="disabledAutocomplete" default="false" shortDescription="Indica se o autocomplete será desabilitado."/>
+	<composite:attribute name="itensAutocomplete" required="true" shortDescription="Itens que preencheram o autocomplete."
+		method-signature="java.util.List action(java.lang.String)"/>
+
+	<composite:attribute name="listener" method-signature="void action(javax.faces.event.AjaxBehaviorEvent )" />
+	<composite:attribute name="execute"/>
+	<composite:attribute name="reRender"/>
+
+</composite:interface>
+<composite:implementation>
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 3%;">
+			<br/>
+			<h:selectBooleanCheckbox id="#{cc.attrs.idCheck}" value="#{cc.attrs.valorCheck}" disabled="#{cc.attrs.disabledCheck}" rendered="#{cc.attrs.renderedCheck}">
+				<f:ajax execute="@this"/>
+			</h:selectBooleanCheckbox>
+		</div>								
+
+		<div class="#{cc.attrs.classDivCombo}">	
+			<h:outputLabel for="#{cc.attrs.idAutocomplete}" value="#{cc.attrs.labelAutocomplete}" />
+			<sucupira:autocomplete id="#{cc.attrs.idAutocomplete}" completionItemsMethod="#{cc.attrs.itensAutocomplete}" valueId="#{cc.attrs.idValorAutocomplete}" 
+				value="#{cc.attrs.valorAutocomplete}" onclick="check('form:#{cc.attrs.idCheck}')" disabled="#{cc.attrs.disabledAutocomplete}" 
+				execute="#{cc.attrs.execute}" reRender="#{cc.attrs.reRender}" listener="#{cc.executeListener}"/>
+												
+		</div>	
+	</div>
+</composite:implementation>
+</html>

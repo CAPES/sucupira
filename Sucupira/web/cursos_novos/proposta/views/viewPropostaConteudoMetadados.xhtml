@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<br/>
+	
+		<table class="listagem">
+			<caption>Informações Adicionais</caption>
+			<thead>
+				<tr>
+					<th>Quesito</th>
+					<th class="noSorter"></th>
+				</tr>
+			</thead>
+			<c:forEach items="#{consultadorPropostaMBean.metadadosProposta}" var="mapa" varStatus="status">
+				<c:set var="meta" value="#{mapa.key}"/>
+				
+				<tr>
+					<td><h:outputText value="#{meta.nmItemPropostaPrograma}" /></td>
+					<td style="width: 1%;">
+						<a4j:commandLink oncomplete="openModalInfo();" render="informacoes" action="#{consultadorPropostaMBean.recuperarMetadadoView(meta)}">
+							<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+						</a4j:commandLink>
+					</td>
+				</tr>
+				
+			</c:forEach>
+				
+		</table>
+		
+		<h:form id="formModalInfo">
+			<div id="modalInfo" title="Informações Adicionais">
+				<h:panelGroup id="informacoes">
+						<div class="titulo-demonstrativo">#{consultadorPropostaMBean.listaMetadadosProposta[0].detalhe.metadadoPrograma.nmItemPropostaPrograma}</div>	
+									
+						<c:forEach items="#{consultadorPropostaMBean.listaMetadadosProposta}" var="m">
+									
+								<div class="form-container">
+									<div class="form-grid" >
+										<b><h:outputText value="#{m.detalhe.nmDetalheMetadadoPrograma}: "/></b>
+										<h:outputText value="SIM" rendered="${m.conteudo != '  '}"/>
+										<h:outputText value="NÃO" rendered="${m.conteudo == '  '}"/>
+									</div>
+								</div>
+								
+								<h:panelGroup rendered="${m.conteudo != '  '}">
+									<div class="form-container" style="padding-left: 1%;">
+										<div class="form-container">
+											<div class="form-grid">
+												<b><h:outputText value="#{m.detalhe.descricao}" rendered="${m.conteudo != '  '}"/></b>
+											</div>
+										</div>
+										<div class="form-container">
+											<div class="form-grid">
+												<h:outputText value="#{m.conteudo}"/>
+												<i><h:outputText value="Dados não informados." rendered="${m.conteudo == '  '}"/></i>
+											</div>
+										</div>	
+									</div>
+								</h:panelGroup>
+								
+								<c:if test="#{not empty m.detalhe.conteudosMetadado}">
+									<c:forEach item="#{m.detalhe.conteudosMetadado}" var="c">
+										<div class="form-container">
+											<div class="form-grid">
+										
+												<h:outputText value="#{c.detalheMetadado.nmDetalheMetadadoPrograma}"/>
+												
+											</div>
+										</div>	
+										
+										<div class="form-container">
+											<div class="form-grid">
+										
+												<h:outputText value="#{c.vlConteudoMetadado}"/>
+												<i><h:outputText value="Dados não informados." rendered="#{empty c.vlConteudoMetadado}" /></i>
+											</div>
+										</div>	
+									</c:forEach>
+								</c:if>
+							
+							<br/>
+									
+						</c:forEach>
+				</h:panelGroup>	
+			</div>
+		</h:form>
+			
+		<script type="text/javascript">
+			jQuery(getId("modalInfo")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalInfo(){
+				jQuery(getId("modalInfo")).dialog("open");
+			};
+		</script>
+			
+	</ui:composition>
+</html>

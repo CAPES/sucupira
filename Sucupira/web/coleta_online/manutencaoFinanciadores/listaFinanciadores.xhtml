@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">	
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Financiadores</li>
+			<li>Listar/Alterar</li>
+		</sucupira:linkModulo>
+	</ui:define>
+	<ui:define name="conteudo">
+		<h:form id="formConsulta" >
+			<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.financiador.gerenciar')}">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnCadastro" action="#{manutencaoCadastroFinanciadoresMBean.entrarCadastroFinanciadores}" >
+							<h:graphicImage value="/images/adicionar.png" />
+							Cadastrar Financiadores
+						</h:commandLink>
+					</div>
+				</div>
+			</h:panelGroup>
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">							
+					<div class="titulo">
+						Dados para Consulta
+					</div>
+					
+					<div class="form-container">	
+						<div class="form-grid-1" style="width: 3%;" >
+							<h:selectBooleanCheckbox id="tpFinanciador" value="#{manutencaoCadastroFinanciadoresMBean.filtroTpFinanciador}" />								
+						</div>
+						<div class="form-grid-1" style="width: 19%;" >
+							<h:outputLabel value="Tipo de Financiador: "/>
+						</div>
+						<div class="form-grid-1" style="width:16%; text-align:right;" 
+							onclick="getElementById('formConsulta:tpFinanciador').checked = true;">	
+							<h:selectOneMenu value="#{manutencaoCadastroFinanciadoresMBean.tpPessoa}" id="tipoPessoa">
+								<f:selectItems value="#{manutencaoCadastroFinanciadoresMBean.comboTpPessoa}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+					<div class="form-container">								
+						<div class="form-grid-1" style="width: 3%;" >
+							<h:selectBooleanCheckbox id="filtroFinanciador" value="#{manutencaoCadastroFinanciadoresMBean.filtroFinanciador}" />								
+						</div>
+						<div class="form-grid-1" style="width: 16%;" >
+							<h:outputLabel for="financiador" value="Financiador: "/>
+						</div>
+						<div class="form-grid-1" style="width:60%; text-align:right;">	
+							<h:inputText id="financiador" value="#{manutencaoCadastroFinanciadoresMBean.nomeFinanciador}" maxlength="255"
+							 onclick="getElementById('formConsulta:filtroFinanciador').checked=true;" style="width:90.5%;" />
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<h:selectBooleanCheckbox id="filtroTipoNaturezaJuridica" value="#{manutencaoCadastroFinanciadoresMBean.filtroTipoNaturezaJuridica}" />
+						</div>
+						<div class="form-grid-1" style="width: 16%;" >
+							<h:outputLabel value="Tipo de Natureza Jurídica: "/>
+						</div>
+						<div class="form-grid-1" style="width: 60%; text-align:right;">
+							<h:selectOneMenu id="tipoNaturezaJuridica" value="#{manutencaoCadastroFinanciadoresMBean.tipoNaturezaJuridica.id}" 
+								onclick="getElementById('formConsulta:filtroTipoNaturezaJuridica').checked = true;">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+								<f:selectItems value="#{manutencaoCadastroFinanciadoresMBean.allComboTipoNaturezaJuridica}"/>
+								<a4j:ajax event="change" render="naturezaJuridica" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;" >
+							<h:selectBooleanCheckbox id="filtroNaturezaJuridica" value="#{manutencaoCadastroFinanciadoresMBean.filtroNaturezaJuridica}" />								
+						</div>
+						<div class="form-grid-1" style="width: 16%;" >
+							<h:outputLabel for="naturezaJuridica" value="Natureza Jurídica: "/>
+						</div>
+						<div class="form-grid-1" style="width:60%; text-align:right;" >	
+							<h:selectOneMenu value="#{manutencaoCadastroFinanciadoresMBean.naturezaJuridicaFiltro.id}" id="naturezaJuridica"
+								onclick="getElementById('formConsulta:filtroNaturezaJuridica').checked = true;">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+								<f:selectItems value="#{manutencaoCadastroFinanciadoresMBean.allComboNaturezaJuridica}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;" >				
+							<h:selectBooleanCheckbox id="filtroClasseCNAE" value="#{manutencaoCadastroFinanciadoresMBean.filtroClasseCNAE}" />
+						</div>
+						<div class="form-grid-1" style="width: 16%;" >									
+							<h:outputLabel for="classeCNAE" value="Classe CNAE: "/>
+						</div>
+						<div class="form-grid-1" style="width:60%; text-align:right;">
+							<h:selectOneMenu id="classeCnae" value="#{manutencaoCadastroFinanciadoresMBean.classeCNAEFiltro.id}"
+								onclick="getElementById('formConsulta:filtroClasseCNAE').checked = true;">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+								<f:selectItems value="#{manutencaoCadastroFinanciadoresMBean.allCNAEClasse}" />
+								<a4j:ajax event="change" render="subClasseCNAE" />
+							</h:selectOneMenu>
+						</div>				
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;" >				
+							<h:selectBooleanCheckbox id="filtroSubClasseCNAE" value="#{manutencaoCadastroFinanciadoresMBean.filtroSubClasseCNAE}" />
+						</div>
+						<div class="form-grid-1" style="width: 16%;" >									
+							<h:outputLabel for="subClasseCNAE" value="Subclasse CNAE: "/>
+						</div>
+						<div class="form-grid-1" style="width:60%; text-align:right;">
+							<h:selectOneMenu value="#{manutencaoCadastroFinanciadoresMBean.subClasseCNAEFiltro.id}" id="subClasseCNAE"
+								onclick="getElementById('formConsulta:filtroSubClasseCNAE').checked = true;">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+								<f:selectItems value="#{manutencaoCadastroFinanciadoresMBean.allCNAESubClasse}" />
+							</h:selectOneMenu>
+						</div>				
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<h:selectBooleanCheckbox id="filtroStatusJuridico" value="#{manutencaoCadastroFinanciadoresMBean.filtroStatusJuridico}" />
+						</div>
+						<div class="form-grid-1" style="width: 19%;">
+							<h:outputLabel for="filtroStatusJuridico" value="Status Jurídico: " />
+						</div>
+						<div class="form-grid-1" style="width: 16%; text-align:right;">
+							<h:selectOneMenu value="#{manutencaoCadastroFinanciadoresMBean.statusJuridico}" id="statusJuridico" 
+								onclick="getElementById('formConsulta:filtroStatusJuridico').checked = true;">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue=" " />
+								<f:selectItems value="#{manutencaoCadastroFinanciadoresMBean.allComboTipoStatusJuridico}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+					<div class="form-container">	
+						<div class="form-grid-1" style="width: 3%;text-align:right;">									
+							<h:selectBooleanCheckbox id="filtroSituacao" value="#{manutencaoCadastroFinanciadoresMBean.filtroSituacaoAtivo}" />	
+						</div>							
+						<div class="form-grid-1" style="width: 19%;">									
+							<h:outputLabel for="situacao" value="Situação: "/>
+						</div>
+						<div class="form-grid-1" style="width:16%; text-align:right;">
+							<h:selectOneMenu id="situacao" value="#{manutencaoCadastroFinanciadoresMBean.filtroSituacao}" 
+								onclick="getElementById('formConsulta:filtroSituacao').checked=true;" >
+								<f:selectItem itemLabel="--SELECIONE--" itemValue=" " />
+								<f:selectItem itemLabel="Ativo" itemValue="true" />
+								<f:selectItem itemLabel="Inativo" itemValue="false" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;" >
+							<h:selectBooleanCheckbox id="checkFinanciadorNacional" value="#{manutencaoCadastroFinanciadoresMBean.filtroSomenteFinanciadoresNacionais}" />
+						</div>										
+						<div class="form-grid-1" style="width: 26%;">									
+							<h:outputLabel for="financiadoresNacionais" value="Somente Financiadores Nacionais"/>
+						</div>
+					</div>
+					<div class="form-container" style="text-align: center;">
+						<div class="form-grid-1 obrigatorio" style="width: 25%;">
+						</div>
+						<div class="form-grid-1 obrigatorio" style="width: 15%;">
+							<h:commandButton id="btnConsultar" action="#{manutencaoCadastroFinanciadoresMBean.realizarConsulta}"
+								value="Consultar" styleClass="btn" />
+					 	</div>
+					 	<div class="form-grid-1 obrigatorio" style="width: 15%;">
+							<h:commandButton id="cancelar" value="Cancelar" action="#{manutencaoCadastroFinanciadoresMBean.cancelar}" 
+								onclick="return cancelarOperacao();" styleClass="btn" />
+							&nbsp;
+						</div>
+					</div>
+				</div>
+				</div>
+				<c:if test="${not empty manutencaoCadastroFinanciadoresMBean.financiadoresConsultados}" >
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/ico-ativo.png"/>: Ativo
+								</span>
+								<span>
+									<h:graphicImage value="/images/ico-inativo.png"/>: Inativo
+								</span>
+							
+								<br/>
+							</div>
+				
+						</div>
+					</div>
+					<br/>
+					<h:panelGroup layout="block" id="listagemDeFinanciadores" styleClass="grid_16 painel azul">
+					
+						<div class="conteudo-painel redirectResult">
+								<div class="titulo">
+									Financiadores
+								</div>
+								<table class="listagem tablesorter" >
+									<thead>
+										<tr>
+											<th>Tipo de Documento</th>
+											<th>Número do Documento</th>
+											<th>Financiador</th>
+											<th>Nacionalidade</th>
+											<th>Situação</th>
+											<th class="noSorter"></th>
+											<th class="noSorter"></th>
+											<th class="noSorter"></th>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat value="#{manutencaoCadastroFinanciadoresMBean.financiadoresConsultados}" var="item" >
+											<tr>
+												<td style="width:20%;" >
+													<h:outputText value="#{item.papelPessoa.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.getDescricao(item.papelPessoa.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.id)}" />	
+												</td>
+												<td>
+													<h:outputText value="#{item.papelPessoa.pessoa.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}" />
+												</td>
+												<td>
+													<h:outputText value="#{item.papelPessoa.pessoa.nmPessoa}" />
+												</td>
+												<td>
+													<h:outputText value="#{item.papelPessoa.pessoa.pais.nmPais}" rendered="#{item.papelPessoa.pessoa.pais.nmPais != null}"/>
+													<h:outputText value="Desconhecido" rendered="#{item.papelPessoa.pessoa.pais.nmPais == null}"/>
+												</td>
+												<td>
+													<h:outputText value="Ativo" rendered="#{item.dhFim == null}"/>
+													<h:outputText value="Inativo" rendered="#{item.dhFim != null}"/>
+												</td>
+												<td style="width:1%;" >
+													<h:link outcome="/coleta_online/manutencaoFinanciadores/viewFinanciador?popup=true&amp;id_financiador=#{item.id}" 
+														rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=640,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													</h:link>
+												</td>
+												<td style="width:1%;" >
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.financiador.gerenciar')}">
+														<h:commandLink action="#{manutencaoCadastroFinanciadoresMBean.alterar}" >
+															<f:param name="id_financiador" value="#{item.id}" />
+															<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+														</h:commandLink>
+													</h:panelGroup>
+													
+													<h:panelGroup rendered="#{!segurancaMBean.isAutorizado('coletaOnline.financiador.gerenciar') and segurancaMBean.isAutorizado('coletaOnline_financiador_listarVisualizar')}">
+														<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+													</h:panelGroup>
+												</td>
+												<td style="width:1%;" >
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.financiador.gerenciar')}">
+														<h:commandLink action="#{manutencaoCadastroFinanciadoresMBean.ativarDesativar}"
+															rendered="#{item.dhFim != null}" onclick="if(!ativarInformacao()) return false">
+															<h:graphicImage value="/images/ico-inativo.png" alt="Ativar" title="Ativar"/>
+															<f:param name="id_financiador" value="#{item.id}" />
+														</h:commandLink>
+														<h:commandLink action="#{manutencaoCadastroFinanciadoresMBean.ativarDesativar}" 
+															onclick="if(!desativarInformacao()) return false" rendered="#{item.dhFim == null}" >
+															<h:graphicImage value="/images/ico-ativo.png" alt="Desativar" title="Desativar"/>
+															<f:param name="id_financiador" value="#{item.id}" />
+														</h:commandLink>
+													</h:panelGroup>
+													
+													<h:panelGroup rendered="#{!segurancaMBean.isAutorizado('coletaOnline.financiador.gerenciar') and segurancaMBean.isAutorizado('coletaOnline_financiador_listarVisualizar')}">
+														<h:graphicImage value="/images/ico-inativo.png" alt="Ativar" title="Ativar" rendered="#{item.dhFim != null}" />
+														<h:graphicImage value="/images/ico-ativo.png" alt="Desativar" title="Desativar" rendered="#{item.dhFim == null}"/>
+													</h:panelGroup>
+												</td>
+											</tr>
+										</ui:repeat>
+									</tbody>
+								</table>
+								<sucupira:paginacao valueMBean="#{manutencaoCadastroFinanciadoresMBean}" reRender="listagemDeFinanciadores" />
+							</div>
+						</h:panelGroup>
+				</c:if>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

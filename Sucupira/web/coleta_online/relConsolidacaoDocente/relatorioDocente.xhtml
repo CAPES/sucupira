@@ -1,0 +1,637 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+				<h2>Relatório de Consolidação Docente</h2>
+
+
+				<table>
+					<tr>
+						<td width="20%"><b><h:outputText value="Instituição de Ensino:"/></b></td>
+						<td colspan="3"><h:outputText value="#{relConsolidacaoDocenteMBean.programaIesAtual.instituicaoEnsino.nomeSigla}" /></td>
+					</tr>
+					
+					<tr>
+						<td><b><h:outputText value="Programa:"/></b></td>
+						<td colspan="3"><h:outputText value="#{relConsolidacaoDocenteMBean.programaIesAtual.programa.nome}" /> (<h:outputText value="#{relConsolidacaoDocenteMBean.programaIesAtual.programa.codigo}"/>)</td>
+					</tr>
+					
+					<tr>
+						<td><b><h:outputText value="Ano de Referência:"/></b></td>
+						<td colspan="3"><h:outputText value="#{relConsolidacaoDocenteMBean.anoReferencia}" /></td>
+					</tr>
+				</table>
+
+				<br/>
+				
+				<div class="form-container">
+					<c:set value="#{relConsolidacaoDocenteMBean.docente}" var="docente"/>
+				
+				<table>
+					<tr>
+						<td colspan="4">
+							<div class="titulo cinza">
+								<b>#{docente.pessoa.nmPessoa}</b>
+							</div>
+						</td>
+					</tr>
+				</table>
+				
+				<table>
+					<tr>
+						<td width="20%"><b><h:outputText value="Tipo do Documento:"/></b></td>
+						<td><h:outputText value=" #{docente.pessoa.CPFouPassaporte.tipoIdentificadorRegistrado.dsTipoIdentificador}" /></td>
+					</tr>
+					
+					<tr>
+						<td><b><h:outputText value="Número de Documento:"/></b></td>
+						<td><h:outputText value="#{docente.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}" /></td>
+					</tr>
+				
+					<tr>
+						<td><b><h:outputText value="Abreviatura:"/></b></td>
+						<td><h:outputText value="#{docente.pessoaFisica.abreviatura.nmAbreviadoAbnt}" /></td>
+					</tr>
+					
+					<tr>
+						<td><b><h:outputText value="Nacionalidade:"/></b></td>
+						<td><h:outputText value="#{docente.pessoa.pais.nmNacionalidade}" /></td>
+					</tr>
+					
+					<tr>
+						<td><b><h:outputText value="Data de Nascimento:"/></b></td>
+						<td>
+							<h:outputText value="#{docente.pessoa.dtNascimento}" >
+								<f:convertDateTime pattern="dd/MM/yyyy" />
+							</h:outputText>
+						</td>
+					</tr>
+					
+					<tr>
+						<td><b><h:outputText value="Sexo:"/></b></td>
+						<td><h:outputText value="#{docente.pessoa.descricaoTpGenero}" /></td>
+					</tr>
+					
+					<tr>
+						<td><b><h:outputText value="E-mail Principal:"/></b></td>
+						<td><h:outputText value="#{docente.pessoaFisica.email}" /></td>
+					</tr>
+				</table>
+				
+				<br/>
+				<table>
+					<tr>
+						<td colspan="2" class="caption">Titulação do Docente</td>
+					</tr>
+								
+					<tr>
+						<td><b>Nível:</b>
+							<h:outputText value="#{docente.pessoaFisica.tituloPessoaFisica.grauAcademico.denominacao}" />
+						</td>
+						<td><b>Ano da Titulação:</b>
+							<h:outputText value="#{docente.pessoaFisica.tituloPessoaFisica.dataFimTitulo}" >
+								<f:convertDateTime pattern="yyyy" />
+							</h:outputText>
+						</td>
+					</tr>
+					<tr>
+						<td><b>Área de Conhecimento:</b>
+							<h:outputText value="#{docente.pessoaFisica.tituloPessoaFisica.areaConhecimento.nome}" />
+						</td>
+						<td><b>País da Instituição:</b>
+							<h:outputText value="#{docente.pessoaFisica.tituloPessoaFisica.instituicaoEnsino.pais.nmPais}" />
+						</td>
+					</tr>
+					<tr>
+						<td colspan="2"><b>Instituição:</b>
+							<h:outputText value="#{docente.pessoaFisica.tituloPessoaFisica.instituicaoEnsino.nmPessoa}" />
+						</td>
+					</tr>
+				</table>
+					
+					<br/>
+					
+					<table>
+						<tr>
+							<td colspan="2" class="caption">Vínculo do Docente com a IES</td>
+						</tr>
+
+
+				<c:if test="#{empty docente.vinculoAtual}">
+					<tr>
+						<td colspan="5" style="text-align: center; font-size: 9pt;">
+							<br />
+						<b>-- Não há registros de vínculo do docente com a IES --</b><br />
+						</td>
+					</tr>
+				</c:if>
+
+				<c:if test="#{!empty docente.vinculoAtual}">
+						<tr>	
+							<td><b>Tipo de Vínculo: </b>
+								<h:outputText value="#{docente.vinculoAtual.dsTipoVinculo}" />
+							</td>
+							<td><b>Regime de Trabalho: </b>
+								<h:outputText value="#{docente.vinculoAtual.dsTipoRegimeTrabalho}" />
+							</td>
+						</tr>
+				</c:if>		
+					
+						
+					</table>
+					
+					<br/>
+					
+					<table>
+						<tr>
+							<td colspan="5" class="caption">Vínculo do Docente com o Programa</td>
+						</tr>
+						
+				        <tr>							
+							<td colspan="5">
+								<h:panelGroup rendered="#{not empty docente.categorias}">
+									<table >
+										<thead>
+											<tr>									
+												<th>
+													<h:outputText value="Categoria"/>
+												</th>
+												<th style="text-align: center;">
+													<h:outputText value="Carga Horária Semanal"/>
+												</th>
+												<th>
+													<h:outputText value="Início da carga horária"/>
+												</th>
+												<th>
+													<h:outputText value="Fim da carga horária"/>
+												</th>									
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat value="#{docente.categorias}" var="cat">
+												<tr>
+													
+													<td>
+														<h:outputText value="#{ cat.categoriaDocente.denominacao }"/>
+													</td>
+													<td style="text-align: center;">
+														<h:outputText value="#{ cat.cargaHorariaSemanal }"/>
+													</td>
+													<td>
+														<h:outputText value="#{cat.dtInicio}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>						
+													</td>										
+													<td>											
+														<h:outputText value="#{cat.dtFim}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>											
+													</td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+								</h:panelGroup>	
+								
+								
+								<c:if test="#{empty docente.categorias}">
+									<tr>
+										<td colspan="5" style="text-align: center; font-size: 9pt;" >
+											<br/><b>-- Não há registros de categoria para este docente no ano de referência escolhido --</b><br/>									
+										</td>
+									</tr>
+								</c:if>
+															
+							</td>							
+     					</tr>
+					
+
+
+			</table>
+					
+					<br/>
+					
+					<table>
+						<tr>
+							<td colspan="5" class="caption">Afastamentos</td>
+						</tr>
+						<c:if test="#{ not empty docente.afastamentos}">
+							<tr>
+								<td><b>Motivo do Afastamento</b></td>
+								<td colspan="3"><b>Período do Afastamento</b></td>
+								<td><b>Instituição de Ensino do Afastamento</b></td>
+							</tr>						
+							<tbody>														
+								<c:forEach items="#{docente.afastamentos}" var="afastamento">
+									<tr>									
+										<td><h:outputText value="#{afastamento.motivoAfastamento.denominacao}" /></td>
+										<td colspan="3">
+											<h:outputText value="#{afastamento.dataInicioAfastamento}" >
+												<f:convertDateTime pattern="dd/MM/yyyy" />
+											</h:outputText>										
+											<h:outputText value=" a " />
+											<h:outputText value="#{afastamento.dataFimAfastamento}" >
+												<f:convertDateTime pattern="dd/MM/yyyy" />
+											</h:outputText>										
+										</td>
+										<td>
+											<h:outputText value="#{not empty afastamento.iesAfastamento.nmPessoa ? afastamento.iesAfastamento.nmPessoa : ' - '}" />										
+										</td>								
+									</tr>
+								</c:forEach>
+							</tbody>
+						</c:if>
+						
+						<c:if test="#{empty docente.afastamentos}">
+							<tr>
+								<td colspan="5" style="text-align: center; font-size: 9pt;" >
+									<br/><b>-- Não há registros de afastamento para este docente --</b><br/>									
+								</td>
+							</tr>
+						</c:if>
+					</table>
+					
+					<br/>
+					<table>
+						<tr>
+							<td colspan="5" class="caption">Orientações</td>
+						</tr>
+						<c:if test="#{ not empty docente.orientacoes}">
+							<tr>
+								<c:if test="${relConsolidacaoDocenteMBean.docente.programaInstituicaoEnsino.programa.selecionado}">
+									<td><b>Instituição de Ensino</b></td>
+								</c:if>
+								<td><b>Discente</b></td>
+								<td><b>Nível</b></td>								
+								<td><b>Período</b></td>									
+								<td><b>Principal</b></td>					
+							</tr>						
+							<tbody>														
+								<c:forEach items="#{docente.orientacoes}" var="orientacao">
+									<tr>	
+										<c:if test="${relConsolidacaoDocenteMBean.docente.programaInstituicaoEnsino.programa.selecionado}">
+											<td>
+												<h:outputText value="#{orientacao.discente.associacaoIesDiscenteAtual.instituicaoEnsino.nmPessoa}" />
+											</td>
+										</c:if>
+										
+										<td><h:outputText value="#{orientacao.discente.pessoa.nmPessoa}" /></td>
+										<td ><h:outputText value="#{orientacao.discente.grauAcademico.denominacao}" /></td>
+										
+										<td>
+											<h:outputText value="#{orientacao.inicio}" >
+												<f:convertDateTime pattern="dd/MM/yyyy" />
+											</h:outputText>
+											<h:outputText value=" a " />
+											<h:outputText value="#{orientacao.fim}" >
+												<f:convertDateTime pattern="dd/MM/yyyy" />
+											</h:outputText>
+										</td>
+										<td>
+											<h:outputText value="SIM" rendered="#{orientacao.inPrincipal}" />
+											<h:outputText value="NÃO" rendered="#{!orientacao.inPrincipal}" />
+										</td>
+									</tr>
+								</c:forEach>
+							</tbody>
+						</c:if>
+						
+						<c:if test="#{empty docente.orientacoes}">
+							<tr>
+								<td colspan="5" style="text-align: center; font-size: 9pt;" >
+									<br/><b>-- Não há registros de orientações para este docente --</b><br/>									
+								</td>
+							</tr>
+						</c:if>
+					</table>
+					
+					
+					<br/>
+					<table>
+						<tr>
+							<td colspan="5" class="caption">Turmas</td>
+						</tr>
+						<c:if test="#{ not empty docente.docentesTurma}">
+							<tr>
+								<th>Responsável</th>
+								<th>Período/Ano</th>
+								<th>Nome</th>								
+								<th>Disciplina</th>
+							</tr>						
+							<tbody>														
+								<c:forEach items="#{docente.docentesTurma}" var="docenteTurma">
+									<tr>									
+										<td>
+											<c:if test="#{docenteTurma.inResponsavel}">
+												<h:outputText value="SIM" />
+											</c:if>
+											<c:if test="#{ not docenteTurma.inResponsavel}">
+												<h:outputText value="NÃO" />
+											</c:if>											
+										</td>
+										
+										<td><h:outputText value="#{docenteTurma.turma.periodoAno}" /></td>										
+										<td><h:outputText value="#{docenteTurma.turma.nome}" /></td>
+										<td><h:outputText value="#{docenteTurma.turma.disciplina.nome}" /></td>								
+									</tr>
+								</c:forEach>
+							</tbody>
+						</c:if>
+						
+						<c:if test="#{empty docente.docentesTurma}">
+							<tr>
+								<td colspan="5" style="text-align: center; font-size: 9pt;" >
+									<br/><b>-- Não há registros de turmas para este docente --</b><br/>									
+								</td>
+							</tr>
+						</c:if>
+					</table>
+					
+					<br/>
+					
+					<table>
+						<tr>
+							<td colspan="5" class="caption">Projetos de Pesquisa</td>
+						</tr>
+						<tbody>
+							<c:if test="#{ not empty docente.projetos}">
+								<c:forEach items="#{docente.projetos}" var="projeto">
+									<tr>
+										<td colspan="5">
+											<b><h:outputText value="Título: " /></b>
+											<h:outputText value=" #{projeto.nome}" />	
+										</td>
+									</tr>
+									<tr>
+										<td colspan="5">
+											<b><h:outputText value="Área de Concentração: " /></b>
+											<h:outputText value=" #{projeto.linhaPesquisa.areaConcentracaoPrograma.nome}" />
+										</td>
+									</tr>
+									<tr>
+										<td colspan="5">
+											<b><h:outputText value="Linha de Pesquisa: " /></b>
+											<h:outputText value=" #{projeto.linhaPesquisa.nome}" />
+										</td>
+									</tr>
+									<tr>
+										<td colspan="5">
+											<b><h:outputText value="Natureza do Projeto: " /></b>
+											<h:outputText value=" #{projeto.natureza.nome}" />
+										</td>
+									</tr>
+									<tr>
+										<td colspan="5">
+											<b><h:outputText value="Situação: " /></b>
+											<h:outputText value=" #{projeto.situacaoAtual.situacao.nome}" />
+										</td>
+									</tr>
+									<tr>
+										<td colspan="5">
+											<b><h:outputText value="Data de Início: " /></b>
+											<h:outputText value="#{projeto.dataInicio}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</td>
+									</tr>
+									<tr>
+										<td colspan="5">
+											<b><h:outputText value="Data de Fim: " /></b>
+											<h:outputText value="#{projeto.situacaoAtual.dataSituacao}" rendered="#{projeto.situacaoAtual.situacao.concluido}" >
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+											<h:outputText value=" - " rendered="#{!projeto.situacaoAtual.situacao.concluido}" />
+										</td>
+									</tr>
+									<tr><td colspan="5">&nbsp;</td></tr>
+								</c:forEach>
+							</c:if>
+							
+							<c:if test="#{empty docente.projetos}">
+								<tr>
+									<td colspan="5" style="text-align: center; font-size: 9pt;" >
+										<br/><b>-- Este docente não está associado a projeto de pesquisa. --</b><br/>
+									</td>
+								</tr>
+								<tr><td colspan="5">&nbsp;</td></tr>
+							</c:if>
+						</tbody>
+					</table>
+					
+					
+					<table>
+						<tbody>
+							<tr>
+								<td colspan="5" class="caption">Produções Intelectuais</td>
+							</tr>
+							
+							
+							
+							
+							
+							<c:if test="#{not empty docente.producoes}">
+							
+								<tr>
+									<td colspan="5">
+										<br/>
+									
+										<table class="borda">
+											<tbody>				
+												<ui:repeat var="producao" value="#{docente.producoes}">										
+													<tr>
+														<td colspan="2" style="border-top: 0px; background-color: #8B8989;">
+															<b><h:outputText value="#{producao.nome}"/></b>
+														</td>
+													</tr>
+													
+													<tr>
+														<td>
+															<b><h:outputText value="Ano da Publicação:   "/></b>
+															<h:outputText value="#{producao.dataProducao}">
+																<f:convertDateTime pattern="yyyy"/>
+															</h:outputText>
+														</td>
+														
+														<td>
+															<b><h:outputText value="É um dos 5 trabalhos mais relevantes de seu programa?   "/></b>
+															<h:outputText value="Sim" rendered="#{producao.selecionada}"/>
+															<h:outputText value="Não" rendered="#{!producao.selecionada}"/>
+														</td>
+													</tr>
+													
+													<tr>
+														<td colspan="2" style="padding-left: 5px; padding-right: 5px;">
+															<h1>Autores</h1>
+														
+															<table >
+																<thead>
+																	<tr>
+																		<th>Ordem</th>
+																		<th>Nome</th>
+																		<th>Categoria</th>
+																	</tr>
+																</thead>
+																<tbody>
+																	<ui:repeat var="a" value="#{producao.autores}">
+																		<tr>
+																			<td>
+																				<h:outputText value="#{a.numeroOrdem}"/>
+																			</td>
+																			<td>
+																				<h:outputText value="#{a.nome}"/>
+																			</td>
+																			<td>
+																				<h:outputText value="#{a.descricaoCategoria}"/>
+																			</td>
+																		</tr>
+																	</ui:repeat>
+																</tbody>
+															</table>
+														</td>
+													</tr>
+													
+													<tr>
+														<td colspan="2" style="padding-left: 5px; padding-right: 5px;">
+															<h1>Detalhamento</h1>
+															<table>
+																<tbody>
+																	<tr>
+																		<td>
+																			<b><h:outputText value="Tipo:   "/></b>
+																			<h:outputText value="#{producao.tipo.nome}"/>
+																		</td>
+																		<td>
+																			<b><h:outputText value="Subtipo:   "/></b>
+																			<h:outputText value="#{producao.subtipo.nome}"/>
+																		</td>
+																	</tr>
+																	<h:panelGroup rendered="#{not empty relConsolidacaoDocenteMBean.mapProducaoValores.get(producao.id)}">
+																		<ui:repeat value="#{relConsolidacaoDocenteMBean.mapProducaoValores.get(producao.id)}" var="v">
+																			<tr>
+																				<td colspan="2">
+																					<b><h:outputText value="#{v.item.label}:   "/></b>
+																					<h:outputText value="#{componenteFormulario.getValorOrDefault(v)}"/>
+																				</td>
+																			</tr>
+																		</ui:repeat>
+																	</h:panelGroup>
+																</tbody>
+															</table>
+														</td>
+													</tr>
+							
+													<tr>
+														<td colspan="2" style="padding-left: 5px; padding-right: 5px;">
+															<h1>Contexto</h1>
+															<table>
+																<tbody>
+																	<tr>
+																		<td >
+																			<b><h:outputText value="Área de Concentração:   "/></b>
+																			<h:outputText value="#{producao.areaConcentracao.nome}"/>
+																			<h:outputText value="NÃO INFORMADA" rendered="#{empty producao.areaConcentracao.nome}"/>
+																		</td>
+																	</tr>
+																	
+																	<tr>
+																		<td >
+																			<b><h:outputText value="Linha de Pesquisa:   "/></b>
+																			<h:outputText value="#{producao.linhaPesquisa.nome}" rendered="#{not empty producao.linhaPesquisa}"/>
+																			<h:outputText value="NÃO INFORMADA" rendered="#{empty producao.linhaPesquisa.nome}"/>
+																		</td>
+																	</tr>
+																	
+																	<tr>
+																		<td>
+																			<b><h:outputText value="Projeto de Pesquisa:   "/></b>
+																			<h:outputText value="#{producao.projeto.nome}" rendered="#{not empty producao.projeto}"/>
+																			<h:outputText value="NÃO INFORMADO" rendered="#{empty producao.projeto.nome}"/>
+																		</td>
+																	</tr>
+																</tbody>
+															</table>
+														</td>
+													</tr>
+													
+												</ui:repeat>
+											</tbody>
+										</table>
+									</td>
+								</tr>
+							</c:if>
+							
+							<c:if test="#{empty docente.producoes}">
+								<tr>
+									<td colspan="5" style="text-align: center; font-size: 9pt;" >
+										<br/><b>-- Este docente não está associado a produções. --</b><br/>
+									</td>
+								</tr>
+							</c:if>
+						</tbody>
+					</table>
+					
+					<br/>
+					<table>
+						<tbody>
+							<tr>
+								<td colspan="5" class="caption">Participações em Bancas de Trabalho de Conclusão</td>
+							</tr>
+							<c:if test="#{not empty docente.trabalhosConclusao }">
+								<c:forEach items="#{docente.trabalhosConclusao}" var="trabalhoConclusao">
+									<tr>
+										<td colspan="4">
+											<b><h:outputText value="Título: " /></b>
+											<h:outputText value=" #{trabalhoConclusao.producao.nome}" />
+										</td>
+									</tr>
+									<tr>
+										<td colspan="4">
+											<b><h:outputText value="Autor: " /></b>
+											<h:outputText value=" #{trabalhoConclusao.autorSelecionado.relacionamento.subPapel.pessoa.nmPessoa}" />
+										</td>
+									</tr>
+									<tr>
+										<td colspan="4">
+											<b><h:outputText value="Tipo de Trabalho:" /></b>
+											<h:outputText value=" #{trabalhoConclusao.producao.subtipo.nome}" />
+										</td>
+									</tr>
+									<tr>
+										<td colspan="4">
+											<b><h:outputText value="Tipo de Participação do Docente:" /></b>
+											<h:outputText value=" #{relConsolidacaoDocenteMBean.mapTipoParticipacaoTrabalho.get(trabalhoConclusao.id)}" />
+										</td>
+									</tr>
+									<tr>
+										<td colspan="4">
+											<b><h:outputText value="Data da Defesa: " /></b>
+											<h:outputText value="#{trabalhoConclusao.producao.dataProducao}" >
+												<f:convertDateTime pattern="dd/MM/yyyy" />
+											</h:outputText>
+										</td>
+									</tr>
+									<tr><td colspan="4">&nbsp;</td></tr>
+								</c:forEach>
+							</c:if>
+							
+							<c:if test="#{empty docente.trabalhosConclusao}">
+								<tr>
+									<td colspan="5" style="text-align: center; font-size: 9pt;" >
+										<br/><b>-- Este docente não está participando de bancas de trabalho de conclusão. --</b><br/>
+									</td>
+								</tr>
+							</c:if>
+						</tbody>
+					</table>
+				</div>
+		</ui:define>
+	</ui:composition>
+</html>

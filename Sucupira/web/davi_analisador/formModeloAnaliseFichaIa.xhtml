@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Modelos de questionamentos</li>
+			</sucupira:linkModulo>		
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<div class="titulo">
+							Dados Gerais
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2">	
+								<h:outputLabel for="nome" value="Modelo de questionamentos:"/>
+								<h:selectOneMenu value="#{modeloAnaliseFichaIaMBean.modeloTipo.id}">
+									<f:selectItem itemValue="0" itemLabel="Selecione o modelo" itemDisabled="true"/>
+									<f:selectItems value="#{modeloAnaliseFichaIaMBean.modelosTipo}" var="m" itemLabel="#{m.tipoAnalise.nome} - #{m.modeloAnalise.nome}" itemValue="#{m.id}"/>
+									<a4j:ajax event="change" execute="@this" listener="#{modeloAnaliseFichaIaMBean.atualizaModeloSelecionado}" render="modeloPanel"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						
+						<h:panelGroup id="modeloPanel">
+							<h:panelGroup rendered="#{modeloAnaliseFichaIaMBean.modeloTipo.id > 0}">
+								<div class="form-container">
+									<div class="form-grid-4">	
+										<h:outputLabel for="usuarioAlteracao" value="Usuário da última alteração:"/>
+										<h:outputText id="usuarioAlteracao" value="#{modeloAnaliseFichaIaMBean.usuarioUltimaAlteracao}" />
+									</div>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-4">	
+										<h:outputLabel for="dataAlteracao" value="Data da última alteração:"/>
+										<h:outputText id="dataAlteracao" value="#{modeloAnaliseFichaIaMBean.dataUltimaAlteracao}" />
+									</div>
+								</div>
+								
+								<br />
+								
+								<div class="titulo">
+									Modelo
+								</div>
+								<div class="area-legendas" style="text-align: left;">
+									<h4>Instruções de uso:</h4>
+									<ul>
+										<li>Adicionar novos questionamentos ao modelo: Preencha o campo 'Questionamento' e clicando no símbolo <h:graphicImage value="/images/adicionar.png" title="Adicionar"/> 'Adicionar';</li>
+										<li>Alterar questionamento do modelo: Clique no símbolo <h:graphicImage value="/images/alterar.png" title="Alterar"/> 'Alterar' correspondente ao questionamento que deseja alterar, 
+											preenchendo o campo 'Questionamento' com o valor seleciona. A partir desse ponto segui o mesmo procedimento que a opção 'Adicionar novos questionamentos ao modelo';</li>
+										<li>Excluir questionamento do modelo: Clique no símbolo <h:graphicImage value="/images/remover.png" title="Remover"/> 'Remover' correspondente ao questionamento que deseja excluir,
+											e confirme a operação na caixa de diálogo exibida;</li>
+										<li>As alterações do modelo só serão aplicadas ao clicar em 'Salvar modelo'.</li>
+									</ul>
+								</div>
+							</h:panelGroup>
+							<br />
+							<h:dataTable styleClass="listagem" columnClasses="coluna_icone,coluna_primaria,coluna_icone,coluna_icone" 
+								value="#{modeloAnaliseFichaIaMBean.modeloList}" var="modelo" rendered="#{modeloAnaliseFichaIaMBean.modeloList.rowCount > 0}">
+								
+								<h:column>
+									<f:facet name="header">
+										#
+									</f:facet>
+									<h:outputText value="#{modeloAnaliseFichaIaMBean.modeloList.rowIndex + 1}"/>
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										Questionamento
+									</f:facet>
+									<h:outputText value="#{modelo}" escape="false"/>
+								</h:column>
+								<h:column>
+									<h:commandLink action="#{modeloAnaliseFichaIaMBean.alteraFrase()}">
+										<h:graphicImage value="/images/alterar.png" title="Alterar"/>
+										<f:param name="index" value="#{modeloAnaliseFichaIaMBean.modeloList.rowIndex}" />
+									</h:commandLink>
+								</h:column>
+								
+								<h:column>
+									<h:commandLink action="#{modeloAnaliseFichaIaMBean.removeFrase()}" onclick="if(!removerInformacao()) return false;">
+										<h:graphicImage value="/images/remover.png" title="Remover"/>
+										<f:param name="index" value="#{modeloAnaliseFichaIaMBean.modeloList.rowIndex}" />
+									</h:commandLink>
+								</h:column>
+							</h:dataTable>
+							
+							<h:panelGroup rendered="#{modeloAnaliseFichaIaMBean.modeloTipo.id > 0}">	
+								<div class="form-container">
+									<div class="form-grid-3">	
+										<h:outputLabel for="addModelo" value="Questionamento:"/>
+										<h:inputTextarea id="addModelo" rows="5" value="#{modeloAnaliseFichaIaMBean.frase}"/>
+									</div>
+									
+									<div class="form-grid-1" style="display: flex; justify-content: center; flex-direction: column; align-items: center; height: 130px; gap: 10px;">
+										<h:commandButton styleClass="btn" rendered="#{modeloAnaliseFichaIaMBean.index == null}"
+											action="#{modeloAnaliseFichaIaMBean.adicionaFrase()}" value="Adicionar" />
+										<h:commandButton styleClass="btn" rendered="#{modeloAnaliseFichaIaMBean.index != null}"
+											action="#{modeloAnaliseFichaIaMBean.adicionaFrase()}" value="Alterar" />
+										<h:commandButton styleClass="btn" onclick="if(!cancelarOperacao()) return false"
+											action="#{modeloAnaliseFichaIaMBean.cancelaFrase()}"  value="Cancelar"/>
+									</div>
+								</div>
+							
+								<h:panelGroup rendered="#{modeloAnaliseFichaIaMBean.modeloTipo.tipoAnalise.categoriaAnalise == 'RAG'}">
+									<div class="titulo">
+										Base de conhecimento
+									</div>
+									<h:panelGroup id="vinculoBaseConhecimento">
+										<br />
+										<h:panelGroup rendered="#{modeloAnaliseFichaIaMBean.baseModeloTipo == null}">
+											<div class="form-container">
+												<div class="form-grid-3">
+													<h:outputLabel for="selectBaseConhecimento" value="Base de conhecimento" />
+													<h:selectOneMenu id="selectBaseConhecimento" value="#{modeloAnaliseFichaIaMBean.novaBaseConhecimento}">
+														<f:selectItem itemValue="0" itemLabel="Sem base de conhecimento"/>
+														<f:selectItems value="#{modeloAnaliseFichaIaMBean.basesConhecimento}" var="base" itemLabel="#{base.nome}" itemValue="#{base.id}"/>
+													</h:selectOneMenu>
+												</div>
+											</div>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{modeloAnaliseFichaIaMBean.baseModeloTipo != null}">
+											<table class="listagem">
+												<thead>
+													<tr>
+														<th>Base de conhecimento</th>
+														<th>Data de vinculação</th>
+														<th>Usuário de vinculação</th>
+														<th>Ações</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><h:outputText value="#{modeloAnaliseFichaIaMBean.baseModeloTipo.baseConhecimento.nome}" /></td>
+														<td><h:outputText value="#{modeloAnaliseFichaIaMBean.baseModeloTipo.dataUltimaAlteracao}" /></td>
+														<td><h:outputText value="#{modeloAnaliseFichaIaMBean.baseModeloTipo.usuarioUltimaAlteracao}" /></td>
+														<td>
+															<h:commandLink action="#{modeloAnaliseFichaIaMBean.desvinculaBaseConhecimento}" onclick="if(!removerInformacao()) return false;">
+																<h:graphicImage value="/images/remover.png" title="Desvincular"/>
+																<f:ajax render="vinculoBaseConhecimento" />
+															</h:commandLink>
+														</td>
+													</tr>
+												</tbody>
+											</table>
+										</h:panelGroup>
+									</h:panelGroup>
+									<br />
+								</h:panelGroup>
+								
+								<div class="titulo">
+									Configuração
+								</div>
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 5%;">
+										<h:selectBooleanCheckbox id="alteraConfiguracao" value="#{modeloAnaliseFichaIaMBean.alterarConfiguracao}">
+											<f:ajax execute="@this" event="change" render="configuracoes"/>
+										</h:selectBooleanCheckbox>
+									</div>
+									<div class="form-grid-2">
+										<b>Definir configuração padrão para o modelo</b>
+									</div>
+								</div>
+								
+								<h:panelGroup id="configuracoes">
+									<h:panelGroup rendered="#{modeloAnaliseFichaIaMBean.alterarConfiguracao}" layout="block">
+										<div class="form-container">
+											<div class="form-grid-1">
+												<b><h:outputLabel value="Modelo:" /></b>
+												<h:selectOneMenu  value="#{modeloAnaliseFichaIaMBean.parametrizacao['opcao']}" style="background: white;">
+													<f:selectItem itemLabel="LLM_01" itemValue="LLM_01"/>
+													<f:selectItem itemLabel="LLM_02" itemValue="LLM_02"/>
+													<f:selectItem itemLabel="BEDROCK" itemValue="BEDROCK"/>
+												</h:selectOneMenu>
+											</div>
+											<div class="form-grid-4">
+												<b><h:outputLabel value="Criatividade:" /></b>
+												<rich:inputNumberSlider value="#{modeloAnaliseFichaIaMBean.parametrizacao['temperatura']}" minValue="0.0" maxValue="1.0" step="0.1" showInput="true" enableManualInput="false" showBoundaryValues="false" showArrows="true"/>
+											</div>
+											<div class="form-grid-4">
+												<b><h:outputLabel value="Diversidade da resposta:" /></b>
+												<rich:inputNumberSlider value="#{modeloAnaliseFichaIaMBean.parametrizacao['topK']}" minValue="10" maxValue="100" step="5" showInput="true" enableManualInput="false" showBoundaryValues="false" showArrows="true"/>
+											</div>
+											<div class="form-grid-4">
+												<b><h:outputLabel value="Abrangência da resposta:" /></b>
+												<rich:inputNumberSlider value="#{modeloAnaliseFichaIaMBean.parametrizacao['topP']}" minValue="0.5" maxValue="0.95" step="0.05" showInput="true" enableManualInput="false" showBoundaryValues="false" showArrows="true"/>
+											</div>
+										</div>
+									</h:panelGroup>
+								</h:panelGroup>
+								
+							</h:panelGroup>
+							<br />
+							<h:panelGroup rendered="#{modeloAnaliseFichaIaMBean.modeloList.rowCount > 0}">
+								<hr />
+								<div class="form-container">
+									<div class="form-grid-4" align="center">
+										<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;" value="Salvar modelo"
+											action="#{modeloAnaliseFichaIaMBean.cadastrar}" />
+		
+										<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{modeloAnaliseFichaIaMBean.cancelar()}"
+											immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+		
+									</div>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+					</div>
+				</div>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

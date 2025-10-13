@@ -1,0 +1,32 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+	<composite:interface>
+		<composite:attribute name="idCheck" required="true" default="idCheck" shortDescription="Identificador do checkbox que marca se o filtro será utilizado na consulta"/>
+		<composite:attribute name="valorCheck" required="true" default="false" shortDescription="Valor do checkbox que marca se o filtro será utilizado na consulta"/>
+		<composite:attribute name="disabledCheck" default="false" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será desabilitado."/>
+		<composite:attribute name="renderedCheck" default="true" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será renderizado."/>
+		
+		<composite:attribute name="idNumero" required="true" default="idNumero" shortDescription="Identificador do numero."/>
+		<composite:attribute name="valorNumero" required="true" shortDescription="Valor do numero."/>
+		<composite:attribute name="disabledNumero" default="false" shortDescription="Indica se o numero será desabilitado."/>
+		<composite:attribute name="labelNumero" required="true" shortDescription="Titulo do label do numero."/>
+	</composite:interface>
+	<composite:implementation>
+		<div class="form-container">
+          <div class="form-grid-1" style="width: 3%;">
+            <br/>
+            <h:selectBooleanCheckbox id="#{cc.attrs.idCheck}" value="#{cc.attrs.valorCheck}" disabled="#{cc.attrs.disabledCheck}" rendered="#{cc.attrs.renderedCheck}"/>
+          </div>
+          <div class="form-grid-1 obrigatorio">
+            <h:outputLabel value="#{cc.attrs.labelNumero}" />
+            <h:inputText id="#{cc.attrs.idNumero}" value="#{cc.attrs.valorNumero}" disabled="#{cc.attrs.disabledNumero}" onclick="check('form:#{cc.attrs.idCheck}')" style="width: 30%;" />
+          </div>
+        </div>
+	</composite:implementation>
+</html>

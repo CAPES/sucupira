@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Chamadas de Atendimento</li>
+				<li>Abrir Chamado</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{chamadoAtendimentoMBean.consultar()}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Chamadas de Atendimento
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados Básicos
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">	
+								<h:outputLabel for="assunto" value="Assunto"/>
+								<h:inputText id="assunto" label="Assunto" maxlength="255" value="#{chamadoAtendimentoMBean.obj.assunto}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4 obrigatorio">	
+								<h:outputLabel for="tipo" value="Tipo do Chamado"/>
+								<h:selectOneMenu id="tipo" value="#{chamadoAtendimentoMBean.obj.tipo.id}">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{chamadoAtendimentoMBean.comboTipo}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">	
+								<h:outputLabel for="mensagem" value="Mensagem"/>
+								<h:inputTextarea id="mensagem" label="Mensagem" maxlength="#{chamadoAtendimentoMBean.qtdCaracteresMensagem}" value="#{chamadoAtendimentoMBean.obj.mensagem}" rows="6"
+									onkeydown="limitarCampo(this, #{chamadoAtendimentoMBean.qtdCaracteresMensagem});contarCaracteres(this, 'qtdMensagem');" 
+									onkeyup="limitarCampo(this, #{chamadoAtendimentoMBean.qtdCaracteresMensagem});contarCaracteres(this, 'qtdMensagem');"
+									onblur="limitarCampo(this, #{chamadoAtendimentoMBean.qtdCaracteresMensagem});contarCaracteres(this, 'qtdMensagem');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdMensagem">${empty chamadoAtendimentoMBean.obj.mensagem.length() ? '0' : chamadoAtendimentoMBean.qtdCaracteresMensagem}</span>/#{chamadoAtendimentoMBean.qtdCaracteresMensagem}
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 44%;">	
+								<h:outputLabel value="Deseja receber por e-mail uma confirmação de leitura desta mensagem?"/>
+							</div>
+							<div class="form-grid-1"  style="width: 2%;">	
+								<h:selectBooleanCheckbox id="chkAviso" value="#{chamadoAtendimentoMBean.obj.avisarLeitura}" />
+							</div>
+						</div>
+						
+						<br/>
+						<div class="area-legendas">
+							<span>
+								<h:graphicImage value="/images/adicionar.png"/>: Anexar
+							</span>
+							<c:if test="#{not empty chamadoAtendimentoMBean.obj.arquivo}">
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover
+								</span>
+							</c:if>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="margin-right: 0px;">
+								<h:outputLabel for="anexo" value="Anexo:"/>
+								<t:inputFileUpload size="46" id="anexo" styleClass="upload_file"
+									value="#{chamadoAtendimentoMBean.anexo}"/>
+							</div>
+							<div class="form-grid-1" style="margin-left: 0px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+								<br/>
+								<h:commandLink id="btnAnexar" style="width: 1%;" title="Anexar" action="#{chamadoAtendimentoMBean.anexar}">
+									<h:graphicImage value="/images/adicionar.png"/>
+								</h:commandLink>
+							</div>
+						</div>
+						
+						<h:panelGroup rendered="#{not empty chamadoAtendimentoMBean.obj.arquivo}">
+							<br/>
+							<div class="form-container">
+								<table class="listagem">
+									<thead>
+										<tr>
+											<th>Nome</th>
+											<th>Tipo</th>
+											<th width="25%">Tamanho (MegaBytes)</th>
+											<th width="1%"/>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td>
+												<h:outputText value="#{chamadoAtendimentoMBean.obj.arquivo.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{chamadoAtendimentoMBean.obj.arquivo.contentType}"/>
+											</td>
+											<td>
+												<h:outputText value="#{chamadoAtendimentoMBean.tamanhoArquivo}"/>
+											</td>
+											<td>
+												<h:commandLink id="btnRemover1" style="width: 1%;" title="Remover" 
+													onclick="if(!removerInformacao()) return false" 
+													action="#{chamadoAtendimentoMBean.removerAnexo}">
+													<h:graphicImage value="/images/remover.png"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</h:panelGroup>
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;" rendered="#{ ! chamadoAtendimentoMBean.alterar}"
+									value="Cadastrar" action="#{chamadoAtendimentoMBean.cadastrar}" />
+									
+								<h:commandButton styleClass="btn" id="btnAlterar" style="width: 15%;" rendered="#{  chamadoAtendimentoMBean.alterar}"
+									value="Alterar" action="#{chamadoAtendimentoMBean.cadastrar}" />	
+									
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{chamadoAtendimentoMBean.cancelar}" 
+								immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" />	
+									
+							</div>									
+						</div>
+					</div>
+				</div>
+			</h:form>
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:mensagem")), function(i, val) {
+						 contarCaracteres(val, 'qtdMensagem');
+					 });
+				});
+			</script>					
+		</ui:define>
+	</ui:composition>
+</html>

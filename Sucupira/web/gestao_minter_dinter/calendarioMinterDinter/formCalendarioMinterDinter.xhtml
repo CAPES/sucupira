@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Calendário de Cooperação entre Instituições</li>
+				<li>Cadastro</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+			
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink action="#{manutencaoCalendarioMinterDinterMBean.listagem}">
+							<h:graphicImage value="/images/listagem.png"/> 
+							Listar Calendário de Cooperação entre Instituições
+						</h:commandLink>
+					</div>
+				</div>
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">	
+								<h:outputLabel for="denominacao" value="Denominação do Calendário"/>
+								<h:inputText id="denominacao" label="Denominação do Calendário" maxlength="200" value="#{manutencaoCalendarioMinterDinterMBean.obj.denominacao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="evento" value="Evento"/>
+								<h:selectOneMenu id="evento" label="Evento" value="#{manutencaoCalendarioMinterDinterMBean.obj.evento.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{manutencaoCalendarioMinterDinterMBean.eventos}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio" style="width: 23%;" >
+								<h:outputLabel for="publico" value="Calendário Visível no Portal Público:"
+									 />
+							</div>		
+							<div class="form-grid-1 obrigatorio" style="left;width: 3%;"  >
+								<h:selectBooleanCheckbox id="publico"
+									label="Calendário será Público?"
+									value="#{manutencaoCalendarioMinterDinterMBean.obj.publico}"	
+									/>
+							</div>
+						</div>
+	
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel for="dataInicial" value="Data Inicial" />
+								<rich:calendar converter="dateConverter" maxlength="10"
+									id="dataInicial" datePattern="dd/MM/yyyy"
+									inputStyle="width: 40%;"
+									value="#{manutencaoCalendarioMinterDinterMBean.obj.dataInicial}"
+									enableManualInput="true" title="Data Inicial"
+									oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+								&nbsp;
+								<h:inputText id="horaInicial" converter="horaConverter"
+									label="Data Inicial"
+									value="#{manutencaoCalendarioMinterDinterMBean.obj.horaInicial}" maxlength="5"
+									size="5" style="width:17%;"
+									onkeypress="return formatarMascara(this,event,'##:##');">
+
+								</h:inputText>
+							</div>
+
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel for="dataFinal" value="Data Final" />
+								<rich:calendar converter="dateConverter" maxlength="10"
+									id="dataFinal" datePattern="dd/MM/yyyy"
+									inputStyle="width: 40%;"
+									value="#{manutencaoCalendarioMinterDinterMBean.obj.dataFinal}"
+									enableManualInput="true" title="Data Final"
+									oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+								&nbsp;
+								<h:inputText id="horaFinal" converter="horaConverter"
+									value="#{manutencaoCalendarioMinterDinterMBean.obj.horaFinal}"
+									label="Data Final" maxlength="5" size="5" style="width:17%;"
+									onkeypress="return formatarMascara(this,event,'##:##');">
+
+								</h:inputText>
+							</div>
+
+						</div>
+					
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;" value="#{manutencaoCalendarioMinterDinterMBean.descricaoOperacao}"
+									action="#{manutencaoCalendarioMinterDinterMBean.cadastrar}" />
+
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{manutencaoCalendarioMinterDinterMBean.cancelar()}"
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+
+							</div>
+						</div>
+					
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

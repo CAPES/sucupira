@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Produção Intelectual</li>
+				<li>#{producaoMBean.descricaoOperacao}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+		
+			<script>
+							
+				function onChangeCategoria() {
+					if (document.getElementById('form:nomeAutor:listbox')) {
+						document.getElementById('form:nomeAutor:listbox').style.display = 'none';
+					}
+					if (document.getElementById('form:categoria').value == -2) {
+						document.getElementById('camposSemCategoria').style.display = '';
+					} else {
+						document.getElementById('camposSemCategoria').style.display = 'none';
+					}
+				}
+			
+			</script>
+		
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{producaoMBean.entrarManutencaoProducao}">
+							<h:graphicImage value="/images/listagem.png" />
+							Listar Produção Intelectual
+						</h:commandLink>	
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo_azul" style="width:33%">
+							(1)Dados Gerais
+						</div>
+						<div class="titulo_cinza" style="width:33%">								
+							<h:commandLink id="aba2" value="(2)Detalhamento" action="#{producaoMBean.mudarAba(2)}" disabled="#{!producaoMBean.abaHabilitada(2)}"/>
+						</div>
+						<div class="titulo_cinza" style="width:32%">
+							<h:commandLink id="aba3" value="(3)Contexto" action="#{producaoMBean.mudarAba(3)}" disabled="#{!producaoMBean.abaHabilitada(3)}"/>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" rendered="#{portalColetaOnlineMBean.programaRede and producaoMBean.programaIesAtual.principal}">
+							<div class="form-grid-2 obrigatorio" style="width:50%;" >									
+								<h:outputLabel value="Instituição de Ensino: "/>						
+								<h:selectOneMenu id="instituicao" value="#{producaoMBean.obj.instituicaoEnsino.id}">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.getInstituicoesEnsino(producaoMBean.programaAtual.id)}"/>
+									<f:ajax event="change" execute="@this" render="nomeAutor" />									
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel for="nome" value="Título"/>
+								<h:inputText id="nome" value="#{producaoMBean.obj.nome}" maxlength="255"/>
+							</div>
+							
+							
+							<div class="form-grid-3" style="width: 8%;">
+								<br/>	
+								<span >
+									<h:graphicImage value="/images/ico-help.png" title="Inserir o nome do Título da Produção (Ex: nome do Artigo, Capítulo, Verbete, Apresentação, Introdução, Prefácio, Posfácio, Obra Completa)."/>
+								</span>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel for="publicacao" value="Ano da Publicação"/>
+								<h:inputText id="anoPublicacao" style="width: 30%;" value="#{producaoMBean.anoPublicacao}" maxlength="4"  
+									 onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)">
+									<f:ajax execute="@this" event="blur"/>
+								</h:inputText>
+							</div>
+						</div>
+						<br/>
+						
+						<div class="titulo">
+							Trabalho(s) de Conclusão Associado(s)
+						</div>
+						
+						<h:panelGroup layout="block" id="addTrabalho">
+							<div class="form-grid-2">
+								<h:messages for="addT" errorClass="mensagem erro"/>
+							</div>
+							<div class="form-container" id="vinculos">
+								<div class="form-grid-2" style="width: 36%;">
+									<h:outputLabel value="A Produção é vinculada a Trabalho de Conclusão concluído?"/>
+								</div>
+								<div class="form-grid-1" style="width: 2%;">
+									<h:selectBooleanCheckbox id="checkTrabalhoCOnclusao" value="#{producaoMBean.obj.trabalhoVinculado}" > 
+										<f:ajax event="change" render=":form:addTrabalho"/>
+									</h:selectBooleanCheckbox>
+								</div>
+							</div>
+							
+							<h:panelGroup styleClass="form-container" layout="block" rendered="#{!producaoMBean.obj.trabalhoVinculado}">
+								<div class="form-container">
+									<div class="form-grid-2" style="width: 36%;">
+										<i><h:outputText value="Não existem trabalhos de conclusão associados"/></i>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup styleClass="form-container" layout="block" rendered="#{producaoMBean.obj.trabalhoVinculado}">
+								<div class="form-grid-3" style="width:80%;">
+									<h:outputLabel for="Trabalho de Conclusão" value="Discente - Trabalho de Conclusão">
+										<span> 
+											<h:graphicImage value="/images/ico-help.png" title="Informe o nome do discente para encontrar o trabalho de conclusão associado a ele." />
+										</span>
+									</h:outputLabel>
+									
+									<sucupira:autocomplete id="nomeTcc" completionItemsMethod="#{producaoMBean.autoCompleteTccByDiscente}" 
+										value="#{producaoMBean.trabalhoAssociado.producao.nome}"
+										valueId="#{producaoMBean.trabalhoAssociado.id}"
+										reRender=":form:addTrabalho" />
+								</div>
+									
+								<br/>
+								<div class="form-grid-1" style="width: auto;">
+									<h:commandButton action="#{producaoMBean.addTrabalhoAssociado}"
+										styleClass="btn btn-link"
+										style="background-color: white; width: auto; margin-left: -8px;"
+										id="addT" title="Adicionar Trabalho de Conclusão"
+										image="/images/adicionar.png">
+										<f:param name="id_trabalho"
+											value="#{producaoMBean.trabalhoAssociado.id}" />
+									</h:commandButton>
+								</div>
+							</h:panelGroup>
+						
+							<h:panelGroup id="trabalhosAssociados" layout="block" rendered="#{not empty producaoMBean.obj.trabalhosAssociados and producaoMBean.obj.trabalhoVinculado}">
+								<br/>
+								
+								<div class="area-legendas">
+									<span>
+										<h:outputText value="Legenda:"/>
+									</span> 
+									<span>
+										<h:graphicImage value="/images/remover.png" /> : Remover
+									</span>
+								</div>
+								
+								<table class="listagem">
+									<thead>
+										<tr>
+											<th>Discente</th>
+											<th>Nome</th>
+											<th width="1%"/>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat var="tcc" value="#{producaoMBean.obj.trabalhosAssociados}">
+											<tr>
+												<td>
+													<h:outputText value="#{tcc.trabalhoConclusao.autorSelecionado.relacionamento.pessoa.nmPessoa}" />
+												</td>
+												<td>
+													<h:outputText value="#{tcc.trabalhoConclusao.producao.nome}" />
+												</td>
+												<td>
+													<h:commandLink onclick="return removerInformacao();">
+														<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" />
+														<f:ajax listener="#{producaoMBean.removerTrabalhoAssociado}" render=":form:addTrabalho :form:trabalhosAssociados"/>
+														<f:param name="id_trabalho" value="#{tcc.trabalhoConclusao.id}" />
+													</h:commandLink>
+												</td>
+											</tr>
+										</ui:repeat>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</h:panelGroup> 
+						
+						<h:panelGroup layout="block" id="autores">
+							<br/>
+							<div class="titulo">Autores da Produção</div>
+							
+							<div class="form-grid-2">
+								<h:messages for="addAutor" errorClass="mensagem erro"/>
+							</div>
+							
+							<div class="form-container">
+							 <div class="form-grid-1 obrigatorio">
+									<h:outputLabel for="categoria" value="Categoria"/>
+									<h:selectOneMenu id="categoria" value="#{producaoMBean.autor.categoria.id}" onclick="handleButtonClick()">										
+										<f:selectItems value="#{producaoMBean.categoriasMembrosProjeto}"/>										
+										  <f:ajax event="change" listener="#{producaoMBean.cleanAutorName}"  render="autocomplete_autores"
+										        onevent="function(data) { if (data.status === 'success') { onChangeCategoria(); } }"/>
+									</h:selectOneMenu>
+									 
+								</div> 
+							</div>					
+							<h:panelGroup id="autocomplete_autores">
+								<h:panelGroup layout="block" rendered="#{not producaoMBean.mostrarFormularioCadastroSemCategoria}">
+									<div class="form-container">
+										<div class="form-grid-3 obrigatorio">
+											<h:outputLabel for="nomeAutor" value="Nome do Autor"/>
+											<sucupira:autocomplete value="#{producaoMBean.autor.pessoa.nmPessoa}" 
+												valueId="#{producaoMBean.autor.relacionamento.id}" id="nomeAutor"
+												completionItemsMethod="#{producaoMBean.autocompleteAutores}"/>					
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<h:commandButton styleClass="btn" style="width: 15%;" id="addAutor" value="Adicionar Autor" action="#{producaoMBean.addAutor}"></h:commandButton>
+										</div>
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+							<div id="camposSemCategoria" style="display: none;">
+								<h:panelGroup layout="block" id="painelCadastroSemAssociacao">
+									<h:panelGroup layout="block">
+									
+										<div class="form-container">
+											<div class="form-grid-2 obrigatorio">									
+												<h:outputLabel value="Nome do Autor" />						
+												<h:inputText value="#{producaoMBean.autor.nomeAutor}" />
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-2 obrigatorio">									
+												<h:outputLabel value="Abreviatura" />						
+												<h:inputText value="#{producaoMBean.autor.nomeAbntAutor}" />
+											</div>
+										</div>
+									
+										
+										<div class="form-container">
+											<div class="form-grid-2 obrigatorio">									
+												<h:outputLabel value="País da Instituição" />						
+												<h:selectOneMenu value="#{producaoMBean.autor.pais.id}">
+													<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>							
+													<f:selectItems value="#{paisMBean.allCombo}" />							
+												</h:selectOneMenu>
+											</div>
+											
+											<div class="form-grid-2" style="width: 8%;">
+												<br/>	
+												<span >
+													<h:graphicImage value="/images/ico-help.png" title="País da instituição na qual trabalha atualmente."/>
+												</span>
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-2 obrigatorio">									
+												<h:outputLabel value="Natureza da Atuação" />						
+												<h:selectOneMenu value="#{producaoMBean.autor.naturezaAtuacao.id}">
+													<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>							
+													<f:selectItems value="#{producaoMBean.allNaturezaAtuacao}" />							
+												</h:selectOneMenu>
+											</div>
+										</div>
+										
+										<a4j:region id="regiao_area">
+											<sucupira:treeAreaConhecimento id="arvore" label="Área de Atuação"/>
+										</a4j:region>
+										
+										
+										<div class="form-container">
+											<div class="form-grid-4" align="center">										
+												<h:commandButton class="btn"  action="#{producaoMBean.addAutor}" value="Adicionar Autor" id="btaoAddAutorSemCat" />																						
+											</div>										
+										</div>
+																			
+										
+										<br/>
+									</h:panelGroup>
+								</h:panelGroup>
+							</div>
+							
+							<br/>
+							<c:if test="#{  not empty producaoMBean.obj.autores }">
+							
+								<div class="area-legendas">
+									<span>
+		        						<h:outputText value="Legenda:"/>
+		        					</span>
+									<span>
+										<h:graphicImage value="/images/arrow_down.png" alt="Descer" title="Descer"/>: Descer
+									</span>
+									<span>
+										<h:graphicImage value="/images/arrow_up.png" alt="Subir" title="Subir"/>: Subir
+									</span>
+									<span>
+										<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>: Remover
+									</span>
+								</div>
+							</c:if>
+							
+							<h:panelGroup layout="block" styleClass="form-container" 
+								rendered="#{not empty producaoMBean.obj.autores}">
+								<div class="form-grid-4">
+						        	<rich:dataTable style="width: 100%;" styleClass="listagem"
+						        		value="#{producaoMBean.modelAutores}" var="autor" id="tableAutor">
+						        		<f:facet name="header">
+		           							<rich:columnGroup>
+		           								<rich:column colspan="6">
+		           									<h:outputText value="Autores"/>
+		           								</rich:column>
+		           							</rich:columnGroup>
+		           						</f:facet>
+		           						
+		           						<rich:column style="text-align: left;">
+											<f:facet name="header">
+												<div align="left">
+													<h:outputText value="Ordem"/>
+												</div>
+											</f:facet>
+											<h:outputText value="#{autor.numeroOrdem}"/>
+										</rich:column>
+										
+										<rich:column style="text-align: left;">
+											<f:facet name="header">
+												<div align="left">
+													<h:outputText value="Nome"/>
+												</div>
+											</f:facet>
+											<h:outputText value="#{autor.pessoa.nmPessoa}" rendered="#{not empty autor.relacionamento}"/>
+											<h:outputText value="#{autor.nomeAutor}" rendered="#{empty autor.relacionamento}"/>
+										</rich:column>
+										
+										<rich:column style="text-align: left;">
+											<f:facet name="header">
+												<div align="left">
+													<h:outputText value="Categoria"/>
+												</div>
+											</f:facet>
+											<h:outputText value="#{autor.descricaoCategoria}" rendered="#{not empty autor.relacionamento}"/>
+											<h:outputText value="Sem categoria" rendered="#{empty autor.relacionamento}"/>
+										</rich:column>
+										
+										<rich:column style="text-align: center; width: 1%;">
+											<h:commandLink actionListener="#{producaoMBean.moverBaixo}">
+												<h:graphicImage value="/images/arrow_down.png"/>
+												<f:ajax execute="tableAutor" render="tableAutor"/>
+											</h:commandLink>
+										</rich:column>
+										
+										<rich:column style="text-align: center; width: 1%;">
+											<h:commandLink actionListener="#{producaoMBean.moverCima}">
+												<h:graphicImage value="/images/arrow_up.png"/>
+												<f:ajax execute="tableAutor" render="tableAutor"/>
+											</h:commandLink>
+										</rich:column>
+										
+										<rich:column style="text-align: center; width: 1%;">
+											<h:commandLink action="#{producaoMBean.removerAutor}" 
+												onclick="if(!removerInformacao()) return false">
+												<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>												
+											</h:commandLink>
+										</rich:column>
+						        	</rich:dataTable>
+						        </div>
+							</h:panelGroup>
+						</h:panelGroup>
+						<h:inputHidden value="#{producaoMBean.idProducaoAlteracao}"/>
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"
+									action="#{producaoMBean.cancelarOperacaoCRUD}"/>
+									
+								<h:commandButton styleClass="btn" id="proximo" style="width: 15%;"
+									value="Próximo >>" action="#{producaoMBean.proximaAba}">
+									<f:setPropertyActionListener target="#{producaoMBean.nrAbaAtual}" value="1" />
+								</h:commandButton>
+							</div>
+						</div>
+						
+					</div>
+				</div>
+			</h:form>
+			
+			<script>
+			
+				onChangeCategoria();
+				
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

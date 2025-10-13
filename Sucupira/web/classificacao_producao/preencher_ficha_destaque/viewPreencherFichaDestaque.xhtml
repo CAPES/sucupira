@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							<h:outputLabel value="#{preenchimentoFichaAvaliacaoDestaqueMBean.tituloTipoDestaque}" />
+						</div>
+						
+						<h:panelGroup id="form_informacoes">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 10%;">
+									<b><h:outputLabel value="Nome/Título:"/></b>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.indicacaoEgresso.addDiscente.nome}"/>
+									<h:outputLabel value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.indicacaoProducao.addProducao.nome}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewProducao" rel="_blank"
+		                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false"
+		                  				rendered="#{preenchimentoFichaAvaliacaoDestaqueMBean.producao}">
+					                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar produção" title="Visualizar produção"/>
+										<f:param name="idProducao" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.indicacaoProducao.addProducao.id}"/>
+										<f:param name="idIndicacao" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.indicacaoProducao.id}"/>
+										<f:param name="popup" value="#{true}"/>
+					                </h:link>
+					                
+					                <h:link outcome="/coleta_online/envioColeta/detalhesDados/viewTrabalhoConclusao" rel="_blank"
+			                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false"
+			                  				rendered="#{preenchimentoFichaAvaliacaoDestaqueMBean.tcc}">
+					                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar trabalho de conclusão" title="Visualizar trabalho de conclusão"/>
+										<f:param name="idProducao" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.indicacaoProducao.addProducao.id}"/>
+										<f:param name="idIndicacao" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.indicacaoProducao.id}"/>
+										<f:param name="popup" value="#{true}"/>
+					                </h:link>
+					                
+					                <h:link outcome="/classificacao_producao/indicacao_egresso/viewEgressoIndicacao.xhtml"
+	                                        rel="_blank" rendered="#{preenchimentoFichaAvaliacaoDestaqueMBean.egresso}"
+	                                        onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+	                                    <h:graphicImage value="/images/lupa.png" alt="Visualizar egresso" title="Visualizar egresso"/>
+	                                    <f:param name="idIndicacao" value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.indicacaoEgresso.id}"/>
+	                                </h:link>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 10%;">
+									<b><h:outputLabel value="IES:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.indicacaoEgresso.addDiscente.addProgramaIes.siglaIes}"/>
+									<h:outputLabel value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.indicacaoProducao.addProducao.addProgramaIes.siglaIes}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 10%;">
+									<b><h:outputLabel value="Programa:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.indicacaoEgresso.addDiscente.addPrograma.nomeCodigoPrograma}"/>
+									<h:outputLabel value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.indicacaoProducao.addProducao.addPrograma.nomeCodigoPrograma}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<br/>
+						 
+						<div class="titulo">
+							Dados do preenchimento
+						</div>
+						
+						<c:forEach var="q" items="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.quesitos}" varStatus="status">
+						
+							<rich:collapsiblePanel switchType="client" header="#{q.quesitoArea.nome}" expanded="true">
+					        	
+					        	<table class="listagem">
+									<thead>
+										<tr>
+											<td style="width: 80%;"><b>Item</b></td>
+											<td><b>Parecer</b></td>
+										</tr>
+									</thead>
+						        	<c:forEach var="i" items="#{q.itens}" varStatus="status">
+						        		
+						        		<tr>
+											<td>
+												<h:outputText value="#{i.itemArea.titulo}"/>
+											</td>
+											<td>
+												<h:outputText value="#{i.parecerArea.descricao}"/>
+											</td>
+										</tr>
+						        		
+						        	</c:forEach>
+						        </table>
+						        <br/>
+						        <h:panelGroup rendered="#{q.quesitoArea.exibeParecer}">
+					        		<div class="form-container">
+										<div class="form-grid-1" style="width: 15%;">
+											<b><h:outputLabel value="Parecer para o quesito:"/></b>
+										</div>
+										<div class="form-grid-3" style="width: 20%;">
+											<h:outputText value="#{q.parecerArea.descricao}"/>
+										</div>
+									</div>
+					        	</h:panelGroup>
+					        	
+					        	<h:panelGroup rendered="#{q.quesitoArea.exibeJustificativa}">
+						        	<div class="form-container">
+							        	<div class="form-grid-4">
+							        		<h:outputLabel value="Justificativa/observações:"/>
+							        		<h:inputTextarea rows="5"
+							        		value="#{q.justificativa}"
+							        		onkeydown="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});" 
+											onkeyup="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+											onblur="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+											disabled="true"/>
+							        		
+							        		Quantidade de caracteres digitados:
+											<span id="${status.index}">${empty q.justificativa ? '0' : q.justificativa.length()}</span> de 4000
+							        	</div>
+							        </div>
+						       </h:panelGroup>
+						       
+						       <br/>
+					        	<h:panelGroup rendered="#{q.quesitoArea.exibeJustificativa}">
+					        		<div class="titulo">
+										Homologação
+									</div>
+						        	<div class="form-container">
+							        	<div class="form-grid-4">
+							        		<h:outputLabel value="Justificativa/observações:"/>
+							        		<h:inputTextarea rows="5"
+							        		value="#{q.justificativaHomologacao}"
+							        		onkeydown="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});" 
+											onkeyup="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+											onblur="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+											disabled="true"/>
+							        		
+							        		Quantidade de caracteres digitados:
+											<span id="${status.index}">${empty q.justificativaHomologacao ? '0' : q.justificativaHomologacao.length()}</span> de 4000
+							        	</div>
+							        </div>
+						       </h:panelGroup>
+						       
+					        	
+					      	</rich:collapsiblePanel>
+					      	
+						</c:forEach>
+						
+						<rich:collapsiblePanel switchType="client" header="#{preenchimentoFichaAvaliacaoDestaqueMBean.tituloParecerFicha}" expanded="true">
+					        
+			        		<div class="form-container">
+								<div class="form-grid-1" style="width: 15%;">
+									<b><h:outputLabel value="Parecer:"/></b>
+								</div>
+								<div class="form-grid-3" style="width: 20%;">
+									<h:outputText value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.parecer.descricao}"/>
+								</div>
+							</div>
+				        	
+				        	<div class="form-container">
+					        	<div class="form-grid-4">
+					        		<h:outputLabel value="Justificativa/observações:"/>
+					        		<h:inputTextarea rows="5"
+					        		value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.justificativa}"
+					        		onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativaFicha');" 
+									onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativaFicha');"
+									onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativaFicha');"
+									disabled="true"/>
+					        		
+					        		Quantidade de caracteres digitados:
+									<span id="qtdJustificativaFicha">${empty preenchimentoFichaAvaliacaoDestaqueMBean.obj.justificativa ? '0' : preenchimentoFichaAvaliacaoDestaqueMBean.obj.justificativa.length()}</span> de 4000
+					        	</div>
+					        </div>
+					    	
+				      	</rich:collapsiblePanel>
+				      	<br/>
+				      	<h:panelGroup rendered="#{q.quesitoArea.exibeJustificativa}">
+					    	<div class="titulo">
+								Homologação
+							</div>
+						    <div class="form-container">
+							   	<div class="form-grid-4">
+									<h:outputLabel value="Justificativa/observações:"/>
+							    	<h:inputTextarea rows="5"
+							      		value="#{preenchimentoFichaAvaliacaoDestaqueMBean.obj.justificativaHomologacao}"
+							       		onkeydown="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});" 
+										onkeyup="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+										onblur="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+										disabled="true"/>
+							       		
+							       		Quantidade de caracteres digitados:
+									<span id="${status.index}">${empty preenchimentoFichaAvaliacaoDestaqueMBean.obj.justificativaHomologacao ? '0' : preenchimentoFichaAvaliacaoDestaqueMBean.obj.justificativaHomologacao.length()}</span> de 4000
+							    </div>
+							</div>
+						</h:panelGroup>
+				      	
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="fechar" value="Fechar" onclick="javascript:window.close()" style="width: 15%;"/>
+							</div>									
+						</div>
+						
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+		
+	</ui:composition>
+</html>

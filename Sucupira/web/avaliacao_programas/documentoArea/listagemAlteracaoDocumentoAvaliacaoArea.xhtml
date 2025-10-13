@@ -1,0 +1,107 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+  
+<ui:composition template="/layout/base_interna.xhtml">
+  <ui:define name="caminhoPagina">
+    <sucupira:linkModulo>
+      <li>Substituição do Documento de Área</li>
+    </sucupira:linkModulo>
+  </ui:define>
+  <ui:define name="conteudo">
+    <h:form id="form">
+      <div class="grid_16 painel azul">
+        <div class="conteudo-painel">
+          <div class="titulo">Dados para Consulta</div>
+          <div class="form-container">
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+              </div>
+              <div class="form-grid-2 obrigatorio">
+                <h:outputLabel value="Período de Avaliação:" />
+                <h:selectOneMenu id="periodoAvaliacao" value="#{manutencaoDocumentoAvaliacaoAreaMBean.periodoAvaliacao.id}">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                  <f:selectItems value="#{manutencaoDocumentoAvaliacaoAreaMBean.periodosAvaliacao}"/>
+                  <a4j:ajax event="change" execute=":form" render="etapaAvaliacao"/>
+                </h:selectOneMenu>
+              </div>
+            </div>
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+              </div>
+              <div class="form-grid-2 obrigatorio">
+                <h:outputLabel value="Etapa de Avaliação:" />
+                <h:selectOneMenu id="etapaAvaliacao"  value="#{manutencaoDocumentoAvaliacaoAreaMBean.etapaAvaliacao.id}" 
+                  disabled="#{manutencaoDocumentoAvaliacaoAreaMBean.periodoAvaliacao.id eq 0}">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                  <f:selectItems value="#{manutencaoDocumentoAvaliacaoAreaMBean.etapasAvaliacao}"/>
+                </h:selectOneMenu>
+              </div>
+            </div>
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+                <h:selectBooleanCheckbox id="checkArea" value="#{manutencaoDocumentoAvaliacaoAreaMBean.checkArea}" />
+              </div>
+              <div class="form-grid-2">
+                <h:outputLabel value="Área de Avaliação:" onchange="check('form:checkArea')"/>
+                <h:selectOneMenu id="area" onclick="check('form:checkArea')" value="#{manutencaoDocumentoAvaliacaoAreaMBean.areaAvaliacao.id}">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                  <f:selectItems value="#{areaAvaliacaoMBean.areasAvaliacao}"/>
+                </h:selectOneMenu>
+              </div>
+            </div>
+            <div class="form-container">
+              <div class="form-grid-4" align="center">
+			     <h:commandButton styleClass="btn" id="consultar" value="Consultar" action="#{manutencaoDocumentoAvaliacaoAreaMBean.consultar}" style="width: 15%;"/>
+			     <h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{manutencaoDocumentoAvaliacaoAreaMBean.cancelar()}" style="width: 15%;" 
+                 immediate="true" onclick="if(!cancelarOperacao()) return false"/>
+              </div>
+            </div>
+          </div>
+          
+          <h:panelGroup rendered="#{not empty manutencaoDocumentoAvaliacaoAreaMBean.documentosAvaliacaoArea}">
+            <br/>
+            <div class="area-legendas">
+              <span><h:outputText value="Legendas:"/></span>
+              <span><h:graphicImage value="/images/alterar.png"/>: Alterar</span>
+            </div>
+            <br/>
+            <div class="form-container">
+              <table class="listagem tablesorter">
+                <caption>Documentos de Avaliação da Área de Avaliação</caption>
+                <thead>
+                  <tr>
+                    <th>Área de Avaliação</th>
+                    <th>Documento</th>
+                    <th class="noSorter"></th>
+                  </tr>
+                </thead>
+                <c:forEach items="#{manutencaoDocumentoAvaliacaoAreaMBean.documentosAvaliacaoArea}" var="doc">
+                  <tr>
+                    <td><h:outputText value="#{doc.areaAvaliacao.nome}"/></td>
+                    <td><h:commandLink value="#{doc.arquivo.nome}" action="#{arquivoMBean.recuperaArquivo(doc.idDocumento)}"/></td>
+                    <td style="width: 1%;">
+                      <h:commandLink action="#{manutencaoDocumentoAvaliacaoAreaMBean.iniciarSubstituicao(doc)}">
+                        <h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+                      </h:commandLink>
+                    </td>
+                  </tr>
+                </c:forEach>
+              </table>
+            </div>
+          </h:panelGroup>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

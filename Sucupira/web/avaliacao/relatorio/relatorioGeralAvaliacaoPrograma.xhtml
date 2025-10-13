@@ -1,0 +1,263 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+  <ui:define name="caminhoPagina">
+    <sucupira:linkModulo>
+      <li>Relatório Geral da Avaliação de Programas</li>
+    </sucupira:linkModulo>
+  </ui:define>
+
+  <ui:define name="conteudo">
+    <h:form id="form">
+      <div class="grid_16 painel azul">
+        <div class="conteudo-painel">
+          <div class="titulo">Dados para Consulta</div>
+          <div class="form-container">
+          
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+                <h:selectBooleanCheckbox id="checkIes" value="#{relatorioGeralAvaliacaoProgramaMBean.checkIes}"/>
+              </div>
+              <div class="form-grid-3">
+                <h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')" />
+                <sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}" value="#{relatorioGeralAvaliacaoProgramaMBean.instituicaoEnsino.nmPessoa}"
+                  valueId="#{relatorioGeralAvaliacaoProgramaMBean.instituicaoEnsino.id}" onclick="check('form:checkIes')" />
+              </div>
+            </div>
+            
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+                <h:selectBooleanCheckbox id="checkPrograma" value="#{relatorioGeralAvaliacaoProgramaMBean.checkPrograma}" />
+              </div>
+              <div class="form-grid-3">
+                <h:outputLabel value="Programa:" onclick="check('form:checkPrograma')" />
+                <h:inputText id="programa" style="width: 100%; max-width: 100%;" onclick="check('form:checkPrograma')" value="#{relatorioGeralAvaliacaoProgramaMBean.programa.nome}" />
+              </div>
+            </div>
+            
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+                <h:selectBooleanCheckbox id="checkModalidade" value="#{relatorioGeralAvaliacaoProgramaMBean.checkModalidade}" />
+              </div>
+              <div class="form-grid-1">
+                <h:outputLabel value="Modalidade:" onclick="check('form:checkModalidade')" />
+                <h:selectOneMenu id="modalidade" onclick="check('form:checkModalidade')" value="#{relatorioGeralAvaliacaoProgramaMBean.modalidade.id}">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+            
+            <h:panelGroup id="areaAvaliacao">
+              <h:messages for="addAreaAvaliacao" errorClass="mensagem erro" />
+              <div class="form-container">
+                <div class="form-grid-1" style="width: 3%;">
+                  <br />
+                  <h:selectBooleanCheckbox id="checkArea" value="#{relatorioGeralAvaliacaoProgramaMBean.checkArea}" disabled="#{relatorioGeralAvaliacaoProgramaMBean.disableArea}" />
+                </div>
+                <div class="form-grid-2">
+                  <h:outputLabel value="Área de Avaliação:" onclick="check('form:checkArea')" />
+                  <h:selectOneMenu id="area" onclick="check('form:checkArea')" value="#{relatorioGeralAvaliacaoProgramaMBean.areaAvaliacao.id}" disabled="#{relatorioGeralAvaliacaoProgramaMBean.disableArea}">
+                    <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                    <f:selectItems value="#{areaAvaliacaoMBean.areasAvaliacao}" />
+                  </h:selectOneMenu>
+                </div>
+                <div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+                  <br/>
+                  <a4j:commandLink id="addAreaAvaliacao" style="width: 1%;" actionListener="#{relatorioGeralAvaliacaoProgramaMBean.addAreaAvaliacao}" render="areaAvaliacao" onclick="check('form:checkArea')" disabled="#{relatorioGeralAvaliacaoProgramaMBean.disableArea}">
+                    <h:graphicImage url="/images/adicionar.png" alt="Adicionar Área de Avaliação" title="Adicionar Área de Avaliação"/>
+                  </a4j:commandLink>
+                </div>
+              </div>
+              <h:panelGroup rendered="#{not empty relatorioGeralAvaliacaoProgramaMBean.listaAreas}">
+                <div class="form-container">
+                <h:messages for="removeAreaAvaliacao" errorClass="mensagem erro" />
+                  <div class="form-grid-1" style="width: 3%;">
+                    <br/>
+                  </div>
+                  <div class="form-grid-2">
+                    <table class="listagem">
+                      <thead>
+                        <tr><td colspan="2"><b><h:outputText value="Área(s) de Avaliação Adicionada(s)"/></b></td></tr>
+                      </thead>
+                      <ui:repeat var="area" value="#{relatorioGeralAvaliacaoProgramaMBean.listaAreas}">
+                        <tr>
+                          <td><h:outputText value="#{area.nome}"/></td>
+                          <td style="width: 1%;">
+                            <a4j:commandLink id="removeAreaAvaliacao" actionListener="#{relatorioGeralAvaliacaoProgramaMBean.removeAreaAvaliacao}" render="areaAvaliacao" disabled="#{relatorioGeralAvaliacaoProgramaMBean.disableArea}">
+                              <a4j:param name="aAvaliacaoAdicionada" value="#{area.id}" />
+                              <h:graphicImage value="/images/remover.png" alt="Remover Área de Avaliação" title="Remover Área de Avaliação"/>
+                            </a4j:commandLink>
+                          </td>
+                        </tr>
+                      </ui:repeat>
+                    </table>
+                  </div>
+                </div>
+              </h:panelGroup>
+            </h:panelGroup>
+            
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br />
+                <h:selectBooleanCheckbox id="checkPeriodo" value="#{relatorioGeralAvaliacaoProgramaMBean.checkPeriodo}" disabled="true" />
+              </div>
+              <div class="form-grid-2 obrigatorio">
+                <h:outputLabel value="Período da Avaliação:" onclick="check('form:checkPeriodo')" />
+                <h:selectOneMenu id="periodoAvaliacao" value="#{relatorioGeralAvaliacaoProgramaMBean.periodo.id}" onchange="check('form:checkPeriodo')">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{relatorioGeralAvaliacaoProgramaMBean.periodosAvaliacao}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+            
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br />
+                <h:selectBooleanCheckbox id="checkEtapa" value="#{relatorioGeralAvaliacaoProgramaMBean.checkEtapa}" />
+              </div>
+              <div class="form-grid-2">
+                <h:outputLabel value="Etapa da Avaliação:" onclick="check('form:checkEtapa')" />
+                <h:selectOneMenu id="etapaAvaliacao" value="#{relatorioGeralAvaliacaoProgramaMBean.etapa.id}" onchange="check('form:checkEtapa')">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{relatorioGeralAvaliacaoProgramaMBean.etapasAvaliacao}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+            
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br />
+                <h:selectBooleanCheckbox id="checkTipoEtapa" value="#{relatorioGeralAvaliacaoProgramaMBean.checkTipoEtapa}"/>
+              </div>
+              <div class="form-grid-2">
+                <h:outputLabel value="Tipo da Etapa da Avaliação:" onclick="check('form:checkTipoEtapa')" />
+                <h:selectOneMenu id="tipoEtapa" value="#{relatorioGeralAvaliacaoProgramaMBean.tipoEtapa.id}" onchange="check('form:checkTipoEtapa')">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{relatorioGeralAvaliacaoProgramaMBean.tiposEtapa}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+            
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br />
+                <h:selectBooleanCheckbox id="checkFase" value="#{relatorioGeralAvaliacaoProgramaMBean.checkFase}"/>
+              </div>
+              <div class="form-grid-2">
+                <h:outputLabel value="Fase da Avaliação:" onclick="check('form:checkFase')" />
+                <h:selectOneMenu id="faseAvaliacao" value="#{relatorioGeralAvaliacaoProgramaMBean.fase.id}" onchange="check('form:checkFase')">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{relatorioGeralAvaliacaoProgramaMBean.fasesAvaliacao}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+            
+            <div class="form-container">                
+              <div class="form-grid-1" style="width: 3%;">                  
+                <br/>
+                <h:selectBooleanCheckbox id="checkSituacaoAval" value="#{relatorioGeralAvaliacaoProgramaMBean.checkSituacaoAvaliacao}" />
+              </div>                
+              <div class="form-grid-2">                 
+                <h:outputLabel for="idsituacaoAval" value="Situação da Avaliação:" />                   
+                <h:selectOneMenu value="#{relatorioGeralAvaliacaoProgramaMBean.situacaoAvaliacao.id}" id="idsituacaoAval" onchange="check('checkSituacaoAval')">
+                  <f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+                  <f:selectItems value="#{relatorioGeralAvaliacaoProgramaMBean.situacoesAvaliacao}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+            
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br />
+                <h:selectBooleanCheckbox id="checkSituacaoFicha" value="#{relatorioGeralAvaliacaoProgramaMBean.checkSituacaoFicha}"/>
+              </div>
+              <div class="form-grid-2">
+                <h:outputLabel value="Situação da Ficha:" onclick="check('form:checkSituacaoFicha')" />
+                <h:selectOneMenu id="situacaoFicha" value="#{relatorioGeralAvaliacaoProgramaMBean.situacaoFicha.id}" onchange="check('form:checkSituacaoFicha')">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{relatorioGeralAvaliacaoProgramaMBean.situacoesFichas}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+            
+            <h:panelGroup id="notaAvaliacao">
+              <h:messages for="addNotaAvaliacao" errorClass="mensagem erro" />
+              <div class="form-container">
+                <div class="form-grid-1" style="width: 3%;">
+                  <br />
+                  <h:selectBooleanCheckbox id="checkNotaAvaliacao" value="#{relatorioGeralAvaliacaoProgramaMBean.checkNotaAvaliacao}" />
+                </div>
+                <div class="form-grid-1">
+                  <h:outputLabel value="Nota da Avaliação:" onclick="check('form:checkNotaAvaliacao')" />
+                  <h:selectOneMenu id="notaAvaliacaoConsulta" value="#{relatorioGeralAvaliacaoProgramaMBean.notaAvaliacao}" onchange="check('form:checkNotaAvaliacao')">
+                    <f:selectItems value="#{relatorioGeralAvaliacaoProgramaMBean.comboCursoConceito}" />
+                  </h:selectOneMenu>
+                </div>
+                <div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+                  <br/>
+                  <a4j:commandLink id="addNotaAvaliacao" style="width: 1%;" actionListener="#{relatorioGeralAvaliacaoProgramaMBean.addNotaAvaliacao}" render="notaAvaliacao" onclick="check('form:checkNotaAvaliacao')">
+                    <h:graphicImage url="/images/adicionar.png" alt="Adicionar Nota da Avaliação do Programa" title="Adicionar Nota da Avaliação do Programa"/>
+                  </a4j:commandLink>
+                </div>
+              </div>
+              <h:panelGroup rendered="#{not empty relatorioGeralAvaliacaoProgramaMBean.listaNotasAvaliacao}">
+                <div class="form-container">
+                  <h:messages for="removeNotaAvaliacao" errorClass="mensagem erro" />
+                  <div class="form-grid-1" style="width: 3%;">
+                    <br/>
+                  </div>
+                  <div class="form-grid-1">
+                    <table class="listagem">
+                      <thead>
+                        <tr>
+                          <td colspan="2">
+                            <b><h:outputText value="Notas da Avaliação Adicionadas"/></b>
+                          </td>
+                        </tr>
+                      </thead>
+                      <ui:repeat var="nAvaliacaoAdicionada" value="#{relatorioGeralAvaliacaoProgramaMBean.listaNotasAvaliacao}">
+                        <tr>
+                          <td>
+                            <h:outputText value="#{nAvaliacaoAdicionada}"/>
+                          </td>
+                          <td style="width: 1%;">
+                            <a4j:commandLink id="removeNotaAvaliacao" actionListener="#{relatorioGeralAvaliacaoProgramaMBean.removeNotaAvaliacao}" render="notaAvaliacao">
+                              <a4j:param name="nAvaliacaoAdicionada" value="#{nAvaliacaoAdicionada}" />
+                              <h:graphicImage value="/images/remover.png" alt="Remover Nota da Avaliação do Programa" title="Remover Nota da Avaliação do Programa"/>
+                            </a4j:commandLink>
+                          </td>
+                        </tr>
+                      </ui:repeat>
+                    </table>
+                  </div>
+                </div>
+              </h:panelGroup>
+            </h:panelGroup>
+            
+            <div class="form-container">
+              <div class="form-grid-4" align="center">
+                <h:commandButton styleClass="btn" id="gerarXls" value="Gerar XLS" action="#{relatorioGeralAvaliacaoProgramaMBean.gerarXls}" style="width: 15%;">
+                </h:commandButton>
+                <h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" action="#{relatorioGeralAvaliacaoProgramaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false" />
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

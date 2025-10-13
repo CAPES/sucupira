@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo>
+            <li><h:outputText value="Regimento dos Programas"/></li>
+            <li>
+                <h:outputText value="Alterar" rendered="#{regimentoInternoProgramaMBean.alterar}"/>
+                <h:outputText value="Cadastrar" rendered="#{!regimentoInternoProgramaMBean.alterar}"/>
+            </li>
+        </sucupira:linkModulo>
+    </ui:define>
+
+    <ui:define name="conteudo">
+        <h:form id="form" enctype="multipart/form-data">
+            <div class="grid_16 painel">
+                <div class="area-legendas destaque">
+                    <h:commandLink id="btnListar" action="#{regimentoInternoProgramaMBean.iniciaListagem}">
+                        <h:graphicImage value="/images/listagem.png"/>
+                        Listar Regimentos de Programas
+                    </h:commandLink>
+                </div>
+            </div>
+
+            <div class="grid_16 painel azul">
+                <div class="conteudo-painel">
+                    <div class="form-container">
+                        <div class="form-container">
+                            <div class="form-grid-2 obrigatorio">
+                                <h:outputLabel value="Início de vigência"/>
+                                <rich:calendar converter="dateConverter" id="inicioVigencia" datePattern="dd/MM/yyyy"
+                                               inputStyle="width: 15%;"
+                                               value="#{regimentoInternoProgramaMBean.inicioVigencia}"
+                                               valueChangeListener="#{regimentoInternoProgramaMBean.alteraVigencia}"
+                                               enableManualInput="true" title="Início de vigência"
+                                               oninputkeypress="return formatarMascara(this,event,'##/##/####');">
+                                    <a4j:ajax event="change" render="output" />
+                                </rich:calendar>
+                            </div>
+                            <h:panelGroup rendered="#{!regimentoInternoProgramaMBean.alterar or regimentoInternoProgramaMBean.obj.arquivo == null}">
+                                <div class="form-grid-4 obrigatorio">
+                                    <h:outputLabel value="Anexo:"/>
+                                    <t:inputFileUpload id="anexo" style="width: 50%;" styleClass="upload_file"
+                                                       value="#{regimentoInternoProgramaMBean.anexo}"/>
+                                    <h:commandLink id="cadastrarPublico"
+                                                   action="#{regimentoInternoProgramaMBean.anexarDocumento}">
+                                        <h:graphicImage value="/images/adicionar.png"/>
+                                    </h:commandLink>
+                                </div>
+                            </h:panelGroup>
+                            <div class="form-grid-4" style="padding-top: 2%; padding-bottom: 2%;">
+                                <h:selectBooleanCheckbox id="checkAcumulaBolsa"
+                                                         value="#{regimentoInternoProgramaMBean.checkAcumulaBolsa}"
+                                                         style="width: 1%;"/>
+                                <h:outputText
+                                        value="Este documento refere-se à PORTARIA CAPES, nº133, Art. 3º, de 10 de julho de 2023, que regulamenta o acúmulo de bolsa de mestrado, doutorado e pós-doutorado concedida pela CAPES no país com atividade remunerada ou outros rendimentos"/>
+                            </div>
+                        </div>
+                        
+                        <h:panelGroup id="regimentos" rendered="#{regimentoInternoProgramaMBean.obj.arquivo != null}">
+	                        <div align="center" class="conteudo-painel" style="width: 75% ; text-align: center;">
+	                            <div class="form-container">
+	                                <table class="listagem">
+	                                    <caption class="rf-dt-cap">Anexo</caption>
+	                                    <thead>
+		                                    <tr>
+		                                        <th>Nome</th>
+		                                        <th>Tamanha(Máximo: 5Mb)</th>
+		                                        <th></th>
+		                                    </tr>
+	                                    </thead>
+	                                    <h:panelGroup>
+	                                        <tr>
+	                                            <td>
+	                                                <h:outputText
+	                                                        value="#{regimentoInternoProgramaMBean.obj.arquivo.nome}"
+	                                                        escape="false"/>
+	                                            </td>
+	                                            <td>
+	                                                <h:outputText
+	                                                        value="#{regimentoInternoProgramaMBean.obj.arquivo.size}"
+	                                                        escape="false"/>
+	                                            </td>
+	                                            <td style="text-align: center; width: 1%;">
+	                                                <h:commandLink title="Remover" action="#{regimentoInternoProgramaMBean.removeArquivoRegimento}">
+	                                                    <f:param name="idRegimento" value="#{regimentoInternoProgramaMBean.obj.id}" />
+	                                                    <h:graphicImage value="/images/remover.png"/>
+	                                                </h:commandLink>
+	                                            </td>
+	                                        </tr>
+	                                    </h:panelGroup>
+	                                </table>
+	                            </div>
+	                        </div>
+                        </h:panelGroup>
+                        
+                        <div class="form-container">
+                            <div class="form-container">
+                                <div class="form-grid-4" align="center">
+
+                                    <h:commandButton styleClass="btn" id="btnCancelar2" style="width: 15%;"
+                                                     value="Cancelar"
+                                                     action="#{regimentoInternoProgramaMBean.cancelar}"
+                                                     onclick="if(!cancelarOperacao()) return false"/>
+                                    <h:commandButton styleClass="btn" id="cadastrar"
+                                                     action="#{regimentoInternoProgramaMBean.salvar}"
+                                                     style="width: 15%;" value="Salvar"/>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>

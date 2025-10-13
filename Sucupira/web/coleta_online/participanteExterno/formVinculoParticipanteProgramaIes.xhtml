@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:c="http://java.sun.com/jsp/jstl/core"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_coleta.xhtml">	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo >	
+				<li>Participante Externo</li>
+				<li>Desvincular</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<h:form id="formConsulta" >	
+				<div class="form-grid-2">
+					<h:messages for ="dataVinculo" errorClass="mensagem erro"/>
+				</div>				
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">				
+							
+		                	<div class="titulo">Dados Pessoais Participante Externo</div>
+						
+							<div class="form-container">
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Programa:" /></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{manutencaoParticipanteProgramaIesMBean.obj.programaInstituicaoEnsino.programa.descricao}" />
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Nome:" /></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{manutencaoParticipanteProgramaIesMBean.obj.pessoa.nmPessoa}" />
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputText value="Tipo de Documento:" /></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoParticipanteProgramaIesMBean.obj.pessoa.CPFouPassaporte.tipoIdentificadorRegistrado.dsTipoIdentificador}" />
+								</div>
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Número do Documento:" /></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoParticipanteProgramaIesMBean.obj.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}"  >
+									</h:outputText>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Nacionalidade:" /></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoParticipanteProgramaIesMBean.obj.pessoa.pais.nmPais}" />
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Data de Nascimento:" /></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoParticipanteProgramaIesMBean.obj.pessoa.dtNascimento}" >
+										<f:convertDateTime pattern="dd/MM/yyyy" />
+									</h:outputText>
+								</div>
+								<div class="form-grid-1" style="text-align: right; width: 19%;">
+									<b><h:outputLabel value="Sexo:" /></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoParticipanteProgramaIesMBean.obj.pessoa.descricaoTpGenero}" />
+								</div>
+							</div>
+
+							<br/>
+							<div class="titulo">Tipos de Participação</div>
+							
+							<h:panelGroup rendered="#{empty manutencaoParticipanteProgramaIesMBean.obj.tiposParticipacao}">
+								<i>Não há tipos de participação associado ao participante.</i>
+							</h:panelGroup>
+					
+							<h:panelGroup layout="block" styleClass="form-container" rendered="#{not empty manutencaoParticipanteProgramaIesMBean.obj.tiposParticipacao}">
+								<div align="center">
+									<div class="form-container" style="width: 60%;">
+										<table class="listagem">
+											<thead>
+												<tr>
+													<th>Nome</th>
+													<th>Período</th>
+												</tr>
+											</thead>
+										
+											<ui:repeat value="#{manutencaoParticipanteProgramaIesMBean.obj.tiposParticipacao}" var="tipo">
+												<tr>
+													<td>
+														<h:outputText value="#{tipo.tipoParticipacao.nome}"/> 
+													</td>
+													<td>
+														<h:outputText value="#{tipo.dataInicio}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText> a
+														<h:outputText value="#{tipo.dataFim}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>
+													</td>
+												</tr>
+											</ui:repeat>
+										</table>
+									</div>	
+								</div>
+							</h:panelGroup>
+							
+							<br/>
+							<div class="form-container">
+								<h:panelGroup rendered="#{manutencaoParticipanteProgramaIesMBean.vincular}">
+									<div class="form-grid-1 obrigatorio">
+										<h:outputLabel for="tipoParticipacao" value="Tipo de Participação"/>
+										<h:selectOneMenu id="tipoParticipacao" label="Tipo de Participação" 
+											value="#{manutencaoParticipanteProgramaIesMBean.tipoParticipacaoVinculo.id}">
+											
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{participanteProgramaIesMBean.allTiposParticipacao}"/>			
+										</h:selectOneMenu>
+									</div>
+								</h:panelGroup>
+							
+								<div class="form-grid-1 obrigatorio" style="width: 20%;">
+									<h:outputLabel value="#{manutencaoParticipanteProgramaIesMBean.vincular ? 'Início do Vínculo' : 'Fim do Vínculo'}" />
+									<rich:calendar converter="dateConverter"  maxlength="10"
+										inputStyle="width:80%;"
+										value="#{manutencaoParticipanteProgramaIesMBean.dataVinculo}"
+										popup="true" datePattern="dd/MM/yyyy" id="dataVinculo" enableManualInput="true" 
+										title="#{manutencaoParticipanteProgramaIesMBean.vincular ? 'Início do Vínculo' : 'Fim do Vínculo'}"
+										oninputkeypress="return formatarMascara(this,event,'##/##/####');"
+										onchange="atualizaBotao();" 
+										oninputkeyup="atualizaBotao();" />
+								<a4j:jsFunction name="atualizaBotao"  reRender="formConsulta" render="botoes" execute="dataVinculo"/> 
+									
+									
+								</div>
+							</div>	
+							
+							<h:panelGroup id="botoes">
+							<div class="form-container" >
+								<div class="form-grid-4" style="align: center; text-align: center;">
+									<br/>
+									
+									<h:commandButton value="Vincular" styleClass="btn" style="width:15%;" id="botaoVincular" rendered="#{manutencaoParticipanteProgramaIesMBean.vincular}" 
+										action="#{manutencaoParticipanteProgramaIesMBean.vincular}"/>
+																				
+									<h:commandButton value="Desvincular" styleClass="btn" style="width:15%;" id="botaoDesvincular" rendered="#{!manutencaoParticipanteProgramaIesMBean.vincular}" 
+										action="#{manutencaoParticipanteProgramaIesMBean.desvincular}"
+										onclick="return caixaDialogo(#{manutencaoParticipanteProgramaIesMBean.mostrarReferencia}, '#{manutencaoParticipanteProgramaIesMBean.alertaReferencia}')"/>
+										
+									<h:commandButton id="btnCancelarOperacao" value="Cancelar" styleClass="btn" onclick="return cancelarOperacao();"
+										action="#{manutencaoParticipanteProgramaIesMBean.cancela}"/>																							
+								</div>
+							</div>
+							</h:panelGroup>
+						</div>
+					</div>
+				</div>
+			</h:form>
+			
+		<script type="text/javascript">
+			function caixaDialogo(mostrarReferencia, alertaReferencia) {
+				if(mostrarReferencia){
+					return confirm(alertaReferencia);
+				}
+				return true;
+			}
+		</script>
+		
+		</ui:define>
+	</ui:composition>
+</html>

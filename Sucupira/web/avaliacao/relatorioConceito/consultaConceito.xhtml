@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de Conceitos</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+										<br/>
+							</div>
+						  
+							<div class="form-grid-3 obrigatorio" style="width: 30%;">
+								<h:outputLabel value="Ficha Avaliação"/>
+								<h:selectOneMenu id="ficha" 
+									value="#{relatorioConsultaConceitoMBean.fichaAvaliacao.id}"
+									required="true" requiredMessage="Selecione uma ficha."
+									disabled="#{empty relatorioConsultaConceitoMBean.fichasAvaliacao}" >
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioConsultaConceitoMBean.fichasAvaliacao}" 
+									   var="ficha" itemLabel="#{ficha.nome}" itemValue="#{ficha.id}" />
+								</h:selectOneMenu>
+							</div>
+					 	</div>
+					 	
+					  	<h:panelGroup rendered="#{!relatorioConsultaConceitoMBean.tipo.programa}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+										<br/>
+									<h:selectBooleanCheckbox id="checkNumeroAno" value="#{relatorioConsultaConceitoMBean.checkNumeroAno}"/>
+							 	</div>
+							 	
+								<div class="form-grid-1"> 
+									<h:outputLabel value="Número/Ano:" onclick="check('form:checkNumeroAno')"/>
+									<h:inputText id="numero" value="#{relatorioConsultaConceitoMBean.nrProposta}" size="6" maxlength="6"
+										alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')"/>/
+									<h:inputText id="ano" value="#{relatorioConsultaConceitoMBean.ano}" size="4" maxlength="4"
+										alt="ano" style="width: 20%;" onclick="check('form:checkNumeroAno')"/>
+						         </div>						
+						  	</div>
+					  	</h:panelGroup>
+						
+						
+						<div class="form-container">
+						
+							 <div class="form-grid-1" style="width: 3%;">
+							 	<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{relatorioConsultaConceitoMBean.checkIes}"/>
+							 </div>
+							<div class="form-grid-3" style="width: 60%;">
+								<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')" />
+								<sucupira:autocomplete id="inst"  onclick="check('form:checkIes')"
+									value="#{relatorioConsultaConceitoMBean.instituicaoEnsino.nmPessoa}"
+									valueId="#{relatorioConsultaConceitoMBean.instituicaoEnsino.id}" 
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"/>
+							</div>
+						</div>
+						
+						
+						<div class="form-container">
+						
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{relatorioConsultaConceitoMBean.checkPrograma}"/>
+							</div>
+							
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+								<h:outputLabel value="Programa:" />
+								<h:inputText value="#{relatorioConsultaConceitoMBean.programa.nome}" />
+							</div>
+							
+				    	</div>
+						
+						<h:panelGroup rendered="#{relatorioConsultaConceitoMBean.tipo.cursosNovos}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkNivel" value="#{relatorioConsultaConceitoMBean.checkNivel}"/>
+							 	</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Nível de Ensino:" for="nivel" onclick="check('form:checkNivel')" />
+									<h:selectOneMenu id="nivel" onclick="check('form:checkNivel')"  
+										value="#{relatorioConsultaConceitoMBean.grauAcademico.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{grauAcademicoMBean.grausPosGraduacao}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{relatorioConsultaConceitoMBean.tipo.minterDinter}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkTipoProjeto" value="#{relatorioConsultaConceitoMBean.checkTipoProjeto}"/>
+							 	</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Tipo do Projeto:" for="tipoProjeto" onclick="check('form:checkTipoProjeto')" />
+									<h:selectOneMenu id="tipoProjeto" onclick="check('form:checkTipoProjeto')"  
+										value="#{relatorioConsultaConceitoMBean.tipoProjeto.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{relatorioConsultaConceitoMBean.tiposProjeto}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						
+						<h:panelGroup rendered="#{not empty relatorioConsultaConceitoMBean.areasAvaliacaoMarcadas and relatorioConsultaConceitoMBean.consultaCoordenadorArea}" 
+							layout="block" id="areasCoordDiv" >
+							<div class="form-container">
+								
+								<div class="form-grid-2">
+									<table class="listagem" style="margin-left: 10%;">
+										<thead>
+											<tr>
+												<td colspan="2">
+													<b><h:outputText value="Áreas de Avaliação consideradas na consulta"/></b>
+												</td>
+											</tr>
+										</thead>
+										<c:forEach var="ar" items="#{relatorioConsultaConceitoMBean.areasAvaliacaoMarcadas}">
+											<tr>
+												<td>
+													<h:outputText value="#{ar.nome}"/>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup id="comboArea" rendered="#{!relatorioConsultaConceitoMBean.consultaCoordenadorArea}"   >
+								
+							<div class="form-container">
+							     
+							    <div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkArea" value="#{relatorioConsultaConceitoMBean.checkArea}">
+										<f:ajax event="change" execute="@this" />
+									</h:selectBooleanCheckbox>
+							 	</div>
+							    
+								<div class="form-grid-2">									
+									<h:outputLabel for="areas" value="Área de Avaliação:" onclick="check('form:checkArea')" />
+									<h:selectOneMenu value="#{relatorioConsultaConceitoMBean.areaAvaliacao.id}" 
+									  onclick="check('form:checkArea')" id="areas" >
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems value="#{relatorioConsultaConceitoMBean.areasAvaliacao}" />
+										<f:ajax event="change" execute="@this" />
+									</h:selectOneMenu>										
+								</div>	
+								
+								<div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">	
+									<br />
+									<h:commandLink  alt="Adicionar Área Avaliação"  
+															style="width: 3%; padding-left:2%" id="add_area">
+										<f:ajax listener="#{relatorioConsultaConceitoMBean.adicionarAreasAvaliacao}" execute="@this" render="comboArea"/>		
+										<h:graphicImage url="/images/adicionar.png"/>
+									</h:commandLink>
+								</div>	
+							</div>
+							
+							<h:panelGroup rendered="#{not empty relatorioConsultaConceitoMBean.areasAvaliacaoMarcadas}" >
+							
+								<h:panelGroup layout="block" id="areasSelecionadas" >
+									<div class="form-container">
+										
+										<div class="form-grid-2">
+											<table class="listagem" style="margin-left: 10%;">
+												<thead>
+													<tr>
+														<td colspan="2">
+															<b><h:outputText value="Áreas de Avaliação consideradas na consulta"/></b>
+														</td>
+													</tr>
+												</thead>
+												<c:forEach var="ar" items="#{relatorioConsultaConceitoMBean.areasAvaliacaoMarcadas}">
+													<tr>
+														<td>
+															<h:outputText value="#{ar.nome}"/>
+														</td>
+														<td style="width: 1%;">
+															<h:commandLink action="#{relatorioConsultaConceitoMBean.removerArea(ar)}">
+																<h:graphicImage value="/images/remover.png" alt="Remover Área Avaliação" title="Remover Área Avaliação"/>
+																<f:ajax execute="@this" render="comboArea"/>
+															</h:commandLink>
+														</td>
+													</tr>
+												</c:forEach>
+											</table>
+										</div>
+									</div>
+								</h:panelGroup>
+							
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">	
+			        			<br/>
+								<h:selectBooleanCheckbox id="checkModalidade" value="#{relatorioConsultaConceitoMBean.checkModalidade}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkModalidade')">
+								<h:outputLabel for="modalidadeAval" value="Modalidade do Programa:"/>
+								<h:selectOneMenu id="modalidadeAval" label="modalidadeAvaliacao" value="#{relatorioConsultaConceitoMBean.modalidade.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioConsultaConceitoMBean.modalidades}"/>	
+								</h:selectOneMenu>
+							</div>
+						</div>
+							
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{relatorioConsultaConceitoMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Período da Avaliação:" onclick="check('form:checkPeriodo')"/>
+								<h:selectOneMenu id="periodoAvaliacao"  value="#{relatorioConsultaConceitoMBean.periodo.id}" onchange="check('form:checkPeriodo')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioConsultaConceitoMBean.periodosAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+							
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkEtapa" value="#{relatorioConsultaConceitoMBean.checkEtapa}"/>
+							 </div>
+						
+							<div class="form-grid-2">
+								<h:outputLabel value="Etapa da Avaliação:" onclick="check('form:checkEtapa')" />
+								<h:selectOneMenu id="etapaAvaliacao" value="#{relatorioConsultaConceitoMBean.etapa.id}" onchange="check('form:checkEtapa')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioConsultaConceitoMBean.etapasAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+	 					</div> 
+
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar" value="Gerar Relatório" 
+									action="#{relatorioConsultaConceitoMBean.gerarRelatorio}" style="width: 15%;"/>
+								
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{relatorioConsultaConceitoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

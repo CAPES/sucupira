@@ -1,0 +1,57 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:t="http://myfaces.apache.org/tomahawk">
+
+<composite:interface>
+	
+	<composite:attribute name="idCampo" required="true" shortDescription="Identificador do campo"/>
+	<composite:attribute name="valorCampo" required="true" shortDescription="Valor do campo" type="org.apache.myfaces.custom.fileupload.UploadedFile"/>
+	<composite:attribute name="labelCampo" required="true" shortDescription="Label exibido no campo"/>
+	<composite:attribute name="disabledCampo" default="false" shortDescription="Indica se o campo será desabilitado."/>
+	
+	<composite:attribute name="arquivo" required="true" type="br.gov.capes.arq.arquivos.dominio.Arquivo" shortDescription="Arquivo que receberá o valor anexado."/>
+	
+	<composite:attribute name="idBotaoAnexar" required="true" default="idBotaoAdicionar" shortDescription="Identificador do botão 'Anexar' do anexo."/>
+	<composite:attribute name="acaoBotaoAnexar" required="true" shortDescription="Ação do botão 'Anexar'." method-signature="java.lang.String action()"/>
+	<composite:attribute name="labelBotaoAnexar" default="Anexar" shortDescription="Label exibido no botão 'Anexar'."/>
+	
+	<composite:attribute name="idBotaoRemover" required="true" default="idBotaoRemover" shortDescription="Identificador do botão 'Remover' do anexo."/>
+	<composite:attribute name="acaoBotaoRemover" required="true" shortDescription="Ação do botão 'Remover'." method-signature="java.lang.String action()"/>
+	<composite:attribute name="labelBotaoRemover" default="Remover" shortDescription="Label exibido no botão 'Remover'"/>
+	
+</composite:interface>
+<composite:implementation>
+	<h:panelGroup id="anexoArquivo">
+		<div class="form-container">
+			<h:panelGroup rendered="#{cc.attrs.arquivo == null}">
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel for="#{cc.attrs.idCampo}" value="#{cc.attrs.labelCampo}" />																				
+					<t:inputFileUpload styleClass="upload_file" value="#{cc.attrs.valorCampo}" id="#{cc.attrs.idCampo}" disabled="#{cc.attrs.disabledCampo}"/>
+				</div>
+				<div class="form-grid-1">
+					<br/>
+					<h:commandLink id="#{cc.attrs.idBotaoAnexar}" action="#{cc.attrs.acaoBotaoAnexar}" title="#{cc.attrs.labelBotaoAnexar}">
+						<h:graphicImage value="/images/adicionar.png"/>
+					</h:commandLink>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{cc.attrs.arquivo != null}">
+				<div class="form-grid-2 obrigatorio">
+					<h:outputText style="font-weight: bold;" value="Arquivo: #{cc.attrs.arquivo.nome} " escape="false"/>
+					
+					<h:commandLink id="#{cc.attrs.idBotaoRemover}" title="#{cc.attrs.labelBotaoRemover}" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false">
+						<h:graphicImage value="/images/remover.png" width="13px"/>
+						<f:ajax listener="#{cc.attrs.acaoBotaoRemover}" render="anexoArquivo"/>
+					</h:commandLink>
+				</div>
+			</h:panelGroup>
+		</div>
+	</h:panelGroup>
+</composite:implementation>
+</html>

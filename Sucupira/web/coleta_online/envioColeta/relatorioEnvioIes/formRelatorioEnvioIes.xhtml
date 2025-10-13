@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de Dados Enviados</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel value="Calendário:"/>
+								<h:selectOneMenu id="calendario" value="#{relatorioDadosEnviadosAgrupadosMBean.calendario.id}" >
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{comboBoxMBean.calendariosColeta}"/>
+									<f:ajax execute="@this" event="change" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkInstituicao" value="#{relatorioDadosEnviadosAgrupadosMBean.checkIes}" />
+							</div>
+							<div class="form-grid-3" onclick="check('form:checkInstituicao')">
+								<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkInstituicao')"/>
+								<sucupira:autocomplete id="iesAutoComplete" value="#{relatorioDadosEnviadosAgrupadosMBean.ies.nmPessoa}" 
+									valueId="#{relatorioDadosEnviadosAgrupadosMBean.ies.id}" execute=":form:checkInstituicao"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}" >
+								</sucupira:autocomplete>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkArea" value="#{relatorioDadosEnviadosAgrupadosMBean.checkArea}" />
+							</div>
+							<div class="form-grid-3" onclick="check('form:checkArea')">
+								<h:outputLabel value="Área de Avaliação:" onclick="check('form:checkArea')"/>
+								<h:selectOneMenu id="comboAreaAvaliacao" value="#{relatorioDadosEnviadosAgrupadosMBean.areaAvaliacao.id}">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+									<f:selectItems value="#{areaAvaliacaoMBean.areasAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkSituacao" value="#{relatorioDadosEnviadosAgrupadosMBean.checkSituacao}" />
+							</div>
+							<div class="form-grid-3" onclick="check('form:checkSituacao')">
+								<h:outputLabel value="Situação do Programa:" onclick="check('form:checkSituacao')"/>
+								<h:selectOneMenu id="comboSituacao" value="#{relatorioDadosEnviadosAgrupadosMBean.situacaoPrograma.id}">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+									<f:selectItems value="#{comboBoxMBean.situacaoPrograma}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{relatorioDadosEnviadosAgrupadosMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período do Inicio de Funcionamento:" />
+								<rich:calendar converter="dateConverter"  id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{relatorioDadosEnviadosAgrupadosMBean.dataInicialFuncionamento}"
+						        	enableManualInput="true" title="Data Inicial" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> 
+						        	a
+						   		<rich:calendar converter="dateConverter"  id="final" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{relatorioDadosEnviadosAgrupadosMBean.dataFinalFuncionamento}"
+						        	enableManualInput="true" title="Data Final" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Agrupar resultado por:"/>
+								<h:selectOneRadio id="agrupamento" value="#{relatorioDadosEnviadosAgrupadosMBean.agrupamento}" styleClass="radioright">
+									<f:selectItem itemLabel="Instituição de Ensino" itemValue="1"/>
+									<f:selectItem itemLabel="Área de Avaliação" itemValue="2"/>
+								</h:selectOneRadio>
+							</div>
+						</div>
+						
+						<sucupira:componenteExportacao id="exportacao" radioValue="#{relatorioDadosEnviadosAgrupadosMBean.opcaoExibicaoRelatorio}"/>
+						
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="btnConsultar" styleClass="btn" style="width: 15%;" value="Consultar" >
+								 	<a4j:ajax status="carregamento" execute="@form" render="listaIes :mensagensGeraisDoSistema" 
+								 		listener="#{relatorioDadosEnviadosAgrupadosMBean.consulta}"/>
+								 </h:commandButton>
+								
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{relatorioDadosEnviadosAgrupadosMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					
+						<br />
+					
+					
+						<h:panelGroup id="listaIes">
+							
+							<a4j:status name="carregamento">
+								<f:facet name="start">
+									
+									<center><h:graphicImage value="/images/loading.gif" /></center>
+									
+								</f:facet>
+							</a4j:status>
+							
+							<a4j:status name="carregamento">
+								<f:facet name="stop">
+									<h:panelGroup rendered="#{not empty relatorioDadosEnviadosAgrupadosMBean.listaIes}">
+										<div class="titulo">Relatório</div>
+										
+										<div class="area-legendas" style="text-align: left;">
+					        				<div class="form-container">
+					        					<div class="form-grid-1" style="width: 5%;">
+													<h:outputText value="Esperado: " />
+					        					</div>
+					        					<div class="form-grid-3">
+													<h:outputText style="font-weight: normal;" value="Quantidade de envios esperados da instituição de ensino/área de avaliação."/>
+												</div>
+											</div>
+											<div class="form-container">
+					        					<div class="form-grid-1" style="width: 5%;">
+													<h:outputText value="Enviado: " />
+												</div>
+					        					<div class="form-grid-3">
+													<h:outputText style="font-weight: normal;" value="Quantidade de envios realizados pelos programas da instituição de ensino/área de avaliação."/>
+												</div>
+											</div>
+											<div class="form-container">
+					        					<div class="form-grid-1" style="width: 5%;">
+													<h:outputText value="Recebido: " />
+												</div>
+					        					<div class="form-grid-3">
+													<h:outputText style="font-weight: normal;" value="Quantidade de programas que tiveram sucesso no processamento do envio, com a homologação da pro-reitoria."/>
+												</div>
+											</div>
+											<div class="form-container">
+					        					<div class="form-grid-1" style="width: 5%;">
+													<h:outputText value="Cancelado: " />
+												</div>
+					        					<div class="form-grid-3">
+													<h:outputText style="font-weight: normal;" value="Quantidade de programas que tiveram seu processamento com erro ou retornado/recusado pelo Pró-Reitor."/>
+												</div>
+											</div>
+											<div class="form-container">
+					        					<div class="form-grid-1" style="width: 5%;">
+													<h:outputText value="Pendente: " />
+												</div>
+					        					<div class="form-grid-3">
+													<h:outputText style="font-weight: normal;" value="Quantidade de programas que ainda não enviaram ou possuem apenas envios retornados/recusados pelo Pró-Reitor."/>
+												</div>
+											</div>
+										</div>
+										<br/>
+										
+										<table class="listagem">
+											<thead>
+												<th>Instituição de Ensino</th>
+												<th>Correio Eletronico</th>
+												<th>Telefone</th>
+												<th>Esperado</th>
+												<th>Enviado</th>
+												<th>Recebido</th>
+												<th>Cancelado</th>
+												<th>Pendente</th>
+											</thead>
+											<tbody>
+												<ui:repeat var="ies" value="#{relatorioDadosEnviadosAgrupadosMBean.listaIes}">
+													<tr>
+														<td><h:outputText value="#{ies.nomeSigla}" /></td>
+														<td>
+															<h:outputText value="#{ies.correioEletronico.dsCorreioEletronico}" rendered="#{ies.correioEletronico.id != 0}"/>
+															<h:outputText value=" - " rendered="#{ies.correioEletronico.id == 0}"/>
+														</td>
+														<td>
+															<h:outputText value="#{ies.telefone.descricao}" rendered="#{ies.telefone.id != 0}"/>
+															<h:outputText value=" - " rendered="#{ies.telefone.id == 0}"/>
+														</td>
+														<td style="text-align: center;">
+															<a4j:commandLink value="#{relatorioDadosEnviadosAgrupadosMBean.qntEsperadosIes[ies]}" 
+																action="#{relatorioDadosEnviadosAgrupadosMBean.iniciaEsperados(ies)}" 
+																oncomplete="#{rich:component('modalEsperados')}.show()" render="modalEsperados"
+																rendered="#{relatorioDadosEnviadosAgrupadosMBean.qntEsperadosIes.containsKey(ies)}" />
+																
+															<h:outputText value="0" rendered="#{!relatorioDadosEnviadosAgrupadosMBean.qntEsperadosIes.containsKey(ies)}" />
+														</td>
+														<td style="text-align: center;">
+															<a4j:commandLink value="#{relatorioDadosEnviadosAgrupadosMBean.qntRealizadosIes[ies]}" 
+																action="#{relatorioDadosEnviadosAgrupadosMBean.iniciaEnviados(ies)}" 
+																oncomplete="#{rich:component('modalEnviados')}.show()" render="modalEnviados"
+																rendered="#{relatorioDadosEnviadosAgrupadosMBean.qntRealizadosIes.containsKey(ies)}" />
+														
+															<h:outputText value="0" rendered="#{!relatorioDadosEnviadosAgrupadosMBean.qntRealizadosIes.containsKey(ies)}"/>
+														</td>
+														<td style="text-align: center;">
+															<a4j:commandLink value="#{relatorioDadosEnviadosAgrupadosMBean.qntRecebidosIes[ies]}" 
+																action="#{relatorioDadosEnviadosAgrupadosMBean.iniciaRecebidos(ies)}" 
+																oncomplete="#{rich:component('modalRecebidos')}.show()" render="modalRecebidos"
+																rendered="#{relatorioDadosEnviadosAgrupadosMBean.qntRecebidosIes.containsKey(ies)}" />
+														
+															<h:outputText value="0" rendered="#{!relatorioDadosEnviadosAgrupadosMBean.qntRecebidosIes.containsKey(ies)}"/>
+														</td>
+														<td style="text-align: center;">
+															<a4j:commandLink value="#{relatorioDadosEnviadosAgrupadosMBean.qntCanceladosIes[ies]}" 
+																action="#{relatorioDadosEnviadosAgrupadosMBean.iniciaCancelados(ies)}" 
+																oncomplete="#{rich:component('modalCancelados')}.show()" render="modalCancelados"
+																rendered="#{relatorioDadosEnviadosAgrupadosMBean.qntCanceladosIes.containsKey(ies)}" />
+														
+															<h:outputText value="0" rendered="#{!relatorioDadosEnviadosAgrupadosMBean.qntCanceladosIes.containsKey(ies)}" />
+														</td>
+														<td style="text-align: center;">
+															<a4j:commandLink value="#{relatorioDadosEnviadosAgrupadosMBean.qntPendentesIes[ies]}" 
+																action="#{relatorioDadosEnviadosAgrupadosMBean.iniciaPendentes(ies)}" 
+																oncomplete="#{rich:component('modalPendentes')}.show()" render="modalPendentes"
+																rendered="#{relatorioDadosEnviadosAgrupadosMBean.qntPendentesIes.containsKey(ies)}" />
+														
+															<h:outputText value="0" rendered="#{!relatorioDadosEnviadosAgrupadosMBean.qntPendentesIes.containsKey(ies)}"/>
+														</td>
+													</tr>
+												</ui:repeat>
+											</tbody>
+										</table>
+										
+									</h:panelGroup>
+								</f:facet>
+							</a4j:status>
+							
+							<a4j:status name="carregamento">
+								<f:facet name="stop">
+									<h:panelGroup rendered="#{not empty relatorioDadosEnviadosAgrupadosMBean.listaArea}">
+										<div class="titulo">Relatório</div>
+										
+										<div class="area-legendas" style="text-align: left;">
+					        				<div class="form-container">
+					        					<div class="form-grid-1" style="width: 5%;">
+													<h:outputText value="Esperado: " />
+					        					</div>
+					        					<div class="form-grid-3">
+													<h:outputText style="font-weight: normal;" value="Quantidade de envios esperados para instituição de ensino."/>
+												</div>
+											</div>
+											<div class="form-container">
+					        					<div class="form-grid-1" style="width: 5%;">
+													<h:outputText value="Enviado: " />
+												</div>
+					        					<div class="form-grid-3">
+													<h:outputText style="font-weight: normal;" value="Quantidade de envios realizados pelos programas da instituição de ensino."/>
+												</div>
+											</div>
+											<div class="form-container">
+					        					<div class="form-grid-1" style="width: 5%;">
+													<h:outputText value="Recebido: " />
+												</div>
+					        					<div class="form-grid-3">
+													<h:outputText style="font-weight: normal;" value="Quantidade de programas que tiverem sucesso no processamento do envio, com a homologação da pro-reitoria."/>
+												</div>
+											</div>
+											<div class="form-container">
+					        					<div class="form-grid-1" style="width: 5%;">
+													<h:outputText value="Cancelado: " />
+												</div>
+					        					<div class="form-grid-3">
+													<h:outputText style="font-weight: normal;" value="Quantidade de programas que tiverem seu processamento com erro ou retornado/recusado pelo Pró-Reitor."/>
+												</div>
+											</div>
+											<div class="form-container">
+					        					<div class="form-grid-1" style="width: 5%;">
+													<h:outputText value="Pendente: " />
+												</div>
+					        					<div class="form-grid-3">
+													<h:outputText style="font-weight: normal;" value="Quantidade de programas que ainda não enviaram ou possuem apenas envios retornados/recusados pelo Pró-Reitor."/>
+												</div>
+											</div>
+										</div>
+										<br/>
+										
+										<table class="listagem">
+											<thead>
+												<th>Área de Avaliação</th>
+												<th>Esperado</th>
+												<th>Enviado</th>
+												<th>Recebido</th>
+												<th>Cancelado</th>
+												<th>Pendente</th>
+											</thead>
+											<tbody>
+												<ui:repeat var="area" value="#{relatorioDadosEnviadosAgrupadosMBean.listaArea}">
+													<tr>
+														<td><h:outputText value="#{area.nome}" /></td>
+														<td style="text-align: center;">
+															<a4j:commandLink value="#{relatorioDadosEnviadosAgrupadosMBean.qntEsperadosArea[area]}" 
+																actionListener="#{relatorioDadosEnviadosAgrupadosMBean.iniciaEsperadosArea(area)}"
+																oncomplete="#{rich:component('modalEsperados')}.show()" render="modalEsperados"
+																rendered="#{relatorioDadosEnviadosAgrupadosMBean.qntEsperadosArea.containsKey(area)}" />
+																
+															<h:outputText value="0" rendered="#{!relatorioDadosEnviadosAgrupadosMBean.qntEsperadosArea.containsKey(area)}" />
+														</td>
+														<td style="text-align: center;">
+															<a4j:commandLink value="#{relatorioDadosEnviadosAgrupadosMBean.qntRealizadosArea[area]}" 
+																actionListener="#{relatorioDadosEnviadosAgrupadosMBean.iniciaEnviadosArea(area)}"
+																oncomplete="#{rich:component('modalEnviados')}.show()" render="modalEnviados"
+																rendered="#{relatorioDadosEnviadosAgrupadosMBean.qntRealizadosArea.containsKey(area)}" />
+														
+															<h:outputText value="0" rendered="#{!relatorioDadosEnviadosAgrupadosMBean.qntRealizadosArea.containsKey(area)}"/>
+														</td>
+														<td style="text-align: center;">
+															<a4j:commandLink value="#{relatorioDadosEnviadosAgrupadosMBean.qntRecebidosArea[area]}" 
+																actionListener="#{relatorioDadosEnviadosAgrupadosMBean.iniciaRecebidosArea(area)}"
+																oncomplete="#{rich:component('modalRecebidos')}.show()" render="modalRecebidos"
+																rendered="#{relatorioDadosEnviadosAgrupadosMBean.qntRecebidosArea.containsKey(area)}" />
+														
+															<h:outputText value="0" rendered="#{!relatorioDadosEnviadosAgrupadosMBean.qntRecebidosArea.containsKey(area)}"/>
+														</td>
+														<td style="text-align: center;">
+															<a4j:commandLink value="#{relatorioDadosEnviadosAgrupadosMBean.qntCanceladosArea[area]}" 
+																actionListener="#{relatorioDadosEnviadosAgrupadosMBean.iniciaCanceladosArea(area)}"
+																oncomplete="#{rich:component('modalCancelados')}.show()" render="modalCancelados"
+																rendered="#{relatorioDadosEnviadosAgrupadosMBean.qntCanceladosArea.containsKey(area)}" />
+														
+															<h:outputText value="0" rendered="#{!relatorioDadosEnviadosAgrupadosMBean.qntCanceladosArea.containsKey(area)}" />
+														</td>
+														<td style="text-align: center;">
+															<a4j:commandLink value="#{relatorioDadosEnviadosAgrupadosMBean.qntPendentesArea[area]}" 
+																actionListener="#{relatorioDadosEnviadosAgrupadosMBean.iniciaPendentesArea(area)}"
+																oncomplete="#{rich:component('modalPendentes')}.show()" render="modalPendentes"
+																rendered="#{relatorioDadosEnviadosAgrupadosMBean.qntPendentesArea.containsKey(area)}" />
+														
+															<h:outputText value="0" rendered="#{!relatorioDadosEnviadosAgrupadosMBean.qntPendentesArea.containsKey(area)}"/>
+														</td>
+													</tr>
+												</ui:repeat>
+											</tbody>
+										</table>
+										
+									</h:panelGroup>
+								</f:facet>
+							</a4j:status>
+							
+							<a4j:status name="carregamento">
+								<f:facet name="stop">
+									<h:panelGroup rendered="#{(relatorioDadosEnviadosAgrupadosMBean.relatorioXLS) and (relatorioDadosEnviadosAgrupadosMBean.arquivoTemp != null)}">
+										<center>
+											<h:commandLink actionListener="#{relatorioDadosEnviadosAgrupadosMBean.realizarDownloadXLS()}" value="Clique aqui para realizar o download." />
+										</center>
+									</h:panelGroup>
+								</f:facet>
+							</a4j:status>
+							<a4j:status name="carregamento">
+								<f:facet name="stop">
+									<h:panelGroup rendered="#{(relatorioDadosEnviadosAgrupadosMBean.relatorioPDF) and (relatorioDadosEnviadosAgrupadosMBean.arquivoTemp != null)}">
+										<center>
+											<h:commandLink actionListener="#{relatorioDadosEnviadosAgrupadosMBean.realizarDownloadPDF()}" value="Clique aqui para realizar o download." />
+										</center>
+									</h:panelGroup>
+								</f:facet>
+								
+							</a4j:status>
+						</h:panelGroup>
+					</div>
+				</div>
+				
+				<rich:popupPanel id="modalEsperados" modal="true" height="768" width="1024" resizeable="false">
+					<f:facet name="header">
+			            <h:outputText value="Envios esperados" />
+			        </f:facet>
+			        <f:facet name="controls">
+			            <h:outputLink value="#" onclick="#{rich:component('modalEsperados')}.hide(); return false;" style="color: inherit">
+			                X
+			            </h:outputLink>
+			        </f:facet>
+			        
+					<h:panelGroup id="listagemEsperado">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Instituição de Ensino:" /></b>
+							</div>
+							<div class="form-grid-3">
+								 <h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.tituloIesPopup}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Área de Avaliação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								 <h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.tituloAreaPopup}"/>
+							</div>
+						</div>
+					
+				        <table class="listagem">
+							<thead>
+								<th>Programa</th>
+								<th>Instituição de Ensino</th>
+								<th>Modalidade</th>
+								<th>Área de Avaliação</th>
+								<th>Situação do Programa</th>
+								<th>Data de Início</th>
+								<th>Telefone do Programa</th>
+								<th>E-mail do Programa</th>
+							</thead>
+							<tbody>
+								<ui:repeat var="dados" value="#{relatorioDadosEnviadosAgrupadosMBean.listaDados}">
+									<tr>
+										<td><h:outputText value="#{dados.nomeCodigoPrograma}" /></td>
+										<td><h:outputText value="#{dados.nomeSiglaInstituicao}" /></td>
+										<td><h:outputText value="#{dados.nomeModalidade}" /></td>
+										<td><h:outputText value="#{dados.nomeAreaAvaliacao}" /></td>
+										<td><h:outputText value="#{dados.situacao}" /></td>
+										<td><h:outputText value="#{dados.dataInicio}" /></td>
+										<td><h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.getTelefonePrograma(dados.idPrograma)}" /> </td>
+										<td><h:outputText value="#{dados.emailPrograma}"/></td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+						<sucupira:paginacaoListagem metodoCarregamentoDados="#{relatorioDadosEnviadosAgrupadosMBean.carregaEsperados}" 
+							valueMBean="#{relatorioDadosEnviadosAgrupadosMBean.controladorPaginacao}" 
+							reRender="listagemEsperado" habilitaImmediate="true" habilitaComboPagina="false"/>
+					</h:panelGroup>
+			    </rich:popupPanel>
+			    
+			    <rich:popupPanel id="modalEnviados" modal="true" height="768" width="1024" resizeable="false">
+					<f:facet name="header">
+			            <h:outputText value="Enviados"/>
+			        </f:facet>
+			        <f:facet name="controls">
+			            <h:outputLink value="#" onclick="#{rich:component('modalEnviados')}.hide(); return false;" style="color: inherit">
+			                X
+			            </h:outputLink>
+			        </f:facet>
+			        
+					<h:panelGroup id="listagemEnviados">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Instituição de Ensino:" /></b>
+							</div>
+							<div class="form-grid-3">
+								 <h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.tituloIesPopup}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Área de Avaliação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								 <h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.tituloAreaPopup}"/>
+							</div>
+						</div>
+				        <table class="listagem">
+							<thead>
+								<th>Programa</th>
+								<th>Instituição de Ensino</th>
+								<th>Modalidade</th>
+								<th>Área de Avaliação</th>
+								<th>Situação do Programa</th>
+								<th>Data de Início</th>
+								<th>Telefone do Programa</th>
+								<th>E-mail do Programa</th>
+								<ui:repeat var="clientela" value="#{relatorioDadosEnviadosAgrupadosMBean.clientelaCalendario}">
+									<th><h:outputText value="#{clientela.denominacao}"/></th>
+								</ui:repeat>
+							</thead>
+							<tbody>
+								<ui:repeat var="dados" value="#{relatorioDadosEnviadosAgrupadosMBean.listaDados}">
+									<tr>
+										<td><h:outputText value="#{dados.nomeCodigoPrograma}" /></td>
+										<td><h:outputText value="#{dados.nomeSiglaInstituicao}" /></td>
+										<td><h:outputText value="#{dados.nomeModalidade}" /></td>
+										<td><h:outputText value="#{dados.nomeAreaAvaliacao}" /></td>
+										<td><h:outputText value="#{dados.situacao}" /></td>
+										<td><h:outputText value="#{dados.dataInicio}" /></td>
+										<td><h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.getTelefonePrograma(dados.idPrograma)}" /> </td>
+										<td><h:outputText value="#{dados.emailPrograma}" /></td>
+										<ui:repeat var="clientela" value="#{relatorioDadosEnviadosAgrupadosMBean.clientelaCalendario}">
+											<td>
+												<center>
+													<h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.getQntEnviosProgramaPorClientela(dados.idPrograma,clientela.id)}"/>
+												</center>
+											</td>
+										</ui:repeat>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+						<sucupira:paginacaoListagem metodoCarregamentoDados="#{relatorioDadosEnviadosAgrupadosMBean.carregaEnviados}" 
+							valueMBean="#{relatorioDadosEnviadosAgrupadosMBean.controladorPaginacao}" reRender="listagemEnviados" 
+							habilitaImmediate="true" habilitaComboPagina="false"/>
+					</h:panelGroup>
+			    </rich:popupPanel>
+			    
+			    <rich:popupPanel id="modalRecebidos" modal="true" height="768" width="1024" resizeable="false">
+					<f:facet name="header">
+			            <h:outputText value="Envios Recebidos"/>
+			        </f:facet>
+			        <f:facet name="controls">
+			            <h:outputLink value="#" onclick="#{rich:component('modalRecebidos')}.hide(); return false;" style="color: inherit">
+			                X
+			            </h:outputLink>
+			        </f:facet>
+			        
+					<h:panelGroup id="listagemRecebidos">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Instituição de Ensino:" /></b>
+							</div>
+							<div class="form-grid-3">
+								 <h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.tituloIesPopup}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Área de Avaliação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								 <h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.tituloAreaPopup}"/>
+							</div>
+						</div>
+				        <table class="listagem">
+							<thead>
+								<th>Programa</th>
+								<th>Instituição de Ensino</th>
+								<th>Modalidade</th>
+								<th>Área de Avaliação</th>
+								<th>Situação do Programa</th>
+								<th>Data de Início</th>
+								<th>Telefone do Programa</th>
+								<th>E-mail do Programa</th>
+							</thead>
+							<tbody>
+								<ui:repeat var="dados" value="#{relatorioDadosEnviadosAgrupadosMBean.listaDados}">
+									<tr>
+										<td><h:outputText value="#{dados.nomeCodigoPrograma}" /></td>
+										<td><h:outputText value="#{dados.nomeSiglaInstituicao}" /></td>
+										<td><h:outputText value="#{dados.nomeModalidade}" /></td>
+										<td><h:outputText value="#{dados.nomeAreaAvaliacao}" /></td>
+										<td><h:outputText value="#{dados.situacao}" /></td>
+										<td><h:outputText value="#{dados.dataInicio}" /></td>
+										<td><h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.getTelefonePrograma(dados.idPrograma)}" /> </td>
+										<td><h:outputText value="#{dados.emailPrograma}" /></td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+						<sucupira:paginacaoListagem metodoCarregamentoDados="#{relatorioDadosEnviadosAgrupadosMBean.carregaRecebidos}" 
+							valueMBean="#{relatorioDadosEnviadosAgrupadosMBean.controladorPaginacao}" reRender="listagemRecebidos" 
+							habilitaImmediate="true" habilitaComboPagina="false"/>
+					</h:panelGroup>
+			    </rich:popupPanel>
+			    
+			    <rich:popupPanel id="modalCancelados" modal="true" height="768" width="1024" resizeable="false">
+					<f:facet name="header">
+			            <h:outputText value="Envios Cancelados"/>
+			        </f:facet>
+			        <f:facet name="controls">
+			            <h:outputLink value="#" onclick="#{rich:component('modalCancelados')}.hide(); return false;" style="color: inherit">
+			                X
+			            </h:outputLink>
+			        </f:facet>
+			        
+					<h:panelGroup id="listagemCancelados">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Instituição de Ensino:" /></b>
+							</div>
+							<div class="form-grid-3">
+								 <h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.tituloIesPopup}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Área de Avaliação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								 <h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.tituloAreaPopup}"/>
+							</div>
+						</div>
+				        <table class="listagem">
+							<thead>
+								<th>Programa</th>
+								<th>Instituição de Ensino</th>
+								<th>Modalidade</th>
+								<th>Área de Avaliação</th>
+								<th>Situação do Programa</th>
+								<th>Data de Início</th>
+								<th>Telefone do Programa</th>
+								<th>E-mail do Programa</th>
+								<th>Retornado</th>
+								<th>Recusado</th>
+								<th>Erros no Processamento</th>
+							</thead>
+							<tbody>
+								<ui:repeat var="dados" value="#{relatorioDadosEnviadosAgrupadosMBean.listaDados}">
+									<tr>
+										<td><h:outputText value="#{dados.nomeCodigoPrograma}" /></td>
+										<td><h:outputText value="#{dados.nomeSiglaInstituicao}" /></td>
+										<td><h:outputText value="#{dados.nomeModalidade}" /></td>
+										<td><h:outputText value="#{dados.nomeAreaAvaliacao}" /></td>
+										<td><h:outputText value="#{dados.situacao}" /></td>
+										<td><h:outputText value="#{dados.dataInicio}" /></td>
+										<td><h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.getTelefonePrograma(dados.idPrograma)}" /> </td>
+										<td><h:outputText value="#{dados.emailPrograma}" /></td>
+										<td>
+											<center>
+												<h:graphicImage value="/images/remover.png" rendered="#{dados.retorno}" />
+												<h:outputText rendered="#{!dados.retorno}" value=" - "/>
+											</center>
+										</td>
+										<td>
+											<center>
+												<h:graphicImage value="/images/remover.png" rendered="#{dados.recusa}" />
+												<h:outputText rendered="#{!dados.recusa}" value=" - "/>
+											</center>
+										</td>
+										<td>
+											<center>
+												<h:graphicImage value="/images/remover.png" rendered="#{dados.erroProcessamento}" />
+												<h:outputText rendered="#{!dados.erroProcessamento}" value=" - "/>
+											</center>
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+						<sucupira:paginacaoListagem metodoCarregamentoDados="#{relatorioDadosEnviadosAgrupadosMBean.carregaCancelados}" 
+							valueMBean="#{relatorioDadosEnviadosAgrupadosMBean.controladorPaginacao}" reRender="listagemCancelados" 
+							habilitaImmediate="true" habilitaComboPagina="false"/>
+					</h:panelGroup>
+			    </rich:popupPanel>
+			    
+			    <rich:popupPanel id="modalPendentes" modal="true" height="768" width="1024" resizeable="false">
+					<f:facet name="header">
+			            <h:outputText value="Envios Pendentes"/>
+			        </f:facet>
+			        <f:facet name="controls">
+			            <h:outputLink value="#" onclick="#{rich:component('modalPendentes')}.hide(); return false;" style="color: inherit">
+			                X
+			            </h:outputLink>
+			        </f:facet>
+			        
+					<h:panelGroup id="listagemPendentes">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Instituição de Ensino:" /></b>
+							</div>
+							<div class="form-grid-3">
+								 <h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.tituloIesPopup}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputLabel value="Área de Avaliação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								 <h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.tituloAreaPopup}"/>
+							</div>
+						</div>
+				        <table class="listagem">
+							<thead>
+								<th>Programa</th>
+								<th>Instituição de Ensino</th>
+								<th>Modalidade</th>
+								<th>Área de Avaliação</th>
+								<th>Situação do Programa</th>
+								<th>Data de Início</th>
+								<th>Telefone do Programa</th>
+								<th>E-mail do Programa</th>
+							</thead>
+							<tbody>
+								<ui:repeat var="dados" value="#{relatorioDadosEnviadosAgrupadosMBean.listaDados}">
+									<tr>
+										<td><h:outputText value="#{dados.nomeCodigoPrograma}" /></td>
+										<td><h:outputText value="#{dados.nomeSiglaInstituicao}" /></td>
+										<td><h:outputText value="#{dados.nomeModalidade}" /></td>
+										<td><h:outputText value="#{dados.nomeAreaAvaliacao}" /></td>
+										<td><h:outputText value="#{dados.situacao}" /></td>
+										<td><h:outputText value="#{dados.dataInicio}" /></td>
+										<td><h:outputText value="#{relatorioDadosEnviadosAgrupadosMBean.getTelefonePrograma(dados.idPrograma)}" /> </td>
+										<td><h:outputText value="#{dados.emailPrograma}" /></td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+						<sucupira:paginacaoListagem metodoCarregamentoDados="#{relatorioDadosEnviadosAgrupadosMBean.carregaPendentes}" 
+							valueMBean="#{relatorioDadosEnviadosAgrupadosMBean.controladorPaginacao}" reRender="listagemPendentes" 
+							habilitaImmediate="true" habilitaComboPagina="false"/>
+					</h:panelGroup>
+			    </rich:popupPanel>
+			</h:form>
+			
+		</ui:define>
+	</ui:composition>
+</html>

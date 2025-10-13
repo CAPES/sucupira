@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao"
+	xmlns:davi="http://java.sun.com/jsf/composite/daviAnalisador">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+	
+		<ui:define name="topo">
+			<style>
+				:root {
+				  --color-end: #ff4757;   /* Vermelho */
+				  --color-middle: #ffa500;  /* Laranja */ 
+				  --color-start: #2ed573;     /* Verde */
+				  --percentage: 50;         /* Porcentagem dinâmica */
+				}
+				.bg-mix {
+		            --percentage: 50;
+		            background: color-mix(in srgb, 
+					    color-mix(in srgb, 
+					      var(--color-start) calc(100% - var(--percentage) * 2%), 
+					      var(--color-middle) calc(var(--percentage) * 2%)
+					    ) calc(50% + (50% - var(--percentage) * 1%)),
+					    var(--color-end) calc(var(--percentage) * 1%)
+					  );
+					color: white;
+					font-size: 12px;
+					font-weight: 700;
+					height: 24px;
+					width: 24px;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					border-radius: 50%;
+		        }
+				/* Chat containers */
+				.chat-container {
+				  border: 2px solid #dedede;
+				  background-color: #f1f1f1;
+				  border-radius: 5px;
+				  padding: 10px;
+				  margin: 10px 0;
+				}
+				
+				/* Darker chat container */
+				.darker {
+				  border-color: #ccc;
+				  background-color: #ddd;
+				}
+				
+				/* Clear floats */
+				.chat-container::after {
+				  content: "";
+				  clear: both;
+				  display: table;
+				}
+				
+				/* Style images */
+				.chat-container img {
+				  float: left;
+				  max-width: 60px;
+				  width: 100%;
+				  margin-right: 20px;
+				  border-radius: 50%;
+				}
+				
+				/* Style the right image */
+				.chat-container img.right {
+				  float: right;
+				  margin-left: 20px;
+				  margin-right:0;
+				}
+				
+				/* Style time text */
+				.time-right {
+				  float: right;
+				  color: #aaa;
+				}
+				
+				/* Style time text */
+				.time-left {
+				  float: left;
+				  color: #999;
+				}
+			</style>
+		
+		</ui:define>
+	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Análise do Preenchimento da Ficha de Avaliação</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel" style="overflow: inherit;">
+					<h:form>
+						<div class="titulo">
+							Ficha de Avaliação
+						</div>
+						
+						<h:panelGroup rendered="#{visualizacaoAnaliseFichaIaMBean.ficha.avaliacaoCursosNovos or visualizacaoAnaliseFichaIaMBean.ficha.avaliacaoMinterDinter}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Número/Ano:" /></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{visualizacaoAnaliseFichaIaMBean.ficha.numeroAno}" />
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Instituição de Ensino:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{visualizacaoAnaliseFichaIaMBean.ficha.instituicaoEnsino}" />
+							</div>
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Programa:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{visualizacaoAnaliseFichaIaMBean.ficha.nomePrograma}" />
+							</div>
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Modalidade:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{visualizacaoAnaliseFichaIaMBean.ficha.modalidade}" />
+							</div>
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Área de Avaliação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{visualizacaoAnaliseFichaIaMBean.ficha.areaAvaliacao}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Período de Avaliação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{visualizacaoAnaliseFichaIaMBean.ficha.preenchimentoFicha.fichaAvaliacao.etapa.periodoAvaliacao.nmPeriodoAvaliacao}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Situação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText
+									value="#{visualizacaoAnaliseFichaIaMBean.ficha.preenchimentoFicha.situacao.tipo.descricao}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<h:panelGroup layout="block" rendered="#{not empty visualizacaoAnaliseFichaIaMBean.ficha.preenchimentoFicha.dataDisponivel}">
+								<div class="form-grid-1" style="width: 20%;">
+									<b><h:outputText value="Data da Publicação (Avaliação):" /></b>
+								</div>
+								<div class="form-grid-1" style="width: 10%;">
+									<h:outputText value="#{visualizacaoAnaliseFichaIaMBean.ficha.preenchimentoFicha.dataDisponivel}" />
+								</div>
+							</h:panelGroup>
+					
+							<h:panelGroup rendered="#{visualizacaoAnaliseFichaIaMBean.ficha.emReconsideracao}">
+								<h:panelGroup layout="block" rendered="#{not empty visualizacaoAnaliseFichaIaMBean.ficha.preenchimentoFicha.reconsideracao.dataDisponivel}">
+									<div class="form-grid-1" style="width: 25%;">
+										<b><h:outputText value="Data da Publicação (Reconsideração):" /></b>
+									</div>
+									<div class="form-grid-1">
+										<h:outputText value="#{visualizacaoAnaliseFichaIaMBean.ficha.preenchimentoFicha.reconsideracao.dataDisponivel}" />
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+						</div>
+						
+						<br/>
+						
+						<div class="form-container" style="display: flex; justify-content: center;">
+							<h:commandButton id="marcarLido" value="Marcar como lido" class="btn" action="#{visualizacaoAnaliseFichaIaMBean.marcarComoLido()}" rendered="#{!visualizacaoAnaliseFichaIaMBean.solicitacaoLida}" />
+						</div>
+					</h:form>
+					
+					<div id="abas" class="formAbas">
+						
+						<ul class="nav-tabs">
+							<li class="ativo"><a id="aba_original" href="#aba_original">Original</a></li>
+							<ui:repeat value="#{visualizacaoAnaliseFichaIaMBean.analises.entrySet().toArray()}" var="entry" varStatus="status">
+								<li>
+									<a id="aba_#{entry.key.id}" href="#aba_#{entry.key.id}" >
+										#{entry.key.nome}
+									</a>
+								</li>
+							</ui:repeat>
+						</ul>
+						
+						<div class="abas-conteudo">
+							<div id="aba_original" class="aba">
+								<avaliacao:componenteConteudoFicha id="preenchimentoOriginal" ficha="#{visualizacaoAnaliseFichaIaMBean.ficha}" 
+			                		preenchimento="#{visualizacaoAnaliseFichaIaMBean.ficha.preenchimentoFicha}"/>
+							</div>
+							
+							<h:panelGroup id="conteudo_abas">
+								<c:forEach items="#{visualizacaoAnaliseFichaIaMBean.analises.entrySet().toArray()}" var="entry">
+									<h:panelGroup rendered="#{not empty entry.value}">
+										<div id="aba_#{entry.key.id}" class="aba">
+											
+											
+						            		<h:form id="form_#{entry.key.id}">
+												<h:panelGroup id="chat" styleClass="form-container" layout="block">
+													<c:forEach items="#{entry.value}" var="dados">
+														<div class="form-grid-3 chat-container" style="float: right;">
+														  <p><strong>Usuário</strong></p>
+														  <h:outputText value="#{dados['pergunta']}" escape="false" />
+														</div>
+														<h:panelGroup styleClass="form-grid-3 chat-container darker" layout="block" rendered="#{dados['mensagem'] != null}">
+														  <p><strong><h:outputText value="#{dados['titulo']}" /></strong></p>
+														  <h:outputText value="#{dados['mensagem']}" escape="false" />
+														  <hr style="margin: 4px"/>
+														  <strong><label>Prioridade:</label></strong>
+														  <h:outputText rendered="#{dados['prioridade'] != null}" value="#{dados['prioridade']}" class="bg-mix" style="--percentage: calc(#{dados['prioridade']} * 20);"/>
+														  <h:outputText rendered="#{dados['prioridade'] == null}" value="Não informado"/>
+														  <strong><label>Classificação:</label></strong>
+														  <h:outputText rendered="#{dados['classificacao'] != null}" value="#{dados['classificacao']}"/>
+														  <h:outputText rendered="#{dados['classificacao'] == null}" value="Não informado"/>
+														  <strong><label>Ocorrências:</label></strong>
+														  <h:outputText rendered="#{dados['ocorrencias'] == null}" value="Não encontradas"/>
+														  <h:panelGroup rendered="#{dados['ocorrencias'] != null}">
+															<ul>
+																<ui:repeat var="item" value="#{dados['ocorrencias'].toArray()}">
+																	<li><h:outputText value="#{item}" /></li>
+																</ui:repeat>
+															</ul>
+														  </h:panelGroup>
+														</h:panelGroup>
+													</c:forEach>
+													<h:panelGroup id="loading" styleClass="form-grid-3 chat-container darker" rendered="#{!visualizacaoAnaliseFichaIaMBean.isFinished(entry.key.modeloTipoAnaliseId)}">
+														<h:graphicImage value="/images/ajax-loader.gif" />
+													</h:panelGroup>
+													<a4j:poll 
+														id="poll" 
+														enabled="#{!visualizacaoAnaliseFichaIaMBean.isFinished(entry.key.modeloTipoAnaliseId)}" 
+														actionListener="#{visualizacaoAnaliseFichaIaMBean.finishNovaPergunta(entry.key.modeloTipoAnaliseId)}" 
+														interval="10000" 
+														render="chat">
+													</a4j:poll>
+												</h:panelGroup>
+												
+												<hr style="margin: 5px"/>
+												
+												<fieldset class="chat-container darker">
+												
+												<div class="form-container">
+													<div class="form-grid-1" style="width: 5%;">
+														<h:selectBooleanCheckbox id="alteraConfiguracao" value="#{visualizacaoAnaliseFichaIaMBean.alterarConfiguracao}">
+															<f:ajax execute="@this" event="change" render="configuracoes" listener="#{visualizacaoAnaliseFichaIaMBean.toggleAlterarConfiguracao()}"/>
+														</h:selectBooleanCheckbox>
+													</div>
+													<div class="form-grid-2">
+														<b>Alterar configuração da análise?</b>
+													</div>
+												</div>
+												
+												<h:panelGroup id="configuracoes">
+													<h:panelGroup rendered="#{visualizacaoAnaliseFichaIaMBean.alterarConfiguracao}" layout="block">
+														<div class="form-container">
+															<div class="form-grid-1" style="width: 17%;">
+																<b><h:outputText value="Modelo:" /></b>
+																<h:selectOneMenu  value="#{visualizacaoAnaliseFichaIaMBean.parametrizacao['opcao']}" style="background: white;">
+																	<f:selectItem itemLabel="LLM_01" itemValue="LLM_01"/>
+																	<f:selectItem itemLabel="LLM_02" itemValue="LLM_02"/>
+																	<f:selectItem itemLabel="BEDROCK" itemValue="BEDROCK"/>
+																</h:selectOneMenu>
+															</div>
+															<div class="form-grid-1">
+																<b><h:outputText value="Criatividade:" /></b>
+																<rich:inputNumberSlider value="#{visualizacaoAnaliseFichaIaMBean.parametrizacao['temperatura']}" minValue="0.0" maxValue="1.0" step="0.1" showInput="true" enableManualInput="false" showBoundaryValues="false" showArrows="true"/>
+															</div>
+															<div class="form-grid-1">
+																<b><h:outputText value="Diversidade da resposta:" /></b>
+																<rich:inputNumberSlider value="#{visualizacaoAnaliseFichaIaMBean.parametrizacao['topK']}" minValue="10" maxValue="100" step="5" showInput="true" enableManualInput="false" showBoundaryValues="false" showArrows="true"/>
+															</div>
+															<div class="form-grid-1">
+																<b><h:outputText value="Abrangência da resposta:" /></b>
+																<rich:inputNumberSlider value="#{visualizacaoAnaliseFichaIaMBean.parametrizacao['topP']}" minValue="0.5" maxValue="0.95" step="0.05" showInput="true" enableManualInput="false" showBoundaryValues="false" showArrows="true"/>
+															</div>
+														</div>
+													</h:panelGroup>
+												</h:panelGroup>
+												</fieldset>
+												<div class="form-container">
+													<div class="form-grid-1" style="width: 17%;">
+														<b><h:outputText value="Pergunta:" /></b>
+													</div>
+												</div>
+												<div class="form-container">
+													<div class="form-grid-3">
+														<h:inputTextarea id="novaPergunta"
+															value="#{visualizacaoAnaliseFichaIaMBean.perguntas[entry.key.modeloTipoAnaliseId]}" />
+													</div>
+													<div class="form-grid-1">
+														<h:commandButton id="submitNovaPergunta" value="Enviar" class="btn">
+															<f:ajax listener="#{visualizacaoAnaliseFichaIaMBean.novaPergunta}" render="@form" execute="@form"/>
+															<f:param name="modeloTipoId" value="#{entry.key.modeloTipoAnaliseId}" />
+														</h:commandButton>
+													</div>
+												</div>
+											</h:form>
+										</div>
+									</h:panelGroup>
+									<h:panelGroup rendered="#{empty entry.value}">
+										<div id="aba_#{entry.key.id}" class="aba">
+											<i>Não foi realizada análise para esse conjunto de perguntas.</i>
+										</div>
+									</h:panelGroup>
+								</c:forEach>								
+							</h:panelGroup>
+							
+						</div>
+						
+						<script type="text/javascript">
+							configurarAbas(".formAbas");
+							exibirAba("aba_original");
+						</script>
+					</div>
+				</div>
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/public/base_publica_interna_verde.xhtml">
+		<ui:define name="caminhoPagina">
+			Dados Cadastrais do Programa
+		</ui:define>
+		<ui:define name="conteudo">
+			<h:form id="form">
+					<div class="grid_16 painel publico">
+		        		<div class="conteudo-painel">
+							<table class="listagem">		
+							<caption>
+								Área de Avaliação
+							</caption>
+							
+							<tr>
+								<td>Programa</td>
+								<td colspan="5" align="center" width="33%">
+			                      
+			                        IES
+			                        
+			                    </td>
+			                    <td colspan="4" align="center" width="33%">
+			                      
+			                        UF
+			                      
+			                    </td>
+			                    <td colspan="4" align="center" width="33%">
+			                      
+			                        NOTA
+			                      
+			                    </td>
+							</tr>
+							<tr>
+								<th>Nome</th>
+								<th>Total</th>
+								<th>ME</th>
+								<th>DO</th>
+								<th>MF</th>
+								<th>ME/DO</th>
+								<th>Total</th>
+								<th>ME</th>
+								<th>DO</th>
+								<th>MF</th>
+							</tr>
+							<tbody>
+	                            <ui:repeat var="area" value="#{quantitativosDadosProgramaPublicoMBean.areasConhecimento}">   						
+									<c:set value="#{quantitativosDadosProgramaPublicoMBean.mapaQuantitativoProgramaArea.get(area.id)}" var="mapa" />
+									<c:set value="#{quantitativosDadosProgramaPublicoMBean.mapaQuantitativoQuantitativoCurso.get(area.id)}" var="valor" />
+										<tr>
+											<td>
+											    <h:commandLink value="#{area.nome}"
+											     action="#{quantitativosDadosProgramaPublicoMBean.carregarListaDeProgramasPorRegiaoIes(null, null)}" /> 
+											</td>
+											
+											<td><h:outputText value="#{mapa.get('total')}" /></td>
+											<td><h:outputText value="#{mapa.get('MES')}" /></td>
+											<td><h:outputText value="#{mapa.get('DOU')}" /></td>
+											<td><h:outputText value="#{valor.get('MEP')}" /></td>
+											<td><h:outputText value="#{valor.get('DM')}" /></td>
+											
+											<td><h:outputText value="#{valor.get('total')}" /></td>
+											<td><h:outputText value="#{valor.get('MES')}" /></td>
+											<td><h:outputText value="#{valor.get('DOU')}" /></td>
+											<td><h:outputText value="#{valor.get('MEP')}" /></td>
+											<td><h:outputText value="#{valor.get('DM')}" /></td>
+									</tr>
+								</ui:repeat>								
+							</tbody>												
+						</table>							
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

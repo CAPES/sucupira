@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+<ui:composition template="/layout/public/base_proposta.xhtml">
+	<ui:define name="pagina_atual">
+		<li>Produção Bibliográfica, Técnica e Artística</li>
+	</ui:define>
+
+	<ui:define name="conteudo_proposta">
+		<div class="row">
+	        <div class="col-md-12">
+	          <div class="alert alert-info">
+	            <p><b>ATENÇÃO!</b> Devido ao aprimoramento na importação do Lattes, ressaltamos a necessidade de conferência das produções. 
+	            Há também a possibilidade de inserção manual.</p>
+	          </div>
+	        </div>
+      	</div>
+		<div class="row">
+		  <div class="col-md-12">
+			<div class="form-group required">
+				<label class="control-label"><h:outputLabel value="Docente"/></label>
+				<div class="input-group padrao">
+					<h:selectOneMenu id="selectDocente" value="#{propostaProducoesMBean.docente.id}" styleClass="form-control">
+						<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+						<f:selectItems value="#{propostaProducoesMBean.docentes}"/>
+						<f:ajax listener="#{propostaProducoesMBean.selecionaDocente}" execute="@this" render="@form"/>
+					</h:selectOneMenu>
+					
+					<h:panelGroup rendered="#{propostaProducoesMBean.existeDocente}">
+						<h:commandLink action="#{propostaProducoesMBean.importarLattes}" id="linkImportarLattes" style="margin-left: 10px;">
+							<h:graphicImage value="/images/lattes.png" style="width: 80px;"/>
+						</h:commandLink>
+					</h:panelGroup>
+				</div>
+			</div>
+		  </div>
+		</div>
+		
+		<div class="row">
+		  <div class="col-md-6">
+			<div class="form-group required">
+				<label class="control-label"><h:outputLabel value="Ano da Produção:"/></label>
+				<div class="input-group padrao">
+					<h:inputText  id="dataProducao" style="width: 30%;" styleClass="form-control" value="#{propostaProducoesMBean.anoProducao}"  
+					   maxlength="4" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)">
+					   <f:ajax listener="#{propostaProducoesMBean.selecionaAnoNome}" event="change" execute="@this" render="@form"/>
+					</h:inputText>
+				</div>
+			</div>
+		  </div>
+			
+		  <h:panelGroup class="col-md-6" rendered="#{propostaProducoesMBean.regraMaxProducaoAtiva}">
+			<div class="form-group required">
+				<label class="control-label"><h:outputLabel value="Destaque"/></label>
+				<div class="input-group padrao">
+					<h:selectOneRadio id="radioDestaque" value="#{propostaProducoesMBean.producao.destaque}" valueChangeListener="#{propostaProducoesMBean.selecionaDestaque}" 
+						styleClass="toggle-radio-buttons">
+						 <f:selectItem itemValue="true" itemLabel="Sim"/>
+						 <f:selectItem itemValue="false" itemLabel="Não"/>
+					</h:selectOneRadio>
+				</div>
+			</div>
+		  </h:panelGroup>
+		</div>
+		
+		<div class="row">
+		  <div class="col-md-12">
+			<div class="form-group required">
+				<label class="control-label"><h:outputLabel value="Nome"/></label>
+				<div class="input-group padrao">
+					<h:inputText id="nomeProducao" maxlength="2000" value="#{propostaProducoesMBean.producao.nome}" styleClass="form-control"
+						onkeydown="limitarCampo(this, 2000);" onkeyup="limitarCampo(this, 2000);"
+						onblur="limitarCampo(this, 2000);">
+						<f:ajax listener="#{propostaProducoesMBean.selecionaAnoNome}" event="change" execute="@this" render="@form"/>
+					</h:inputText>
+				</div>
+			</div>
+		  </div>
+		</div>
+		<c:if test="#{propostaProducoesMBean.exibeTipoSubTipo}">
+		<div class="row">
+		  <div class="col-md-6">
+			<div class="form-group required">
+				<label class="control-label"><h:outputLabel value="Tipo de Produção"/></label>
+				<div class="input-group padrao">
+					<h:selectOneMenu value="#{propostaProducoesMBean.producao.tipo.id}"  id="tipoProducao"
+						disabled="#{propostaProducoesMBean.alterarProducao}" styleClass="form-control">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{propostaProducoesMBean.tiposProducao}"/>
+						<f:ajax listener="#{propostaProducoesMBean.selecionaTipo}" event="change" execute="@this" render="subtipo formulario"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+		  </div>
+			
+			<div class="col-md-6">
+				<div class="form-group required">
+					<label class="control-label"><h:outputLabel value="Subtipo de Produção"/></label>
+					<div class="input-group padrao">
+						<h:selectOneMenu id="subtipo" value="#{propostaProducoesMBean.producao.subtipo.id}" 
+							disabled="#{propostaProducoesMBean.alterarProducao}" styleClass="form-control">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+							<f:selectItems value="#{propostaProducoesMBean.subtiposProducao}"/>
+							<f:ajax listener="#{propostaProducoesMBean.selecionaSubtipo}" event="change" execute="@this" render="formulario"/>
+						</h:selectOneMenu>
+					</div>
+				</div>
+			</div>
+		</div>
+		</c:if>
+		<h:panelGroup id="formulario">
+			<h:panelGroup rendered="#{propostaProducoesMBean.existeFormulario and propostaProducoesMBean.exibeTipoSubTipo}">
+				<div class="row">
+		 			 <div class="col-md-12">
+						<sucupira:formProducaoPublico value="#{propostaProducoesMBean.formulario}" />
+					</div>
+				</div>
+			</h:panelGroup>
+		</h:panelGroup>
+
+		<br/>
+		
+		<h3>Autores</h3>
+		  <div class="row">
+		    <div class="col-md-12">
+			  <div class="form-group">
+				<label class="control-label"><h:outputLabel value="Nome"/></label>
+				<div class="input-group padrao">
+					<h:inputText id="nomeAutor" value="#{propostaProducoesMBean.autorCadastrar.nmAutor}" styleClass="form-control"/>
+				</div>
+			  </div>
+			</div>
+		  </div>
+		  
+		  <div class="row">
+		    <div class="col-md-12">
+			  <div class="form-group">
+				<label class="control-label"><h:outputLabel value="Abreviatura"/></label>
+				<div class="input-group padrao">
+					<h:inputText id="nmAbreviatura" value="#{propostaProducoesMBean.autorCadastrar.nmAbnt}" styleClass="form-control"/>
+				</div>
+			  </div>
+			</div>
+		  </div>
+				
+		<div class="row">
+          <div class="col-md-12 controles text-center">
+            <div class="btn-group">
+				<h:commandButton id="btnAutor" styleClass="btn btn-primary" value="Inserir Autor" action="#{propostaProducoesMBean.adicionarAutorProducao}" />
+			</div>
+		  </div>
+		</div>
+		
+		<br />
+		<h:panelGroup id="listAutores" rendered="#{not empty propostaProducoesMBean.autoresPropostaProducao}">
+		  <div class="row">
+		    <div class="col-md-10 col-md-offset-1 table-responsive">
+			  <div class="conteudo-container">
+  			    <h1>Autore(s) Adicionado(s) na produção</h1>
+				<div class="resultados">
+				  <table class="table table-striped table-bordered">
+				  	
+				  	<thead>
+						<tr>
+							<th>Nome do autor</th>
+							<td style="width: 1%;"></td>
+						</tr>
+					</thead>
+					<tbody>
+						<ui:repeat 	value="#{propostaProducoesMBean.autoresPropostaProducao}"	var="autor">
+							<tr>
+								<td><h:outputText value="#{autor.nmAutor}" /></td>
+								<td style="width: 1%;">
+									<h:commandLink action="#{propostaProducoesMBean.removerAutor(autor)}"
+										onclick="if(!removerInformacao()) return false">
+										<span class=" glyphicon glyphicon-remove" title="Remover"/>
+									</h:commandLink>
+								</td>
+							</tr>
+						</ui:repeat>
+					</tbody>
+				  
+				  </table>
+				</div>
+			  </div>
+			</div>
+		  </div>
+			
+		</h:panelGroup>
+				
+		<hr/>
+		<br/>
+
+		<div class="row">
+          <div class="col-md-12 controles text-center">
+            <div class="btn-group">
+				<h:commandButton id="btnAddProducao" styleClass="btn btn-primary" value="#{propostaProducoesMBean.descricaoBotaoAdd}" 
+					action="#{propostaProducoesMBean.adicionarProducao}"/>
+					
+				<h:commandButton id="btnAtualizarProducao" styleClass="btn btn-default" action="#{propostaProducoesMBean.cancelarAtualizarProducao}" 
+					value="Cancelar" rendered="#{propostaProducoesMBean.alterarProducao}"/>
+					
+			</div>
+		  </div>
+		</div>
+		
+		<br/>
+		<b>Caso o veículo a ser cadastrado não se encontre na base, </b> 
+		<h:commandLink id="btnIniciarSolicitacao" action="#{solicitarCadastroVeiculoMBean.iniciarSolicitacaoAPCN}">
+			<b>clique aqui</b>
+			<f:param  name="idProposta" value="#{propostaProducoesMBean.proposta.id}"/>
+		</h:commandLink>
+		<b> para solicitar o cadastro do veículo.</b>									
+		<br/>
+		
+		 <div data-toggle="modal" data-target="#modalProducoes" class="block gray" style="min-height: 0;">
+		 	<div class="container-img-btn" style="margin-bottom: 10px;">
+		 		<span class="glyphicon glyphicon-search" />
+			 	Visualizar todas as produções associadas à proposta
+		 	</div>
+		 	<a4j:ajax event="click" listener="#{propostaProducoesMBean.visualizarTodasProducoes}" />
+		 </div>
+     
+     <h:panelGroup id="modalTeste">
+     <div class="modal fade" id="modalProducoes" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+      <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h2 class="modal-title">Produções Associadas à Proposta</h2>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+    			<c:if test="#{not empty propostaProducoesMBean.producoes}">
+    				
+    				<div class="col-md-12 table-responsive">
+    				  <div class="resultados">
+    				  	<table class="table table-striped table-bordered">
+    						<thead>
+    							<tr>
+    								<th><b>Título</b></th>
+    								<th><b>Tipo</b></th>
+    								<th><b>Subtipo</b></th>
+    								<th><b>Ano</b></th>
+    								<th><b>Autor</b></th>
+    							</tr>
+    						</thead>
+    						
+    						<c:forEach items="#{propostaProducoesMBean.producoes}" var="p">
+    						 	<tr>
+    								<td>
+    									<h:outputText value="#{p.nome}"/>
+    								</td>
+    								
+    								<td>
+    									<h:outputText value="#{p.tipo.nome}"/>
+    								</td>
+    								
+    								<td>
+    									<h:outputText value="#{p.subtipo.nome}"/>
+    								</td>
+    								
+    								<td>
+    									<h:outputText value="#{p.data}">
+    										<f:convertDateTime pattern="yyyy"/>
+    									</h:outputText>
+    								</td>
+    								
+    								<td>
+    									<h:outputText value="#{p.docente.pessoa.nome}"/>
+    								</td>
+    							</tr>
+    						 </c:forEach>
+    					</table>
+    				  </div>
+    				</div>
+    			</c:if>
+    			
+    			<c:if test="#{empty propostaProducoesMBean.producoes}">
+    				<div style="color: #FF0000; text-align: center;">
+    					Não existem produções associadas à proposta.
+    				</div>
+    				
+    			</c:if>
+			</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </h:panelGroup>
+		
+		<div class="row">
+			<div class="col-md-12">
+			<rich:collapsiblePanel switchType="ajax" expanded="true" header="Produções do Docente" >
+				<h:panelGroup rendered="#{empty propostaProducoesMBean.proposta.producoes}">
+					<em>Não há produções associadas à proposta para o docente selecionado.</em>
+				</h:panelGroup>
+				<h:panelGroup id="producoes" rendered="#{not empty propostaProducoesMBean.proposta.producoes}">
+					<br/>
+					<div class="row">
+						<div class="col-md-12 table-responsive">
+						  <h1>Produções Adicionadas</h1>
+						  <div class="resultados">
+						  	<table class="table table-striped table-bordered">
+						  		<thead>
+									<tr>
+                                        <td style="width: 1%;">
+                                          <h:selectBooleanCheckbox value="#{propostaProducoesMBean.selecionadaTodasProducoes}">
+                                            <f:ajax event="click" execute="@this" listener="#{propostaProducoesMBean.selecionaTodasProducoes}" render="producoes" />
+                                          </h:selectBooleanCheckbox>
+                                        </td>
+										<td><b>Nome</b></td>
+										<td><b>Tipo</b></td>
+										<td><b>Subtipo</b></td>
+										<td style="text-align: right;"><b>Ano</b></td>
+										<c:if test="#{propostaProducoesMBean.regraMaxProducaoAtiva}">
+											<td style="text-align: center;"><b>Destaque</b></td>
+										</c:if>
+										<td colspan="2"></td>
+									</tr>
+								</thead>
+								<c:forEach var="p" items="#{propostaProducoesMBean.proposta.producoes}">
+									<tr>
+                                        <td><h:selectBooleanCheckbox styleClass="producao" value="#{propostaProducoesMBean.mapaSelecionados[p]}" /></td>
+										<td>
+											<h:outputText value="#{p.nome}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{p.tipo.nome}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{p.subtipo.nome}"/>
+										</td>
+										
+										<td style="text-align: right;">
+											<h:outputText value="#{p.data}">
+												<f:convertDateTime pattern="yyyy"/>
+											</h:outputText>
+										</td>
+										
+										<c:if test="#{propostaProducoesMBean.regraMaxProducaoAtiva}">
+											<td style="text-align: center;">
+												<h:outputText value="SIM" rendered="#{p.destaque}"/>
+												<h:outputText value="NÃO" rendered="#{!p.destaque}"/>
+											</td>
+										</c:if>
+										
+										<td style="width: 1%;">
+											<h:commandLink>
+												<span class="icone glyphicon glyphicon-pencil" title="Alterar"/>
+												<f:ajax listener="#{propostaProducoesMBean.atualizarProducao(p)}" execute="@this" render="@form"/>
+											</h:commandLink>
+										</td>
+										
+										<td style="width: 1%;">
+											<h:commandLink action="#{propostaProducoesMBean.removerProducao(p)}" onclick="if(!removerInformacao()) return false">
+												<span class="icone glyphicon glyphicon-remove" title="Remover"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</c:forEach>
+						  	</table>
+						  	<sucupira:paginacao  valueMBean="#{propostaProducoesMBean}" reRender="producoes" />
+                            <center><h:commandButton styleClass="btn btn-primary" id="remover" value="Remover Produções" action="#{propostaProducoesMBean.removerProducoes}" /></center>
+						  </div>
+						</div>
+					</div>
+					
+				</h:panelGroup>
+			</rich:collapsiblePanel>
+		  </div>
+		</div>
+		
+		<div class="row">
+			<div class="col-md-12">
+			<rich:collapsiblePanel switchType="ajax" expanded="false" header="Solicitações de Veículos" toggleListener="#{propostaProducoesMBean.carregarSolicitacoesVeiculos}">
+				<h:panelGroup rendered="#{empty propostaProducoesMBean.solicitacoesVeiculos}">
+					<em>Não há solicitações de veículos associadas à proposta.</em>
+				</h:panelGroup>
+				<h:panelGroup id="solVeiculos" rendered="#{not empty propostaProducoesMBean.solicitacoesVeiculos}">
+					<br/>
+					
+					<div class="row">
+						<div class="col-md-12 table-responsive">
+						  <h1>Solicitações de Veículos</h1>
+						  <div class="resultados">
+						  	<table class="table table-striped table-bordered">
+								<thead>
+									<tr>
+										<td><b>Nº/Ano</b></td>
+										<td><b>Instituição de Ensino</b></td>
+										<td><b>Programa</b></td>
+										<td><b>Data de Solicitação</b></td>
+										<td><b>Situação</b></td>
+										<td><b>Modalidade</b></td>
+										<td colspan="2"></td>
+									</tr>
+								</thead>
+								<c:forEach var="s" items="#{propostaProducoesMBean.solicitacoesVeiculos}">
+									<tr>
+										<td>
+											<h:outputText value="#{s.solicitacao.numeroAno}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{propostaProducoesMBean.proposta.intituicaoEnsino.instituicao.nomeSigla}"/>
+										</td>
+										
+										<td>
+											<c:if test="${not empty propostaProducoesMBean.proposta.nomePrograma}">
+												<h:outputText value="#{propostaProducoesMBean.proposta.nomePrograma}"/>
+											</c:if>
+											<c:if test="${empty propostaProducoesMBean.proposta.nomePrograma}">
+												<h:outputText value="#{s.solicitacao.programa.nome}"/>
+											</c:if>
+										</td>
+										
+										<td>
+											<h:outputText value="#{s.dataSolicitacao}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{s.status.descricao}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{propostaProducoesMBean.proposta.modalidade.nome}"/>
+										</td>
+										
+										<td style="width: 1%;">
+											<h:commandLink action="#{solicitarCadastroVeiculoMBean.visualizarAPCN}">
+												<span class="icone glyphicon glyphicon-search" title="Visualizar" />
+												<f:param  name="idSolicitacao" value="#{s.id}"/>
+												<f:param  name="idProposta" value="#{propostaProducoesMBean.proposta.id}"/>
+											</h:commandLink>
+										</td>
+										
+										<td style="width: 1%;">
+											<h:commandLink action="#{solicitarCadastroVeiculoMBean.iniciarReenviarPublico}" rendered="#{s.status.retornada}">
+												<span class="icone glyphicon glyphicon-play-circle" title="Reenviar Solicitação"/>
+												<f:param  name="idSolicitacao" value="#{s.id}"/>
+												<f:param  name="idProposta" value="#{propostaProducoesMBean.proposta.id}"/>
+												<f:param  name="formulario" value="#{true}"/>
+											</h:commandLink>
+											
+											<h:commandLink action="#" disabled="true" rendered="#{!s.status.retornada}">
+												<span class="iconeDisabled glyphicon glyphicon-play-circle" title="Reenviar Solicitação" />
+											</h:commandLink>
+										</td>
+									</tr>
+								</c:forEach>
+							</table>
+						  </div>
+						</div>
+					  </div>
+				</h:panelGroup>
+			</rich:collapsiblePanel>
+		  </div>
+		</div>
+		
+		<hr/>
+		
+		<div class="row">
+          <div class="col-md-12 controles text-center">
+            <div class="btn-group">
+				<h:commandButton id="btnVoltar" styleClass="btn btn-primary" value="&lt;&lt; Voltar" action="#{propostaProducoesMBean.voltar}"/>
+				
+				<h:commandButton id="btnCancelar" styleClass="btn btn-default" value="Cancelar" action="#{solicitacaoPropostaProgramaMBean.minhasPropostas}"
+					onclick="if(!cancelarOperacao()) return false"/>
+					
+				<h:commandButton id="btnProximo" styleClass="btn btn-primary" value="Avançar >>" action="#{propostaProducoesMBean.proximo}"/>
+			</div>
+		  </div>
+		</div>
+		
+	</ui:define>
+</ui:composition>
+</html>

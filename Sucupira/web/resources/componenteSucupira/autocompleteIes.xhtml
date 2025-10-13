@@ -1,0 +1,33 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:componenteConsulta="http://java.sun.com/jsf/composite/componenteConsulta">
+
+<composite:interface componentType="componente">
+	<composite:attribute name="idCheck" default="idCheck" shortDescription="Identificador do checkbox que marca se o filtro será utilizado na consulta"/>
+	<composite:attribute name="valorCheck" default="false" shortDescription="Valor do checkbox que marca se o filtro será utilizado na consulta"/>
+	<composite:attribute name="disabledCheck" default="false" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será desabilitado."/>
+	<composite:attribute name="renderedCheck" default="true" shortDescription="Indica se o checkbox que marca se o filtro será utilizado na consulta será renderizado."/>
+
+	<composite:attribute name="label" default="Instituição de Ensino Superior:" />
+	<composite:attribute name="instituicaoEnsino" required="true" shortDescription="Instituição de ensino." type="br.gov.capes.corporativo.dominio.InstituicaoEnsino"/>
+	<composite:attribute name="disabledCampo" default="false" shortDescription="Indica se o campo será desabilitado."/>
+	<composite:attribute name="listaInstituicoes" default="#{instituicaoEnsinoMBean.autocompleteNacionais}" shortDescription="Lista de instituições para popular o autocomplete."
+		method-signature="java.util.List metodo(java.lang.String);"/>
+		
+	<composite:attribute name="listener" method-signature="void action(javax.faces.event.AjaxBehaviorEvent )" />
+	<composite:attribute name="execute"/>
+	<composite:attribute name="reRender"/>
+	
+</composite:interface>
+<composite:implementation>
+	<componenteConsulta:autocomplete valorCheck="#{cc.attrs.valorCheck}" idValorAutocomplete="#{cc.attrs.instituicaoEnsino.id}" 
+		itensAutocomplete="#{cc.attrs.listaInstituicoes}" labelAutocomplete="#{cc.attrs.label}" valorAutocomplete="#{cc.attrs.instituicaoEnsino.nmPessoa}" 
+		idAutocomplete="#{cc.attrs.id}" idCheck="#{cc.attrs.idCheck}" disabledCheck="#{cc.attrs.disabledCheck}" classDivCombo="form-grid-3"
+		disabledAutocomplete="#{cc.attrs.disabledCampo}" renderedCheck="#{cc.attrs.renderedCheck}" listener="#{cc.executeListener}" reRender="#{cc.attrs.reRender}"/>
+</composite:implementation>
+</html>

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Validar ficha de avaliação de destaques</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="listarFichas" action="#{validarFichaAvaliacaoDestaqueMBean.listar}">
+							<h:graphicImage value="/images/listagem.png"/>
+								Listar fichas de avaliação de destaques
+						</h:commandLink>
+					</div>
+				</div>
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="titulo-demonstrativo">
+							<h:outputText value="#{validarFichaAvaliacaoDestaqueMBean.quesito.nome}"/>
+						</div>
+						
+						<br/>
+						
+						<ui:repeat value="#{validarFichaAvaliacaoDestaqueMBean.quesito.itens}" var="item" >
+							<table class="listagem" style="width:70%">
+								<tbody>
+									<tr>
+										<td width="60%"><b>Item</b></td>
+										<td width="30%"><b>Pareceres</b></td>
+									</tr>
+									
+									<tr>
+										<td style="vertical-align: middle;" rowspan="0">
+											<h:outputText value="#{item.titulo}" />
+										</td>
+										<c:forEach var="p" items="#{validarFichaAvaliacaoDestaqueMBean.quesito.pareceres}">
+											<c:if test="${p.ordem == 1}">
+												<td>
+													<h:outputText value="#{p.descricao}" />
+												</td>
+											</c:if>
+										</c:forEach>											
+									</tr>
+									<c:forEach var="p" items="#{validarFichaAvaliacaoDestaqueMBean.quesito.pareceres}">
+										<tr>
+											<c:if test="${p.ordem > 1}">
+												<td>
+													<h:outputText value="#{p.descricao}" />
+												</td>
+											</c:if>
+										</tr>
+									</c:forEach>
+									
+								</tbody>
+							</table>
+
+							<br/>
+							
+						</ui:repeat>
+						
+						<h:panelGroup id="form_item">
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio">
+									<h:outputLabel value="Título do item"/>
+									<h:inputText id="tituloitem" value="#{validarFichaAvaliacaoDestaqueMBean.item.titulo}" maxlength="80"/>
+								</div>
+								<div class="form-grid-1 obrigatorio">
+									<h:commandButton styleClass="btn" id="btnAdicionarItem" style="margin-top: 17px;"
+										value="Adicionar item" action="#{validarFichaAvaliacaoDestaqueMBean.adicionarItem}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						 
+						 <br/>
+						 
+						<div class="titulo">
+							Itens adicionados
+						</div>
+						
+						<h:panelGroup id="itens">
+						
+							<h:panelGroup layout="block" rendered="#{empty validarFichaAvaliacaoDestaqueMBean.novosItens}">
+								<i>Não há itens cadastrados.</i>
+							</h:panelGroup>
+			
+							<h:panelGroup layout="block" rendered="#{not empty validarFichaAvaliacaoDestaqueMBean.novosItens}">
+								
+								<table class="listagem">
+									<thead>
+										<tr>
+											<td><b>Título do item</b></td>
+											<td style="width: 1%;"></td>
+											<td style="width: 1%;"></td>
+											<td style="width: 1%;"></td>
+											<td style="width: 1%;"></td>
+										</tr>
+									</thead>
+									<c:forEach var="i" items="#{validarFichaAvaliacaoDestaqueMBean.novosItens}" varStatus="status">
+										<tr>
+											<td>
+												<h:outputText value="#{i.titulo}"/>
+											</td>
+											
+											<td style="width: 1%;">
+												<h:graphicImage value="/images/arrow_up_off.png" rendered="#{i.ordem == validarFichaAvaliacaoDestaqueMBean.tamanhoAtualItensExistentes+1}"/>
+												
+												<h:commandLink actionListener="#{validarFichaAvaliacaoDestaqueMBean.moverCimaItem}" rendered="#{i.ordem != validarFichaAvaliacaoDestaqueMBean.tamanhoAtualItensExistentes+1}">
+													<h:graphicImage value="/images/arrow_up.png"/>
+													<f:ajax execute="itens" render="itens"/>
+													<f:param name="ordemAtual" value="#{i.ordem}"/>													
+												</h:commandLink>
+											</td>
+											
+											<td style="width: 1%;">
+												<h:graphicImage value="/images/arrow_down_off.png" rendered="#{i.ordem == validarFichaAvaliacaoDestaqueMBean.tamanhoAtualItensExistentes + validarFichaAvaliacaoDestaqueMBean.novosItens.size()}"/>
+												
+												<h:commandLink actionListener="#{validarFichaAvaliacaoDestaqueMBean.moverBaixoItem}"
+													rendered="#{i.ordem != validarFichaAvaliacaoDestaqueMBean.tamanhoAtualItensExistentes + validarFichaAvaliacaoDestaqueMBean.novosItens.size()}">
+													
+													<h:graphicImage value="/images/arrow_down.png"/>
+													<f:ajax execute="itens" render="itens"/>
+													<f:param name="ordemAtual" value="#{i.ordem}"/>
+												</h:commandLink>
+											</td>
+											
+											<td style="width: 1%;">
+												<h:commandLink>
+													<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+													<f:ajax listener="#{validarFichaAvaliacaoDestaqueMBean.atualizarItem(i)}" execute="@this" render="form_item"/>
+												</h:commandLink>
+											</td>
+											
+											<td style="width: 1%;">
+												<h:commandLink onclick="if(!removerInformacao()) return false">
+													<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+													<f:ajax listener="#{validarFichaAvaliacaoDestaqueMBean.removerItemNovo(i)}" execute="itens" render="itens"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</h:panelGroup>
+							
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnFechar" style="width: 15%;"
+									value="Fechar" action="#{validarFichaAvaliacaoDestaqueMBean.finalizarNovosItens}"/>
+							</div>								
+						</div>
+						
+					</div>
+				</div>
+			</h:form>	
+			
+	
+		</ui:define>
+		
+	</ui:composition>
+</html>

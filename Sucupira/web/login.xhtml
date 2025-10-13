@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich">
+	
+	<ui:composition template="/layout/base.xhtml">	
+		<ui:define name="conteudo_base">
+			<div class="grid_16">
+				<h:messages errorClass="mensagem erro" infoClass="mensagem sucesso" warnClass="mensagem aviso" id="mensagensGeraisDoSistema" />
+			</div>
+			<div class="grid_4 ">
+				&nbsp;
+			</div>
+			<div class="grid_8 painel azul margem-rodape">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Entrar no Sistema
+					</div>
+					<h:form id="form" styleClass="form-login" acceptcharset="UTF-8,ISO-8859-1" autocomplete="off">
+			        	<div class="form-container">
+							<div class="form-grid-2">
+								<label for="login"><h:outputLabel for="login" value="Login:" />  </label>
+								<h:inputText id="login" value="#{loginMBean.login}" label="Login" autocomplete="off" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2">
+								<label for="senha"><h:outputLabel for="senha" value="Senha:" />  </label>
+								<h:inputSecret  id="senha" value="#{loginMBean.senha}" label="senha" AUTOCOMPLETE="OFF"/>
+							</div>
+						</div>
+						<h:panelGroup layout="block" rendered="#{loginMBean.validacaoCaptcha}" id="div_img" styleClass="form-container">
+							<div class="form-grid-2">
+								<label for="capimg"><h:outputLabel for="capimg" value="Imagem" />  </label>
+								<h:graphicImage id="capimg" url="Captcha.jpg"/>
+								&nbsp;
+								<a4j:commandLink onclick="jQuery(getId('form:capimg')).attr('src','Captcha.jpg?rand='+Math.random())">
+									<h:graphicImage id="c1img" url="images/alterar.png" alt="Carregar nova imagem. Clique aqui." title="Carregar nova imagem. Clique aqui."/>
+								</a4j:commandLink>
+							</div>
+							
+						</h:panelGroup>
+						<h:panelGroup layout="block" rendered="#{loginMBean.validacaoCaptcha}" styleClass="form-container">
+							<div class="form-grid-2">
+								<label for="inputcodigo"><h:outputLabel for="inputcodigo" value="Código" />  </label>
+								<h:inputText value="#{loginMBean.codigo}" id="inputcodigo" maxlength="100"/>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1">
+								<h:commandButton id="saveButton"  value="Login" action="#{loginMBean.logon}" styleClass="btn"/> 
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4">								
+								<h:outputLink target="_blank" value="#{loginMBean.enderecoServicoAlterarSenha}">								
+									<h:outputText value="Esqueceu a senha? Clique aqui para recuperá-la." />
+								</h:outputLink> 
+							</div>
+						</div>
+			     		  		       
+			        </h:form>
+				</div>
+						
+			</div>
+			<div class="grid_3">
+			&nbsp;
+			</div>
+		</ui:define>
+	</ui:composition>
+ 
+</html>

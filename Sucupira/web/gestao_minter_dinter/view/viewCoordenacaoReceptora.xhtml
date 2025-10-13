@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<br/>
+		
+		<table class="listagem">
+			<caption>Coordenação na Receptora</caption>
+			<h:panelGroup rendered="#{!consultadorPropostaMinterDinterMBean.objView.internacional and consultadorPropostaMinterDinterMBean.objView.proReitorReceptora.id > 0}">
+				<tr>
+					<td>
+						<b><h:outputLabel value="Pró-Reitor:"/></b>
+					</td>
+					<td>
+						<h:outputLabel value="#{consultadorPropostaMinterDinterMBean.objView.proReitorReceptora.pessoa.nmPessoa}"/>
+					</td>
+					<td style="width: 1%;">
+						<a4j:commandLink render="proReitorReceptor" oncomplete="openModalProReitorReceptor();" action="#{coordenacaoReceptoraProjetoMinterDinterMBean.visualizar(consultadorPropostaMinterDinterMBean.objView)}">
+							<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+						</a4j:commandLink>
+					</td>
+				</tr>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{not empty consultadorPropostaMinterDinterMBean.objView.coordenadorReceptora}">
+				<tr>
+					<td>
+						<b><h:outputLabel value="Coordenador:"/></b>
+					</td>
+					<td>
+						<h:outputLabel value="#{consultadorPropostaMinterDinterMBean.objView.coordenadorReceptora.nome}"/>
+					</td>
+					<td style="width: 1%;">
+						<a4j:commandLink render="coordReceptor" oncomplete="openModalCoordReceptor();" action="#{coordenacaoReceptoraProjetoMinterDinterMBean.visualizar(consultadorPropostaMinterDinterMBean.objView)}">
+							<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+						</a4j:commandLink>
+					</td>
+				</tr>
+			</h:panelGroup>
+			
+		</table>
+		
+		
+		<h:form id="formProReitorReceptor">
+			<div id="modalProReitorReceptor" title="Pró-Reitor na Instituição Receptora">
+				<h:panelGroup id="proReitorReceptor">
+				<h:panelGroup rendered="#{!consultadorPropostaMinterDinterMBean.objView.internacional and coordenacaoReceptoraProjetoMinterDinterMBean.proReitorView != null}" >
+					<div class="form-container">
+						<div class="form-grid-1">	
+							<b><h:outputLabel value="Tipo do Documento:"/></b>
+						</div>
+						<div class="form-grid-3">	
+							<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitorView.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1">	
+							<b><h:outputLabel value="Número do Documento:"/></b>
+						</div>
+						<div class="form-grid-3">	
+							<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitorView.pessoa.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="nome" value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputLabel for="nome" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitorView.pessoa.nmPessoa}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="dataNascimento" value="Data de Nascimento:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputLabel for="dtNascimento" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitorView.pessoa.dtNascimento}"/>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="sexo" value="Sexo:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputText value="Masculino" rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitorView.pessoa.tpGenero == 'M'}"/>
+							<h:outputText value="Feminino" rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitorView.pessoa.tpGenero == 'F'}"/>
+							<h:outputText value="Não informado" rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitorView.pessoa.tpGenero == 'X'}"/>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="nacionalidade" value="Nacionalidade:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitorView.pessoa.pais.nmPais}" />
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="email" value="E-mail Institucional:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitorView.pessoa.correioEletronico.dsCorreioEletronico}"/>
+						</div>
+					</div>
+				</h:panelGroup>
+				</h:panelGroup>
+			</div>
+		</h:form>
+		
+		
+		<h:form id="formCoordReceptor">
+			<div id="modalCoordReceptor" title="Coordenador(a) na instituição receptora">
+				<h:panelGroup id="coordReceptor">
+					<h:panelGroup rendered="#{not empty coordenacaoReceptoraProjetoMinterDinterMBean.objView}">
+						<div class="form-container">
+							<div class="form-grid-1">	
+								<b><h:outputLabel value="Tipo do Documento:"/></b>
+							</div>
+							<div class="form-grid-1">	
+								<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.objView.tipoIdentificador}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1">	
+								<b><h:outputLabel value="Número do Documento:"/></b>
+							</div>
+							<div class="form-grid-3">	
+								<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.objView.identificador}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1 ">	
+								<b><h:outputLabel value="Nome:"/></b>
+							</div>
+							<div class="form-grid-3 ">
+								<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.objView.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1 ">	
+								<b><h:outputLabel value="Data de Nascimento:"/></b>
+							</div>
+							<div class="form-grid-3 ">
+								<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.objView.dataNascimento}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1 ">	
+								<b><h:outputLabel for="sexo" value="Sexo:"/></b>
+							</div>
+							<div class="form-grid-3 ">
+								<h:outputText value="#{coordenacaoReceptoraProjetoMinterDinterMBean.objView.genero}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1 ">	
+								<b><h:outputLabel for="nacionalidade" value="Nacionalidade:"/></b>
+							</div>
+							<div class="form-grid-3 ">
+								<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.objView.nacionalidade}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1 ">	
+								<b><h:outputLabel for="email" value="E-mail Institucional:"/></b>
+							</div>
+							<div class="form-grid-3 ">
+								<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.objView.email}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup rendered="#{not empty coordenacaoReceptoraProjetoMinterDinterMBean.objView.abreviaturas}">
+							
+							<div class="form-container" style="width: 50%;">
+								<br/>
+								<h:panelGroup layout="block" styleClass="form-grid-4" id="panelAbreviaturas">
+									<table class="listagem">
+										<caption>Abreviaturas</caption>
+										<thead>
+											<tr>
+												<th>Abreviatura</th>
+											</tr>
+										</thead>
+										
+										<c:forEach items="#{coordenacaoReceptoraProjetoMinterDinterMBean.objView.abreviaturas}" var="abreviatura" >
+											<tr>
+												<td>
+													<h:outputText value="#{abreviatura}" />
+												</td>
+												
+											</tr>
+										</c:forEach>
+									</table>
+								</h:panelGroup>
+							</div>		
+									
+						</h:panelGroup>
+						
+						<br/>
+				
+						<div class="form-container">
+							<div class="form-grid-1 ">	
+								<b><h:outputLabel for="cargo" value="Cargo/Função:"/></b>
+							</div>
+							<div class="form-grid-3 ">
+								<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.objView.tipoCargo.denominacao}" />
+							</div>
+						</div>
+						
+						<br/>
+					</h:panelGroup>
+					
+				</h:panelGroup>
+			</div>
+		</h:form>
+		
+		<script type="text/javascript">
+			jQuery(getId("modalProReitorReceptor")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalProReitorReceptor(){
+				jQuery(getId("modalProReitorReceptor")).dialog("open");
+			};
+
+			jQuery(getId("modalCoordReceptor")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalCoordReceptor(){
+				jQuery(getId("modalCoordReceptor")).dialog("open");
+			};
+		</script>
+		
+	</ui:composition>
+	
+</html>

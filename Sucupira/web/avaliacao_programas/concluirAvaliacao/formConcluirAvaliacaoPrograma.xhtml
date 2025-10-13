@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao"
+      xmlns:avaliacaoProgramas="http://java.sun.com/jsf/composite/avaliacaoProgramas"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>
+				<h:outputText value="Conclusão da Avaliação de Programa" rendered="#{!concluirAvaliacaoProgramaMBean.reconsideracao}"/>
+				<h:outputText value="Conclusão da Reconsideração da Avaliação de Programa" rendered="#{concluirAvaliacaoProgramaMBean.reconsideracao}"/>
+			</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Dados para Consulta
+					</div>
+					<avaliacaoProgramas:filtrosFichaAvaliacaoPrograma controlador="#{concluirAvaliacaoProgramaMBean.consultador}" 
+						metodoConsultar="#{concluirAvaliacaoProgramaMBean.consultar}">
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodoConclusao" value="#{concluirAvaliacaoProgramaMBean.consultador.controladorFiltrosAvaliacao.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Período da Avaliação:" onclick="check('form:checkPeriodo')"/>
+								<h:selectOneMenu id="periodoAvaliacaoConclusao"  value="#{concluirAvaliacaoProgramaMBean.consultador.controladorFiltrosAvaliacao.periodo.id}" onchange="check('form:checkPeriodoConclusao')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{concluirAvaliacaoProgramaMBean.periodosAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkEtapaConclusao" value="#{concluirAvaliacaoProgramaMBean.consultador.controladorFiltrosAvaliacao.checkEtapa}" />
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Etapa da Avaliação:" onclick="check('form:checkEtapaConclusao')"/>
+								<h:selectOneMenu id="etapaAvaliacaoConclusao" value="#{concluirAvaliacaoProgramaMBean.consultador.controladorFiltrosAvaliacao.etapa.id}" onchange="check('form:checkEtapaConclusao')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{concluirAvaliacaoProgramaMBean.etapasAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+					</avaliacaoProgramas:filtrosFichaAvaliacaoPrograma>
+					
+					<br />
+					
+					<h:panelGroup rendered="#{not empty concluirAvaliacaoProgramaMBean.fichas}">
+					
+						<avaliacao:listagemComponenteAvaliacao controlador="#{concluirAvaliacaoProgramaMBean.consultador.controladorFiltrosAvaliacao}" 
+							carregaDadosPaginacao="#{concluirAvaliacaoProgramaMBean.carregarDadosListagem}"
+							paginacao="#{concluirAvaliacaoProgramaMBean.controladorPaginacao}" listaFichas="#{concluirAvaliacaoProgramaMBean.fichas}"/>
+							
+						<sucupira:confirmacaoCPFSenha/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+		
+								<h:commandButton styleClass="btn" id="concluir" value="Concluir Avaliação"
+									action="#{concluirAvaliacaoProgramaMBean.concluirAvaliacao}" style="width: 15%;"/>
+									
+							</div>
+						</div>
+					</h:panelGroup>
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

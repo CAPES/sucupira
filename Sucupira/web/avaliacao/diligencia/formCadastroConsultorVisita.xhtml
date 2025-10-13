@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Clientela de Visita</li>
+				<li>
+					<h:outputText value="Alterar" rendered="#{manutencaoClientelaVisitaMBean.alterar}" />
+					<h:outputText value="Cadastrar" rendered="#{!manutencaoClientelaVisitaMBean.alterar}" />
+				</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="form-container">
+							<div class="titulo_cinza" style="width:32%">
+								(1)Dados e Diligências
+							</div>
+							<div class="titulo_azul" style="width:34%">
+								(2)Consultores
+							</div>
+							<div class="titulo_cinza" style="width:32%">
+								(3)Informações Gerais
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="tipoComissaoCombo" value="Tipo de Comissão:"/>
+								<h:selectOneMenu id="tipoComissaoCombo" label="tipoComissaoCombo" value="#{manutencaoClientelaVisitaMBean.tipoComissao}" 
+									valueChangeListener="#{manutencaoClientelaVisitaMBean.selecionaTipoComissao}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{manutencaoClientelaVisitaMBean.tiposComissao}"/>
+									<f:ajax event="change" execute="form" render="listaEventosSAE listaConsultores"
+										listener="#{manutencaoClientelaVisitaMBean.listarConsultoresRelacionadas}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+
+						<h:panelGroup id="listaEventosSAE">
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio">
+									<h:outputLabel for="eventoSAECombo" value="Eventos Associados:"/>
+									<h:selectOneMenu id="eventoSAECombo" label="eventoSAECombo" value="#{manutencaoClientelaVisitaMBean.obj.idEventoSAE}" 
+										rendered="#{not empty manutencaoClientelaVisitaMBean.eventosSAE}" valueChangeListener="#{manutencaoClientelaVisitaMBean.selecionaEventoSAE}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{manutencaoClientelaVisitaMBean.eventosSAE}"/>
+										<f:ajax event="change" execute="form" render="listaConsultores"
+										listener="#{manutencaoClientelaVisitaMBean.listarConsultoresRelacionadas}"/>
+									</h:selectOneMenu>
+									
+									<h:outputText value="Não existe eventos associados aos dados selecionados." rendered="#{empty manutencaoClientelaVisitaMBean.eventosSAE}" />
+									
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<br/>
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn only-one-click" id="atualizarComissao" 
+											style="width: 15%;" value="Atualizar comissão" 
+											action="#{manutencaoClientelaVisitaMBean.atualizarComissao}" >
+								<f:ajax execute="@this" render="listaConsultores" onevent="complete"/>
+							</h:commandButton>
+						</div>
+
+						<div class="form-grid-4" >
+							<h:panelGroup class="form-container" id="listaConsultores">
+								<c:if test="#{not empty manutencaoClientelaVisitaMBean.listaConsultores}">
+									<div class="form-container" >
+										<br/>
+										<div class="form-container">
+											<table class="listagem tablesorter">
+												<caption>Consultores Encontrados - <h:outputText value="#{manutencaoClientelaVisitaMBean.listaConsultores.size()}"/></caption>
+												
+												<thead>
+													<tr>
+														<th>Documento</th>
+														<th>Nome do Consultor</th>
+														<th>Instituição de Ensino</th>
+													</tr>
+												</thead>
+												
+												<c:forEach items="#{manutencaoClientelaVisitaMBean.listaConsultores}" var="p">
+													
+													<tr>
+														<td>
+															<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+															-
+															<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.numeroIdentificadorRegistrado}"/>
+														</td>
+														
+														<td>
+															<h:outputText value="#{p.subPapel.pessoa.nmPessoa}"/> 
+															<!-- <b><h:outputText value="#{manutencaoClientelaVisitaMBean.isCoordenadorArea(p.subPapel.pessoa.id)}"/></b>  -->
+														</td>
+														
+														<td>
+															<h:outputText value="#{p.superPapel.pessoa.nmPessoa}"/>
+														</td>
+													</tr>
+
+												</c:forEach>
+											</table>
+								        </div>
+									</div>
+								</c:if>
+							</h:panelGroup>
+						</div>
+
+
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnVoltar" action="#{manutencaoClientelaVisitaMBean.voltarConsultores}" 
+								value="&lt; Voltar" style="width: 15%;" />
+									
+								<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" action="#{manutencaoClientelaVisitaMBean.cancelar()}" 
+								immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{!manutencaoClientelaVisitaMBean.alterar}" />
+								
+								<h:commandButton id="btnCancelarAlterar" styleClass="btn" value="Cancelar" action="#{manutencaoClientelaVisitaMBean.cancelarAlterar()}" 
+								immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{manutencaoClientelaVisitaMBean.alterar}" />
+								
+								<h:commandButton styleClass="btn" id="btnCadastrar" action="#{manutencaoClientelaVisitaMBean.avancarConsultores}" 
+								value="Avançar &gt;" style="width: 15%;" />				
+							</div>									
+						</div>
+					</div>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

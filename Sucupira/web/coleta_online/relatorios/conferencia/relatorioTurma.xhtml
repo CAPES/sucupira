@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			
+			<h2>Relatório de Conferência de Turmas</h2>
+			
+			<table>
+				<tbody>
+					<tr>
+						<td>
+							<b><h:outputText value="Ano de Referência:"/></b>		
+						</td>
+						<td>
+							<h:outputText value="#{relatorioConferenciaProgramaMBean.ano}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td width="19%">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioTurmaConferenciaMBean.programaIes.instituicaoEnsino.nomeSigla}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td>
+							<b><h:outputText value="Programa:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioTurmaConferenciaMBean.programaIes.programa.descricao}"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			
+			<br/>
+			
+			<table class="borda">
+				<tbody>
+					<ui:repeat var="turma" value="#{relatorioTurmaConferenciaMBean.turmas}">
+						<tr>
+							<td colspan="3" style="background-color: #8B8989;">
+								<b><h:outputText value="Disciplina:   "/></b>
+								<h:outputText value="#{turma.disciplina.descricao}"/>
+							</td>
+						</tr>
+				
+						<tr>
+							<td colspan="3">
+								<b><h:outputText value="Nome da Turma:   "/></b>
+								<b><h:outputText value="#{turma.nome}"/></b>
+							</td>
+						</tr>
+						
+						<h:panelGroup styleClass="form-container" layout="block" rendered="#{turma.minterDinter.id > 0}">
+							<tr>
+								<td colspan="3">
+									<b><h:outputText value="Projeto de Cooperação entre Instituições - Instituição Receptora:   " /> </b>
+									<h:outputText value="#{turma.minterDinter.descricao}" />
+								</td>
+							</tr>
+						</h:panelGroup>
+						
+						<tr>
+							<td>
+								<b><h:outputText value="Período/Ano:   "/></b>
+								<h:outputText value="#{turma.periodoAno}"/>
+							</td>
+							
+							<td>
+								<b><h:outputText value="Créditos:   "/></b>
+								<h:outputText value="#{turma.disciplina.creditos}"/>
+							</td>
+							
+							<td>
+								<b><h:outputText value="Carga Horária:   "/></b>
+								<h:outputText value="#{turma.turmaDisciplinaCurso.get(0).curso.getCargaHoraria(turma.disciplina.creditos)}"/>
+							</td>
+						</tr>
+				
+						<ui:repeat value="#{turma.turmaDisciplinaCurso}" var="tdc">
+							<tr>
+								<td colspan="3">
+									<b><h:outputText value="Curso:   "/></b>
+									<h:outputText value="#{tdc.curso.descricao}"/>
+								</td>
+							</tr>
+						</ui:repeat>
+						
+						<tr>
+							<td colspan="3" style="padding-left: 5px; padding-right: 5px;">
+								<h1>Docentes</h1>
+						
+								<table>
+									<thead>
+										<tr>
+											<th>Nome</th>
+											<th>Categoria</th>
+											<th>Instituição de Ensino</th>
+											<th>Carga Horária</th>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat var="dt" value="#{turma.docentesTurma}">
+											<tr>
+												<td>
+													<h:outputText value="#{dt.relacionamento.pessoa.nmPessoa}"/>
+													<b><h:outputText value=" (Responsável)" rendered="#{dt.inResponsavel}"/></b>
+												</td>
+												<td>
+													<h:outputText value="#{dt.descricaoCategoria}"/>
+												</td>
+												<td>
+													<h:outputText value="#{relatorioTurmaConferenciaMBean.getInstituicaoDocenteTurma(dt)}"/>
+												</td>
+												<td style="text-align: right;">
+													<h:outputText value="#{dt.cargaHoraria}"/>
+												</td>
+											</tr>
+										</ui:repeat>
+										<tr>
+											<td colspan="4" style="text-align: right;">
+												<b><h:outputText value="Carga Horária Total: "/></b>
+												<h:outputText value="#{turma.cargaHorariaDocentes}"/>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</td>
+						</tr>
+						
+					</ui:repeat>
+				</tbody>
+			</table>
+		</ui:define>
+	</ui:composition>
+
+</html>

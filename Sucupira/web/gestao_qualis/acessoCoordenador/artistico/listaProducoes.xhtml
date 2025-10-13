@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Acesso Coordenador de Área</li>
+				<li>Qualis Artístico</li>
+				<li>Liberar Acessos</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputText value="Evento de Classificação:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{acessoProducaoMBean.nomeEvento}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputText value="Área de Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{acessoProducaoMBean.nomeArea}"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAno" value="#{acessoProducaoMBean.checkAno}"/>
+							</div>
+							<div class="form-grid-1" style="width: 15%;">
+								<h:outputLabel for="ano" value="Ano da Produção" onclick="check('form:checkAno')"/>	
+								<h:inputText id="ano" onclick="check('form:checkAno')" value="#{acessoProducaoMBean.ano}" alt="9999" size="10"/>
+							</div>
+						</div>
+					
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkTitulo" value="#{acessoProducaoMBean.checkTitulo}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel for="titulo" value="Título" onclick="check('form:checkTitulo')"/>	
+								<h:inputText id="titulo" onclick="check('form:checkTitulo')" value="#{acessoProducaoMBean.titulo}" maxlength="255"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkProducao" value="#{acessoProducaoMBean.checkProducao}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkProducao')">
+								<h:outputLabel for="producao" value="Tipo de Produção"/>
+								<h:selectOneMenu id="producao" label="areaAvaliacao" value="#{acessoProducaoMBean.subtipoProducao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{tipoProducaoQualisMBean.allSubtiposProducaoArtistica}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultarAreas" style="width: 15%;"
+									value="Consultar" action="#{acessoProducaoMBean.consultarProducoes}"/>
+										
+								<h:commandButton styleClass="btn" id="btnCancelarAreas" value="Cancelar" style="width: 15%;" immediate="true"
+									action="#{acessoProducaoMBean.cancelarProducoes}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>									
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" styleClass="grid_16 painel azul" rendered="#{not empty acessoProducaoMBean.producoes}">
+					<div class="area-legendas destaque">
+						<h:commandLink value="Clique aqui para marcar todas as produções" rendered="#{acessoProducaoMBean.marcarTodos}"
+							action="#{acessoProducaoMBean.selecionarTodasProducoes}"/>
+						<h:commandLink value="Clique aqui para desmarcar todas as produções" rendered="#{!acessoProducaoMBean.marcarTodos}"
+							action="#{acessoProducaoMBean.selecionarTodasProducoes}"/>
+					</div>
+					
+					<div class="conteudo-painel">
+					
+						<h:panelGroup layout="block" id="formConsulta"> 
+							<table class="listagem tablesorter" >
+								<caption>Produções</caption>
+								<thead>
+									<tr>
+										<th class="noSorter">
+											<h:selectBooleanCheckbox onclick="checkAll(this, 'producao')"/>
+										</th>
+										<th>Título</th>
+										<th>Tipo de Produção</th>
+									</tr>
+								</thead>
+								<tbody>
+									<c:forEach var="p" items="#{acessoProducaoMBean.producoes}">
+										<tr>
+											<td>
+												<h:selectBooleanCheckbox styleClass="producao" 
+													value="#{acessoProducaoMBean.checkedProducoes[p]}" 
+													checked="#{acessoProducaoMBean.checkedProducoes[p]}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.nome}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.subtipoProducao}"/>
+											</td>
+										</tr>
+									</c:forEach>
+								</tbody>
+							</table>
+							
+							<sucupira:paginacao  valueMBean="#{acessoProducaoMBean}" reRender="formConsulta" />
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="concluir" style="width: 15%;"
+										value="Concluir" action="#{acessoProducaoMBean.concluirProducoes}"/>
+								</div>									
+							</div>
+						</h:panelGroup>
+			        </div>
+				</h:panelGroup>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

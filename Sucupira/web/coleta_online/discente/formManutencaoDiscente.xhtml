@@ -1,0 +1,631 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+		"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:ui="http://java.sun.com/jsf/facelets"
+	  xmlns:h="http://java.sun.com/jsf/html"
+	  xmlns:f="http://java.sun.com/jsf/core"
+	  xmlns:c="http://java.sun.com/jsp/jstl/core"
+	  xmlns:a4j="http://richfaces.org/a4j"
+	  xmlns:rich="http://richfaces.org/rich"
+	  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	  xmlns:componenteFormulario="http://java.sun.com/jsf/composite/componenteFormulario">
+
+<ui:composition template="/layout/base_coleta.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Discentes</li>
+			<li>#{manutencaoDiscenteMBean.descricaoOperacao}</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo_portal">
+		<h:form id="form" enctype="multipart/form-data">
+			<div class="form-grid-4">
+				<h:messages for="dataSituacao" errorClass="mensagem erro"/>
+			</div>
+			<div class="grid_16 painel">
+				<div class="area-legendas destaque">
+					<h:link id="listaLink" outcome="/coleta_online/discente/listagemManutencaoDiscente">
+						<h:graphicImage value="/images/listagem.png"/>
+						Listar Discentes
+					</h:link>
+				</div>
+			</div>
+
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel" style="overflow: inherit">
+
+					<h:panelGroup id="panel_identificacao">
+						<div class="titulo">
+							Identificação
+						</div>
+					</h:panelGroup>
+                       
+                      <h:panelGroup id="cadastroSemID"
+							rendered="#{manutencaoDiscenteMBean.isExibeCheckBuscas()}">
+
+							<div class="form-container">
+
+								<div class="form-grid-1" style="width: 3%;">
+									<h:selectBooleanCheckbox id="checkEstrangeiro"
+										value="#{manutencaoDiscenteMBean.cadastroSemIdentificador}">
+										<f:ajax event="change" render="@form" execute="@this"
+											listener="#{manutencaoDiscenteMBean.atualizaComponenteCadastroPessoasOrcid}" />
+									</h:selectBooleanCheckbox>
+								</div>
+
+								<div class="form-grid-2" style="width: 45%;">
+									<h:outputLabel value="Discente Estrangeiro" />
+								</div>
+
+							</div>
+						</h:panelGroup>
+						<h:panelGroup id="buscaEmail"
+							rendered="#{manutencaoDiscenteMBean.isExibeCheckBuscas()}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<h:selectBooleanCheckbox id="checkBuscaEmail"
+										value="#{manutencaoDiscenteMBean.exibirBuscaPorEmail}">
+										<f:ajax event="change" render="@form" execute="@this"
+											listener="#{manutencaoDiscenteMBean.atualizaComponenteCadastroPessoasEmail}" />
+									</h:selectBooleanCheckbox>
+								</div>
+
+								<div class="form-grid-1" style="width: 15%;">
+									<h:outputLabel value="Realizar busca por email" />
+								</div>
+
+								<span> <h:graphicImage value="/images/ico-help.png"
+										style="margin-top: 4px;"
+										title="Ao preencher o Email os dados pessoais serão preenchidos, caso o email informado exista na base de dados." />
+								</span>
+							</div>
+						</h:panelGroup>
+					<h:panelGroup id="cadastro">
+						<sucupira:componenteCadastroPessoas disabledValidator="true"
+															mBean="#{manutencaoDiscenteMBean.componenteCadastroPessoas}"
+															atualizarValoresPessoa="#{manutencaoDiscenteMBean.atualizarValoresPessoa}"
+															atualizarValoresPessoaPorEmail="#{manutencaoDiscenteMBean.atualizarValoresPessoaPorEmail}"
+															showORCid="true"
+															habilitarBuscaDiscenteSemelhante="#{manutencaoDiscenteMBean.buscarSemelhante}"
+															buscarDiscenteSemelhante="#{manutencaoDiscenteMBean.buscarDiscenteSemelhante}"/>
+					</h:panelGroup>
+
+					<br/>
+
+
+					<h:panelGroup rendered="#{not empty manutencaoDiscenteMBean.comboMinterDinter}">
+						<div class="titulo">
+							Projetos de Cooperação entre Instituições
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-3">
+								<h:outputLabel for="minterdinter"
+											   value="Projeto de Cooperação entre Instituições - Instituição Receptora"/>
+								<h:selectOneMenu id="minterdinter" value="#{manutencaoDiscenteMBean.minterDinter.id}">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+									<f:selectItems value="#{manutencaoDiscenteMBean.comboMinterDinter}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						<br/>
+					</h:panelGroup>
+
+					<div class="titulo">
+						Dados Institucionais
+					</div>
+
+					<h:panelGroup>
+						<div class="form-container">
+							<div class="form-grid-3">
+								<h:outputLabel for="instituicao" value="Instituição de Ensino Superior"/>
+								<h:panelGroup rendered="#{!manutencaoDiscenteMBean.programaEmRede}">
+									<h:inputText id="instituicao"
+												 value="#{manutencaoDiscenteMBean.instituicao.nomeSigla}"
+												 disabled="true"
+												 validator="requiredFieldValidator"
+												 title="Instituição de Ensino Superior"/>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{manutencaoDiscenteMBean.programaEmRede}">
+									<h:selectOneMenu id="instituicaoRede"
+													 value="#{manutencaoDiscenteMBean.instituicao.id}"
+													 disabled="#{manutencaoDiscenteMBean.obj.id > 0}"
+													 validator="requiredFieldValidator"
+													 title="Instituição de Ensino Superior">
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+										<f:selectItems value="#{manutencaoDiscenteMBean.comboIes}"/>
+									</h:selectOneMenu>
+								</h:panelGroup>
+							</div>
+						</div>
+
+					</h:panelGroup>
+					<br/>
+
+					<div class="titulo">
+						Nível e Situação
+					</div>
+					<div class="content-overlay">
+
+						<a4j:status name="statusSituacao">
+							<f:facet name="start">
+								<div class="overlay">
+									<div class="overlay-content">
+										<h:graphicImage url="/images/ajax-loader.gif"/>
+									</div>
+								</div>
+							</f:facet>
+						</a4j:status>
+
+						<h:panelGroup rendered="#{not empty manutencaoDiscenteMBean.dataMatricula}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 15%;">
+									<b><h:outputText value="Data de Matrícula: "/></b>
+								</div>
+								<div class="form-grid-1">
+									<h:outputText value="#{manutencaoDiscenteMBean.dataMatricula}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+								</div>
+							</div>
+						</h:panelGroup>
+
+						<h:panelGroup id="panelCurso">
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio">
+									<h:outputLabel for="nivel" value="Nível"/>
+									<h:selectOneMenu id="nivel" value="#{manutencaoDiscenteMBean.obj.grauAcademico.id}"
+													 disabled="#{manutencaoDiscenteMBean.alterar}"
+													 validator="requiredFieldValidator" title="Nível">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems
+												value="#{comboBoxMBean.getGrausDiscente(manutencaoDiscenteMBean.programaAtual.id)}"
+												id="selectItemsNiveis"/>
+										<a4j:ajax listener="#{manutencaoDiscenteMBean.carregaCursoAndSituacao}"
+												  execute="@this" status="statusSituacao"
+												  event="change" render="panelCurso panelSituacao orientadores"/>
+									</h:selectOneMenu>
+								</div>
+
+								<h:panelGroup rendered="#{!manutencaoDiscenteMBean.obj.grauAcademico.graduacao}">
+									<h:panelGroup styleClass="form-grid-2 obrigatorio">
+										<h:outputLabel value="Curso"/>
+										<h:inputText id="nomeCurso" value="#{manutencaoDiscenteMBean.obj.curso.nome}"
+													 disabled="true"/>
+									</h:panelGroup>
+								</h:panelGroup>
+							</div>
+						</h:panelGroup>
+
+						<h:panelGroup layout="block" styleClass="form-container" id="panelSituacao">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="comboSitucao" value="Situação"/>
+								<h:selectOneMenu id="comboSitucao"
+												 value="#{manutencaoDiscenteMBean.situacaoAtual.discenteSituacao.id}"
+												 disabled="#{manutencaoDiscenteMBean.sacFechado}"
+												 validator="requiredFieldValidator" title="Situação">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{manutencaoDiscenteMBean.comboSituacaoCadastro}"/>
+									<a4j:ajax listener="#{manutencaoDiscenteMBean.atualizaSituacao}" execute="@this"
+											  status="statusSituacao"
+											  event="change" render="panelSituacao orientadores botoesAcao"/>
+								</h:selectOneMenu>
+							</div>
+
+							<h:panelGroup layout="block" styleClass="form-grid-1 obrigatorio" id="panelDataSituacao">
+								<h:outputLabel for="dataSituacao" value="Data da Situação"/>
+								<rich:calendar converter="dateConverter" id="dataSituacao" datePattern="dd/MM/yyyy"
+											   inputStyle="width: 56%;"
+											   value="#{manutencaoDiscenteMBean.situacaoAtual.data}"
+											   enableManualInput="true" validator="dataValidator"
+											   disabled="#{manutencaoDiscenteMBean.permiteAlterarDataSituacao}"
+											   maxlength="10" title="Data da Situação"
+											   oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</h:panelGroup>
+							<h:panelGroup layout="block" styleClass="form-grid-3" id="panelDocumento" rendered="#{manutencaoDiscenteMBean.desligarAbandonar}">
+									<componenteFormulario:uploadMultiploArquivo labelCampo="Documento:" idCampo="documentos"
+																				mBeanAnexo="#{manutencaoDiscenteMBean}"
+																				renderTextoAjuda="true" 
+																				obrigatorio="true" 
+																				textoAjuda="Caso selecione as situações DESLIGADO ou ABANDONOU, insira um documento PDF com justificativa. O arquivo é obrigatório e deve ter no máximo 5Mb de tamanho. A situação titulado é automática e depende do cadastramento do TCC." />																			
+							</h:panelGroup>
+						</h:panelGroup>
+					</div>
+
+					<h:panelGroup layout="block" id="orientadores">
+						<h:panelGroup
+								rendered="#{manutencaoDiscenteMBean.obj.grauAcademico != null and !manutencaoDiscenteMBean.obj.grauAcademico.graduacao}">
+							<br/>
+							<div class="titulo">
+								Dados da Orientação
+							</div>
+							<div class="form-grid-2">
+								<h:messages for="add_coord" errorClass="mensagem erro"/>
+							</div>
+							<h:panelGroup layout="block" rendered="#{manutencaoDiscenteMBean.orientador == null}">
+								<div class="area-legendas destaque">
+									<h:commandLink id="btnAddOrientador">
+										<h:graphicImage value="/images/adicionar.png"/>
+										Adicionar Orientador
+										<f:ajax listener="#{manutencaoDiscenteMBean.exibeFormularioOrientador}"
+												render="orientadores"/>
+									</h:commandLink>
+								</div>
+							</h:panelGroup>
+
+
+							<h:panelGroup layout="block" rendered="#{manutencaoDiscenteMBean.orientador != null}"
+										  id="orientadoresDiscente">
+
+								<div class="form-container">
+									<div class="form-grid-1 obrigatorio">
+										<h:outputLabel for="categoria" value="Categoria"/>
+										<h:selectOneMenu id="categoria"
+														 value="#{manutencaoDiscenteMBean.orientador.relacionamentoOrientador.tipoRelacionamento.id}">
+
+											<f:selectItems value="#{manutencaoDiscenteMBean.comboCategoriaOrientador}"/>
+											<f:ajax listener="#{manutencaoDiscenteMBean.selecionaTipoOrientador}"
+													render="orientadoresDiscente principal"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+
+								<div class="form-container">
+									<div class="form-grid-3 obrigatorio">
+										<h:outputLabel value="Orientador"/>
+										<sucupira:autocomplete id="autoCompleteOrientador"
+															   value="#{manutencaoDiscenteMBean.orientador.relacionamentoOrientador.subPapel.pessoa.nmPessoa}"
+															   valueId="#{manutencaoDiscenteMBean.orientador.relacionamentoOrientador.id}"
+															   completionItemsMethod="#{manutencaoDiscenteMBean.autoCompleteOrientador}"/>
+									</div>
+								</div>
+
+								<div class="form-container">
+									<div class="form-grid-1 obrigatorio">
+										<h:outputLabel for="inicioOrientador1" value="Início da Orientação"/>
+										<rich:calendar converter="dateConverterData" id="inicioOrientador1"
+													   datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+													   value="#{manutencaoDiscenteMBean.orientador.inicio}"
+													   enableManualInput="true"
+													   title="Início da Orientação" maxlength="10"
+													   oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+									</div>
+
+									<div class="form-grid-1">
+										<h:outputLabel for="fimOrientador1" value="Fim da Orientação"/>
+										<rich:calendar converter="dateConverterData" id="fimOrientador1"
+													   datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+													   value="#{manutencaoDiscenteMBean.orientador.fim}"
+													   enableManualInput="true"
+													   title="Fim da Orientação" maxlength="10"
+													   oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+									</div>
+								</div>
+
+
+								<h:panelGroup rendered="#{manutencaoDiscenteMBean.orientador.posDocOrDocente}"
+											  id="principal">
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 5%;">
+											<h:outputLabel for="ativo" value="Principal?"/>
+										</div>
+										<div class="form-grid-1">
+											<h:selectBooleanCheckbox
+													value="#{manutencaoDiscenteMBean.orientador.inPrincipal}" id="ativo"
+													style="width: 15%;"/>
+										</div>
+									</div>
+
+								</h:panelGroup>
+
+								<div class="form-container">
+									<div class="form-grid-4" align="center">
+										<h:commandButton styleClass="btn only-one-click" style="width: 15%;"
+														 id="add_coord" value="Adicionar">
+											<f:ajax listener="#{manutencaoDiscenteMBean.adicionarOrientador}"
+													execute="orientadoresDiscente" render="orientadores"/>
+										</h:commandButton>
+										<h:commandButton styleClass="btn" style="width: 15%;" id="cancelar"
+														 value="Cancelar"
+														 onclick="if(!cancelarOperacao()) return false">
+											<f:ajax listener="#{manutencaoDiscenteMBean.cancelarOrientador}"
+													render="orientadores"/>
+										</h:commandButton>
+									</div>
+								</div>
+
+							</h:panelGroup>
+							<br/>
+							<div class="form-container" align="center">
+								<h:panelGroup rendered="#{empty manutencaoDiscenteMBean.orientadores}">
+									<i><h:outputText value="Não existem orientadores cadastrados"/></i>
+								</h:panelGroup>
+
+								<h:panelGroup layout="block"
+											  rendered="#{not empty manutencaoDiscenteMBean.orientadores}"
+											  style="width: 80%;">
+									<div class="area-legendas">
+											<span>
+	        									<h:outputText value="Legenda:"/>
+	        								</span>
+										<span>
+												<h:graphicImage value="/images/alterar.png"/>
+													: Alterar
+												<h:graphicImage value="/images/remover.png"/>
+													: Remover
+											</span>
+									</div>
+									<br/>
+									<table id="tableOrientadores" class="listagem">
+										<caption>Orientadores</caption>
+										<thead>
+										<tr>
+											<th>Orientador</th>
+											<th>Categoria</th>
+											<th>Período de Orientação</th>
+											<th>Principal</th>
+											<th/>
+											<th/>
+										</tr>
+										</thead>
+										<tbody>
+										<ui:repeat var="item" value="#{manutencaoDiscenteMBean.orientadores}">
+											<tr>
+												<td>
+													<h:outputText
+															value="#{item.relacionamentoOrientador.subPapel.pessoa.nmPessoa}"/>
+												</td>
+												<td>
+													<h:outputText value="#{item.dsTipoOrientacaoOrientador()}"/>
+												</td>
+												<td>
+													<h:outputText value="#{item.inicio}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText> a
+													<h:outputText value="#{item.fim}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</td>
+												<td>
+													<h:outputText value="Sim" rendered="#{item.inPrincipal == true}"/>
+													<h:outputText value="Não" rendered="#{item.inPrincipal != true}"/>
+												</td>
+												<td>
+													<h:commandLink id="alterarOrientador">
+														<h:graphicImage value="/images/alterar.png" alt="Alterar"
+																		title="Alterar"/>
+														<f:ajax listener="#{manutencaoDiscenteMBean.alterarOrientador(item)}"
+																render=":form:orientadores :form:orientadoresDiscente"/>
+													</h:commandLink>
+												</td>
+												<td>
+													<h:commandLink id="removerOrientador"
+																   onclick="if(!removerInformacao()) return false">
+														<h:graphicImage value="/images/remover.png" alt="Remover"
+																		title="Remover"/>
+														<f:ajax listener="#{manutencaoDiscenteMBean.removerOrientador(item)}"
+																render=":form:orientadores :form:orientadoresDiscente"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</ui:repeat>
+										</tbody>
+									</table>
+								</h:panelGroup>
+
+							</div>
+						</h:panelGroup>
+					</h:panelGroup>
+
+					<h:panelGroup layout="block" id="afastamentosDiscente">
+						<br/>
+						<div class="titulo">
+							Afastamento
+						</div>
+
+						<div class="form-grid-2">
+							<h:messages for="adicionar" errorClass="mensagem erro"/>
+						</div>
+						<div class="form-grid-2">
+							<h:messages for="inicioAfastamento" errorClass="mensagem erro"/>
+						</div>
+						<div class="form-grid-2">
+							<h:messages for="fimAfastamento" errorClass="mensagem erro"/>
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-2">
+								<h:outputLabel for="motivoAfastamento" value="Motivo do afastamento:"/>
+								<h:selectOneMenu id="motivoAfastamento"
+												 value="#{manutencaoDiscenteMBean.afastamento.motivoAfastamento.id}"
+												 title="Motivo do afastamento" style="width: 85%;">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{manutencaoDiscenteMBean.motivosAfastamento}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-1">
+								<h:outputLabel for="inicioAfastamento" value="Início do Afastamento"/>
+								<rich:calendar converter="dateConverter" id="inicioAfastamento" datePattern="dd/MM/yyyy"
+											   inputStyle="width: 50%;"
+											   value="#{manutencaoDiscenteMBean.afastamento.dtInicioAfastamento}"
+											   enableManualInput="true"
+											   title="Início do Afastamento" maxlength="10" immediate="true"
+											   oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+
+							<div class="form-grid-1">
+								<h:outputLabel for="fimAfastamento" value="Fim do Afastamento"/>
+								<rich:calendar converter="dateConverter" id="fimAfastamento" datePattern="dd/MM/yyyy"
+											   inputStyle="width: 50%;"
+											   value="#{manutencaoDiscenteMBean.afastamento.dtFimAfastamento}"
+											   enableManualInput="true"
+											   title="Fim do Afastamento" maxlength="10"
+											   oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn only-one-click" style="width: 15%;" id="adicionar"
+												 value="Adicionar">
+									<f:ajax listener="#{manutencaoDiscenteMBean.adicionarAfastamento}"
+											execute="afastamentosDiscente panelDataSituacao"
+											render="afastamentosDiscente"/>
+								</h:commandButton>
+							</div>
+						</div>
+
+						<div class="form-container" align="center">
+							<h:panelGroup layout="block" rendered="#{not empty manutencaoDiscenteMBean.afastamentos}"
+										  style="width: 65%;">
+								<br/>
+								<div class="area-legendas">
+										<span>
+	       									<h:outputText value="Legenda:"/>
+	       								</span>
+									<span>
+											<h:graphicImage value="/images/alterar.png"/> : Alterar
+											<h:graphicImage value="/images/remover.png"/> : Remover
+										</span>
+								</div>
+								<br/>
+								<table id="tableOrientadores" class="listagem">
+									<caption>Afastamentos cadastrados</caption>
+									<thead>
+									<tr>
+										<th>Motivo</th>
+										<th>Início do afastamento</th>
+										<th>Fim do afastamento</th>
+										<th style="width: 1%;"/>
+										<th style="width: 1%;"/>
+									</tr>
+									</thead>
+									<tbody>
+									<ui:repeat var="item" value="#{manutencaoDiscenteMBean.afastamentos}"
+											   varStatus="status">
+										<tr>
+											<td>
+												<h:outputText value="#{item.motivoAfastamento.denominacao}"/>
+											</td>
+											<td>
+												<h:outputText value="#{item.dtInicioAfastamento}">
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText> a
+											</td>
+											<td>
+												<h:outputText value="#{item.dtFimAfastamento}">
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText>
+											</td>
+											<td>
+												<h:commandLink id="alterarAfastamento">
+													<h:graphicImage value="/images/alterar.png" alt="Alterar"
+																	title="Alterar"/>
+													<f:ajax listener="#{manutencaoDiscenteMBean.preAlterarAfastamento(item, status.index)}"
+															render=":form:afastamentosDiscente"/>
+												</h:commandLink>
+											</td>
+											<td>
+												<h:commandLink id="removerAfastamento"
+															   onclick="if(!removerInformacao()) return false">
+													<h:graphicImage value="/images/remover.png" alt="Remover"
+																	title="Remover"/>
+													<f:ajax listener="#{manutencaoDiscenteMBean.removerAfastamento(item, status.index)}"
+															render=":form:afastamentosDiscente"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</ui:repeat>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</div>
+					</h:panelGroup>
+
+					<br/>
+					<h:commandButton id="hdnBtn" action="#{manutencaoDiscenteMBean.cadastrar}" style="display: none;"/>
+					<h:panelGroup id="botoesAcao" layout="block" styleClass="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn only-one-click" id="Cadastrar"
+											 value="Cadastrar" action="#{manutencaoDiscenteMBean.cadastrar}"
+											 rendered="#{!manutencaoDiscenteMBean.alterar}"
+											 onclick="return alertaMatricula(false, #{manutencaoDiscenteMBean.existeSemelhante}, '#{manutencaoDiscenteMBean.msgAlertaSemelhante}' );"/>
+
+							<h:commandButton styleClass="btn only-one-click" id="alterar"
+											 value="Alterar" action="#{manutencaoDiscenteMBean.cadastrar}"
+											 rendered="#{manutencaoDiscenteMBean.alterar}"
+											 onclick="return lancaMensagem(#{manutencaoDiscenteMBean.situacaoAtual.discenteSituacao.saida});"/>
+
+							<h:commandButton styleClass="btn" id="btncancelar" value="Cancelar" type="button"
+											 onclick="pageRedirect()"/>
+
+						</div>
+
+						<script>
+							function pageRedirect() {
+								if (!cancelarOperacao()) return false;
+								document.getElementById("form:listaLink").click();
+							}
+
+							function lancaMensagem(isSaida) {
+								var conf = true;
+								if (isSaida) {
+									if (mensagemOrientacao())
+										conf = alertaMatricula(true, false, '');
+									else
+										conf = false;
+								} else {
+									conf = alertaMatricula(true, false, '');
+								}
+
+								if (conf)
+									document.getElementById("form:hdnBtn").click();
+
+								return conf;
+							}
+
+							function mensagemOrientacao() {
+								return confirm("Caro Coordenador(a), a conclus\u00e3o desta opera\u00e7\u00e3o poder\u00e1 "
+										+ "acarretar em modifica\u00e7\u00f5es no per\u00edodo das orienta\u00e7\u00f5es associadas ao discente."
+										+ "\nAten\u00e7\u00e3o! Caso o (a) discente possua bolsa, esta opera\u00e7\u00e3o implicar\u00e1 no cancelamento da bolsa! "
+										+ "E, tratando-se de bolsista do SCBA, o procedimento impedir\u00e1 o pagamento da bolsa no m\u00eas corrente. "
+										+ "Caso o (a) bolsista tenha direito a receber no m\u00eas corrente, favor efetuar a mudan\u00e7a da situa\u00e7\u00e3o ap\u00f3s o pagamento. "
+										+ "Qualquer d\u00favida favor contatar a Central de Atendimento ao Usu\u00e1rio (CAU) pelo telefone 0800-616161 op\u00e7\u00e3o 7.\n"
+										+ "Deseja confirmar esta opera\u00e7\u00e3o? ");
+							}
+
+							function alertaMatricula(isAlterar, existeDiscenteSemelhante, msgAlertaSemelhante) {
+
+								var dataMatricula = document.getElementById("form:dataSituacaoInputDate").value;
+
+								var arr = dataMatricula.split("/");
+								var date = arr[1] + "/" + arr[0] + "/" + arr[2];
+								var anoAtualMenos5 = new Date().getFullYear() - 5;
+								var anoMatricula = new Date(date).getFullYear();
+								var conf = true;
+								if (anoMatricula &lt; anoAtualMenos5) {
+									var conf = confirm("A data de matrícula do discente é " + dataMatricula + ". Deseja prosseguir com esse cadastro?");
+								}
+
+								if (isAlterar &amp; conf)
+									document.getElementById("form:hdnBtn").click();
+
+								if (existeDiscenteSemelhante)
+									return confirm(msgAlertaSemelhante);
+
+								return conf;
+							}
+
+						</script>
+
+					</h:panelGroup>
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

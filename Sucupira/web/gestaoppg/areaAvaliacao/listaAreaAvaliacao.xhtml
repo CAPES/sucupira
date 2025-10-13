@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Áreas de Avaliação</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+			    <!-- Acao cadastrar area de avalicao comentada conforme tarefa #498 -->
+				<!--<div class="grid_16 painel">
+					<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.areaAvaliacao.gerenciar')}">			
+						<div class="area-legendas destaque">
+							<h:commandLink id="btnCadastro" action="#{areaAvaliacaoMBean.preCadastrar}">
+								<h:graphicImage value="/images/adicionar.png"/> Cadastrar Área de Avaliação
+							</h:commandLink>
+						</div>
+					</h:panelGroup>
+				</div>-->
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+					
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkAreaAvaliacao" value="#{areaAvaliacaoMBean.checkAreaAvaliacao}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Área de Avaliação:" onclick="check('form:checkAreaAvaliacao')"/>
+								<h:inputText id="nome" label="Nome" onclick="check('form:checkAreaAvaliacao')"
+									value="#{areaAvaliacaoMBean.areaAvaliacao.nome}" maxlength="100"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkAreaConhecimento" value="#{areaAvaliacaoMBean.checkAreaConhecimento}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Área de Conhecimento:" onclick="check('form:checkAreaConhecimento')"/>
+								<sucupira:autocomplete value="#{areaAvaliacaoMBean.areaConhecimento.nome}" 
+									valueId="#{areaAvaliacaoMBean.areaConhecimento.id}" 
+									completionItemsMethod="#{areaConhecimentoMBean.autocomplete}" id="area"
+									onclick="check('form:checkAreaConhecimento')"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="btnConsultar" styleClass="btn" style="width: 15%;" value="Consultar" 
+									action="#{areaAvaliacaoMBean.consultar}"/>																			
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{areaAvaliacaoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" rendered="#{not empty areaAvaliacaoMBean.areas}">
+		        	<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel">
+		        			<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<!--<span>-->
+									<!--h:graphicImage value="/images/alterar.png"/>: Alterar-->
+								<!--</span>-->
+							</div>
+							<br/>
+							<div class="titulo listagem">
+								Áreas de Avaliação
+							</div>	
+							<div class="form-container" align="center">
+					        	<rich:dataTable id="areasAvaliacao" style="width: 100%;" styleClass="listagem tablesorter"
+					        		value="#{areaAvaliacaoMBean.model}" var="area">
+					        							        		
+					        		<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Área de Avaliação"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{area.nome}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:link outcome="/gestaoppg/areaAvaliacao/viewAreaAvaliacao?popup=true&amp;idAreaAvaliacao=#{area.id}" rel="_blank" 
+											onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:link>
+									</rich:column>
+									<!-- Coluna contendo acao alterar, comentada como sulucao da tarefa #498 -->
+									<!--<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.areaAvaliacao.gerenciar')}">
+											<h:commandLink action="#{areaAvaliacaoMBean.preAlterar}">
+												<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+											</h:commandLink>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{!segurancaMBean.isAutorizado('gestaoppg.areaAvaliacao.gerenciar') and segurancaMBean.isAutorizado('gestaoppg_areaAvaliacao_listarVisualizar')}">
+											<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+										</h:panelGroup>
+									</rich:column>-->
+					        	</rich:dataTable>
+					        	<sucupira:paginacao  valueMBean="#{areaAvaliacaoMBean}" reRender="form" />
+					        </div>
+		        		</div>
+		        	</div>
+		        </h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

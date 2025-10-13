@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:componenteConsulta="http://java.sun.com/jsf/composite/componenteConsulta"
+      xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<composite:interface>
+	<composite:attribute name="controlador" required="true" type="br.gov.capes.sucupira.minter_dinter.solicitacao.jsf.ConsultadorSolicitacaoProgramaMinterDinterMBean" 
+		shortDescription="Managed Bean responsavel por controlar o componente"/>
+</composite:interface>
+<composite:implementation>
+	
+	<componenteVisualizacao:tituloPadrao valorCampo="Dados da Consulta"/>
+	
+	<componenteConsulta:numeroAno valorCampoAno="#{cc.attrs.controlador.ano}" idCheck="checkNumAno"
+		idCampoAno="ano" idCampoNumero="numero" valorCampoNumero="#{cc.attrs.controlador.numero}"
+		valorCheck="#{cc.attrs.controlador.checkNumeroAno}" disabledCampoAno="#{cc.attrs.controlador.disabledNumeroAno}"
+		disabledCheck="#{cc.attrs.controlador.disabledCheckNumeroAno}" rendered="#{cc.attrs.controlador.exibeNumeroAno}">
+		
+         <div class="form-grid-1" style="width: 5%;">
+         	<br/>
+         	<h:graphicImage value="/images/ico-help.png" width="24px" height="24px" 
+         	title="É possível informar apenas o ano da solicitação ou a combinação de número e ano"/>
+         </div>
+		
+	</componenteConsulta:numeroAno>
+	
+	<componenteConsulta:combo id="tipoSolicitacao" valorCheck="#{cc.attrs.controlador.checkTipoSolicitacao}" classDivCombo="form-grid-2"
+		idCombo="comboTipoSolicitacao" itensCombo="#{cc.attrs.controlador.tiposSolicitacao}" labelCombo="Tipo de Solicitação:" 
+		disabledCheck="#{cc.attrs.controlador.disabledCheckTipoSolicitacao}" valorCombo="#{cc.attrs.controlador.tipoSolicitacao.id}" 
+		idCheck="checkTipoSolicitacao" disabledCombo="#{cc.attrs.controlador.disabledTipoSolicitacao}" 
+		rendered="#{cc.attrs.controlador.exibeTipoSolicitacao}">
+		<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+	</componenteConsulta:combo>
+	
+	<componenteConsulta:combo valorCheck="#{cc.attrs.controlador.checkInstituicao}" idCombo="comboIes" itensCombo="#{cc.attrs.controlador.instituicaoEnsinoCombo}" 
+		labelCombo="Instituição de Ensino Superior:" valorCombo="#{cc.attrs.controlador.instituicao.id}" idCheck="checkComboIes" 
+		rendered="#{not empty cc.attrs.controlador.listaIes and cc.attrs.controlador.exibeInstituicao}" 
+		disabledCheck="#{cc.attrs.controlador.disabledCheckInstituicao}" disabledCombo="#{cc.attrs.controlador.disabledInstituicao}" >
+		<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+	</componenteConsulta:combo>
+	
+	<componenteConsulta:autocomplete valorCheck="#{cc.attrs.controlador.checkInstituicao}" idValorAutocomplete="#{cc.attrs.controlador.instituicao.id}" 
+		itensAutocomplete="#{instituicaoEnsinoMBean.autocompleteNacionais}" labelAutocomplete="Instituição de Ensino Superior:" 
+		valorAutocomplete="#{cc.attrs.controlador.instituicao.nmPessoa}" idCheck="checkAutocompleteIes" 
+		rendered="#{empty cc.attrs.controlador.listaIes and cc.attrs.controlador.exibeInstituicao}"
+		disabledAutocomplete="#{cc.attrs.controlador.disabledInstituicao}"/>
+	
+	<componenteConsulta:autocomplete valorCheck="#{cc.attrs.controlador.checkPrograma}" idValorAutocomplete="#{cc.attrs.controlador.programa.id}" 
+		itensAutocomplete="#{autocompleteMBean.programas}" labelAutocomplete="Programa:" valorAutocomplete="#{cc.attrs.controlador.programa.nome}" 
+		idCheck="checkAutocompletePrograma" rendered="#{cc.attrs.controlador.exibePrograma}" disabledCheck="#{cc.attrs.controlador.disabledCheckPrograma}"
+		disabledAutocomplete="#{cc.attrs.controlador.disabledPrograma}"/>
+	
+	<componenteConsulta:combo valorCheck="#{cc.attrs.controlador.checkAreaAvaliacao}" idCombo="comboAreaAvaliacao" 
+		itensCombo="#{comboBoxMBean.areasAvaliacao}" labelCombo="Área de Avaliação:" valorCombo="#{cc.attrs.controlador.areaAvaliacao.id}" 
+		idCheck="checkAreaAvaliacao" disabledCombo="#{cc.attrs.controlador.disabledAreaAvaliacao}" rendered="#{cc.attrs.controlador.exibeAreaAvaliacao}"
+		disabledCheck="#{cc.attrs.controlador.disabledCheckAreaAvaliacao}" >
+		<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+	</componenteConsulta:combo>
+	
+	<componenteConsulta:combo itensCombo="#{cc.attrs.controlador.situacoesSolicitacao}" labelCombo="Situação:" 
+		valorCombo="#{cc.attrs.controlador.statusSolicitacao.status}" classDivCombo="form-grid-2"
+		valorCheck="#{cc.attrs.controlador.checkStatusSolicitacao}" idCheck="checkSituacaoSolicitacao"
+		disabledCheck="#{cc.attrs.controlador.disabledCheckStatusSolicitacao}" disabledCombo="#{cc.attrs.controlador.disabledStatusSolicitacao}"
+		rendered="#{cc.attrs.controlador.exibeStatusSolicitacao}">
+		<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+	</componenteConsulta:combo>
+	
+	<componenteConsulta:periodo id="periodo" idCampoFim="periodoFim" idCampoInicio="periodoInicio" 
+		valorCampoInicio="#{cc.attrs.controlador.periodoInicio}" rendered="#{cc.attrs.controlador.exibePeriodo}"
+		disabledCheck="#{cc.attrs.controlador.disabledCheckPeriodo}" disabledCampoFim="#{cc.attrs.controlador.disabledPeriodo}"
+		disabledCampoInicio="#{cc.attrs.controlador.disabledPeriodo}" valorCampoFim="#{cc.attrs.controlador.periodoFim}" 
+		labelCampo="Período da Solicitação:" idCheck="checkPeriodo" valorCheck="#{cc.attrs.controlador.checkPeriodo}"
+		>
+	</componenteConsulta:periodo>
+	
+	<componenteConsulta:combo itensCombo="#{cc.attrs.controlador.tiposMinterDinter}" rendered="#{cc.attrs.controlador.exibeTipoMinterDinter}"
+		labelCombo="Tipo de Projeto:" valorCombo="#{cc.attrs.controlador.tipoMinterDinter.id}" classDivCombo="form-grid-2"
+		disabledCheck="#{cc.attrs.controlador.disabledCheckTipoMinterDinter}" disabledCombo="#{cc.attrs.controlador.disabledTipoMinterDinter}"
+		idCheck="checkTipoMinterDinter" idCombo="comboTipoMinterDinter" valorCheck="#{cc.attrs.controlador.checkTipoMinterDinter}">
+		<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+	</componenteConsulta:combo>
+	
+	<componenteConsulta:grupoBotoes idBotaoCancelar="botaoCancelar" idBotaoConsulta="botaoConsulta" 
+		acaoBotaoConsulta="#{cc.attrs.controlador.consulta}"
+		acaoBotaoCancelar="#{cc.attrs.controlador.cancelar}">
+	</componenteConsulta:grupoBotoes>
+</composite:implementation>
+</html>

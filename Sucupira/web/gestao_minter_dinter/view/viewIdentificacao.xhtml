@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<br/>
+		
+		<table class="listagem">
+			<caption>Identificação do Projeto</caption>
+			<tr>
+				<td>
+					<b><h:outputLabel value="#{consultadorPropostaMinterDinterMBean.tituloConceito}"/></b>
+				</td>
+				<td>
+					<h:outputLabel value="#{consultadorPropostaMinterDinterMBean.conceitoCurso}"/>
+				</td>
+			</tr>
+			
+			<tr>
+				<td>
+					<b><h:outputLabel value="Data de Recomendação:"/></b>
+				</td>
+				<td>
+					<h:outputLabel value="#{consultadorPropostaMinterDinterMBean.dataRecomendacao}"/>
+				</td>
+			</tr>
+			
+			<tr>
+				<td>
+					<b><h:outputLabel value="Ano de Início:"/></b>
+				</td>
+				<td>
+					<h:outputLabel value="#{consultadorPropostaMinterDinterMBean.anoInicioPrograma}"/>
+				</td>
+			</tr>
+			
+			<tr>
+				<td>
+					<b><h:outputLabel value="Número Total de Vagas Previstas:"/></b>
+				</td>
+				<td>
+					<h:outputLabel value="#{consultadorPropostaMinterDinterMBean.objView.qtVagasPrevistas}"/>
+				</td>
+			</tr>
+			
+			<tr>
+				<td>
+					<b><h:outputLabel value="Número total de vagas previstas para membros da própria instituição receptora:"/></b>
+				</td>
+				<td>
+					<h:outputLabel value="#{consultadorPropostaMinterDinterMBean.objView.qtvagasDocentesPrevistas}"/>
+				</td>
+			</tr>
+			<h:panelGroup rendered="#{!consultadorPropostaMinterDinterMBean.objView.internacional}">
+				<tr>
+					<td>
+						<b><h:outputLabel value="O programa já submeteu Projeto(s) de Cooperação entre Instituições?"/></b>
+					</td>
+					<td>
+						<h:outputLabel value="SIM" rendered="#{not empty consultadorPropostaMinterDinterMBean.objView.projetosAntigosPromotor}"/>
+						<h:outputLabel value="NÃO" rendered="#{empty consultadorPropostaMinterDinterMBean.objView.projetosAntigosPromotor}"/>
+					</td>
+				</tr>
+				<!-- 21/11/24 novos campos redmine 66148 -->
+				<c:if test="${consultadorPropostaMinterDinterMBean.exibirProjetoAprovadoAntigo == true }">
+				<tr>
+					<td><b><h:outputLabel value="O projeto foi Aprovado ?"/></b>	</td>
+					<td>
+						<h:outputLabel value="SIM" rendered="#{consultadorPropostaMinterDinterMBean.exibirProjetoAprovadoAntigo == true }"/>
+						<h:outputLabel value="NÃO" rendered="#{consultadorPropostaMinterDinterMBean.exibirProjetoAprovadoAntigo == false }"/>
+					</td>
+				</tr>
+				</c:if>
+				<c:if test="${not empty consultadorPropostaMinterDinterMBean.descricaoExecucao }">
+				<tr>
+					<td><b><h:outputLabel value="Descrição da execução do projeto (número de discentes titulados; número de teses e dissertações defendidas e autoavaliação sobre as atividades e objetivos alcançados com o projeto)?"/></b>	</td>
+						<td style="width: 1%;">
+							<a4j:commandLink render="projeto" oncomplete="openModalExecucaoProjeto();" action="#{consultadorPropostaMinterDinterMBean.visualizarExecucaoProjeto(consultadorPropostaMinterDinterMBean.objView)}">
+								<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+							</a4j:commandLink>
+						</td>
+				</tr>
+				</c:if>
+				<!-- Fim -->
+				<tr>
+					<td>
+						<b><h:outputLabel value="A Instituição Receptora já foi atendida por Projeto(s) de Cooperação entre Instituições?"/></b>
+					</td>
+					<td>
+						<h:outputLabel value="SIM" rendered="#{not empty consultadorPropostaMinterDinterMBean.objView.projetosAntigosReceptora}"/>
+						<h:outputLabel value="NÃO" rendered="#{empty consultadorPropostaMinterDinterMBean.objView.projetosAntigosReceptora}"/>
+					</td>
+				</tr>
+			</h:panelGroup>
+			
+			
+		</table>
+		
+		<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.objView.possuiPromotor and !consultadorPropostaMinterDinterMBean.objView.internacional}">
+			<br/>
+			<table class="listagem">
+				<caption>Projetos Submetidos</caption>
+				<thead>
+					<tr>
+						<td><b><h:outputLabel value="Número/Ano"/></b>	</td>
+						<td><b><h:outputLabel value="Instituição Receptora"/></b></td>
+						<td style="width: 1%;"></td>
+					</tr>
+				</thead>
+				<ui:repeat var="projeto" value="#{consultadorPropostaMinterDinterMBean.objView.projetosPromotor}">
+					<tr>
+						<td>
+							<h:outputLabel value="#{projeto.numeroAno}"/>
+						</td>
+						<td>
+							<h:outputLabel value="#{projeto.iesReceptora.nomeSigla}"/>
+						</td>
+						<td style="width: 1%;">
+							<a4j:commandLink render="projeto" oncomplete="openModalProjeto();" action="#{identificacaoProjetoMinterDinterMBean.visualizarProjeto(projeto)}">
+								<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+							</a4j:commandLink>
+						</td>
+					</tr>
+				</ui:repeat>
+				<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.objView.programasPromotor != null and not empty consultadorPropostaMinterDinterMBean.objView.programasPromotor}">
+					<ui:repeat var="p" value="#{consultadorPropostaMinterDinterMBean.objView.programasPromotor}">
+						<tr>
+							<td>
+								<h:outputLabel value="#{p.codigoProposta}"/>
+							</td>
+							<td>
+								<h:outputLabel value="#{p.descricaoIesReceptora}"/>
+							</td>
+							<td style="width: 1%;">
+								<a4j:commandLink render="programa" oncomplete="openModalPrograma();" action="#{identificacaoProjetoMinterDinterMBean.visualizarPrograma(p)}">
+									<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+								</a4j:commandLink>
+							</td>
+						</tr>
+					</ui:repeat>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.objView.projetosAntigosPromotor != null and not empty consultadorPropostaMinterDinterMBean.objView.projetosAntigosPromotor}">
+					<ui:repeat var="projeto" value="#{consultadorPropostaMinterDinterMBean.objView.projetosAntigosPromotor}">
+						<tr>
+							<td>
+								<h:outputLabel value=" - "/>
+							</td>
+							<td>
+								<h:outputLabel value="#{projeto.iesReceptora.nomeSigla}"/>
+							</td>
+							<td style="width: 1%;">
+								<a4j:commandLink render="projetoAntigo" oncomplete="openModalProjetoAntigo();" action="#{identificacaoProjetoMinterDinterMBean.visualizarAntigos(projeto)}">
+									<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+								</a4j:commandLink>
+							</td>
+						</tr>
+					</ui:repeat>
+				</h:panelGroup>
+			</table>
+		</h:panelGroup>
+		
+		<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.objView.possuiReceptor}">
+			<br/>
+			<table class="listagem">
+				<caption>Projetos Implementados na Instituição Receptora</caption>
+				<thead>
+					<tr>
+						<td><b><h:outputLabel value="Número/Ano"/></b>	</td>
+						<td><b><h:outputLabel value="Programa Promotor"/></b></td>
+						<td style="width: 1%;"></td>
+					</tr>
+				</thead>
+				<ui:repeat var="projeto" value="#{consultadorPropostaMinterDinterMBean.objView.projetosReceptor}">
+					<tr>
+						<td>
+							<h:outputLabel value="#{projeto.numeroAno}"/>
+						</td>
+						<td>
+							<h:outputLabel value="#{projeto.programa.nome}"/>
+						</td>
+						<td style="width: 1%;">
+							<a4j:commandLink render="projeto" oncomplete="openModalProjeto();" action="#{identificacaoProjetoMinterDinterMBean.visualizarProjeto(projeto)}">
+								<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+							</a4j:commandLink>
+						</td>
+					</tr>
+				</ui:repeat>
+				<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.objView.programasReceptor != null and not empty consultadorPropostaMinterDinterMBean.objView.programasReceptor}">
+					<ui:repeat var="p" value="#{consultadorPropostaMinterDinterMBean.objView.programasReceptor}">
+						<tr>
+							<td>
+								<h:outputLabel value="#{p.codigoProposta}"/>
+							</td>
+							<td>
+								<h:outputLabel value="#{p.programaIes.programa.nome}"/>
+							</td>
+							<td style="width: 1%;">
+								<a4j:commandLink render="programa" oncomplete="openModalPrograma();" action="#{identificacaoProjetoMinterDinterMBean.visualizarPrograma(p)}">
+									<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+								</a4j:commandLink>
+							</td>
+						</tr>
+					</ui:repeat>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.objView.projetosAntigosReceptora != null and not empty consultadorPropostaMinterDinterMBean.objView.projetosAntigosReceptora}">
+					<ui:repeat var="projeto" value="#{consultadorPropostaMinterDinterMBean.objView.projetosAntigosReceptora}">
+						<tr>
+							<td>
+								<h:outputLabel value=" - "/>
+							</td>
+							<td>
+								<h:outputLabel value="#{projeto.programa.nome}"/>
+							</td>
+							<td style="width: 1%;">
+								<a4j:commandLink render="projetoAntigo" oncomplete="openModalProjetoAntigo();" action="#{identificacaoProjetoMinterDinterMBean.visualizarAntigos(projeto)}">
+									<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+								</a4j:commandLink>
+							</td>
+						</tr>
+					</ui:repeat>
+				</h:panelGroup>
+			</table>
+		</h:panelGroup>
+		
+		<h:form id="formModalProjeto">
+			<div id="modalProjeto" title="Projeto">
+				<h:panelGroup id="projeto">
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Número/Ano"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{identificacaoProjetoMinterDinterMBean.projetoMDView.numeroAno}"/>
+						</div>
+					</div>
+					
+					<c:if test="${identificacaoProjetoMinterDinterMBean.projetoMDView.iesReceptora != null}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Instituição Receptora"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{identificacaoProjetoMinterDinterMBean.projetoMDView.iesReceptora.nomeSigla}"/>
+							</div>
+						</div>
+					</c:if>
+					
+					<c:if test="${identificacaoProjetoMinterDinterMBean.projetoMDView.programa != null}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Programa Promotor"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{identificacaoProjetoMinterDinterMBean.projetoMDView.programa.nome}"/>
+							</div>
+						</div>
+					</c:if>
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="O projeto foi aprovado?"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="SIM" rendered="#{identificacaoProjetoMinterDinterMBean.projetoMDView.aprovado}"/>
+							<h:outputText value="NÃO" rendered="#{!identificacaoProjetoMinterDinterMBean.projetoMDView.aprovado}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Situação do Projeto:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{identificacaoProjetoMinterDinterMBean.projetoMDView.situacao.tipo.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Nível:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{identificacaoProjetoMinterDinterMBean.projetoMDView.tipo.descricao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Número total de Vagas ofertadas:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{identificacaoProjetoMinterDinterMBean.projetoMDView.qtVagasPrevistas}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Data de Submissão:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{identificacaoProjetoMinterDinterMBean.projetoMDView.dataCadastro}"/>
+						</div>
+					</div>
+				
+				</h:panelGroup>
+			</div>
+		</h:form>	
+		
+		<h:form id="formModalProjetoAntigo">
+			<div id="modalProjetoAntigo" title="Projeto Antigo">
+				<h:panelGroup id="projetoAntigo">
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Número/Ano"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="-"/>
+						</div>
+					</div>
+					
+					<c:if test="${identificacaoProjetoMinterDinterMBean.projetoMDView.iesReceptora != null}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Instituição Receptora"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{identificacaoProjetoMinterDinterMBean.projetoAntigoMDView.iesReceptora.nomeSigla}"/>
+							</div>
+						</div>
+					</c:if>
+					
+					<c:if test="${identificacaoProjetoMinterDinterMBean.projetoAntigoMDView.programa != null}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Programa Promotor"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{identificacaoProjetoMinterDinterMBean.projetoAntigoMDView.programa.nome}"/>
+							</div>
+						</div>
+					</c:if>
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="O projeto foi aprovado?"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="SIM" rendered="#{identificacaoProjetoMinterDinterMBean.projetoAntigoMDView.projetoAprovado}"/>
+							<h:outputText value="NÃO" rendered="#{!identificacaoProjetoMinterDinterMBean.projetoAntigoMDView.projetoAprovado}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Situação do Projeto:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="-"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Nível:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{identificacaoProjetoMinterDinterMBean.projetoAntigoMDView.tipo.descricao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Número total de Vagas ofertadas:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{identificacaoProjetoMinterDinterMBean.projetoAntigoMDView.qtVagasOfertadas}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Data de Submissão:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{identificacaoProjetoMinterDinterMBean.projetoAntigoMDView.dhSubmissao}"/>
+						</div>
+					</div>
+				
+				</h:panelGroup>
+			</div>
+		</h:form>
+		
+		<h:form id="formModalPrograma">
+			<div id="modalPrograma" title="Programa">
+				<h:panelGroup id="programa">
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Número/Ano"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{identificacaoProjetoMinterDinterMBean.programaMDView.codigoProposta}"/>
+						</div>
+					</div>
+					
+					<c:if test="${identificacaoProjetoMinterDinterMBean.programaMDView.instituicoes != null}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Instituição Receptora"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{identificacaoProjetoMinterDinterMBean.programaMDView.descricaoIesReceptora}"/>
+							</div>
+						</div>
+					</c:if>
+					
+					<c:if test="${identificacaoProjetoMinterDinterMBean.programaMDView.programa != null}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Programa Promotor"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{identificacaoProjetoMinterDinterMBean.programaMDView.programa.nome}"/>
+							</div>
+						</div>
+					</c:if>
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="O projeto foi aprovado?"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value=" - "/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Situação do Projeto:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value=" - "/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Nível:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{identificacaoProjetoMinterDinterMBean.programaMDView.tipo.descricao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Número total de Vagas ofertadas:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value=" - "/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Data de Submissão:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value=" - "/>
+						</div>
+					</div>
+				
+				</h:panelGroup>
+			</div>
+		</h:form>
+		<!-- 26/11/24 Redmine 66148 -->	
+		<h:form id="formModalExecucaoProjeto">
+			<div id="modalExecucaoProjeto" title="Descrição da execução do projeto (número de discentes titulados; número de teses e dissertações defendidas e autoavaliação sobre as atividades e objetivos alcançados com o projeto)">
+				<h:panelGroup id="execucaoProjeto">
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 100%;">
+							<b><h:outputText value="#{consultadorPropostaMinterDinterMBean.descricaoExecucao}"/></b>
+						</div>
+					</div>
+				</h:panelGroup>
+			</div>
+		</h:form>
+		
+		<script type="text/javascript">
+			jQuery(getId("modalProjeto")).dialog({
+				width: 850,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalProjeto(){
+				jQuery(getId("modalProjeto")).dialog("open");
+			};
+		</script>
+		
+		<script type="text/javascript">
+			jQuery(getId("modalProjetoAntigo")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalProjetoAntigo(){
+				jQuery(getId("modalProjetoAntigo")).dialog("open");
+			};
+		</script>
+		
+		<script type="text/javascript">
+			jQuery(getId("modalPrograma")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalPrograma(){
+				jQuery(getId("modalPrograma")).dialog("open");
+			};
+		</script>
+		
+		<script type="text/javascript">
+			jQuery(getId("modalExecucaoProjeto")).dialog({
+				width: 800,
+				height: 200,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalExecucaoProjeto(){
+				jQuery(getId("modalExecucaoProjeto")).dialog("open");
+			};
+		</script>
+		
+		
+	</ui:composition>
+	
+</html>

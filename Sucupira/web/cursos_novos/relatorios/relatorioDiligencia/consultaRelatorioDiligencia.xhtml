@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo>
+            <li>Relatório de Diligencias</li>
+            <li>Consultar</li>
+        </sucupira:linkModulo>
+    </ui:define>
+
+    <ui:define name="conteudo">
+        <h:form id="form">
+            <sucupira:filtrosRelatorioDiligencias renderFiltroAdmissibilidade="#{true}"/>
+
+            <h:panelGroup layout="block" rendered="#{not empty relatorioDiligenciaMBean.mapaPropostas}">
+                <div class="grid_16 painel azul redirectResult">
+                    <div class="conteudo-painel">
+                        <div class="area-legendas">
+			        			<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+                            <c:if test="#{relatorioDiligenciaMBean.visualizar or !relatorioDiligenciaMBean.relatorio}">
+									<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</span>
+                            </c:if>
+                            <c:if test="#{relatorioDiligenciaMBean.reconsideracao}">
+									<span>
+										<h:graphicImage value="/images/icones/comprovante.png"/>: Emitir comprovante
+									</span>
+                            </c:if>
+                            <c:if test="#{relatorioDiligenciaMBean.homologar || relatorioDiligenciaMBean.analisar || relatorioDiligenciaMBean.reconsiderar || relatorioDiligenciaMBean.cancelar || relatorioDiligenciaMBean.operacao}">
+									<span>
+										<h:graphicImage value="/images/selecionar.png"/>
+										 :
+										<h:outputText rendered="#{relatorioDiligenciaMBean.analisar}"
+                                                      value="Analisar "/>
+										<h:outputText rendered="#{relatorioDiligenciaMBean.homologar}"
+                                                      value="Homologar "/>
+										<h:outputText rendered="#{relatorioDiligenciaMBean.reconsiderar}"
+                                                      value="Reconsiderar "/>
+										<h:outputText rendered="#{relatorioDiligenciaMBean.cancelar}"
+                                                      value="Solicitar Cancelamento "/>
+										<h:outputText rendered="#{relatorioDiligenciaMBean.operacao}"
+                                                      value="#{relatorioDiligenciaMBean.textoOperacao}"/>
+									</span>
+                            </c:if>
+                            <c:if test="#{relatorioDiligenciaMBean.relatorio}">
+									<span>
+										<h:graphicImage value="/images/relatorio.png"/>
+										:
+										<h:outputText rendered="#{relatorioDiligenciaMBean.relatorio}"
+                                                      value="Gerar Relatório "/>
+									</span>
+                            </c:if>
+                        </div>
+
+                        <div class="form-container">
+                            <table class="listagem tablesorter">
+                                <caption>Diligências</caption>
+                            </table>
+                            <div class="form-container">
+                                <div class="form-grid-4" align="center">
+                                    <b><h:outputText
+                                            value="Total de Diligências: #{relatorioDiligenciaMBean.qteTotalPropostas}"/></b>
+                                </div>
+                            </div>
+                            <table class="listagem tablesorter">
+
+                                <thead>
+                                <tr>
+                                    <th class="noSorter">Nº/Ano da Proposta</th>
+                                    <th>Nº/Ano Diligência</th>
+                                    <th>Tipo da Diligência</th>
+                                    <th>IES</th>
+                                    <th>Programa</th>
+                                    <th>Modalidade</th>
+                                    <c:if test="#{relatorioDiligenciaMBean.exibirHistorico()}">
+                                        <th>Situação</th>
+                                    </c:if>
+                                </tr>
+                                </thead>
+
+                                <c:forEach items="#{relatorioDiligenciaMBean.listaInstituicao}" var="ies">
+
+                                    <c:set var="propostas" value="#{relatorioDiligenciaMBean.mapaPropostas[ies]}"/>
+
+                                    <ui:repeat var="p" value="#{propostas}">
+
+                                        <tr>
+                                            <td>
+                                                <h:outputText value="#{p.numeroAno}"/>
+                                            </td>
+
+                                            <td>
+                                                <h:outputText
+                                                        value="#{p.numeroAnoDiligencia}"/>
+                                            </td>
+                                            <td>
+                                                <h:outputText
+                                                        value="#{p.tipoSituacaoDiligencia}"/>
+                                            </td>
+                                            <td>
+                                                <h:outputText value="#{ies.sgInstituicaoEnsino}"/>
+                                            </td>
+                                            <td>
+                                                <h:outputText value="#{p.nomePrograma}" />
+                                            </td>
+                                            <td>
+                                                <h:outputText value="#{p.modalidade.nome}"/>
+                                            </td>
+                                            <c:if test="#{relatorioDiligenciaMBean.exibirHistorico()}">
+                                                <td>
+                                                    <h:outputText value="#{p.getSituacao().getTipo().getNome()}"/>
+                                                </td>
+                                            </c:if>
+
+                                            <c:if test="#{!relatorioDiligenciaMBean.relatorio or relatorioDiligenciaMBean.visualizar}">
+                                                <td class="noSorter">
+                                                    <h:commandLink
+                                                            action="#{relatorioDiligenciaMBean.visualizarProposta(p)}">
+                                                        <h:graphicImage value="/images/lupa.png" alt="Visualizar"
+                                                                        title="Visualizar"/>
+                                                    </h:commandLink>
+                                                </td>
+                                            </c:if>
+
+                                            <c:if test="#{relatorioDiligenciaMBean.reconsideracao}">
+                                                <td class="noSorter">
+
+                                                    <h:commandLink
+                                                            rendered="#{relatorioDiligenciaMBean.possuiComprovante(p)}"
+                                                            render="modal"
+                                                            action="#{relatorioDiligenciaMBean.gerarComprovante(p, false)}"
+                                                            target="_blank">
+                                                        <h:graphicImage value="/images/icones/comprovante.png"
+                                                                        alt="Emitir Comprovante"
+                                                                        title="Emitir Comprovante"/>
+                                                    </h:commandLink>
+
+                                                    <h:graphicImage
+                                                            rendered="#{!relatorioDiligenciaMBean.possuiComprovante(p)}"
+                                                            value="/images/icones/comprovante_off.png"
+                                                            alt="Emitir Comprovante" title="Emitir Comprovante"/>
+
+                                                </td>
+                                            </c:if>
+                                            <c:if test="#{relatorioDiligenciaMBean.relatorio}">
+                                                <td class="noSorter">
+                                                    <h:commandLink render="modal"
+                                                                   action="#{relatorioGeralPropostaMBean.gerarRelatorio(p,false)}"
+                                                                   target="_blank">
+                                                        <h:graphicImage value="/images/relatorio.png"
+                                                                        alt="Gerar Relatório" title="Gerar Relatório"/>
+                                                    </h:commandLink>
+                                                </td>
+                                            </c:if>
+
+                                            <c:if test="#{relatorioDiligenciaMBean.homologar}">
+                                                <td class="noSorter">
+                                                    <h:commandLink
+                                                            action="#{homologarPropostaCoordenadorMBean.preHomologar(p)}">
+                                                        <h:graphicImage value="/images/selecionar.png" alt="Homologar"
+                                                                        title="Homologar"/>
+                                                    </h:commandLink>
+                                                </td>
+                                            </c:if>
+
+                                            <c:if test="#{relatorioDiligenciaMBean.reconsiderar}">
+                                                <td class="noSorter">
+                                                    <h:commandLink
+                                                            action="#{homologarReconsideracaoMBean.preReconsiderar(p)}">
+                                                        <h:graphicImage value="/images/selecionar.png"
+                                                                        alt="Reconsiderar" title="Reconsiderar"/>
+                                                    </h:commandLink>
+                                                </td>
+                                            </c:if>
+
+                                            <c:if test="#{relatorioDiligenciaMBean.analisar}">
+                                                <td class="noSorter">
+                                                    <h:commandLink
+                                                            action="#{analiseTecnicaPropostaMBean.preAnalisar(p)}">
+                                                        <h:graphicImage value="/images/selecionar.png" alt="Analisar"
+                                                                        title="Analisar"/>
+                                                    </h:commandLink>
+                                                </td>
+                                            </c:if>
+
+                                            <c:if test="#{relatorioDiligenciaMBean.cancelar}">
+                                                <td class="noSorter">
+                                                    <h:commandLink
+                                                            action="#{solCancelamentoPropostaMBean.preCancelar(p)}"
+                                                            rendered="#{solCancelamentoPropostaMBean.isHabilitaSolicitarCancelamento(p)}">
+                                                        <h:graphicImage value="/images/selecionar.png"
+                                                                        alt="Solicitar Cancelamento"
+                                                                        title="Solicitar Cancelamento"/>
+                                                    </h:commandLink>
+                                                    <h:graphicImage value="/images/selecionar_off.png"
+                                                                    alt="Solicitar Cancelamento"
+                                                                    title="Essa proposta não foi homologada pela pró-reitoria ou já foi cancelada anteriormente"
+                                                                    rendered="#{!solCancelamentoPropostaMBean.isHabilitaSolicitarCancelamento(p)}"/>
+                                                </td>
+                                            </c:if>
+
+                                            <c:if test="#{relatorioDiligenciaMBean.operacao}">
+                                                <td class="noSorter">
+                                                    <h:commandLink
+                                                            action="#{relatorioDiligenciaMBean.selecionarOperacao(p)}">
+                                                        <h:graphicImage value="/images/selecionar.png"
+                                                                        alt="#{relatorioDiligenciaMBean.textoOperacao}"
+                                                                        title="#{relatorioDiligenciaMBean.textoOperacao}"/>
+                                                    </h:commandLink>
+                                                </td>
+                                            </c:if>
+                                        </tr>
+                                    </ui:repeat>
+
+                                </c:forEach>
+                            </table>
+                            <sucupira:paginacao valueMBean="#{relatorioDiligenciaMBean}" reRender="form"/>
+                        </div>
+                    </div>
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>

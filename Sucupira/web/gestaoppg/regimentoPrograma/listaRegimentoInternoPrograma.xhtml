@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+		"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:ui="http://java.sun.com/jsf/facelets"
+	  xmlns:h="http://java.sun.com/jsf/html"
+	  xmlns:f="http://java.sun.com/jsf/core"
+	  xmlns:c="http://java.sun.com/jsp/jstl/core"
+	  xmlns:a4j="http://richfaces.org/a4j"
+	  xmlns:rich="http://richfaces.org/rich"
+	  xmlns:t="http://myfaces.apache.org/tomahawk"
+	  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li><h:outputText value="Regimento dos Programas"/></li>
+			<li>
+				<h:outputText value="Listar regimentos de programos" />
+			</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form id="form" enctype="multipart/form-data">
+			<div class="grid_16 painel">
+				<div class="area-legendas destaque">
+					<h:commandLink id="btnListar" action="#{regimentoInternoProgramaMBean.iniciaCadastro}">
+						<h:graphicImage value="/images/adicionar.png" />
+						Cadastrar regimento de Programa
+					</h:commandLink>
+				</div>
+			</div>
+			<div class="conteudo-painel redirectResult">
+			<div class="area-legendas">
+				<span>
+					<h:outputText value="Legenda:"/>
+				</span>
+				<h:panelGroup rendered="#{regimentoInternoProgramaMBean.listaResultado.size() > 0}">
+					<span>
+						<h:graphicImage value="/images/alterar.png"/>: Alterar regimento
+					</span>
+					<span>
+						<h:graphicImage value="/images/remover.png"/>: Remover regimento
+					</span>
+
+					<div class="titulo listagem"></div>
+					<table class="listagem tablesorter">
+
+						<ui:repeat value="#{regimentoInternoProgramaMBean.mapaProgramaIES.keySet().toArray()}" var="ies">
+							<h:outputLabel value="#{ies}" />
+							<ui:repeat value="#{regimentoInternoProgramaMBean.mapaProgramaIES.get(ies)}" var="programaIes">
+								<thead>
+								<h:outputLabel value="#{programaIes}" />
+								<tr>
+									<th>Vigente?</th>
+									<th>Início de vigência</th>
+									<th>Data de Dadastro</th>
+									<th>Responsável pelo Cadastro</th>
+									<th></th>
+									<th></th>
+									<th></th>
+								</tr>
+								</thead>
+								<tbody>
+								<ui:repeat value="#{regimentoInternoProgramaMBean.mapRegimentoPrograma.get(programaIes)}" var="regimento">
+									<tr>
+										<td><h:outputLabel value="#{regimento.vigencia}" /></td>
+										<td><h:outputLabel value="#{regimento.dtVigencia}" /></td>
+										<td>
+											<h:outputText value="#{regimento.dtCadastro}">
+												<f:convertDateTime locale="pt,BR" dateStyle="long" pattern="dd/MM/yyyy HH:mm" />
+											</h:outputText>
+
+										</td>
+										<td><h:outputText value="#{regimento.nmResponsavelCadastro}"/></td>
+										<h:panelGroup>
+											<td style="width: 1%;">
+												<h:commandLink action="#{regimentoInternoProgramaMBean.preAlterar}">
+													<f:param name="idRegimento" value="#{item.idRegimento}" />
+													<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar" />
+												</h:commandLink>
+											</td>
+											<td style="width: 1%;">
+												<h:commandLink action="#{regimentoInternoProgramaMBean.removerRegimento}" title="Remover">
+													<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" />
+													<f:param name="idRegimento" value="#{item.idRegimento}" />
+												</h:commandLink>
+											</td>
+											<td>
+												<h:commandLink value="#{item.nmArquivo}" actionListener="#{arquivoMBean.recuperaArquivo(item.idDocumento)}" />
+											</td>
+										</h:panelGroup>
+									</tr>
+								</ui:repeat>
+								</tbody>
+							</ui:repeat>
+						</ui:repeat>
+
+					</table>
+
+					<sucupira:paginacao valueMBean="#{regimentoInternoProgramaMBean}" reRender="formConsulta" />
+				</h:panelGroup>
+			</div>
+			</div>
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="form-container">
+						<h:panelGroup id="documentos">
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="btnCancelar2" style="width: 15%;" value="Fechar"
+													 onclick="javascript:window.close()"/>
+								</div>
+							</div>
+						</h:panelGroup>
+
+					</div>
+
+
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

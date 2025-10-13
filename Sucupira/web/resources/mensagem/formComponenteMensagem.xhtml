@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<composite:interface>
+  <composite:attribute name="mBean" required="true" shortDescription="Indica o MBean que será utilizado para gerenciar as variáveis e os métodos da consulta." type="br.gov.capes.sucupirabase.mensagem.jsf.ControladorMensagemMBean"/>
+  <composite:attribute name="operacaoCadastrar" required="true" shortDescription="Indica a operação que será realizada" />
+  <composite:attribute name="mensagem" required="true" shortDescription="Objeto mensagem." />
+</composite:interface>
+
+<composite:implementation>
+
+  <div class="form-container">
+    <div class="form-grid-2 obrigatorio">
+      <h:outputLabel for="titulo" value="Título:" />
+      <h:inputText id="titulo" value="#{cc.attrs.mensagem.titulo}" maxlength="100" 
+        onkeydown="limitarCampo(this, 100);" onkeyup="limitarCampo(this, 100);" onblur="limitarCampo(this, 100);"/>
+    </div>
+    
+    <div class="form-grid-4 obrigatorio">
+      <h:outputLabel for="descricao" value="Descrição" style="display: inline-table; margin-top: 10px;" />
+      <h:commandButton styleClass="btn" style="float: right; display: inline-table; padding: 2px 10px; margin-right: 3px; background: none; background-color: #028cd0; text-shadow: none; color: white;" value="Adicionar Link">
+      	<a4j:ajax execute="descricao" event="click" oncomplete="openModalAddLink(); return false;"/>
+      </h:commandButton> 
+      <h:inputTextarea id="descricao" rows="5" maxlength="4000" value="#{cc.attrs.mensagem.descricao}"
+        onkeydown="limitarCampo(this, 4000);contarCaracteres(this,'qtdDescricao');" 
+        onkeyup="limitarCampo(this, 4000);contarCaracteres(this,'qtdDescricao');"
+        onblur="limitarCampo(this, 4000);contarCaracteres(this,'qtdDescricao');"/>
+      Quantidade de caracteres digitados:  
+      <span id="qtdDescricao">${empty cc.attrs.mensagem.descricao.length() ? '0' : cc.attrs.mensagem.descricao.length()}</span>/4000
+    </div>
+    
+    <div class="form-grid-1 obrigatorio" style="width: 15%;">
+      <h:outputLabel value="Data Inicial"/>
+	  <rich:calendar converter="dateConverter" maxlength="10" id="dhInicio" datePattern="dd/MM/yyyy" inputStyle="width: 70%;"
+        value="#{cc.attrs.mensagem.dhInicio}" enableManualInput="true" title="Data Inicial"
+        oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+    </div>
+	
+    <div class="form-grid-1 obrigatorio"  style="width: 15%;">
+	  <h:outputLabel value="Hora de Início"/>
+	  <h:inputText id="horaInicio" size="4" maxlength="5" style="width: 30%;" alt="time" value="#{cc.attrs.mBean.horaInicio}"/>
+    </div>
+	
+    <div class="form-grid-1" style="width: 15%;">	
+	  <h:outputLabel value="Data Final"/>
+   	  <rich:calendar converter="dateConverter" maxlength="10" id="dhFim" datePattern="dd/MM/yyyy" inputStyle="width: 70%;"
+        value="#{cc.attrs.mensagem.dhFim}" enableManualInput="true" title="Data Final"
+        oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+    </div>
+	
+    <div class="form-grid-1" style="width: 15%;">
+	  <h:outputLabel value="Hora de Fim"/>
+	  <h:inputText id="horaFim" size="4" maxlength="5" style="width: 30%;" alt="time" value="#{cc.attrs.mBean.horaFim}"/>
+    </div>
+  
+    <composite:insertChildren />
+    
+    <div class="form-grid-4" align="center">
+      <h:commandButton id="cadastrar" styleClass="btn" value="#{cc.attrs.mBean.descricaoBotao}" action="#{cc.attrs.mBean.cadastrar}" style="width: 15%;" />
+      <h:commandButton id="cancelar" styleClass="btn" value="Cancelar" action="#{cc.attrs.mBean.cancelar}" onclick="if(!cancelarOperacao()) return false" style="width: 15%;" immediate="true" />
+	</div>
+  </div>
+  
+</composite:implementation>
+</html>

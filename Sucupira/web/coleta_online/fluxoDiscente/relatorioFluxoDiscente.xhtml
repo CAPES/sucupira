@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			<h2>Relatório de Fluxo Discente</h2>
+			
+				<table>
+					<tr>
+						<td colspan="7">
+							<div class="titulo cinza">
+								<b>Dados Básicos do Programa</b>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<td style="width: 19%"><b><h:outputText value="Nome:"/></b></td>
+						<td colspan="6"><h:outputText id="nomeProg" value="#{fluxoDiscenteMBean.obj.nome}"/></td>
+					</tr>
+					<tr>
+						<td><b><h:outputText value="Código:"/></b></td>
+						<td colspan="6"><h:outputText id="codProg" value="#{fluxoDiscenteMBean.obj.codigo}"/></td>
+					</tr>
+					<tr>
+						<td><b><h:outputText value="Área Básica:"/></b></td>
+						<td colspan="6"><h:outputText id="codNomeAreaProg" value="#{fluxoDiscenteMBean.obj.areaConhecimento.codigoNome}"/></td>
+					</tr>
+					<tr>
+						<td><b><h:outputText value="Área de Avaliação:"/></b></td>
+						<td colspan="6"><h:outputText id="areaAvProg" value="#{fluxoDiscenteMBean.obj.areaConhecimento.areaAvaliacao.nome}"/></td>
+					</tr>
+					<tr>
+						<td><b><h:outputText value="Regime Letivo:"/></b></td>
+						<td colspan="6"><h:outputText id="tipoRegLetivoProg" value="#{fluxoDiscenteMBean.programaTipoRegimeLetivo.tipoRegimeLetivo.denominacao}"/></td>
+					</tr>
+					<tr>
+						<td><b><h:outputText value="Situação:"/></b></td>
+						<td colspan="6"><h:outputText id="sitProg" value="#{fluxoDiscenteMBean.obj.situacaoPrograma.tipoSituacao.denominacao}"/></td>
+					</tr>
+					<tr>
+						<td><b><h:outputText value="Ano Base:"/></b></td>
+						<td colspan="6"><h:outputText id="anoBase" value="#{fluxoDiscenteMBean.anoBaseConsulta}"/></td>
+					</tr>
+				</table>
+				<br/>
+				<table>
+					<tr>
+						<td colspan="7">
+							<div class="titulo cinza">
+								<b>Cursos</b>
+							</div>
+						</td>
+					</tr>
+					<c:forEach items="#{fluxoDiscenteMBean.obj.cursos}" var="curso">
+						<tr>
+							<td colspan="7" class="caption"><b><h:outputText value="#{curso.nome}"/></b></td>
+						</tr>
+						<tr>
+							<td style="width: 35%"><b><h:outputText value="Nível:"/></b></td>
+							<td colspan="6"><h:outputText value="#{curso.grauAcademico.denominacao}"/></td>
+						</tr>
+						<tr>
+							<td><b><h:outputText value="Código:"/></b></td>
+							<td colspan="6"><h:outputText value="#{curso.codigo}"/></td>
+						</tr>
+						<tr>
+							<td><b><h:outputText value="Situação:"/></b></td>
+							<td><h:outputText value="#{curso.situacaoCurso.tipoSituacao.denominacao}"/></td>
+						</tr>
+						<tr>
+							<td style="border-bottom: dashed 1px;">
+								<b><h:outputText value="Entradas"/></b>
+							</td>
+							<td>&nbsp;</td>
+							
+							<td style="background-color: #ccc; text-align: center;"><b>Entradas</b></td>
+							<td style="background-color: #ccc; text-align: center;"></td>
+							<td style="background-color: #ccc; text-align: center;"><b>Saídas</b></td>
+							<td style="background-color: #ccc; text-align: center;"></td>
+							<td style="background-color: #ccc; text-align: center;"><b>Resultado</b></td>
+							
+						</tr>
+						<tr>
+							<td><h:outputText value="Alunos ao final do ano base anterior"/></td>
+							<td><h:outputText  value="#{curso.alunosAnoAnterior}"/></td>
+							
+							<td style="background-color: #EDEDED; text-align: center;"><h:outputText  value="#{curso.qtMatriculas + curso.alunosAnoAnterior}"/></td>
+							<td style="background-color: #EDEDED; text-align: center;">-</td>
+							<td style="background-color: #EDEDED; text-align: center;"><h:outputText  value="#{curso.totalSaidas}"/></td>
+							<td style="background-color: #EDEDED; text-align: center;">=</td>
+							<td style="background-color: #EDEDED; text-align: center;"><h:outputText  value="#{curso.totalBalancoAlunos}"/></td>
+							
+						</tr>
+							<tr>
+								<td><h:outputText value="Alunos novos matriculados"/></td>
+								<td colspan="6"><h:outputText  value="#{curso.qtMatriculas}"/></td>
+							</tr>
+						<tr>
+							<td style="border-bottom: dashed 1px;">
+								<b><h:outputText value="Saídas"/></b>
+							</td>
+							
+							<td colspan="6">&nbsp;</td>
+						</tr>
+						<ui:repeat value="#{curso.hashDiscenteSitucaoCurso[fluxoDiscenteMBean.codigoSaida].keySet().toArray()}" var="idDiscenteSituacao" >
+							<tr>
+								<td>
+									<h:outputText value="#{curso.hashDiscenteSitucaoCurso.get(fluxoDiscenteMBean.codigoSaida).get(idDiscenteSituacao)}"/>
+								</td>
+								<td colspan="6">
+									<h:outputText value="0" rendered="#{curso.hashQuantSituacoes.get(fluxoDiscenteMBean.codigoSaida).get(idDiscenteSituacao) == null}"/>
+									<h:outputText value="#{curso.hashQuantSituacoes.get(fluxoDiscenteMBean.codigoSaida).get(idDiscenteSituacao)}" 
+										rendered="#{curso.hashQuantSituacoes.get(fluxoDiscenteMBean.codigoSaida).get(idDiscenteSituacao) != null}"/>
+								</td>
+							</tr>
+						</ui:repeat>
+						<tr>
+							<td style="border-bottom: dashed 1px;">
+								<b><h:outputText value="Resultado"/></b>
+							</td>
+							
+							<td colspan="6">&nbsp;</td>
+						</tr>
+						<tr>
+							<td><h:outputText value="Alunos ao Final do Ano Base Corrente"/></td>
+							<td colspan="6"><h:outputText value="#{curso.totalBalancoAlunos}"/></td>
+						</tr>
+						
+						<tr><td colspan="7">&nbsp;</td></tr>
+					</c:forEach>
+				</table>
+		</ui:define>
+	</ui:composition>
+</html>

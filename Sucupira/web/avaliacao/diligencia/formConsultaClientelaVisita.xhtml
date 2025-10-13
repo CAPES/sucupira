@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Clientela de Visita</li>
+				<li>Consultar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<div class="titulo">
+							Dados da Clientela
+						</div>
+
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkNumeroAno" value="#{manutencaoClientelaVisitaMBean.checkNumeroAno}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Número/Ano da Diligência:" onclick="check('form:checkNumeroAno')"/>
+								<h:inputText id="numero" value="#{manutencaoClientelaVisitaMBean.numeroConsulta}" size="6" maxlength="6"
+									alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')"/>/
+								<h:inputText id="ano" value="#{manutencaoClientelaVisitaMBean.anoConsulta}" size="4" maxlength="4"
+									alt="ano" style="width: 20%;" onclick="check('form:checkNumeroAno')"/>
+							</div>
+						</div>
+
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkArea" value="#{manutencaoClientelaVisitaMBean.checkArea}"/>
+							</div>
+							<div class="form-grid-2">
+								
+								<h:outputLabel for="areaAvaliacaoCombo" value="Área de Avaliação:"/>
+								<h:selectOneMenu id="areaAvaliacaoCombo" label="areaAvaliacaoCombo" onclick="check('form:checkArea')" 
+									value="#{manutencaoClientelaVisitaMBean.areaConsulta.id}" >
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{manutencaoClientelaVisitaMBean.areasAvaliacao}"/>
+								</h:selectOneMenu>
+								
+							</div>
+						</div>
+
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{manutencaoClientelaVisitaMBean.checkIes}"/>
+							</div>
+							<div class="form-grid-2">
+								
+								<h:outputLabel for="iesCombo" value="Instituição de Ensino Superior:"/>
+								<sucupira:autocomplete id="iesCombo" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									value="#{manutencaoClientelaVisitaMBean.iesConsulta.nmPessoa}" 
+									valueId="#{manutencaoClientelaVisitaMBean.iesConsulta.id}" onclick="check('form:checkIes')"/>
+								
+							</div>
+						</div>
+						
+						<br />
+						
+						<div class="form-grid-4"  align="center">
+								
+								<h:commandButton styleClass="btn" id="btnConsultar" action="#{manutencaoClientelaVisitaMBean.consulta}"
+								value="Consultar" style="width: 15%;" />	
+								
+								<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" action="#{manutencaoClientelaVisitaMBean.cancelar()}" 
+								immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" />
+						</div>
+						
+						<div class="form-grid-4" >
+							<h:panelGroup class="form-container" id="listaClientelas" rendered="#{not empty manutencaoClientelaVisitaMBean.listaClientelas}">
+								<div class="form-container" >
+									<br/>
+									<div class="area-legendas">
+										<span>
+		        							<h:outputText value="Legenda:"/>
+		        						</span>
+										<span>
+											<h:graphicImage value="/images/lupa.png"/>: Visualizar
+										</span>
+										<h:panelGroup rendered="#{manutencaoClientelaVisitaMBean.pendencias}">
+											<span>
+												<h:graphicImage value="/images/selecionar.png" />: Selecionar
+											</span>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{!manutencaoClientelaVisitaMBean.pendencias}">
+											<span>
+												<h:graphicImage value="/images/alterar.png"/>: Alterar
+											</span>
+											<span>
+												<h:graphicImage value="/images/remover.png"/>: Remover
+											</span>
+										</h:panelGroup>
+									</div>
+									<br/>
+									
+									<div class="form-container painel redirectResult">
+									
+										<div class="titulo">Clientelas Encontradas</div>
+										
+										<table class="listagem tablesorter">
+											<thead>
+												<tr>
+													<th class="noSorter">Número/Ano da Diligência</th>
+													<th>Tipo da Diligência</th>
+													<th>Status da Diligência</th>
+													<th>Instituição de Ensino</th>
+													<th>Área de Avaliação</th>
+													<th class="noSorter"></th>
+													<h:panelGroup rendered="#{manutencaoClientelaVisitaMBean.pendencias}">
+														<th class="noSorter"></th>
+													</h:panelGroup>
+													<h:panelGroup rendered="#{not manutencaoClientelaVisitaMBean.pendencias}">
+														<th class="noSorter"></th>
+														<th class="noSorter"></th>
+													</h:panelGroup>
+												</tr>
+											</thead>
+											<c:forEach items="#{manutencaoClientelaVisitaMBean.listaClientelas}" var="clientela">
+												
+													
+												<tr>
+													<td>
+														<h:outputText value="#{clientela.subDiligencia.diligencia.numeroAno}"/>
+													</td>
+													<td>
+														<h:outputText value="#{clientela.subDiligencia.tipoSubDiligencia.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{clientela.subDiligencia.diligencia.nomeStatus}"/>
+													</td>
+													<td>
+														<h:outputText value="#{clientela.instituicao.nomeSigla}"/>
+													</td>
+													<td>
+														<h:outputText value="#{clientela.areaAvaliacao.nome}"/>
+													</td>
+													<td class="noSorter">
+														<h:commandLink action="#{manutencaoClientelaVisitaMBean.visualizar(clientela)}">
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:commandLink>
+													</td>
+													<h:panelGroup rendered="#{manutencaoClientelaVisitaMBean.pendencias}">
+														<td class="noSorter">
+															<h:commandLink action="#{manutencaoClientelaVisitaMBean.selecionarPendencia(clientela)}">
+																<h:graphicImage value="/images/selecionar.png" alt="Selecionar" title="Selecionar Pendência"/>
+															</h:commandLink>
+														</td>
+													</h:panelGroup>
+													<h:panelGroup rendered="#{!manutencaoClientelaVisitaMBean.pendencias}">
+														<td class="noSorter">
+															<h:panelGroup rendered="#{manutencaoClientelaVisitaMBean.permiteAlterar(clientela)}">
+																<h:commandLink action="#{manutencaoClientelaVisitaMBean.iniciarAlterar(clientela)}">
+																	<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+																</h:commandLink>
+															</h:panelGroup>
+														
+															<h:panelGroup rendered="#{!manutencaoClientelaVisitaMBean.permiteAlterar(clientela)}">
+																<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+															</h:panelGroup>
+														</td>
+														<td class="noSorter">
+															<h:panelGroup rendered="#{manutencaoClientelaVisitaMBean.permiteRemover(clientela)}">
+																<h:commandLink action="#{manutencaoClientelaVisitaMBean.remover(clientela)}" 
+																	onclick="if(!removerInformacao()) return false">
+																	<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+																</h:commandLink>
+															</h:panelGroup>
+														
+															<h:panelGroup rendered="#{!manutencaoClientelaVisitaMBean.permiteRemover(clientela)}">
+																<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover"/>
+															</h:panelGroup>
+														</td>
+													</h:panelGroup>
+												</tr>
+													
+										
+											</c:forEach>
+										</table>
+								
+									</div>
+								
+								</div>
+							</h:panelGroup>
+						</div>
+
+					</div>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

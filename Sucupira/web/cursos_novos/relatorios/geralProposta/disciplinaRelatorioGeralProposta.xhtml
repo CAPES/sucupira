@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+	
+	<ui:composition>
+		<table>
+			<tr>
+				<td colspan="5">
+					<div class="titulo cinza" style="text-transform: uppercase;">
+						<b><h:outputText value="Disciplinas"/></b>
+					</div>
+				</td>
+			</tr>
+		</table>
+		
+		<table>
+			<c:forEach items="#{relatorioGeralPropostaMBean.obj.disciplinas}" var="disciplina">
+				<tr>
+					<td colspan="5" style="border-bottom: 1px solid #CCC; font-weight: bold; text-transform: uppercase;">
+						<h:outputText value="#{disciplina.nome}"/>
+					</td>
+				</tr>
+				
+				<tr>
+					<td style="width: 23%"><b><h:outputText value="Nível:"/></b></td>
+					<td colspan="4"><h:outputText value="#{disciplina.propostaCurso.grauAcademico.denominacao}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Obrigatória:"/></b></td>
+					<td colspan="4">
+						<h:outputText value="SIM" rendered="#{disciplina.obrigatorio}"/>
+						<h:outputText value="NÃO" rendered="#{!disciplina.obrigatorio}"/>
+					</td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Créditos:"/></b></td>
+					<td colspan="4"><h:outputText value="#{disciplina.creditos}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Carga Horária:"/></b></td>
+					<td colspan="4"><h:outputText value="#{disciplina.cargaHoraria}"/></td>
+				</tr>
+				
+				<tr>
+					<td colspan="5"><b><h:outputText value="Ementa:"/></b></td>
+				</tr>
+				
+				<tr>
+					<td colspan="5"><h:outputText value="#{disciplina.ementa}"/></td>
+				</tr>
+				
+				<tr>
+					<td colspan="5"><b><h:outputText value="Bibliografia:"/></b></td>
+				</tr>
+				
+				<tr>
+					<td colspan="5"><h:outputText value="#{disciplina.bibliografia}"/></td>
+				</tr>
+				
+				<tr>
+					<td colspan="5">&nbsp;</td>
+				</tr>
+				
+				<tr>
+					<td colspan="5" style="border-bottom: 1px solid #CCC; font-weight: bold; text-transform: uppercase;">
+						<h:outputText value="Áreas de Concentração"/>
+					</td>
+				</tr>
+				
+				<c:forEach items="#{disciplina.areasDisciplina}" var="areaDisc">
+					<tr>
+						<td><h:outputText value="#{areaDisc.areaConcCurso.propostaArea.nome}"/></td>
+					</tr>
+				</c:forEach>
+
+				<tr>
+					<td colspan="5">&nbsp;</td>
+				</tr>
+			</c:forEach>
+		</table>
+	</ui:composition>
+</html>

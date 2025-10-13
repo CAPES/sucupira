@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<br/>
+						
+		<table class="listagem">
+			<caption>Corpo Docente Promotor</caption>
+			<thead>
+				<tr>
+					<td><b><h:outputLabel value="Nome"/></b></td>
+					<td><b><h:outputLabel value="Categoria"/></b></td>
+					<td><b><h:outputLabel value="Horas de dedicação Semanal na Instituição"/></b></td>
+					<td><b><h:outputLabel value="Horas de dedicação Semanal no Programa"/></b></td>
+					<td></td>
+				</tr>
+			</thead>
+			<ui:repeat var="docente" value="#{visualizacaoProjetoMinterDinterMBean.obj.docentesPromotora}">
+				<tr>
+					<td>
+						<h:outputText value="#{docente.pessoaFisica.nmPessoa}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="#{docente.complemento.categoria.denominacao}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="#{docente.qtHorasIes}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="#{docente.qtHorasPrograma}"/>
+					</td>
+					
+					<td style="width: 1%;">
+						<a4j:commandLink render="docentePromotor" oncomplete="openModalDocentePromotor();" 
+							action="#{corpoDocentePromotorProjetoMinterDinterMBean.visualizar(docente)}">
+							<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+						</a4j:commandLink>
+					</td>
+				</tr>
+			</ui:repeat>
+			
+			
+		</table>
+
+		<h:form id="formModalDocentePromotor">
+			<div id="modalDocentePromotor" title="Docente">
+				<h:panelGroup id="docentePromotor">
+					
+					<div class="titulo-demonstrativo" >
+						Docente
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="nome" value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputLabel for="nome" value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.pessoaFisica.nmPessoa}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="dataNascimento" value="Data de Nascimento:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputLabel for="dtNascimento" value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.pessoaFisica.dtNascimento}"/>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="sexo" value="Sexo:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputText value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.pessoaFisica.descricaoTpGenero}"/>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="nacionalidade" value="Nacionalidade:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputLabel value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.pessoaFisica.pais.nmPais}" />
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="email" value="E-mail Institucional:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputLabel value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.pessoaFisica.correioEletronico.dsCorreioEletronico}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" >
+							<b><h:outputLabel value="Abreviaturas:" /></b>
+						</div>
+						<div class="form-grid-3">
+							<h:panelGroup rendered="#{empty corpoDocentePromotorProjetoMinterDinterMBean.objView.pessoaFisica.nomesAbreviados}">
+								<h:outputText value="-"/>
+							</h:panelGroup>	
+							<h:panelGroup rendered="#{not empty corpoDocentePromotorProjetoMinterDinterMBean.objView.pessoaFisica.nomesAbreviados}">
+								<ui:repeat value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.pessoaFisica.nomesAbreviados}" var="abre" >
+									<h:outputText value="#{abre.nmAbreviadoAbnt}" />
+									<h:panelGroup rendered="#{abre.principal}" >
+										<h:outputText value=" (Principal)" />
+									</h:panelGroup>
+									<br/>
+								</ui:repeat>
+							</h:panelGroup>
+						</div>
+					</div>
+					
+					<br/>
+					
+					<div class="titulo-demonstrativo" >
+						Titulação
+					</div>
+				
+					<div class="form-container">
+						<div class="form-grid-1 ">	
+							<b><h:outputLabel for="nivel" value="Nível:"/></b>
+						</div>
+						<div class="form-grid-3 ">
+							<h:outputLabel for="nome" value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.complemento.grauTitulo.denominacao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b><h:outputLabel value="Ano da Titulação:" /></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="-" rendered="#{empty corpoDocentePromotorProjetoMinterDinterMBean.objView.complemento.dataTitulo}"/>
+							<h:outputText value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.complemento.dataTitulo}" 
+								rendered="#{not empty corpoDocentePromotorProjetoMinterDinterMBean.objView.complemento.dataTitulo}">
+								<f:convertDateTime pattern="yyyy"/>
+							</h:outputText>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b><h:outputLabel value="Pais da Instituição:" /></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="-" rendered="#{empty corpoDocentePromotorProjetoMinterDinterMBean.objView.complemento.paisTitulo}"/>
+							<h:outputText value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.complemento.paisTitulo.nmPais}"
+								rendered="#{not empty corpoDocentePromotorProjetoMinterDinterMBean.objView.complemento.paisTitulo}"/>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b><h:outputLabel value="Instituição da Titulação:" /></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="-" rendered="#{empty corpoDocentePromotorProjetoMinterDinterMBean.objView.complemento.instituicaoTitulo}"/>
+							<h:outputText value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.complemento.instituicaoTitulo.nmPessoa}"
+								rendered="#{not empty corpoDocentePromotorProjetoMinterDinterMBean.objView.complemento.instituicaoTitulo}"/>
+						</div>
+					</div>
+					
+					<br/>
+					
+					<div class="titulo-demonstrativo" >
+						Vínculo
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b><h:outputLabel value="Categoria:" /></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.complemento.categoria.denominacao}" />
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b><h:outputLabel value="Instituição de Ensino:" /></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.ies.nomeSigla}" />
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b><h:outputLabel value="Horas de Dedicação Semanal na Instituição:" /></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.qtHorasIes}" />
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b><h:outputLabel value="Horas de Dedicação Semanal no Programa:" /></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.qtHorasPrograma}" />
+						</div>
+					</div>
+					
+					<br/>
+					
+					<h:panelGroup rendered="#{not empty corpoDocentePromotorProjetoMinterDinterMBean.objView.quantitativos}">
+						<div class="form-container">
+							<div class="titulo">Histórico de Quantitativos do Docente</div>
+						</div>
+						<div class="form-container" >
+							<ui:repeat value="#{corpoDocentePromotorProjetoMinterDinterMBean.objView.quantitativos}" var="item" >
+								<table class="listagem">
+									<tbody>
+										<tr>
+											<td style="width: 16%; text-align: center;"><b>Ano Base</b></td>
+											<td style="text-align:right;" ><b>Mestrado Acadêmico</b></td>
+											<td style="text-align:right;" ><b>Mestrado Profissional</b></td>
+											<td style="text-align:right;" ><b>Doutorado</b></td>
+										</tr>
+										
+										<tr>
+											<td style="text-align: center; vertical-align: middle;" rowspan="3">
+												<h:outputText value="#{item.anoBase}" />
+											</td>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtMestradoAcademico}" />
+											</td>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtMestradoProfissional}" />
+											</td>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtDoutorado}" />
+											</td>
+										</tr>
+										<tr>
+											
+											<td style="text-align:right;" ><b>Tutoria</b></td>	
+											<td style="text-align:right;" ><b>Monografia em Graduação</b></td>
+											<td style="text-align:right;" ><b>Iniciação Científica</b></td>
+										</tr>
+										<tr>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtTutoria}" />
+											</td>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtMonografiaGraduacao}" />
+											</td>
+											<td style="text-align:right;" >
+												<h:outputText value="#{item.qtIniciacaoCientifica}" />
+											</td>
+										</tr>
+									</tbody>
+								</table>
+								<br/>
+							</ui:repeat>
+						</div>
+					</h:panelGroup>
+					
+					<br/>
+				
+				</h:panelGroup>
+			</div>
+		</h:form>	
+		
+		
+		<script type="text/javascript">
+			jQuery(getId("modalDocentePromotor")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalDocentePromotor(){
+				jQuery(getId("modalDocentePromotor")).dialog("open");
+			};
+		</script>
+		
+	</ui:composition>
+	
+</html>

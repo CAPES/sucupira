@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+	<ui:composition>
+	  <div class="content-box">
+        <div class="box-header">
+          <h3>Projeto de Pesquisa</h3>
+        </div>
+        <div class="box-body" style="margin-left: 5%;">
+			<h:panelGroup id="projetos">
+				<div class="row">
+					<div class="col-md-2">
+						<b><h:outputText value="Nome:"/></b>
+					</div>
+					<div class="col-md-8">
+						<h:outputText value="#{propostaProjetosMBean.projeto.nome}"/>
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="col-md-2">
+						<b><h:outputText value="Linha de Pesquisa:"/></b>
+					</div>
+					<div class="col-md-8">
+						<h:outputText value="#{propostaProjetosMBean.projeto.propostaLinha.nome}"/>
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="col-md-2">
+						<b><h:outputText value="Data de Início:"/></b>
+					</div>
+					<div class="col-md-8">
+						<h:outputText value="#{propostaProjetosMBean.projeto.inicio}">
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="col-md-2">
+						<b><h:outputText value="Financiador:"/></b>
+					</div>
+					<div class="col-md-8">
+						<h:outputText value="#{propostaProjetosMBean.projeto.descricaoFinanciador}"/>
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="col-md-2">
+						<b><h:outputText value="Descrição:"/></b>
+					</div>
+					<div class="col-md-8">
+						<h:outputText value="#{propostaProjetosMBean.projeto.descricao}"/>
+					</div>
+				</div>
+				
+				<h:panelGroup rendered="#{not empty propostaProjetosMBean.projeto.docentes}">
+					<br/>
+					<div class="row">
+					  <div class="col-md-10 table-responsive">
+						<h5>Docentes</h5>
+						<div class="resultados">
+							<table class="table table-bordered table-striped table-condensed">
+								<thead>
+									<tr>
+										<th>Responsável</th>
+										<th>Nome</th>
+										<th>Categoria</th>
+									</tr>
+								</thead>				
+								<c:forEach var="dp" items="#{propostaProjetosMBean.projeto.docentes}">
+									<tr>
+										<td>
+											<h:outputText value="SIM" rendered="#{dp.responsavel}"/>
+											<h:outputText value="NÃO" rendered="#{!dp.responsavel}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{dp.propostaDocente.pessoa.nomeCpf}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{dp.propostaDocente.categoria.denominacao}"/>
+										</td>
+									</tr>
+								</c:forEach>
+							</table>
+						</div>
+					  </div>
+					</div>
+					<br/>
+				</h:panelGroup>
+			</h:panelGroup>	
+		</div>
+	  </div>
+	</ui:composition>
+</html>

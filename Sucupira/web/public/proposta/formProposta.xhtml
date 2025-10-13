@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+	<ui:define name="menu_navegacao">
+		<f:event listener="#{solicitacaoPropostaProgramaMBean.carregaSubmissaoProposta}" type="preRenderView"></f:event>
+		<sucupira:migalhaPublico>
+			<li>Proposta de Cursos Novos</li>
+			
+			<h:panelGroup rendered="#{solicitacaoPropostaProgramaMBean.calendario.modalidade.academica}">
+				<li><b>Solicitação de Cursos Novos - Acadêmico</b></li>
+			</h:panelGroup>
+			<h:panelGroup rendered="#{solicitacaoPropostaProgramaMBean.calendario.modalidade.profissional}">
+				<li><b>Solicitação de Cursos Novos - Profissional</b></li>
+			</h:panelGroup>
+			
+		</sucupira:migalhaPublico>
+	</ui:define>
+
+	<ui:define name="conteudo_publico">
+	  <div class="container">
+	      <div class="row">
+	      	<div class="col-xs-12">
+	          <div class="conteudo-container">
+				<h:form id="form">
+					<h1>Solicitação de Novos Cursos</h1>
+		    		  <div class="conteudo">
+		    		    
+			   		      <div class="bg-info" style="padding: 15px; border-radius: 5px; text-align: center">
+			   		      	<p style="text-align: justify; padding-bottom: 1%">
+							As instruções necessárias para o preenchimento do APCN e envio da proposta à CAPES são apresentadas na <a href="http://cad.capes.gov.br/ato-administrativo-detalhar?idAtoAdmElastic=12903#anchor" target="_blank" >Portaria nº 173, de 5 de Setembro de 2023</a> e no 
+							<c:if test="#{empty solicitacaoPropostaProgramaMBean.manual}">
+								Manual do APCN.
+							</c:if>
+							<c:if test="#{not empty solicitacaoPropostaProgramaMBean.manual}">
+								<h:commandLink action="#{arquivoMBean.recuperaArquivo(solicitacaoPropostaProgramaMBean.manual.idArquivo)}" 
+									value="Manual do APCN." />
+							</c:if>
+							</p>
+							<p style="text-align: justify; padding-bottom: 1%">
+								Para o preenchimento dos campos da proposta de curso novo, principalmente daqueles de natureza descritiva, adote, como prática: redigir o texto em um arquivo à parte (utilizando um editor de texto) para posterior inserção no módulo APCN. Dessa forma, será salva apenas a versão revisada da proposta, o que reduzirá o tempo de conexão com a "Rede CAPES" e evitará possíveis perdas de informação ocasionadas por congestionamento da rede. 
+							</p>
+							<p style="text-align: justify;">
+								O envio de proposta à CAPES deve, obrigatoriamente, ser feito pela Pró-Reitoria de Pós-Graduação, ou Órgão equivalente da Instituição proponente, observando os prazos definidos na portaria supracitada.
+							</p>
+			   		      </div>
+		    		    <fieldset>
+		    		    	
+						  <h3>Dados da Instituição</h3>
+							<a4j:region>
+			   		    	  <div class="row">
+								<div class="col-md-12">
+								  <div class="mensagem">
+								    <h:messages for="form:idIes:listbox" errorClass="messages-danger"/>
+								  </div>
+								  <div class="form-group required">
+								    <label class="control-label" >Instituição de Ensino Superior:</label>
+								  	 <div class="input-group padrao">
+								  	   <sucupira:autocomplete id="idIes" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+								 		value="#{solicitacaoPropostaProgramaMBean.obj.intituicaoEnsino.instituicao.nmPessoa}" 
+								 		valueId="#{solicitacaoPropostaProgramaMBean.obj.intituicaoEnsino.instituicao.id}" 
+									 	listener="#{solicitacaoPropostaProgramaMBean.selecionaIes}"
+									 	reRender=":form" styleInput="form-control" />
+								  	 </div>
+								  </div>
+								</div>
+							  </div>
+							  <div class="row">
+							  	<div class="col-md-12">
+							  		<strong>Caso o sistema não carregue o nome da IES informada, envie um e-mail para o endereço eletrônico cadastroies@capes.gov.br, contendo as informações descritas no Manual APCN e aguarde o cadastramento.</strong>
+							  	</div>
+							  </div>
+  							  <div class="row">
+  							  &nbsp;
+  							  </div>
+						  </a4j:region>
+		    		      
+		    		    	<h:panelGroup id="dadosIes" rendered="#{!solicitacaoPropostaProgramaMBean.iesEmpty}">
+		    		    	
+		    		    		<div class="row">
+									<div class="col-md-1">
+								    	<label class="control-label" >Pró-Reitor(a):</label>
+									</div>
+									<div class="col-md-6">
+										<h:outputText rendered="#{!solicitacaoPropostaProgramaMBean.emptyProReitor}" 
+											value="#{solicitacaoPropostaProgramaMBean.proReitor.nome}"/>
+									
+										<h:outputText rendered="#{solicitacaoPropostaProgramaMBean.emptyProReitor}" 
+											value="NÃO INFORMADO"/>
+									</div>
+								</div>
+								
+								
+								<h4>Endereço da Instituição</h4>
+								
+								<div class="row">
+									<div class="col-md-1">
+								    	<label>Endereço:</label>
+									</div>
+									<div class="col-md-6">
+										<h:outputText value="#{solicitacaoPropostaProgramaMBean.obj.intituicaoEnsino.endereco.descricao}"/>
+									</div>
+								</div>
+								
+								<div class="row">
+									<div class="col-md-1">
+								    	<label>Bairro:</label>
+									</div>
+									<div class="col-md-5">
+										<h:outputText value="#{solicitacaoPropostaProgramaMBean.obj.intituicaoEnsino.endereco.nmBairro}"/>
+									</div>
+									
+									<div class="col-md-1">
+								    	<label>Munícipio:</label>
+									</div>
+									<div class="col-md-5">
+										<h:outputText value="#{solicitacaoPropostaProgramaMBean.obj.intituicaoEnsino.endereco.municipio.descricao}"/>
+									</div>
+								</div>
+								
+								<div class="row">
+									<div class="col-md-1">
+								    	<label>CEP:</label>
+									</div>
+									<div class="col-md-5">
+										<h:outputText value="#{solicitacaoPropostaProgramaMBean.obj.intituicaoEnsino.endereco.nrCepFormatado}"/>
+									</div>
+									
+									<div class="col-md-1">
+								    	<label>País:</label>
+									</div>
+									<div class="col-md-5">
+										<h:outputText value="#{solicitacaoPropostaProgramaMBean.obj.intituicaoEnsino.endereco.pais.nmPais}"/>
+									</div>
+								</div>
+								
+								<div class="row">
+									<div class="col-md-1">
+								    	<label>Telefone:</label>
+									</div>
+									<div class="col-md-5">
+										<h:outputText value="#{solicitacaoPropostaProgramaMBean.obj.intituicaoEnsino.telefone.descricao}"/>
+									</div>
+								</div>
+								
+							</h:panelGroup>
+		    		    
+		    		    	<h:panelGroup id="groupRadio" rendered="#{!solicitacaoPropostaProgramaMBean.emptyProReitor}">
+								<div class="row">
+									<div class="form-group required">
+										<div class="col-md-8">
+											<label class="control-label">
+												<h:outputLabel value="Esta proposta corresponde a um novo curso vinculado a programa recomendado pela CAPES?"/>
+											</label>
+										</div>
+										<div class="col-md-2">
+											<div class="input-group">
+												<h:selectOneRadio id="radio" valueChangeListener="#{solicitacaoPropostaProgramaMBean.selecionaNovoCurso}"
+													converter="booleanConverter" styleClass="toggle-radio-buttons">
+													 <f:selectItem itemValue="true" itemLabel="Sim"/>
+													 <f:selectItem itemValue="false" itemLabel="Não"/>									 
+													 <f:ajax event="change" execute="form:radio" render="form:dadosCoord"
+													 	listener="#{solicitacaoPropostaProgramaMBean.inicializaPessoa}"/>
+												</h:selectOneRadio>
+											</div>
+										</div>
+									</div>
+								</div>
+								
+							</h:panelGroup>
+		    		    
+		    		    	<h:panelGroup id="dadosCoord" >
+								<h:panelGroup rendered="#{solicitacaoPropostaProgramaMBean.cursoNovo and !solicitacaoPropostaProgramaMBean.emptyProReitor}">
+									
+									<div class="row">
+										<div class="col-md-12">
+											<div class="mensagem">
+												<h:messages for="comboPrograma" errorClass="alert alert-danger"/>
+											</div>
+											<div class="form-group required">
+												<label class="control-label">Programa:</label>
+												<div class="input-group padrao">
+													<h:selectOneMenu styleClass="form-control" id="comboPrograma" value="#{solicitacaoPropostaProgramaMBean.obj.programa.id}">
+														<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+														<f:selectItems value="#{solicitacaoPropostaProgramaMBean.programas}"/>
+														<f:ajax event="change" execute="@this" render="dadosCoord"
+															listener="#{solicitacaoPropostaProgramaMBean.selecionaPrograma}"/>
+													</h:selectOneMenu>
+												</div>
+											</div>
+										</div>
+									</div>
+								
+									<h:panelGroup rendered="#{solicitacaoPropostaProgramaMBean.existeCoordenador}">
+										<h4>Dados do Coordenador</h4>
+										
+										<div class="row">
+											<div class="col-md-1">
+										    	<label>Nome:</label>
+											</div>
+											<div class="col-md-5">
+												<h:outputText value="#{solicitacaoPropostaProgramaMBean.obj.pessoa.nmPessoa}"/>
+											</div>
+										</div>
+										
+										<sucupira:confirmacaoCPFSenhaPublico/>
+										
+										<a4j:region>
+											<div class="row">
+									            <div class="col-md-12 controles text-center">
+									              <div class="btn-group">
+													<h:commandButton styleClass="btn btn-primary" id="cadastrar" rendered="#{!solicitacaoPropostaProgramaMBean.emptyProReitor}"
+														value="Criar Proposta" onclick="verificaSubmissoesAnteriores(); return false;" />
+													
+													<h:commandButton styleClass="btn btn-default" id="cancelar" value="Cancelar" onclick="if(!cancelarOperacao()) return false" 
+														action="#{solicitacaoPropostaProgramaMBean.cancelar}" immediate="false" />
+												  </div>
+												</div>
+											</div>
+                                            <script>
+                                              function verificaSubmissoesAnteriores() {
+                                                if (#{solicitacaoPropostaProgramaMBean.mostrarContinuar()} == true) {
+                                                  $('#modalConfirmacao').modal();
+                                                } else {
+                                                  document.getElementById('form:operacaoCadastrar').click();
+                                                }
+                                              }
+                                            </script>
+										</a4j:region>
+									</h:panelGroup>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{solicitacaoPropostaProgramaMBean.programaNovo and !solicitacaoPropostaProgramaMBean.emptyProReitor}">
+									
+									<div class="row">
+										<div class="col-md-12">
+											<div class="form-group required">
+												<label class="control-label">Programa:</label>
+												<div class="input-group padrao">
+													<h:inputText styleClass="form-control" value="#{solicitacaoPropostaProgramaMBean.obj.nomePrograma}" maxlength="255"/>
+												</div>
+											</div>
+										</div>
+									</div>
+									
+									<h4>Dados do Coordenador</h4>
+									
+									<h:panelGroup id="pessoa">
+										
+										<div class="row">
+											<h:panelGroup id="erroPessoa">
+												<div class="mensagem">
+												  <h:messages for="verificarEmail" errorClass="alert alert-danger"/>
+												</div>
+											</h:panelGroup>
+										</div>
+										
+										<sucupira:componenteCadastroPessoaPublico value="#{solicitacaoPropostaProgramaMBean.obj.pessoa}"
+											renderAbreviatura="false" renderDataNascimento="false" requiredAbreviatura="false"
+											renderEmail="false" posExecucao="#{rich:element('verificarEmail')}.click();" render="pessoa"/>
+			
+										<h:commandLink id="verificarEmail" value="" style="display: none;" >
+											<f:ajax event="click" listener="#{solicitacaoPropostaProgramaMBean.carregarEmail}" render="erroPessoa emailPessoa"/>
+										</h:commandLink>
+										
+										<h:panelGroup id="emailPessoa">
+											<div class="row">
+												<div class="col-md-6">
+													<div class="form-group required">
+														<label class="control-label"><h:outputLabel value="E-mail Institucional" /></label>
+														<div class="input-group padrao">
+															<h:inputText value="#{solicitacaoPropostaProgramaMBean.obj.pessoa.correioEletronico.dsCorreioEletronico}"
+																disabled="true" styleClass="form-control"/>
+														</div>
+													</div>
+												</div>
+											</div>
+										</h:panelGroup>
+										
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group required">
+													<label class="control-label"><h:outputLabel value="Telefone"/></label>
+													<div class="input-group padrao">
+														<div class="col-md-2" style="padding-left: 0;">
+															<h:inputText size="2" maxlength="2" alt="ddd" styleClass="form-control"
+																value="#{solicitacaoPropostaProgramaMBean.obj.pessoa.telefone.cdArea}"
+																onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+														</div>
+														<div class="col-md-10" style="padding-right: 0;">	
+															<h:inputText size="10" maxlength="10" alt="fone" styleClass="form-control"
+																value="#{solicitacaoPropostaProgramaMBean.obj.pessoa.telefone.nrTelefone}"
+																onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"
+																onkeypress="return formatarMascara(this,event,'#####-####');"/>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										
+										<a4j:region>
+											
+											<div class="row">
+									            <div class="col-md-12 controles text-center">
+									              <div class="btn-group">
+									              
+									              	<h:commandButton styleClass="btn btn-primary" id="cadastrar2" rendered="#{!solicitacaoPropostaProgramaMBean.emptyProReitor}"
+														value="Criar Proposta" onclick="verificaSubmissoesAnteriores2(); return false;"/>
+													
+													<h:commandButton styleClass="btn btn-default"  id="cancelar2" value="Cancelar" onclick="if(!cancelarOperacao()) return false" 
+													action="#{solicitacaoPropostaProgramaMBean.cancelar}" immediate="false" />
+													
+												  </div>
+												</div>
+											</div>
+											<script>
+												function verificaSubmissoesAnteriores2() {
+													if (#{solicitacaoPropostaProgramaMBean.mostrarContinuar()} == true) {
+														$('#modalConfirmacao').modal();
+													} else {
+														document.getElementById('form:operacaoCadastrar').click();
+													}
+												}
+											</script>
+										</a4j:region>
+									</h:panelGroup>
+								</h:panelGroup>
+								
+							</h:panelGroup>
+		    		    
+		    		    </fieldset>
+		    		  </div>
+					  <div class="modal fade" id="modalConfirmacao" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+					  	<div class="modal-dialog" role="document">
+							<div class="modal-content">
+					      		<div class="modal-body">
+				        			Você já iniciou uma ou mais propostas nesse calendário, deseja continuar a preencher essa proposta?
+					      		</div>
+					      		<div class="modal-footer">
+					      			<h:commandButton styleClass="btn btn-primary" action="#{solicitacaoPropostaProgramaMBean.continuarProposta}" value="Sim" />
+					      			<h:commandButton styleClass="btn btn-default" id="operacaoCadastrar" action="#{solicitacaoPropostaProgramaMBean.cadastrar}" value="Não, criar nova Proposta" />
+						        	<button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+				    	  		</div>
+					    	</div>
+				  		</div>
+					  </div>
+				</h:form>
+			  </div>
+		    </div>
+	    </div>
+	  </div>
+	</ui:define>
+</ui:composition>
+
+</html>

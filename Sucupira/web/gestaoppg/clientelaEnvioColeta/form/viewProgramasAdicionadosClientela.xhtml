@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="#{clientelaEnvioColetaMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<h:form id="form">
+				<div class="conteudo-painel">
+					
+					<div class="titulo">
+						Programas associados à clientela
+					</div>
+					
+					<h:panelGroup layout="block" id="panel_programas_adicionados" styleClass="form-container">
+					
+						<h:panelGroup layout="block" rendered="#{empty clientelaEnvioColetaMBean.obj.listaInstituicoesMapa}">
+							<i>Nenhum programa adicionado até o momento</i>
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" rendered="#{not empty clientelaEnvioColetaMBean.obj.listaInstituicoesMapa}">
+						
+							<div class="area-legendas">
+								<span>
+			        				<h:outputText value="Legenda:"/>
+			        			</span>
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover
+								</span>
+							</div>
+							
+							<table width="100%">
+								<ui:repeat value="#{clientelaEnvioColetaMBean.obj.listaInstituicoesMapa}" id="repeat_ies" var="ies">
+									<tr>
+										<td>
+											<rich:collapsiblePanel id="cortinha" switchType="client" header="#{ies.nomeSigla} - #{clientelaEnvioColetaMBean.obj.getListaProgramasMapa(ies).size()}" expanded="false">
+												<table width="100%" class="listagem">
+													<thead>
+														<tr>
+															<th>Código do Programa</th>
+															<th>Programa</th>
+															<th>Situação</th>
+															<th>Área de Avaliação</th>
+															<th width="1%" />
+														</tr>
+													</thead>
+													<ui:repeat value="#{clientelaEnvioColetaMBean.obj.getListaProgramasMapa(ies)}" id="repeat_programa" var="programa">
+														<tr>
+															<td>
+																<h:outputText value="#{programa.codigo}"/>
+															</td>
+															
+															<td>
+																<h:outputText value="#{programa.nome}"/>
+															</td>
+															
+															<td>
+																<h:outputText value="#{programa.situacaoPrograma.tipoSituacao.denominacao}"/>
+															</td>
+															
+															<td>
+																<h:outputText value="#{programa.areaConhecimento.areaAvaliacao.nome}"/>
+															</td>
+															<td>
+																<h:commandLink id="btnRemoverProg" onclick="if(!removerInformacao()) return false" >
+																	<a4j:ajax listener="#{clientelaEnvioColetaMBean.removerProgramaClientela(ies, programa)}" oncomplete="reCarrega();" render=":form:panel_programas_adicionados" status="statusRemover#{programa.id}"/>
+																	<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+																</h:commandLink>
+																<a4j:status name="statusRemover#{programa.id}">
+																	<f:facet name="start">
+																		<h:graphicImage url="/images/ajax-loader.gif" />
+																	</f:facet>
+																</a4j:status>
+															</td>
+														</tr>
+													</ui:repeat>
+												</table>
+											</rich:collapsiblePanel>
+										</td>
+										<td>
+											<h:commandLink id="btnRemoverProg" onclick="if(!removerInformacao()) return false" style="width: 20px; height: 20px;" >
+													<a4j:ajax listener="#{clientelaEnvioColetaMBean.removerInstituicaoEnsinoClientela(ies)}" render=":form:panel_programas_adicionados" oncomplete="reCarrega();" status="statusRemover#{ies.id}" />
+												<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+											</h:commandLink>
+											<a4j:status name="statusRemover#{ies.id}">
+												<f:facet name="start">
+													<h:graphicImage url="/images/ajax-loader.gif" />
+												</f:facet>
+											</a4j:status>
+										</td>
+									</tr>
+								</ui:repeat>
+							</table>
+						
+						</h:panelGroup>
+						
+					</h:panelGroup>			
+					
+				</div>				
+			</h:form>
+			
+			<script>
+				function reCarrega(){
+					window.location.reload();
+				}
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

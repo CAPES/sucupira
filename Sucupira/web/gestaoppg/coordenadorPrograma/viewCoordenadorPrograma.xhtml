@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="#{coordenadorProgramaMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<h:form id="form">					
+				<div class="conteudo-painel">
+					#{coordenadorProgramaMBean.visualizar()}
+					
+					<div class="titulo">
+						Dados do Coordenador
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="nome" value="#{coordenadorProgramaMBean.obj.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						 <div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Tipo de Documento:" /></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="tipoDoc" value="#{coordenadorProgramaMBean.obj.relacionamento.subPapel.pessoa.CPFouPassaporte.tipoIdentificadorRegistrado.dsTipoIdentificador}" />
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Número do Documento:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="numDoc" value="#{coordenadorProgramaMBean.obj.relacionamento.subPapel.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Sexo:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="sexo" value="#{coordenadorProgramaMBean.obj.relacionamento.subPapel.pessoa.descricaoTpGenero}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Nacionalidade:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="nacionalidade" value="#{coordenadorProgramaMBean.obj.relacionamento.subPapel.pessoa.pais.nmPais}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Data de Nascimento:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="dataNascimento" value="#{coordenadorProgramaMBean.obj.relacionamento.subPapel.pessoa.dtNascimento}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputLabel value="Bolsa de Produtividade e Pesquisa:" /></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{coordenadorProgramaMBean.obj.sicaBolsaPessoa.sicaBolsa.categoria}" rendered="#{not empty coordenadorProgramaMBean.obj.sicaBolsaPessoa.sicaBolsa.categoria}"/>
+							<h:outputText value="-" rendered="#{empty coordenadorProgramaMBean.obj.sicaBolsaPessoa.sicaBolsa.categoria}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="E-mail:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:panelGroup rendered="#{coordenadorProgramaMBean.obj.relacionamento.subPapel.pessoa.correioEletronico.dsCorreioEletronico == '' 
+							or empty coordenadorProgramaMBean.obj.relacionamento.subPapel.pessoa.correioEletronico.dsCorreioEletronico}">
+								<i>Não informado</i>
+							</h:panelGroup>	
+							<h:outputText id="email" value="#{coordenadorProgramaMBean.obj.relacionamento.subPapel.pessoa.correioEletronico.dsCorreioEletronico}" 
+								rendered="#{coordenadorProgramaMBean.obj.relacionamento.subPapel.pessoa.correioEletronico.dsCorreioEletronico != ''}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Período de Vigência:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{coordenadorProgramaMBean.obj.inicioVigencia}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText> a 
+							<h:outputText value="#{coordenadorProgramaMBean.obj.fimVigencia}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</div>
+					</div>
+					
+					<br/>
+					
+					<div class="titulo">
+						Dados das Instituições
+					</div>
+					
+					<ui:repeat value="#{coordenadorProgramaMBean.dadosInstituicoesVisualizar }" var="dadosIes">
+						<div class="titulo">
+							<h:outputText  value="#{dadosIes.nomeIes}"/>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Programa:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{dadosIes.nomePrograma}"/>
+								(
+								<h:outputText value="#{dadosIes.cdPrograma}"/>
+								)
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="CEP:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{dadosIes.cep}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Logradouro:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{dadosIes.logradouro}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Número:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{dadosIes.numeroEndereco}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Complemento:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{dadosIes.complemento}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Bairro:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{dadosIes.bairro}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Munícipio:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText  value="#{dadosIes.municipio}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Telefone(s):"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:dataTable value="#{dadosIes.telefones}" var="t" style="width: 100%;">
+									<h:column>
+										<h:outputText value="(#{t.cdArea})"/>
+										<h:outputText value="#{t.nrTelefone}"/>
+										<b>  Ramal: </b><h:outputText value="#{t.dsRamal}"/>
+									</h:column>
+								</h:dataTable>
+							</div>
+						</div>	
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="FAX:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{dadosIes.fax}"  />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="E-mail:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{dadosIes.email}"  />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="URL:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLink value="#{dadosIes.url}" target="_blank">
+									<h:outputText id="url" value="#{dadosIes.url}"/>
+								</h:outputLink>
+							</div>
+						</div>
+						<br/>
+					</ui:repeat>
+					
+					
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

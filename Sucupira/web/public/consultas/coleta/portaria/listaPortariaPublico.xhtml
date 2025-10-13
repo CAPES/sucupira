@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+  <ui:define name="menu_navegacao">
+    <sucupira:migalhaPublico>
+      <li>Conheça a Avaliação</li>
+      <li><b>Portarias Homologadas</b></li>
+    </sucupira:migalhaPublico>
+  </ui:define>
+  <ui:define name="conteudo_publico">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Portarias Homologadas</h1>
+            <div class="conteudo">
+              <fieldset>
+                <h:form id="form">
+                  <div class="row">
+                    <div class="col-xs-6 col-md-2">
+                      <div class="form-group">
+                        <label class="control-label"
+                          onclick="check('form:checkNrPortaria')">Número
+                          da Portaria:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox
+                              id="checkNrPortaria"
+                              value="#{portariaPublicaMBean.checkNrPortaria}" />
+                          </div>
+                          <h:inputText
+                            value="#{portariaPublicaMBean.nrPortaria}"
+                            class="form-control colagem" maxlength="6"
+                            onkeypress="return formatarMascara(this,event,'######');"
+                            onclick="check('form:checkNrPortaria')" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-8">
+                      <div class="form-group">
+                        <label class="control-label"
+                          onclick="check('form:checkInstituicao')">Instituição de Ensino Superior:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox
+                              id="checkInstituicao"
+                              value="#{portariaPublicaMBean.checkInstituicao}" />
+                          </div>
+                          <sucupira:autocomplete id="inst"
+                            value="#{portariaPublicaMBean.instituicaoEnsino.nmPessoa}"
+                            valueId="#{portariaPublicaMBean.instituicaoEnsino.id}"
+                            completionItemsMethod="#{instituicaoEnsinoMBean.autoCompletePublico}"
+                            styleInput="form-control"
+                            onclick="check('form:checkInstituicao')" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-8">
+                      <div class="form-group">
+                        <label class="control-label"
+                          onclick="check('form:checkPrograma')">Programa:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkPrograma"
+                              value="#{portariaPublicaMBean.checkPrograma}" />
+                          </div>
+                          <h:inputText
+                            value="#{portariaPublicaMBean.nomePrograma}"
+                            class="form-control"
+                            onclick="check('form:checkPrograma')" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-8">
+                      <div class="form-group">
+                        <label class="control-label"
+                          onclick="check('form:checkCurso')">Curso:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkCurso"
+                              value="#{portariaPublicaMBean.checkCurso}" />
+                          </div>
+                          <h:inputText
+                            value="#{portariaPublicaMBean.nomeCurso}"
+                            onclick="check('form:checkCurso')"
+                            class="form-control" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-5">
+                      <div class="form-group">
+                        <label class="control-label"
+                          onclick="check('form:checkAssuntoNormativo')"><h:outputLabel
+                            for="assunto" value="Assunto Normativo:" /></label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox
+                              id="checkAssuntoNormativo"
+                              value="#{portariaPublicaMBean.checkAssuntoNormativo}" />
+                          </div>
+                          <h:selectOneMenu id="assunto"
+                            value="#{portariaPublicaMBean.idAssuntoNormativo}"
+                            class="form-control"
+                            onclick="check('form:checkAssuntoNormativo')">
+                            <f:selectItem itemLabel="--SELECIONE--"
+                              itemValue="0" />
+                            <f:selectItems
+                              value="#{comboBoxMBean.assuntosNormativosAtivos}" />
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-5">
+                      <div class="form-group">
+                        <label class="control-label"
+                          onclick="check('form:checkTipoAto')"><h:outputLabel
+                            for="tipoAto" value="Tipo do Ato Normativo:" /></label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkTipoAto"
+                              value="#{portariaPublicaMBean.checkTipoAssuntoNormativo}" />
+                          </div>
+                          <h:selectOneMenu id="tipoAto"
+                            value="#{portariaPublicaMBean.idTipoAssuntoNormativo}"
+                            class="form-control"
+                            onclick="check('form:checkTipoAto')">
+                            <f:selectItem itemLabel="--SELECIONE--"
+                              itemValue="0" />
+                            <f:selectItems
+                              value="#{comboBoxMBean.tiposAssuntoNormativoAtivos}" />
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-8">
+                      <div class="form-group">
+                        <label class="control-label"
+                          onclick="check('form:checkPeriodo')">Período
+                          de Publicação:</label>
+                        <div class="form-inline">
+                          <div class="form-group">
+                            <div class="input-group">
+                              <div class="input-group-addon">
+                                <h:selectBooleanCheckbox
+                                  id="checkPeriodo"
+                                  value="#{portariaPublicaMBean.checkPeriodo}" />
+                              </div>
+                              <rich:calendar converter="dateConverter"
+                                id="inicio" datePattern="dd/MM/yyyy"
+                                value="#{portariaPublicaMBean.dtInicio}"
+                                oninputfocus="check('form:checkPeriodo')"
+                                enableManualInput="true" maxlength="10"
+                                title="Data Inicial" styleClass="colagem"
+                                oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+                              a
+                              <rich:calendar converter="dateConverter"
+                                id="fim" datePattern="dd/MM/yyyy"
+                                value="#{portariaPublicaMBean.dtFim}"
+                                oninputfocus="check('form:checkPeriodo')"
+                                enableManualInput="true" maxlength="10"
+                                title="Data Final" styleClass="colagem"
+                                oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 controles text-center">
+                      <div class="btn-group">
+                        <h:commandButton styleClass="btn btn-primary"
+                          id="consultar" value="Consultar"
+                          actionListener="#{portariaPublicaMBean.consultar}" />
+                        <h:commandButton styleClass="btn btn-default"
+                          id="cancelar" value="Cancelar"
+                          action="#{portariaPublicaMBean.cancelar}"
+                          onclick="if(!cancelarOperacao()) return false" />
+                      </div>
+                    </div>
+                  </div>
+                  <h:panelGroup
+                    rendered="#{not empty portariaPublicaMBean.portarias}">
+                    <p class="bg-info"
+                      style="margin: 50px 0 0 0; padding: 15px; border-radius: 5px; text-align: center">
+                      Legenda: <span class="glyphicon glyphicon-search"
+                        style="padding-left: 15px"></span> Visualizar
+                    </p>
+                    <br />
+                    <div class="col-xs-12 table-responsive">
+                      <div class="resultados">
+                        <table
+                          class="table table-striped table-bordered">
+                          <caption />
+                          <thead>
+                            <tr>
+                              <th>Assunto Normativo</th>
+                              <th>Número</th>
+                              <th>Descrição</th>
+                              <th>Data do Ato Normativo</th>
+                              <th>Data da Publicação</th>
+                              <th class="noSorter" width="1%" />
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <ui:repeat var="portaria"
+                              value="#{portariaPublicaMBean.portarias}">
+                              <tr>
+                                <td><h:outputText
+                                    value="#{portaria.assuntoNormativo.nome}" />
+                                </td>
+                                <td><h:outputText
+                                    value="#{portaria.nrPortaria}" /></td>
+                                <td><h:outputText
+                                    value="#{portaria.descricao}" /></td>
+                                <td><h:outputText
+                                    value="#{portaria.dataPortaria}">
+                                    <f:convertDateTime
+                                      pattern="dd/MM/yyyy" />
+                                  </h:outputText></td>
+                                <td><h:outputText
+                                    value="#{portaria.dataPubicacao}">
+                                    <f:convertDateTime
+                                      pattern="dd/MM/yyyy" />
+                                  </h:outputText></td>
+                                <td><h:link
+                                    outcome="/public/consultas/coleta/portaria/viewPortariaPublico.xhtml?popup=true&amp;id_portaria=#{portaria.id}"
+                                    onclick="window.open(this.href, this.target, 'width=1024,height=557,scrollbars=yes,resizable=yes'); return false"
+                                    rel="_blank">
+                                    <span
+                                      class="icone glyphicon glyphicon-search"
+                                      title="Visualizar" />
+                                  </h:link></td>
+                              </tr>
+                            </ui:repeat>
+                          </tbody>
+                        </table>
+                        <sucupira:paginacao
+                          valueMBean="#{portariaPublicaMBean}"
+                          reRender="form" formStyle="form-control" />
+                      </div>
+                    </div>
+                  </h:panelGroup>
+                </h:form>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ui:define>
+</ui:composition>
+</html>

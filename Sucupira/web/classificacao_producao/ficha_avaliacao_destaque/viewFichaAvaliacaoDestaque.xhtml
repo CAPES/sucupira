@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 22%;">
+								<b><h:outputText value="Título da ficha:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{visualizarFichaAvaliacaoDestaqueMBean.obj.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 22%;">
+								<b><h:outputText value="Evento de indicação de destaques:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{visualizarFichaAvaliacaoDestaqueMBean.obj.evento.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 22%;">
+								<b><h:outputText value="Permitir inclusão de quesitos pelo coordenador de área?"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="Sim" rendered="#{visualizarFichaAvaliacaoDestaqueMBean.obj.permiteInclusaoQuesito}"/>
+								<h:outputText value="Não" rendered="#{!visualizarFichaAvaliacaoDestaqueMBean.obj.permiteInclusaoQuesito}"/>
+							</div>
+						</div>
+						
+						<br/>
+						
+						<div class="titulo">
+							Quesitos
+						</div>
+						
+						<c:forEach var="q" items="#{visualizarFichaAvaliacaoDestaqueMBean.obj.quesitos}">
+						
+							<div class="titulo-demonstrativo">
+								<h:outputText value="#{q.nome}"/>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2" style="width: 37%;">
+									<b><h:outputText value="Permitir inclusão de novos itens pelo coordenador de área?"/></b>
+								</div>
+								<div class="form-grid-2">
+									<h:outputText value="Sim" rendered="#{q.permiteInclusaoItem}"/>
+									<h:outputText value="Não" rendered="#{!q.permiteInclusaoItem}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2" style="width: 37%;">
+									<b><h:outputText value="Deverá ser exibido parecer para o quesito?"/></b>
+								</div>
+								<div class="form-grid-2">
+									<h:outputText value="Sim" rendered="#{q.exibeParecer}"/>
+									<h:outputText value="Não" rendered="#{!q.exibeParecer}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2" style="width: 37%;">
+									<b><h:outputText value="Deverá ser exibida justificativa/observação para o quesito?"/></b>
+								</div>
+								<div class="form-grid-2">
+									<h:outputText value="Sim" rendered="#{q.exibeJustificativa}"/>
+									<h:outputText value="Não" rendered="#{!q.exibeJustificativa}"/>
+								</div>
+							</div>
+							
+							<br/>
+							
+							<ui:repeat value="#{q.itens}" var="item" >
+								<table class="listagem" style="width:70%">
+									<tbody>
+										<tr>
+											<td width="65%"><b>Item</b></td>
+											<td width="35%"><b>Pareceres</b></td>
+										</tr>
+										
+										<tr>
+											<td style="vertical-align: middle;" rowspan="0">
+												<h:outputText value="#{item.titulo}" />
+											</td>
+											<c:forEach var="p" items="#{q.pareceres}">
+												<c:if test="${p.ordem == 1}">
+													<td>
+														<h:outputText value="#{p.descricao}" />
+													</td>
+												</c:if>
+											</c:forEach>											
+										</tr>
+										<c:forEach var="p" items="#{q.pareceres}">
+											<tr>
+												<c:if test="${p.ordem > 1}">
+													<td>
+														<h:outputText value="#{p.descricao}" />
+													</td>
+												</c:if>
+											</tr>
+										</c:forEach>
+										
+									</tbody>
+								</table>
+								<br/>
+							</ui:repeat>
+						
+						</c:forEach>
+						
+						<div class="titulo">
+							#{visualizarFichaAvaliacaoDestaqueMBean.tituloBarraPareceres}
+						</div>
+						
+						<table class="listagem" style="width:30%">
+							<tbody>
+								<ui:repeat value="#{visualizarFichaAvaliacaoDestaqueMBean.obj.pareceres}" var="p" >
+									<tr>
+										<td>
+											<h:outputText value="#{p.descricao}" />
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+						
+						<br/>
+						
+						<h:panelGroup rendered="#{visualizarFichaAvaliacaoDestaqueMBean.obj.arquivo != null}">
+							<h:outputText value="Documento anexado: " />
+							<h:commandLink action="#{arquivoMBean.recuperaArquivo(visualizarFichaAvaliacaoDestaqueMBean.obj.arquivo.id)}"
+												rendered="#{visualizarFichaAvaliacaoDestaqueMBean.obj.arquivo.id > 0}">
+								<h:outputText value="#{visualizarFichaAvaliacaoDestaqueMBean.obj.arquivo.nome}"/>
+							</h:commandLink>
+							<h:commandLink action="#{arquivoMBean.recuperaArquivo(visualizarFichaAvaliacaoDestaqueMBean.obj.arquivo)}"
+												rendered="#{visualizarFichaAvaliacaoDestaqueMBean.obj.arquivo.id == 0}">
+								<h:outputText value="#{visualizarFichaAvaliacaoDestaqueMBean.obj.arquivo.nome}"/>
+							</h:commandLink>					
+						</h:panelGroup>
+						
+					</div>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

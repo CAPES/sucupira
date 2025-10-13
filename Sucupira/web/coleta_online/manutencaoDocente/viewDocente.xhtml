@@ -1,0 +1,964 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+<ui:composition template="#{manutencaoDocenteMBean.templateBase}">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo />
+		<li>Manutenção de Docente</li>
+		<li>Visualizar Docente</li>
+	</ui:define>
+	
+	<ui:define name="conteudo_relatorio">
+		<div class="conteudo-painel">
+			<h:form id="formConsulta">
+			
+				#{manutencaoDocenteMBean.visualizarDocente()}
+				<div class="titulo">Dados Pessoais Docente</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Programa:" /></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText
+							value="#{manutencaoDocenteMBean.obj.programaInstituicaoEnsino.programa.descricao}" />
+					</div>
+				</div>
+				
+				
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Instituição de Ensino:" /></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{manutencaoDocenteMBean.obj.programaInstituicaoEnsino.instituicaoEnsino.nomeSigla }" />
+					</div>
+				</div>
+							
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Nome:" /></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText
+							value="#{manutencaoDocenteMBean.obj.nome}" />
+					</div>
+				</div>
+				<h:panelGroup rendered="#{!manutencaoDocenteMBean.isModuloCoordenadorArea()}">
+					<div class="form-container" >
+						<div class="form-grid-1" style="text-align: right; width: 19%;">
+							<b><h:outputText value="Tipo de Documento:" /></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText
+								value="#{manutencaoDocenteMBean.obj.pessoa.CPFouPassaporte.tipoIdentificadorRegistrado.dsTipoIdentificador}" />
+						</div>
+						<div class="form-grid-1" style="text-align: right; width: 19%;">
+							<b><h:outputLabel value="Número do Documento:" /></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText
+								value="#{manutencaoDocenteMBean.obj.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}"  >
+							</h:outputText>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Bolsa de Produtividade e Pesquisa:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{manutencaoDocenteMBean.obj.sicaBolsaPessoa.sicaBolsa.categoria}" rendered="#{not empty manutencaoDocenteMBean.obj.sicaBolsaPessoa.sicaBolsa.categoria}" />
+						<h:outputText value="-" rendered="#{empty manutencaoDocenteMBean.obj.sicaBolsaPessoa.sicaBolsa.categoria}" />
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="ORCid:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{manutencaoDocenteMBean.orcid.numeroIdentificadorRegistrado}" rendered="#{not empty manutencaoDocenteMBean.orcid}">
+							<f:converter converterId="orcidConverter"/>
+						</h:outputText>
+						<h:outputText value="-" rendered="#{empty manutencaoDocenteMBean.orcid}"/>
+						<img src="#{request.contextPath}/images/orcid-logo.png" alt="ORCid" title="ORCid" style="height: 20px; margin-left: 10px; margin-top: -6px;"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Abreviaturas:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:dataTable value="#{manutencaoDocenteMBean.obj.pessoaFisica.nomesAbreviados}" var="abreviatura" >
+							<h:column>
+								<h:outputText value="#{abreviatura.nmAbreviadoAbnt}" />
+							</h:column>
+							<h:column>
+								&nbsp;
+							</h:column>
+							<h:column>
+									<h:outputText value="(Principal)" rendered="#{abreviatura.nomeAbntPrincipal}" />
+							</h:column>			
+						</h:dataTable>
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Nacionalidade:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText
+							value="#{manutencaoDocenteMBean.obj.pessoa.pais.nmPais}" />
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Data de Nascimento:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText
+							value="#{manutencaoDocenteMBean.obj.pessoa.dtNascimento}" >
+							<f:convertDateTime pattern="dd/MM/yyyy" />
+						</h:outputText>
+					</div>
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Sexo:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText
+							value="#{manutencaoDocenteMBean.obj.pessoa.descricaoTpGenero}" />
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="E-mail:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText
+							value="#{manutencaoDocenteMBean.obj.pessoa.correioEletronico.dsCorreioEletronico}" />
+					</div>
+					&nbsp;
+				</div>
+				<br/>
+				<div class="titulo">Atuação em Projetos de Cooperação entre Instituições</div>
+				<h:panelGroup rendered="#{ empty manutencaoDocenteMBean.obj.associacaoDocenteMinterDinters}">
+					<div class="form-container" >
+						<div class="form-container" >
+							<i><h:outputLabel value="O docente não possui atuação em Projetos de Cooperação entre Instituições." /></i>
+						</div>
+					</div>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{ not empty manutencaoDocenteMBean.obj.associacaoDocenteMinterDinters}">
+	            	<table class="listagem">
+						<thead>
+		                    <tr>
+		                        <th><h:outputText value="Projeto de Cooperação entre Instituições"/></th>
+								<th><h:outputText value="Data de Início"/></th>
+								<th><h:outputText value="Data de Fim"/></th>
+		                    </tr>
+	                    </thead>
+	                    <tbody>
+		                    <ui:repeat value="#{manutencaoDocenteMBean.obj.associacaoDocenteMinterDinters}" var="dmd">
+		                        <tr>
+		                        	<td><h:outputText value="#{dmd.programaMinterDinter.descricao }" /></td>
+		                            <td><h:outputText value="#{dmd.dataInicio}" /></td>
+		                            <td><h:outputText value="#{dmd.dataFim}" /></td>
+		                        </tr>
+		                    </ui:repeat>
+                    	</tbody>
+	                </table>
+	            </h:panelGroup>
+				
+				<br/>
+				<div class="titulo">Titulação</div>
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Nível:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText
+							value="#{manutencaoDocenteMBean.obj.pessoaFisica.tituloPessoaFisica.grauAcademico.denominacao}" />
+					</div>
+					
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Ano da Titulação:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText
+							value="#{manutencaoDocenteMBean.obj.pessoaFisica.tituloPessoaFisica.dataFimTitulo}">
+							<f:convertDateTime pattern="yyyy" />
+						</h:outputText>
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Área de Conhecimento:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText
+							value="#{manutencaoDocenteMBean.obj.pessoaFisica.tituloPessoaFisica.areaConhecimento.nome}" />
+					</div>
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="País da Instituição:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText
+							value="#{manutencaoDocenteMBean.obj.pessoaFisica.tituloPessoaFisica.instituicaoEnsino.pais.nmPais}" />
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Instituição:" /></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText
+							value="#{manutencaoDocenteMBean.obj.pessoaFisica.tituloPessoaFisica.instituicaoEnsino.nmPessoa}" />
+					</div>
+				</div>
+
+				<br/>
+				<div class="titulo">Vínculo com a IES</div>
+				<div class="form-container">
+				
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Tipo de Vínculo com a Instituição:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText	value="#{manutencaoDocenteMBean.obj.vinculoAtual.dsTipoVinculo}" />
+					</div>
+										
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Regime de Trabalho:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText
+							value="#{manutencaoDocenteMBean.obj.vinculoAtual.dsTipoRegimeTrabalho}" />
+					</div>					
+				</div>
+				
+				<div class="form-container">										
+					<div class="form-grid-1" style="text-align: right; width: 19%;">
+						<b><h:outputLabel value="Instituição de Ensino:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText
+							value="#{manutencaoDocenteMBean.obj.vinculoAtual.relacionamentoPessoa.superPapel.pessoa.nmPessoa}" />
+					</div>					
+				</div>
+				
+				<h:panelGroup rendered="#{manutencaoDocenteMBean.obj.programa.rede and manutencaoDocenteMBean.existeHistoricoTransferenciaDocente}">
+				<div class="form-container" align="center">
+					<div class="titulo listagem" style="width: 60%;">
+						Histórico de vinculação com instituições do programa
+					</div>
+					<rich:dataTable id="historicoVinc" style="width: 60%;" styleClass="listagem"
+		        		value="#{manutencaoDocenteMBean.obj.associacoesDocente}" var="assoc">
+		        		<rich:column style="text-align: left;">
+							<f:facet name="header">
+								<div style="text-align: left;">
+									<h:outputText value="Instituição de Ensino"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{assoc.instituicaoEnsino.nomeSigla}" />
+						</rich:column>
+		        		<rich:column style="text-align: center;">
+							<f:facet name="header">
+								<div style="text-align: center;">
+									<h:outputText value="Início"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{assoc.dhInicio}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</rich:column>
+						
+						<rich:column style="text-align: center;">
+							<f:facet name="header">
+								<div style="text-align: center;">
+									<h:outputText value="Fim"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{assoc.dhFim}" rendered="#{assoc.dhFim != null}" >
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+							<h:outputText value="-" rendered="#{assoc.dhFim == null}" />
+						</rich:column>
+		        	</rich:dataTable>
+				</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="false">
+					<div class="form-container">
+						<div class="form-grid-1" style="text-align: right; width: 19%;">
+							<b><h:outputLabel value="#{empty manutencaoDocenteMBean.obj.vinculoAtual.dataFim ? 'Início do Vínculo:' : 'Período de Vínculo:'}" /></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{manutencaoDocenteMBean.obj.vinculoAtual.dataInicio}" />  
+							<h:panelGroup rendered="#{not empty manutencaoDocenteMBean.obj.vinculoAtual.dataFim}">
+								a <h:outputText value="#{manutencaoDocenteMBean.obj.vinculoAtual.dataFim}" />
+							</h:panelGroup>
+						</div>					
+					</div>		
+				</h:panelGroup>
+					
+				
+				
+				<br/>
+				<div class="titulo">Vínculo com o programa</div>
+				
+				<h:panelGroup rendered="#{not empty manutencaoDocenteMBean.obj.categorias}">
+						<table class="listagem">
+							<thead>
+								<tr>									
+									<th>
+										<h:outputText value="Categoria"/>
+									</th>
+									<th>
+										<h:outputText value="Carga Horária Semanal"/>
+									</th>
+									<th>
+										<h:outputText value="Início"/>
+									</th>
+									<th>
+										<h:outputText value="Fim"/>
+									</th>									
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{manutencaoDocenteMBean.obj.categorias}" var="cat">
+									<tr>
+										
+										<td>
+											<h:outputText value="#{ cat.categoriaDocente.denominacao }"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{ cat.cargaHorariaSemanal }"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{cat.dtInicio}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>						
+										</td>										
+										<td>											
+											<h:outputText value="#{cat.dtFim}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>											
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+					</h:panelGroup>
+				
+				
+			
+				
+				
+				
+				<br/>
+				<h:panelGroup rendered="#{not empty manutencaoDocenteMBean.obj.quantitativosDocente}">
+					<div class="form-container">
+						<div class="titulo">Histórico de Quantitativos do Docente</div>
+					</div>
+					<div class="form-container" >
+						<ui:repeat value="#{manutencaoDocenteMBean.obj.quantitativosDocente}" var="item" >
+							<table class="listagem">
+								<tbody>
+									<tr>
+										<td style="width: 16%; text-align: center;"><b>Ano Base</b></td>
+										<td style="text-align:right;" ><b>Mestrado Acadêmico</b></td>
+										<td style="text-align:right;" ><b>Mestrado Profissional</b></td>
+										<td style="text-align:right;" ><b>Doutorado Acadêmico</b></td>
+										<td style="text-align:right;" ><b>Doutorado Profissional</b></td>
+										<td style="text-align:right;" ><b>Monografia em Graduação</b></td>
+									</tr>
+									
+									<tr>
+										<td style="text-align: center; vertical-align: middle;" rowspan="3">
+											<h:outputText value="#{item.ano}" />
+										</td>
+										<td style="text-align:right;" >
+											<h:outputText value="#{item.qtOrientandoMestrado}" />
+										</td>
+										<td style="text-align:right;" >
+											<h:outputText value="#{item.qtOrientandoMestradoProf}" />
+										</td>
+										<td style="text-align:right;" >
+											<h:outputText value="#{item.qtOrientandoDoutorado}" />
+										</td>
+										<td style="text-align:right;" >
+											<h:outputText value="#{item.qtOrientandoDoutoradoProf}" />
+										</td>
+										<td style="text-align:right;" >
+											<h:outputText value="#{item.qtOrientandoProjetoFinal}" />
+										</td>
+									</tr>
+									<tr>
+										<td style="text-align:right;" ><b>Disciplinas na Graduação</b></td>
+										<td style="text-align:right;" ><b>Iniciação Científica</b></td>
+										<td style="text-align:right;" ><b>Tutoria</b></td>
+										<td style="text-align:right;" ><b>Carga Horária Anual na Graduação</b></td>	
+									</tr>
+									<tr>
+										<td style="text-align:right;" >
+											<h:outputText value="#{item.nrDisciplina}" />
+										</td>
+										<td style="text-align:right;" >
+											<h:outputText value="#{item.qtOrientandoIniciacaoCientifica}" />
+										</td>
+										<td style="text-align:right;" >
+											<h:outputText value="#{item.qtOrientandoTutoria}" />
+										</td>
+										<td style="text-align:right;" >
+											<h:outputText value="#{item.qtCargaHorariaAnualGrad}" />
+										</td>
+									</tr>
+								</tbody>
+							</table>
+							<br/>
+						</ui:repeat>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{not empty manutencaoDocenteMBean.obj.afastamentos}">
+					<div class="form-container">
+						<div class="titulo">Afastamentos Cadastrados</div>
+					</div>
+					<table class="listagem">
+						<thead>
+							<tr>
+								<th>Motivo do Afastamento</th>
+								<th>Data de Início</th>
+								<th>Data de Fim</th>
+								<th>Instituição de Ensino Superior do Afastamento</th>
+							</tr>
+						</thead>
+						<tbody>
+							<ui:repeat value="#{manutencaoDocenteMBean.obj.afastamentos}" var="item">
+								<tr>
+									<td>
+										<h:outputText value="#{item.motivoAfastamento.denominacao}" />
+									</td>
+									<td>
+										<h:outputText value="#{item.dataInicioAfastamento}">
+											<f:convertDateTime pattern="dd/MM/yyyy" />
+										</h:outputText>
+									</td>
+									<td>
+										<h:outputText value="#{item.dataFimAfastamento}">
+											<f:convertDateTime pattern="dd/MM/yyyy" />
+										</h:outputText>
+									</td>
+									<td>
+										<h:outputText value="#{not empty item.iesAfastamento.nmPessoa ? item.iesAfastamento.nmPessoa : ' - '}" />
+									</td>
+								</tr>
+							</ui:repeat>
+						</tbody>
+					</table>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{empty manutencaoDocenteMBean.obj.afastamentos}">
+					<div class="form-container">
+						<div class="titulo">Afastamentos Cadastrados</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 26%;">
+							<i><h:outputLabel
+									value="Não existem afastamentos cadastrados." /></i>
+						</div>
+					</div>
+				</h:panelGroup>
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: center; width: 35%;">
+						&nbsp;
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block">
+					<div class="titulo">
+						Orientações (
+						<h:outputText value="(Ano:  #{manutencaoDocenteMBean.ano})" 
+							rendered="#{manutencaoDocenteMBean.ano > 0}"/>
+						Quantidade: #{manutencaoDocenteMBean.obj.orientacoes.size()} )
+					</div>
+					
+					<h:panelGroup rendered="#{empty manutencaoDocenteMBean.obj.orientacoes}">
+						<div class="form-container" >
+							<div class="form-container" >
+								<i><h:outputLabel value="Não existem orientações associadas ao docente." /></i>
+							</div>
+						</div>
+					</h:panelGroup>
+				
+					<h:panelGroup rendered="#{not empty manutencaoDocenteMBean.obj.orientacoes}">
+						<table class="listagem">
+							<thead>
+								<tr>
+									
+									<c:if test="#{manutencaoDocenteMBean.programaEmRede}">
+										<th>
+											<h:outputText value="Instituição de Ensino" />
+										</th>
+									</c:if>										
+									
+									<th> 
+										<h:outputText value="Discente"/>
+									</th>
+									<th>
+										<h:outputText value="Nível"/>
+									</th>
+									<th>
+										<h:outputText value="Período de Orientação"/>
+									</th>
+									<th>
+										<h:outputText value="Orientador Principal"/>
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{manutencaoDocenteMBean.obj.orientacoes}" var="o">
+									<tr>
+										<c:if test="#{manutencaoDocenteMBean.programaEmRede}">
+											<td>
+												<h:outputText value="#{o.discente.associacaoIesDiscenteAtual.instituicaoEnsino.nmPessoa}"/>
+											</td>
+										</c:if>
+										
+										<td>
+											<h:outputText value="#{o.discente.associacaoIesDiscenteAtual.relacionamento.subPapel.pessoa.nmPessoa}"/>
+										</td>
+										<td>
+											<h:outputText value="#{o.discente.grauAcademico.denominacao}"/>
+										</td>
+										<td>
+											<h:outputText value="#{o.inicio}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>	
+											<h:outputText value=" a "/>	
+											<h:outputText value="#{o.fim}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>							
+										</td>
+										<td>
+											<h:outputText value = "Sim" rendered="#{o.inPrincipal == 'true'}"/>
+											<h:outputText value = "Não" rendered="#{o.inPrincipal == 'false'}"/>
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="text-align: center; width: 35%;">
+						&nbsp;
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block">
+					<div class="titulo">
+						Participação em Turmas 
+						<h:outputText value="(Ano:  #{manutencaoDocenteMBean.ano})" 
+							rendered="#{manutencaoDocenteMBean.ano > 0}"/>
+					</div>
+					
+					<h:panelGroup rendered="#{empty manutencaoDocenteMBean.obj.docentesTurma}">
+						<div class="form-container" >
+							<div class="form-container" >
+								<i><h:outputLabel value="Não existem turmas associadas ao docente." /></i>
+							</div>
+						</div>
+					</h:panelGroup>
+				
+					<h:panelGroup rendered="#{not empty manutencaoDocenteMBean.obj.docentesTurma}">
+						<table class="listagem">
+							<thead>
+								<tr>
+									<th width="10%;">
+										<h:outputText value="Responsável"/>
+									</th>
+									<th>
+										<h:outputText value="Período/Ano"/>
+									</th>
+									<th>
+										<h:outputText value="Nome"/>
+									</th>
+									<th>
+										<h:outputText value="Disciplina"/>
+									</th>
+									<th>
+										<h:outputText value="Projeto de Cooperação entre Instituições"/>
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{manutencaoDocenteMBean.obj.docentesTurma}" var="dt">
+									<tr>
+										<td>
+											<h:outputText value="Sim" rendered="#{dt.inResponsavel}"/>
+											<h:outputText value="Não" rendered="#{!dt.inResponsavel}"/>
+										</td>
+										<td>
+											<h:outputText value="#{dt.turma.periodoAno}"/>
+										</td>
+										<td>
+											<h:outputText value="#{dt.turma.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{dt.turma.disciplina.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="-" rendered="#{dt.turma.minterDinter.id == 0}"/>
+											<h:outputText value="#{dt.turma.minterDinter.descricao}" rendered="#{dt.turma.minterDinter.id > 0}"/>
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<h:panelGroup layout="block"> <br/>
+					<div class="titulo">
+						Participação em Projetos de Pesquisa 
+						<h:outputText value="(Ano:  #{manutencaoDocenteMBean.ano})" 
+							rendered="#{manutencaoDocenteMBean.ano > 0}"/>
+					</div>
+						
+					<h:panelGroup rendered="#{empty manutencaoDocenteMBean.obj.projetos}">
+						<div class="form-container" >
+							<div class="form-container" >
+								<i><h:outputLabel value="Não existem projetos de pesquisa associados ao docente." /></i>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					
+					<h:panelGroup layout="block" rendered="#{not empty manutencaoDocenteMBean.obj.projetos}">
+						<table class="listagem">
+							<thead>
+								<tr>
+									<th>
+										<h:outputText value="Projeto de Pesquisa"/>
+									</th>
+									<th>
+										<h:outputText value="Linha de Pesquisa"/>
+									</th>
+									<th>
+										<h:outputText value="Área de Concentração"/>
+									</th>
+									<th>
+										<h:outputText value="Natureza do Projeto"/>
+									</th>
+									<th>
+										<h:outputText value="Situação"/>
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{manutencaoDocenteMBean.obj.projetos}" var="p">
+									<tr>
+										<td>
+											<h:outputText value="#{p.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.linhaPesquisa.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.linhaPesquisa.areaConcentracaoPrograma.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.natureza.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.situacao.nome}"/>
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+					</h:panelGroup>
+				</h:panelGroup>
+			
+				<h:panelGroup layout="block" ><br />
+					<div class="titulo">
+						Participação em Produções Intelectuais 
+						<h:outputText value="(Ano:  #{manutencaoDocenteMBean.ano})" 
+							rendered="#{manutencaoDocenteMBean.ano > 0}"/>
+					</div>
+					
+					<h:panelGroup rendered="#{empty manutencaoDocenteMBean.obj.producoes}">
+						<div class="form-container" >
+							<div class="form-container" >
+								<i><h:outputLabel value="Não existem produções intelectuais associadas ao docente." /></i>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{not empty manutencaoDocenteMBean.obj.producoes}">
+							<table class="listagem">
+								<thead>
+									<tr>
+										<c:if test="${manutencaoDocenteMBean.programaEmRede}">
+											<th>
+												<h:outputText value="Instituição de Ensino" />
+											</th>
+										</c:if>
+										<th>
+											<h:outputText value="Título"/>
+										</th>
+										<th>
+											<h:outputText value="Tipo da Produção"/>
+										</th>
+										<th>
+											<h:outputText value="Subtipo da Produção"/>
+										</th>
+										<th>
+											<h:outputText value="Ano da Publicação"/>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat value="#{manutencaoDocenteMBean.obj.producoes}" var="pr">
+										<tr>
+											<c:if test="${manutencaoDocenteMBean.programaEmRede}">
+												<td>
+													<h:outputText value="#{pr.instituicaoEnsino.sgInstituicaoEnsino}"/>
+												</td>
+											</c:if>
+											<td>
+												<h:outputText value="#{pr.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{pr.tipo.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{pr.subtipo.nome}"/>
+											</td>
+											<td>
+												<f:facet name="header">
+													<h:outputText value="Ano da Publicação"/>
+												</f:facet>
+												<h:outputText value="#{pr.dataProducao}">
+													<f:convertDateTime pattern="yyyy"/>
+												</h:outputText>											
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+				</h:panelGroup>
+			
+				<h:panelGroup layout="block" ><br />
+					<div class="titulo">
+						Participação em Bancas de Trabalho de Conclusão 
+						<h:outputText value="(Ano:  #{manutencaoDocenteMBean.ano})" 
+							rendered="#{manutencaoDocenteMBean.ano > 0}"/>
+					</div>
+					
+					<h:panelGroup rendered="#{empty manutencaoDocenteMBean.obj.trabalhosConclusao}">
+						<div class="form-container" >
+							<div class="form-container" >
+								<i><h:outputLabel value="Não existem participações em banca de trabalho de conclusão associadas ao docente." /></i>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{not empty manutencaoDocenteMBean.obj.trabalhosConclusao}">
+						<table class="listagem">
+							<thead>
+								<tr>
+									<c:if test="${manutencaoDocenteMBean.programaEmRede}">
+										<th>
+											<h:outputText value="Instituição de Ensino" />
+										</th>
+									</c:if>
+									<th>
+										<h:outputText value="Título"/>
+									</th>
+									<th>
+										<h:outputText value="Autor"/>
+									</th>
+									<th>
+										<h:outputText value="Tipo de Trabalho"/>
+									</th>
+									<th>
+										<h:outputText value="Data da Defesa"/>
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{manutencaoDocenteMBean.obj.trabalhosConclusao}" var="t">
+									<tr>
+										<c:if test="${manutencaoDocenteMBean.programaEmRede}">
+											<td>
+												<h:outputText value="#{t.producao.instituicaoEnsino.sgInstituicaoEnsino}"/>
+											</td>
+										</c:if>
+										<td>
+											<h:outputText value="#{t.producao.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{t.autorSelecionado.relacionamento.subPapel.pessoa.nmPessoa}"/>
+										</td>
+										<td>
+											<h:outputText value="#{t.producao.subtipo.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{t.producao.dataProducao}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>									
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+					</h:panelGroup>
+				</h:panelGroup>		
+				
+				<br/>
+				<div class="titulo">
+					Atuações de Docência Externas ao Programa
+				</div>
+				
+				<ui:repeat value="#{manutencaoDocenteMBean.mapAtuacaoExterna.keySet().toArray()}" var="ies" >
+					<div class="titulo-demonstrativo">
+						<h:outputText value="#{ies}" />
+					</div>
+					<ui:repeat value="#{manutencaoDocenteMBean.mapAtuacaoExterna.get(ies).keySet().toArray()}" var="programa" >
+						<div class="conteudo-painel titulo-demonstrativo" style="font-size: 13px; font-weight: bold;">
+							<h:outputText value="#{programa}"/>
+						</div>
+						<table class="listagem">
+							<thead>
+								<tr>
+									<th>Tipo de Atuação</th>
+									<th>Quantidade</th>
+									<th>Categoria</th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{manutencaoDocenteMBean.mapAtuacaoExterna.get(ies).get(programa).keySet().toArray()}" var="atuacao" >
+									<tr>
+										<td>
+											<h:outputText value="#{atuacao}"/>
+										</td>
+										<td>
+											<h:outputText value="#{manutencaoDocenteMBean.getQuantidade(manutencaoDocenteMBean.mapAtuacaoExterna.get(ies).get(programa).get(atuacao))}" />
+										</td>
+										<td>
+											<h:outputText value="#{manutencaoDocenteMBean.getCategoria(manutencaoDocenteMBean.mapAtuacaoExterna.get(ies).get(programa).get(atuacao))}" />
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+						<br/>
+					</ui:repeat>
+				</ui:repeat>
+				
+				<h:panelGroup rendered="#{empty manutencaoDocenteMBean.mapAtuacaoExterna}">
+					<div class="form-container">
+						<div class="form-container" >
+							<i><h:outputLabel value="Não existem outras atuações externas ao programa associadas ao docente."/></i>
+						</div>
+					</div>
+				</h:panelGroup>
+								
+				<br/>
+				
+				<div class="titulo">
+					Outras Atuações Externas ao Programa
+				</div>
+				
+				
+					<div class="titulo-demonstrativo">
+						<h:outputText value="Discente" />
+					</div>
+				
+				<ui:repeat value="#{manutencaoDocenteMBean.instituicoesEnsinoOutrasAtuacoes}" var="ies" >
+					<h:panelGroup rendered="#{not empty manutencaoDocenteMBean.mapaAtuacaoDiscenteIes[ies.id]}">
+						<table class="listagem">
+							<thead>
+								<tr>
+									<th><h:outputText value="#{ies.nomeSigla}" /></th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{manutencaoDocenteMBean.mapaAtuacaoDiscenteIes[ies.id]}" var="programa" >
+									<tr>
+										<td>
+											<h:outputText value="#{programa.descricao}"  /> 
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+					</h:panelGroup>
+				</ui:repeat>
+				<h:panelGroup rendered="#{empty manutencaoDocenteMBean.mapaAtuacaoDiscenteIes}">
+					<div class="form-container">
+						<div class="form-container" >
+							<i><h:outputLabel value="Não foram encontradas atuações externas como discente em outros programas."/></i>
+						</div>
+					</div>
+				</h:panelGroup>
+					<div class="titulo-demonstrativo">
+						<h:outputText value="Participante Externo" />
+					</div>
+				
+				<ui:repeat value="#{manutencaoDocenteMBean.instituicoesEnsinoOutrasAtuacoes}" var="ies" >
+					<h:panelGroup rendered="#{not empty manutencaoDocenteMBean.mapaAtuacaoParticipanteExternoIes[ies.id]}">
+						<table class="listagem">
+							<thead>
+								<tr>
+									<th><h:outputText value="#{ies.nomeSigla}" /></th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{manutencaoDocenteMBean.mapaAtuacaoParticipanteExternoIes[ies.id]}" var="programa" >
+									<tr>
+										<td>
+											<h:outputText value="#{programa.descricao}"  /> 
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+					</h:panelGroup>
+				</ui:repeat>
+				<h:panelGroup rendered="#{empty manutencaoDocenteMBean.mapaAtuacaoParticipanteExternoIes}">
+					<div class="form-container">
+						<div class="form-container" >
+							<i><h:outputLabel value="Não foram encontradas atuações externas como participante externo em outros programas."/></i>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup layout="block" >
+        			<migracaoPrograma:viewMigracaoEntidade entidade="#{manutencaoDocenteMBean.obj}" programa="#{manutencaoDocenteMBean.obj.programa}" />
+        		</h:panelGroup>
+				
+			</h:form>
+		</div>
+	</ui:define>
+</ui:composition>
+</html>

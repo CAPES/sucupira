@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+<composite:interface>
+	
+	<composite:attribute name="idCampo" required="true" default="idCombo" shortDescription="Identificador do campo"/>
+	<composite:attribute name="valorCampo" required="true" type="java.lang.String" shortDescription="Valor do campo" />
+	<composite:attribute name="labelCampo" required="true" shortDescription="Label exibido no campo"/>
+	<composite:attribute name="disabledCampo" default="false" shortDescription="Indica se o campo será desabilitado."/>
+	
+	<composite:attribute name="rowsCampo" default="5" shortDescription="Indica o número de linhas que o campo ocupará."/>
+	<composite:attribute name="maxLengthCampo" required="true" type="int" shortDescription="Indica o tamanho maxímo de caracteres aceitos no campo."/>
+	
+	<composite:attribute name="obrigatorio" default="true" shortDescription="Indica se o campo será obrigatório."/>
+	
+	<composite:attribute name="disabledValidator" default="false" shortDescription="Identifica se será usado validator no campo."/>
+	
+</composite:interface>
+<composite:implementation>
+	<div class="form-container">
+		<div class="form-grid-4 #{cc.attrs.obrigatorio ? 'obrigatorio' : ''}">
+			<h:outputLabel for="#{cc.attrs.idCampo}" value="#{cc.attrs.labelCampo}" />
+			<h:inputTextarea id="#{cc.attrs.idCampo}" rows="#{cc.attrs.rowsCampo}" maxlength="#{cc.attrs.maxLengthCampo}" disabled="#{cc.attrs.disabledCampo}"
+			  value="#{cc.attrs.valorCampo}"
+			  onkeydown="limitarCampo(this, #{cc.attrs.maxLengthCampo});contarCaracteres(this, '#{cc.attrs.idCampo}qtdCaracter');" 
+			  onkeyup="limitarCampo(this, #{cc.attrs.maxLengthCampo});contarCaracteres(this, '#{cc.attrs.idCampo}qtdCaracter');"
+			  onblur="limitarCampo(this, #{cc.attrs.maxLengthCampo});contarCaracteres(this, '#{cc.attrs.idCampo}qtdCaracter');"/>
+			Quantidade de caracteres digitados:
+			<span id="#{cc.attrs.idCampo}qtdCaracter">${empty cc.attrs.valorCampo ? '0' : cc.attrs.valorCampo.length()}</span>/#{cc.attrs.maxLengthCampo}
+		</div>	
+	</div>
+</composite:implementation>
+</html>

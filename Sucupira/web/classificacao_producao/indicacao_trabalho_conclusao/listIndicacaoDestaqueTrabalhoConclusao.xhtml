@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/classificacao_producao/indicacao_trabalho_conclusao/indicacaoDestaqueTrabalhoConclusao.xhtml">
+		
+		<ui:define name="formContent">
+			
+			<h:panelGroup layout="block" styleClass="content-overlay">
+			
+				<a4j:status name="status">
+					<f:facet name="start">
+						<div class="overlay"><div class="overlay-content"><h:graphicImage url="/images/ajax-loader.gif" /></div></div>
+					</f:facet>
+				</a4j:status>
+			
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+					</div>
+					<div class="form-grid-2 obrigatorio">
+						<h:outputLabel for="evento" value="Evento de indicação:"/>
+						<h:selectOneMenu id="evento" value="#{listagemIndicacaoTrabalhoConclusaoMBean.evento.id}">
+							<f:selectItem itemValue="" itemLabel="--SELECIONE--" />
+							<f:selectItems value="#{listagemIndicacaoTrabalhoConclusaoMBean.eventos}"/>
+							<a4j:ajax event="change" execute="@this" render="@form" status="status" 
+								listener="#{listagemIndicacaoTrabalhoConclusaoMBean.selecionaEvento}"/>
+						</h:selectOneMenu>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkAnoBase" value="#{listagemIndicacaoTrabalhoConclusaoMBean.checkAnoBase}"/>
+					</div>
+					<div class="form-grid-1">
+						<h:outputLabel for="anoBase" value="Ano-base:"/>
+						<h:selectManyListbox id="anoBaseListIndicacao" value="#{listagemIndicacaoTrabalhoConclusaoMBean.anoBase}" 
+								style="background-color: #FFF"
+								onclick="check('checkAnoBase')" size="4">
+							<f:selectItems value="#{listagemIndicacaoTrabalhoConclusaoMBean.anos}"/>
+						</h:selectManyListbox>
+					</div>
+					<div class="form-grid-1">
+						<br/>
+						<h:graphicImage title="Para selecionar mais de um item, clique no primeiro item desejado, aperte a tecla 'ctrl' (para windows) ou 'command' (para Macintosh) e selecione os demais" 
+							value="/images/ico-help.png" />
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkTitulo" value="#{listagemIndicacaoTrabalhoConclusaoMBean.checkTitulo}"/>
+					</div>
+					<div class="form-grid-3">
+						<h:outputLabel for="titulo" value="Título:"/>
+						<h:inputText id="titulo" value="#{listagemIndicacaoTrabalhoConclusaoMBean.titulo}" onclick="check('checkTitulo')"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkAutor" value="#{listagemIndicacaoTrabalhoConclusaoMBean.checkAutor}"/>
+					</div>
+					<div class="form-grid-3">
+						<h:outputLabel for="autor" value="Autor:"/>
+						<h:inputText id="autor" value="#{listagemIndicacaoTrabalhoConclusaoMBean.autor}" onclick="check('checkAutor')"/>
+					</div>
+				</div>
+				
+				<h:panelGroup rendered="#{listagemIndicacaoTrabalhoConclusaoMBean.eventoTCC}">
+					<div class="form-container" >
+						<div class="form-grid-1" style="width: 3%">
+							<br/>
+							<h:selectBooleanCheckbox id="checkOrientador" value="#{listagemIndicacaoTrabalhoConclusaoMBean.checkOrientador}"/>
+						</div>
+						<div class="form-grid-3">
+							<h:outputLabel for="orientador" value="Orientador:"/>
+							<h:inputText id="orientador" value="#{listagemIndicacaoTrabalhoConclusaoMBean.orientador}" onclick="check('checkOrientador')"/>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkTipoProducao" value="#{listagemIndicacaoTrabalhoConclusaoMBean.checkTipoProducao}"/>
+					</div>
+					<div class="form-grid-2">
+						<h:outputLabel for="tipo" value="Tipo de produção:"/>
+						<h:selectManyListbox id="tipo" value="#{listagemIndicacaoTrabalhoConclusaoMBean.tipoProducao}" onclick="check('checkTipoProducao')" 
+						 		size="4" style="background-color: #FAFAFA" >
+							<f:selectItems value="#{listagemIndicacaoTrabalhoConclusaoMBean.tipos}"/>
+							<f:ajax event="change" execute="@this" render="subtipoDaProducao"/>
+						</h:selectManyListbox>
+					</div>
+					<div class="form-grid-1">
+						<br/>
+						<h:graphicImage title="Para selecionar mais de um item, clique no primeiro item desejado, aperte a tecla 'ctrl' (para windows) ou 'command' (para Macintosh) e selecione os demais" 
+							value="/images/ico-help.png" />
+					</div>
+				</div>
+				
+				<h:panelGroup id="subtipoDaProducao">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%">
+							<br/>
+							<h:selectBooleanCheckbox id="checkSubtipo" value="#{listagemIndicacaoTrabalhoConclusaoMBean.checkSubtipo}"/>
+						</div>
+						<div class="form-grid-2">
+							<h:outputLabel for="subtipo" value="Subtipo de produção:"/>
+							<h:selectManyListbox id="subtipo" value="#{listagemIndicacaoTrabalhoConclusaoMBean.subtipo}" onclick="check('checkSubtipo')"
+									size="4" style="background-color: #FAFAFA">
+								<f:selectItems value="#{listagemIndicacaoTrabalhoConclusaoMBean.subtipos}"/>
+							</h:selectManyListbox>
+						</div>
+						<div class="form-grid-1">
+							<br/>
+							<h:graphicImage title="Para selecionar mais de um item, clique no primeiro item desejado, aperte a tecla 'ctrl' (para windows) ou 'command' (para Macintosh) e selecione os demais" 
+								value="/images/ico-help.png" />
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkArea" value="#{listagemIndicacaoTrabalhoConclusaoMBean.checkArea}">
+							<f:ajax event="change" execute="@this" render="linhaPesquisa" />
+						</h:selectBooleanCheckbox>
+					</div>
+					<div class="form-grid-2">
+						<h:outputLabel for="areaConcetracao" value="Área de concentração:"/>
+						<h:selectOneMenu id="areaConcetracao" value="#{listagemIndicacaoTrabalhoConclusaoMBean.areaConcentracao}" onclick="check('checkArea')">
+							<f:selectItem itemValue="" itemLabel="--SELECIONE--" />
+							<f:selectItems value="#{listagemIndicacaoTrabalhoConclusaoMBean.areasConcentracao}"/>
+							<f:ajax event="change" execute="areaConcetracao checkArea" render="linhaPesquisa" />
+						</h:selectOneMenu>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkLinha" value="#{listagemIndicacaoTrabalhoConclusaoMBean.checkLinha}"/>
+					</div>
+					<div class="form-grid-2">
+						<h:outputLabel for="linhaPesquisa" value="Linha de pesquisa:"/>
+						<h:selectOneMenu id="linhaPesquisa" value="#{listagemIndicacaoTrabalhoConclusaoMBean.linhaPesquisa}" onclick="check('checkLinha')">
+							<f:selectItem itemValue="" itemLabel="--SELECIONE--" />
+							<f:selectItems value="#{listagemIndicacaoTrabalhoConclusaoMBean.linhasPesquisa}"/>
+						</h:selectOneMenu>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkProjeto" value="#{listagemIndicacaoTrabalhoConclusaoMBean.checkProjeto}"/>
+					</div>
+					<div class="form-grid-2">
+						<h:outputLabel for="projetoPesquisa" value="Projeto de pesquisa:"/>
+						<h:selectOneMenu id="projetoPesquisa" value="#{listagemIndicacaoTrabalhoConclusaoMBean.projetoPesquisa}" onclick="check('checkProjeto')">
+							<f:selectItem itemValue="" itemLabel="--SELECIONE--" />
+							<f:selectItems value="#{listagemIndicacaoTrabalhoConclusaoMBean.projetosPesquisa}"/>
+						</h:selectOneMenu>
+					</div>
+				</div>
+				
+				<h:panelGroup rendered="#{listagemIndicacaoTrabalhoConclusaoMBean.eventoTCC}">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%">
+							<br/>
+							<h:selectBooleanCheckbox id="checkPeriodo" value="#{listagemIndicacaoTrabalhoConclusaoMBean.checkPeriodo}"/>
+						</div>
+						<div class="form-grid-1" onclick="check('checkPeriodo')">
+							<h:outputLabel value="Período da Defesa:" />
+							<rich:calendar converter="dateConverterPeriodo"  id="dataInicio" datePattern="dd/MM/yyyy" inputStyle="width: 50%;"
+					        	value="#{listagemIndicacaoTrabalhoConclusaoMBean.inicioPeriodo}" enableManualInput="true" 
+					        	maxlength="10"  title="Data de Início do Periodo"  popup="true"
+					        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+						</div>
+						<div class="form-grid-1" onclick="check('checkPeriodo')">
+							<br/>
+							a
+							<rich:calendar converter="dateConverterPeriodo"  id="dataFim" datePattern="dd/MM/yyyy" inputStyle="width: 50%;"
+					        	value="#{listagemIndicacaoTrabalhoConclusaoMBean.fimPeriodo}" enableManualInput="true" 
+					        	maxlength="10"  title="Data de Fim do Periodo" popup="true"
+					        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<div class="form-container">
+					<div class="form-grid-4" align="center">
+					
+						<h:commandButton id="btn1" styleClass="btn" style="width: 15%;" value="Consultar" action="#{listagemIndicacaoTrabalhoConclusaoMBean.consulta}"/>
+						
+						<h:commandButton id="btn2" styleClass="btn" style="width: 15%;" value="Cancelar" onclick="if(!cancelarOperacao()) return false"
+							action="/portais/coord_programa/index"/>
+					</div>
+				</div>
+			</h:panelGroup>
+			<h:panelGroup id="indicados">
+				<br/>
+				<h:panelGroup rendered="#{not empty listagemIndicacaoTrabalhoConclusaoMBean.indicados}">
+					<div class="area-legendas">
+	       				<span>
+      						<h:outputText value="Legenda:"/>
+      					</span>
+	       				<h:panelGroup rendered="#{listagemIndicacaoTrabalhoConclusaoMBean.eventoTCC}">
+		       				<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar trabalho de conclusão
+							</span>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{!listagemIndicacaoTrabalhoConclusaoMBean.eventoTCC}">
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar produção intelectual
+							</span>
+						</h:panelGroup>
+						<span>
+							<h:graphicImage value="/images/note_view.png"/>: Visualizar indicação
+						</span>
+					</div>
+					
+					<h:panelGroup rendered="#{listagemIndicacaoTrabalhoConclusaoMBean.eventoTCC}">
+						<div class="titulo">
+							Trabalhos de conclusão destacados para avaliacao
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{!listagemIndicacaoTrabalhoConclusaoMBean.eventoTCC}">
+						<div class="titulo">
+							Produções destacadas para avaliacao
+						</div>
+					</h:panelGroup>
+					
+					<h:dataTable styleClass="listagem" value="#{listagemIndicacaoTrabalhoConclusaoMBean.indicados}" var="indicado">
+						<h:column>
+							<f:facet name="header">
+								Ordem
+							</f:facet>
+							<h:outputText value="#{indicado.numeroOrdem}" />
+						</h:column>
+						
+						<h:column>
+							<f:facet name="header">
+								Título
+							</f:facet>
+							<h:outputText value="#{indicado.addProducao.nome}" />
+						</h:column>
+						
+						<h:column>
+							<f:facet name="header">
+								Autor
+							</f:facet>
+							<h:outputText value="#{indicado.addProducao.addAutorPrincipal.nomeAutor}" />
+						</h:column>
+						
+						<h:column>
+							<f:facet name="header">
+								Tipo de trabalho
+							</f:facet>
+							<h:outputText value="#{indicado.addProducao.subtipoProducao}" />
+						</h:column>
+						
+						<h:column rendered="#{listagemIndicacaoTrabalhoConclusaoMBean.eventoTCC}">
+							<f:facet name="header">
+								Data da defesa
+							</f:facet>
+							<h:outputText value="#{indicado.addProducao.dataDefesa}" >
+								<f:convertDateTime pattern="dd/MM/yyyy" />
+							</h:outputText>
+						</h:column>
+
+						<h:column rendered="#{!listagemIndicacaoTrabalhoConclusaoMBean.eventoTCC}">
+							<f:facet name="header">
+								Ano da produção
+							</f:facet>
+							<h:outputText value="#{indicado.addProducao.anoProducao}" />
+						</h:column>
+						
+						<h:column>
+							<f:facet name="header">
+								Evento de indicação de destaque
+							</f:facet>
+							<h:outputText value="#{indicado.eventoIndicacao.nome}" />
+						</h:column>
+						
+						<h:column rendered="#{listagemIndicacaoTrabalhoConclusaoMBean.eventoTCC}">
+							<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewTrabalhoConclusao" rel="_blank"
+                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+			                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar trabalho de conclusão" title="Visualizar trabalho de conclusão"/>
+								<f:param name="idTrabalho" value="#{indicado.addProducao.id}"/>
+								<f:param name="popup" value="#{true}"/>
+			                </h:link>
+						</h:column>
+						
+						<h:column rendered="#{!listagemIndicacaoTrabalhoConclusaoMBean.eventoTCC}">
+							<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewProducao" rel="_blank"
+                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+			                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar produção intelectual" title="Visualizar produção intelectual"/>
+								<f:param name="idProducao" value="#{indicado.addProducao.id}"/>
+								<f:param name="popup" value="#{true}"/>
+			                </h:link>
+						</h:column>
+						
+						<h:column>
+							<h:link outcome="/classificacao_producao/indicacao_trabalho_conclusao/viewIndicacaoTrabalhoConclusao" rel="_blank"
+                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+			                  	<h:graphicImage value="/images/note_view.png" alt="Visualizar indicação" title="Visualizar indicação"/>
+								<f:param name="indicacao" value="#{indicado.id}"/>
+								<f:param name="eventoTCC" value="#{listagemIndicacaoTrabalhoConclusaoMBean.eventoTCC}"/>
+								<f:param name="popup" value="#{true}"/>
+			                </h:link>
+						</h:column>
+
+					</h:dataTable>
+					<sucupira:paginacaoListagem valueMBean="#{listagemIndicacaoTrabalhoConclusaoMBean.controladorPaginacaoIndicados}" 
+						metodoCarregamentoDados="#{listagemIndicacaoTrabalhoConclusaoMBean.carregaDadosIndicados}" reRender="indicados"/>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+		</ui:define>
+		
+	</ui:composition>
+</html>

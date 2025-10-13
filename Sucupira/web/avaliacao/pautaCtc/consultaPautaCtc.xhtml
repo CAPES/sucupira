@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de Pauta CTC</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkNumeroAno" value="#{relatorioPautaCTCMBean.filtro.checkNumeroAno}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Número/Ano:" onclick="check('form:checkNumeroAno')"/>
+								<h:inputText id="numero" value="#{relatorioPautaCTCMBean.filtro.numero}" size="6" maxlength="6" alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')"/> 
+								/
+								<h:inputText id="ano" value="#{relatorioPautaCTCMBean.filtro.ano}" size="4" maxlength="4" alt="ano" style="width: 20%;" onclick="check('form:checkNumeroAno')"/>
+								<span>
+									<h:graphicImage id="img-hint-numero-ano" title="teste" value="/images/ico-help.png" styleClass="img-hint-numero-ano" style="margin-left: 10px; width: 20px; margin-bottom: 2px;"/>
+									<script> 
+										configurarTooltip('img-hint-numero-ano', 'Também é possível informar somente o número ou ano.'); 
+									</script>
+								</span>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{relatorioPautaCTCMBean.filtro.checkIes}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')" />
+								
+								<sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									value="#{relatorioPautaCTCMBean.filtro.ies.nmPessoa}" 
+									valueId="#{relatorioPautaCTCMBean.filtro.ies.id}"
+			 						onclick="check('form:checkIes')"/>
+			 				</div>
+						</div>
+						
+						<h:panelGroup styleClass="form-container" layout="block">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{relatorioPautaCTCMBean.filtro.checkPrograma}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+								<h:inputText id="programa" style="width: 100%; max-width: 100%;" onclick="check('form:checkPrograma')" 
+									value="#{relatorioPautaCTCMBean.filtro.programa}"/>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" layout="block">
+							<div class="form-container">								
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkEtapaAvaliacao" value="#{relatorioPautaCTCMBean.filtro.checkEtapaAvaliacao}"/>
+								</div>		
+								<div class="form-grid-2">									
+									<h:outputLabel for="etapa" value="Etapa de Avaliação:" onclick="check('form:checkEtapa')"/>										
+									<h:selectOneMenu value="#{relatorioPautaCTCMBean.filtro.etapa.id}" id="etapaAvaliacao" onclick="check('form:checkEtapaAvaliacao')">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+										<f:selectItems value="#{relatorioPautaCTCMBean.etapas}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" layout="block">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkModalidade" value="#{relatorioPautaCTCMBean.filtro.checkModalidade}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Modalidade:" onclick="check('form:checkModalidade')"/>
+								<h:selectOneMenu id="modalidade" onclick="check('form:checkModalidade')"
+									value="#{relatorioPautaCTCMBean.filtro.modalidade.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioPautaCTCMBean.modalidades}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" layout="block">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkModalidadeEnsino" value="#{relatorioPautaCTCMBean.filtro.checkModalidadeEnsino}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Modalidade de Ensino:" onclick="check('form:checkModalidadeEnsino')"/>
+								<h:selectOneMenu id="modalidadeEnsino" onclick="check('form:checkModalidadeEnsino')"
+									value="#{relatorioPautaCTCMBean.filtro.modalidadeEnsino.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioPautaCTCMBean.modalidadesEnsino}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" layout="block" id="comboCalendario">
+			        		
+			        		<h:panelGroup styleClass="form-container">
+								<div class="form-grid-4">
+									<h:messages for="addCalendario" errorClass="mensagem erro"/>
+								</div>
+							</h:panelGroup>
+			        		
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkCalendario" value="#{relatorioPautaCTCMBean.filtro.checkCalendario}"/>
+							</div>
+							
+							<div class="form-grid-2">
+								<h:outputLabel value="Calendário:" onclick="check('form:checkCalendario')"/>
+								<h:selectOneMenu id="calendario" onclick="check('form:checkCalendario')"
+									value="#{relatorioPautaCTCMBean.filtro.calendario.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioPautaCTCMBean.calendarios}"/>
+									<f:ajax  event="change" execute="@this"/>
+								</h:selectOneMenu>
+							</div>
+							
+							<h:panelGroup>
+			 						
+			 					<div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+									<br/>
+									<h:commandLink id="addCalendario" style="width: 1%;">
+										<h:graphicImage url="/images/adicionar.png" alt="Adicionar Calendário" title="Adicionar Calendário"/>
+										<f:ajax listener="#{relatorioPautaCTCMBean.addCalendario}" render="comboCalendario"/>
+									</h:commandLink>
+								</div>
+								
+								<h:panelGroup layout="block" rendered="#{not empty relatorioPautaCTCMBean.filtro.calendarioAdicionados}">
+									<div class="form-container">
+										
+										<div class="form-grid-2">
+											<table class="listagem" style="margin-left: 10%;">
+												<thead>
+													<tr>
+														<td colspan="2">
+															<b><h:outputText value="Calendários consideradas na consulta"/></b>
+														</td>
+													</tr>
+												</thead>
+												<c:forEach var="cal" items="#{relatorioPautaCTCMBean.filtro.calendarioAdicionados}">
+													<tr>
+														<td>
+															<h:outputText value="#{cal.denominacao}"/>
+														</td>
+														<td style="width: 1%;">
+															<h:commandLink action="#{relatorioPautaCTCMBean.removerCalendario(cal)}">
+																<h:graphicImage value="/images/remover.png" alt="Remover Calendário" title="Remover Calendário"/>
+																<f:ajax execute="@this" render="comboCalendario"/>
+															</h:commandLink>
+														</td>
+													</tr>
+												</c:forEach>
+											</table>
+										</div>
+									</div>
+								</h:panelGroup>	
+		 					</h:panelGroup>
+						</h:panelGroup>
+						
+						<h:panelGroup id="comboAddSitucao">
+							<h:panelGroup styleClass="form-container">
+								<div class="form-grid-4">
+									<h:messages for="addSituacao" errorClass="mensagem erro"/>
+								</div>
+							</h:panelGroup>
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkAddSituacao" value="#{relatorioPautaCTCMBean.filtro.checkSituacao}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Situação:" onclick="check('form:checkAddSituacao')"/>
+									<h:selectOneMenu id="situacaoAdd" onclick="check('form:checkAddSituacao')" 
+										value="#{relatorioPautaCTCMBean.filtro.situacao.id}" immediate="true">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{relatorioPautaCTCMBean.situacoes}"/>
+										<f:ajax  event="change" execute="@this"/>
+									</h:selectOneMenu>
+								</div>
+								
+								<h:panelGroup>
+									<div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+										<br/>
+										<h:commandLink id="addSituacao" style="width: 1%;">
+											<h:graphicImage url="/images/adicionar.png" alt="Adicionar Situação" title="Adicionar Situação"/>
+											<f:ajax listener="#{relatorioPautaCTCMBean.addSituacao}" render="comboAddSitucao"/>
+										</h:commandLink>
+									</div>
+									
+									<h:panelGroup layout="block" rendered="#{not empty relatorioPautaCTCMBean.filtro.situacoesAdicionadas}">
+										<div class="form-container">
+											
+											<div class="form-grid-2">
+												<table class="listagem" style="margin-left: 10%;">
+													<thead>
+														<tr>
+															<td colspan="2">
+																<b><h:outputText value="Situações consideradas na consulta"/></b>
+															</td>
+														</tr>
+													</thead>
+													<c:forEach var="sit" items="#{relatorioPautaCTCMBean.filtro.situacoesAdicionadas}">
+														<tr>
+															<td>
+																<h:outputText value="#{sit.nome}"/>
+															</td>
+															<td style="width: 1%;">
+																<h:commandLink action="#{relatorioPautaCTCMBean.removerSituacao(sit)}">
+																	<h:graphicImage value="/images/remover.png" alt="Remover Situação" title="Remover Situação"/>
+																	<f:ajax execute="@this" render="comboAddSitucao"/>
+																</h:commandLink>
+															</td>
+														</tr>
+													</c:forEach>
+												</table>
+											</div>
+										</div>
+									</h:panelGroup>
+								</h:panelGroup>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup>
+							<h:panelGroup id="comboAddArea"  styleClass="form-container">
+							
+								<h:panelGroup styleClass="form-container">
+									<div class="form-grid-4">
+										<h:messages for="addArea" errorClass="mensagem erro"/>
+									</div>
+								</h:panelGroup>
+							
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkAreaAvaliacao" value="#{relatorioPautaCTCMBean.filtro.checkAreaAvaliacao}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Área de Avaliação:" onclick="check('form:checkAreaAvaliacao')"/>
+									
+									<h:selectOneMenu id="area" onclick="check('form:checkAreaAvaliacao')" 
+										value="#{relatorioPautaCTCMBean.filtro.areaAvaliacao.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{relatorioPautaCTCMBean.areasAvaliacao}"/>
+										<f:ajax  event="change" execute="@this"/>
+									</h:selectOneMenu>
+									
+								</div>
+								
+								<h:panelGroup>
+									<div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+										<br/>
+										<h:commandLink id="addArea" style="width: 1%;">
+											<h:graphicImage url="/images/adicionar.png" alt="Adicionar Área de Avaliação" title="Adicionar Área de Avaliação"/>
+											<f:ajax listener="#{relatorioPautaCTCMBean.addArea}" render="comboAddArea"/>
+										</h:commandLink>
+									</div>
+									
+									<h:panelGroup layout="block" rendered="#{not empty relatorioPautaCTCMBean.filtro.areaAdicionadas}">
+										<div class="form-container">
+											
+											<div class="form-grid-2">
+												<table class="listagem" style="margin-left: 10%;">
+													<thead>
+														<tr>
+															<td colspan="2">
+																<b><h:outputText value="Áreas de Avaliação consideradas na consulta"/></b>
+															</td>
+														</tr>
+													</thead>
+													<c:forEach var="area" items="#{relatorioPautaCTCMBean.filtro.areaAdicionadas}">
+														<tr>
+															<td>
+																<h:outputText value="#{area.nome}"/>
+															</td>
+															<td style="width: 1%;">
+																<h:commandLink action="#{relatorioPautaCTCMBean.removerArea(area)}">
+																	<h:graphicImage value="/images/remover.png" alt="Remover Situação" title="Remover Área de Avaliação"/>
+																	<f:ajax execute="@this" render="comboAddArea"/>
+																</h:commandLink>
+															</td>
+														</tr>
+													</c:forEach>
+												</table>
+											</div>
+										</div>
+									</h:panelGroup>
+								</h:panelGroup>
+								
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{relatorioPautaCTCMBean.filtro.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2" style="width:60%;">
+								<h:outputLabel value="Período da Solicitação:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{relatorioPautaCTCMBean.filtro.dataInicial}" enableManualInput="true" title="Período Inicial"
+						        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+						   		<rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{relatorioPautaCTCMBean.filtro.dataFinal}" enableManualInput="true" title="Período Final"
+						        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						
+						<h:panelGroup>
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkDentroPrazo" value="#{relatorioPautaCTCMBean.filtro.encaminhadaCapes}"/>
+								</div>
+								<div class="form-grid-3" style="padding-top: 20px;" onclick="check('form:checkDentroPrazo')">
+									Trazer propostas efetivamente encaminhadas à CAPES dentro do prazo do calendário.
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultarChancela" value="Consultar" 
+									action="#{relatorioPautaCTCMBean.consultar}" style="width: 15%;"/>
+								
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{relatorioPautaCTCMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+					</div>
+				</div>		
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

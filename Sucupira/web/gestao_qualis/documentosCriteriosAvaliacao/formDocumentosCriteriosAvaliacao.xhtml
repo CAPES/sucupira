@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Critérios de Avaliação</li>
+				<li>Cadastrar Novo Documento</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="mensagem aviso">
+							Atenção: Ao selecionar a opção "Deseja publicar este documento de critérios de avaliação agora?" e Cadastrar, você estará disponibilizando o documento anexado no Portal Público.
+						</div>
+					
+						<div class="titulo">
+							Documento de Critérios de Avaliação
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputText value="Tipo de Produção:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{documentoCriteriosAvaliacaoMBean.obj.faseEventoArea.evento.tipoProducao.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputText value="Evento de Classificação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{documentoCriteriosAvaliacaoMBean.obj.faseEventoArea.evento.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 15%;">
+								<b><h:outputText value="Área de Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{documentoCriteriosAvaliacaoMBean.obj.faseEventoArea.area.nome}"/>
+							</div>
+						</div>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<div class="area-legendas">
+									<span>
+				        				<h:outputText value="Legenda:"/>
+				        			</span>
+				        			<span>
+										<h:graphicImage value="/images/download_16.png"/>: Download
+									</span>
+								</div>
+								
+								<table class="listagem">
+									<caption>Histórico de Alterações</caption>
+									<thead>
+										<tr>
+											<th style="width: 45%">Arquivo</th>
+											<th style="width: 5%; text-align: center">Publicado</th>
+											<th style="width: 35%">Usuário</th>
+											<th style="width: 12%; text-align: center">Data de Alteração</th>
+											<th style="width: 1%"></th>
+										</tr>
+									</thead>
+									<c:forEach var="h" items="#{documentoCriteriosAvaliacaoMBean.historicoDocumentos}">
+										<tr>
+											<td style="width: 45%">
+												<h:outputText value="#{h.tituloDocumento}"/>
+											</td>
+											
+											<td style="width: 5%; text-align: center">
+												<h:outputText value="#{h.foiPublicado}"/>
+											</td>
+											
+											<td style="width: 35%">
+												<h:outputText value="#{h.dsUsuarioUltimaAlteracao}"/>
+											</td>
+											
+											<td style="width: 12%; text-align: center">
+												<h:outputText value="#{h.dhUltimaAlteracao}">
+													<f:convertDateTime pattern="dd/MM/yyyy - HH:mm"/>
+												</h:outputText>
+											</td>
+											
+											<td>
+												<h:commandLink style="font-weight: bold;" title="Download" 
+													action="#{arquivoMBean.recuperaArquivo(h.idDocumento)}" >
+													<h:graphicImage value="/images/download_16.png"/>
+												</h:commandLink>
+											</td>
+										</tr>
+										<tr>
+											<td colspan="5">
+												<b><h:outputText value="Motivo da Alteração: "/></b>
+												<h:outputText value="#{h.motivo}"/>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</div>
+						</div>
+						
+						<h:panelGroup class="form-container" id="criteriosAvaliacao">
+							<br/>
+							
+							<div class="titulo-demonstrativo">
+								<h:outputText value="Novo Critério de Avaliação"/>
+							</div>
+							
+							<h:panelGroup rendered="#{!documentoCriteriosAvaliacaoMBean.existeCriteriosAvaliacao}">
+								<div class="form-grid-3 obrigatorio" style="margin-right: 0px;">
+									<h:outputLabel value="Critérios de Avaliação"/>
+									<t:inputFileUpload title="Critérios de Avaliação" styleClass="upload_file" value="#{documentoCriteriosAvaliacaoMBean.anexoCriteriosAvaliacao}"/>
+								</div>
+								<br/>
+								<div class="form-grid-1" style="margin-left: 0px; margin-bottom: 0px; margin-right: 0px; width: 15%;">
+									<h:commandButton value="Anexar" action="#{documentoCriteriosAvaliacaoMBean.anexarCriteriosAvaliacao}"/>
+								</div>
+								<div class="form-grid-1" style="width: 5%;">
+									<span>
+										<h:graphicImage value="/images/ico-help.png" title="É possível anexar apenas arquivos no formato PDF, DOC ou DOCX."/>
+									</span>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{documentoCriteriosAvaliacaoMBean.existeCriteriosAvaliacao}">
+								<h:outputText style="font-weight: bold; padding-left: 10px" value="Critérios de Avaliação: #{documentoCriteriosAvaliacaoMBean.criteriosAvaliacao.nome} " escape="false"/>
+								
+								<h:commandLink style="font-weight: bold;" title="Download" action="#{arquivoMBean.recuperaArquivo(documentoCriteriosAvaliacaoMBean.criteriosAvaliacao.id)}" >
+									<h:graphicImage value="/images/download_16.png"/>
+								</h:commandLink>
+								
+								<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false">
+									<h:graphicImage value="/images/remover.png" width="13px"/>
+									<f:ajax listener="#{documentoCriteriosAvaliacaoMBean.removerCriteriosAvaliacao}" render="criteriosAvaliacao"/>
+								</h:commandLink>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 2%;">
+								<h:selectBooleanCheckbox value="#{documentoCriteriosAvaliacaoMBean.publicar}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Deseja publicar este documento de critérios de avaliação agora?"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4 obrigatorio">
+								<h:outputLabel for="descricao" value="Motivo da Alteração"/>
+								<h:inputTextarea id="descricao" rows="10"   
+									value="#{documentoCriteriosAvaliacaoMBean.motivoAlteracao}"
+									onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');"
+									onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');"
+									onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdDescricao">${empty documentoCriteriosAvaliacaoMBean.motivoAlteracao.length() ? '0' : documentoCriteriosAvaliacaoMBean.tamanhoMotivoAlteracao}</span>/4000
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;"
+									value="Cadastrar" action="#{documentoCriteriosAvaliacaoMBean.cadastrar}"/>
+									
+								<h:commandButton styleClass="btn" id="cancelar" value="Cancelar" action="#{documentoCriteriosAvaliacaoMBean.voltar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+							</div>									
+						</div>
+					</div>
+				</div>
+			</h:form>
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:descricao")), function(i, val) {
+						 contarCaracteres(val, 'qtdDescricao');
+					 });
+				});
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

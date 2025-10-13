@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<br/>
+		
+		<table class="listagem">
+			<caption>Linhas de Pesquisa</caption>
+			<thead>
+				<tr>
+					<td><b>Nome</b></td>
+					<td><b>Área de Concentração</b></td>
+					<td style="width: 1%;"></td>
+				</tr>
+			</thead>
+			<ui:repeat var="linha" value="#{consultadorPropostaMBean.obj.linhas}">
+				<tr>
+					<td>
+						<h:outputText value="#{linha.nome}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="#{linha.areaConcentracao.nome}"/>
+					</td>
+					
+					<td style="width: 1%;">
+						<a4j:commandLink render="linhas" oncomplete="openModalLinha();" action="#{propostaAreasLinhasMBean.visualizar(linha)}">
+							<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+						</a4j:commandLink>
+					</td>
+				</tr>
+			</ui:repeat>
+		</table>
+		
+		<h:form id="formModalLinha">
+			<div id="modalLinha" title="Linha de Pesquisa">
+				<h:panelGroup id="linhas">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 17%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{propostaAreasLinhasMBean.linha.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 17%;">
+							<b><h:outputText value="Área de Concentração:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{propostaAreasLinhasMBean.linha.areaConcentracao.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 17%;">
+							<b><h:outputText value="Descrição:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{propostaAreasLinhasMBean.linha.descricao}"/>
+						</div>
+					</div>
+				</h:panelGroup>	
+			</div>
+		</h:form>
+		
+		<script type="text/javascript">
+			jQuery(getId("modalLinha")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalLinha(){
+				jQuery(getId("modalLinha")).dialog("open");
+			};
+		</script>
+	</ui:composition>
+</html>

@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao">
+
+	<ui:composition template="#{programaMinterDinterMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<h:form id="form">					
+				<div class="conteudo-painel">
+					
+					<div class="titulo">
+						Dados do Projeto
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Tipo de Projeto:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="tipo" value="#{programaMinterDinterMBean.objView.tipoPrograma.denominacao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Instituição Promotora:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="iesMantenedora" value="#{programaMinterDinterMBean.objView.iesMantenedora.codigoNome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Programa:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="programa" value="#{programaMinterDinterMBean.objView.programa.descricao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Número do Projeto:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="numero" value="#{programaMinterDinterMBean.objView.codigoProposta}"/>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Período de Vigência:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{programaMinterDinterMBean.objView.inicio}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText> 
+							<h:outputLabel value=" a " rendered="#{programaMinterDinterMBean.objView.inicio != null and programaMinterDinterMBean.objView.fim != null}"/>
+							<h:outputText value="#{programaMinterDinterMBean.objView.fim}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{not empty programaMinterDinterMBean.objView.detalhamento}">
+					
+						<br />
+						<componenteVisualizacao:tituloPadrao valorCampo="Detalhamento do Projeto"/>
+						
+						<componenteVisualizacao:labelValor labelCampo="Número de Vagas Previsto:" valorCampo="#{programaMinterDinterMBean.objView.detalhamento.numeroVagasPrevisto}"/>
+						
+						<componenteVisualizacao:labelValorData labelCampo="Data de Fim Previsto:" valorCampo="#{programaMinterDinterMBean.objView.detalhamento.fimPrevisto}"/>
+						
+						<componenteVisualizacao:labelValor labelCampo="Local de Execução do Projeto:" valorCampo="#{programaMinterDinterMBean.objView.detalhamento.municipio.descricao}"/>
+
+                        <br/>
+                        <componenteVisualizacao:tituloPadrao valorCampo="Promotora"/>
+                        <h:panelGroup rendered="#{not empty programaMinterDinterMBean.objView.coordenadorAtual}">
+
+                            <h:dataTable styleClass="listagem" columnClasses="coluna_primaria,coluna_icone"
+                                         value="#{programaMinterDinterMBean.objView.coordenadorAtual}" var="coordenadorAtual" >
+                                <h:column>
+                                    <f:facet name="header">
+                                        <h:outputText value="Coordenador Atual" />
+                                    </f:facet>
+                                    <h:outputText value="#{coordenadorAtual.coordenador.nmPessoa}"/>
+                                </h:column>
+
+                                <h:column>
+                                    <h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" onclick="$('#detalhesPromotora').toggle();" style="cursor: pointer;"/>
+                                </h:column>
+
+                            </h:dataTable>
+
+                            <div id="detalhesPromotora" style="display: none;">
+                                <br />
+                                <componenteVisualizacao:tituloDemonstrativo valorTitulo="Coordenador atual"/>
+
+                                <componenteVisualizacao:labelValor labelCampo="Nome:"
+                                                                   valorCampo="#{programaMinterDinterMBean.objView.coordenadorAtual.coordenador.nmPessoa}"/>
+
+                                <componenteVisualizacao:labelValor labelCampo="CPF:"
+                                                                   valorCampo="#{programaMinterDinterMBean.objView.coordenadorAtual.coordenador.identificadorRegistrado.numeroIdentificadorRegistrado}"/>
+
+                                <componenteVisualizacao:labelValorData labelCampo="Data de Nascimento:"
+                                                                       valorCampo="#{programaMinterDinterMBean.objView.coordenadorAtual.coordenador.dtNascimento}"/>
+
+                                <componenteVisualizacao:labelValor labelCampo="Sexo:"
+                                                                   valorCampo="#{programaMinterDinterMBean.objView.coordenadorAtual.coordenador.descricaoTpGenero}"/>
+
+                                <componenteVisualizacao:labelValor labelCampo="Nacionalidade:"
+                                                                   valorCampo="#{programaMinterDinterMBean.objView.coordenadorAtual.coordenador.pais.nmPais}" />
+
+                                <componenteVisualizacao:labelValor labelCampo="E-mail Institucional:"
+                                                                   valorCampo="#{programaMinterDinterMBean.objView.coordenadorAtual.coordenador.correioEletronico.dsCorreioEletronico}"/>
+
+                                <br />
+                                <componenteVisualizacao:tituloDemonstrativo valorTitulo="Histórico de Coordenadores na Instituição Promotora"/>
+                                <h:dataTable styleClass="listagem" value="#{programaMinterDinterMBean.objView.coordenadoresPromotor}" var="coordenadorP" >
+                                    <h:column>
+                                        <f:facet name="header">
+                                            <h:outputText value="Coordenador" />
+                                        </f:facet>
+                                        <h:outputText value="#{coordenadorP.coordenador.nmPessoa}"/>
+                                    </h:column>
+                                </h:dataTable>
+
+                            </div>
+
+                        </h:panelGroup>
+                        <h:panelGroup rendered="#{empty programaMinterDinterMBean.objView.coordenadorAtual}">
+                            <i><h:outputText value="Nenhum coordenador foi associado para o programa na instituição promotora."/></i>
+                        </h:panelGroup>
+
+                        <br />
+                        <componenteVisualizacao:tituloPadrao valorCampo="Receptora(s)"/>
+                        <h:panelGroup rendered="#{not empty programaMinterDinterMBean.objView.instituicoes}">
+                            <h:dataTable styleClass="listagem" value="#{programaMinterDinterMBean.objView.instituicoes}" var="iesReceptora" >
+
+                                <h:column>
+
+                                    <h:panelGrid columns="3" columnClasses="coluna_primaria,coluna_secundaria,coluna_icone" styleClass="listagem">
+                                        <h:outputText value="#{iesReceptora.instituicao.nmPessoa}"/>
+
+                                        <h:outputText value="#{iesReceptora.coordenadorAtual.coordenador.nmPessoa}"/>
+
+                                        <h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" onclick="$('#detalhesReceptora_#{iesReceptora.instituicao.id}').toggle();"
+                                                        style="cursor: pointer;"/>
+
+                                        <f:facet name="footer">
+                                            <div id="detalhesReceptora_#{iesReceptora.instituicao.id}" style="display: none;">
+                                                <br />
+                                                <componenteVisualizacao:tituloDemonstrativo valorTitulo="Coordenador atual"/>
+
+                                                <componenteVisualizacao:labelValor labelCampo="Nome:"
+                                                                                   valorCampo="#{iesReceptora.coordenadorAtual.coordenador.nmPessoa}"/>
+
+                                                <componenteVisualizacao:labelValor labelCampo="CPF:"
+                                                                                   valorCampo="#{iesReceptora.coordenadorAtual.coordenador.identificadorRegistrado.numeroIdentificadorRegistrado}"/>
+
+                                                <componenteVisualizacao:labelValorData labelCampo="Data de Nascimento:"
+                                                                                       valorCampo="#{iesReceptora.coordenadorAtual.coordenador.dtNascimento}"/>
+
+                                                <componenteVisualizacao:labelValor labelCampo="Sexo:"
+                                                                                   valorCampo="#{iesReceptora.coordenadorAtual.coordenador.descricaoTpGenero}"/>
+
+                                                <componenteVisualizacao:labelValor labelCampo="Nacionalidade:"
+                                                                                   valorCampo="#{iesReceptora.coordenadorAtual.coordenador.pais.nmPais}" />
+
+                                                <componenteVisualizacao:labelValor labelCampo="E-mail Institucional:"
+                                                                                   valorCampo="#{iesReceptora.coordenadorAtual.coordenador.correioEletronico.dsCorreioEletronico}"/>
+
+                                                <br />
+                                                <componenteVisualizacao:tituloDemonstrativo valorTitulo="Histórico de Coordenadores na Instituição Receptora"/>
+                                                <h:dataTable styleClass="listagem" value="#{iesReceptora.coordenadoresReceptor}" var="coordenadorR" >
+                                                    <h:column>
+                                                        <f:facet name="header">
+                                                            <h:outputText value="Coordenador" />
+                                                        </f:facet>
+                                                        <h:outputText value="#{coordenadorR.coordenador.nmPessoa}"/>
+                                                    </h:column>
+                                                </h:dataTable>
+
+                                            </div>
+                                        </f:facet>
+                                    </h:panelGrid>
+                                </h:column>
+
+
+                            </h:dataTable>
+
+                        </h:panelGroup>
+
+
+						
+						<br />
+						<componenteVisualizacao:tituloPadrao valorCampo="Ações Desenvolvidas no Projeto" />
+						
+						<componenteVisualizacao:labelValorTextArea labelCampo="Plano Acadêmico:" 
+							valorCampo="#{programaMinterDinterMBean.objView.detalhamento.planoAcademico}"/>
+						
+						<componenteVisualizacao:labelValorTextArea labelCampo="Infraestrutura Disponível na Instituição Receptora:" 
+							valorCampo="#{programaMinterDinterMBean.objView.detalhamento.infraestrutura}"/>
+						
+						<componenteVisualizacao:labelValorTextArea labelCampo="Cronograma de Atividades:" 
+							valorCampo="#{programaMinterDinterMBean.objView.detalhamento.cronograma}"/>
+
+                        <c:if test="#{not empty programaMinterDinterMBean.objView.observacao}">
+                            <componenteVisualizacao:labelValorTextArea labelCampo="Observações:"
+                                                               valorCampo="#{programaMinterDinterMBean.objView.observacao}"/>
+                        </c:if>
+                        <c:if test="#{empty programaMinterDinterMBean.objView.observacao}">
+                            <componenteVisualizacao:labelValorTextArea labelCampo="Observações:"
+                                                               valorCampo="-"/>
+                        </c:if>
+                        
+                        <br />
+                        
+                        <c:if test="#{programaMinterDinterMBean.isMostrarCampoObsDav()}">
+                        
+                        	<componenteVisualizacao:tituloPadrao valorCampo="Observações da DAV" />
+						
+							<c:if test="#{not empty programaMinterDinterMBean.objView.observacaoDav}">
+                            	<componenteVisualizacao:labelValorTextArea labelCampo="" valorCampo="#{programaMinterDinterMBean.objView.observacaoDav}"/>
+                        	</c:if>
+                        
+                        	<c:if test="#{empty programaMinterDinterMBean.objView.observacaoDav}">
+                            	<componenteVisualizacao:labelValorTextArea labelCampo="" valorCampo="-"/>
+                        	</c:if>
+                    	</c:if>
+					
+					</h:panelGroup>
+					
+
+					
+					<br/>
+					<componenteVisualizacao:tituloPadrao valorCampo="Documentos"/>
+					<h:panelGroup rendered="#{not empty programaMinterDinterMBean.objView.documentos}">
+						<h:dataTable styleClass="listagem" value="#{programaMinterDinterMBean.objView.documentos}" var="documento" >
+							<h:column>
+								<f:facet name="header">
+									<h:outputText value="Nome" />
+								</f:facet>
+								<h:commandLink action="#{programaMinterDinterMBean.realizarDownloadDocumento(documento.idDocumento)}" 
+									onclick="$( getId('dialog-modal')).dialog( 'close' )" value="#{documento.arquivo.nome}"/>
+							</h:column>
+							
+						</h:dataTable>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{empty programaMinterDinterMBean.objView.documentos}">
+						<i><h:outputText value="Nenhum arquivo anexado."/></i>
+					</h:panelGroup>
+					
+					<br/> <br/>
+					
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

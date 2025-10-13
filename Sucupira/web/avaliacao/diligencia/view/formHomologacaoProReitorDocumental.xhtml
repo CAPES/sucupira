@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao">
+	
+	
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 14%;">
+				<b><h:outputText value="Justificativa:"/></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText value="#{homologacaoDiligenciaMBean.subDiligencia.justificativa}"/>
+			</div>
+		</div>
+	
+		<br />
+		<center>
+		
+			<avaliacao:historicoDiligencia visualizarUsuario="#{homologacaoDiligenciaMBean.permiteVisualizarUsuarioHistorico}" 
+				historico="#{homologacaoDiligenciaMBean.subDiligencia.historico}"/>
+			
+			<avaliacao:documentosDiligencia documentos="#{homologacaoDiligenciaMBean.subDiligencia.documentos}"/>
+		
+		</center>
+		<br />
+		
+		<div class="form-container">
+			<div class="form-grid-4 obrigatorio">
+				<h:outputLabel value="Observação:"/>
+				<h:inputTextarea id="observacao" rows="5"
+					value="#{homologacaoDiligenciaMBean.obj.diligencia.justificativa}"
+					onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+					onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+					onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+				Quantidade de caracteres digitados:
+				<span id="qtdJustificativa">${empty homologacaoDiligenciaMBean.obj.diligencia.justificativa.length() ? '0' : homologacaoDiligenciaMBean.obj.diligencia.justificativa.length()}</span>/4000
+			</div>
+		</div>
+		
+		<br />					
+</html>

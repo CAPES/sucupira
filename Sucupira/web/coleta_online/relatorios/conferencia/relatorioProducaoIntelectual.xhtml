@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			
+			<h2>Relatório de Conferência de Produção Intelectual</h2>	
+			
+			<table>
+				<tbody>
+					<tr>
+						<td>
+							<b><h:outputText value="Ano de Referência:"/></b>		
+						</td>
+						<td>
+							<h:outputText value="#{relatorioConferenciaProgramaMBean.ano}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td width="19%">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioProducaoIntelectualConferenciaMBean.programaIes.instituicaoEnsino.nomeSigla}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td>
+							<b><h:outputText value="Programa:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioProducaoIntelectualConferenciaMBean.programaIes.programa.descricao}"/>
+						</td>
+					</tr>
+					
+					
+					
+				</tbody>
+			</table>		
+			
+			<br/>
+			
+			<table class="borda">
+				<tbody>
+					<tr>
+						<td style="padding-left: 5px; padding-right: 5px;">
+							<h1>Produções Relevantes</h1>
+							
+							<h:panelGroup rendered="#{empty relatorioProducaoIntelectualConferenciaMBean.producoesRelevantes}">
+								<i>Não há produções relevantes</i>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{not empty relatorioProducaoIntelectualConferenciaMBean.producoesRelevantes}">
+								
+								<table >
+									<thead>
+										<tr>
+											<th>Nome</th>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat var="pr" value="#{relatorioProducaoIntelectualConferenciaMBean.producoesRelevantes}">
+											<tr>
+												<td>
+													#{pr.producao.nome}
+												</td>
+											</tr>
+										</ui:repeat>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<table class="borda">
+				<tbody>
+				
+					<ui:repeat var="producao" value="#{relatorioProducaoIntelectualConferenciaMBean.producoes}">
+						
+						<tr>
+							<td colspan="2" style="border-top: 0px; background-color: #8B8989;">
+								<b><h:outputText value="#{producao.nome}"/></b>
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText value="Ano da Publicação:   "/></b>
+								<h:outputText value="#{producao.dataProducao}">
+									<f:convertDateTime pattern="yyyy"/>
+								</h:outputText>
+							</td>
+							
+							<td>
+								<b><h:outputText value="É um dos 5 trabalhos mais relevantes de seu programa?   "/></b>
+								<h:outputText value="Sim" rendered="#{producao.selecionada}"/>
+								<h:outputText value="Não" rendered="#{!producao.selecionada}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="2" style="padding-left: 5px; padding-right: 5px;">
+								<h1>Autores</h1>
+							
+								<table >
+									<thead>
+										<tr>
+											<th>Ordem</th>
+											<th>Nome</th>
+											<th>Categoria</th>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat var="a" value="#{producao.autores}">
+											<tr>
+												<td>
+													<h:outputText value="#{a.numeroOrdem}"/>
+												</td>
+												<td>
+													<h:outputText value="#{a.nome}"/>
+												</td>
+												<td>
+													<h:outputText value="#{a.descricaoCategoria}"/>
+												</td>
+											</tr>
+										</ui:repeat>
+									</tbody>
+								</table>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="2" style="padding-left: 5px; padding-right: 5px;">
+								<h1>Detalhamento</h1>
+								<table>
+									<tbody>
+										<tr>
+											<td>
+												<b><h:outputText value="Tipo:   "/></b>
+												<h:outputText value="#{producao.tipo.nome}"/>
+											</td>
+											<td>
+												<b><h:outputText value="Subtipo:   "/></b>
+												<h:outputText value="#{producao.subtipo.nome}"/>
+											</td>
+										</tr>
+										<h:panelGroup rendered="#{not empty relatorioProducaoIntelectualConferenciaMBean.mapProducaoValores.get(producao.id)}">
+											<ui:repeat value="#{relatorioProducaoIntelectualConferenciaMBean.mapProducaoValores.get(producao.id)}" var="v">
+												<tr>
+													<td colspan="2">
+														<b><h:outputText value="#{v.item.label}:   "/></b>
+														<h:outputText value="#{componenteFormulario.getValorOrDefault(v)}"/>
+													</td>
+												</tr>
+											</ui:repeat>
+										</h:panelGroup>
+									</tbody>
+								</table>
+							</td>
+						</tr>
+
+						<tr>
+							<td colspan="2" style="padding-left: 5px; padding-right: 5px;">
+								<h1>Contexto</h1>
+								<table>
+									<tbody>
+										<tr>
+											<td >
+												<b><h:outputText value="Área de Concentração:   "/></b>
+												<h:outputText value="#{producao.areaConcentracao.nome}"/>
+												<h:outputText value="NÃO INFORMADA" rendered="#{empty producao.areaConcentracao.nome}"/>
+											</td>
+										</tr>
+										
+										<tr>
+											<td >
+												<b><h:outputText value="Linha de Pesquisa:   "/></b>
+												<h:outputText value="#{producao.linhaPesquisa.nome}" rendered="#{not empty producao.linhaPesquisa}"/>
+												<h:outputText value="NÃO INFORMADA" rendered="#{empty producao.linhaPesquisa.nome}"/>
+											</td>
+										</tr>
+										
+										<tr>
+											<td>
+												<b><h:outputText value="Projeto de Pesquisa:   "/></b>
+												<h:outputText value="#{producao.projeto.nome}" rendered="#{not empty producao.projeto}"/>
+												<h:outputText value="NÃO INFORMADO" rendered="#{empty producao.projeto.nome}"/>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="2" style="padding-left: 5px; padding-right: 5px;">
+								<h1>Vínculo</h1>
+								<table>
+									<tbody>
+										<h:panelGroup layout="block">
+											<tr>
+												<td>
+													<b><h:outputText value="A Produção é vinculada a Trabalho de Conclusão concluído?   "/></b>
+													<h:outputText value="SIM" rendered="#{producao.trabalhoVinculado}"/>
+													<h:outputText value="NÃO" rendered="#{not producao.trabalhoVinculado}"/>
+												</td>
+											</tr>
+										</h:panelGroup>
+										
+										<h:panelGroup layout="block" rendered="#{!empty relatorioProducaoIntelectualConferenciaMBean.mapProducaoRefTrabConclusao.get(producao.id)}">
+											<tr>
+												<td style="border-top: 0px; padding-left: 5px; padding-right: 5px;">
+													<table>
+														<thead>
+															<tr>
+																<th>Trabalho de Conclusão</th>
+																<th>Autor</th>
+																<th>Tipo de Trabalho</th>
+																<th>Data da Defesa</th>
+															</tr>
+														</thead>
+														<tbody>
+															<ui:repeat var="trabalhoConclusao" value="#{relatorioProducaoIntelectualConferenciaMBean.mapProducaoRefTrabConclusao.get(producao.id)}">
+																<tr>
+																	<td>
+																		<h:outputText value="#{trabalhoConclusao.producao.nome}" />
+																	</td>
+																	<td>
+																		<h:outputText value="#{trabalhoConclusao.autorSelecionado.pessoa.nmPessoa}" />
+																	</td>
+																	<td>
+																		<h:outputText value="#{trabalhoConclusao.producao.subtipo.nome}" />
+																	</td>
+																	<td>
+																		<h:outputText value="#{trabalhoConclusao.producao.dataProducao}">
+																			<f:convertDateTime pattern="dd/MM/yyyy"/>
+																		</h:outputText>
+																	</td>
+																</tr>
+															</ui:repeat>
+														</tbody>
+													</table>
+												</td>
+											</tr>
+										</h:panelGroup>
+									</tbody>
+								</table>
+							</td>
+						</tr>
+					</ui:repeat>
+    			</tbody>
+			</table>
+		<br/>
+		<table>
+			<tbody>
+				<tr>
+					<td width="19%">
+					 <b> <h:outputText value="Total de Produções Intelectuais:" /></b>
+					</td>
+					<td><h:outputText
+							value="#{relatorioProducaoIntelectualConferenciaMBean.totalProducao}" />
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</ui:define>
+	</ui:composition>
+
+</html>

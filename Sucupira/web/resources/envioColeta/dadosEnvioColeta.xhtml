@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:envioColeta="http://java.sun.com/jsf/composite/envioColeta"
+      xmlns:a4j="http://richfaces.org/a4j" xmlns:h="http://myfaces.apache.org/tomahawk">
+
+<composite:interface>
+  <composite:attribute name="mBean" shortDescription="mBean usado para carregar os dados da tela" />
+  <composite:attribute name="portalPublico" default="false" shortDescription="indica se está sendo mostrado no portal público ou não" />
+</composite:interface>
+
+<composite:implementation>
+
+  <c:if test="#{cc.attrs.portalPublico}">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel-group">
+          <envioColeta:dadosDwPrograma mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosProposta mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosLinhaPesquisa mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosProjetoPesquisa mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosDisciplina mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosTurma mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosDocente mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosDiscente mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosParticipanteExterno mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosFinanciador mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosTrabalhoConclusao mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosProducaoIntelectual mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosProducaoRelevante mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosPosDoc mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosEgresso mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+          <envioColeta:dadosMinterDinter mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+        </div>
+      </div>
+    </div>
+  </c:if>
+  
+  <c:if test="#{!cc.attrs.portalPublico}" >
+    <c:if test="#{not cc.attrs.mBean.visualizacaoFoto}">
+      <rich:collapsiblePanel id="programa" switchType="client" header="PROGRAMA">
+        <envioColeta:dadosPrograma mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+      </rich:collapsiblePanel>
+    </c:if>
+    <c:if test="#{cc.attrs.mBean.visualizacaoFoto}">
+      <rich:collapsiblePanel id="programa" switchType="client" header="PROGRAMA">
+        <envioColeta:dadosDwPrograma mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+      </rich:collapsiblePanel>
+    </c:if>
+    <br />
+
+    <a4j:jsFunction name="carregaProposta"   render="dadosProposta"  action="#{cc.attrs.mBean.carregarProposta}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="proposta" switchType="client" onbeforeswitch="carregaProposta();" expanded="false" header="PROPOSTA">
+        <h:panelGroup id="dadosProposta">
+            <envioColeta:dadosProposta mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+        </h:panelGroup>
+    </rich:collapsiblePanel>
+    <br />
+
+
+    <a4j:jsFunction name="carregaLinhaPesquisa"   render="dadosLinhaPesquisa"  action="#{cc.attrs.mBean.carregarLinhas}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="linhaPesquisa" switchType="client" onbeforeswitch="carregaLinhaPesquisa();" expanded="false" header="LINHAS DE PESQUISA (#{cc.attrs.mBean.qtdLinhas})">
+        <h:panelGroup id="dadosLinhaPesquisa">
+            <envioColeta:dadosLinhaPesquisa mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+        </h:panelGroup>
+    </rich:collapsiblePanel>
+    <br />
+
+
+    <a4j:jsFunction name="carregaProjetos"   render="dadosProjetos"  action="#{cc.attrs.mBean.carregarProjetos}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="projetos" switchType="client" onbeforeswitch="carregaProjetos();" expanded="false" header="PROJETOS DE PESQUISA (#{cc.attrs.mBean.qtdProjetos})">
+        <h:panelGroup id="dadosProjetos">
+            <envioColeta:dadosProjetoPesquisa mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+        </h:panelGroup>
+    </rich:collapsiblePanel>
+    <br />
+
+
+    <a4j:jsFunction name="carregaDisciplinas"   render="dadosDisciplinas"  action="#{cc.attrs.mBean.carregarDisciplinas}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="disciplinas" switchType="client" onbeforeswitch="carregaDisciplinas();" expanded="false" header="DISCIPLINAS (#{cc.attrs.mBean.qtdDisciplinas})">
+        <h:panelGroup id="dadosDisciplinas">
+            <envioColeta:dadosDisciplina mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+        </h:panelGroup>
+    </rich:collapsiblePanel>
+    <br />
+
+
+    <a4j:jsFunction name="carregaTurmas"   render="dadosTurmas"  action="#{cc.attrs.mBean.carregarTurmas}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="turmas" switchType="client" onbeforeswitch="carregaTurmas();" expanded="false" header="TURMAS (#{cc.attrs.mBean.qtdTurmas})">
+        <h:panelGroup id="dadosTurmas">
+            <envioColeta:dadosTurma mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+        </h:panelGroup>
+    </rich:collapsiblePanel>
+    <br />
+
+    <a4j:jsFunction name="carregaDocentes"   render="dadosDocentes"  action="#{cc.attrs.mBean.carregarDocentes}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="docentes" switchType="client" onbeforeswitch="carregaDocentes();" expanded="false" header="DOCENTES (#{cc.attrs.mBean.qtdDocentes})">
+        <h:panelGroup id="dadosDocentes">
+            <envioColeta:dadosDocente mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+        </h:panelGroup>
+    </rich:collapsiblePanel>
+    <br />
+
+
+    <a4j:jsFunction name="carregaDiscentes"   render="dadosDiscentes"  action="#{cc.attrs.mBean.carregarDiscentes}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="discentes" switchType="client" onbeforeswitch="carregaDiscentes();" expanded="false" header="DISCENTES (#{cc.attrs.mBean.qtdDiscentes})">
+        <h:panelGroup id="dadosDiscentes">
+            <envioColeta:dadosDiscente mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+        </h:panelGroup>
+    </rich:collapsiblePanel>
+    <br />
+
+
+    <a4j:jsFunction name="carregaParticipanteExterno"   render="dadosParticipanteExterno"  action="#{cc.attrs.mBean.carregarParticipantes}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="participanteExterno" switchType="client" onbeforeswitch="carregaParticipanteExterno();" expanded="false" header="PARTICIPANTES EXTERNOS (#{cc.attrs.mBean.qtdParticipantes})">
+        <h:panelGroup id="dadosParticipanteExterno">
+            <envioColeta:dadosParticipanteExterno mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+        </h:panelGroup>
+    </rich:collapsiblePanel>
+    <br />
+
+
+    <a4j:jsFunction name="carregaFinanciadores"   render="dadosFinanciadores"  action="#{cc.attrs.mBean.carregarFinanciadores}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="financiadores" switchType="client" onbeforeswitch="carregaFinanciadores();" expanded="false" header="FINANCIADORES (#{cc.attrs.mBean.qtdFinanciadores})">
+        <h:panelGroup id="dadosFinanciadores">
+            <envioColeta:dadosFinanciador mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+        </h:panelGroup>
+    </rich:collapsiblePanel>
+    <br />
+
+
+    <a4j:jsFunction name="carregaTrabalhosConclusao"   render="dadosTrabalhoConclusao"  action="#{cc.attrs.mBean.carregarTrabalhos}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="trabalhosConclusao" switchType="client" onbeforeswitch="carregaTrabalhosConclusao();" expanded="false" header="TRABALHOS DE CONCLUSÃO (#{cc.attrs.mBean.qtdTrabalhos})">
+        <h:panelGroup id="dadosTrabalhoConclusao">
+            <envioColeta:dadosTrabalhoConclusao mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+        </h:panelGroup>
+    </rich:collapsiblePanel>
+    <br />
+
+
+    <a4j:jsFunction name="carregaProdIntelectuais"   render="dadosProdIntelectuais"  action="#{cc.attrs.mBean.carregarProducoes}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="prodIntelectuais" switchType="client" onbeforeswitch="carregaProdIntelectuais();" expanded="false" header="PRODUÇÕES INTELECTUAIS (#{cc.attrs.mBean.qtdProducoes})">
+        <h:panelGroup id="dadosProdIntelectuais">
+            <envioColeta:dadosProducaoIntelectual mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+        </h:panelGroup>
+    </rich:collapsiblePanel>
+    <br />
+
+	<h:panelGroup rendered="#{cc.attrs.mBean.exibirProducoesRelevantes}">
+	    <a4j:jsFunction name="carregaDadosProdRelevantes"   render="dadosProducoesRelevantes"  action="#{cc.attrs.mBean.carregarProducoesRelevantes}"></a4j:jsFunction>
+	    	<rich:collapsiblePanel id="dadosProdRelevantes" switchType="client" onbeforeswitch="carregaDadosProdRelevantes();" expanded="false" header="PRODUÇÕES RELEVANTES (#{cc.attrs.mBean.qtdProducoesRelevantes})">
+	        	<h:panelGroup id="dadosProducoesRelevantes">
+	            	<envioColeta:dadosProducaoRelevante mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+	        	</h:panelGroup>
+	    	</rich:collapsiblePanel>
+	   	<br />
+	</h:panelGroup>
+	
+    <a4j:jsFunction name="carregaPosDoc"   render="dadosPosDOC"  action="#{cc.attrs.mBean.carregarPosDoc}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="posDoc"  onbeforeswitch="carregaPosDoc();" switchType="client" expanded="false" header="PÓS-DOC (#{cc.attrs.mBean.qtdPosDoc})">
+      <h:panelGroup id="dadosPosDOC">
+          <envioColeta:dadosPosDoc  mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+      </h:panelGroup>
+    </rich:collapsiblePanel>
+    <br />
+
+
+    <a4j:jsFunction name="carregaEgresso"   render="dadosEgresso"  action="#{cc.attrs.mBean.carregarEgresso}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="egresso"  onbeforeswitch="carregaEgresso();" switchType="client" expanded="false" header="EGRESSO (#{cc.attrs.mBean.qtdEgresso})">
+      <h:panelGroup id="dadosEgresso">
+          <envioColeta:dadosEgresso  mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+      </h:panelGroup>
+    </rich:collapsiblePanel>
+    <br />
+
+
+    <a4j:jsFunction name="carregaMinterDinter"   render="dadosminterdinter"  action="#{cc.attrs.mBean.carregarMinterDinter}"></a4j:jsFunction>
+    <rich:collapsiblePanel id="minterDinter" switchType="client" onbeforeswitch="carregaMinterDinter();" expanded="false" header="PROJETOS DE COOPERAÇÃO ENTRE INSTITUIÇÕES (#{cc.attrs.mBean.qtdMinterDinter})">
+        <h:panelGroup id="dadosminterdinter">
+            <envioColeta:dadosMinterDinter mBean="#{cc.attrs.mBean}" portalPublico="#{cc.attrs.portalPublico}" />
+        </h:panelGroup>
+    </rich:collapsiblePanel>
+
+  </c:if>
+</composite:implementation>
+</html>

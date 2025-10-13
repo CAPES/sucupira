@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			
+			<h2>Relatório de Conferência de Proposta</h2>
+			
+			<table>
+				<tbody>
+					<c:if test="#{relatorioConferenciaProgramaMBean.exibirAnoReferencia}">
+					<tr>
+						<td>
+							<b><h:outputText value="Ano de Referência:"/></b>		
+						</td>
+						<td>
+							<h:outputText value="#{relatorioConferenciaProgramaMBean.ano}"/>
+						</td>
+					</tr>
+					</c:if>
+					
+					<tr>
+						<td width="19%">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioPropostaConferenciaMBean.programaIes.instituicaoEnsino.nomeSigla}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td>
+							<b><h:outputText value="Programa:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioPropostaConferenciaMBean.programaIes.programa.descricao}"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			
+			<br/>
+			
+			
+			<ui:repeat var="metaDado" varStatus="status" value="#{relatorioPropostaConferenciaMBean.listaMetadadosPrograma}">
+				
+				<table class="borda" style="word-break: break-word;">
+					<tbody>
+						<tr>
+							<td style="${status.index == 0 ? '' : 'border-top: 0px;'} background-color: #8B8989;">
+								<b><h:outputText value="#{metaDado.nmItemPropostaPrograma}"/></b>
+							</td>
+						</tr>
+						
+						<tr>
+							<td style="padding-left: 5px; padding-right: 5px;">
+								<table class="borda">
+									<tbody>
+										<ui:repeat var="detalheMetaDado" value="#{metaDado.detalhesMetadadoPrograma}">
+											<tr>
+												<td style="background-color: #acb5b2; border-top: 0px;">  
+													<b><h:outputText value="#{detalheMetaDado.nmDetalheMetadadoPrograma}"/></b><br/>
+												</td>
+											</tr>
+											
+											<tr>
+												<td style="padding-left: 5px; padding-right: 5px;">
+													<p align="justify">
+														<h:outputText value="Sim. " rendered="#{!detalheMetaDado.conteudoMetadadoAtual.vlConteudoMetadado.equals('Não.') and detalheMetaDado.inHabilitaConteudo}"/>
+														<h:outputText value="#{detalheMetaDado.conteudoMetadadoAtual.vlConteudoMetadado}" 
+															rendered="#{not empty detalheMetaDado.conteudoMetadadoAtual.vlConteudoMetadado}" style="white-space: pre-wrap;" escape="false" />
+															
+														<h:outputText value="-" rendered="#{empty detalheMetaDado.conteudoMetadadoAtual.vlConteudoMetadado}"/>
+													</p>
+												</td>
+											</tr>
+										</ui:repeat>
+									</tbody>
+								</table>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</ui:repeat>
+		</ui:define>
+	</ui:composition>
+
+</html>

@@ -1,0 +1,977 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+	
+		<ui:define name="topo">
+			<style>
+				.base {
+					display: flex; 
+					flex-direction: row; 
+					gap: 0.5rem; 
+				}
+				
+				.panel {
+					width: 50%
+				}
+				
+				.content-ficha {
+					padding: 8px;
+				}
+			
+				.split {
+					height: 100%;
+					width: 50%;
+					z-index: 1;
+					top: 0;
+					overflow-x: hidden;
+					padding-left: 8px;
+					padding-right: 8px;
+				}
+				 
+				.left {
+					left: 0;
+					background-color: #D7FBF6;
+				}
+				 
+				.right {
+					right: 0;
+					background-color: #FCFCC3;
+				}			
+			</style>
+		</ui:define>
+	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Comparação entre Fichas de Avaliação</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:messages errorClass="mensagem erro" infoClass="mensagem sucesso"
+		  		warnClass="mensagem aviso" id="mensagensComparacao"/>
+		  		
+		  	<h:form id="formConfiguracao">
+		  		<div class="grid_16 painel azul panel">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Configuração
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<b><h:outputText value="Percentual de similaridade:" /></b>
+							</div>
+							<div class="form-grid-4">
+								<rich:inputNumberSlider value="#{comparacaoFichaAvaliacaoMBean.percentualSimilaridade}" 
+									showInput="false" enableManualInput="false" minValue="40" maxValue="100" step="5">
+									<f:ajax event="change" execute="@this"/>
+								</rich:inputNumberSlider>
+							</div>
+						</div>
+					</div>
+				</div>
+		  	</h:form>
+		</ui:define>
+		
+		<ui:define name="conteudoExpandido">
+			<h:form id="form">
+				<h:panelGroup id="fichas">
+					<div class="base">
+						<h:panelGroup rendered="#{empty comparacaoFichaAvaliacaoMBean.fichaA}">
+							<div class="grid_16 painel azul panel">
+								<div class="conteudo-painel">
+									<div class="titulo">
+										Ficha de Avaliação A
+									</div>
+									<div style="text-align: center;">
+										<a4j:commandLink actionListener="#{comparacaoFichaAvaliacaoMBean.selecaoFicha}" render="formFichas:viewFichas"
+											oncomplete="#{rich:component('modalFichas')}.show()" value="Selecione uma ficha de avaliação">
+											<f:param name="opcao" value="A" />
+										</a4j:commandLink>
+									</div>
+								</div>
+							</div>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{not empty comparacaoFichaAvaliacaoMBean.fichaA}">
+							<div class="grid_16 painel azul panel">
+								<div class="conteudo-painel">
+									<div class="titulo">
+										Ficha de Avaliação A
+									</div>
+									<h:panelGroup rendered="#{comparacaoFichaAvaliacaoMBean.fichaA.avaliacaoCursosNovos or comparacaoFichaAvaliacaoMBean.fichaA.avaliacaoMinterDinter}">
+										<div class="form-container">
+											<div class="form-grid-4">
+												<b><h:outputText value="Número/Ano:" /></b>
+											</div>
+										</div>
+										<div class="form-container">
+											<div class="form-grid-4">
+												<h:outputText value="#{comparacaoFichaAvaliacaoMBean.fichaA.numeroAno}" />
+											</div>
+										</div>
+									</h:panelGroup>
+									
+									<div class="form-container">
+										<div class="form-grid-4">
+											<b><h:outputText value="Instituição de Ensino:" /></b>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:outputText value="#{comparacaoFichaAvaliacaoMBean.fichaA.instituicaoEnsino}" />
+										</div>
+									</div>
+							
+									<div class="form-container">
+										<div class="form-grid-4">
+											<b><h:outputText value="Programa:" /></b>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:outputText value="#{comparacaoFichaAvaliacaoMBean.fichaA.nomePrograma}" />
+										</div>
+									</div>
+							
+									<div class="form-container">
+										<div class="form-grid-4">
+											<b><h:outputText value="Modalidade:" /></b>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:outputText value="#{comparacaoFichaAvaliacaoMBean.fichaA.modalidade}" />
+										</div>
+									</div>
+							
+									<div class="form-container">
+										<div class="form-grid-4">
+											<b><h:outputText value="Área de Avaliação:" /></b>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:outputText value="#{comparacaoFichaAvaliacaoMBean.fichaA.areaAvaliacao}" />
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-4">
+											<b><h:outputText value="Período de Avaliação:" /></b>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:outputText value="#{comparacaoFichaAvaliacaoMBean.fichaA.preenchimentoFicha.fichaAvaliacao.etapa.periodoAvaliacao.nmPeriodoAvaliacao}" />
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-4">
+											<b><h:outputText value="Situação:" /></b>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:outputText value="#{comparacaoFichaAvaliacaoMBean.fichaA.preenchimentoFicha.situacao.tipo.descricao}" />
+										</div>
+									</div>
+									
+									<h:panelGroup layout="block" rendered="#{not empty comparacaoFichaAvaliacaoMBean.fichaA.preenchimentoFicha.dataDisponivel}">
+										<div class="form-container">
+											<div class="form-grid-2">
+												<b><h:outputText value="Data da Publicação (Avaliação):" /></b>
+											</div>
+											<div class="form-grid-2">
+												<h:outputText value="#{comparacaoFichaAvaliacaoMBean.fichaA.preenchimentoFicha.dataDisponivel}" />
+											</div>
+										</div>
+									</h:panelGroup>
+								
+									<h:panelGroup rendered="#{comparacaoFichaAvaliacaoMBean.fichaA.emReconsideracao}">
+										<h:panelGroup layout="block" rendered="#{not empty comparacaoFichaAvaliacaoMBean.fichaA.preenchimentoFicha.reconsideracao.dataDisponivel}">
+											<div class="form-container">
+												<div class="form-grid-2">
+													<b><h:outputText value="Data da Publicação (Reconsideração):" /></b>
+												</div>
+												<div class="form-grid-2">
+													<h:outputText value="#{comparacaoFichaAvaliacaoMBean.fichaA.preenchimentoFicha.reconsideracao.dataDisponivel}" />
+												</div>
+											</div>
+										</h:panelGroup>
+									</h:panelGroup>
+									
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<a4j:commandButton styleClass="btn" id="alterarFichaA" value="Alterar" render="formFichas:viewFichas"
+												actionListener="#{comparacaoFichaAvaliacaoMBean.selecaoFicha}"
+												oncomplete="#{rich:component('modalFichas')}.show()" style="width: 15%;">
+												<f:param name="opcao" value="A" />
+											</a4j:commandButton>
+										</div>
+									</div>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{empty comparacaoFichaAvaliacaoMBean.fichaB}">
+							<div class="grid_16 painel azul panel">
+								<div class="conteudo-painel">
+									<div class="titulo">
+										Ficha de Avaliação B
+									</div>
+									<div style="text-align: center;">
+										<a4j:commandLink actionListener="#{comparacaoFichaAvaliacaoMBean.selecaoFicha}" render="formFichas:viewFichas"
+											oncomplete="#{rich:component('modalFichas')}.show()" value="Selecione uma ficha de avaliação">
+											<f:param name="opcao" value="B" />
+										</a4j:commandLink>
+									</div>
+								</div>
+							</div>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{not empty comparacaoFichaAvaliacaoMBean.fichaB}">
+							<div class="grid_16 painel azul panel">
+								<div class="conteudo-painel">
+									
+									<div class="titulo">
+										Ficha de Avaliação B
+									</div>
+									<h:panelGroup rendered="#{comparacaoFichaAvaliacaoMBean.fichaB.avaliacaoCursosNovos or comparacaoFichaAvaliacaoMBean.fichaB.avaliacaoMinterDinter}">
+										<div class="form-container">
+											<div class="form-grid-4">
+												<b><h:outputText value="Número/Ano:" /></b>
+											</div>
+										</div>
+										<div class="form-container">
+											<div class="form-grid-4">
+												<h:outputText value="#{comparacaoFichaAvaliacaoMBean.fichaB.numeroAno}" />
+											</div>
+										</div>
+									</h:panelGroup>
+									
+									<div class="form-container">
+										<div class="form-grid-4">
+											<b><h:outputText value="Instituição de Ensino:" /></b>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:outputText
+												value="#{comparacaoFichaAvaliacaoMBean.fichaB.instituicaoEnsino}" />
+										</div>
+									</div>
+							
+									<div class="form-container">
+										<div class="form-grid-4">
+											<b><h:outputText value="Programa:" /></b>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:outputText
+												value="#{comparacaoFichaAvaliacaoMBean.fichaB.nomePrograma}" />
+										</div>
+									</div>
+							
+									<div class="form-container">
+										<div class="form-grid-4">
+											<b><h:outputText value="Modalidade:" /></b>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:outputText
+												value="#{comparacaoFichaAvaliacaoMBean.fichaB.modalidade}" />
+										</div>
+									</div>
+							
+									<div class="form-container">
+										<div class="form-grid-4">
+											<b><h:outputText value="Área de Avaliação:" /></b>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:outputText
+												value="#{comparacaoFichaAvaliacaoMBean.fichaB.areaAvaliacao}" />
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-4">
+											<b><h:outputText value="Período de Avaliação:" /></b>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:outputText
+												value="#{comparacaoFichaAvaliacaoMBean.fichaB.preenchimentoFicha.fichaAvaliacao.etapa.periodoAvaliacao.nmPeriodoAvaliacao}" />
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-4">
+											<b><h:outputText value="Situação:" /></b>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4">
+											<h:outputText
+												value="#{comparacaoFichaAvaliacaoMBean.fichaB.preenchimentoFicha.situacao.tipo.descricao}" />
+										</div>
+									</div>
+									
+									<h:panelGroup layout="block" rendered="#{not empty comparacaoFichaAvaliacaoMBean.fichaB.preenchimentoFicha.dataDisponivel}">
+										<div class="form-container">
+											<div class="form-grid-2">
+												<b><h:outputText value="Data da Publicação (Avaliação):" /></b>
+											</div>
+											<div class="form-grid-2">
+												<h:outputText value="#{comparacaoFichaAvaliacaoMBean.fichaB.preenchimentoFicha.dataDisponivel}" />
+											</div>
+										</div>
+									</h:panelGroup>
+								
+									<h:panelGroup rendered="#{comparacaoFichaAvaliacaoMBean.fichaB.emReconsideracao}">
+										<h:panelGroup layout="block" rendered="#{not empty comparacaoFichaAvaliacaoMBean.fichaB.preenchimentoFicha.reconsideracao.dataDisponivel}">
+											<div class="form-container">
+												<div class="form-grid-2">
+													<b><h:outputText value="Data da Publicação (Reconsideração):" /></b>
+												</div>
+												<div class="form-grid-2">
+													<h:outputText value="#{comparacaoFichaAvaliacaoMBean.fichaB.preenchimentoFicha.reconsideracao.dataDisponivel}" />
+												</div>
+											</div>
+										</h:panelGroup>
+									</h:panelGroup>
+									
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<a4j:commandButton styleClass="btn" id="alterarFichaB" value="Alterar" render="formFichas:viewFichas"
+												actionListener="#{comparacaoFichaAvaliacaoMBean.selecaoFicha}"
+												oncomplete="#{rich:component('modalFichas')}.show()" style="width: 15%;">
+												<f:param name="opcao" value="B" />
+											</a4j:commandButton>
+										</div>
+									</div>
+								</div>
+							</div>
+						</h:panelGroup>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<a4j:commandButton styleClass="btn" id="comparar" value="Comparar fichas de avaliação" render="comparacao"
+								actionListener="#{comparacaoFichaAvaliacaoMBean.comparaFichas}" style="width: 15%;" status="comparacao"
+								rendered="#{not empty comparacaoFichaAvaliacaoMBean.fichaA and not empty comparacaoFichaAvaliacaoMBean.fichaB}">
+							</a4j:commandButton>
+						</div>
+					</div>
+				</h:panelGroup>
+			</h:form>
+				
+			<rich:popupPanel id="modalFichas" modal="true" height="600" width="800" resizeable="false">
+				<f:facet name="header">
+		            <h:outputText value="Lista de fichas de avaliação"/>
+		        </f:facet>
+		        <f:facet name="controls">
+		            <h:outputLink value="#" onclick="#{rich:component('modalFichas')}.hide(); return false;" style="color: inherit">
+		                X
+		            </h:outputLink>
+		        </f:facet>
+		        <h:form id="formFichas">
+			        <h:panelGroup id="viewFichas">
+			        	<h:messages errorClass="mensagem erro" infoClass="mensagem sucesso"
+			  				warnClass="mensagem aviso" id="mensagensConsulta"/>
+								
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+							</div>								
+							
+							<div class="form-grid-2 obrigatorio">									
+								<h:outputLabel for="tpAvaliacao" value="Tipo de Avaliação:" />										
+								<h:selectOneMenu value="#{comparacaoFichaAvaliacaoMBean.tipoAvaliacao.id}" id="tpAvaliacao" disabled="true" >
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comparacaoFichaAvaliacaoMBean.tiposAvaliacao}" />
+									<f:ajax event="change" execute="@this" render="idPeriodo"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+							</div>		
+							<div class="form-grid-2 obrigatorio">									
+								<h:outputLabel for="idPeriodo" value="Período de Avaliação:"/>										
+								<h:selectOneMenu value="#{comparacaoFichaAvaliacaoMBean.periodo.id}" id="idPeriodo" >
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comparacaoFichaAvaliacaoMBean.periodosAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkArea" value="#{comparacaoFichaAvaliacaoMBean.checkArea}">
+									<f:ajax event="change" execute="@this"/>
+								</h:selectBooleanCheckbox>
+							</div>		
+							<div class="form-grid-2">									
+								<h:outputLabel for="idArea" value="Área de Avaliação:" onclick="check('form:checkArea')"/>										
+								<h:selectOneMenu value="#{comparacaoFichaAvaliacaoMBean.area.id}" id="idArea" onclick="check('form:checkArea')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comparacaoFichaAvaliacaoMBean.areasAvaliacao}" />
+									<f:ajax event="change" execute="checkArea @this"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup id="comboAreaBasica">
+							<div class="form-container">								
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkNomePrograma" value="#{comparacaoFichaAvaliacaoMBean.checkNomePrograma}">
+										<f:ajax event="change" execute="@this"/>
+									</h:selectBooleanCheckbox>
+								</div>		
+								<div class="form-grid-2">									
+									<h:outputLabel for="nomePrograma" value="Nome/Código do programa:" onclick="check('form:checkNomePrograma')"/>
+									<h:inputText value="#{comparacaoFichaAvaliacaoMBean.nomePrograma}" id="nomePrograma" onclick="check('form:checkNomePrograma')" />										
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkModalidade" value="#{comparacaoFichaAvaliacaoMBean.checkModalidade}"/>
+							</div>		
+							<div class="form-grid-2">									
+								<h:outputLabel for="idModalidade" value="Modalidade do programa:" onclick="check('form:checkModalidade')"/>										
+								<h:selectOneMenu value="#{comparacaoFichaAvaliacaoMBean.modalidade.id}" id="idModalidade" onclick="check('form:checkModalidade')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comparacaoFichaAvaliacaoMBean.modalidades}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipoSituacao" value="#{comparacaoFichaAvaliacaoMBean.checkTipoSituacao}"/>
+							</div>		
+							<div class="form-grid-2">									
+								<h:outputLabel for="idTipoSituacao" value="Situação do Preenchimento:" onclick="check('form:checkTipoSituacao')"/>										
+								<h:selectOneMenu value="#{comparacaoFichaAvaliacaoMBean.tipoSituacao.id}" id="idTipoSituacao" onclick="check('form:checkTipoSituacao')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comparacaoFichaAvaliacaoMBean.situacoesFicha}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<a4j:commandButton styleClass="btn" id="consultar" value="Consultar" render="listaFichas mensagensConsulta" status="listagem"
+									actionListener="#{comparacaoFichaAvaliacaoMBean.consulta}" style="width: 15%;"/>
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#" onclick="#{rich:component('modalFichas')}.hide(); return false;"/>
+							</div>
+						</div>
+						
+						<br />
+						
+						<a4j:status name="listagem">
+							<f:facet name="start">
+								<div style="text-align: center;">
+									<h:graphicImage value="/images/loading.gif" alt="Indicador de espera enquando os dados são recuperados."/>
+								</div>
+							</f:facet>
+							<f:facet name="stop">
+							
+								<h:panelGroup id="listaFichas">
+									<h:panelGroup rendered="#{not empty comparacaoFichaAvaliacaoMBean.fichas}">
+								
+										<h:dataTable styleClass="listagem" var="f" rowIndexVar="row" value="#{comparacaoFichaAvaliacaoMBean.fichas}" >
+											
+											<h:column rendered="#{f.avaliacaoCursosNovos or f.avaliacaoMinterDinter}">
+												<f:facet name="header">
+													<h:outputText value="Nº/Ano"/>
+												</f:facet>
+												<h:outputText value="#{f.proposta.numeroAno}"/>
+											</h:column>
+										
+											<h:column>
+												<f:facet name="header">
+													<h:outputText value="Programa" />
+												</f:facet>
+												<h:outputText value="#{f.nomePrograma}"/>
+											</h:column>
+										
+											<h:column>
+												<f:facet name="header">
+													<h:outputText value="Instituição de Ensino" />
+												</f:facet>
+												<h:outputText value="#{f.instituicaoEnsino}"/>
+											</h:column>
+										
+											<h:column>
+												<f:facet name="header">
+													<h:outputText value="Modalidade" />
+												</f:facet>
+												<h:outputText value="#{f.modalidade}"/>
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													<h:outputText value="Área de Avaliação" />
+												</f:facet>
+												<h:outputText value="#{f.areaAvaliacao}"/>
+											</h:column>
+										
+											<h:column>
+												<f:facet name="header">
+													<h:outputText value="Situação da Ficha" />
+												</f:facet>
+												<h:outputText value="#{f.situacaoPreenchimento}"/>
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													<h:outputText value="Reconsideração" />
+												</f:facet>
+												<h:outputText value="SIM" rendered="#{f.emReconsideracao}" />
+												<h:outputText value="NÃO" rendered="#{!f.emReconsideracao}" />
+											</h:column>
+										
+											<h:column>
+												<f:facet name="header">
+												</f:facet>
+												<h:link outcome="/avaliacao/preenchimentoFichaAvaliacao/view/viewPreenchimentoFicha?popup=true" rendered="#{f.id != 0}"
+													rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													<f:param name="idFicha" value="#{f.id}"/>
+													<f:param name="idTipoAvaliacao" value="#{f.tipoAvaliacao}"/>
+												</h:link>
+												<h:graphicImage rendered="#{f.id == 0}" value="/images/lupa_off.png" alt="Visualizar" title="Visualizar"/>
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+												</f:facet>
+												
+												<h:link outcome="/avaliacao/consultador/gerarRelatorioView?popup=true" rendered="#{f.id != 0}"
+													rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+													<f:param name="idFicha" value="#{f.id}"/>
+													<f:param name="idTipoAvaliacao" value="#{f.tipoAvaliacao}"/>
+												</h:link>
+												
+												<h:graphicImage rendered="#{f.id == 0}" value="/images/relatorio_off.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+												</f:facet>
+												
+												<a4j:status name="selecao">
+													<f:facet name="start">
+														<h:graphicImage value="/images/loading.gif" alt="Indicador de espera enquando os dados da ficha são recuperados."/>
+													</f:facet>
+													<f:facet name="stop">
+														<a4j:commandLink actionListener="#{comparacaoFichaAvaliacaoMBean.selecionaFicha}"
+															render="mensagensConsulta :fichas :comparacao" status="selecao" oncomplete="#{rich:component('modalFichas')}.hide(); return false;">
+															<h:graphicImage value="/images/selecionar.png" title="Selecionar ficha de avaliação" alt="Seta branca apontando para direita envolta por circulo verde"/>
+															<f:param name="tipo" value="#{f.tipoAvaliacao}" />
+															<f:param name="ficha" value="#{f.id}"/>
+														</a4j:commandLink>
+													</f:facet>
+												</a4j:status>
+												
+											</h:column>
+										
+										</h:dataTable>
+										<sucupira:paginacaoListagem metodoCarregamentoDados="#{comparacaoFichaAvaliacaoMBean.carregaDadosListagem}" 
+											valueMBean="#{comparacaoFichaAvaliacaoMBean.controlador}" reRender="listaFichas"/> 
+									</h:panelGroup>
+								</h:panelGroup>
+							</f:facet>
+						</a4j:status>
+					</h:panelGroup>
+		        </h:form>
+			</rich:popupPanel>
+			
+			<a4j:status name="comparacao">
+				<f:facet name="start">
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:graphicImage value="/images/loading.gif" alt="Indicador de espera enquando os dados da ficha são recuperados."/>
+						</div>
+					</div>
+				</f:facet>
+				<f:facet name="stop">
+					<h:panelGroup id="comparacao">
+						<h:panelGroup rendered="#{not empty comparacaoFichaAvaliacaoMBean.fichaA and not empty comparacaoFichaAvaliacaoMBean.fichaB}">
+							<br/>
+							<div class="area-legendas">
+								<p>
+									<span style="display: inline-block; width: 16px; height: 16px; background-color: #FB504B;"></span>: Caracteres que são diferentes comparados ao texto da direita
+								</p>
+								<p>
+									<span style="display: inline-block; width: 16px; height: 16px; background-color: #45EA85;"></span>: Caracteres que são diferentes comparados ao texto da esquerda
+								</p>
+								
+							</div>
+							<br/>
+							<div class="area-legendas" style="text-align: left;">
+								<p>Observação:</p>
+								<p>Nessa tela são exibidos os resultados das comparações entre os textos das fichas de avaliação. Eles podem aparecer em 2 formatos: </p>
+								<ul>
+									<li>Textos paralelos: Indica que os textos possuem porcentual de similaridade igual ou maior ao definido nas configurações. 
+									As marcações <span style="display: inline-block; width: 16px; height: 16px; background-color: #FB504B;"></span> 
+									e <span style="display: inline-block; width: 16px; height: 16px; background-color: #45EA85;"></span>
+									destacam os caracteres que divergem entre eles;</li>
+									<li>Textos desalinhados: Indica que os textos possuem percentual de similaridade abaixo do valor definido nas configurações e, portanto, não são considerados iguais.</li>
+								</ul>
+							</div>
+							<br/>
+							<div class="content-ficha">
+								<button type="button" class="accordion" onclick="toggleAccordion(this);" >QUESITOS</button>
+								<div class="accordionPanel">
+								 	<div class="base">
+									 	<table>
+									 		<tbody>
+											 	<c:forEach items="#{comparacaoFichaAvaliacaoMBean.quesitos}" var="quesito">
+											 		<tr>
+											 			<td class="split left">
+											 				<div class="titulo-demonstrativo">#{quesito.tituloLeft}</div>
+											 			</td>
+											 			<td class="split right">
+											 				<div class="titulo-demonstrativo">#{quesito.tituloRight}</div>
+											 			</td>
+											 		</tr>
+											 		<tr>
+											 			<td class="split left">
+											 				<b>Apreciação da Avaliação:</b>
+											 			</td>
+											 			<td class="split right">
+											 				<b>Apreciação da Avaliação:</b>
+											 			</td>
+											 		</tr>
+													<c:forEach items="#{quesito.apreciacao}" var="par">
+														<tr>
+												 			<td class="split left">
+												 				<div class="break-word" style="text-align: justify;">
+												 					<h:outputText value="#{par.first}" escape="false" />
+												 				</div>
+												 			</td>
+												 			<td class="split right">
+												 				<div class="break-word" style="text-align: justify;">
+												 					<h:outputText value="#{par.second}" escape="false" />
+												 				</div>
+												 			</td>
+												 		</tr>
+													</c:forEach>
+													<tr>
+											 			<td class="split left">
+											 				<b>Apreciação da Reconsideração:</b>
+											 			</td>
+											 			<td class="split right">
+											 				<b>Apreciação da Reconsideração:</b>
+											 			</td>
+											 		</tr>
+													<c:forEach items="#{quesito.reconsideracao}" var="par">
+														<tr>
+												 			<td class="split left">
+												 				<div class="break-word" style="text-align: justify;">
+												 					<h:outputText value="#{par.first}" escape="false" />
+												 				</div>
+												 			</td>
+												 			<td class="split right">
+												 				<div class="break-word" style="text-align: justify;">
+												 					<h:outputText value="#{par.second}" escape="false" />
+												 				</div>
+												 			</td>
+												 		</tr>
+													</c:forEach>
+											 	</c:forEach>
+									 		</tbody>
+									 	</table>
+									</div>
+								 </div>
+								 <button type="button" class="accordion" onclick="toggleAccordion(this);" >QUALIDADE DE DADOS DO COLETA</button>
+								<div class="accordionPanel">
+								 	<div class="base">
+									 	<table>
+									 		<tbody>
+										 		<tr>
+										 			<td class="split left">
+										 				<b>Apreciação da Avaliação:</b>
+										 			</td>
+										 			<td class="split right">
+										 				<b>Apreciação da Avaliação:</b>
+										 			</td>
+										 		</tr>
+												<c:forEach items="#{comparacaoFichaAvaliacaoMBean.qualidade.apreciacao}" var="par">
+													<tr>
+											 			<td class="split left">
+											 				<div class="break-word" style="text-align: justify;">
+											 					<h:outputText value="#{par.first}" escape="false" />
+											 				</div>
+											 			</td>
+											 			<td class="split right">
+											 				<div class="break-word" style="text-align: justify;">
+											 					<h:outputText value="#{par.second}" escape="false" />
+											 				</div>
+											 			</td>
+											 		</tr>
+												</c:forEach>
+												<tr>
+										 			<td class="split left">
+										 				<b>Apreciação da Reconsideração:</b>
+										 			</td>
+										 			<td class="split right">
+										 				<b>Apreciação da Reconsideração:</b>
+										 			</td>
+										 		</tr>
+												<c:forEach items="#{comparacaoFichaAvaliacaoMBean.qualidade.reconsideracao}" var="par">
+													<tr>
+											 			<td class="split left">
+											 				<div class="break-word" style="text-align: justify;">
+											 					<h:outputText value="#{par.first}" escape="false" />
+											 				</div>
+											 			</td>
+											 			<td class="split right">
+											 				<div class="break-word" style="text-align: justify;">
+											 					<h:outputText value="#{par.second}" escape="false" />
+											 				</div>
+											 			</td>
+											 		</tr>
+												</c:forEach>
+									 		</tbody>
+									 	</table>
+									</div>
+								 </div>
+								 <button type="button" class="accordion" onclick="toggleAccordion(this);" >NOTA FINAL</button>
+								<div class="accordionPanel">
+								 	<div class="base">
+									 	<table>
+									 		<tbody>
+										 		<tr>
+										 			<td class="split left">
+										 				<b>Justificativa da Avaliação:</b>
+										 			</td>
+										 			<td class="split right">
+										 				<b>Justificativa da Avaliação:</b>
+										 			</td>
+										 		</tr>
+												<c:forEach items="#{comparacaoFichaAvaliacaoMBean.conceito.apreciacao}" var="par">
+													<tr>
+											 			<td class="split left">
+											 				<div class="break-word" style="text-align: justify;">
+											 					<h:outputText value="#{par.first}" escape="false" />
+											 				</div>
+											 			</td>
+											 			<td class="split right">
+											 				<div class="break-word" style="text-align: justify;">
+											 					<h:outputText value="#{par.second}" escape="false" />
+											 				</div>
+											 			</td>
+											 		</tr>
+												</c:forEach>
+												<tr>
+										 			<td class="split left">
+										 				<b>Justificativa da Reconsideração:</b>
+										 			</td>
+										 			<td class="split right">
+										 				<b>Justificativa da Reconsideração:</b>
+										 			</td>
+										 		</tr>
+												<c:forEach items="#{comparacaoFichaAvaliacaoMBean.conceito.reconsideracao}" var="par">
+													<tr>
+											 			<td class="split left">
+											 				<div class="break-word" style="text-align: justify;">
+											 					<h:outputText value="#{par.first}" escape="false" />
+											 				</div>
+											 			</td>
+											 			<td class="split right">
+											 				<div class="break-word" style="text-align: justify;">
+											 					<h:outputText value="#{par.second}" escape="false" />
+											 				</div>
+											 			</td>
+											 		</tr>
+												</c:forEach>
+									 		</tbody>
+									 	</table>
+									</div>
+								 </div>
+								 <button type="button" class="accordion" onclick="toggleAccordion(this);" >QUESITOS DE EXCELÊNCIA</button>
+								<div class="accordionPanel">
+								 	<div class="base">
+									 	<table>
+									 		<tbody>
+											 	<c:forEach items="#{comparacaoFichaAvaliacaoMBean.quesitosExcelencia}" var="quesito">
+											 		<tr>
+											 			<td class="split left">
+											 				<div class="titulo-demonstrativo">#{quesito.tituloLeft}</div>
+											 			</td>
+											 			<td class="split right">
+											 				<div class="titulo-demonstrativo">#{quesito.tituloRight}</div>
+											 			</td>
+											 		</tr>
+											 		<tr>
+											 			<td class="split left">
+											 				<b>Apreciação da Avaliação:</b>
+											 			</td>
+											 			<td class="split right">
+											 				<b>Apreciação da Avaliação:</b>
+											 			</td>
+											 		</tr>
+													<c:forEach items="#{quesito.apreciacao}" var="par">
+														<tr>
+												 			<td class="split left">
+												 				<div class="break-word" style="text-align: justify;">
+												 					<h:outputText value="#{par.first}" escape="false" />
+												 				</div>
+												 			</td>
+												 			<td class="split right">
+												 				<div class="break-word" style="text-align: justify;">
+												 					<h:outputText value="#{par.second}" escape="false" />
+												 				</div>
+												 			</td>
+												 		</tr>
+													</c:forEach>
+													<tr>
+											 			<td class="split left">
+											 				<b>Apreciação da Reconsideração:</b>
+											 			</td>
+											 			<td class="split right">
+											 				<b>Apreciação da Reconsideração:</b>
+											 			</td>
+											 		</tr>
+													<c:forEach items="#{quesito.reconsideracao}" var="par">
+														<tr>
+												 			<td class="split left">
+												 				<div class="break-word" style="text-align: justify;">
+												 					<h:outputText value="#{par.first}" escape="false" />
+												 				</div>
+												 			</td>
+												 			<td class="split right">
+												 				<div class="break-word" style="text-align: justify;">
+												 					<h:outputText value="#{par.second}" escape="false" />
+												 				</div>
+												 			</td>
+												 		</tr>
+													</c:forEach>
+											 	</c:forEach>
+									 		</tbody>
+									 	</table>
+									</div>
+								 </div>
+								 <button type="button" class="accordion" onclick="toggleAccordion(this);" >COMPLEMENTOS</button>
+								<div class="accordionPanel">
+								 	<div class="base">
+									 	<table>
+									 		<tbody>
+											 	<c:forEach items="#{comparacaoFichaAvaliacaoMBean.complementos}" var="complemento">
+											 		<tr>
+											 			<td class="split left">
+											 				<div class="titulo-demonstrativo">#{complemento.tituloLeft}</div>
+											 			</td>
+											 			<td class="split right">
+											 				<div class="titulo-demonstrativo">#{complemento.tituloRight}</div>
+											 			</td>
+											 		</tr>
+													<c:forEach items="#{quesito.apreciacao}" var="par">
+														<tr>
+												 			<td class="split left">
+												 				<div class="break-word" style="text-align: justify;">
+												 					<h:outputText value="#{par.first}" escape="false" />
+												 				</div>
+												 			</td>
+												 			<td class="split right">
+												 				<div class="break-word" style="text-align: justify;">
+												 					<h:outputText value="#{par.second}" escape="false" />
+												 				</div>
+												 			</td>
+												 		</tr>
+													</c:forEach>
+											 	</c:forEach>
+									 		</tbody>
+									 	</table>
+									</div>
+								 </div>
+								 <button type="button" class="accordion" onclick="toggleAccordion(this);" >NOTA/PARECER CTC</button>
+								<div class="accordionPanel">
+								 	<div class="base">
+									 	<table>
+									 		<tbody>
+										 		<tr>
+										 			<td class="split left">
+										 				<b>Justificativa da Avaliação:</b>
+										 			</td>
+										 			<td class="split right">
+										 				<b>Justificativa da Avaliação:</b>
+										 			</td>
+										 		</tr>
+												<c:forEach items="#{comparacaoFichaAvaliacaoMBean.ctc.apreciacao}" var="par">
+													<tr>
+											 			<td class="split left">
+											 				<div class="break-word" style="text-align: justify;">
+											 					<h:outputText value="#{par.first}" escape="false" />
+											 				</div>
+											 			</td>
+											 			<td class="split right">
+											 				<div class="break-word" style="text-align: justify;">
+											 					<h:outputText value="#{par.second}" escape="false" />
+											 				</div>
+											 			</td>
+											 		</tr>
+												</c:forEach>
+												<tr>
+										 			<td class="split left">
+										 				<b>Justificativa da Reconsideração:</b>
+										 			</td>
+										 			<td class="split right">
+										 				<b>Justificativa da Reconsideração:</b>
+										 			</td>
+										 		</tr>
+												<c:forEach items="#{comparacaoFichaAvaliacaoMBean.ctc.reconsideracao}" var="par">
+													<tr>
+											 			<td class="split left">
+											 				<div class="break-word" style="text-align: justify;">
+											 					<h:outputText value="#{par.first}" escape="false" />
+											 				</div>
+											 			</td>
+											 			<td class="split right">
+											 				<div class="break-word" style="text-align: justify;">
+											 					<h:outputText value="#{par.second}" escape="false" />
+											 				</div>
+											 			</td>
+											 		</tr>
+												</c:forEach>
+									 		</tbody>
+									 	</table>
+									</div>
+								 </div>
+							</div>
+						</h:panelGroup>
+					</h:panelGroup>
+				</f:facet>
+			</a4j:status>
+			
+		</ui:define>
+		
+	</ui:composition>
+</html>

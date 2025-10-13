@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Chamado de Atendimento</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+	        	<div class="grid_16 painel azul">
+	        		<div class="conteudo-painel">
+	        		
+	        			<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkSolicitante" value="#{respostaChamadoMBean.checkSolicitante}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Solicitante:" onclick="check('form:checkSolicitante')"/>
+								<h:inputText maxlength="255" id="solicitante" label="Solicitante" onclick="check('form:checkSolicitante')"
+									value="#{respostaChamadoMBean.solicitante}"/>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkAssunto" value="#{respostaChamadoMBean.checkAssunto}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Assunto:" onclick="check('form:checkAssunto')"/>
+								<h:inputText maxlength="255" id="assunto" label="Assunto" onclick="check('form:checkAssunto')"
+									value="#{respostaChamadoMBean.assunto}"/>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipo" value="#{respostaChamadoMBean.checkTipo}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Tipo do Chamado:" onclick="check('form:checkTipo')"/>
+								<h:selectOneMenu id="tipo" onchange="check('form:checkTipo')"
+									value="#{respostaChamadoMBean.idTipo}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{respostaChamadoMBean.comboTipo}"/>
+								</h:selectOneMenu>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{respostaChamadoMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2"  onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período do Envio:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverter"  id="periodoInicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%"
+						        	value="#{respostaChamadoMBean.dataInicial}" 
+						        	enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+					        	a
+					        	<rich:calendar converter="dateConverter"  id="periodoFinal" datePattern="dd/MM/yyyy" inputStyle="width: 15%"
+						        	value="#{respostaChamadoMBean.dataFinal}" 
+						        	enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkSituacao" value="#{respostaChamadoMBean.checkSituacao}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Situação:" onclick="check('form:checkSituacao')"/>
+								<h:selectOneMenu id="situacao" onchange="check('form:checkSituacao')"
+									value="#{respostaChamadoMBean.idSituacao}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{chamadoAtendimentoMBean.comboSituacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{respostaChamadoMBean.consultar}" style="width: 15%;"/>																			
+								<h:commandButton styleClass="btn" id="btnCancelar1" style="width: 15%;" value="Cancelar" 
+									action="#{respostaChamadoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+		        		
+						<h:panelGroup layout="block" rendered="#{not empty respostaChamadoMBean.chamados}">
+							<br/>
+		        			<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/selecionar.png" />: Responder
+								</span>
+							</div>
+							
+							<br/>
+							
+							<div class="titulo listagem">
+								Chamadas de Atendimento
+							</div>
+							
+							<div class="form-container">
+								<table class="listagem">
+									<thead>
+										<tr>
+											<th>
+												<h:outputText value="Número/Ano"/>
+											</th>
+											<th>
+												<h:outputText value="Solicitante"/>
+											</th>
+											<th>
+												<h:outputText value="Assunto"/>
+											</th>
+											<th>
+												<h:outputText value="Tipo do Chamado"/>
+											</th>
+											<th>
+												<h:outputText value="Data do Envio"/>
+											</th>
+											<th>
+												<h:outputText value="Situação"/>
+											</th>
+											<th width="1%"/>
+											<th width="1%"/>
+										</tr>
+									</thead>
+									<tbody>
+										<c:forEach var="c" items="#{respostaChamadoMBean.chamados}">
+											<tr>
+												<td>
+													<h:outputText value="#{c.numero}/"/>
+													<h:outputText value="#{c.ano}"/>
+												</td>
+												<td>
+													<h:outputText value="#{c.primeiraSituacao.pessoaFisica.nmPessoa}"/>
+												</td>
+												<td>
+													<h:outputText value="#{c.assunto}"/>
+												</td>
+												<td>
+													<h:outputText value="#{c.tipo.nome}"/>
+												</td>
+												<td>
+													<h:outputText value="#{c.primeiraSituacao.dataSituacao}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</td>
+												<td>
+													<h:outputText value="#{chamadoAtendimentoMBean.getDescricaoSituacao(c.situacaoAtual.situacao)}" />
+												</td>
+												<td>
+													<h:link outcome="/gestaoppg/chamadoAtendimento/viewChamadoAtendimento?popup=true&amp;idChamadoAtendimento=#{c.id}" rel="_blank" 
+														onclick="window.open(this.href, this.target, 'width=1024,height=600,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														<f:param name="fromResponder" value="#{true}"/>
+													</h:link>
+												</td>
+												<td>
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('chamadaAtendimento.consultar')}">
+														<h:commandLink action="#{respostaChamadoMBean.preResponderChamado()}" rendered="#{c.situacaoAtual.aberto}">
+															<h:graphicImage value="/images/selecionar.png" alt="Responder" title="Responder"/>
+															<f:param name="idChamadoAtendimento" value="#{c.id}"/>
+														</h:commandLink>
+														
+														<h:graphicImage value="/images/selecionar_off.png" alt="Responder" title="Responder" rendered="#{!c.situacaoAtual.aberto}"/>
+													</h:panelGroup>
+													
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('chamadaAtendimento_listarVisualizar')} AND !#{segurancaMBean.isAutorizado('chamadaAtendimento.consultar')}">
+														<h:graphicImage value="/images/selecionar_off.png" alt="Responder" title="Responder"/>
+													</h:panelGroup>
+												</td>
+											</tr>
+										</c:forEach>
+									</tbody>
+								</table>
+								
+								<sucupira:paginacao  valueMBean="#{respostaChamadoMBean}" reRender="form" />
+					        </div>
+				        </h:panelGroup>
+	        		</div>
+	        	</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

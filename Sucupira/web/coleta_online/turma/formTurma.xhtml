@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_coleta.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Turmas</li>
+			<li>#{turmaMBean.descricaoOperacao}</li>
+		</sucupira:linkModulo>
+
+	</ui:define>
+
+	<ui:define name="conteudo_portal">
+		<h:form id="form">
+			<div class="grid_16 painel">
+				<div class="area-legendas destaque">
+					<h:commandLink id="btnListar" action="#{turmaMBean.entrarManutencaoTurma}">
+						<h:graphicImage value="/images/listagem.png" />
+							Listar Turmas
+						</h:commandLink>
+				</div>
+			</div>
+
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">Dados Básicos</div>
+					
+					<div class="form-container">
+						<div class="form-grid-3 obrigatorio" style="width: 15%;">
+							<h:outputLabel for="ano" value="Ano Base"/>
+							<h:selectOneMenu id="anoBase" value="#{turmaMBean.obj.ano}">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+								<f:selectItems value="#{turmaMBean.comboAnoBaseColeta}" />
+								<f:ajax event="change" execute="@this" render="form:periodosDiv form:disciplinasDiv" listener="#{turmaMBean.triggerMudancaAnoTurma}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<h:panelGroup layout="block" id="periodosDiv">
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio" style="width: 16%;">
+								<h:outputLabel value="Período" />
+								<h:selectOneMenu id="periodo"
+									value="#{turmaMBean.obj.regimeLetivo.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{turmaMBean.periodos}" />
+								</h:selectOneMenu>
+							</div>
+							<br/>
+							<div class="form-grid-1" style="margin-left: -4px;">
+								<span>														
+									<h:graphicImage value="/images/ico-help.png" title="A informação do período é dependente do tipo de regime letivo informado no módulo Dados Cadastrais."/>	
+								</span>
+							</div>		
+						</div>
+					</h:panelGroup>
+
+					<div class="form-container">
+						<div class="form-grid-3">
+							<h:outputLabel for="nome" value="Nome da Turma" />
+							<h:inputText id="nome" value="#{turmaMBean.obj.nome}"
+								maxlength="255" />
+						</div>
+					</div>
+
+					<h:panelGroup layout="block" rendered="#{turmaMBean.existeMinterDinter}">
+						<div class="form-container">
+							<div class="form-grid-3">
+								<h:outputLabel for="minterdinter" value="Projeto de Cooperação entre Instituições - Instituição Receptora"/>
+								<h:selectOneMenu id="minterdinter" value="#{turmaMBean.obj.minterDinter.id}" disabled="#{!turmaMBean.mostrarMinterDinter}">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{turmaMBean.allComboMinterDinter}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+
+					<br />
+					
+					<h4 class="titulo-demonstrativo">Disciplina</h4>
+
+					<h:panelGroup id="disciplinasDiv">
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel for="disciplina" value="Disciplina" />
+								<h:selectOneMenu id="disciplina" value="#{turmaMBean.obj.disciplina.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{turmaMBean.comboDisciplina}" />
+									<a4j:ajax status="status" event="change" listener="#{turmaMBean.selecionaDisciplina}" render="disciplinasDiv"/>
+								</h:selectOneMenu>
+							</div>
+							<div class="form-grid-1" >
+								<br/>
+								<a4j:status name="status">
+									<f:facet name="start">
+										<h:graphicImage url="/images/ajax-loader.gif" />
+									</f:facet>
+								</a4j:status>
+							</div>
+							<span>														
+								<h:graphicImage value="/images/ico-help.png" title="Só serão exibidas as disciplinas vigentes de acordo com o Ano Base selecionado."/>	
+							</span>
+						</div>
+
+						<h:panelGroup layout="block" id="cursos" rendered="#{not empty turmaMBean.cursos}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 5%;">
+									<b><h:outputText value="Créditos:" /></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{turmaMBean.obj.disciplina.creditos}" />
+								</div>
+							</div>
+
+							<div class="form-container">
+								<div class="form-grid-4">
+									<table class="listagem">
+										<caption>Cursos</caption>
+										<thead>
+											<tr>
+												<th width="5%"/>
+												<th>Nome</th>
+												<th>Nível</th>
+												<th>Carga Horária da Disciplina</th>
+											</tr>
+										</thead>
+
+										<c:forEach items="#{turmaMBean.cursos}" var="curso">
+											<tr>
+												<h:panelGroup rendered="#{turmaMBean.checkOnlyOne}">
+													<td style="text-align: center; width: 1%;"><h:selectBooleanCheckbox
+															value="#{curso.selecionado}"
+															onclick="checkOnlyOne(this, 'curso');" styleClass="curso" />
+													</td>
+												</h:panelGroup>
+												
+												<h:panelGroup rendered="#{!turmaMBean.checkOnlyOne}">
+													<td style="text-align: center; width: 1%;"><h:selectBooleanCheckbox
+															value="#{curso.selecionado}" styleClass="curso" />
+													</td>
+												</h:panelGroup>
+												
+												<td><h:outputText value="#{curso.nome}" /></td>
+												<td><h:outputText value="#{curso.grauAcademico.denominacao}" /></td>
+												<td><h:outputText
+														value="#{curso.getCargaHoraria(turmaMBean.obj.disciplina.creditos)}"
+														alt="inteiro" /></td>
+											</tr>
+										</c:forEach>
+									</table>
+								</div>
+							</div>
+						</h:panelGroup>
+					</h:panelGroup>
+					
+					<br />
+					<h4 class="titulo-demonstrativo">Corpo Docente</h4>
+					
+					<h:panelGroup layout="block" id="docentesDiv">
+					
+						<div class="form-grid-2">
+							<h:messages for="addDocente" errorClass="mensagem erro"/>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel for="categoria" value="Categoria"/>
+								<h:selectOneMenu id="categoria" value="#{turmaMBean.docenteTurma.categoria.id}">										
+									<f:selectItems value="#{turmaMBean.categoriasDocenteTurma}"/>										
+									<f:ajax listener="#{turmaMBean.selecionaCategoria}" render="camposDocente"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup id="camposDocente">
+							<h:panelGroup class="form-container" layout="block"  rendered="#{turmaMBean.docenteTurma.categoria.id != 0}">
+								<div class="form-grid-3 obrigatorio">
+									<h:outputLabel for="nomeMembro" value="Nome do Membro"/>
+									<sucupira:autocomplete value="#{turmaMBean.docenteTurma.pessoa.nmPessoa}" 
+										valueId="#{turmaMBean.docenteTurma.idPessoaSelecionada}" id="nomeMembro"
+										completionItemsMethod="#{turmaMBean.autocompleteDocenteTurma}"/>
+								</div>
+							</h:panelGroup>
+						
+							<h:panelGroup class="form-container" layout="block"  rendered="#{turmaMBean.docenteTurma.categoria.id != 0}">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" style="width: 15%;" id="addDocente" value="Adicionar" >
+										<f:ajax listener="#{turmaMBean.addDocente}" render="docentesDiv" />
+									</h:commandButton>
+									
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+
+						<h:panelGroup layout="block" id="docentes" rendered="#{not empty turmaMBean.obj.docentesTurma}">
+						
+							<br/>
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>	
+								<span>
+									<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>: Remover Docente
+								</span>
+																
+							</div>
+						
+						
+							<div class="form-container">
+								<div class="form-grid-4">
+									<table class="listagem">
+										<caption>Responsáveis</caption>
+										<thead>
+											<tr>
+												<th>Responsável</th>
+												<th>Nome</th>
+												<th>Categoria</th>
+												<th>Instituição de Ensino</th>
+												<th width="%" style="text-align: right;">Carga Horária</th>
+												<th width="%"/>
+											</tr>
+										</thead>
+
+										<c:forEach items="#{turmaMBean.obj.docentesTurma}" var="dt">
+											<tr>
+												<td style="text-align: center; width: 1%;">
+													<h:selectBooleanCheckbox  value="#{dt.inResponsavel}"
+														onclick="checkOnlyOne(this, 'checkOnlyOneResponsavel');" 
+														styleClass="checkOnlyOneResponsavel"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{dt.pessoa.nmPessoa}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{dt.descricaoCategoria}"/>
+												</td>
+												
+												<c:if test="#{ ! dt.relacionamento.subPapel.tipoPapel.egresso and (!dt.relacionamento.subPapel.tipoPapel.participanteExterno or (dt.relacionamento.subPapel.tipoPapel.participanteExterno and dt.partExterno.instituicaoEnsinoOrigem == null))}">
+													<td><h:outputText value="#{dt.relacionamento.superPapel.pessoa.nmPessoa}"/></td>
+												</c:if>
+
+												<c:if test="#{dt.relacionamento.subPapel.tipoPapel.participanteExterno and dt.partExterno.instituicaoEnsinoOrigem != null}">
+													<td><h:outputText value="#{dt.partExterno.instituicaoEnsinoOrigem.nmPessoa}"/></td>
+												</c:if>
+
+                                                <c:if test="#{dt.relacionamento.subPapel.tipoPapel.egresso}">
+                                                    <td><h:outputText value="#{dt.egresso.programaInstituicaoEnsino.instituicaoEnsino.nmPessoa}"/></td>
+                                                </c:if>
+
+												
+												<td width="%" style="text-align: right;">
+													<h:inputText style="width: 30%;" value="#{dt.cargaHoraria}" 
+														size="4" maxlength="4" alt="inteiro">
+														<f:ajax event="blur" render="cargaHoraria"/>
+													</h:inputText>
+												</td>
+												
+												<td style="width: 1%;">
+													<h:commandLink title="Remover Docente" onclick="if(!removerInformacao()) return false">
+														<h:graphicImage value="/images/remover.png" title="Remover Docente"/>
+														<f:ajax listener="#{turmaMBean.removerDocente(dt.pessoa.id)}" render=":form:docentesDiv"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</c:forEach>
+										
+										<tr>
+											<td colspan="5" style="text-align: right;">
+												<h:panelGroup layout="block" id="cargaHoraria">
+													<b><h:outputText value="Carga Horária Total: "/></b>
+													<h:outputText value="#{turmaMBean.obj.cargaHorariaDocentes}"/>
+												</h:panelGroup>
+											</td>
+											<td/>
+										</tr>
+									</table>
+								</div>
+							</div>
+						</h:panelGroup>
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="cadastrar"
+								style="width: 15%;" value="#{turmaMBean.descricaoOperacao}"
+								action="#{turmaMBean.cadastrar}" />
+
+							<h:commandButton styleClass="btn" id="btnCancelar" style="width: 15%;"
+								value="Cancelar" action="#{turmaMBean.voltarListagem}"
+								onclick="if(!cancelarOperacao()) return false" />
+						</div>
+					</div>
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

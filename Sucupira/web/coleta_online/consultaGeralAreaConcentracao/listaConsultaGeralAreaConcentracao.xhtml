@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:s="http://jboss.com/products/seam/taglib">
+	
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Consulta Geral de Áreas de Concentração</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{consultaGeralAreaConcentracaoMBean.checkIes}">
+									<f:ajax event="change" render=":form:divprog" />
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-3" style="width:60%;">
+								<h:outputLabel for="ies" value="Instituição de Ensino Superior:" onclick="check('form:checkIes')"/>	
+								<sucupira:autocomplete reRender=":form:divprog" 
+									value="#{consultaGeralAreaConcentracaoMBean.ies.nmPessoa}" 
+									valueId="#{consultaGeralAreaConcentracaoMBean.ies.id}" id="ies"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{consultaGeralAreaConcentracaoMBean.atualizarProgramas}"
+									onclick="check('form:checkIes')" />
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" id="divprog">
+							<h:panelGroup layout="block" styleClass="form-container" id="prog" >
+				        		<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{consultaGeralAreaConcentracaoMBean.checkPrograma}"/>
+								</div>
+								<c:choose>
+									<c:when test="#{consultaGeralAreaConcentracaoMBean.checkIes}">
+										<h:panelGroup layout="block" styleClass="form-grid-3" style="width:60%;">
+											<h:outputLabel for="programaCombo" value="Programa:" onclick="check('form:checkPrograma')"/>	
+											<h:selectOneMenu value="#{consultaGeralAreaConcentracaoMBean.programa.id}" 
+												id="programaCombo" onclick="check('form:checkPrograma')" >
+												<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+												<f:selectItems value="#{consultaGeralAreaConcentracaoMBean.comboProgramas}" />
+											</h:selectOneMenu>
+										</h:panelGroup>
+									</c:when>
+									<c:otherwise>
+										<h:panelGroup layout="block" styleClass="form-grid-3" style="width:60%;">
+											<h:outputLabel for="programa" value="Programa:" onclick="check('form:checkPrograma')"/>	
+											<sucupira:autocomplete value="#{consultaGeralAreaConcentracaoMBean.programa.nome}" 
+												valueId="#{consultaGeralAreaConcentracaoMBean.programa.id}" id="programa"
+												completionItemsMethod="#{programaAutoCompleteMBean.autocompleteSemRestricao}"
+												onclick="check('form:checkPrograma')"/>
+										</h:panelGroup>
+									</c:otherwise>
+								</c:choose>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						 <div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkArea" value="#{consultaGeralAreaConcentracaoMBean.checkArea}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkArea')">
+								<h:outputLabel value="Área de Concentração:" />
+								<h:inputText id="area" value="#{consultaGeralAreaConcentracaoMBean.areaConcentracao}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{consultaGeralAreaConcentracaoMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2"  onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverterPeriodo" id="periodoInicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;" monthLabels="#{calendarMBean.nomesMesesAbreviados}"
+						        	value="#{consultaGeralAreaConcentracaoMBean.dataInicial}" enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+					        	a
+					        	<rich:calendar converter="dateConverterPeriodo" id="periodoFinal" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultaGeralAreaConcentracaoMBean.dataFinal}" enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+							</div>
+						</div>
+						
+						<sucupira:exportacaoPDF label="Gerar relatório em:" submit="true" 
+							exibir="#{consultaGeralAreaConcentracaoMBean.exibirTipoRelatorio}"
+							radioValue="#{consultaGeralAreaConcentracaoMBean.tipoExibicaoRelatorio}">
+						</sucupira:exportacaoPDF>
+								
+									<div align="center">
+										<h:outputText escape="false" style="text-align: center;" rendered="#{consultaGeralAreaConcentracaoMBean.tipoExibicaoRelatorio == 'xls'}"   
+										  styleClass="area-legendas" value=" A consulta trará no máximo 300 registros também na geração do relatório xls."/>
+									 </div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{consultaGeralAreaConcentracaoMBean.consultar}" style="width: 15%;"/>
+								<h:commandButton styleClass="btn" id="cancelar2" style="width: 15%;" value="Cancelar" 
+									action="#{consultaGeralAreaConcentracaoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+						<h:panelGroup rendered="#{not empty consultaGeralAreaConcentracaoMBean.resultadoConsulta}">
+							<br/>
+							<c:forEach items="#{consultaGeralAreaConcentracaoMBean.resultadoConsulta}" var="ies" >
+								<div class="titulo">#{consultaGeralAreaConcentracaoMBean.mapIdNomeIes.get(ies.key)}</div>
+
+								<c:forEach items="#{ies.value}" var="programa" >
+									<div class="titulo-demonstrativo">#{consultaGeralAreaConcentracaoMBean.mapIdNomePrograma.get(programa.key)}</div>
+									
+				                	<table class="listagem tablesorter" >
+										<thead>
+											<tr>
+												<th>Área de Concentração</th>
+												<th style="width: 15%; text-align: center;">Data de Início</th>
+												<th style="width: 15%; text-align: center;">Data de Fim</th>												
+											</tr>
+										</thead>
+										<tbody>
+											<c:forEach items="#{programa.value}" var="a" >
+												<tr>
+													<td >
+														 <h:outputText value="#{a.nome}" />
+													</td>
+													<td style="text-align: center;">
+														<h:outputText value="#{a.dataInclusao}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>
+													</td>
+													<td style="text-align: center;">
+														<h:outputText value="#{a.dataExclusao}" rendered="#{not empty a.dataExclusao}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>
+														<h:outputText value=" - " rendered="#{empty a.dataExclusao}" />
+													</td>
+												</tr>
+											</c:forEach>
+										</tbody>
+									</table>
+									<br/>
+								</c:forEach>
+								<br/>
+							</c:forEach>
+						</h:panelGroup>
+						<br/>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

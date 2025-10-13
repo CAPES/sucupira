@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Resultado das Regras de Verificação</li>
+				<li>Visualizar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		<ui:define name="conteudo">
+			
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="area-legendas" >
+						<h:outputText escape="false" style="text-align: justify;" 
+							value="#{relatorioRegraVerificacaoMBean.textoExplicativo}"/>
+					</div>
+			
+					<br/>
+					<div class="titulo">
+						Resultado das Regras de Verificação
+					</div>
+					
+					
+					<table class="listagem sortable">
+						<thead>
+							<tr>
+								<th>
+									Regra
+								</th>
+								<th>
+									Tipo
+								</th>
+								<th>
+									Retorno
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<ui:repeat var="r" value="#{relatorioRegraVerificacaoMBean.regrasRelatorio}">
+								<tr>
+									<td>
+										<h:outputText value="#{r.nome}" />
+									</td>
+									<td>
+										<h:outputText value="#{r.descricaoTipoRegra}"/>
+									</td>
+									<td>
+										<h:outputText value="Sucesso" rendered="#{relatorioRegraVerificacaoMBean.mapRegraRetorno.get(r.id)}"/>
+										<h:outputText value="Falhou" rendered="#{!relatorioRegraVerificacaoMBean.mapRegraRetorno.get(r.id)}"/>
+									</td>
+								</tr>
+							</ui:repeat>
+						</tbody>
+					</table>
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:form id="form">
+								<h:commandButton styleClass="btn" style="width: 20%;" 
+									action="#{relatorioRegraVerificacaoMBean.voltarRelatorio}" value="Voltar" />
+							</h:form>
+						</div>
+					</div>
+			
+				</div>
+			</div>
+		</ui:define>
+	</ui:composition>
+
+</html>

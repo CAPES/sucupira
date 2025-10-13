@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+<ui:composition template="/layout/base_portal.xhtml">
+
+	<ui:define name="caminhoPagina">
+      <sucupira:linkModulo ultimoLink="true"/>
+	</ui:define>
+  
+	<ui:define name="dados_usuario">
+		<label><strong>Perfil:</strong> Gestor da CAPES</label>
+		<label><strong>Nome:</strong> #{infoUsuario.usuario.nome}</label>
+       	<label><strong>E-mail:</strong> #{infoUsuario.usuario.email}</label>
+	</ui:define>
+	
+	<ui:define name="conteudo_portal">
+		<h:form styleClass="formAbas">
+			
+		<ul class="nav-tabs">
+			<li class="ativo"><a href="#aba1">Informações de Programas</a></li>
+			<li ><a href="#aba2">Cursos Novos</a></li>
+			<li ><a href="#aba3">Projetos</a></li>
+			<li ><a href="#aba4">Informações Gerais</a></li>
+		</ul>
+
+			<div class="abas-conteudo">
+				
+				<div id="aba1" class="aba">
+					<span id="operacoes-subsistema" class="reduzido" >
+						<ul>
+							<li>Consultas Gerais de Programas
+								<ul>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.areasConcentracao')}">
+										<li>
+											<h:commandLink id="consultaGeralAreaConcentracao" value="Áreas de Concentração" action="#{consultaGeralAreaConcentracaoMBean.irParaConsulta()}"  />
+										</li>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.discente')}">
+										<li>
+											<h:commandLink id="consultaGeralDiscente" value="Discentes" action="#{consultaGeralDiscenteMBean.iniciarConsulta}"  />
+										</li>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.disciplina')}">
+										<li>
+											<h:commandLink id="consultaGeralDisciplina" value="Disciplinas" action="#{consultaGeralDisciplinaMBean.iniciarConsulta}"  />
+										</li>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.docente')}">
+										<li>
+											<h:commandLink id="consultaGeralDocente" value="Docentes" action="#{consultaGeralDocenteMBean.irParaConsultar()}"  />
+										</li>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.linhaPesquisa')}">
+										<li>
+											<h:commandLink id="consultaGeralFinanciadores" value="Financiadores" action="#{consultaGeralFinanciadoresMBean.iniciarConsulta}"/>														
+										</li>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.linhaPesquisa')}">
+										<li>
+											<h:commandLink id="consultaGeralLinhaPesquisa" value="Linhas de Pesquisa" action="#{consultaGeralLinhaPesquisaMBean.iniciarConsulta()}"  />
+										</li>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.participanteExterno')}">
+										<li>
+											<h:commandLink id="consultaGeralParticiExterno" value="Participantes Externos" action="#{consultaGeralParticiExternoMBean.irParaConsultar()}"  />
+										</li>
+									</h:panelGroup>
+		
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.linhaPesquisa')}">
+										<li>
+											<h:commandLink id="consultaGeralProducaoIntelectual" value="Produção Intelectual" action="#{consultaGeralProducaoIntelectualMBean.entrarConsultaGeralProducoes}"/>														
+										</li>
+									</h:panelGroup>	
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.propostaPrograma')}">
+										<li>
+											<h:commandLink id="consultaGeralPropostaPrograma" value="Proposta de Programa" action="#{consultaGeralPropostaProgramaMBean.irParaConsulta()}"  />
+										</li>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.projetoPesquisa')}">
+										<li>
+											<h:commandLink id="consultaGeralProjetoPesquisa" value="Projetos de Pesquisa" action="#{consultaGeralProjetoPesquisaMBean.irParaConsultar()}"  />
+										</li>
+									</h:panelGroup>
+		
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.linhaPesquisa')}">
+										<li>
+											<h:commandLink id="consultaGeralTrabalhoConclusao" value="Trabalhos de Conclusão" action="#{consultaGeralTrabalhoConclusaoMBean.iniciarConsulta}"/>														
+										</li>
+									</h:panelGroup>
+									
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.turma')}">
+										<li>
+											<h:commandLink id="consultaGeralTurma" value="Turmas" action="#{consultaGeralTurmaMBean.irParaConsultar()}"  />
+										</li>
+									</h:panelGroup>
+								</ul>
+							</li>
+							<li>Outras Consultas
+								<ul>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg_programas_listarVisualizar')}">
+										<li>
+											<h:commandLink id="listarPrograma" action="#{programaMBean.entrarListagem}" value="Programas" />
+										</li>
+									</h:panelGroup>
+								</ul>
+							</li>
+							<li>Relatórios
+								<ul>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.relatorio.conferenciaProgramaPelaDAV')}">
+										<li>
+											<h:commandLink id="relatorioConferenciaPrograma" value="Conferência de Programas" action="#{relatorioConferenciaProgramaMBean.entrarRelatorioCAPES}"/>
+										</li>
+									</h:panelGroup>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.relatorio.consolidacaoProgramaPelaDAV')}">
+										<li>
+											<h:commandLink id="relConsolidacaoPrograma" value="Consolidação de Programas" action="#{relConsolidacaoProgramaMBean.entrarRelatorio}"/>
+										</li>
+									</h:panelGroup>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnLine_relatorio_discentesBolsistas')}">																							
+										<li>
+											<h:commandLink id="relatorioDiscentesBolsistas" action="/coleta_online/relDiscenteBolsista/consultadorDiscenteBolsista" value="Discentes Bolsistas" />
+										</li>
+									</h:panelGroup>
+									<h:panelGroup>
+										<li>
+											<h:commandLink value="Quantitativo de Discente" action="#{relatorioQuantitativoDiscenteMBean.entrarConsulta}"/>
+										</li>							
+									</h:panelGroup>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline_relatorioSintetizadoDiscentes')}">
+										<li>
+											<h:commandLink id="relDiscente" value="Sintetizado de Discentes" action="#{relatorioDiscenteIesMBean.preGerarRelatorio}"/>
+										</li>
+									</h:panelGroup>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg_relatorios_relatorioSintetizadoProgramasCursos')}">										
+										<li>
+											<h:commandLink id="relatorioSintetizadoProgrma" action="#{relatorioSinterizadoProgramaCursoMBean.iniciar}" value="Sintetizado de Programas e Cursos" /> <br/>
+										</li>
+									</h:panelGroup>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg_consultas_RelatorioProgramasRede')}">																							
+										<li>
+											<h:commandLink id="relatorioProgramaRede" action="#{relatorioProgramaRedeMBean.entrarRelatorioProgramaRede}" value="Programa em Rede" /> <br/>
+										</li>
+									</h:panelGroup>
+								</ul>
+							</li>
+						</ul>
+					</span>
+				</div>
+				
+				<div id="aba2" class="aba">
+					<span id="operacoes-subsistema" class="reduzido" >
+						<ul>
+							<li>Consultas
+								<ul>
+									<li>
+										<h:commandLink value="Consulta Geral de Propostas" 
+											action="#{consultadorPropostaMBean.iniciarConsultaGeral}"/>
+									</li>
+									
+									<li>
+										<h:commandLink value="Ficha de Avaliação/Reconsideração" 
+											action="#{consultadorAvaliacaoMBean.iniciarCursosNovos}"/>
+									</li>
+									
+									<li>
+										<h:commandLink value="Propostas Recomendadas" 
+											action="#{concluirPropostaProgramaMBean.iniciarRelatorioCursosNovos}" />
+									</li>
+									
+									<li>
+										<h:commandLink value="Propostas Não Recomendadas - Avaliação" 
+											action="#{concluirPropostaNaoRecomendadaMBean.iniciarCursosNovosRelatorio(false)}" />
+									</li>
+									
+									<li>
+										<h:commandLink value="Propostas Não Recomendadas - Reconsideração" 
+											action="#{concluirPropostaNaoRecomendadaMBean.iniciarCursosNovosRelatorio(true)}" />
+									</li>
+								</ul>
+							</li>
+							
+							<li>Relatórios
+								<ul>
+									<li>
+										<h:commandLink value="Relatório Geral da Proposta" 
+											action="#{relatorioGeralPropostaMBean.iniciarConsulta}"/>
+									</li>
+									
+									<li>
+										<h:commandLink value="Relatório de Propostas Enviadas" 
+											action="#{relatorioPropostasEnviadasMBean.iniciar}"/>
+									</li>
+									
+									<li>
+										<h:commandLink value="Relatório de Conceitos" 
+											action="#{relatorioConsultaConceitoMBean.iniciarCursosNovos}"/>
+									</li>
+								</ul>
+							</li>
+						</ul>		
+					</span>
+				</div>
+				
+				<div id="aba3" class="aba">
+					<span id="operacoes-subsistema" class="reduzido" >
+						<ul>
+							<li>Projetos de Cooperação entre Instituições
+								<ul>
+									<li>
+										<h:commandLink action="#{consultadorPropostaMinterDinterMBean.iniciarConsulta}" 
+											value="Consulta Geral de Projetos"/>
+									</li>
+									
+									<li>
+										<h:commandLink action="#{preenchimentoFichaAvaliacaoMBean.listarMinterDinter}" 
+											value="Ficha de Avaliação"/>
+									</li>
+								</ul>
+							</li>
+						</ul>		
+					</span>
+				</div>
+				
+				<div id="aba4" class="aba">
+					<span id="operacoes-subsistema" class="reduzido" >
+						<ul>
+							<li>Consultas Gerais
+								<ul>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg_coordPrograma_listarVisualizar')}">
+										<li>
+											<h:commandLink id="listarCoordenador" action="#{coordenadorProgramaMBean.listar}" value="Coordenadores de Programa"/>
+										</li>
+									</h:panelGroup>
+								</ul>
+								
+								<ul>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.proReitor.gerenciar')}">
+										<li>
+											<h:commandLink id="listarProReitor" action="#{proReitorMBean.iniciarConsulta}" value="Pró-Reitores"/>
+										</li>
+									</h:panelGroup>
+								</ul>
+								<ul>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg_areaConhecimento_listarVisualizar')}">
+										<li>
+											<h:commandLink id="listarAreaConhecimento" action="#{areaConhecimentoMBean.listar}" value="Áreas de Conhecimento"/>
+										</li>
+									</h:panelGroup>
+								</ul>
+								
+								<ul>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg_areaAvaliacao_listarVisualizar')}">
+										<li>
+											<h:commandLink id="listarAreaAvaliacao" action="#{areaAvaliacaoMBean.listar}" value="Áreas de Avaliação"/>
+										</li>
+									</h:panelGroup>
+								</ul>
+								
+								
+							</li>
+							<li>Relatórios
+								<ul>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg_consultas_relatorioCoordenadorPrograma')}">
+										<li>
+											<h:commandLink id="relatorioCoordenadorProgrma" action="#{relatorioCoordenadorProgramaMBean.iniciar}" value="Coordenadores de Programas" /> <br/>
+										</li>
+									</h:panelGroup>
+								</ul>
+								<ul>
+									<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg_consultas_RelatorioProReitor')}">										
+										<li>
+											<h:commandLink id="relatorioProReitor" action="#{relatorioProReitorMBean.iniciar}" value="Pró-Reitores" /> <br/>
+										</li>
+									</h:panelGroup>
+								</ul>
+							</li>
+						</ul>
+					</span>
+				</div>
+			</div>
+		
+		</h:form>
+
+		<script type="text/javascript">
+			configurarAbas(".formAbas");
+		</script>
+		
+		<ui:param name="aba" value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba'): 'aba1'}" />
+		
+		<script type="text/javascript">
+			exibirAba(#{aba});
+		</script>		
+
+	</ui:define>
+</ui:composition>
+
+</html>

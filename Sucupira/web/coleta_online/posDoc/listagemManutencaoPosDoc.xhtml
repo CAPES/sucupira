@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:ui="http://java.sun.com/jsf/facelets"
+			xmlns:h="http://java.sun.com/jsf/html"
+			xmlns:f="http://java.sun.com/jsf/core"
+			xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_coleta.xhtml">
+
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Pós-Doc</li>
+			<li>Listar/Alterar</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo_portal">
+		
+		<h:form prependId="true" id="form">
+			<div class="grid_16 painel">
+				<div class="area-legendas destaque">
+					<h:commandLink id="cadastrarPosDoc" action="#{manutencaoPosDocMBean.preCadastrar()}" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+						<h:graphicImage value="/images/adicionar.png"/>
+						Cadastrar Pós-Doc
+					</h:commandLink>
+						<h:outputText value="Este programa encontra-se desativado e não permite alteração" 
+													rendered="#{!portalColetaOnlineMBean.isProgramaAtivo()}"/>
+				</div>
+			</div>
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">Dados para Consulta</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br/>
+						</div>
+						<div class="form-grid-1 obrigatorio" style="width: 5%;">
+							<h:outputLabel value="Ano:" />
+							<h:inputText id="ano" maxlength="4" label="Ano" value="#{manutencaoPosDocMBean.ano}" validator="requiredFieldValidator" title="Ano"
+								onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkPosDoc" value="#{manutencaoPosDocMBean.checkNomePosDoc}">
+								<f:ajax execute="@this"/>
+							</h:selectBooleanCheckbox>
+						</div>
+						<div class="form-grid-3" style="width: 72%;">
+							<h:outputLabel value="Pós-Doc:" onclick="check('form:checkPosDoc')"/>
+							<h:inputText id="nomePosDoc" title="Pós-Doc" onclick="check('form:checkPosDoc')" value="#{manutencaoPosDocMBean.nomePosDoc}"/>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="consultar" value="Consultar" action="#{manutencaoPosDocMBean.consultar}" style="width: 15%;" />
+							&nbsp;
+							<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar" action="#{manutencaoPosDocMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<h:panelGroup layout="block" rendered="#{not empty manutencaoPosDocMBean.listaPosDoc}">
+				<h:panelGroup id="listagemPosDoc">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="area-legendas">
+								<span><h:graphicImage value="/images/lupa.png"/>: Visualizar</span>
+								<!--<span><h:graphicImage value="/images/money.png"/>: Associar Bolsa</span>-->
+								<span><h:graphicImage value="/images/vincular.png" /> : Vincular</span>
+								<span><h:graphicImage value="/images/desvincular.png" /> : Desvincular</span>
+								<span><h:graphicImage value="/images/alterar.png"/>: Alterar</span>
+								<span><h:graphicImage value="/images/gerenciar_referencias.png" />: Gerenciar Referências</span>
+								<span><h:graphicImage value="/images/remover.png"/>: Remover</span>
+							</div>
+							<div class="form-container">
+								<table class="listagem">
+									<caption>Pós-Doc</caption>
+									<thead>
+										<tr>
+											<th>Pós-Doc</th>
+											<th width="1%"/>
+											<!--<th width="1%"/>-->
+											<th width="1%"/>
+											<th width="1%"/>
+											<th width="1%"/>
+											<th width="1%"/>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat var="idIesTable" value="#{manutencaoPosDocMBean.mapPosDoc.keySet().toArray()}">
+											<ui:repeat id="posDoc" var="posDoc" value="#{manutencaoPosDocMBean.mapPosDoc.get(idIesTable)}" varStatus="status">
+											
+												<h:panelGroup rendered="#{status.index == 0 and manutencaoPosDocMBean.programaEmRede}">
+													<tr>
+														<td colspan="10">
+															<b><h:outputText value="#{posDoc.programaInstituicaoEnsino.instituicaoEnsino.nmPessoa}"/></b>
+														</td>
+													</tr>
+												</h:panelGroup>
+												
+												<tr>
+													<td><h:outputText id="nome" value="#{posDoc.pessoa.nmPessoa}" /></td>
+													<td>
+														<h:link id="visualizar"  outcome="/coleta_online/posDoc/viewPosDoc" rel="_blank"
+																		onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<f:param name="popup" value="true" />
+															<f:param name="idPosDoc" value="#{posDoc.id}" />
+															<f:param name="ano" value="#{manutencaoPosDocMBean.ano}" />
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:link>
+													</td>
+													<!--<td>-->
+														<!--<h:link outcome="/coleta_online/posDoc/formAssociacaoBolsaDeclaratoriaPosDoc">-->
+															<!--<h:graphicImage value="/images/money.png" alt="Associar Bolsa" title="Associar Bolsa"/>-->
+															<!--<f:param name="idPosDoc" value="#{posDoc.id}" />-->
+														<!--</h:link>-->
+													<!--</td>-->
+													<td>
+														<h:commandLink id="desvincular" action="/coleta_online/posDoc/formVinculoPosDoc"  rendered="#{manutencaoPosDocMBean.isVinculado(posDoc) and portalColetaOnlineMBean.isProgramaAtivo()}">
+															<h:graphicImage value="/images/desvincular.png"  alt="Desvincular" title="Desvincular" />
+															<f:param name="idPosDocVinculo" value="#{posDoc.id}" />
+														</h:commandLink>
+														<h:commandLink id="vincular" action="/coleta_online/posDoc/formVinculoPosDoc" rendered="#{!manutencaoPosDocMBean.isVinculado(posDoc) and portalColetaOnlineMBean.isProgramaAtivo()}">
+															<h:graphicImage value="/images/vincular.png" alt="Vincular" title="Vincular"/>
+															<f:param name="idPosDocVinculo" value="#{posDoc.id}" />
+														</h:commandLink>
+														<h:graphicImage value="/images/vincular_off.png" rendered="#{!portalColetaOnlineMBean.isProgramaAtivo()}"/>
+													</td>
+													<td>
+														<h:commandLink id="alterar" action="/coleta_online/posDoc/formManutencaoPosDoc" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+															<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+															<f:param name="idPosDoc" value="#{posDoc.id}" />
+														</h:commandLink>
+														<h:graphicImage value="/images/alterar_off.png" rendered="#{!portalColetaOnlineMBean.isProgramaAtivo()}"/>
+													</td>
+													<td>
+														<h:link id="gerenciarReferencias" outcome="/coleta_online/posDoc/formGerenciaReferenciasPosDoc" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+															<h:graphicImage value="/images/gerenciar_referencias.png" />
+															<f:param name="idPosDoc" value="#{posDoc.id}" />
+														</h:link>
+															<h:graphicImage value="/images/gerenciar_referencias_off.png"  rendered="#{!portalColetaOnlineMBean.isProgramaAtivo()}"/>
+													</td>
+													<td>
+														<h:commandLink id="remover" action="#{manutencaoPosDocMBean.remover}" onclick="return removerInformacao();" rendered="#{portalColetaOnlineMBean.isProgramaAtivo()}">
+															<f:param name="idPosDocRemover" value="#{posDoc.id}" />
+															<h:graphicImage value="/images/remover.png" />
+														</h:commandLink>
+														<h:graphicImage value="/images/remover_off.png" rendered="#{!portalColetaOnlineMBean.isProgramaAtivo()}"/> 
+													</td>
+												</tr>
+											</ui:repeat>
+										</ui:repeat>
+									</tbody>
+								</table>
+								<sucupira:paginacaoListagem valueMBean="#{manutencaoPosDocMBean.componentePaginacao}" reRender=":form:listagemPosDoc" metodoCarregamentoDados="#{manutencaoPosDocMBean.carregarDadosListagem}"/>
+							</div>
+						</div>
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

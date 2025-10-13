@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+<h:head />
+
+<h:body>
+	<ui:composition>
+		<h4 class="titulo-demonstrativo">Solicitações Pendentes de Homologação</h4>
+		<h:panelGroup layout="block">
+			<span id="operacoes-subsistema" class="reduzido">
+				<ul>
+					<li>Registro de Início de Funcionamento
+						<ul>
+							<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+								<h:commandLink action="#{homologarInicioFuncCursoMBean.iniciarConsulta}" value="Homologar">
+									<f:param name="homologar" value="#{true}"/>
+								</h:commandLink>
+								
+								<h:outputText styleClass="notification" value="(#{homologarInicioFuncCursoMBean.homologacoesPendentesProReitor})"/>
+							</li>
+							<li>
+								<h:commandLink action="#{solicitarCadastroInicioFuncCursoMBean.iniciarConsulta}" value="Listar" />
+								
+							</li>
+						</ul>
+					</li>
+					
+					<h:panelGroup rendered="#{solicitacaoProgramaMinterDinterHelper.autorizadoAutorizacao}">
+						<li>Projetos de Cooperação entre Instituições
+						<h:graphicImage style="width: 5%;" value="/images/ico-help.png"
+                                            title="Exibe os projetos de cooperação entre instituições criados através de solicitações, conforme Portaria 243/2019."/>
+							<ul>
+<!-- 								<li> 
+									<h:commandLink action="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.iniciaListagem}" value="Homologar"/>
+									<h:outputText styleClass="notification"
+										value="(#{autorizacaoSolicitacaoProgramaMinterDinterMBean.quantidadePendentes})"/>
+ 								</li>  -->
+								<li>
+									<h:commandLink action="#{consultadorSolicitacaoProgramaMinterDinterMBean.iniciaListagemProReitor}" value="Listar"/>
+								</li>
+							</ul>
+						</li>
+					</h:panelGroup>
+					
+					<li>Mudança de Data de Início do Curso
+						<ul>
+							<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+
+								<h:commandLink action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" value="Homologar">
+									<f:param name="tipo" value="mudancaDataCurso"/>
+									<f:param name="homologar" value="#{true}"/>
+								</h:commandLink>
+								<h:outputText styleClass="notification"
+									value="(#{homologarAlteracaoProgCursoMBean.homologacoesProReitorMudancaDataCurso})"/>
+							</li>
+							<li>
+								<h:commandLink action="#{solicitarAlteracaoProgCursoMBean.iniciarConsulta}" value="Listar">
+									<f:param name="tipo" value="mudancaDataCurso"/>
+								</h:commandLink>
+							</li>
+						</ul>
+					</li>
+					<h:panelGroup rendered="#{segurancaMBean.isAutorizado('minterDinter_alteracaoFimProjeto_homologar')}">
+						<li>Fim de Funcionamento de Projetos de Cooperação entre Instituições
+							<ul>
+							<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+									<h:commandLink action="#{homologarDataMinterDinterMBean.iniciarConsulta}" value="Homologar">
+										<f:param name="homologar" value="#{true}"/>
+										<f:param name="inicio" value="#{false}"/>
+									</h:commandLink>
+									<h:outputText styleClass="notification"
+										value="(#{homologarDataMinterDinterMBean.homologacoesFimPendentesProReitor})"/>
+								</li>
+								<li>
+									<h:commandLink action="#{homologarDataMinterDinterMBean.iniciarConsulta}" value="Listar">
+										<f:param name="inicio" value="#{false}"/>
+									</h:commandLink>
+								</li>
+							</ul>
+						</li>
+					</h:panelGroup>
+					
+					
+					<li>Mudança de Nome do Programa/Curso
+						<ul>
+							<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+
+								<h:commandLink action="#{homologarSolicitacaoProgCursoMBean.iniciarConsulta}" value="Homologar">
+									<f:param name="tipo" value="mudancaNome"/>
+									<f:param name="homologar" value="#{true}"/>
+								</h:commandLink>
+								<h:outputText styleClass="notification"
+                                              value="(#{homologarSolicitacaoProgCursoMBean.homologacoesProReitorMudancaNomePrograma})"/>
+							</li>
+							<li>
+								<h:commandLink action="#{solicitacaoProgramaCursoMBean.iniciarConsulta}" value="Listar">
+									<f:param name="tipo" value="mudancaNome"/>
+								</h:commandLink>
+							</li>
+						</ul>
+					</li>
+					<h:panelGroup rendered="#{segurancaMBean.isAutorizado('proReitor_minterDinter_homologar')}">
+						<li>Projetos de Minter/Dinter
+						<h:graphicImage style="width: 5%;" value="/images/ico-help.png"
+                                            title="Exibe os projetos de cooperação entre instituições criados através de submissão conforme Portaria 120/2023."/>
+							<ul>
+								<li>
+									<h:commandLink action="#{homologarPropostaMinterDinterMBean.listar}" value="Listar"/>
+								</li>
+							</ul>
+						</li>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{segurancaMBean.isAutorizado('minterDinter_inicioFuncionamentoProjeto_homologar')}">
+						<li>Início de Funcionamento de PCI - Minter/Dinter
+							<ul>
+							<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+									<h:commandLink action="#{homologarDataMinterDinterMBean.iniciarConsulta}" value="Homologar">
+										<f:param name="homologar" value="#{true}"/>
+										<f:param name="inicio" value="#{true}"/>
+									</h:commandLink>
+								</li>
+								<li>
+									<h:commandLink action="#{homologarDataMinterDinterMBean.iniciarConsulta}" value="Listar">
+										<f:param name="inicio" value="#{true}"/>
+									</h:commandLink>
+								</li>
+							</ul>
+						</li>
+					</h:panelGroup>
+					
+					<li>Mudança de Área Básica
+						<ul>
+							<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+								<h:commandLink action="#{homologarMudancaAreaMBean.iniciarConsulta}" value="Homologar">
+									<f:param name="homologar" value="#{true}"/>
+								</h:commandLink>
+								<h:outputText styleClass="notification"
+									value="(#{homologarMudancaAreaMBean.homologacoesProReitor})"/>
+							</li>
+							<li>
+								<h:commandLink action="#{solicitarMudancaAreaMBean.iniciarConsulta}" value="Listar"/>
+							</li>
+						</ul>
+					</li>
+														
+					<!--
+                    <li>Mudança de Nome do Curso
+						<ul>
+							<li>
+								<h:commandLink action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" value="Homologar">
+									<f:param name="tipo" value="mudancaNomeCurso"/>
+									<f:param name="homologar" value="#{true}"/>
+								</h:commandLink>
+								<h:outputText styleClass="notification"
+									value="(#{homologarAlteracaoProgCursoMBean.homologacoesProReitorMudancaNomeCurso})"/>
+							</li>
+							<li>
+								<h:commandLink action="#{solicitarAlteracaoProgCursoMBean.iniciarConsulta}" value="Listar">
+									<f:param name="tipo" value="mudancaNomeCurso"/>
+								</h:commandLink>
+							</li>
+						</ul>
+					</li>
+					
+					<li>Mudança de Nome do Programa
+						<ul>
+							<li>
+								<h:commandLink action="#{homologarAlteracaoProgCursoMBean.iniciarConsulta}" value="Homologar">
+									<f:param name="tipo" value="mudancaNomePrograma"/>
+									<f:param name="homologar" value="#{true}"/>
+								</h:commandLink>
+								<h:outputText styleClass="notification"
+									value="(#{homologarAlteracaoProgCursoMBean.homologacoesProReitorMudancaNomePrograma})"/>
+							</li>
+							<li>
+								<h:commandLink action="#{solicitarAlteracaoProgCursoMBean.iniciarConsulta}" value="Listar">
+									<f:param name="tipo" value="mudancaNomePrograma"/>
+								</h:commandLink>
+							</li>
+						</ul>
+					</li>
+					-->
+					
+					<li>Desativação de Curso/Programa
+						<ul>
+							<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+								<h:commandLink action="#{homologarDescredenciamentoMBean.iniciarConsulta}" value="Homologar">
+									<f:param name="homologar" value="#{true}"/>
+								</h:commandLink>
+								<h:outputText styleClass="notification"
+									value="(#{homologarDescredenciamentoMBean.homologacoesProReitor})"/>
+							</li>
+							<li>
+								<h:commandLink action="#{homologarDescredenciamentoMBean.iniciarConsulta}" value="Listar"/>
+							</li>
+						</ul>
+					</li>
+					
+					 <li>Mudança de Modalidade de Programa
+	                     <ul>
+							<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+			                        <h:commandLink action="#{homologarMudancaModalidadeMBean.iniciarConsulta}" value="Homologar">
+			                          	<f:param name="homologar" value="#{true}"/>
+			                        </h:commandLink>
+			                        <h:outputText styleClass="notification" value="(#{homologarMudancaModalidadeMBean.qtdHomologacoesPendentesProReitor})" />
+		                       </li>
+		                       <li>
+		                         	<h:commandLink action="#{homologarMudancaModalidadeMBean.iniciarConsulta}" value="Listar" />
+		                       </li>
+	                     </ul>
+                    </li>
+					
+					
+				</ul>
+			</span>
+		</h:panelGroup>
+	</ui:composition>
+</h:body>
+</html>

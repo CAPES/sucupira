@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Acesso a Ficha de Avaliação</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			
+			<div class="area-legendas">
+				<span>Acesse o aplicativo 'Google Authenticator', utilize a opção 'Escanear código QR' e preencha o campo abaixo com o código de acesso gerado.</span>
+			</div>
+		
+			<h:form id="form" styleClass="prefix_5">
+				<div class="grid_6 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Acesso a Ficha de Avaliação
+						</div>
+					
+						<div class="form-container">
+							<div class="form-grid-4" align="center" >
+								<a4j:mediaOutput element="img" cacheable="false" session="false" id="img" 
+									createContent="#{verificacaoAcessoFichaMBean.processaImagem}" value="#{true}"
+	          						mimeType="image/png" style="height: 200px; width:200px;" 
+	          						rendered="#{verificacaoAcessoFichaMBean.exibeQrcode}"/>
+												
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" >
+								<h:outputLabel value="Código de Acesso:" />
+								<h:inputText id="codigo" value="#{verificacaoAcessoFichaMBean.codigo}">
+								</h:inputText>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="acessar" value="Acessar" action="#{verificacaoAcessoFichaMBean.acesso}" style="width: 25% !important;">
+								<f:param name="reconsideracao" value="#{verificacaoAcessoFichaMBean.reconsideracao}" />
+							</h:commandButton>
+								
+							<h:link id="cancelar" styleClass="btn" outcome="#{verificacaoAcessoFichaMBean.cancelar()}"
+								style="width: 25% !important;" value="Cancelar" onclick="if(!cancelarOperacao()) return false;"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+			
+		</ui:define>
+	</ui:composition>
+</html>

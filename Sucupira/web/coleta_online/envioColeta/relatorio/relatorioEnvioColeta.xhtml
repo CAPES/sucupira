@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		
+		<ui:param name="tipoRelatorio" value="landscape" />
+	
+		<ui:define name="conteudo_relatorio">
+			<h2>Relatório de Envio do Coleta</h2>	
+			
+			<b><h:outputText value="Calendário: "/></b>
+			<h:outputText value="#{relatorioEnvioColetaMBean.calendario.denominacao}" />
+			
+			<br/>
+			<br/>
+			
+			<table class="listagem">
+				<thead>
+					<tr>
+						<th>Código</th>
+						<th>Programa</th>
+						<th>Situação Programa</th>
+						<th>Número/Ano</th>
+						<th>Email</th>
+						<th>Situação Processamento</th>
+					</tr>
+				</thead>
+				<tbody>
+					<ui:repeat var="f"  value="#{relatorioEnvioColetaMBean.listaFila}">
+						<tr> 
+							<td style="font-size : 110%;">
+								<h:outputText  value="#{f.programa.codigo}" />
+							</td>
+							<td style="font-size : 110%;">
+								<h:outputText  value="#{f.programa.nome}" />
+							</td>
+							<td style="font-size : 110%;">
+								<h:outputText  value="#{f.programa.situacaoPrograma.tipoSituacao.denominacao}" />
+							</td>
+							<td style="font-size : 110%;">
+								<h:outputText  value="#{f.numeroAno}" />
+							</td>
+							<td style="font-size : 110%;">
+								<h:outputText  value="#{f.emailCoordenador}" rendered="#{not empty f.emailCoordenador}"/>
+								<h:outputText  value="-" rendered="#{empty f.emailCoordenador}"/>
+							</td>
+							<td style="font-size : 110%;">
+								<h:outputText  value="#{f.dsSituacao}" />
+							</td>
+						</tr>
+					</ui:repeat>
+				</tbody>
+			</table>
+		</ui:define>
+	</ui:composition>
+</html>

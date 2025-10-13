@@ -1,0 +1,116 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Diligência</li>
+				<li>Reenvio</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+			
+				<div class="grid_16 painel azul">
+				
+					<div class="conteudo-painel">
+						<avaliacao:filtroConsultaDiligencia consultar="#{reenvioDiligenciaMBean.consultar}"/>
+					
+						<br />
+					
+						<h:panelGroup rendered="#{not empty reenvioDiligenciaMBean.listaDiligencia}">
+						
+				        		<div class="area-legendas">
+				        			<span>
+			        					<h:outputText value="Legenda:"/>
+			        				</span>
+				        			<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+										<h:panelGroup rendered="#{consultadorDiligenciaMBean.operacao}">
+											<h:graphicImage value="/images/selecionar.png"/>:<h:outputText value="#{consultadorDiligenciaMBean.textoOperacao}" />
+										</h:panelGroup>
+									</span>
+				        		</div>
+				        	
+				        		<div class="form-container">
+									<table class="listagem tablesorter">
+										<caption>Diligências Encontradas</caption>
+										
+										<thead>
+											<tr>
+												<th class="noSorter">Número/Ano</th>
+												<th>Número da Proposta</th>
+												<th>Tipo de Etapa</th>
+												<th>Status da Diligência</th>
+												<th>Data de Cadastro</th>
+												<th>Tipo de Diligência</th>
+												<th class="noSorter"></th>
+												<h:panelGroup rendered="#{consultadorDiligenciaMBean.operacao}">
+													<th class="noSorter"></th>
+												</h:panelGroup>
+											</tr>
+										</thead>
+										
+										<ui:repeat var="d" value="#{reenvioDiligenciaMBean.listaDiligencia}">
+										
+											<tr>
+												<td>
+													<h:outputText value="#{d.diligencia.numeroAno}"/>
+												</td>
+												<td>
+													<h:outputText value="#{d.proposta.numero}"/>
+												</td>
+												<td>
+													<h:outputText value="#{d.diligencia.tipoEtapa.nmTipoEtapa}"/>
+												</td>
+												<td>
+													<h:outputText value="#{d.diligencia.nomeStatus}"/>
+												</td>
+												<td>
+													<h:outputText value="#{d.diligencia.dataCadastro}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</td>
+												<td>
+													<h:outputText value="#{d.tiposSubDiligencia}" />
+												</td>
+												<td class="noSorter">
+													<h:commandLink action="#{consultadorDiligenciaMBean.visualizar(d,false)}">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													</h:commandLink>
+												</td>
+												
+												<h:panelGroup rendered="#{consultadorDiligenciaMBean.operacao}">
+													<td class="noSorter">
+														<h:commandLink action="#{consultadorDiligenciaMBean.selecionaOperacaoConsultador(d)}">
+															<h:graphicImage value="/images/selecionar.png" alt="#{consultadorDiligenciaMBean.textoOperacao}" 
+																title="#{consultadorDiligenciaMBean.textoOperacao}"/>
+														</h:commandLink>
+													</td>
+												</h:panelGroup>
+												
+											</tr>
+										
+										</ui:repeat>
+										
+									</table>	
+									
+								</div>
+				        		
+						</h:panelGroup>
+			        </div>
+				
+				</div>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,670 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+<ui:composition>
+	<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.obj.avaliacaoCursosNovos}">
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Instituição de Ensino:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.fichaProposta.proposta.intituicaoEnsino.instituicao.nomeSigla}" />
+			</div>
+		</div>
+
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Programa:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.fichaProposta.proposta.descricaoPrograma}" />
+			</div>
+		</div>
+
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Número da proposta:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText value="#{visualizacaoAvaliacaoMBean.fichaProposta.proposta.numeroAno}" />
+					&nbsp;
+				<h:link outcome="/cursos_novos/view/viewPropostaPopup?popup=true" target="_blank" 
+					onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+					<h:graphicImage id="lupa" url="/images/lupa.png" alt="Visualizar"  title="Visualizar" width="16px;" height="16px;"/>
+					<f:param name="proposta" value="#{visualizacaoAvaliacaoMBean.fichaProposta.proposta.id}" />
+				</h:link>	
+			</div>
+		</div>
+
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Modalidade:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.fichaProposta.proposta.modalidade.nome}" />
+			</div>
+		</div>
+		
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Modalidade de ensino:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.fichaProposta.proposta.modalidadeEnsino.nome}" />
+			</div>
+		</div>
+
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Área de Avaliação:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.fichaProposta.proposta.areaAvaliacao.nome}" />
+			</div>
+		</div>
+		
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Área de Avaliação da Submissão:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.fichaProposta.proposta.areaAvaliacaoSubmissao.nome}" />
+			</div>
+		</div>
+		
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Calendário:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.fichaProposta.proposta.calendario.denominacao}" />
+			</div>
+		</div>
+		
+		<div class="form-container">
+			<h:panelGroup layout="block" rendered="#{not empty visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.dataDisponivel}">
+				<div class="form-grid-1" style="width: 20%;">
+					<b><h:outputText value="Data da Publicação (Avaliação):" /></b>
+				</div>
+				<div class="form-grid-1" style="width: 10%;">
+					<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.dataDisponivel}" />
+				</div>
+			</h:panelGroup>
+	
+			<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao}">
+				<h:panelGroup layout="block" rendered="#{not empty visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.dataDisponivel}">
+					<div class="form-grid-1" style="width: 25%;">
+						<b><h:outputText value="Data da Publicação (Reconsideração):" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.dataDisponivel}" />
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+		</div>
+		
+	<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Proposta Suspensa?" /></b>
+			</div>
+			<div class="form-grid-3" >
+				<h:outputText value="SIM" rendered="#{visualizacaoAvaliacaoMBean.propostaSuspensa}" />
+					&nbsp;
+				<h:link outcome="/cursos_novos/suspensao/viewPropostaSuspensao?popup=true" target="_blank" 
+					onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+					<h:graphicImage id="lupa1" url="/images/lupa.png" alt="Visualizar"  title="Visualizar" width="16px;" height="16px;" rendered="#{visualizacaoAvaliacaoMBean.propostaSuspensa}"/>
+					<f:param name="proposta" value="#{visualizacaoAvaliacaoMBean.fichaProposta.proposta.id}" />
+				</h:link>
+				<h:outputText value="NÃO" rendered="#{!visualizacaoAvaliacaoMBean.propostaSuspensa}" />	
+			</div>
+			
+			
+			
+		</div>
+
+		<div class="form-container">
+			<br />
+			
+			<div class="titulo">Cursos</div>
+			<h:dataTable value="#{visualizacaoAvaliacaoMBean.fichaProposta.proposta.propostasCurso}" var="c"
+				styleClass="listagem">
+				
+				<h:column>
+					<f:facet name="header">Nome</f:facet>
+					<h:outputText value="#{c.nomeCurso}" />
+				</h:column>
+				
+				<h:column>
+					<f:facet name="header">Nível</f:facet>
+					<h:outputText value="#{c.grauAcademico.denominacao}" />
+				</h:column>
+				
+				<h:column>
+					<f:facet name="header">Situação</f:facet>
+					<h:outputText value="#{c.denominacaoSituacao}" />
+				</h:column>
+			</h:dataTable>
+		</div>
+	</h:panelGroup>
+	
+	<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.obj.avaliacaoMinterDinter}">
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Instituição de Ensino Promotora:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.fichaMinterDinter.proposta.iesPromotora.nomeSigla}" />
+			</div>
+		</div>
+
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Instituição de Ensino Receptora:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.fichaMinterDinter.proposta.iesReceptora.nomeSigla}" />
+			</div>
+		</div>
+
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Programa:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.fichaMinterDinter.proposta.programa.nome}" />
+			</div>
+		</div>
+
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Número/Ano:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.fichaMinterDinter.proposta.numeroAno}" />
+					&nbsp;
+					 
+				<h:link outcome="/gestao_minter_dinter/views/viewPropostaPopUp?popup=true&amp;idProposta=#{visualizacaoAvaliacaoMBean.fichaMinterDinter.proposta.id}" 
+					rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+					<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" width="16px;" height="16px;"/>
+				</h:link>	
+			</div>
+		</div>
+
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Área de Avaliação:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.fichaMinterDinter.proposta.areaAvaliacao.nome}" />
+			</div>
+		</div>
+
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Período de Avaliação:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.obj.ficha.etapa.periodoAvaliacao.nmPeriodoAvaliacao}" />
+			</div>
+		</div>
+		
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Modalidade:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.obj.modalidade}" />
+			</div>
+		</div>
+		
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Tipo:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.fichaMinterDinter.proposta.tipo.descricao}" />
+			</div>
+		</div>
+		
+		<div class="form-container">
+			<h:panelGroup layout="block" rendered="#{not empty visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.dataDisponivel}">
+				<div class="form-grid-1" style="width: 20%;">
+					<b><h:outputText value="Data da publicação (Avaliação):" /></b>
+				</div>
+				<div class="form-grid-1" style="width: 10%;">
+					<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.dataDisponivel}" />
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao}">
+				<h:panelGroup layout="block" rendered="#{not empty visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.dataDisponivel}">
+					<div class="form-grid-1" style="width: 25%;">
+						<b><h:outputText value="Data da Publicação (Reconsideração):" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.dataDisponivel}" />
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+		</div>
+		
+	</h:panelGroup>
+	
+	<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.avaliacaoPrograma}">
+			
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Instituição de Ensino:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.obj.instituicaoEnsino}" />
+			</div>
+		</div>
+
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Programa:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.obj.nomePrograma}" />
+			</div>
+		</div>	
+		<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.situacaoAvaliacaoPrograma != ''}">
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Situação da Avaliação:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoAvaliacaoMBean.situacaoAvaliacaoPrograma}" />
+			</div> 
+		</div>
+		</h:panelGroup>
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Modalidade:"/></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.modalidade}"/>
+			</div>
+		</div>
+		
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Área de Avaliação:"/></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.areaAvaliacao}"/>
+			</div>
+		</div>
+		
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Área Básica:"/></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText value="#{visualizacaoAvaliacaoMBean.fichaPrograma.programa.areaConhecimento.nome}"/>
+			</div>
+		</div>
+		
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 17%;">
+				<b><h:outputText value="Período de Avaliação:"/></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.ficha.etapa.periodoAvaliacao.nmPeriodoAvaliacao}"/>
+			</div>
+		</div>
+	
+		<div class="form-container">
+			<h:panelGroup layout="block" rendered="#{not empty visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.dataDisponivel}">
+				<div class="form-grid-1" style="width: 20%;">
+					<b><h:outputText value="Data da publicação (Avaliação):" /></b>
+				</div>
+				<div class="form-grid-1" style="width: 10%;">
+					<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.dataDisponivel}" />
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao}">
+				<h:panelGroup layout="block" rendered="#{not empty visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.dataDisponivel}">
+					<div class="form-grid-1" style="width: 25%;">
+						<b><h:outputText value="Data da Publicação (Reconsideração):" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.dataDisponivel}" />
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+		</div>
+		
+		<div class="form-container" style="padding-top: 2%;">
+			<div class="titulo-demonstrativo">Proposta do programa - APCN</div>
+			<div class="form-grid-2">
+				<table class="listagem">
+					<h:panelGroup rendered="#{not empty visualizacaoAvaliacaoMBean.informacoesFichaProposta}">
+						<tbody>
+							<tr>
+								<td style="text-align: center;">Relatório de Dados da Proposta</td>
+								<td style="text-align: center;">
+									<h:commandLink  render="modal" action="#{relatorioGeralPropostaMBean.gerarRelatorio(visualizacaoAvaliacaoMBean.informacoesFichaProposta.proposta,false)}" target="_blank">
+										 <h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+									</h:commandLink>
+								</td>
+							</tr>
+							<tr>
+								<td style="text-align: center;">Relatório da Ficha de Avaliação da Proposta</td>
+								<td style="text-align: center;">
+									<h:link outcome="/avaliacao/consultador/gerarRelatorioView" target="_blank">
+										<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+										<f:param name="idFicha" value="#{visualizacaoAvaliacaoMBean.informacoesFichaProposta.id}"/>
+										<f:param name="idTipoAvaliacao" value="2"/>
+									</h:link>
+								</td>
+							</tr>
+						</tbody>
+					</h:panelGroup>
+				</table>
+				<h:panelGroup rendered="#{empty visualizacaoAvaliacaoMBean.informacoesFichaProposta}">
+					Não há informações de Cursos Novos para esse Programa.
+				</h:panelGroup>
+			</div>
+		</div>
+		
+		<div class="form-container" style="padding-top: 2%;">
+				<div class="titulo-demonstrativo">Relatórios do Coleta</div>
+				
+				<div class="form-grid-1">
+					<table class="listagem">
+						<thead>
+							<tr>
+								<th>Anos Coletados</th>
+								<th colspan="2"></th>
+							</tr>
+						</thead>
+						<tbody>
+							<ui:repeat var="calendario" value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.fichaAvaliacao.etapa.periodoAvaliacao.calendarioEventos}">
+								<tr>
+									<td style="text-align: center;"><h:outputText value="#{calendario.anoBase}" /></td>
+									<td style="text-align: center;" >
+										<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.fichaPrograma.envios.containsKey(calendario)}">
+											<h:link outcome="/coleta_online/envioColeta/dadosFotoEnvioColeta?popup=true" title="Visualização do envio #{calendario.anoBase}"
+												rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+												<h:graphicImage value="/images/lupa.png" title="Visualização do envio #{calendario.anoBase}"/>
+												<f:param value="#{visualizacaoAvaliacaoMBean.fichaPrograma.envios[calendario]}" 
+													name="id_add_programa" />
+											</h:link>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{!visualizacaoAvaliacaoMBean.fichaPrograma.envios.containsKey(calendario)}">
+											<h:graphicImage value="/images/lupa_off.png" />
+										</h:panelGroup>
+									</td>
+									<td style="text-align: center;" >
+										<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.fichaPrograma.envios.containsKey(calendario)}">
+											<h:commandLink action="#{consultadorAvaliacaoProgramaConsultorMBean.gerarRelatorio}" target="_blank" onclick="javascript:self.close();"
+												title="Relatório de envio #{calendario.anoBase}">
+												<h:graphicImage value="/images/relatorio.png" alt="Relatório de envio #{calendario.anoBase}" title="Relatório de envio #{calendario.anoBase}"/>
+												<f:param name="calendario" value="#{calendario.id}"/>
+												<f:param name="programa"  value="#{visualizacaoAvaliacaoMBean.fichaPrograma.programa.id}"/>
+											</h:commandLink>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{!visualizacaoAvaliacaoMBean.fichaPrograma.envios.containsKey(calendario)}">
+											<h:graphicImage value="/images/relatorio_off.png" alt="Relatório de envio #{calendario.anoBase}" title="Relatório de envio #{calendario.anoBase}"/>
+										</h:panelGroup>
+									</td>
+								</tr>
+							</ui:repeat>
+						</tbody>
+					</table>
+				</div>
+			</div>
+			
+			<h:panelGroup rendered="#{not empty visualizacaoAvaliacaoMBean.obj.documentosAnexados and visualizacaoAvaliacaoMBean.permiteVisualizarAnexo}">
+				<div class="form-container" style="padding-top: 2%;">
+					<div class="titulo-demonstrativo">Documentos anexados na Proposta do Programa</div>
+					<div class="form-grid-4">
+						<div class="form-grid-4">
+	                      <h:dataTable var="doc" value="#{visualizacaoAvaliacaoMBean.obj.documentosAnexados}" styleClass="listagem" style="">
+	                            <h:column>
+	                              <f:facet name="header">Nome</f:facet>
+	                              <h:commandLink action="#{arquivoMBean.recuperaArquivo(doc.arquivo.id)}" >
+	                            	  <h:outputText value="#{doc.arquivo.nome}"/>
+	                              </h:commandLink>
+	                            </h:column>
+	                      </h:dataTable>
+	                      </div>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{not empty visualizacaoAvaliacaoMBean.obj.documentacaoAvaliacao and visualizacaoAvaliacaoMBean.permiteVisualizarAnexo}">
+				<div class="form-container" style="padding-top: 2%;">
+				
+					<div class="titulo-demonstrativo">Outros Documentos</div>
+					
+					<div class="form-grid-4">
+                      <h:dataTable var="doc" value="#{visualizacaoAvaliacaoMBean.obj.documentacaoAvaliacao}" binding="#{status}" styleClass="listagem">
+                        <h:column>
+                              <f:facet name="header">Assunto</f:facet>
+                              <h:outputText value="#{doc.assunto}"/>
+                        </h:column>
+                        <h:column>
+                              <f:facet name="header">Ano Base</f:facet>
+                              <h:outputText value="#{doc.anoBase}"/>
+                        </h:column>
+                        <h:column>
+                          <f:facet name="header">Detalhes</f:facet>
+                          <h:link outcome="/gestaoppg/documentacaoPrograma/viewDocumentacaoPrograma?popup=true"
+                            rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                            <f:param name="documentacaoDetalhe" value="#{doc.id}" />
+                            <h:graphicImage value="/images/lupa.png" />
+                          </h:link>
+                        </h:column>
+                      </h:dataTable>
+					</div>
+				</div>
+			</h:panelGroup>
+		
+			<div class="form-container" style="padding-top: 2%;">
+				<div class="titulo-demonstrativo">Cursos</div>
+				
+				<div class="form-grid-4">
+					<table	class="listagem">
+						<thead>
+							<tr>
+								<td colspan="5"></td>
+								<h:panelGroup rendered="#{not empty visualizacaoAvaliacaoMBean.anosCursoConceito}">
+									<td colspan="#{visualizacaoAvaliacaoMBean.anosCursoConceito.size()}" style="text-align: center;">Notas por Ano</td>
+								</h:panelGroup>
+							</tr>
+							<tr>
+								<td>Nome - Código</td>
+								<td>Nível</td>
+								<td>Modalidade</td>
+								<td>Situação</td>
+								<h:panelGroup rendered="#{not empty visualizacaoAvaliacaoMBean.anosCursoConceito}">
+									<ui:repeat var="ano" value="#{visualizacaoAvaliacaoMBean.anosCursoConceito}">
+										<td width="3%;"><b><h:outputText value="#{ano}" /></b></td>
+									</ui:repeat>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{empty visualizacaoAvaliacaoMBean.anosCursoConceito}">
+									<td>Conceitos por Ano</td>
+								</h:panelGroup>
+							</tr>
+						</thead>
+						<tbody>
+							<ui:repeat var="c" value="#{visualizacaoAvaliacaoMBean.obj.programa.cursos}">
+								<tr>
+									<td><h:outputText value="#{c.nome} - #{c.codigo}" /></td>
+									<td><h:outputText value="#{c.grauAcademico.nome}" /></td>
+									<td><h:outputText value="#{c.modalidade.nome}" /></td>
+									<td><h:outputText value="#{c.situacaoCurso.tipoSituacao.denominacao}" /></td>
+									<ui:repeat var="ano" value="#{visualizacaoAvaliacaoMBean.anosCursoConceito}">
+										<td>
+											<h:outputText value="#{c.anoConceito[ano].csConceito}" rendered="#{c.anoConceito.containsKey(ano)}" />
+											<h:outputText value=" - " rendered="#{!c.anoConceito.containsKey(ano)}"/>
+										</td>
+									</ui:repeat>
+									<h:panelGroup rendered="#{empty visualizacaoAvaliacaoMBean.anosCursoConceito}">
+										<td>-</td>
+									</h:panelGroup>
+								</tr>
+							</ui:repeat>
+						</tbody>
+					</table>
+				</div>
+			</div>
+			
+			<h:panelGroup rendered="#{not empty visualizacaoAvaliacaoMBean.informacoesFichaProposta.recursos or not empty visualizacaoAvaliacaoMBean.informacoesFichaPrograma.recursos}">
+				<div class="form-container" style="padding-top: 2%;">
+				
+					<div class="titulo-demonstrativo">Recursos do programa</div>
+					
+					<ui:repeat var="rppg" value="#{visualizacaoAvaliacaoMBean.informacoesFichaPrograma.recursos}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<h:outputText value="Tipo de Recurso:"/>
+							</div>
+							<div class="form-grid-3">
+								<b><h:outputText value="#{rppg.tipoAvaliacao.nmTipoAvaliacao}"/> &nbsp;</b>
+								<h:link outcome="/gestao_recursos/manutencaoRecurso/visualizacao?popup=true" rel="_blank" 
+									onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+									<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+									<f:param name="recurso" value="#{rppg.id}"/>
+									<f:param name="tipo" value="#{rppg.tipoAvaliacao.id}"/>
+								</h:link>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<h:outputText value="Período de avaliação"/>
+							</div>
+							<div class="form-grid-3">
+								<b><h:outputText value="#{rppg.periodoAvaliacao.nmPeriodoAvaliacao}"/></b>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<h:outputText value="Nota alterada?"/>
+							</div>
+							<div class="form-grid-3">
+								<b><h:outputText value="SIM" rendered="#{rppg.alteraNota}"/></b>
+								<b><h:outputText value="NÃO" rendered="#{!rppg.alteraNota}"/></b>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<h:outputText value="Nota final"/>
+							</div>
+							<div class="form-grid-3">
+								<b><h:outputText value="#{rppg.notaRecurso}" rendered="#{rppg.alteraNota}"/></b>
+								<b><h:outputText value="-" rendered="#{!rppg.alteraNota}"/></b>
+							</div>
+						</div>
+					</ui:repeat>
+					
+					<ui:repeat  var="rapcn" value="#{visualizacaoAvaliacaoMBean.informacoesFichaProposta.recursos}">
+						<br></br><br></br>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<h:outputText value="Tipo de Recurso:"/>
+							</div>
+							<div class="form-grid-3">
+								<b><h:outputText value="#{rapcn.tipoAvaliacao.nmTipoAvaliacao}"/> &nbsp;</b>
+								<h:link outcome="/gestao_recursos/manutencaoRecurso/visualizacao?popup=true" rel="_blank" 
+									onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+									<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+									<f:param name="recurso" value="#{rapcn.id}"/>
+									<f:param name="tipo" value="#{rapcn.tipoAvaliacao.id}"/>
+								</h:link>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<h:outputText value="Período de avaliação"/>
+							</div>
+							<div class="form-grid-3">
+								<b><h:outputText value="#{rapcn.periodoAvaliacao.nmPeriodoAvaliacao}"/></b>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<h:outputText value="Nota mestrado foi alterada?"/>
+							</div>
+							<div class="form-grid-3">
+								<b><h:outputText value="SIM" rendered="#{rapcn.alteraNotaMestrado}"/></b>
+								<b><h:outputText value="NÃO" rendered="#{!rapcn.alteraNotaMestrado}"/></b>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<h:outputText value="Nota final mestrado"/>
+							</div>
+							<div class="form-grid-3">
+								<b><h:outputText value="#{rapcn.notaMestradoRecurso}" rendered="#{rapcn.alteraNotaMestrado}"/></b>
+								<b><h:outputText value="-" rendered="#{!rapcn.alteraNotaMestrado}"/></b>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<h:outputText value="Nota doutorado foi alterada?"/>
+							</div>
+							<div class="form-grid-3">
+								<b><h:outputText value="SIM" rendered="#{rapcn.alteraNotaDoutorado}"/></b>
+								<b><h:outputText value="NÃO" rendered="#{!rapcn.alteraNotaDoutorado}"/></b>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 13%;">
+								<h:outputText value="Nota final doutorado"/>
+							</div>
+							<div class="form-grid-3">
+								<b><h:outputText value="#{rapcn.notaDoutoradoRecurso}" rendered="#{rapcn.alteraNotaDoutorado}"/></b>
+								<b><h:outputText value="-" rendered="#{!rapcn.alteraNotaDoutorado}"/></b>
+							</div>
+						</div>
+					</ui:repeat>						
+				</div>
+			</h:panelGroup>
+			
+			<div class="form-container" style="padding-top: 2%;">
+				<migracaoPrograma:viewMigracaoPrograma programa="#{visualizacaoAvaliacaoMBean.obj.programa}" isVisualizacaoFichaAvaliacao="true"/>
+			</div>
+	</h:panelGroup>
+</ui:composition>
+</html>

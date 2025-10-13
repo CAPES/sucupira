@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/public/base_publica_minter_dinter.xhtml">
+		<ui:define name="pagina_atual">
+			<li>Anexos</li>
+		</ui:define>
+		<ui:define name="conteudo_projeto">
+
+			<h:panelGroup id="anexo1">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group required">
+							<h:outputLabel styleClass="control-label" for="anexo" value="Anexo 1:"/>
+							<div class="input-group padrao">
+								<h:panelGroup rendered="#{empty anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo}">
+									<t:inputFileUpload  styleClass="upload_file" value="#{anexosProjetoMinterDinterMBean.anexoCartaEncaminhamento}" accept="application/pdf"/>
+									<h:commandLink action="#{anexosProjetoMinterDinterMBean.anexarCartaEncaminhamento}" style="margin-left: 5px;margin-right: 5px;">
+										<span class="glyphicon glyphicon-upload" title="Anexar" style="font-size: 20px;"/>
+									</h:commandLink>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{not empty anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo}">
+									<em><h:outputText value="Arquivo: #{anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo.nome} " escape="false"/></em>
+									
+									<h:commandLink title="Download" rendered="#{anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo.id == 0}"
+										action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo)}">
+										<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+									</h:commandLink>
+									<h:commandLink  title="Download" rendered="#{anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo.id != 0}"
+										action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo.id)}">
+										<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+									</h:commandLink>
+									
+									<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+										<span class="icone glyphicon glyphicon-remove" title="Remover" style="margin-left: 5px;margin-right: 5px;"/>
+										<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerCartaEncaminhamento}" render="anexo1"/>
+									</h:commandLink>	
+									
+								</h:panelGroup>
+								
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<br/>
+			
+			<h:panelGroup id="anexo4">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group required">
+							<h:outputLabel styleClass="control-label" for="anexo" value="Anexo 2:"/>
+							<div class="input-group padrao">
+								<h:panelGroup rendered="#{empty anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo}">
+									<t:inputFileUpload styleClass="upload_file"	value="#{anexosProjetoMinterDinterMBean.anexoFirmadoReceptoraPromotora}" accept="application/pdf"/>
+								
+									<h:commandLink action="#{anexosProjetoMinterDinterMBean.anexarFirmadoReceptoraPromotora}" style="margin-left: 5px;margin-right: 5px;">
+										<span class="glyphicon glyphicon-upload" title="Anexar" style="font-size: 20px;"/>
+									</h:commandLink>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{not empty anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo}">
+									<em><h:outputText value="Arquivo: #{anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo.nome} " escape="false"/></em>
+									
+									<h:commandLink title="Download" rendered="#{anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo.id == 0}"
+										action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo)}" >
+										<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+									</h:commandLink>
+									
+									<h:commandLink title="Download" rendered="#{anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo.id != 0}"
+										action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo.id)}" >
+										<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+									</h:commandLink>
+									
+									<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+										<span class="icone glyphicon glyphicon-remove" title="Remover" style="margin-left: 5px;margin-right: 5px;"/>
+										<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerFirmadoReceptoraPromotora}" render="anexo4"/>
+									</h:commandLink>	
+									
+								</h:panelGroup>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<br/>
+			
+			<h:panelGroup id="anexo5">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group required">
+							<h:outputLabel styleClass="control-label" for="anexo" value="Anexo 3:"/>
+							<div class="input-group padrao">
+								<h:panelGroup rendered="#{empty anexosProjetoMinterDinterMBean.docOutros1.arquivo}">
+									
+									<t:inputFileUpload styleClass="upload_file" value="#{anexosProjetoMinterDinterMBean.anexoOutros1}" accept="application/pdf"/>
+									<h:commandLink action="#{anexosProjetoMinterDinterMBean.anexarOutros1}" style="margin-left: 5px;margin-right: 5px;">
+										<span class="glyphicon glyphicon-upload" title="Anexar" style="font-size: 20px;"/>
+									</h:commandLink>
+
+								</h:panelGroup>
+								<h:panelGroup class="form-container" rendered="#{not empty anexosProjetoMinterDinterMBean.docOutros1.arquivo}">
+									<em><h:outputText value="Arquivo: #{anexosProjetoMinterDinterMBean.docOutros1.arquivo.nome} " escape="false"/></em>
+									
+									<h:commandLink title="Download" rendered="#{anexosProjetoMinterDinterMBean.docOutros1.arquivo.id == 0}"
+										action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docOutros1.arquivo)}" >
+										<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+									</h:commandLink>
+									
+									<h:commandLink title="Download" rendered="#{anexosProjetoMinterDinterMBean.docOutros1.arquivo.id != 0}"
+										action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docOutros1.arquivo.id)}" >
+										<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+									</h:commandLink>
+									
+									<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+										<span class="icone glyphicon glyphicon-remove" title="Remover" style="margin-left: 5px;margin-right: 5px;"/>
+										<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerOutros1()}" render="anexo5"/>
+									</h:commandLink>	
+									
+								</h:panelGroup>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<br/>
+			
+			<h:panelGroup id="anexo6">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group required">
+							<h:outputLabel styleClass="control-label" for="anexo" value="Anexo 4:"/>
+							<div class="input-group padrao">
+								<h:panelGroup rendered="#{empty anexosProjetoMinterDinterMBean.docOutros2.arquivo}">
+									
+									<t:inputFileUpload styleClass="upload_file"	value="#{anexosProjetoMinterDinterMBean.anexoOutros2}" accept="application/pdf"/>
+									<h:commandLink action="#{anexosProjetoMinterDinterMBean.anexarOutros2}" style="margin-left: 5px;margin-right: 5px;">
+										<span class="glyphicon glyphicon-upload" title="Anexar" style="font-size: 20px;"/>
+									</h:commandLink>
+										
+								</h:panelGroup>
+								<h:panelGroup class="form-container" rendered="#{not empty anexosProjetoMinterDinterMBean.docOutros2.arquivo}">
+									<em><h:outputText value="Arquivo: #{anexosProjetoMinterDinterMBean.docOutros2.arquivo.nome} " escape="false"/></em>
+									
+									<h:commandLink title="Download" rendered="#{anexosProjetoMinterDinterMBean.docOutros2.arquivo.id == 0}"
+										action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docOutros2.arquivo)}" >
+										<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+									</h:commandLink>
+									
+									<h:commandLink title="Download" rendered="#{anexosProjetoMinterDinterMBean.docOutros2.arquivo.id != 0}"
+										action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docOutros2.arquivo.id)}" >
+										<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+									</h:commandLink>
+									
+									<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+										<span class="icone glyphicon glyphicon-remove" title="Remover" style="margin-left: 5px;margin-right: 5px;"/>
+										<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerOutros2}" render="anexo6"/>
+									</h:commandLink>	
+									
+								</h:panelGroup>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<br/>
+			
+			<h:panelGroup id="anexo7">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group required">
+							<h:outputLabel styleClass="control-label" for="anexo" value="Anexo 5:"/>
+							<div class="input-group padrao">
+								<h:panelGroup rendered="#{empty anexosProjetoMinterDinterMBean.docOutros3.arquivo}">
+
+									<t:inputFileUpload styleClass="upload_file"	value="#{anexosProjetoMinterDinterMBean.anexoOutros3}" accept="application/pdf"/>
+									<h:commandLink action="#{anexosProjetoMinterDinterMBean.anexarOutros3}" style="margin-left: 5px;margin-right: 5px;">
+										<span class="glyphicon glyphicon-upload" title="Anexar" style="font-size: 20px;"/>
+									</h:commandLink>
+										
+								</h:panelGroup>
+								<h:panelGroup rendered="#{not empty anexosProjetoMinterDinterMBean.docOutros3.arquivo}">
+									<em><h:outputText value="Arquivo: #{anexosProjetoMinterDinterMBean.docOutros3.arquivo.nome} " escape="false"/></em>
+									
+									<h:commandLink title="Download" rendered="#{anexosProjetoMinterDinterMBean.docOutros3.arquivo.id == 0}"
+										action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docOutros3.arquivo)}" >
+										<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+									</h:commandLink>
+									<h:commandLink title="Download" rendered="#{anexosProjetoMinterDinterMBean.docOutros3.arquivo.id != 0}"
+										action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docOutros3.arquivo.id)}" >
+										<span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+									</h:commandLink>
+									
+									<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+										<span class="icone glyphicon glyphicon-remove" title="Remover" style="margin-left: 5px;margin-right: 5px;"/>
+										<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerOutros3}" render="anexo7"/>
+									</h:commandLink>	
+									
+								</h:panelGroup>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<br/>
+			
+			<div class="row">
+				<div class="col-md-12 text-center">
+					<div class="btn-group">
+						<h:commandButton styleClass="btn btn-primary" value="&lt;&lt; Voltar" action="#{anexosProjetoMinterDinterMBean.voltar}"
+							rendered="#{!projetoMinterDinterPublicoMBean.projetoEmDiligenciaTecnica}"/>
+						
+						<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{projetoMinterDinterPublicoMBean.voltarListagem}"
+							onclick="if(!cancelarOperacao()) return false"/>
+							
+						<h:commandButton styleClass="btn btn-primary" value="Salvar e Avançar >>" action="#{anexosProjetoMinterDinterMBean.proximo}"/>
+					</div>
+				</div>
+			</div>
+			
+		</ui:define>
+	</ui:composition>
+</html>

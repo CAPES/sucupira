@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+<h:head />
+
+<h:body>
+	<ui:composition>
+		<h4 class="titulo-demonstrativo">Avaliação</h4>
+		<h:panelGroup layout="block">
+			<span id="operacoes-subsistema" class="reduzido">
+				<ul>	
+					
+					<h:panelGroup >
+						<li>Diligência
+							<ul>
+								<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+									<h:commandLink action="#{homologacaoDiligenciaMBean.iniciarOperacaoDiligencia}" value="Homologar">
+										<f:param name="homologar" value="#{true}"/>
+									</h:commandLink>
+									<h:outputText styleClass="notification"
+										value="(#{homologacaoDiligenciaMBean.qntHomologacoes})"/>
+								</li>
+								<li>
+									<h:commandLink action="#{homologacaoDiligenciaMBean.iniciarConsulta}" value="Consulta de Diligências da IES"/>
+								</li>
+							</ul>
+						
+						</li>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{segurancaMBean.isAutorizado('portais.proReitor.homologarSolicitacaoCursosNovos')}">
+						<li>Propostas de Cursos Novos
+							<ul>
+								<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+									<h:commandLink action="#{homologarPropostaCoordenadorMBean.listarHomologar}" value="Homologar">
+										<f:param name="homologar" value="#{true}"/>
+									</h:commandLink>
+									<h:outputText styleClass="notification"
+										value="(#{homologarPropostaCoordenadorMBean.homologacoesProReitor})"/>
+								</li>
+								<li>
+									<h:commandLink action="#{homologarPropostaCoordenadorMBean.iniciarConsulta}" value="Listar"/>
+								</li>
+								<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+									<h:commandLink action="#{solCancelamentoPropostaMBean.iniciarConsulta}" value="Cancelar"/>
+								</li>
+							</ul>
+						
+						</li>
+					</h:panelGroup>
+					
+					<h:panelGroup >
+						<li>Reconsideração de Cursos Novos
+							<ul>
+								<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+									<h:commandLink action="#{homologarReconsideracaoMBean.listarReconsideracao}" value="Homologar"/>
+									<h:outputText styleClass="notification"
+										value="(#{homologarReconsideracaoMBean.homologacoesProReitor})"/>
+								</li>
+								<li>
+									<h:commandLink action="#{homologarReconsideracaoMBean.iniciarConsulta}" value="Listar"/>
+								</li>
+							</ul>
+						</li>
+					</h:panelGroup>
+					
+					<h:panelGroup >
+						<li>Reconsideração de Projetos de Cooperação entre Instituições
+							<ul>
+								<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+									<h:commandLink action="#{homologarReconsideracaoMinterDinterMBean.listarReconsideracao}" value="Homologar"/>
+									<h:outputText styleClass="notification"
+										value="(#{homologarReconsideracaoMinterDinterMBean.homologacoesProReitor})"/>
+								</li>
+								<li>
+									<h:commandLink action="#{homologarReconsideracaoMinterDinterMBean.iniciarConsulta}" value="Listar"/>
+								</li>
+							</ul>
+						</li>
+					</h:panelGroup>
+					
+					  <h:panelGroup >
+						<li>Reconsideração de Avaliação de Programa
+							<ul>
+								<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">
+									<h:commandLink action="#{homologarReconsideracaoAvaliacaoProgramaMBean.listarReconsideracao}" value="Homologar"/>
+									<h:outputText styleClass="notification"
+										value="(#{homologarReconsideracaoAvaliacaoProgramaMBean.homologacoesProReitor})"/>
+								</li>
+								<li>
+									<h:commandLink action="#{homologarReconsideracaoAvaliacaoProgramaMBean.iniciaListagem}" value="Listar"/>
+								</li>
+							</ul>
+						</li>
+					</h:panelGroup>
+					
+					<h:panelGroup >
+						<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">Resultados Publicados - Avaliação
+							<ul>
+								<li>
+									<h:commandLink value="Cursos Novos" action="/avaliacao/preenchimentoFichaAvaliacao/listagemResultadosPublicados" />
+								</li>
+								<li>
+									<h:commandLink value="Projetos de Cooperação entre Instituições" action="#{resultadosPublicadosMBean.consultarMinterDinter}"/>
+								</li>
+								<li>
+									<h:commandLink value="Programa" action="#{resultadosPublicadosMBean.consultarAvaliacaoPrograma}"/>
+								</li>
+							</ul>
+						
+						</li>
+					</h:panelGroup>
+					
+					<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}">Resultados Publicados - Reconsideração
+						<ul>
+							<li>
+								<h:commandLink value="Cursos Novos" action="#{resultadosPublicadosMBean.listarResultadosReconsideracaoCursosNovos}"/>
+							</li>
+							<li>
+								<h:commandLink value="Projetos de Cooperação entre Instituições" action="#{resultadosPublicadosMBean.listarResultadosReconsideracaoMinterDinter}"/>
+							</li>
+							<li>
+								<h:commandLink value="Programa" action="#{resultadosPublicadosMBean.listarResultadosReconsideracaoAvaliacaoPrograma}"/>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</span>
+		</h:panelGroup>
+	</ui:composition>
+</h:body>
+</html>

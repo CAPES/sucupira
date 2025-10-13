@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Grupo de Conceito</li>
+				<li>#{manutencaoGrupoConceitoMBean.descricaoOperacao}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="listarGrupos" action="#{manutencaoGrupoConceitoMBean.listar}">
+							<h:graphicImage value="/images/listagem.png" />
+							Listar Grupos de Conceito
+						</h:commandLink>	
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo" >
+							Grupo de Conceito 
+						</div>
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel value="Denominação:"/>
+								<h:inputText id="denominacao" value="#{manutencaoGrupoConceitoMBean.grupoConceito.nome}" maxlength="255" />
+							</div>
+						</div>
+					
+						<br/>
+						<div class="titulo" >
+							Itens
+						</div>
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel value="Descrição:"/>
+								<h:inputText id="descricao" value="#{manutencaoGrupoConceitoMBean.obj.nome}" maxlength="255" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Abreviatura:"/>
+								<h:inputText id="abreviatura" value="#{manutencaoGrupoConceitoMBean.obj.abreviatura}" maxlength="15" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Valor:"/>
+								<h:inputText id="valorItem" value="#{manutencaoGrupoConceitoMBean.obj.valorItem}" alt="valor" converter="decimalConverter" style="width: 19%;" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Intervalo:" />
+								<h:inputText id="intervalo" value="#{manutencaoGrupoConceitoMBean.obj.valorInicio}" alt="valor" converter="decimalConverter" style="width: 19%;" />
+					        	a
+					        	<h:inputText id="valor" value="#{manutencaoGrupoConceitoMBean.obj.valorFim}" alt="valor" converter="decimalConverter" style="width: 19%;" />
+							</div>
+						</div>
+						
+						<div class="form-container">									
+							<div class="form-grid-4" align="center">							
+								<h:commandButton value="Inserir" style="width: 15%;" rendered="#{!manutencaoGrupoConceitoMBean.alterarItem}"
+									styleClass="btn" id="btnInserirItem" action="#{manutencaoGrupoConceitoMBean.adicionarItem}"/>
+								
+								<h:commandButton value="Alterar" style="width: 15%;" rendered="#{manutencaoGrupoConceitoMBean.alterarItem}" 
+									styleClass="btn" id="btnAlterarItem" action="#{manutencaoGrupoConceitoMBean.alterarItem}"/>
+							</div>
+						</div>
+						
+						<div class="form-container" align="center">
+							<h:panelGroup rendered="#{not empty manutencaoGrupoConceitoMBean.itensInseridos}">
+								<br/>
+								
+								<div class="area-legendas">
+									<span>
+		        						<h:outputText value="Legenda:"/>
+		        					</span>
+			        				<span>
+										<h:graphicImage value="/images/arrow_up.png"/>: Mover Para Cima
+									</span>
+									<span>
+										<h:graphicImage value="/images/arrow_down.png"/>: Mover Para Baixo
+									</span>
+									<span>
+										<h:graphicImage value="/images/alterar.png"/>: Alterar
+									</span>
+									<span>
+										<h:graphicImage value="/images/remover.png"/>: Remover
+									</span>
+								</div>
+								<br/>
+								<div class="titulo" style="text-align: left" >
+									Itens Inseridos
+								</div>
+								
+								<rich:dataTable id="itens" styleClass="listagem tablesorter"
+					        		value="#{manutencaoGrupoConceitoMBean.itensInseridos}" var="item" varStatus="status">
+					        		<rich:column style="text-align: left; width:2%">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Ordem"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{item.ordem}"/>
+									</rich:column>
+					        		
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Item"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{item.nome}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Abreviatura"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{item.abreviatura}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Valor"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{item.valorItem}">
+											<f:convertNumber minFractionDigits="2"/>
+										</h:outputText>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Intervalo"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{item.valorInicio}">
+											<f:convertNumber minFractionDigits="2"/>
+										</h:outputText>
+										-
+										<h:outputText value="#{item.valorFim}">
+											<f:convertNumber minFractionDigits="2"/>
+										</h:outputText>
+									</rich:column>
+									
+									<rich:column style="text-align: left; width: 1%;">
+										<h:commandLink immediate="true"
+											title="Mover Para Cima"
+											style="${status.first ? '-webkit-filter: grayscale(100%);' : ''}"
+											disabled="${status.first}">
+											<h:graphicImage url="/images/arrow_up.png" />
+											<f:ajax listener="#{manutencaoGrupoConceitoMBean.moverItemCima}" render="itens" execute="itens"/>
+											<f:param name="ordemItemAtual" value="#{item.ordem}" />
+										</h:commandLink>
+									</rich:column>
+									
+									<rich:column style="text-align: left; width: 1%;">
+										<h:commandLink immediate="true"
+											title="Mover Para Baixo"
+											style="${status.index + 1 >= manutencaoGrupoConceitoMBean.itensInseridos.size() ? '-webkit-filter: grayscale(100%);' : ''}"
+											disabled="${status.index + 1 >= manutencaoGrupoConceitoMBean.itensInseridos.size()}">
+											<h:graphicImage url="/images/arrow_down.png" />
+											<f:ajax listener="#{manutencaoGrupoConceitoMBean.moverItemBaixo}" render="itens" execute="itens"/>
+											<f:param name="ordemItemAtual" value="#{item.ordem}" />
+										</h:commandLink>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:commandLink title="Alterar" action="#{manutencaoGrupoConceitoMBean.preAlterarItem}">
+											<h:graphicImage url="/images/alterar.png" />
+											<f:param name="ordemItem" value="#{item.ordem}" />
+										</h:commandLink>
+									</rich:column>
+									
+									<rich:column style="text-align: left; width: 1%;">
+										<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+											<h:graphicImage url="/images/remover.png" />
+											<f:param name="ordemItemRemovido" value="#{item.ordem}" />
+											<f:ajax listener="#{manutencaoGrupoConceitoMBean.removerItem}" render="@all" execute="@all"/>
+										</h:commandLink>
+									</rich:column>
+								</rich:dataTable>
+							</h:panelGroup>
+						</div>
+						
+						<br/>
+						<div class="form-container">									
+							<div class="form-grid-4" align="center">							
+								<h:commandButton id="btnCadastrar" styleClass="btn" action="#{manutencaoGrupoConceitoMBean.cadastrar}" 
+									value="Cadastrar" style="width: 15%;" rendered="#{!manutencaoGrupoConceitoMBean.alterar}"/>
+									
+								<h:commandButton id="btnAlterar" styleClass="btn" action="#{manutencaoGrupoConceitoMBean.cadastrar}" 
+									value="Alterar" style="width: 15%;" rendered="#{manutencaoGrupoConceitoMBean.alterar}"/>	
+								&nbsp;
+								<h:commandButton id="btnCancelar" styleClass="btn"  value="Cancelar" action="#{manutencaoGrupoConceitoMBean.cancelarAlterar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{manutencaoGrupoConceitoMBean.alterar}"/>
+								
+								<h:commandButton id="cancelar" styleClass="btn"  value="Cancelar" action="#{manutencaoGrupoConceitoMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{!manutencaoGrupoConceitoMBean.alterar}"/>		
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

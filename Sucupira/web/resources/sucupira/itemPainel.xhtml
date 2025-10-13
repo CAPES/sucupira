@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+
+	<composite:interface>
+	 <composite:attribute name="acao" method-signature="java.lang.String action()" shortDescription="Ação do ícone ao ser clicado."/>
+	 <composite:attribute name="titulo" shortDescription="Título que ficará abaixo do ícone na exibição"/>
+	 <composite:attribute name="imagem" shortDescription="Imagem do ícone"/>
+	 <composite:attribute name="habilitado" type="java.lang.Boolean" default="#{true}" shortDescription="Indica se o item está habilitado" />
+	 <composite:attribute name="exibirNotificacao" type="java.lang.Boolean" defalt="#{false}" shortDescription="Indica se seram exibidas contador de notificações no ícone"/>
+	 <composite:attribute name="contadorNotificacao" type="java.lang.Long" defalt="0" shortDescription="Número exibido no contador de notificações. Só será exibido se o número for maior que zero."/>
+	</composite:interface>
+	
+	<composite:implementation>
+		<h:panelGroup rendered="#{cc.attrs.habilitado}">
+			<li>
+				<h:commandLink id="iconeAtivo" action="#{cc.attrs.acao}" styleClass="coleta">
+					<div class="notification_container">
+						<h:graphicImage value="#{cc.attrs.imagem}" />
+						<h:panelGroup rendered="#{cc.attrs.exibirNotificacao and cc.attrs.contadorNotificacao > 0}">
+							<span class="notification_bubble icon"><h:outputText value="#{cc.attrs.contadorNotificacao}" /></span>
+						</h:panelGroup>
+					</div>
+					<span><h:outputText value="#{cc.attrs.titulo}" /></span>
+				</h:commandLink>
+			</li>
+		</h:panelGroup>
+	
+		<h:panelGroup rendered="#{!cc.attrs.habilitado}">
+			<li class="inativo">
+				<h:commandLink id="iconeInativo" disabled="true" styleClass="coleta">
+					<h:graphicImage value="/images/identidade_visual/ficha-cadastral.png" />
+					<span>Dados Cadastrais</span>
+				</h:commandLink>
+			</li>
+		</h:panelGroup>
+	
+	</composite:implementation>
+
+</ui:composition>

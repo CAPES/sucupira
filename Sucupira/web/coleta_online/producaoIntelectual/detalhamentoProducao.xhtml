@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Produção Intelectual</li>
+				<li>#{producaoMBean.descricaoOperacao}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink action="#{producaoMBean.entrarManutencaoProducao}">
+							<h:graphicImage value="/images/listagem.png" />
+							Listar Produção Intelectual
+						</h:commandLink>	
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo_cinza" style="width:33%">
+							<h:commandLink id="aba1" value="(1)Dados Gerais" action="#{producaoMBean.mudarAba(1)}" disabled="#{!producaoMBean.abaHabilitada(1)}"/>
+						</div>
+						<div class="titulo_azul" style="width:33%">								
+							(2)Detalhamento
+						</div>
+						<div class="titulo_cinza" style="width:32%">
+							<h:commandLink id="aba3" value="(3)Contexto" action="#{producaoMBean.mudarAba(3)}" disabled="#{!producaoMBean.abaHabilitada(3)}"/>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio" style="width: 25%;">
+								<h:outputLabel value="Tipo de Produção"/>
+								<h:selectOneMenu id="tipo" value="#{producaoMBean.obj.tipo.id}" valueChangeListener="#{producaoMBean.selecionaTipo}" onchange="submit();"
+									disabled="#{producaoMBean.alterar}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{producaoMBean.tiposProducao}"/>																		
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup id="subTipoDaProd" styleClass="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Subtipo de Produção"/>
+								<h:selectOneMenu id="subtipo" value="#{producaoMBean.obj.subtipo.id}" valueChangeListener="#{producaoMBean.selecionaSubtipo}" onchange="submit();"
+									disabled="#{producaoMBean.alterar}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{producaoMBean.subtiposProducao}"/>
+									
+								</h:selectOneMenu>
+							</div>						
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{not empty producaoMBean.producoesSemelhantes}">
+							<br/>
+							<div class="titulo">
+								Produções Semelhantes
+							</div>
+							<div class="form-container">
+								<table class="listagem tablesorter" >									
+									<thead>
+										<tr>
+											<th>Título</th>
+											<th>Tipo</th>
+											<th>Subtipo</th>
+											<th style="width: 12%; text-align: center;">Ano</th>
+											<th></th>
+										</tr>
+									</thead>
+									<c:forEach items="#{producaoMBean.producoesSemelhantes}"
+											var="ps">
+									
+									<h:panelGroup>
+									<tbody>
+										
+											<tr> 
+												
+												<td>
+													 <h:outputText value="#{ps.nome}" />
+												</td>
+												<td>
+													<h:outputText value="#{ps.tipo.nome}" />
+												</td>
+												<td>
+													<h:outputText value="#{ps.subtipo.nome}" />
+												</td>
+												<td style=" text-align: center;">
+													<h:outputText value="#{ps.dataProducao}" >
+														<f:convertDateTime pattern="yyyy" />
+													</h:outputText>
+												</td>
+												<td>
+											<h:link outcome="/coleta_online/producaoIntelectual/viewProducao?popup=true&amp;idProducao=#{ps.id}" rel="_blank" 
+												onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+											</h:link>
+										</td>
+											</tr>
+									</tbody>
+									</h:panelGroup>
+									</c:forEach>
+								</table>
+							</div>
+							<br/>
+							
+						</h:panelGroup>
+							
+							<!-- 
+							<h:panelGroup rendered="#{not empty producaoMBean.producoesSemelhantes}">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="bt_associar_producoes" style="align: center; text-align: center; width: 20%;"
+									value="Associar Produções" action="#{importacaoProducaoLattesMBean.associarProducoes}" />
+							</div>
+							</h:panelGroup>
+							 -->
+							
+						
+						<h:panelGroup id="formularioPropducao">
+							<h:panelGroup layout="block" rendered="#{producaoMBean.existeFormulario}">
+								<div class="form-container">
+									<div class="form-grid-4">
+										<sucupira:formProducao value="#{producaoMBean.formulario}" anexo="#{producaoMBean.anexo}"/>
+									</div>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+						<script type="javaScript">
+							jQuery('.rf-cal-inp').setMask("date");
+						</script>
+						<rich:calendar style="display:none;"/>
+						
+						<h:inputHidden value="#{producaoMBean.idProducaoAlteracao}"/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="voltar" style="width: 15%;" value="&lt;&lt; Voltar" action="#{producaoMBean.mudarAba(1)}"/>
+								
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"
+									action="#{producaoMBean.cancelarOperacaoCRUD}"/>
+								
+								<h:commandButton styleClass="btn" id="proximo" style="width: 17% !important;"
+									value="Salvar e Avançar >>" action="#{producaoMBean.proximaAba}">
+									<f:setPropertyActionListener target="#{producaoMBean.nrAbaAtual}" value="2" />
+								</h:commandButton>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

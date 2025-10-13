@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Atribuição de Pesos à Ficha de Avaliação</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<h:panelGroup class="form-container" id="tipoAvaliacao">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Tipo da Avaliação:"/>
+								<h:selectOneMenu id="tipoDaAvaliacao" value="#{atribuicaoPesoFichaMBean.tipo.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{atribuicaoPesoFichaMBean.tiposAvaliacao}"/>
+									<f:ajax event="change" execute="@this" 
+										render="modalidade periodoAvaliacao etapaAvaliacao fichaAvaliacao"
+										listener="#{atribuicaoPesoFichaMBean.selecionaTipoAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup class="form-container" id="periodoAvaliacao">
+			        		<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Período da Avaliação:"/>
+								<h:selectOneMenu id="comboPeriodoAvaliacao" value="#{atribuicaoPesoFichaMBean.periodo.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{atribuicaoPesoFichaMBean.periodosAvaliacao}"/>
+									<f:ajax event="change" execute="@this" render="modalidade etapaAvaliacao fichaAvaliacao"
+										listener="#{atribuicaoPesoFichaMBean.selecionaPeriodoAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup class="form-container" id="etapaAvaliacao">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Etapa da Avaliação:"/>
+								<h:selectOneMenu id="comboEtapaAvaliacao" value="#{atribuicaoPesoFichaMBean.etapa.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{atribuicaoPesoFichaMBean.etapasAvaliacao}"/>
+									<f:ajax event="change" execute="@this" render="modalidade fichaAvaliacao"
+										listener="#{atribuicaoPesoFichaMBean.selecionaEtapaAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup class="form-container" id="modalidade">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Modalidade do Programa:"/>
+								<h:selectOneMenu id="modalidadePrograma" value="#{atribuicaoPesoFichaMBean.modalidade.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{atribuicaoPesoFichaMBean.modalidadesPrograma}"/>
+									<f:ajax event="change" execute="@this" render="fichaAvaliacao"
+										listener="#{atribuicaoPesoFichaMBean.selecionaModalidade}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup class="form-container" id="fichaAvaliacao">
+			        		<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Ficha de Avaliação:"/>
+								<h:selectOneMenu id="comboFichaAvaliacao" value="#{atribuicaoPesoFichaMBean.ficha.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{atribuicaoPesoFichaMBean.fichasAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar" style="width: 15%;"
+									value="Consultar" action="#{atribuicaoPesoFichaMBean.consultar}"/>
+									
+								<h:commandButton styleClass="btn" id="cancelar" value="Cancelar" action="#{atribuicaoPesoFichaMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+							</div>									
+						</div>
+					</div>
+						
+					<h:panelGroup layout="block" rendered="#{not empty atribuicaoPesoFichaMBean.fichaAreas}">
+						<div class="conteudo-painel">
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar Pesos
+								</span>
+								<span>
+									<h:graphicImage value="/images/selecionar.png"/>: Atribuir Pesos
+								</span>
+								<span>
+									<h:graphicImage value="/images/referencia.png"/>: Aproveitar Pesos
+								</span>
+							</div>
+							
+							<rich:dataTable style="width: 100%;" styleClass="listagem tablesorter" 
+								value="#{atribuicaoPesoFichaMBean.fichaAreas}" var="a">
+								<f:facet name="header">
+	       							<rich:columnGroup>
+	       								<rich:column colspan="7">
+	       									<h:outputText value="Áreas de Avaliação"/>
+	       								</rich:column>
+	       							</rich:columnGroup>
+	       						</f:facet>
+	       						
+	       						<rich:column style="text-align: left;">
+									<f:facet name="header">
+										<div align="left">
+											<h:outputText value="Nome"/>
+										</div>
+									</f:facet>
+									<h:outputText value="#{a.area.nome}"/>
+								</rich:column>
+								
+								<rich:column style="text-align: left;">
+									<f:facet name="header">
+										<div align="left">
+											<h:outputText value="Consistente"/>
+										</div>
+									</f:facet>
+									<h:outputText value="SIM" rendered="#{a.consistente}"/>
+									<h:outputText value="NÃO" rendered="#{!a.consistente}"/>
+								</rich:column>
+								
+								<rich:column style="text-align: left;">
+									<f:facet name="header">
+										<div align="left">
+											<h:outputText value="Homologada"/>
+										</div>
+									</f:facet>
+									<h:outputText value="SIM" rendered="#{a.situacao.tipoSituacao.chanceladaPesos}"/>
+									<h:outputText value="NÃO" rendered="#{!a.situacao.tipoSituacao.chanceladaPesos}"/>
+								</rich:column>
+		           				
+		           				<rich:column style="text-align: center; width: 1%;">
+									<h:commandLink rendered="#{a.id == 0}" disabled="true">
+										<h:graphicImage value="/images/lupa_off.png" alt="Visualizar Pesos" title="Visualizar Pesos"/>
+									</h:commandLink>
+									<h:link rendered="#{a.id != 0}" outcome="/avaliacao/atribuicaoPesos/viewAtribuicaoPesos?popup=true&amp;idArea=#{a.id}&amp;idFicha=#{a.ficha.id}" 
+										rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+										<h:graphicImage value="/images/lupa.png" alt="Visualizar Pesos" title="Visualizar Pesos"/>
+									</h:link>
+								</rich:column>
+								
+								<rich:column style="text-align: center; width: 1%;">
+									<h:commandLink rendered="#{a.situacao.tipoSituacao.chanceladaPesos}" disabled="true">
+										<h:graphicImage value="/images/selecionar_off.png" alt="Atribuir Pesos" title="Atribuir Pesos"/>
+									</h:commandLink>
+									<h:commandLink rendered="#{!a.situacao.tipoSituacao.chanceladaPesos}" action="#{atribuicaoPesoFichaMBean.selecionaArea(a)}">
+										<h:graphicImage value="/images/selecionar.png" alt="Atribuir Pesos" title="Atribuir Pesos"/>
+									</h:commandLink>
+								</rich:column>
+								
+								<rich:column style="text-align: center; width: 1%;">
+									<h:commandLink rendered="#{a.id == 0}" disabled="true">
+										<h:graphicImage value="/images/referencia_off.png" alt="Aproveitar Pesos" title="Aproveitar Pesos"/>
+									</h:commandLink>
+									
+									<a4j:commandLink action="#{atribuicaoPesoFichaMBean.selecionaAreaToExport(a)}" 
+										tittle="Importar" rendered="#{a.id > 0}" render="divAreasModal" oncomplete="openModal();">
+										
+										<h:graphicImage value="/images/referencia.png" alt="Aproveitar Pesos" title="Aproveitar Pesos"/>
+									</a4j:commandLink>
+								</rich:column>
+							</rich:dataTable>
+						</div>
+					</h:panelGroup>
+				</div>
+			</h:form>	
+			
+			<div id="modalAproveitarQuesitos"  title="Áreas">
+				<h:form prependId="false" >
+					<h:panelGroup id="divAreasModal">								
+						<div class="form-container">
+							<table class="listagem">
+								<thead>
+									<tr>												
+										<th class="noSorter">
+											<h:selectBooleanCheckbox value="#{atribuicaoPesoFichaMBean.selecionaTodos}" 
+												checked="#{atribuicaoPesoFichaMBean.selecionaTodos}" 
+												valueChangeListener="#{atribuicaoPesoFichaMBean.marcarTodos}">
+												<f:ajax event="change" execute="@this" render="divAreasModal"/>
+											</h:selectBooleanCheckbox>
+										</th>
+										<th><b>Área</b></th>
+										<th><b>Consistente</b></th>
+										<th><b>Homologada</b></th>
+									</tr>
+								</thead>
+								<tbody>						
+									<ui:repeat value="#{atribuicaoPesoFichaMBean.fichaAreas}" var="fichaArea">
+										<tr> 
+											<td width="2%">
+												<h:selectBooleanCheckbox value="#{fichaArea.selecionada}" disabled="#{(fichaArea.area.id == atribuicaoPesoFichaMBean.fichaArea.area.id) or (fichaArea.situacao.chancelada)}"/>
+											</td>
+											<td>
+												 <h:outputText value="#{fichaArea.area.nome}" />
+											</td>
+											<td>
+												<h:outputText value="SIM" rendered="#{fichaArea.consistente}"/>
+												<h:outputText value="NÃO" rendered="#{!fichaArea.consistente}"/>
+											</td>
+											<td>
+												<h:outputText value="SIM" rendered="#{fichaArea.situacao.chancelada}"/>
+												<h:outputText value="NÃO" rendered="#{!fichaArea.situacao.chancelada}"/>
+											</td>
+										</tr>
+									</ui:repeat>									
+								</tbody>
+							</table>
+							
+							<div class="form-container" >
+								<div class="form-grid-4" style="align: center; text-align: center;">
+									<br/>											
+									<h:commandButton value="Aproveitar" styleClass="btn" style="width:15%;" id="botaoAproveitarQuesitos" 
+										action="#{atribuicaoPesoFichaMBean.aproveitarPesos}"  />
+									<h:outputText value=" " />
+									<h:commandButton id="btnCancelar" value="Cancelar" styleClass="btn" onclick="closeModal();" style="width:15%;"/>																							
+								</div>
+							</div>									
+							
+						</div>	
+													
+					</h:panelGroup>	
+				</h:form>
+			</div>	
+						
+			<script type="text/javascript">
+
+				jQuery( getId("modalAproveitarQuesitos")).dialog({
+					width: 800,
+					height: 400,
+					resizable: false,
+			    	modal: true,
+			        autoOpen: false
+			    });
+
+				function openModal() {				    
+					jQuery( getId("modalAproveitarQuesitos")).dialog( "open" );
+				};			
+				
+				function closeModal(){
+					jQuery( getId("modalAproveitarQuesitos")).dialog("destroy");
+				};
+
+			</script>		
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+	
+	<ui:composition>
+		<table>
+			<tr>
+				<td colspan="5">
+					<div class="titulo cinza" style="text-transform: uppercase;">
+						<b><h:outputText value="Cursos"/></b>
+					</div>
+				</td>
+			</tr>
+		</table>
+		
+		<c:forEach items="#{relatorioGeralPropostaMBean.obj.propostasCurso}" var="curso">
+			<c:set var="associacoes" value="#{curso.associacoesCurso}"/>
+			
+			<table>
+				<tr>
+					<td colspan="5" class="caption">
+						<b><h:outputText value="#{curso.nomeCurso}"/></b>
+					</td>
+				</tr>
+				<tr>
+					<td style="width: 23%;"><b><h:outputText value="Nível:"/></b></td>
+					<td colspan="4"><h:outputText value="#{curso.grauAcademico.denominacao}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Situação:"/></b></td>
+					<td colspan="4"><h:outputText value="#{curso.denominacaoSituacao}"/></td>
+				</tr>
+				
+				<h:panelGroup styleClass="form-container" rendered="#{curso.emFuncionamento}">
+					<tr>
+						<td><b><h:outputText value="Inicio de Funcionamento:"/></b></td>
+						<td colspan="4">
+							<h:outputText value="#{curso.inicioFuncionamento}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</td>
+					</tr>
+				</h:panelGroup>
+				
+				<tr>
+					<td><b><h:outputText value="Histórico de Curso na Capes:"/></b></td>
+					<td colspan="4"><h:outputText value="#{curso.descricaoTipoHistorico}"/></td>
+				</tr>
+				
+				<h:panelGroup rendered="#{not empty curso.associacoesCurso}">
+					<tr>
+						<td colspan="5" style="border-bottom: 1px solid #CCC; font-weight: bold; text-transform: uppercase;">
+							<h:outputText value="Programas Originais"/>
+						</td>
+					</tr>
+					<tr>
+						<td><b>Código</b></td>
+						<td><b>Programa</b></td>
+						<td><b>Nível</b></td>
+						<td colspan="2"><b>Situação</b></td>
+					</tr>
+					
+					<c:forEach var="a" items="#{curso.associacoesCurso}">
+						<tr>
+							<td><h:outputText value="#{a.curso.programa.codigo}"/></td>
+							<td><h:outputText value="#{a.curso.programa.nome}"/></td>
+							<td><h:outputText value="#{a.curso.grauAcademico.denominacao}"/></td>
+							<td colspan="2"><h:outputText value="#{a.curso.programa.situacaoPrograma.tipoSituacao.denominacao}"/></td>
+						</tr>
+					</c:forEach>
+				</h:panelGroup>
+				
+				<tr>
+					<td><b><h:outputText value="Créditos Disciplinas:"/></b></td>
+					<td colspan="4"><h:outputText value="#{curso.creditoDisciplina}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Créditos Tese/Dissertação:"/></b></td>
+					<td colspan="4"><h:outputText value="#{curso.creditoConclusao}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Outros Créditos:"/></b></td>
+					<td colspan="4"><h:outputText value="#{curso.creditoOutraAtividade}"/></td>
+				</tr>
+				<tr>
+					<td><b><h:outputText value="Vagas por seleção:"/></b></td>
+					<td colspan="4"><h:outputText value="#{curso.vagasSelecao}"/></td>
+				</tr>
+				<tr>
+					<td><b><h:outputText value="Equivalência hora/aula:"/></b></td>
+					<td colspan="4"><h:outputText value="#{curso.qtdEquivalencia}"/></td>
+				</tr>
+				<tr>
+					<td colspan="5"><b><h:outputText value="Objetivo do curso/perfil do profissional a ser formado:"/></b></td>
+				</tr>
+				<tr>
+					<td colspan="5">
+						<h:outputText value="#{curso.objetivo}"/>
+						<h:outputText value="-" rendered="#{empty curso.objetivo}"/>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="5"><b><h:outputText value="Descrição sintética do esquema de oferta de curso:"/></b></td>
+				</tr>
+				<tr>
+					<td colspan="5">
+						<h:outputText value="#{curso.ofertaCurso}"/>
+						<h:outputText value="-" rendered="#{empty curso.ofertaCurso}"/>
+					</td>
+				</tr>
+				<tr><td>&nbsp;</td></tr>
+				<tr>
+					<td colspan="5" style="border-bottom: 1px solid #CCC; font-weight: bold; text-transform: uppercase;">
+						<h:outputText value="Áreas de Concentração"/>
+					</td>
+				</tr>
+				<c:forEach items="#{curso.areas}" var="area">
+					<tr>
+						<td colspan="5">
+							<h:outputText value="#{area.nome}"/>
+						</td>
+					</tr>
+				</c:forEach>
+				
+				<tr><td>&nbsp;</td></tr>
+			</table>
+			<br/>
+		</c:forEach>
+	</ui:composition>
+</html>

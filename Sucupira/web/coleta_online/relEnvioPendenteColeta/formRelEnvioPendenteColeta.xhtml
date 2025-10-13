@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de Envio Pendente do Coleta</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+							</div>
+							<div class="form-grid-3 obrigatorio"  style="width:62%;">
+								<h:outputLabel value="Calendário:"/>
+								<h:selectOneMenu id="calendario" value="#{relEnvioPendenteColetaMBean.calendario.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relEnvioPendenteColetaMBean.calendarioColeta}"/>
+									<f:ajax execute="@this" event="change" render="clientela instituicao"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="clientela">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkClientela" value="#{relEnvioPendenteColetaMBean.checkClientela}">
+										<a4j:ajax status="status_identificador" event="change" render="instituicao"/>
+									</h:selectBooleanCheckbox>
+								</div>
+								
+								<div class="form-grid-2" style="width:63%;" onclick="check('form:checkClientela')">
+									<h:outputLabel value="Clientela:" />
+									<h:selectOneMenu id="comboClientela" value="#{relEnvioPendenteColetaMBean.clientelaDetalhe.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{comboBoxMBean.getClientelaDetalhePeriodo(relEnvioPendenteColetaMBean.calendario.id)}"/>
+										<a4j:ajax status="status_identificador" execute="@all" event="change" render="instituicao"/>
+									</h:selectOneMenu>	
+								</div>
+								<div class="form-grid-3" style="width:10%;" >
+									<br/>
+									<span >
+										<h:graphicImage value="/images/ico-help.png" title="Caso este campo seja escolhido, as instituições de ensino serão carregadas conforme a clientela selecionada."/>
+									</span>	
+									<a4j:status name="status_identificador">
+										<f:facet name="start">
+											<h:graphicImage url="/images/ajax-loader.gif" />
+										</f:facet>
+									</a4j:status>					
+								</div>
+							</div>
+						</h:panelGroup>
+							
+						<h:panelGroup layout="block" styleClass="form-container" id="instituicao">
+							<c:if test="#{relEnvioPendenteColetaMBean.checkClientela}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">									
+										<br/>
+										<h:selectBooleanCheckbox id="checkInstituicao" value="#{relEnvioPendenteColetaMBean.checkInstituicao}"/>
+									</div>
+									<div class="form-grid-3" style="width:62%;" onclick="check('form:checkInstituicao')">
+										<h:outputLabel value="Instituição de Ensino:" onclick="check('form:checkInstituicao')"/>
+										<h:selectOneMenu id="instituicaoEnsino" value="#{relEnvioPendenteColetaMBean.instituicaoEnsino.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{relEnvioPendenteColetaMBean.iesClientela}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!relEnvioPendenteColetaMBean.checkClientela}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">									
+										<br/>
+										<h:selectBooleanCheckbox id="checkInstituicao" value="#{relEnvioPendenteColetaMBean.checkInstituicao}"/>
+									</div>
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+										<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkInstituicao')"/>
+										<sucupira:autocomplete id="iesAutoComplete"
+											value="#{relEnvioPendenteColetaMBean.instituicaoEnsino.nmPessoa}" 
+											valueId="#{relEnvioPendenteColetaMBean.instituicaoEnsino.id}" 
+											completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"/>
+									</div>
+								</div>
+							</c:if>
+							
+						</h:panelGroup>
+						
+						<sucupira:exportacaoPDF submit="false"
+							radioValue="#{relEnvioPendenteColetaMBean.tipoExibicaoRelatorio}"/>
+	
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="btnGetarRelatorio" styleClass="btn" style="width: 15%;" value="Gerar Relatório" 
+									action="#{relEnvioPendenteColetaMBean.gerarRelatorio()}">
+									<f:param name="RenderOutputType" value="#{relEnvioPendenteColetaMBean.tipoExibicaoRelatorio}"/>
+								</h:commandButton>
+								
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{relEnvioPendenteColetaMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

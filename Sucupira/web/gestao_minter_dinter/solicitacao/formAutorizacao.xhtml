@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+      xmlns:componenteFormulario="http://java.sun.com/jsf/composite/componenteFormulario"
+      xmlns:minterDinter="http://java.sun.com/jsf/composite/minterDinter"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>
+					Solicitações de Projetos de Cooperação entre Instituições
+				</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<minterDinter:viewSolicitacao obj="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.obj}" />
+						
+						<br/>
+						
+						<componenteVisualizacao:tituloPadrao valorCampo="Parecer" />
+						
+						<componenteFormulario:textArea labelCampo="Justificativa:" idCampo="justificativaAutorizacao" disabledValidator="true"
+							valorCampo="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.obj.solicitacao.observacao}" maxLengthCampo="4000"/>
+						
+						<componenteFormulario:uploadMultiploArquivo labelCampo="Anexo da Solicitação:" idCampo="anexoSolicitacao" 
+							mBeanAnexo="#{autorizacaoSolicitacaoProgramaMinterDinterMBean}" renderTextoAjuda="true" 
+							textoAjuda="#{solicitacaoProgramaMinterDinterHelper.textoAjudaAnexo}" obrigatorio="false"/>
+						
+						<br/>
+						<h:panelGroup id="subFormCredencial">
+							<center>
+								<h:selectBooleanCheckbox id="permiteEnvio" value="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.concordaComProposta}">
+									<f:ajax event="change" render="form:subFormCredencial"/>
+								</h:selectBooleanCheckbox>
+								<b><h:outputText value="Declaramos para os devidos fins e termos legais que tomamos conhecimento de que, por força do Princípio da Gratuidade do Ensino Público conforme previsto no Art. 206, inciso IV da Constituição Federal, é vedado o financiamento de Projetos de Cooperação entre Instituições valendo-se da cobrança de mensalidades ou taxas dos discentes matriculados nos programas de pós-graduação stricto sensu quando a promotora e/ou receptora forem instituições de ensino públicas, atendendo a determinação do Tribunal de Contas da União - TCU conforme item 9.2.1.1 do Acórdão nº 3.347/2012 – Plenário."/></b>
+							</center>
+							
+							<h:panelGroup rendered="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.concordaComProposta}" id="apresentaAutenticacao">
+								<sucupira:confirmacaoCPFSenha/>
+								
+								<componenteFormulario:grupoBotoes acaoBotaoOperacao="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.autorizar}" 
+									acaoBotaoCancelar="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.cancelar}" idBotaoCancelar="btCancelar" 
+									labelBotaoOperacao="Homologar" idBotaoOperacao="btAutorizar">
+									
+									&nbsp;
+									<h:commandButton styleClass="btn" id="btRetornar" action="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.retornar}" 
+										value="Retornar" style="width: 15%;"/>	
+										
+									&nbsp;
+									<h:commandButton styleClass="btn" id="btRecusar" action="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.recusar}" 
+										value="Recusar" style="width: 15%;"/>	
+									
+								</componenteFormulario:grupoBotoes>
+							</h:panelGroup>
+						</h:panelGroup>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

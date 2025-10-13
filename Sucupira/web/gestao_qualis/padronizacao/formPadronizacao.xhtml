@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Veículo de Publicação</li>
+				<li>Padronização</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Veículo de Publicação
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 10%">
+								<h:outputLabel value="ID Veículo"/>
+								<h:inputText value="#{padronizacaoVeiculoMBean.obj.id}" disabled="true"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="ISSN"/>
+								<sucupira:inputIssn id="issn" value="#{padronizacaoVeiculoMBean.identificadorAtual}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-3 obrigatorio">
+								<h:outputLabel value="Título"/>
+								<h:inputText value="#{padronizacaoVeiculoMBean.tituloAtual}" maxlength="255" size="255"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Situação"/>
+								<h:selectOneMenu value="#{padronizacaoVeiculoMBean.ativo}">
+									<f:selectItem itemValue="true" itemLabel="Ativo"/>
+									<f:selectItem itemValue="false" itemLabel="Inativo"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<div class="area-legendas">
+									<span>
+				        				<h:outputText value="Legenda:"/>
+				        			</span>
+				        			<span>
+										<h:graphicImage value="/images/ico-star.png"/>: Veículo Principal
+									</span>
+				        			<span>
+										<h:graphicImage value="/images/lupa.png"/>: Histórico de Alterações
+									</span>
+								</div>
+								
+								<table class="listagem tablesorter">
+									<caption>Veículos de Publicação com mesmo ISSN</caption>
+									<thead>
+										<tr>
+											<th style="width: 1%;"></th>
+											<th class="noSorter" style="width: 10%">ID Veículo</th>
+											<th class="noSorter" style="width: 10%">ISSN</th>
+											<th class="noSorter">Título</th>
+											<th style="width: 1%"></th>
+										</tr>
+									</thead>
+									<c:forEach var="v" items="#{padronizacaoVeiculoMBean.veiculosConsiderados}">
+										<tr>
+											<td style="text-align: center;">
+												<h:graphicImage value="/images/ico-star.png" rendered="#{v.principal}" alt="Veículo Principal" title="Veículo Principal"/>
+												<h:outputText value=" - " rendered="#{!v.principal}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{v.id}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{v.identificador.codigo}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{v.titulo}"/>
+											</td>
+											
+											<td>
+												<h:link outcome="/gestao_qualis/padronizacao/popupViewPadronizacao?popup=true&amp;idVeiculo=#{v.id}" rel="_blank" 
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage value="/images/lupa.png" alt="Histórico de Alterações" title="Histórico de Alterações"/>
+												</h:link>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="alterar" style="width: 15%;"
+									value="Alterar" action="#{padronizacaoVeiculoMBean.alterar}"/>
+							
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" immediate="true" style="width: 15%;"
+									action="#{padronizacaoVeiculoMBean.voltarListagem}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

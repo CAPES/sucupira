@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+<h:head />
+
+<h:body>
+	<ui:composition>
+		
+		<h:form id="form">
+			<rich:toolbar height="26px" id="toolbar">
+			
+				<ui:param name="permiteColeta" value="#{(!portalColetaOnlineMBean.programaRede and portalColetaOnlineMBean.permiteColeta)
+							or
+							((portalColetaOnlineMBean.programaRede and (not empty portalColetaOnlineMBean.programaIes) and portalColetaOnlineMBean.programaIes.id > 0) and portalColetaOnlineMBean.permiteColeta)}"/>
+							
+				<ui:param name="permiteIndicar" value="#{infoUsuario.acesso.eleitor}"/>			
+							
+				<rich:dropDownMenu mode="server">
+					<f:facet name="label" >
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle" >
+							<h:outputText value="Coleta Online" />
+						</h:panelGrid>
+					</f:facet>
+					<rich:menuGroup label="Programa" style="min-width: 100px;" rendered="#{permiteColeta}">
+						<rich:menuItem  action="#{programaMBean.preAlterar}" rendered="#{!infoUsuario.acesso.secretarioPpg}" 
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloDadosCadastrais}">
+							<f:param name="id_programa" value="#{programaMBean.programaAtual.id}"/>
+							<h:outputText value="Dados Cadastrais" />
+						</rich:menuItem>
+						
+						<rich:menuItem  action="#{conteudoMetadadoMBean.preencherConteudoMetadado}" rendered="#{!infoUsuario.acesso.secretarioPpg}"
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloProposta}">
+							<h:outputText value="Proposta" />
+						</rich:menuItem>
+						
+						<rich:menuItem action="#{manutencaoFinanciadoresProgramaMBean.entrarManutencaoFinanciador}" 
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloFinanciadores}">
+							<h:outputText value="Financiadores" />
+						</rich:menuItem>
+						
+						<rich:menuItem action="#{linhaPesquisaMBean.consultar()}"
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloLinhasPesquisa}">
+							<h:outputText
+								value="Linhas de Pesquisa" />
+						</rich:menuItem>
+						
+						<rich:menuItem action="#{projetoPesquisaMBean.entrarManutencaoProjetoPesquisa}"
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloProjetosPesquisa}">
+							<h:outputText value="Projetos de Pesquisa"/>
+						</rich:menuItem>
+						
+						<rich:menuItem action="#{disciplinaMBean.entrarManutencaoDisciplina}"
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloDisciplinas}">
+							<h:outputText value="Disciplinas"/>
+						</rich:menuItem>
+						
+						<rich:menuItem action="#{turmaMBean.entrarManutencaoTurma}"
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloTurmas}">
+							<h:outputText value="Turmas"/>
+						</rich:menuItem>
+						
+						<rich:menuItem action="#{minterDinterTurmaForaSedeMBean.entrarModuloMinterDinterTurmaForaSede}" rendered="#{!infoUsuario.acesso.secretarioPpg}"
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloPci}">
+							<h:outputText value="Projetos de Cooperação entre Instituições"/>
+						</rich:menuItem>
+						
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Pessoas" rendered="#{permiteColeta}">
+						<rich:menuItem action="#{manutencaoDocenteMBean.entrarListagem}"
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloDocentes}">
+							<h:outputText
+								value="Docentes" />
+						</rich:menuItem>
+						<rich:menuItem action="#{manutencaoDiscenteMBean.iniciaListagem}"
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloDiscentes}">
+							<h:outputText
+								value="Discentes" />
+						</rich:menuItem>
+						<!-- <rich:menuItem action="#{participanteExternoMBean.entrarListagemParticipanteExterno}" > -->
+						<rich:menuItem action="/coleta_online/participanteExterno/listaParticipanteProgramaIes" 
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloParticipantes}">
+							<h:outputText
+								value="Participantes Externos" />
+						</rich:menuItem>
+						<rich:menuItem action="/coleta_online/posDoc/listagemManutencaoPosDoc" 
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloPosDoc}">
+							<h:outputText
+								value="Pós-Doc" />
+						</rich:menuItem>
+						<rich:menuItem action="#{egressoMBean.listarEgressos}" 
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloEgressos}">
+							<h:outputText
+								value="Egressos" />
+						</rich:menuItem>
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Produções Acadêmicas" rendered="#{permiteColeta}">
+						<rich:menuItem action="#{manutencaoTrabalhoConclusaoMBean.entrarListagem}"
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloTrabalhosConclusao}">
+							<h:outputText
+								value="Trabalhos de Conclusão" />
+						</rich:menuItem>
+						<rich:menuItem action="#{producaoMBean.entrarManutencaoProducao}"
+								disabled="#{portalColetaOnlineMBean.desabilitarModuloProducaoIntelectual}">
+							<h:outputText
+								value="Produção Intelectual" />
+						</rich:menuItem>
+						
+						<!--https://redmine.capes.gov.br/issues/50741
+						<rich:menuItem action="#{producaoRelevanteMBean.entrarRelevanciaProducao}">
+							<h:outputText
+								value="Produções Mais Relevantes" />
+						</rich:menuItem-->
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Relatórios" rendered="#{permiteColeta}" disabled="#{portalColetaOnlineMBean.desabilitarLinkColetaOnline}">
+						<rich:menuItem action="#{fluxoDiscenteMBean.preGerarFluxoDiscente}">
+							<h:outputText value="Fluxo Discente" />
+						</rich:menuItem>
+						<rich:menuItem action="#{relConsolidacaoDocenteMBean.entrarFormRelatorioDocente}" >
+							<h:outputText value="Consolidação de Docente" />
+						</rich:menuItem>
+						<rich:menuItem action="#{relConsolidacaoProgramaMBean.entrarRelatorio}" >
+							<h:outputText value="Consolidação de Programa" />
+						</rich:menuItem>
+						<rich:menuItem action="#{relatorioConferenciaProgramaMBean.entrarRelatorio}" >
+							<h:outputText value="Conferência de Programa" />
+						</rich:menuItem>
+						<rich:menuItem action="#{relatorioParticipanteExternoMBean.entrarRelatorio}" >
+							<h:outputText value="Produção dos Participantes Externos" />
+						</rich:menuItem>
+						<rich:menuItem action="/coleta_online/relDiscenteBolsista/consultadorDiscenteBolsista" >
+							<h:outputText value="Discentes Bolsistas" />
+						</rich:menuItem>
+						<rich:menuItem action="/coleta_online/envioColeta/relatorioGeral/formRelatorioGeralEnvioColeta.xhtml" >
+							<h:outputText value="Dados Enviados do Coleta" />
+						</rich:menuItem>
+						<rich:menuItem action="#{relQualisProdBiblMBean.entrarFormRelatorio}">
+							<h:outputText value="Qualis da Produção Bibliográfica" />
+						</rich:menuItem>
+					</rich:menuGroup>
+					
+				 	<rich:menuGroup label="Coleta de Dados" disabled="#{portalColetaOnlineMBean.desabilitarLinkColetaOnline}">
+
+						<rich:menuItem id="linkVerificarEnviar" action="#{coletaDadosMBean.entrarVerificacao}" rendered="#{permiteColeta}">
+							<h:outputText value="Verificar/Enviar Dados"/>
+						</rich:menuItem>
+					
+						<rich:menuItem action="#{painelAcompanhamentoEnvioColetaMBean.entraPainelAcompanhamento}">
+							<h:outputText value="Acompanhamento do Envio de Dados"/>
+						</rich:menuItem>
+					
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Histórico de Coordenadores" disabled="#{portalColetaOnlineMBean.desabilitarLinkColetaOnline}">
+					
+						<rich:menuItem label="Listar" action="#{coordenadorProgramaMBean.listar}"/>
+					
+					</rich:menuGroup>
+					
+				</rich:dropDownMenu>
+				
+				<rich:dropDownMenu mode="server">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="Solicitações"/>
+						</h:panelGrid>
+					</f:facet>
+  
+					<rich:menuGroup label="Cadastro de Veículos" style="min-width: 280px; color: black;">
+						<rich:menuItem label="Solicitar" action="#{solicitarCadastroVeiculoMBean.iniciarSolicitacao}"
+							disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroVeiculos}"/>
+						<rich:menuItem label="Listar" action="#{solicitarCadastroVeiculoMBean.iniciarConsulta}"
+							disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroVeiculos}"/>
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Cadastro de Financiadores"  style="color: black;">
+						<rich:menuGroup label="Pessoa Física">
+							<rich:menuItem label="Solicitar"
+								action="#{solicitarFinanciadorMBean.iniciarSolicitacao}"
+								disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroFinanciadores}"/>
+							<rich:menuItem label="Listar"
+								action="#{solicitarFinanciadorMBean.iniciarConsulta}"
+								disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroFinanciadores}"/>
+						</rich:menuGroup>
+						<rich:menuGroup label="Pessoa Jurídica">
+							<rich:menuItem label="Solicitar"
+								action="#{solicitarFinanciadorMBean.iniciarSolicitacaoJuridica}"
+								disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroFinanciadores}"/>
+							<rich:menuItem label="Listar"
+								action="#{solicitarFinanciadorMBean.iniciarConsultaJuridica}"
+								disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroFinanciadores}"/>
+						</rich:menuGroup>
+						
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Cadastro de Programa de Fomento Externo"  style="color: black;" >
+						<rich:menuItem label="Solicitar"
+							action="#{solicitacaoProgramaFomentoExternoMBean.iniciarSolicitacao}" 
+							disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroPpgFomentoExterno}"/>
+						<rich:menuItem label="Listar"
+							action="#{solicitacaoProgramaFomentoExternoMBean.iniciarConsulta}"
+							disabled="#{portalColetaOnlineMBean.desabilitarSolCadastroPpgFomentoExterno}"/>
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Desativação de Curso/Programa" rendered="#{!infoUsuario.acesso.secretarioPpg}"  style="color: black;">
+						<rich:menuItem label="Solicitar" rendered ="#{portalColetaOnlineMBean.iesPrincipal}"
+							action="#{solicitarDescredenciamentoMBean.iniciarSolicitacao}"/>
+						<rich:menuItem label="Listar"
+							action="#{solicitarDescredenciamentoMBean.iniciarConsulta}"/>
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Mudança de Área Básica" rendered="#{!infoUsuario.acesso.secretarioPpg}"  style="color: black;">
+						<rich:menuItem label="Solicitar" rendered ="#{portalColetaOnlineMBean.iesPrincipal}"
+							action="#{solicitarMudancaAreaMBean.iniciarSolicitacao}"/>
+						<rich:menuItem label="Listar"
+							action="#{solicitarMudancaAreaMBean.iniciarConsulta}"/>
+					</rich:menuGroup>
+
+
+
+                    <rich:menuGroup label="Mudança de Nome de Programa/Curso" rendered="#{!infoUsuario.acesso.secretarioPpg}" 
+                    					 style="color: black;">
+                        <rich:menuItem label="Solicitar" rendered ="#{portalColetaOnlineMBean.iesPrincipal}"
+                                       action="#{solicitacaoProgramaCursoMBean.iniciarSolicitacao}">
+                            <f:param name="tipo" value="mudancaNome"/>
+                        </rich:menuItem>
+                        <rich:menuItem label="Listar" action="#{solicitacaoProgramaCursoMBean.iniciarConsulta}">
+                            <f:param name="tipo" value="mudancaNome"/>
+                        </rich:menuItem>
+                    </rich:menuGroup>
+
+
+                    <!--
+					
+					<rich:menuGroup label="Mudança de Nome do Programa">
+						<rich:menuItem label="Solicitar" rendered ="#{portalColetaOnlineMBean.iesPrincipal}"
+							action="#{solicitarAlteracaoProgCursoMBean.iniciarSolicitacao}">
+							<f:param name="tipo" value="mudancaNomePrograma"/>
+						</rich:menuItem>
+						<rich:menuItem label="Listar"
+							action="#{solicitarAlteracaoProgCursoMBean.iniciarConsulta}">
+							<f:param name="tipo" value="mudancaNomePrograma"/>
+						</rich:menuItem>
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Mudança de Nome do Curso">
+						<rich:menuItem label="Solicitar" rendered ="#{portalColetaOnlineMBean.iesPrincipal}"
+							action="#{solicitarAlteracaoProgCursoMBean.iniciarSolicitacao}">
+							<f:param name="tipo" value="mudancaNomeCurso"/>
+						</rich:menuItem>
+						<rich:menuItem label="Listar"
+							action="#{solicitarAlteracaoProgCursoMBean.iniciarConsulta}">
+							<f:param name="tipo" value="mudancaNomeCurso"/>
+						</rich:menuItem>
+					</rich:menuGroup>
+
+					-->
+					
+					<rich:menuGroup label="Mudança de Data de Início do Curso" rendered="#{!infoUsuario.acesso.secretarioPpg}" 
+										 style="color: black;">
+						<rich:menuItem label="Solicitar" rendered ="#{portalColetaOnlineMBean.iesPrincipal}"
+							action="#{solicitarAlteracaoProgCursoMBean.iniciarSolicitacao}">
+							<f:param name="tipo" value="mudancaDataCurso"/>
+						</rich:menuItem>
+						<rich:menuItem label="Listar"
+							action="#{solicitarAlteracaoProgCursoMBean.iniciarConsulta}">
+							<f:param name="tipo" value="mudancaDataCurso"/>
+						</rich:menuItem>
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Registro de Início de Funcionamento" rendered="#{!infoUsuario.acesso.secretarioPpg}" 
+										 style="color: black;">
+						<rich:menuItem label="Solicitar" rendered ="#{portalColetaOnlineMBean.iesPrincipal}"
+							action="#{solicitarCadastroInicioFuncCursoMBean.iniciarSolicitacao}">
+							<f:param name="tipo" value="mudancaDataCurso"/>
+						</rich:menuItem>
+						<rich:menuItem label="Listar"
+							action="#{solicitarCadastroInicioFuncCursoMBean.iniciarConsulta}">
+							<f:param name="tipo" value="mudancaDataCurso"/>
+						</rich:menuItem>
+					</rich:menuGroup>
+					 
+					 <!-- História de Usuário #52826 Nova portaria pci, 120/2023 -->
+					<rich:menuGroup label="Projetos de Cooperação entre Instituições" 
+										rendered="#{!infoUsuario.acesso.secretarioPpg}"> 
+											<!--  style="color: black;" -->
+											
+						<rich:menuItem label="Solicitar" rendered ="#{solicitacaoProgramaMinterDinterHelper.autorizadoSolicitacao and portalColetaOnlineMBean.iesPrincipal}"
+							action="#{solicitacaoProgramaMinterDinterMBean.iniciaSolicitacao}">
+						</rich:menuItem>
+						<rich:menuItem label="Listar"
+							action="#{solicitacaoProgramaMinterDinterMBean.iniciaListagem}">
+						</rich:menuItem>
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Início de Funcionamento de PCI - Minter/Dinter" rendered="#{!infoUsuario.acesso.secretarioPpg}" 
+							 style="color: black;">
+							 
+						 <rich:menuItem label="Solicitar"
+							action="#{solicitarInicioProgMinterDinterMBean.iniciarSolicitacaoInicio}">
+						</rich:menuItem>
+						
+						<rich:menuItem label="Listar"
+							action="#{solicitarInicioProgMinterDinterMBean.iniciarConsulta}">
+							<f:param name="tipo" value="mudancaDataMinterDinter"/>
+							<f:param name="inicio" value="true"/>
+						</rich:menuItem>
+					</rich:menuGroup>
+					
+					<rich:menuGroup label="Fim de Funcionamento de Projetos de Cooperação entre Instituições" style="min-width:380px; color: black;" 
+										rendered="#{!infoUsuario.acesso.secretarioPpg}" 
+											 >
+						<rich:menuItem label="Solicitar" rendered ="#{portalColetaOnlineMBean.iesPrincipal}"
+							action="#{solicitarInicioProgMinterDinterMBean.iniciarSolicitacaoFim}">
+							<f:param name="tipo" value="mudancaDataMinterDinter"/>
+						</rich:menuItem>
+						<rich:menuItem label="Listar"
+							action="#{solicitarInicioProgMinterDinterMBean.iniciarConsulta}">
+							<f:param name="tipo" value="mudancaDataMinterDinter"/>
+							<f:param name="inicio" value="false"/>
+						</rich:menuItem>
+					</rich:menuGroup>
+          
+					<rich:menuGroup label="Mudança de Modalidade de Programa" rendered="#{!infoUsuario.acesso.secretarioPpg}"
+										 style="color: black;">
+						<rich:menuItem label="Solicitar" action="#{solicitarMudancaModalidadeMBean.iniciarSolicitacao}" rendered="#{portalColetaOnlineMBean.iesPrincipal}" />
+						<rich:menuItem label="Listar" action="#{solicitarMudancaModalidadeMBean.iniciarConsulta}" />
+					</rich:menuGroup>
+				</rich:dropDownMenu>
+				
+				<rich:dropDownMenu mode="server" rendered="#{permiteColeta}" disabled="#{portalColetaOnlineMBean.desabilitarLinkImportacoes}">
+					<f:facet name="label"> 
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="Importações"/>
+						</h:panelGrid>
+					</f:facet>
+					<rich:menuItem action="#{lattesMBean.iniciar}">
+						<h:outputText value="Currículo Lattes"/>
+					</rich:menuItem>
+				</rich:dropDownMenu>
+				
+				<rich:dropDownMenu mode="server">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="Apoio ao preenchimento"/>
+							<h:panelGroup rendered="#{manualMBean.qtdNovosOficiosEBoletins > 0}">
+								 <span class="badge">#{manualMBean.qtdNovosOficiosEBoletins}</span>
+							</h:panelGroup>
+						</h:panelGrid>
+					</f:facet>
+					<rich:menuItem label="Manual da Proposta de Cursos Novos"
+							action="#{manualMBean.abrirManualPCN}"/>
+					<rich:menuItem label="Tutorial (Treinamento Coleta)" onclick="window.open('#{manualMBean.linkTutorialTreinamentoColeta}', '_blank')" 
+							action="#{manualMBean.abrirManualColeta}"/>
+					<rich:menuItem rendered="#{manualMBean.qtdNovosBoletins > 0}" action="#{manualMBean.listarManuais()}">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2" style="vertical-align:middle">
+							<b>Boletins</b>
+							<span class="badge" style="top: 2px; font-size: x-small; padding: 0px 4px">#{manualMBean.qtdNovosBoletins}</span>
+						</h:panelGrid>
+					</rich:menuItem>
+					<rich:menuItem rendered="#{manualMBean.qtdNovosBoletins == 0}"
+							label="Boletins" action="#{manualMBean.listarManuais()}"/>
+					<rich:menuItem rendered="#{manualMBean.existeOficioPortal and manualMBean.qtdNovosOficios > 0}" action="#{manualMBean.listarOficios()}">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2" style="vertical-align:middle">
+							<b>Ofícios</b>
+							<span class="badge" style="top: 2px; font-size: x-small; padding: 0px 4px">#{manualMBean.qtdNovosOficios}</span>
+						</h:panelGrid>
+					</rich:menuItem>
+					<rich:menuItem rendered="#{manualMBean.existeOficioPortal and manualMBean.qtdNovosOficios == 0}"
+							label="Ofícios" action="#{manualMBean.listarOficios()}"/>
+					<rich:menuItem rendered="#{manualMBean.showDocumentosAvaliacaoOption()}"
+							label="Documentos de Avaliação" action="#{consultadorDocumentosCoordAreaMBean.iniciaListagem()}"/>
+							
+							
+					            		
+				</rich:dropDownMenu>
+				
+				<rich:dropDownMenu mode="server" rendered="#{!infoUsuario.acesso.secretarioPpg}">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="Submissão"/>
+						</h:panelGrid>
+					</f:facet>
+					
+					<rich:menuGroup label="Projetos de Cooperação entre Instituições" style="min-width: 280px;">
+						<rich:menuItem label="Cadastrar" action="#{cadastroProjetoMinterDinterMBean.preCadastrar}"
+								 rendered="#{portalColetaOnlineMBean.habilitarMinterDinter and portalColetaOnlineMBean.iesPrincipal}"/>
+						<rich:menuItem label="Listar" action="#{cadastroProjetoMinterDinterMBean.listar}"/>
+					</rich:menuGroup>
+					
+				</rich:dropDownMenu>
+				
+				<rich:dropDownMenu mode="server" rendered="#{permiteIndicar}">
+					<f:facet name="label"> 
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="Indicação de Coordenador de Área"/>
+						</h:panelGrid>
+					</f:facet>
+					<rich:menuItem action="#{indicarCoordenadorAreaMBean.iniciar}">
+						<h:outputText value="Indicar Coordenador de Área"/>
+					</rich:menuItem>
+				</rich:dropDownMenu>
+				
+				<rich:dropDownMenu mode="server">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+							style="vertical-align:middle">
+							<h:outputText value="Resultados"/>
+						</h:panelGrid>
+					</f:facet>
+					
+					<rich:menuItem label="Projetos de Cooperação entre Instituições" rendered="#{!infoUsuario.acesso.secretarioPpg}" action="#{publicarResultadoMBean.preencherListaResultadoByMinterDinterCoordenador}"/>
+					<rich:menuItem label="Avaliação de Programa" action="#{publicarResultadoMBean.listaResultadoAvaliacaoProgramaCoordenador}"/>
+					
+				</rich:dropDownMenu>
+				<rich:dropDownMenu mode="server" rendered="#{!infoUsuario.acesso.secretarioPpg}">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2" style="vertical-align:middle">
+							<h:outputText value="APCN"/>
+						</h:panelGrid>
+					</f:facet>
+					<rich:menuItem action="#{consultadorPropostasOrigemProgramaMBean.iniciaListagem}">
+						<h:outputText value="Listar"/>
+					</rich:menuItem>
+				</rich:dropDownMenu>
+			</rich:toolbar>
+			<rich:toolbar>
+				<rich:dropDownMenu mode="server">
+					<f:facet name="label">
+						<h:panelGrid cellpadding="0" cellspacing="0" columns="2"
+									 style="vertical-align:middle">
+							<h:outputText value="Regimento Interno"/>
+						</h:panelGrid>
+					</f:facet>
+					<rich:menuItem action="#{regimentoInternoProgramaMBean.iniciaCadastro()}" rendered="#{portalColetaOnlineMBean.permiteCadastroRegimentoInterno}">
+						<h:outputText value="Cadastrar"/>
+					</rich:menuItem>
+					<rich:menuItem action="#{regimentoInternoProgramaMBean.iniciaListagem()}">
+						<h:outputText value="Listar"/>
+					</rich:menuItem>
+				</rich:dropDownMenu>
+			</rich:toolbar>
+
+		</h:form>
+		
+	</ui:composition>
+</h:body>
+</html>

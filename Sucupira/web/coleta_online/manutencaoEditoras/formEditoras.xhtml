@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:t="http://myfaces.apache.org/tomahawk"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+  <ui:define name="caminhoPagina">
+    <sucupira:linkModulo>
+      <li>Editoras</li>
+      <li>Cadastrar</li>
+    </sucupira:linkModulo>
+  </ui:define>
+  <ui:define name="conteudo">
+    <h:form id="formCadastro">
+      <div class="grid_16 painel azul">
+        <div class="area-legendas destaque">
+          <h:commandLink id="btnListar" action="#{manutencaoEditoraMBean.entrarListagemEditora}">
+            <h:graphicImage value="/images/listagem.png" /> Listar Editoras
+		  </h:commandLink>
+        </div>
+      </div>
+      <div class="grid_16 painel azul">
+        <div class="conteudo-painel">
+          <div class="titulo">Dados da Editora</div>
+
+          <div class="form-container">
+            <div class="form-grid-1 obrigatorio" style="width: 32%;">
+              <h:outputLabel value="Sigla:" for="sgEditora" />
+              <h:inputText value="#{manutencaoEditoraMBean.obj.siglaEditora}" maxlength="30" id="sgEditora" />
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-grid-1 obrigatorio" style="width: 90%;">
+              <h:outputLabel value="Nome:" for="nmEditora" />
+              <h:inputText value="#{manutencaoEditoraMBean.obj.nomeEditora}" maxlength="255" id="nmEditora" />
+            </div>
+          </div>
+          <a4j:region>
+            <h:panelGroup layout="block" id="localidade">
+              <h:panelGroup layout="block" id="paisDiv"
+                styleClass="form-container" rendered="false">
+                <div class="form-grid-1 " style="width: 32%;">
+                  <h:outputLabel value="País: " for="pais" />
+                  <h:selectOneMenu value="#{manutencaoEditoraMBean.idPais}" id="pais">
+                    <f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+                    <f:selectItems value="#{manutencaoEditoraMBean.comboPais}" />
+                    <f:ajax render="localidade" />
+                  </h:selectOneMenu>
+                </div>
+              </h:panelGroup>
+
+              <div class="form-container">
+                <div class="form-grid-1 obrigatorio" style="width: 32%;">
+                  <h:outputLabel value="Estado: " />
+                  <h:selectOneMenu value="#{manutencaoEditoraMBean.idUf}" id="uf">
+                    <f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+                    <f:selectItems value="#{manutencaoEditoraMBean.getComboUf(manutencaoEditoraMBean.idPais)}" />
+                    <f:ajax render="localidade" />
+                  </h:selectOneMenu>
+                </div>
+              </div>
+              <div class="form-container">
+                <div class="form-grid-1 obrigatorio" style="width: 32%;">
+                  <h:outputLabel value="Municipio: " />
+                  <h:selectOneMenu value="#{manutencaoEditoraMBean.obj.municipio.id}" id="municipio">
+                    <f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+                    <f:selectItems value="#{manutencaoEditoraMBean.getComboMunicipio(manutencaoEditoraMBean.idUf)}" />
+                  </h:selectOneMenu>
+                </div>
+              </div>
+            </h:panelGroup>
+          </a4j:region>
+          <div class="form-container">
+            <div class="form-grid-1 obrigatorio" style="width: 32%;">
+              <h:outputLabel value="Tipo" />
+              <h:selectOneMenu value="#{manutencaoEditoraMBean.obj.tipoEditora}" id="tipoEditora">
+                <f:selectItem itemLabel="--SELECIONE--" itemValue="" />
+                <f:selectItems value="#{manutencaoEditoraMBean.comboTipoEditora}" var="tipoEdito" itemLabel="#{tipoEdito.dsTpEditora}" itemValue="#{tipoEdito}" />
+              </h:selectOneMenu>
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-grid-1 obrigatorio" style="width: 32%;">
+              <h:outputLabel value="Natureza" />
+              <h:selectOneMenu value="#{manutencaoEditoraMBean.obj.tipoNatureza}" id="tipoNatureza">
+                <f:selectItem itemLabel="--SELECIONE--" itemValue="" />
+                <f:selectItems value="#{manutencaoEditoraMBean.comboTipoNatureza}" var="tipoNature" itemLabel="#{tipoNature.dsTpNaturezaEditora}" itemValue="#{tipoNature}" />
+              </h:selectOneMenu>
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-grid-1 " style="width: 32%;">
+              <h:outputLabel value="E-mail" />
+              <h:inputText value="#{manutencaoEditoraMBean.obj.dsCorreioEletronico}" maxlength="255" />
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-grid-1 " style="width: 32%;">
+              <h:outputLabel value="URL" />
+              <h:inputText value="#{manutencaoEditoraMBean.obj.dsUrl}" maxlength="255" />
+            </div>
+          </div>
+          
+          <br/>
+          
+          <h:panelGroup layout="block" id="panel_telefones">
+            <div class="form-container">
+              <div class="titulo">Telefone da Editora</div>
+
+              <div class="area-legendas">
+                <span>
+                  <h:outputText value="Legenda:" />
+                  <h:graphicImage url="/images/adicionar.png" />: Adicionar
+                  <h:panelGroup rendered="#{not empty manutencaoEditoraMBean.obj.telefones}">
+                    <h:graphicImage value="/images/remover.png"  />: Remover
+                  </h:panelGroup>
+                </span>
+              </div>
+              <div class="form-container">
+                <div class="form-grid-4">
+                  <h:messages for="btnAdd" errorClass="mensagem erro" />
+                </div>
+              </div>
+
+              <rich:jQuery selector="#formCadastro:ddd" query="setMask()" />
+
+              <div class="form-grid-1 obrigatorio" style="width: 35px;">
+                <h:outputLabel for="ddd" value="DDD" />
+                <h:inputText label="DDD" value="#{manutencaoEditoraMBean.telefone.cdArea}" id="ddd" maxlength="2" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" />
+              </div>
+
+              <rich:jQuery selector="#formCadastro:telefone" query="setMask()" />
+              <div class="form-grid-1 obrigatorio">
+                <h:outputLabel for="telefone" value="Telefone" />
+                <h:inputText label="Telefone" value="#{manutencaoEditoraMBean.telefone.nrTelefone}" id="telefone" maxlength="9" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" />
+              </div>
+
+              <rich:jQuery selector="#formCadastro:ramal" query="setMask()" />
+
+              <div class="form-grid-1">
+                <h:outputLabel for="ramal" value="Ramal" />
+                <h:inputText label="Ramal" value="#{manutencaoEditoraMBean.telefone.dsRamal}" id="ramal" maxlength="4" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" />
+              </div>
+
+              <div class="form-grid-1">
+                <br />
+                <h:commandLink id="btnAdd" title="Adicionar" style="width: 3%;">
+                  <f:ajax execute="formCadastro:panel_telefones" render="formCadastro:panel_telefones" listener="#{manutencaoEditoraMBean.adicionarTelefone}" />
+                  <h:graphicImage url="/images/adicionar.png" />
+                </h:commandLink>
+              </div>
+            </div>
+
+            <h:panelGroup layout="block" styleClass="form-container" rendered="#{not empty manutencaoEditoraMBean.obj.telefones}">
+              <div class="form-grid-4" align="center">
+
+                <table class="listagem">
+                  <thead>
+                    <tr>
+                      <th>DDD</th>
+                      <th>Telefone</th>
+                      <th>Ramal</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <ui:repeat var="tel" value="#{manutencaoEditoraMBean.obj.telefones}">
+                      <tr>
+                        <td><h:outputText value="#{tel.cdArea}" /></td>
+                        <td><h:outputText value="#{tel.nrTelefone}" /></td>
+                        <td><h:outputText value="#{tel.dsRamal}" /></td>
+                        <td width="2%">
+                          <ul class="acoes-tabela">
+                            <li>
+                              <h:commandLink title="Remover Telefone" onclick="return confirm('Deseja realmente remover este telefone?');">
+                                <h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" />
+                                <a4j:ajax listener="#{manutencaoEditoraMBean.removerTelefone(tel)}" execute="formCadastro:panel_telefones" render="formCadastro:panel_telefones" />
+                              </h:commandLink></li>
+                          </ul>
+                        </td>
+                      </tr>
+                    </ui:repeat>
+                  </tbody>
+
+                </table>
+              </div>
+            </h:panelGroup>
+          </h:panelGroup>
+
+          <div class="form-container">
+            <div class="form-grid-4" align="center">
+              <h:commandButton styleClass="btn" id="cadastrar" style="width: 17% !important;" value="#{manutencaoEditoraMBean.descricaoBotao}" action="#{manutencaoEditoraMBean.cadastrar}"/>
+              <h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{manutencaoEditoraMBean.cancelar()}" immediate="true" style="width: 15%;" onclick="return cancelarOperacao();" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

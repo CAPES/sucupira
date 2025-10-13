@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Homologar Perda de Eficácia</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<h:form id="form">
+					
+						<div class="titulo">
+							Dados Básicos
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Instituição de Ensino:" /></b>
+						</div>
+							<div class="form-grid-3">
+							<h:outputText
+								value="#{homologarPerdaEficaciaProgramaMBean.obj.nomeIes}" />
+							</div>
+						</div>
+					
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Nome do Programa:" /></b>
+							</div>
+							<div class="form-grid-3">
+							<h:outputText
+								value="#{homologarPerdaEficaciaProgramaMBean.obj.nome}" />
+							</div>
+						</div>
+				
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Código:" /></b>
+							</div>
+							<div class="form-grid-3">
+							<h:outputText
+								value="#{homologarPerdaEficaciaProgramaMBean.obj.codigo}" />
+							</div>
+						</div>
+					
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Coordenador(a):" /></b>
+							</div>
+							<div class="form-grid-3">
+							<h:outputText
+								value="#{homologarPerdaEficaciaProgramaMBean.obj.coordenadorPrograma.pessoa.nmPessoa}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Área básica:" /></b>
+							</div>
+							<div class="form-grid-3">
+							<h:outputText
+								value="#{homologarPerdaEficaciaProgramaMBean.obj.areaConhecimento.areaConhecimento.nome}" />
+							</div>
+						</div>
+							
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Área avaliação:" /></b>
+							</div>
+							<div class="form-grid-3">
+							<h:outputText
+								value="#{homologarPerdaEficaciaProgramaMBean.obj.areaConhecimento.areaAvaliacao.nome}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Modalidade:" /></b>
+							</div>
+							<div class="form-grid-3">
+							<h:outputText
+								value="#{homologarPerdaEficaciaProgramaMBean.obj.modalidade.nome}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Modalidade de ensino:" /></b>
+							</div>
+							<div class="form-grid-3">
+							<h:outputText
+								value="#{homologarPerdaEficaciaProgramaMBean.obj.modalidadeEnsino.nome}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Data de Recomendação:" /></b>
+							</div>
+							<div class="form-grid-3">
+							<ui:repeat value="#{homologarPerdaEficaciaProgramaMBean.obj.cursos}" var="curso" >
+							
+							<h:outputText value="#{curso.dataRecomendacao}" />
+							
+							</ui:repeat>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Data de Publicação da portaria de reconhecimento:" /></b>
+							</div>
+							<div class="form-grid-3">
+							<h:outputText
+								value="#{homologarPerdaEficaciaProgramaMBean.obj.dataPublicacaoPortariaReconhecimento}" />
+							</div>
+						</div>
+					
+						
+						<div class="titulo">
+							Homologação
+						</div>
+												
+						<div class="form-container">
+							<div class="form-container">
+								<div class="form-grid-4 obrigatorio">
+									<h:outputLabel for="parecer" value="Justificativa/observações:"/>
+									<h:inputTextarea id="parecer" rows="5" maxlength="4000"  
+										value="#{homologarPerdaEficaciaProgramaMBean.obj.justificativaPerdaEficacia}"
+										onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdObservacao');" 
+										onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdObservacao');"
+										onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdObservacao');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdObservacao">${empty homologarPerdaEficaciaProgramaMBean.justificativaPerdaEficacia.length() ? '0' : homologarPerdaEficaciaProgramaMBean.justificativaPerdaEficacia.length()}</span>/4000
+								</div>
+							</div>
+						</div>
+					
+					    <br/>
+					   
+					    <div class="form-container">
+   					  		<div class="form-grid-4" align="center">
+	    						<h:commandButton styleClass="btn" id="homologar" style="width: 15%;"
+							      value="Homologar" action="#{homologarPerdaEficaciaProgramaMBean.homologar}">
+							      <f:param name="id_programa" value="#{homologarPerdaEficaciaProgramaMBean.obj.id}"/>
+	    						</h:commandButton>
+							<!--	<c:if test="#{homologarPerdaEficaciaProgramaMBean.isProrrogar}">
+									<h:commandButton styleClass="btn" id="retornar" style="width: 15%;"
+									  value="Prorrogar prazo" action="#{homologarPerdaEficaciaProgramaMBean.prorrogarPrazoPerdaEficacia()}">
+									</h:commandButton>
+								</c:if> -->
+	    						<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+	    						  action="#{homologarPerdaEficaciaProgramaMBean.iniciarConsultaHomologacao}"
+	    						  onclick="if(!cancelarOperacao()) return false">
+	    						</h:commandButton>
+  				          	</div>
+  					    </div>
+			
+					</h:form>
+					<br/>
+					
+			  	</div>
+		    </div>
+		    
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form2:justificativa")), function(i, val) {
+						 contarCaracteres(val, 'qtdJustificativa');
+					 });
+				});
+				
+				function recusarProposta(){	
+					return confirm('Deseja realmente recusar esta proposta?');
+				};
+			</script>
+			
+		</ui:define>
+	</ui:composition>
+
+</html>

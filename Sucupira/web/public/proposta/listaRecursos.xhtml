@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+		"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:ui="http://java.sun.com/jsf/facelets"
+			xmlns:f="http://java.sun.com/jsf/core"
+			xmlns:h="http://java.sun.com/jsf/html">
+
+<ui:composition>
+	<div class="form-container">
+		#{consultadorRecursoMBean.preencherListaRecursosByProponenteProposta()}
+		<div class="row">
+			<div class="col-md-12 table-responsive">
+				<h1>Recursos da Avaliação de Proposta</h1>
+				<h:panelGroup rendered="#{empty consultadorRecursoMBean.listaRecursos}">
+					<div class="row text-center">
+						<i>Não existem recursos para as suas propostas.</i>
+					</div>
+				</h:panelGroup>
+
+				<h:panelGroup rendered="#{not empty consultadorRecursoMBean.listaRecursos}">
+					<table class="table table-striped table-bordered">
+						<thead>
+						<tr>
+							<th>Nº/Ano da Proposta</th>
+							<th>Nº Processo SEI</th>
+							<th>Programa</th>
+							<th>Instituição de Ensino</th>
+							<th>Área de Avaliação</th>
+							<th></th>
+						</tr>
+						</thead>
+						<tbody>
+						<ui:repeat value="#{consultadorRecursoMBean.listaRecursos}" var="recurso">
+							<tr>
+								<td><h:outputText value="#{recurso.fichaAvaliacao.numeroAno}" /></td>
+								<td><h:outputText value="#{recurso.numeroProcessoSei}" /></td>
+								<td><h:outputText value="#{recurso.nomePrograma}" /></td>
+								<td><h:outputText value="#{recurso.instituicaoEnsino.nomeSigla}" /></td>
+								<td><h:outputText value="#{recurso.areaAvaliacao.nome}" /></td>
+								<td>
+									<h:link outcome="/public/proposta/visualizacaoRecurso?popup=true" rel="_blank"
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false" style="text-decoration: none;">
+										<span class="icone glyphicon glyphicon-search" title="Visualizar Dados da Proposta"/>
+										<f:param name="recurso" value="#{recurso.id}"/>
+										<f:param name="tipo" value="#{recurso.tipoAvaliacao.id}"/>
+									</h:link>
+								</td>
+							</tr>
+						</ui:repeat>
+						</tbody>
+					</table>
+				</h:panelGroup>
+			</div>
+		</div>
+	</div>
+</ui:composition>
+</html>

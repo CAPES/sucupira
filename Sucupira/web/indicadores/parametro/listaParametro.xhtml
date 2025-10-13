@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Parâmetros</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink action="#{parametroMBean.iniciarCadastro}">
+							<h:graphicImage value="/images/adicionar.png"/> 
+							Cadastrar Parâmetro de Indicador
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkNome" value="#{parametroMBean.checkNome}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Nome:" onclick="check('form:checkNome')"/>
+								<h:inputText maxlength="200" id="nome" label="Nome" onclick="check('form:checkNome')"
+									value="#{parametroMBean.nome}"/>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkUrl" value="#{parametroMBean.checkUrl}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Nome na URL:" onclick="check('form:checkUrl')"/>
+								<h:inputText maxlength="200" id="url" label="Nome na URL" onclick="check('form:checkUrl')"
+									value="#{parametroMBean.url}"/>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" style="width: 15%;" value="Consultar" id="btnConsultar"
+									action="#{parametroMBean.consultar}"/>																			
+								 <h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" id ="btnCancelar"
+									action="#{parametroMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" rendered="#{not empty parametroMBean.parametros}" >
+		        	<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel">
+		        			<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover
+								</span>
+							</div>
+							<div class="form-container">
+								<table class="listagem tablesorter">
+									<caption>Parâmetros de Indicadores</caption>
+								</table>
+								<div class="form-container">
+								</div>
+								<br/>
+								<c:if test="#{not empty parametroMBean.parametrosPreDefinidos}">
+								<div class="titulo cinza">
+				                	<h:outputText value="Parâmetros Pré-definidos"/>
+				                </div>
+								<table class="listagem tablesorter">
+									<thead>
+										<tr>
+											<th>Nome</th>
+											<th>Nome na URL</th>
+											<th class="noSorter" style="width:3%;"></th>
+										</tr>
+									</thead>
+									<ui:repeat var="p" value="#{parametroMBean.parametrosPreDefinidos}">
+										
+										<tr>
+											<td>
+												<h:outputText value="#{p.nome}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.url}"/>
+											</td>
+											
+											<td class="noSorter">
+												<h:link outcome="/indicadores/parametro/viewParametro?popup=true&amp;id_parametro=#{p.id}" rel="_blank" 
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:link>
+											</td>
+										</tr>
+									</ui:repeat>
+								</table>
+								<br/>
+								</c:if>
+								<c:if test="#{not empty parametroMBean.parametrosCriados}">
+								<div class="titulo cinza">
+				                	<h:outputText value="Parâmetros Criados"/>
+				                </div>
+								<table class="listagem tablesorter">
+									<thead>
+										<tr>
+											<th>Nome</th>
+											<th>Nome na URL</th>
+											<th class="noSorter" style="width:3%;"></th>
+											<th class="noSorter" style="width:3%;"></th>
+											<th class="noSorter" style="width:3%;"></th>
+										</tr>
+									</thead>
+									<ui:repeat var="p" value="#{parametroMBean.parametrosCriados}">
+										
+										<tr>
+											<td>
+												<h:outputText value="#{p.nome}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.url}"/>
+											</td>
+											
+											<td class="noSorter">
+												<h:link outcome="/indicadores/parametro/viewParametro?popup=true&amp;id_parametro=#{p.id}" rel="_blank" 
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:link>
+											</td>
+											
+											<td class="noSorter">
+												<h:commandLink action="#{parametroMBean.preAlterar(p)}">
+													<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+												</h:commandLink>
+											</td>
+											
+											<td class="noSorter">
+												<h:commandLink action="#{parametroMBean.remover(p)}"  onclick="if(!removerInformacao()) return false">
+													<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" />
+												</h:commandLink>
+											</td>
+										</tr>
+									</ui:repeat>
+								</table>
+								</c:if>
+							</div>
+							
+		        		</div>
+		        	</div>
+		        </h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

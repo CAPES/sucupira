@@ -1,0 +1,113 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+  xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:h="http://java.sun.com/jsf/html">
+
+<ui:composition>
+  <ui:repeat value="#{viewDiscenteMBean.dadosBolsa.bolsasSacDTO}" var="bolsasSac" varStatus="ordem">
+    <h:form id="formModalPagamentosSac${ordem.index}">
+      <div id="modalPagamentosSac${ordem.index}" title="Dados da Bolsa">
+        <h:panelGroup id="pagamentosSac">
+          <div class="form-container">
+            <div class="form-grid-1">
+              <b><h:outputText value="Nome da Bolsa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSac.nomeBolsa}" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Sigla da Bolsa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSac.siglaBolsa}" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Instituição de Ensino:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSac.siglaIes}" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Modalidade:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSac.modalidadeBolsa}" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Situação da Bolsa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSac.situacaoBolsa}" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Período:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSac.inicioBolsa}">
+                <f:converter converterId="xmlGregorianCalendarConverter" />
+              </h:outputText>
+              a
+              <h:outputText value="#{bolsasSac.fimBolsa}">
+                <f:converter converterId="xmlGregorianCalendarConverter" />
+              </h:outputText>
+            </div>
+
+            <table class="listagem">
+              <caption>Pagamentos</caption>
+              <thead>
+                <tr>
+                  <th><h:outputText value="Valor" /></th>
+                  <th><h:outputText value="Status do Pagamento" /></th>
+                  <th><h:outputText value="Data do Pagamento" /></th>
+                  <th><h:outputText value="Data de Referência" /></th>
+                  <th><h:outputText value="Tipo do Pagamento" /></th>
+                  <th><h:outputText value="Tipo de Lançamento" /></th>
+                </tr>
+              </thead>
+              <tbody>
+                <ui:repeat value="#{bolsasSac.listaPagamentos}" var="pagamentoSac">
+                  <tr>
+                    <td><h:outputText value="#{pagamentoSac.moeda} #{pagamentoSac.valor}" /></td>
+                    <td><h:outputText value="#{pagamentoSac.statusPagamento}" /></td>
+                    <td><h:outputText value="#{pagamentoSac.dataPagamento}">
+                        <f:converter converterId="xmlGregorianCalendarConverter" />
+                      </h:outputText>
+                    </td>
+                    <td>
+                      <h:outputText value="#{pagamentoSac.dataReferencia}">
+                        <f:converter converterId="xmlGregorianCalendarConverter" />
+                      </h:outputText>
+                    </td>
+                    <td><h:outputText value="#{pagamentoSac.tipoPagamento}" /></td>
+                    <td><h:outputText value="#{pagamentoSac.tipoLancamento}" /></td>
+                  </tr>
+                </ui:repeat>
+              </tbody>
+            </table>
+          </div>
+        </h:panelGroup>
+      </div>
+    </h:form>
+
+    <script type="text/javascript">
+  	jQuery(getId("modalPagamentosSac${ordem.index}")).dialog({
+  		width: 800,
+  		height: 400,
+  		resizable: false,
+      	modal: true,
+          autoOpen: false
+      });
+  
+  	$(function(){
+  	    $('#linkPagamentosSac${ordem.index}').click(function() {
+  	    	jQuery(getId("modalPagamentosSac${ordem.index}")).dialog("open");
+  	    });
+  	});
+    </script>
+  </ui:repeat>
+</ui:composition>
+</html>

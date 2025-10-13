@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich">
+<!--Visualiza a diligencia via situação da proposta. Algumas informações de diligencias são salvas por meio de situação-->
+<composite:interface>
+    <composite:attribute name="diligencias"
+                         shortDescription="Coleção contendo as diligências associadas a proposta"/>
+	<composite:attribute name="tipoDiligenciaDocumental"
+						 shortDescription="Exibe qual tipo de diligencia Documental está sendo feita. Sendo 0 para criação e 1 para resposta"/>
+</composite:interface>
+<composite:implementation>
+    <div class="form-container">
+<!--        <h:form id="viewDiligencia">-->
+            <h:panelGroup>
+                <rich:collapsiblePanel header="DILIGÊNCIA DOCUMENTAL" switchType="client" expanded="false">
+					<ui:repeat var="d" value="#{cc.attrs.diligencias}" varStatus="status">
+						<div style="padding: 10px; border-bottom: #{(status.index + 1) % 2 == 0 ? '1px solid black' : 'none'};">
+							<div class="form-container">
+								<div class="form-grid-4 ">
+									<h:outputLabel rendered="#{d.tipo.isDiligenciaDocumentalCriada()}" for="justificativa" value="Justificativa para Criação da Diligência"/>
+									<h:outputLabel rendered="#{d.tipo.isDiligenciaDocumentalResposta()}" for="justificativa" value="Justificativa para Resposta da Diligência"/>
+									<h:inputTextarea id="justificativa" rows="5"
+													 value="#{d.descricao}"
+													 disabled="true"/>
+								</div>
+								<h:panelGroup rendered="#{not empty d.idDocumento}" class="form-grid-4 ">
+									<table class="listagem">
+										<caption>Documento Anexado à Diligência</caption>
+										<h:panelGroup>
+											<tr>
+												<td>
+													<h:commandLink action="#{arquivoMBean.recuperaArquivo(d.idDocumento)}"
+																   value="#{arquivoMBean.recuperaInformacoesArquivo(d.idDocumento).nome}"/>
+												</td>
+											</tr>
+										</h:panelGroup>
+									</table>
+								</h:panelGroup>
+							</div>
+							<br/>
+						</div>
+					</ui:repeat>
+                </rich:collapsiblePanel>
+            </h:panelGroup>
+<!--        </h:form>-->
+    </div>
+</composite:implementation>
+</html>

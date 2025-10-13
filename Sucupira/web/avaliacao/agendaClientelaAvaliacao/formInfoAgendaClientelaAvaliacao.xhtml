@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:navigationTabsButtons="http://java.sun.com/jsf/composite/navigationTabsButtons">
+
+	<ui:composition template="/avaliacao/clientela/template/baseClientelaAvaliacao.xhtml">
+	
+		<ui:define name="navigationTabs">
+			<navigationTabsButtons:navigationTabs nrAbaAtual="3" managedBean="#{clientelaAvaliacaoMBean}" />
+		</ui:define>
+	
+		<ui:define name="formContent">					
+			<div class="titulo">
+				Dados da Clientela
+			</div>
+													
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Período de Avaliação"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText id="periodoAvaliacao" value="#{clientelaAvaliacaoMBean.obj.periodoAvaliacao.nmPeriodoAvaliacao}"/>
+				</div>
+			</div>
+										
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Etapa de Avaliação:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText id="etapaAvaliacao" value="#{clientelaAvaliacaoMBean.obj.etapaAvaliacao.nmEtapaAvaliacao}"/>
+				</div>	
+			</div>	
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Área de Avaliação:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText id="areaAvaliacao" value="#{clientelaAvaliacaoMBean.obj.areaAvaliacao.nome}"/>
+				</div>	
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Modalidade:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText id="modalidade" value="#{clientelaAvaliacaoMBean.obj.modalidade.nome}" rendered="#{clientelaAvaliacaoMBean.obj.modalidade.id != 0}"/>
+					<h:outputText id="modalidadeAmbos" value="AMBAS" rendered="#{clientelaAvaliacaoMBean.obj.modalidade.id == 0}"/>
+				</div>	
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Tipo de Comissão:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText id="tipoComissao" value="#{clientelaAvaliacaoMBean.tipoEtapa.nmTipoEtapa}"/>
+				</div>	
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Evento Associado:"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText id="eventoAssociado" value="#{clientelaAvaliacaoMBean.obj.eventoSAE.nmEvento}"/>
+				</div>	
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 14%;">
+					<b><h:outputText value="Período"/></b>
+				</div>
+				<div class="form-grid-3">
+					<h:outputText value="#{clientelaAvaliacaoMBean.obj.dataInicial}">
+						<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+					</h:outputText>
+					<h:outputText value=" a "/>
+					<h:outputText value="#{clientelaAvaliacaoMBean.obj.dataFinal}">
+						<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+					</h:outputText>
+				</div>	
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-4">
+					
+					<div class="titulo">
+						<h:outputText value="Propostas Associadas"/>
+						-
+						<h:outputText value="#{clientelaAvaliacaoMBean.listaPropostasMarcadas.size()}"/>
+					</div>
+					<div align="center">
+						<table class="listagem tablesorter" style="width: 100%;" >
+						<tr style="background-color: #ff6721">
+						<td style="text-align: center; width: 3%;">
+								As propostas destacadas em cores se encontram SUSPENSAS
+							 </td>
+						</tr>
+						</table>							
+						</div>
+					<table class="listagem">
+						<thead>
+							<tr>
+								<th>Número/Ano</th>
+								<th>Programa</th>
+								<th>IES</th>
+								<th>Coordenador</th>
+								<th>Área de Avaliação</th>
+								<th>Modalidade</th>
+								<th>Situação</th>
+								<th class="noSorter"></th>
+							</tr>
+						</thead>
+					
+						<ui:repeat value="#{clientelaAvaliacaoMBean.listaPropostasMarcadas}" var="p">
+							<tr style="#{p.suspensa == false ? '' : 'background-color: #ff6721'}">
+								<td>
+									<h:outputText value="#{p.numeroAno}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.descricaoPrograma}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.intituicaoEnsino.instituicao.sgInstituicaoEnsino}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.pessoa.nmPessoa}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.areaAvaliacao.nome}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.modalidade.nome}"/>
+								</td>
+								<td>
+									<h:outputText value="#{p.situacao.tipo.nome}"/>
+								</td>
+								<td class="noSorter">
+									<h:commandLink action="#{consultadorPropostaMBean.visualizar(p)}">
+										<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+									</h:commandLink>
+								</td>
+							</tr>
+						</ui:repeat>
+					</table>
+					<br/>
+					
+					<div class="titulo">
+						<h:outputText value="Consultores Associados"/>
+						-
+						<h:outputText value="#{clientelaAvaliacaoMBean.qtdConsultoresAssociadas}" />
+			        </div>
+			        
+			        <table class="listagem">
+						<thead>
+							<tr>
+								<h:panelGroup rendered="#{clientelaAvaliacaoMBean.tipoEtapa.homologacaoCTC}">
+									<th>Relator</th>
+								</h:panelGroup>
+								<th>Documento</th>
+								<th>Nome do Consultor</th>
+								<th>Instituição de Ensino</th>
+							</tr>
+						</thead>
+						
+						<ui:repeat value="#{clientelaAvaliacaoMBean.listaConsultores}" var="p">
+							<h:panelGroup rendered="#{p.selecionado}">
+								<tr>
+									<h:panelGroup rendered="#{clientelaAvaliacaoMBean.tipoEtapa.homologacaoCTC}">
+										<td>
+											<h:outputText value="SIM" rendered="#{p.relator}" />
+											<h:outputText value="NÃO" rendered="#{!p.relator}" />
+										</td>
+									</h:panelGroup>
+									<td>
+										<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+										-
+										<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.numeroIdentificadorRegistrado}"/>
+									</td>
+									
+									<td>
+										<h:outputText value="#{p.subPapel.pessoa.nmPessoa} "/> 
+										<b><h:outputText value=" (Coordenador de Área)" 
+											rendered="#{clientelaAvaliacaoMBean.isCoordenadorArea(p.subPapel.pessoa.id)}"/></b>
+										<b><h:outputText value=" (Coordenador Adjunto de Programas Acadêmicos)" 
+											rendered="#{clientelaAvaliacaoMBean.isCoordenadorAreaAdjunto(p.subPapel.pessoa.id)}"/></b>
+										<b><h:outputText value=" (Coordenador Adjunto de Programas Profissionais)" 
+											rendered="#{clientelaAvaliacaoMBean.isCoordenadorAreaAdjuntoProfissional(p.subPapel.pessoa.id)}"/></b>
+									</td>
+									
+									<td>
+										<h:outputText value="#{p.superPapel.pessoa.nmPessoa}"/>
+									</td>
+								</tr>
+							</h:panelGroup>
+						</ui:repeat>
+					</table>
+			        
+				</div>
+			</div>	
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<navigationTabsButtons:navigationButtons nrAbaAtual="3" isSalvarContinuar="false" managedBean="#{clientelaAvaliacaoMBean}"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

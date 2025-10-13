@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+  xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:h="http://java.sun.com/jsf/html">
+
+<ui:composition>
+  <ui:repeat value="#{viewDiscenteMBean.dadosBolsa.bolsasSgbFndeDTO}" var="bolsasSgbFnde" varStatus="ordem">
+    <h:form id="formModalPagamentosSgbFnde${ordem.index}">
+      <div id="modalPagamentosSgbFnde${ordem.index}" title="Dados da Bolsa">
+        <h:panelGroup id="pagamentosSgbFnde">
+          <div class="form-container">
+            <div class="form-grid-1">
+              <b><h:outputText value="Nome da Bolsa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="-" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Sigla da Bolsa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSgbFnde.siglaBolsa}" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Instituição de Ensino:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSgbFnde.siglaIes}" rendered="#{not empty bolsasSgbFnde.siglaIes}" />
+              <h:outputText value="-" rendered="#{empty bolsasSgbFnde.siglaIes}" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Modalidade:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSgbFnde.modalidadeBolsa}" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Situação da Bolsa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="-" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Período:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsasSgbFnde.inicioBolsa}">
+                <f:converter converterId="xmlGregorianCalendarConverter" />
+              </h:outputText>
+              a
+              <h:outputText value="#{bolsasSgbFnde.fimBolsa}">
+                <f:converter converterId="xmlGregorianCalendarConverter" />
+              </h:outputText>
+            </div>
+
+            <table class="listagem">
+              <caption>Pagamentos</caption>
+              <thead>
+                <tr>
+                  <th><h:outputText value="Valor" /></th>
+                  <th><h:outputText value="Status do Pagamento" /></th>
+                  <th><h:outputText value="Data do Pagamento" /></th>
+                  <th><h:outputText value="Data de Referência" /></th>
+                  <th><h:outputText value="Tipo do Pagamento" /></th>
+                  <th><h:outputText value="Tipo de Lançamento" /></th>
+                </tr>
+              </thead>
+              <tbody>
+                <ui:repeat value="#{bolsasSgbFnde.listaPagamentos}" var="pagamentoSgbFnde">
+                  <tr>
+                    <td><h:outputText value="R$ #{pagamentoSgbFnde.valor}" /></td>
+                    <td><h:outputText value="-" /></td>
+                    <td><h:outputText value="-" /></td>
+                    <td>
+                      <h:outputText value="#{pagamentoSgbFnde.dataReferencia}">
+                        <f:converter converterId="stringDateConverter" />
+                      </h:outputText>
+                    </td>
+                    <td><h:outputText value="-" /></td>
+                    <td><h:outputText value="-" /></td>
+                  </tr>
+                </ui:repeat>
+              </tbody>
+            </table>
+          </div>
+        </h:panelGroup>
+      </div>
+    </h:form>
+
+    <script type="text/javascript">
+  	jQuery(getId("modalPagamentosSgbFnde${ordem.index}")).dialog({
+  		width: 800,
+  		height: 400,
+  		resizable: false,
+      	modal: true,
+          autoOpen: false
+      });
+  
+  	$(function(){
+  	    $('#linkPagamentosSgbFnde${ordem.index}').click(function() {
+  	    	jQuery(getId("modalPagamentosSgbFnde${ordem.index}")).dialog("open");
+  	    });
+  	});
+    </script>
+  </ui:repeat>
+</ui:composition>
+</html>

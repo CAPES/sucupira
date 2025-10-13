@@ -1,0 +1,122 @@
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+  <ui:composition template="/layout/public/base_publica_geral.xhtml">
+	
+	<ui:define name="pos_barra_topo">
+	  <div class="container-fluid" id="cabecalho">
+	    <div class="row">
+	      <div class="col-sm-8 col-md-8 col-lg-9">
+	        <h1 class="logo logo-img"><a>Plataforma Sucupira</a></h1>
+	      </div>
+	    </div>
+	  </div>
+	</ui:define>
+	  
+	<ui:define name="conteudo-relatorio">
+	  <h:form id="form">				
+		#{financiadorPublicoMBean.visualizar()}
+	    <div class="row">
+       	  <div class="col-xs-12">
+            <div class="conteudo-container">
+   		      <h1>Dados do Financiador</h1>
+   		      <div class="conteudo">
+   		        <fieldset>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">
+   		                <h:outputText id="tipoIdentificador" value="#{financiadorPublicoMBean.financiador.tpIdentificador}:" />
+   		              </label>
+   		            </div>
+   		            <div class="col-md-10">
+   		              <h:outputText id="dsIdentificador" value="#{financiadorPublicoMBean.financiador.dsIdentificador}"/>
+   		            </div>
+   		          </div>
+   		          <div class="row">
+   		            <div class="col-md-2">
+   		              <label class="control-label">Financiador:</label>
+   		            </div>
+   		            <div class="col-md-10">
+   		              <h:outputText id="financiador" value="#{financiadorPublicoMBean.financiador.nome}"/>
+   		            </div>
+   		          </div>
+   		          <h:panelGroup rendered="#{financiadorPublicoMBean.financiador.pessoaJuridica != null}">
+   		            <div class="row">
+   		              <div class="col-md-2">
+   		                <label class="control-label">Status Jurídico:</label>
+   		              </div>
+   		              <div class="col-md-10">
+   		                <h:outputText id="statusJurdico" value="#{financiadorPublicoMBean.financiador.pessoaJuridica.naturezaJuridica.cdNaturezaJuridica}"/>
+   		                <h:outputText rendered="#{empty financiadorPublicoMBean.financiador.pessoaJuridica.naturezaJuridica.cdNaturezaJuridica}" value="-"/>
+   		              </div>
+   		            </div>
+   		            <div class="row">
+   		              <div class="col-md-2">
+   		                <label class="control-label">Tipo de Natureza Jurídica:</label>
+   		              </div>
+   		              <div class="col-md-10">
+   		                <h:outputText id="tipoNaturezaJuridica" value="#{financiadorPublicoMBean.financiador.pessoaJuridica.naturezaJuridica.tipoNaturezaJuridica.nmTipoNaturezaJuridica}"/>
+   		                <h:outputText rendered="#{empty financiadorPublicoMBean.financiador.pessoaJuridica.naturezaJuridica.tipoNaturezaJuridica.nmTipoNaturezaJuridica}" value="-"/>
+   		              </div>
+   		            </div>
+   		            <div class="row">
+   		              <div class="col-md-2">
+   		                <label class="control-label">Natureza Jurídica:</label>
+   		              </div>
+   		              <div class="col-md-10">
+   		                <h:outputText id="naturezaJuridica" value="#{financiadorPublicoMBean.financiador.pessoaJuridica.naturezaJuridica.nmNaturezaJuridica}"/>
+   		                <h:outputText rendered="#{empty financiadorPublicoMBean.financiador.pessoaJuridica.naturezaJuridica.nmNaturezaJuridica}" value="-"/>
+   		              </div>
+   		            </div>
+   		            <div class="row">
+   		              <div class="col-md-2">
+   		                <label class="control-label">País:</label>
+   		              </div>
+   		              <div class="col-md-10">
+   		                <h:outputText id="pais" value="#{financiadorPublicoMBean.financiador.pais}"/>
+   		              </div>
+   		            </div>
+   		            <div class="row">
+   		              <div class="col-md-2">
+   		                <label class="control-label">Site:</label>
+   		              </div>
+   		              <div class="col-md-10">
+						<h:outputLink value="#{financiadorPublicoMBean.financiador.pessoaJuridica.enderecoUrl.dsUrl}" target="_blank">
+						  <h:outputText id="site" value="#{financiadorPublicoMBean.financiador.pessoaJuridica.enderecoUrl.dsUrl}" />
+						</h:outputLink>
+						<h:outputText rendered="#{empty financiadorPublicoMBean.financiador.pessoaJuridica.enderecoUrl.dsUrl}" value="-"/>
+   		              </div>
+   		            </div>
+   		          </h:panelGroup>
+   		          <h:panelGroup rendered="#{financiadorPublicoMBean.financiador.pessoaFisica != null}">
+   		            <div class="row">
+   		              <div class="col-md-2">
+   		                <label class="control-label">Sexo:</label>
+   		              </div>
+   		              <div class="col-md-10">
+   		                <h:outputText id="sexo" value="#{financiadorPublicoMBean.financiador.pessoaFisica.descricaoTpGenero}"/>
+   		              </div>
+   		            </div>
+   		            <div class="row">
+   		              <div class="col-md-2">
+   		                <label class="control-label">País:</label>
+   		              </div>
+   		              <div class="col-md-10">
+   		                <h:outputText id="paisPessoaFisica" value="#{financiadorPublicoMBean.financiador.pais}"/>
+   		              </div>
+   		            </div>
+   		          </h:panelGroup>
+   		        </fieldset>
+   		      </div>
+   		    </div>
+   		  </div>
+   		</div>
+	  </h:form>
+	</ui:define>
+  </ui:composition>
+</html>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:t="http://myfaces.apache.org/tomahawk"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_portal.xhtml">
+  <ui:define name="caminhoPagina">
+    <sucupira:linkModulo>
+      <li>Solicitação de Mudança de Solicitação</li>
+    </sucupira:linkModulo>
+  </ui:define>
+
+  <ui:define name="conteudo">
+    <h:form id="form" enctype="multipart/form-data">
+      <div class="grid_16 painel azul">
+        <div class="conteudo-painel">
+          <div class="titulo">Confirmação da Solicitação</div>
+          <div class="form-container">
+            <div class="form-grid-1" style="width: 15%;">
+              <b><h:outputText value="Número/Ano:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.numeroAno}" />
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-grid-1" style="width: 15%;">
+              <b><h:outputText value="Instituição de Ensino:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.programaInstituicaoEnsino.instituicaoEnsino.nmPessoa}" />
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-grid-1" style="width: 15%;">
+              <b><h:outputText value="Programa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.programaInstituicaoEnsino.programa.nome}" />
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-grid-1" style="width: 15%;">
+              <b><h:outputText value="Coordenador de Programa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.programaInstituicaoEnsino.programa.coordenadorPrograma.relacionamento.subPapel.pessoa.nmPessoa}" />
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-grid-1" style="width: 15%;">
+              <b><h:outputText value="Tipo de Solicitação:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.tipo.descricao}" />
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-grid-1" style="width: 15%;">
+              <b><h:outputText value="Data da Solicitação:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.dataSolicitacao}" />
+            </div>
+          </div>
+          <h:panelGroup rendered="#{solicitarMudancaModalidadeMBean.obj.dataMudanca != null}">
+	          <div class="form-container">
+	            <div class="form-grid-1" style="width: 15%;">
+	              <b><h:outputText value="Data da Mudança:" /></b>
+	            </div>
+	            <div class="form-grid-3">
+	              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.dataMudanca}" />
+	            </div>
+	          </div>
+          </h:panelGroup>
+          <div class="form-container">
+            <div class="form-grid-1" style="width: 15%;">
+              <b><h:outputText value="Situação:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.status.descricao}" />
+            </div>
+          </div>
+          
+          <c:if test="#{solicitarMudancaModalidadeMBean.mudancaModalidade}">
+	          <div class="form-container">
+	            <div class="form-grid-1" style="width: 15%;">
+	              <b><h:outputText value="Antiga Modalidade do Programa:" /></b>
+	            </div>
+	            <div class="form-grid-3">
+	              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.modalidadeOrigem}" />
+	            </div>
+	          </div>
+	          <div class="form-container">
+	            <div class="form-grid-1" style="width: 15%;">
+	              <b><h:outputText value="Nova Modalidade do Programa:" /></b>
+	            </div>
+	            <div class="form-grid-3">
+	              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.modalidadeDestino}" />
+	            </div>
+	          </div>
+	      </c:if>
+          
+          <c:if test="#{solicitarMudancaModalidadeMBean.obj.solicitacaoAlteracaoPrograma.mundancaModalidadeEnsino}">
+          	<div class="form-container">
+	            <div class="form-grid-1" style="width: 15%;">
+	              <b><h:outputText value="Antiga Modalidade de Ensino do Programa:" /></b>
+	            </div>
+	            <div class="form-grid-3">
+	              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.modalidadeEnsinoOrigem}" />
+	            </div>
+            </div>
+            <div class="form-container">
+	            <div class="form-grid-1" style="width: 15%;">
+	              <b><h:outputText value="Nova Modalidade de Ensino do Programa:" /></b>
+	            </div>
+	            <div class="form-grid-3">
+	              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.modalidadeEnsinoDestino}" />
+	            </div>
+            </div>
+          </c:if>
+          
+          <c:if test="#{solicitarMudancaModalidadeMBean.mudancaModalidade}">
+	          <div class="form-container">
+	            <div class="form-grid-1" style="width: 15%;">
+	              <b><h:outputText value="Origem da Solicitação:" /></b>
+	            </div>
+	            <div class="form-grid-3">
+	              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.tipoOrigemSolicitacao.nome}" />
+	            </div>
+	          </div>
+          </c:if>
+          
+          <div class="form-container">
+            <div class="form-grid-1" style="width: 15%;">
+              <b><h:outputText value="Justificativa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{solicitarMudancaModalidadeMBean.obj.descricao}" />
+            </div>
+          </div>
+          <c:if test="#{solicitarMudancaModalidadeMBean.moduloCoordenadorPrograma}">
+            <sucupira:link label="Portal do Coordenador"/>
+          </c:if>
+          <c:if test="#{solicitarMudancaModalidadeMBean.moduloProReitor}">
+            <sucupira:link label="Portal do Pró-Reitor"/>
+          </c:if>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

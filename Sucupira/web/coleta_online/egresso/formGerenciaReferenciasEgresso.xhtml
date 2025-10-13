@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:ui="http://java.sun.com/jsf/facelets"
+	  xmlns:h="http://java.sun.com/jsf/html"
+	  xmlns:f="http://java.sun.com/jsf/core"
+	  xmlns:rich="http://richfaces.org/rich"
+	  xmlns:c="http://java.sun.com/jsp/jstl/core"
+	  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_coleta.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Egresso</li>
+			<li>Gerenciar Referências</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo_portal">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">Dados do Egresso</div>
+					<div class="form-container">
+						<div class="form-grid-4">
+							<b><h:outputText value="Programa: " /></b>
+							<h:outputText value="#{gerenciaReferenciasEgressoMBean.obj.programa.nome}" />
+						</div>
+						<div class="form-grid-4">
+							<b><h:outputText value="Nome: " /></b>
+							<h:outputText value="#{gerenciaReferenciasEgressoMBean.obj.pessoa.nmPessoa}" />
+						</div>
+						<div class="form-grid-4">
+							<b><h:outputText value="Documento: " /></b>
+							<h:outputText value="#{gerenciaReferenciasEgressoMBean.obj.pessoa.tipoIdentificador.dsTipoIdentificador}" /> -
+							<h:outputText value="#{gerenciaReferenciasEgressoMBean.obj.pessoa.dsIdentificadorRegistrado}" />
+						</div>
+						<div class="form-grid-4">
+							<b><h:outputText value="E-mail: " /></b>
+							<h:outputText value="#{gerenciaReferenciasEgressoMBean.obj.pessoa.correioEletronico.dsCorreioEletronico}" />
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkAno" value="#{gerenciaReferenciasEgressoMBean.checkAno}"
+													 onclick="check('form:checkAno'), notcheck('form:checkPeriodo')">
+								<f:ajax event="change" execute="@form" listener="#{gerenciaReferenciasEgressoMBean.limpaPeriodo()}" render="form:periodoInicial form:periodoFinal form:ano"/>
+							</h:selectBooleanCheckbox>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-3" style="width: 12%;" >
+								<h:outputLabel for="ano" value="Ano"/>
+								<h:inputText id="ano" label="Ano" value="#{gerenciaReferenciasEgressoMBean.anoReferencias}"
+											 maxlength="4" alt="9999" onclick="check('form:checkAno'), notcheck('form:checkPeriodo')">
+									<f:ajax event="focus" execute="@form" listener="#{gerenciaReferenciasEgressoMBean.limpaPeriodo()}" render="form:periodoInicial form:periodoFinal form:ano"/>
+								</h:inputText>
+							</div>
+						</div>
+						<h:panelGroup>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPeriodo" value="#{gerenciaReferenciasEgressoMBean.checkPeriodo}"
+															 onclick="check('form:checkPeriodo'), notcheck('form:checkAno'), limparCampo('form:ano')"/>
+								</div>
+								<div class="form-grid-2"  onclick="check('form:checkPeriodo'), notcheck('form:checkAno'), limparCampo('form:ano')">
+									<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+									<rich:calendar converter="dateConverterPeriodo"  id="periodoInicial" datePattern="dd/MM/yyyy" inputStyle="width: 20%;"
+												   value="#{gerenciaReferenciasEgressoMBean.dataInicial}" enableManualInput="true" title="Data Inicial"
+												   oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+									à
+									<rich:calendar converter="dateConverterPeriodo"  id="periodoFinal" datePattern="dd/MM/yyyy" inputStyle="width: 20%;"
+												   value="#{gerenciaReferenciasEgressoMBean.dataFinal}" enableManualInput="true" title="Data Final"
+												   oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar" value="Consultar"
+												 action="#{gerenciaReferenciasEgressoMBean.atualizarReferencias}" style="width: 15%;" />
+								&nbsp;
+								<h:commandButton styleClass="btn" id="btnCancelar1" style="width: 15%;" value="Cancelar"
+												 action="#{gerenciaReferenciasEgressoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<h:panelGroup id="referencias">
+						<br/>
+						<rich:collapsiblePanel header="Referências de Produção (${gerenciaReferenciasEgressoMBean.producoes.size()})" switchType="client" expanded="false">
+							<h:panelGroup rendered="#{empty gerenciaReferenciasEgressoMBean.producoes}">
+								<b>Não existem Referências de Produção para o Egresso.</b>
+							</h:panelGroup>
+							<h:panelGroup rendered="#{not empty gerenciaReferenciasEgressoMBean.producoes}">
+								<table class="listagem">
+									<thead>
+									<tr>
+										<th>Tipo de Produção</th>
+										<th>Nome da Produção</th>
+										<th>Ano</th>
+										<th></th>
+									</tr>
+									</thead>
+									<tbody>
+									<c:forEach items="#{gerenciaReferenciasEgressoMBean.producoes}" var="p">
+										<tr>
+											<td><h:outputText value="#{p.tipo.nome}"/></td>
+											<td><h:outputText value="#{p.nome}"/></td>
+											<td>
+												<h:outputText value="#{p.dataProducao}">
+													<f:convertDateTime pattern="yyyy" />
+												</h:outputText>
+						                    </td>
+											<td width="1%">
+												<h:commandLink action="#{producaoMBean.preAlterar}" target="_blank">
+													<h:graphicImage value="/images/selecionar.png" alt="Alterar" title="Alterar"/>
+													<f:param name="idProducao" value="#{p.id}"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</c:forEach>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</rich:collapsiblePanel>
+		
+						<br/>
+						<rich:collapsiblePanel header="Referências de Projeto de Pesquisa (${gerenciaReferenciasEgressoMBean.projetosPesquisa.size()})" switchType="client" expanded="false">
+							<h:panelGroup rendered="#{empty gerenciaReferenciasEgressoMBean.projetosPesquisa}">
+								<b>Não existem Referências de Projeto de Pesquisa para o Egresso.</b>
+							</h:panelGroup>
+							<h:panelGroup rendered="#{not empty gerenciaReferenciasEgressoMBean.projetosPesquisa}">
+								<table class="listagem">
+									<thead>
+									<tr>
+										<th>Projeto de Pesquisa</th>
+										<th>Situação</th>
+										<th>Inicio</th>
+										<th>Período de Atuação</th>
+										<th></th>
+									</tr>
+									</thead>
+									<tbody>
+									<c:forEach items="#{gerenciaReferenciasEgressoMBean.projetosPesquisa}" var="p">
+										<tr>
+											<td><h:outputText value="#{p.nome}"/></td>
+											<td style="width:15%;"><h:outputText value="#{p.situacaoAtual.situacao.nome}"/></td>
+											<td style="width:15%;">
+												<h:outputText value="#{p.dataInicio}">
+												   <f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText>
+											</td>
+	
+											<td>
+												<h:outputText value="#{gerenciaReferenciasEgressoMBean.getMembroDataInicio(p.id)}"/> a
+												<h:outputText rendered="#{gerenciaReferenciasEgressoMBean.getMembroDataFim(p.id) != null}" value="#{gerenciaReferenciasEgressoMBean.getMembroDataFim(p.id)}"/>
+												<h:outputText rendered="#{gerenciaReferenciasEgressoMBean.getMembroDataFim(p.id) == null}" value="-"/>
+											</td>
+											<td width="1%">
+												<h:commandLink action="#{projetoPesquisaMBean.preAlterar}" target="_blank">
+													<h:graphicImage value="/images/selecionar.png" alt="Alterar" title="Alterar"/>
+													<f:param name="id_projeto" value="#{p.id}"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</c:forEach>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</rich:collapsiblePanel>
+		
+						<br/>
+						<rich:collapsiblePanel header="Referências de Trabalho de Conclusão (${gerenciaReferenciasEgressoMBean.trabalhosConclusao.size()})" switchType="client" expanded="false">
+							<h:panelGroup rendered="#{empty gerenciaReferenciasEgressoMBean.trabalhosConclusao}">
+								<b>Não existem Referências de Trabalho de Conclusão para o Egresso.</b>
+							</h:panelGroup>
+							<h:panelGroup rendered="#{not empty gerenciaReferenciasEgressoMBean.trabalhosConclusao}">
+								<table class="listagem">
+									<thead>
+									<tr>
+										<th>Tipo de Participação</th>
+										<th>Trabalho de Conclusão</th>
+										<th>Tipo de Trabalho</th>
+										<th></th>
+									</tr>
+									</thead>
+									<tbody>
+									<c:forEach items="#{gerenciaReferenciasEgressoMBean.trabalhosConclusao}" var="t">
+										<tr>
+											<td>Membro da Banca</td>
+											<td><h:outputText value="#{t.producao.nome}"/></td>
+											<td><h:outputText value="#{t.producao.subtipo.nome}"/></td>
+											<td width="1%">
+												<h:commandLink action="#{manutencaoTrabalhoConclusaoMBean.preAlterar}" title="Alterar" target="_blank">
+													<f:param name="id_trabalho" value="#{t.id}" />
+													<h:graphicImage value="/images/selecionar.png" />
+												</h:commandLink>
+											</td>
+										</tr>
+									</c:forEach>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</rich:collapsiblePanel>
+		
+						<br/>
+						<rich:collapsiblePanel header="Referências de Turmas (${gerenciaReferenciasEgressoMBean.docentesTurma.size()})" switchType="client" expanded="false">
+							<h:panelGroup rendered="#{empty gerenciaReferenciasEgressoMBean.docentesTurma}">
+								<b>Não existem Referências de Turmas para o Egresso.</b>
+							</h:panelGroup>
+							<h:panelGroup rendered="#{not empty gerenciaReferenciasEgressoMBean.docentesTurma}">
+								<table class="listagem">
+									<thead>
+									<tr>
+										<th>Período/Ano</th>
+										<th>Nome</th>
+										<th>Disciplina</th>
+										<th>Nível</th>
+										<th></th>
+									</tr>
+									</thead>
+									<tbody>
+									<c:forEach items="#{gerenciaReferenciasEgressoMBean.docentesTurma}" var="t">
+										<tr>
+											<td><h:outputText value="#{t.turma.periodoAno}"/></td>
+											<td><h:outputText value="#{t.turma.nome}"/></td>
+											<td><h:outputText value="#{t.turma.disciplina.nome}"/></td>
+											<td><h:outputText value="#{gerenciaReferenciasEgressoMBean.mapaTurmas.get(t.turma.id)}"/></td>
+											<td width="1%">
+												<h:commandLink action="#{turmaMBean.preAlterar}" target="_blank">
+													<h:graphicImage value="/images/selecionar.png" alt="Alterar" title="Alterar"/>
+													<f:param name="id_turma" value="#{t.turma.id}"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</c:forEach>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</rich:collapsiblePanel>
+					</h:panelGroup>
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="voltar" value="Voltar" onclick="window.history.go(-1); return false;" style="width: 15%;"/>
+						</div>
+					</div>
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+	<ui:composition template="#{registroEntradaMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<style>
+				.linhaVermelha td{
+					background-color: #EE5549  ;
+				}
+			</style>
+			<h:form id="form">					
+				<div class="conteudo-painel">
+					#{registroEntradaMBean.visualizar()}
+					
+					<div class="titulo">
+						Registro de Entrada
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="ID:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{registroEntradaMBean.registroVisualizar.id}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Usuário:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{registroEntradaMBean.registroVisualizar.pessoaFisica.nmPessoa}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="IP:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{registroEntradaMBean.registroVisualizar.ip}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Data de Entrada:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{registroEntradaMBean.registroVisualizar.dataEntrada}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Data de Saída:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{registroEntradaMBean.registroVisualizar.dataSaida}"/>
+							<h:outputText value="-" rendered = "#{empty registroEntradaMBean.registroVisualizar.dataSaida}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Navegador:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{registroEntradaMBean.registroVisualizar.navegador}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Servidor:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{registroEntradaMBean.registroVisualizar.servidor}"/>
+							<h:outputText value=" (localhost)" rendered = "#{registroEntradaMBean.registroVisualizar.servidor ==
+								registroEntradaMBean.registroVisualizar.ip}"/>
+						</div>
+					</div>
+					
+					<h:panelGroup layout="block" ><br />
+						<div class="titulo">
+								Rastreio de Operações
+						</div>
+						
+						<h:panelGroup rendered="#{not empty registroEntradaMBean.rastreioOperacao}">	
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>
+											<h:outputText value="Data da Operação"/>
+										</th>
+										<th>
+											<h:outputText value="URL"/>
+										</th>
+										<th>
+											<h:outputText value="Tempo de Operação (ms)"/>
+										</th>
+										<th>
+											<h:outputText value="Parâmetro"/>
+										</th>
+										<th>
+											<h:outputText value="Erro da Operação"/>
+										</th>
+										
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat value="#{registroEntradaMBean.rastreioOperacao}" var="r">
+										<c:set var="mostrarErro" value="false"/>
+											<tr>
+												<td>
+													<h:outputText value="#{r.dataOperacao}">
+														<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+													</h:outputText>
+												</td>
+												<td style="width: 7%;">
+													<h:outputText value="#{r.urlFormatada}" escape="false"/>
+												</td>							
+												<td id="tempoOperacao">
+													<h:outputText value="#{r.tempoOperacao}"/>
+												</td>
+												<td>
+													<h:outputText value="#{r.parametrosHtml}" escape="false"/>
+												</td>
+												<td>
+													
+													<h:graphicImage value="/images/ico-erro.png" alt="Erro" title="Registro de Entrada com Erro(s)" 
+														rendered = "#{not empty r.erroOperacao.stackTrace}" onclick="jQuery('#erroModal').html(jQuery('#spanErro#{r.id}').html()); jQuery( '#modalErro').dialog('open');"/>
+												
+												
+													<span id="spanErro#{r.id}" style="display: none;">
+														<h:outputText value="#{r.erroOperacao.stackTrace}" escape="false"/>
+													</span>
+														
+													
+												</td>
+												
+											</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+					</h:panelGroup>
+				</div>
+				<div id="modalErro"  title="Erro Operação">
+					<span id="erroModal"></span>
+				</div>
+				<script type="text/javascript">
+				
+					jQuery( "#modalErro").dialog({
+						width: 800,
+						height: 400,
+						resizable: false,
+				    	modal: true,
+				        autoOpen: false
+				    });
+	
+					
+				</script>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

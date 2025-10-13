@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Ficha de Avaliação</li>
+				<li>Chancela do Pesos</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">Fichas de Avaliação</div>
+
+					<div class="form-container">
+						<h:panelGroup
+							rendered="#{!portalCoordenadorAreaMBean.possuiVariasAreas}">
+							<div class="form-grid-1" style="width: 12%;">
+								<b><h:outputText value="Área de Avaliação:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{chancelaQuesitosMBean.area.nome}" />
+							</div>
+						</h:panelGroup>
+						<h:panelGroup
+							rendered="#{portalCoordenadorAreaMBean.possuiVariasAreas}">
+							<div class="form-grid-3">
+								<h:outputLabel value="Área de Avaliação" />
+								<h:selectOneMenu id="area"
+									value="#{chancelaQuesitosMBean.area.id}" style="width:95%;"
+									valueChangeListener="#{chancelaQuesitosMBean.selecionaAreaAvaliacao}"
+									onchange="submit();">
+									<f:selectItems
+										value="#{portalCoordenadorAreaMBean.areasAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+					</div>
+
+					<h:panelGroup layout="block"
+						rendered="#{not empty chancelaQuesitosMBean.fichas}">
+						<div class="conteudo-painel">
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span> <h:graphicImage value="/images/selecionar.png" />:
+									Chancelar
+								</span>
+							</div>
+
+							<rich:dataTable style="width: 100%;"
+								styleClass="listagem tablesorter"
+								value="#{chancelaQuesitosMBean.fichas}" var="f">
+								<f:facet name="header">
+									<rich:columnGroup>
+										<rich:column colspan="7">
+											<h:outputText value="Fichas de Avaliação Encontradas" />
+										</rich:column>
+									</rich:columnGroup>
+								</f:facet>
+
+								<rich:column style="text-align: left;">
+									<f:facet name="header">
+										<div align="left">
+											<h:outputText value="Nome" />
+										</div>
+									</f:facet>
+									<h:outputText value="#{f.ficha.nome}" />
+								</rich:column>
+
+								<rich:column style="text-align: center; width: 1%;">
+									<h:commandLink
+										action="#{chancelaQuesitosMBean.selecionaFicha(f)}">
+										<h:graphicImage value="/images/selecionar.png" alt="Chancelar"
+											title="Chancelar" />
+									</h:commandLink>
+								</rich:column>
+							</rich:dataTable>
+						</div>
+					</h:panelGroup>
+
+					<h:panelGroup layout="block" style="text-align: center;"
+						rendered="#{empty chancelaQuesitosMBean.fichas}">
+						<br />
+						<h:outputText style="color: #FF0000;"
+							value="Não existem pesos para fichas de avaliação a serem chanceladas." />
+					</h:panelGroup>
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton id="cancelar" styleClass="btn"
+								style="width: 15%;" value="Cancelar"
+								action="#{consultadorFichaAvaliacaoMBean.cancelar}"
+								onclick="if(!cancelarOperacao()) return false" />
+						</div>
+					</div>
+				</div>
+			</div>
+			
+		</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

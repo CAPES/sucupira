@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:formPrograma="http://java.sun.com/jsf/composite/formPrograma">
+
+	<ui:composition template="/gestaoppg/programas/forms/baseFormPrograma.xhtml">
+		
+		<ui:define name="navigationTabs">
+			<formPrograma:navigationTabs nrAbaAtual="2"/>
+		</ui:define>
+	
+		<ui:define name="formContent">
+								
+			<div class="area-legendas">
+				<span>
+					<h:outputText value="Legenda:"/>
+				</span>
+				<span>
+					<h:graphicImage value="/images/lupa.png"/>: Visualizar
+				</span>										
+				<span>
+					<h:graphicImage value="/images/alterar.png"/>: Alterar
+				</span>
+				<c:if test="#{programaMBean.permiteRemoverProgramaInstituicaoEnsino}">
+					<span>
+						<h:graphicImage value="/images/remover.png"/>: Remover
+					</span>
+				</c:if>
+			</div>
+
+			<br/>
+			<div class="titulo">
+				Instituições de Ensino Superior
+			</div>
+			
+			<table class="listagem">								
+				<thead>
+					<tr>
+						<c:if test="#{programaMBean.showColunaInstituicaoEnsinoPrincipal}">
+							<th>Principal</th>												
+						</c:if>
+						<th>Instituição de Ensino</th>
+						<th>Município</th>
+						<th>UF</th>
+						<th>Período de Vigência</th>
+						<th/>	
+						<th/>
+						<c:if test="#{programaMBean.permiteRemoverProgramaInstituicaoEnsino}">
+							<th/>
+						</c:if>
+					</tr>
+				</thead>	
+				<tbody>
+					<c:forEach items="#{programaMBean.obj.programasInstituicaoEnsino}" var="pIes" varStatus="index">
+						<tr>
+							<c:if test="#{programaMBean.showColunaInstituicaoEnsinoPrincipal}">
+								<td width="6%" style="text-align: center;"> 
+									<h:selectBooleanCheckbox value="#{pIes.principal}" 
+															 onclick="checkOnlyOne(this, 'checkOnlyOneIes');" 
+															 styleClass="checkOnlyOneIes" 
+															 disabled="#{!programaMBean.permiteAlterarIesPrincipal || !pIes.vigente}" /> 
+								</td>																						
+							</c:if>
+							
+							<td>
+								<h:outputText value="#{pIes.instituicaoEnsino.nomeSigla}" />
+							</td>
+							
+							<td>
+								<h:outputText value="#{pIes.municipio.nmMunicipio}" />
+							</td>
+							
+							<td>
+								<h:outputText value="#{pIes.municipio.uf.nmUf}" />
+							</td>
+							<td width="15%;">
+								<h:outputText value="#{pIes.periodoAtual.dataInclusao}" /> a <h:outputText value="#{pIes.periodoAtual.dataExclusao}" rendered="#{pIes.periodoAtual.dataExclusao != null}"/> <h:outputText value="-" rendered="#{pIes.periodoAtual.dataExclusao == null}"/>
+							</td>
+							
+							<td style="text-align: center; width: 1%;">
+								<h:link onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false" rel="_blank"
+									outcome="/gestaoppg/programas/views/viewProgramaInstituicaoEnsino?popup=true&amp;id_programa_instituicao_ensino=#{pIes.id}" >
+									<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" />		
+								</h:link>
+							</td>
+							
+							<td style="text-align: center; width: 1%;" >			
+								<h:commandLink  action="#{programaMBean.preAlterarProgramaInstituicaoEnsino}"  title="Editar" disabled="#{not programaMBean.isPermiteAlterarInstituicaoEnsino(pIes)}">
+									<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar" rendered="#{not programaMBean.isPermiteAlterarInstituicaoEnsino(pIes)}" />
+									<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar" rendered="#{programaMBean.isPermiteAlterarInstituicaoEnsino(pIes)}"/>
+									<f:param name="id_programa_instituicao_ensino" value="#{pIes.id}" />
+								</h:commandLink>
+							</td>
+							
+						   <c:if test="#{programaMBean.permiteRemoverProgramaInstituicaoEnsino}">
+							<c:if test="#{!pIes.principal}">
+								<td>
+									<h:commandLink  action="#{programaMBean.removerProgramaInstituicaoEnsino}" onclick="return removerInformacao();" title="Remover">
+										<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" />
+										<f:param name="id_programa_instituicao_ensino" value="#{pIes.id}" />
+									</h:commandLink>
+								</td>
+							</c:if>
+							<c:if test="#{pIes.principal}">
+							<td>
+							<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover"/>
+								</td>
+							</c:if>
+							</c:if>
+						</tr>
+					</c:forEach>
+				</tbody>
+			</table>
+			
+			<h:panelGroup layout="block" styleClass="form-container" rendered="#{programaMBean.moduloGestaoPPG}">
+				<div class="form-grid-4 obrigatorio" align="center">
+					<h:commandButton styleClass="btn" id="btnAddIes" action="#{programaMBean.preCadastrarProgramaInstituicaoEnsino}"
+						value="Inserir Instituição de Ensino Superior"
+						style="width: 35%  !important;" />
+				</div>
+			</h:panelGroup>					
+				
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<formPrograma:navigationButtons nrAbaAtual="2"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

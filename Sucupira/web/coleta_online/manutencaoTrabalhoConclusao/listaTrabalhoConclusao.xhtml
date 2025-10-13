@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:c="http://java.sun.com/jsp/jstl/core"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+    xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+	
+	<ui:composition template="/layout/base_coleta.xhtml">	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+			<li>Trabalho de Conclusão</li>
+			<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+	</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<c:if test="${manutencaoTrabalhoConclusaoMBean.programaAtual == null or manutencaoTrabalhoConclusaoMBean.programaAtual.id == 0 or manutencaoTrabalhoConclusaoMBean.subtipoProducao == null}">
+				#{loginMBean.redirectLogin()}
+			</c:if>
+			
+			<c:if test="${manutencaoTrabalhoConclusaoMBean.programaAtual != null and manutencaoTrabalhoConclusaoMBean.programaAtual.id > 0 and manutencaoTrabalhoConclusaoMBean.subtipoProducao != null}">
+				<h:form id="formConsulta" >					
+							<div class="grid_16 painel">
+								<div class="area-legendas destaque">
+									<h:commandLink id="btnCadastro" action="#{manutencaoTrabalhoConclusaoMBean.preCadastrar}" rendered="#{manutencaoTrabalhoConclusaoMBean.programaAtivo}"  >
+										<h:graphicImage value="/images/adicionar.png" />
+										Cadastrar Trabalho de Conclusão
+									</h:commandLink>
+										<h:outputText value="Este programa encontra-se desativado e não permite alteração" 
+													rendered="#{!manutencaoTrabalhoConclusaoMBean.programaAtivo}"/>
+								</div>
+							</div>
+							<br/>
+							<div class="grid_16 painel azul">
+								<div class="conteudo-painel">				
+									<div class="titulo">
+										Dados para consulta
+									</div>
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 3%;">									
+											<br/>
+											<h:selectBooleanCheckbox value="#{manutencaoTrabalhoConclusaoMBean.filtroTitulo}" id="chkTitulo"
+											onclick=""/>
+										</div>
+										<div class="form-grid-2" style="width:80%;" onclick="check('formConsulta:chkTitulo');">									
+											<h:outputLabel value="Título:"/>
+											<h:inputText id="titulo" value="#{manutencaoTrabalhoConclusaoMBean.titulo}" maxlength="255" />
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 3%;">									
+											<br/>
+											<h:selectBooleanCheckbox value="#{manutencaoTrabalhoConclusaoMBean.filtroAutor}" id="chkAutor"
+											onclick=""/>
+										</div>
+										<div class="form-grid-2" style="width:80%;" onclick="check('formConsulta:chkAutor');">									
+											<h:outputLabel value="Autor:"/>
+											<h:inputText id="autor" value="#{manutencaoTrabalhoConclusaoMBean.nmAutor}" maxlength="255" />
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 3%;">
+											<br/>
+											<h:selectBooleanCheckbox id="checkOrientador" value="#{manutencaoTrabalhoConclusaoMBean.filtroOrientador}"/>
+										</div>
+										<div class="form-grid-3">
+											<h:outputLabel value="Orientador:" onclick="check('form:checkOrientador')"/>
+											<sucupira:autocomplete value="#{manutencaoTrabalhoConclusaoMBean.orientacaoFiltro.pessoaOrientador.nmPessoa}" 
+												valueId="#{manutencaoTrabalhoConclusaoMBean.orientacaoFiltro.relacionamentoOrientador.id}" id="orientador"
+												completionItemsMethod="#{manutencaoTrabalhoConclusaoMBean.autocompleteOrientador}"
+												onclick="check('formConsulta:checkOrientador')"/>
+										</div>
+									</div>
+									
+									<h:panelGroup rendered="#{manutencaoTrabalhoConclusaoMBean.programaEmRede}">
+										<div class="form-container">
+											<div class="form-grid-1" style="width: 3%;">
+												<br/>
+												<h:selectBooleanCheckbox id="filtroInstituicao" value="#{manutencaoTrabalhoConclusaoMBean.filtroInstituicao}" />
+											</div>								
+				
+											<div class="form-grid-3">	
+												<h:outputLabel for="ies" value="Instituição de Ensino" />																				
+												<h:selectOneMenu id="ies" 	label="Instituição de Ensino"
+																			value="#{manutencaoTrabalhoConclusaoMBean.idIes}"
+																			onchange="check('formConsulta:filtroInstituicao')"
+																			disabled="#{!manutencaoTrabalhoConclusaoMBean.programaEmRede}">
+													
+													<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+													<f:selectItems value="#{manutencaoTrabalhoConclusaoMBean.comboIes}" id="selectIES"/>
+												</h:selectOneMenu>									
+											</div>	
+										</div>
+									</h:panelGroup>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 3%;">									
+											<br/>
+											<h:selectBooleanCheckbox value="#{manutencaoTrabalhoConclusaoMBean.filtroSubtipo}" id="chkSubtipo"
+											onclick=""/>
+										</div>
+										<div class="form-grid-2" style="width:50%;" onclick="check('formConsulta:chkSubtipo');" >									
+											<h:outputLabel value="Tipo de Trabalho de Conclusão: "/>						
+											<h:selectOneMenu id="tipoTrabalho" value="#{manutencaoTrabalhoConclusaoMBean.subtipoProducao.id}">
+												<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+												<f:selectItems value="#{manutencaoTrabalhoConclusaoMBean.allSubtipoProducao}"/>
+											</h:selectOneMenu>
+										</div>
+									</div>
+									
+									<h:panelGroup layout="block" styleClass="form-container" id="trAreaConcentracao" >
+										<div class="form-grid-1" style="width: 3%;">									
+											<br/>
+											<h:selectBooleanCheckbox id="chkAreaConcentracao" value="#{manutencaoTrabalhoConclusaoMBean.filtroAreaConcentracao}">
+												<f:ajax event="change" execute="@all" render="trLinhaPesquisa trProjetoPesquisa"/>
+											</h:selectBooleanCheckbox>
+										</div>								
+										
+										<div class="form-grid-2" style="width:50%;" onclick="check('formConsulta:chkAreaConcentracao');" >									
+											<h:outputLabel value="Área de Concentração: "/>						
+											<h:selectOneMenu id="areaConcentracao" value="#{manutencaoTrabalhoConclusaoMBean.areaConcentracao.id}">
+												<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+												<f:selectItems value="#{manutencaoTrabalhoConclusaoMBean.areasConcentracao}"/>
+												<f:ajax event="change" execute="@all" render="trLinhaPesquisa trProjetoPesquisa" listener="#{manutencaoTrabalhoConclusaoMBean.selecionaAreaConcentracao}"/>											
+											</h:selectOneMenu>
+										</div>
+									</h:panelGroup>
+									
+									<h:panelGroup layout="block" styleClass="form-container" id="trLinhaPesquisa" >								
+										<div class="form-container">
+											<div class="form-grid-1" style="width: 3%;">									
+												<br/>
+												<h:selectBooleanCheckbox value="#{manutencaoTrabalhoConclusaoMBean.filtroLinhaPesquisa}" id="chkLinhaPesquisa">
+													<f:ajax render="trProjetoPesquisa" execute="@all"/>
+												</h:selectBooleanCheckbox>
+											</div>
+											<div class="form-grid-2" style="width:50%;" onclick="check('formConsulta:chkLinhaPesquisa');">									
+												<h:outputLabel value="Linha de Pesquisa: "/>						
+												<h:selectOneMenu value="#{manutencaoTrabalhoConclusaoMBean.linhaPesquisa.id}" id="linhaPesq">
+													<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+													<f:selectItems value="#{manutencaoTrabalhoConclusaoMBean.linhasPesquisa}"/>
+													<f:ajax event="change" execute="@all" render="trProjetoPesquisa" listener="#{manutencaoTrabalhoConclusaoMBean.selecionaLinhaPesquisa}"/>											
+												</h:selectOneMenu>
+											</div>
+										</div>
+									</h:panelGroup>
+	
+									<h:panelGroup layout="block" styleClass="form-container" id="trProjetoPesquisa" >
+										<div class="form-grid-1" style="width: 3%;">									
+											<br/>
+											<h:selectBooleanCheckbox value="#{manutencaoTrabalhoConclusaoMBean.filtroProjetoPequisa}" id="chkProjetoPesquisa"
+											onclick=""/>
+										</div>
+										<div class="form-grid-2" style="width:50%;" onclick="check('formConsulta:chkProjetoPesquisa');" >									
+											<h:outputLabel value="Projeto de Pesquisa: "/>						
+											<h:selectOneMenu value="#{manutencaoTrabalhoConclusaoMBean.projetoPesquisa.id}" id="projPesq">
+												<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+												<f:selectItems value="#{manutencaoTrabalhoConclusaoMBean.projetosPesquisa}"/>
+											</h:selectOneMenu>
+										</div>
+									</h:panelGroup>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 3%;">									
+											<br/>
+											<h:selectBooleanCheckbox value="#{manutencaoTrabalhoConclusaoMBean.filtroPeriodoDefesa}" id="chkPeriodoDefesa"
+											onclick=""/>
+										</div>
+										<div class="form-grid-2" style="width:18%;" onclick="check('formConsulta:chkPeriodoDefesa');" >		
+											<h:outputLabel value="Período de Defesa: " />
+												<rich:calendar converter="dateConverterPeriodo"  maxlength="10"
+													inputStyle="width:80%;"
+													value="#{manutencaoTrabalhoConclusaoMBean.dataInicio}"
+													popup="true" datePattern="dd/MM/yyyy" id="dtInicio" enableManualInput="true" title="Início"
+													oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+										</div>
+										<div class="form-grid-2" style="width:2%;" onclick="check('formConsulta:chkPeriodoDefesa');" >
+											<br/>
+												a
+										</div>
+										<div class="form-grid-2" style="width:18%;" onclick="check('formConsulta:chkPeriodoDefesa');" >	
+											<br/>
+											
+											<rich:calendar converter="dateConverterPeriodo"  maxlength="10"
+												inputStyle="width:80%;"
+												value="#{manutencaoTrabalhoConclusaoMBean.dataFim}"
+												popup="true" datePattern="dd/MM/yyyy" id="dtFim" enableManualInput="true" title="Fim"
+												oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 25%;">									
+											<h:selectBooleanCheckbox value="#{manutencaoTrabalhoConclusaoMBean.filtroConsistente}" style="width: 11%"/>
+											<h:outputText value="Apenas trabalhos inconsistentes" style="padding-left: 13px;"/>	
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<h:commandButton id="btnConsultar2" class="btn" action="#{manutencaoTrabalhoConclusaoMBean.consultar}" value="Consultar" style="width:15%;" />
+											 &nbsp;
+											<h:commandButton id="btnCancelar2" class="btn" onclick="return cancelarOperacao()" 
+												action="#{manutencaoTrabalhoConclusaoMBean.cancelar}" value="Cancelar" style="width:15%;" />
+										</div>
+									</div>					
+								</div>
+							</div> 
+					</h:form>
+					
+					<h:form id="formListagem">
+						<h:panelGroup rendered="#{not empty manutencaoTrabalhoConclusaoMBean.mapTrabalhos}">
+							<div class="grid_16 painel azul">
+							<div id = "details"></div>
+								<div class="conteudo-painel">
+									<div class="area-legendas">
+										<span>
+											<h:outputText value="#{manutencaoTrabalhoConclusaoMBean.descricaoProducaoInconsistente}"/>
+										</span>
+										<br/><br/>
+										<span>
+			        						<h:outputText value="Legenda:"/>
+			        					</span>
+										<span>
+											<h:graphicImage value="/images/lupa.png" />	: Visualizar
+										</span>
+										
+										<migracaoPrograma:badgeProgramaMigracao programa="#{manutencaoTrabalhoConclusaoMBean.programaAtual}"/>
+										
+										<span>
+											<h:graphicImage value="/images/alterar.png" /> : Alterar
+										</span>
+										<span>
+											<h:graphicImage value="/images/remover.png" /> : Remover
+										</span>
+									</div>
+									
+									<br/>
+									
+									<div class="titulo">
+										Trabalhos de Conclusão
+									</div>
+									
+									<div class="form-container">
+										<c:forEach var="idIesTable" items="#{manutencaoTrabalhoConclusaoMBean.mapTrabalhos.keySet().toArray()}">
+											<div class="titulo-demonstrativo">
+												<h:outputText value="#{manutencaoTrabalhoConclusaoMBean.mapTrabalhos.get(idIesTable).get(0).producao.instituicaoEnsino.nmPessoa}" rendered="#{manutencaoTrabalhoConclusaoMBean.programaEmRede}"/>
+											</div>
+											
+											<rich:dataTable styleClass="listagem tablesorter" style="width: 100%;" 
+												value="#{manutencaoTrabalhoConclusaoMBean.mapTrabalhos.get(idIesTable)}" var="item" iterationStatusVar="status" >
+																			
+												<rich:column style="#{item.consistente == true ? '' : 'background-color: #ff6721'}" >
+													<f:facet name="header">
+														<div align="left">
+															<h:outputText value="Título"/>
+														</div>
+													</f:facet>
+													<h:outputText value="#{item.producao.nome}" />
+												 	<migracaoPrograma:badgeEntidadeMigracao entidade="#{item}" programa="#{manutencaoTrabalhoConclusaoMBean.programaAtual}" />
+												</rich:column>
+												
+												<rich:column style="#{item.consistente == true ? '' : 'background-color: #ff6721'}">
+													<f:facet name="header">
+														<div align="left">
+															<h:outputText value="Autor"/>
+														</div>
+													</f:facet>
+													<h:outputText value="#{item.autorSelecionado.relacionamento.subPapel.pessoa.nmPessoa}" />
+												</rich:column>
+												
+												<rich:column style="#{item.consistente == true ? '' : 'background-color: #ff6721'}">
+													<f:facet name="header">
+														<div align="left">
+															<h:outputText value="Tipo de Trabalho de Conclusão"/>
+														</div>
+													</f:facet>
+													<h:outputText value="#{item.producao.subtipo.nome}" />
+												</rich:column>
+												
+												<rich:column style="#{item.consistente == true ? '' : 'background-color: #ff6721'}">
+													<f:facet name="header">
+														<div align="left">
+															<h:outputText value="Data da Defesa"/>
+														</div>
+													</f:facet>
+													<h:outputText value="#{item.producao.dataProducao}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</rich:column>
+												
+												<rich:column style="#{item.consistente == true ? '' : 'background-color: #ff6721'}" >
+													<h:link outcome="/coleta_online/manutencaoTrabalhoConclusao/viewTrabalho?popup=true&amp;id_trabalho_conclusao=#{item.id}" rel="_blank" 
+														onclick="window.open(this.href, this.target, 'width=1024,height=700,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													</h:link>
+												</rich:column>
+												
+												<rich:column style="#{item.consistente == true ? '' : 'background-color: #ff6721'}" >
+													<h:commandLink action="#{manutencaoTrabalhoConclusaoMBean.preAlterar}" title="Alterar" 
+													rendered="#{not manutencaoTrabalhoConclusaoMBean.isDesabilitarAlteracaoDadosOutrasIes(item) and portalColetaOnlineMBean.isProgramaAtivo()}" >
+														<f:param name="id_trabalho" value="#{item.id}" />
+														<f:param name="id_autor" value="#{item.autorSelecionado.id}" />
+														<h:graphicImage value="/images/alterar.png" />
+													</h:commandLink>
+													<h:graphicImage value="/images/alterar_off.png" rendered="#{manutencaoTrabalhoConclusaoMBean.isDesabilitarAlteracaoDadosOutrasIes(item) or !portalColetaOnlineMBean.isProgramaAtivo()}"/>
+												</rich:column>
+												
+												<rich:column style="#{item.consistente == true ? '' : 'background-color: #ff6721'}" >
+													<h:commandLink action="#{manutencaoTrabalhoConclusaoMBean.excluirTrabalho}" title="Remover" onclick="return removerInformacao();" 
+													rendered="#{not manutencaoTrabalhoConclusaoMBean.isDesabilitarAlteracaoDadosOutrasIes(item) and portalColetaOnlineMBean.isProgramaAtivo()}" >
+														<f:param name="id_trabalho" value="#{item.id}" />
+														<f:param name="id_autor" value="#{item.autorSelecionado.id}" />
+														<h:graphicImage value="/images/remover.png" />
+													</h:commandLink>
+													
+													<h:graphicImage value="/images/remover_off.png" rendered="#{manutencaoTrabalhoConclusaoMBean.isDesabilitarAlteracaoDadosOutrasIes(item) or !portalColetaOnlineMBean.isProgramaAtivo()}"/>
+												</rich:column>
+	
+											</rich:dataTable>
+											<br/>
+										</c:forEach>
+									</div>	
+									<sucupira:paginacaoRichDataTable valueMBean="#{manutencaoTrabalhoConclusaoMBean}" reRender="formListagem" />
+								</div>
+							</div>
+						</h:panelGroup>
+				</h:form>
+			</c:if>
+		</ui:define>
+	</ui:composition>
+</html>

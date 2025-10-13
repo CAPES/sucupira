@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Homologação da Ficha de Reconsideração da Avaliação</li>
+		</sucupira:linkModulo>
+	</ui:define>
+	<ui:define name="conteudo">
+	<h:form id="form">
+		<div class="grid_16 painel azul">
+			<div class="conteudo-painel">
+				<div class="titulo">
+					<h:outputText value="#{consultadorReconsideracaoMBean.obj.ficha.nome}"/>
+				</div>
+				
+				<ui:include src="/avaliacao/reconsideracao/viewIdentificacaoFicha.xhtml"/>
+				
+				<br/>
+				
+				<ui:include src="/avaliacao/reconsideracao/viewInfoFicha.xhtml"/>
+				
+			<br/>
+			<div class="titulo">
+				Análise de Mérito do CTC - Reconsideração da Avaliação
+			</div>
+			
+			<h:panelGroup rendered="#{!consultadorReconsideracaoMBean.obj.avaliacaoMinterDinter}">
+				<div class="conteudo-painel">
+					<a4j:poll id="pollSalvamento" enabled="#{homologarPreenchimentoReconsideracaoMBean.executaSalvamentoAutomatico}" status="salvamento" 
+							actionListener="#{homologarPreenchimentoReconsideracaoMBean.salvamentoAutomatico}" interval="#{homologarPreenchimentoReconsideracaoMBean.intervaloSalvamentoAutomatico}" 
+							ontimer="$('#msgSalvamento').show();" oncomplete="$('#msgSalvamento').delay(3000).hide(500); " render="msgPoll" execute="@form" />
+							
+					<a4j:status name="salvamento">
+						<f:facet name="start">
+							<div class="area-legendas">
+								<span>
+									<h:outputText value="Salvando " />
+									<h:graphicImage value="/images/loading.gif" />
+								</span>
+							</div>
+						</f:facet>
+						<f:facet name="stop">
+							<div id="msgSalvamento">
+								<h:messages id="msgPoll" errorClass="mensagem erro" infoClass="mensagem sucesso" for="pollSalvamento" />
+							</div>
+						</f:facet>
+					</a4j:status>
+				
+					<div class="titulo">Parecer do Primeiro Relator</div>
+					<div class="form-container">
+					
+						<h:panelGroup rendered="#{homologarPreenchimentoReconsideracaoMBean.avaliacaoCursosNovos}">
+					
+							<h:panelGroup layout="block" styleClass="form-container" id="notasMestradoCtcPrimeiroRelator" rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.possuiMestrado}">
+								<h4 class="titulo-demonstrativo">Mestrado</h4>
+								
+								<div class="form-container">
+									<table class="listagem">
+										<thead class="header">
+											<tr>
+												<td></td>
+												<td style="text-align: center"><b>Avaliação</b></td>
+												<td style="text-align: center"><b>Reconsideração</b></td>
+											</tr>
+										</thead>
+					                    <tr>
+											<td>
+												<b><h:outputText value="Conceito"/></b>
+											</td>
+											
+											<td style="text-align: center; width: 10%">
+												<center><h:outputText rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.aprovacaoMestrado}" value="Aprovado" /></center>
+												<center><h:outputText rendered="#{!homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.aprovacaoMestrado}" value="Não Aprovado" /></center>
+											</td>
+											
+											<td style="text-align: center; width: 10%">
+												<h:selectOneMenu value="#{homologarPreenchimentoReconsideracaoMBean.primeiroParecer.aprovacaoMestrado}" disabled="#{homologarPreenchimentoReconsideracaoMBean.habilitaNotaCTC}" 
+												  id="primeiroParecerAprovacaoMestrado">
+													<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+													<f:selectItems value="#{homologarPreenchimentoReconsideracaoMBean.conceitosAprovacao}"/>
+												</h:selectOneMenu>
+											</td>
+										</tr>
+									</table>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" styleClass="form-container" id="notasDoutoradoCtcPrimeiroRelator" rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.possuiDoutorado}">
+								<h4 class="titulo-demonstrativo">Doutorado</h4>
+								
+								<div class="form-container">
+									<table class="listagem">
+										<thead class="header">
+											<tr>
+												<td></td>
+												<td style="text-align: center"><b>Avaliação</b></td>
+												<td style="text-align: center"><b>Reconsideração</b></td>
+											</tr>
+										</thead>
+										<tr>
+											<td>
+												<b><h:outputText value="Conceito"/></b>
+											</td>
+											<td style="text-align: center; width: 10%">
+												<center><h:outputText rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.aprovacaoDoutorado}" value="Aprovado" /></center>
+												<center><h:outputText rendered="#{!homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.aprovacaoDoutorado}" value="Não Aprovado" /></center>
+											</td>
+											
+											<td style="text-align: center; width: 10%">
+												<h:selectOneMenu value="#{homologarPreenchimentoReconsideracaoMBean.primeiroParecer.aprovacaoDoutorado}" disabled="#{homologarPreenchimentoReconsideracaoMBean.habilitaNotaCTC}"
+														id="primeiroParecerAprovacaoDoutorado">
+													<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+													<f:selectItems value="#{homologarPreenchimentoReconsideracaoMBean.conceitosAprovacao}"/>
+												</h:selectOneMenu>
+											</td>
+										</tr>
+									</table>
+								</div>
+					
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{homologarPreenchimentoReconsideracaoMBean.avaliacaoPrograma}">
+							
+							<div class="form-container">
+								<table class="listagem">
+									<thead class="header">
+										<tr>
+											<td></td>
+											<td style="text-align: center"><b>Avaliação</b></td>
+											<td style="text-align: center"><b>Reconsideração</b></td>
+										</tr>
+									</thead>
+				
+									<tr>
+										<td>
+											<b><h:outputText value="Nota"/></b>
+										</td>
+										<td style="text-align: center; width: 10%">
+											<center><h:outputText value="#{homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.notaMestrado}" /></center>
+										</td>
+										
+										<td style="text-align: center; width: 10%">
+											<h:selectOneMenu value="#{homologarPreenchimentoReconsideracaoMBean.primeiroParecer.notaMestrado}" >
+												<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+												<f:selectItems value="#{homologarPreenchimentoReconsideracaoMBean.notasAvaliacao}"/>
+												<f:ajax event="change" render="notasMestradoCtcPrimeiroRelator" execute="@this" 
+													listener="#{homologarPreenchimentoReconsideracaoMBean.atualizaAprovacaoPrimeiroParecer}"/>
+											</h:selectOneMenu>
+										</td>
+									</tr>
+								</table>
+							</div>
+						
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4 obrigatorio">
+								<h:outputLabel for="justificativaPrimeiroRelator" value="Justificativa:"/>
+								<h:inputTextarea id="justificativaPrimeiroRelator" rows="15" maxlength="32000"  
+									value="#{homologarPreenchimentoReconsideracaoMBean.primeiroParecer.texto}"
+									onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa1');"
+									onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa1');"
+									onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa1');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdJustificativa1">${empty homologarPreenchimentoReconsideracaoMBean.primeiroParecer.texto.length() ? '0' : homologarPreenchimentoReconsideracaoMBean.primeiroParecer.texto.length()}</span>/32000
+							</div>
+						</div>
+						
+					</div>
+				</div>
+				
+				<br />
+				
+				<div class="conteudo-painel">
+				
+					<div class="titulo">Parecer do Segundo Relator</div>
+					<div class="form-container">
+					
+						<h:panelGroup rendered="#{homologarPreenchimentoReconsideracaoMBean.avaliacaoCursosNovos}">
+							<h:panelGroup layout="block" styleClass="form-container" id="notasMestradoCtcSegundoRelator" rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.possuiMestrado}">
+								<h4 class="titulo-demonstrativo">Mestrado</h4>
+								
+								<div class="form-container">
+									<table class="listagem">
+										<thead class="header">
+											<tr>
+												<td></td>
+												<td style="text-align: center"><b>Avaliação</b></td>
+												<td style="text-align: center"><b>Reconsideração</b></td>
+											</tr>
+										</thead>
+										<tr>
+											<td>
+												<b><h:outputText value="Conceito"/></b>
+											</td>
+											
+											<td style="text-align: center; width: 10%">
+												<center><h:outputText rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.aprovacaoMestrado}" value="Aprovado" /></center>
+												<center><h:outputText rendered="#{!homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.aprovacaoMestrado}" value="Não Aprovado" /></center>
+											</td>
+											
+											<td style="text-align: center; width: 10%">
+												<h:selectOneMenu value="#{homologarPreenchimentoReconsideracaoMBean.segundoParecer.aprovacaoMestrado}" disabled="#{homologarPreenchimentoReconsideracaoMBean.habilitaNotaCTC}"
+												        id="segundoParecerAprovacaoMestrado">
+													<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+													<f:selectItems value="#{homologarPreenchimentoReconsideracaoMBean.conceitosAprovacao}"/>
+												</h:selectOneMenu>
+											</td>
+										</tr>
+									</table>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" styleClass="form-container" id="notasDoutoradoCtcSegundoRelator" rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.possuiDoutorado}">
+								<h4 class="titulo-demonstrativo">Doutorado</h4>
+								
+								<div class="form-container">
+									<table class="listagem">
+										<thead class="header">
+											<tr>
+												<td></td>
+												<td style="text-align: center"><b>Avaliação</b></td>
+												<td style="text-align: center"><b>Reconsideração</b></td>
+											</tr>
+										</thead>
+										<tr>
+											<td>
+												<b><h:outputText value="Conceito"/></b>
+											</td>
+											<td style="text-align: center; width: 10%">
+												<center><h:outputText rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.aprovacaoDoutorado}" value="Aprovado" /></center>
+												<center><h:outputText rendered="#{!homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.aprovacaoDoutorado}" value="Não Aprovado" /></center>
+											</td>
+											
+											<td style="text-align: center; width: 10%">
+												<h:selectOneMenu value="#{homologarPreenchimentoReconsideracaoMBean.segundoParecer.aprovacaoDoutorado}" disabled="#{homologarPreenchimentoReconsideracaoMBean.habilitaNotaCTC}"
+												         id="segundoParecerAprovacaoDoutorado">
+													<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+													<f:selectItems value="#{homologarPreenchimentoReconsideracaoMBean.conceitosAprovacao}"/>
+												</h:selectOneMenu>
+											</td>
+										</tr>
+									</table>
+								</div>
+					
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{homologarPreenchimentoReconsideracaoMBean.avaliacaoPrograma}">
+						
+							<div class="form-container">
+								<table class="listagem">
+									<thead class="header">
+										<tr>
+											<td></td>
+											<td style="text-align: center"><b>Avaliação</b></td>
+											<td style="text-align: center"><b>Reconsideração</b></td>
+										</tr>
+									</thead>
+				
+									<tr>
+										<td>
+											<b><h:outputText value="Nota"/></b>
+										</td>
+										<td style="text-align: center; width: 10%">
+											<center><h:outputText value="#{homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.notaMestrado}" /></center>
+										</td>
+										
+										<td style="text-align: center; width: 10%">
+											<h:selectOneMenu value="#{homologarPreenchimentoReconsideracaoMBean.segundoParecer.notaMestrado}" >
+												<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+												<f:selectItems value="#{homologarPreenchimentoReconsideracaoMBean.notasAvaliacao}"/>
+												<f:ajax event="change" render="notasMestradoCtcSegundoRelator" execute="@this" 
+													listener="#{homologarPreenchimentoReconsideracaoMBean.atualizaAprovacaoSegundoParecer}"/>
+											</h:selectOneMenu>
+										</td>
+									</tr>
+								</table>
+							</div>
+						
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4 obrigatorio">
+								<h:outputLabel for="justificativaSegundoRelator" value="Justificativa:"/>
+								<h:inputTextarea id="justificativasegundoRelator" rows="15" maxlength="32000"  
+									value="#{homologarPreenchimentoReconsideracaoMBean.segundoParecer.texto}"
+									onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa2');"
+									onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa2');"
+									onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa2');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdJustificativa2">${empty homologarPreenchimentoReconsideracaoMBean.segundoParecer.texto.length() ? '0' : homologarPreenchimentoReconsideracaoMBean.segundoParecer.texto.length()}</span>/32000
+							</div>
+						</div>
+					
+					</div>
+				</div>
+			
+			</h:panelGroup>
+			<br />
+			
+			<div class="conteudo-painel">
+				<div class="titulo">Parecer Final</div>
+				<div class="form-container">
+				
+					<h:panelGroup rendered="#{homologarPreenchimentoReconsideracaoMBean.avaliacaoMinterDinter}">
+						<h4 class="titulo-demonstrativo">#{homologarPreenchimentoReconsideracaoMBean.obj.proposta.tipo.denominacao}</h4>
+						
+						<h:panelGroup rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.proposta.tipo.tipoMestrado}">
+							<div class="form-container">
+								<table class="listagem">
+									<thead class="header">
+										<tr>
+											<td></td>
+											<td style="text-align: center"><b>Reconsideração</b></td>
+										</tr>
+									</thead>
+				                    <tr>
+										<td>
+											<b><h:outputText value="Conceito"/></b>
+										</td>
+										
+										<td style="text-align: center; width: 10%">
+											<h:selectOneMenu value="#{homologarPreenchimentoReconsideracaoMBean.finalParecer.aprovacaoMestrado}" disabled="#{homologarPreenchimentoReconsideracaoMBean.habilitaNotaCTC}"
+											 		id="finalParecerAprovacaoMestrado">
+												<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+												<f:selectItems value="#{homologarPreenchimentoReconsideracaoMBean.conceitosAprovacao}"/>
+											</h:selectOneMenu>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.proposta.tipo.tipoDoutorado}">
+							<div class="form-container">
+								<table class="listagem">
+									<thead class="header">
+										<tr>
+											<td></td>
+											<td style="text-align: center"><b>Reconsideração</b></td>
+										</tr>
+									</thead>
+				                    <tr>
+										<td>
+											<b><h:outputText value="Conceito"/></b>
+										</td>
+										
+										<td style="text-align: center; width: 10%">
+											<h:selectOneMenu value="#{homologarPreenchimentoReconsideracaoMBean.finalParecer.aprovacaoDoutorado}" disabled="#{homologarPreenchimentoReconsideracaoMBean.habilitaNotaCTC}"
+													 id="finalParecerAprovacaoDoutorado">
+												<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+												<f:selectItems value="#{homologarPreenchimentoReconsideracaoMBean.conceitosAprovacao}"/>
+											</h:selectOneMenu>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</h:panelGroup>
+						
+						
+					</h:panelGroup>
+			
+					<h:panelGroup rendered="#{homologarPreenchimentoReconsideracaoMBean.avaliacaoCursosNovos}">
+					
+						<h:panelGroup layout="block" styleClass="form-container" id="notasMestradoCtc" rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.possuiMestrado}">
+							<h4 class="titulo-demonstrativo">Mestrado</h4>
+							
+							<div class="form-container">
+								<table class="listagem">
+									<thead class="header">
+										<tr>
+											<td></td>
+											<td style="text-align: center"><b>Avaliação</b></td>
+											<td style="text-align: center"><b>Reconsideração</b></td>
+										</tr>
+									</thead>
+									<tr>
+										<td>
+											<b><h:outputText value="Conceito"/></b>
+										</td>
+										
+										<td style="text-align: center; width: 10%">
+											<center><h:outputText rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.aprovadaCtc}" value="Aprovado" /></center>
+											<center><h:outputText rendered="#{!homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.aprovadaCtc}" value="Não Aprovado" /></center>
+										</td>
+										
+										<td style="text-align: center; width: 10%">
+											<h:selectOneMenu value="#{homologarPreenchimentoReconsideracaoMBean.finalParecer.aprovacaoMestrado}" disabled="#{homologarPreenchimentoReconsideracaoMBean.habilitaNotaCTC}" >
+												<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+												<f:selectItems value="#{homologarPreenchimentoReconsideracaoMBean.conceitosAprovacao}"/>
+											</h:selectOneMenu>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="notasDoutoradoCtc" rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.possuiDoutorado}">
+							<h4 class="titulo-demonstrativo">Doutorado</h4>
+							
+							<div class="form-container">
+								<table class="listagem">
+									<thead class="header">
+										<tr>
+											<td></td>
+											<td style="text-align: center"><b>Avaliação</b></td>
+											<td style="text-align: center"><b>Reconsideração</b></td>
+										</tr>
+									</thead>
+									<tr>
+										<td>
+											<b><h:outputText value="Conceito"/></b>
+										</td>
+										<td style="text-align: center; width: 10%">
+											<center><h:outputText rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoCtc}" value="Aprovado" /></center>
+											<center><h:outputText rendered="#{!homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoCtc}" value="Não Aprovado" /></center>
+										</td>
+										
+										<td style="text-align: center; width: 10%">
+											<h:selectOneMenu value="#{homologarPreenchimentoReconsideracaoMBean.finalParecer.aprovacaoDoutorado}" disabled="#{homologarPreenchimentoReconsideracaoMBean.habilitaNotaCTC}" id="comboAprovadoDoutorado">
+												<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+												<f:selectItems value="#{homologarPreenchimentoReconsideracaoMBean.conceitosAprovacao}"/>
+											</h:selectOneMenu>
+										</td>
+									</tr>
+								</table>
+							</div>
+				
+						</h:panelGroup>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{homologarPreenchimentoReconsideracaoMBean.avaliacaoPrograma}">
+						<h:panelGroup id="notaFinalCtc">
+							<div class="form-container">
+								<table class="listagem">
+									<thead class="header">
+										<tr>
+											<td></td>
+											<td style="text-align: center"><b>Avaliação</b></td>
+											<td style="text-align: center"><b>Reconsideração</b></td>
+										</tr>
+									</thead>
+				
+									<tr>
+										<td>
+											<b><h:outputText value="Nota"/></b>
+										</td>
+										<td style="text-align: center; width: 10%">
+											<center><h:outputText value="#{homologarPreenchimentoReconsideracaoMBean.obj.preenchimentoFicha.notaCtc}" /></center>
+										</td>
+										
+										<td style="text-align: center; width: 10%">
+											<h:selectOneMenu value="#{homologarPreenchimentoReconsideracaoMBean.finalParecer.notaMestrado}" >
+												<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+												<f:selectItems value="#{homologarPreenchimentoReconsideracaoMBean.notasAvaliacao}"/>
+												<f:ajax event="change" render="notasMestradoCtc notaFinalCtc" execute="@this" 
+													listener="#{homologarPreenchimentoReconsideracaoMBean.atualizaAprovacao}"/>
+											</h:selectOneMenu>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</h:panelGroup>
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<h:panelGroup styleClass="form-grid-1 obrigatorio">
+							<h:outputLabel value="Data da Homologação"/>
+							<rich:calendar converter="dateConverter" datePattern="dd/MM/yyyy" inputStyle="width: 50%;"
+								value="#{homologarPreenchimentoReconsideracaoMBean.dataHomologacao}" oninputkeypress="return formatarMascara(this,event,'##/##/####');"
+								enableManualInput="true" maxlength="10" disabled="true" buttonDisabledIcon="true"/>
+						</h:panelGroup>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4 obrigatorio">
+							<h:outputLabel for="justificativa" value="Justificativa:"/>
+							<h:inputTextarea id="justificativa" rows="15" maxlength="32000"  
+								value="#{homologarPreenchimentoReconsideracaoMBean.finalParecer.texto}"
+								onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+								onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+								onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"/>
+							Quantidade de caracteres digitados:
+							<span id="qtdJustificativa">${empty homologarPreenchimentoReconsideracaoMBean.finalParecer.texto.length() ? '0' : homologarPreenchimentoReconsideracaoMBean.finalParecer.texto.length()}</span>/32000
+						</div>
+					</div>
+					
+							<h:panelGroup rendered="#{!homologarPreenchimentoReconsideracaoMBean.avaliacaoPrograma}">
+					<div class="form-container">
+						<div class="form-grid-1">
+							<h:outputLabel value="Recomendação"/>
+							<h:selectOneMenu value="#{homologarPreenchimentoReconsideracaoMBean.recomendacao}">
+								<f:selectItems value="#{homologarPreenchimentoReconsideracaoMBean.recomendacoes}"/>
+								<f:ajax execute="@this" event="change" render="areas botoesRecCursos botoesRecProgramas" listener="#{homologarPreenchimentoReconsideracaoMBean.selecionaRestricao}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+				</h:panelGroup>
+			</div>
+			<br />
+		</div>
+		
+						<h:panelGroup id="areas" layout="block">
+							<h:panelGroup styleClass="block" rendered="#{homologarPreenchimentoReconsideracaoMBean.mudancaArea}">
+							
+								<sucupira:treeAreaConhecimento id="arvore" renderSelection=":form:areaAvaliacaoAtual" 
+									label="Nova Área de Conhecimento" afterSelection="#{homologarPreenchimentoReconsideracaoMBean.recuperaAreaAvaliacao}" />
+								
+								<div class="form-container">
+									<div class="form-grid-2">
+										<h:outputLabel for="areaAvaliacaoAtual" value="Nova Área de Avaliação"/>
+										<h:inputText disabled="true" id="areaAvaliacaoAtual" value="#{homologarPreenchimentoReconsideracaoMBean.area.areaAvaliacao.nome}" />
+									</div>
+								</div>
+							</h:panelGroup>
+					</h:panelGroup>
+					
+			
+				<h:panelGroup id="botoesRecCursos" styleClass="form-container" rendered="#{homologarPreenchimentoReconsideracaoMBean.avaliacaoCursosNovos}">
+				<div class="form-grid-4" align="center">					
+					<h:commandButton styleClass="btn" id="salvarDoutorado" value="Salvar" 
+						action="#{homologarPreenchimentoReconsideracaoMBean.salvar(false,true)}" style="width: 15%;" 
+						rendered="#{homologarPreenchimentoReconsideracaoMBean.viewSalvar and homologarPreenchimentoReconsideracaoMBean.obj.possuiDoutorado}"
+						onclick="javascript: return alertaReconsideracaoParecer(false)"/>
+
+					<h:commandButton styleClass="btn" id="salvarMestrado" value="Salvar" 
+						action="#{homologarPreenchimentoReconsideracaoMBean.salvar(false,true)}" style="width: 15%;" 
+						rendered="#{homologarPreenchimentoReconsideracaoMBean.viewSalvar and homologarPreenchimentoReconsideracaoMBean.obj.possuiMestrado}"
+						onclick="javascript: return alertaReconsideracaoParecer(true)"/>
+												
+					<h:commandButton styleClass="btn" id="salvarFinalizarDoutorado" value="Salvar e Finalizar" 
+						action="#{homologarPreenchimentoReconsideracaoMBean.salvar(false,false)}" style="width: 15%;" 
+							rendered="#{homologarPreenchimentoReconsideracaoMBean.viewSalvar and homologarPreenchimentoReconsideracaoMBean.obj.possuiDoutorado}"
+							onclick="javascript: return alertaReconsideracaoParecer(false)"/>
+	
+					<h:commandButton styleClass="btn" id="salvarFinalizarMestrado" value="Salvar e Finalizar" 
+						action="#{homologarPreenchimentoReconsideracaoMBean.salvar(false,false)}" style="width: 15%;" 
+							rendered="#{homologarPreenchimentoReconsideracaoMBean.viewSalvar and homologarPreenchimentoReconsideracaoMBean.obj.possuiMestrado}"
+							onclick="javascript: return alertaReconsideracaoParecer(true)"/>												
+	
+					<h:commandButton styleClass="btn" id="homologarDoutorado" value="Homologar" 
+						action="#{homologarPreenchimentoReconsideracaoMBean.validarHomologacao}" style="width: 15%;" 
+							rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.possuiDoutorado}"
+							onclick="javascript: return alertaReconsideracaoParecer(false)"/>
+	
+					<h:commandButton styleClass="btn" id="homologarMestrado" value="Homologar" 
+						action="#{homologarPreenchimentoReconsideracaoMBean.validarHomologacao}" style="width: 15%;" 
+							rendered="#{homologarPreenchimentoReconsideracaoMBean.obj.possuiMestrado}"
+							onclick="javascript: return alertaReconsideracaoParecer(true)"/>
+						
+					<h:commandButton id="cancelarCursosNovos" styleClass="btn" style="width: 15%;" value="Cancelar" 
+						onclick="if(!cancelarOperacao()) return false" 
+						action="#{homologarPreenchimentoReconsideracaoMBean.cancelarHomologacao}" />
+				</div>
+			</h:panelGroup>
+			<h:panelGroup id="botoesRecProgramas" styleClass="form-container" rendered="#{homologarPreenchimentoReconsideracaoMBean.avaliacaoPrograma or homologarPreenchimentoReconsideracaoMBean.avaliacaoMinterDinter}">
+			<div class="form-grid-4" align="center">
+				<h:commandButton styleClass="btn" id="salvar" value="Salvar" 
+					action="#{homologarPreenchimentoReconsideracaoMBean.salvar(false,true)}" style="width: 15%;" 
+						rendered="#{homologarPreenchimentoReconsideracaoMBean.viewSalvar}"/>
+						
+				<h:commandButton styleClass="btn" id="salvarFinalizar" value="Salvar e Finalizar" 
+					action="#{homologarPreenchimentoReconsideracaoMBean.salvar(false,false)}" style="width: 15%;" 
+						rendered="#{homologarPreenchimentoReconsideracaoMBean.viewSalvar}"/>
+					
+				<h:commandButton styleClass="btn" id="homologar" value="Homologar" 
+					action="#{homologarPreenchimentoReconsideracaoMBean.validarHomologacao}" style="width: 15%;"/>
+					 
+				<h:commandButton id="cancelarAvProgramas" styleClass="btn" style="width: 15%;" value="Cancelar"
+					onclick="if(!cancelarOperacao()) return false" 
+					action="#{homologarPreenchimentoReconsideracaoMBean.cancelarHomologacao}"/>
+			</div>
+		</h:panelGroup>
+			</div>
+		</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

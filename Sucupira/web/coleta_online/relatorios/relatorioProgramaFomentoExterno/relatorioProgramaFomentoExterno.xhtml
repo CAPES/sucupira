@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		
+		<ui:param name="tipoRelatorio" value="landscape" />
+	
+		<ui:define name="conteudo_relatorio">
+			<h2>Relatório Geral de Programas de Fomento Externo</h2>	
+			
+			<br/>
+			<br/>
+			
+			<table class="listagem">
+				<thead>
+					<tr>
+						<th>Programa de Fomento Externo</th>
+						<th>Tipo Identificador - Financiador</th>
+						<th>Identificador - Financiador</th>
+						<th>Financiador</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+					<ui:repeat var="f"  value="#{relatorioFomentoExternoMBean.listaPrograma}">
+						<tr> 
+							<td>
+								<h:outputText  value="#{f.nmProgramaExterno}" />
+							</td>
+							<td>
+								<h:outputText  value="#{f.financiador.papelPessoa.pessoaJuridica.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}" />
+							</td>
+							<td>
+								<h:outputText  value="#{f.financiador.papelPessoa.pessoaJuridica.identificadorRegistrado.numeroIdentificadorRegistrado}" />
+							</td>
+							<td>
+								<h:outputText  value="#{f.financiador.papelPessoa.pessoaJuridica.nmPessoa}" />
+							</td>
+						</tr>
+					</ui:repeat>
+				</tbody>
+			</table>
+		</ui:define>
+	</ui:composition>
+</html>

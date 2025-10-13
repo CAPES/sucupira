@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Etapa de Avaliação</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.etapasAvaliacao.gerenciar')}">
+					<div class="grid_16 painel">
+						<div class="area-legendas destaque">
+							<h:commandLink id="cadastrarEtapa" action="#{manutencaoEtapaAvaliacaoMBean.preCadastrar}">
+								<h:graphicImage value="/images/adicionar.png"/> Cadastrar Etapa de Avaliação
+							</h:commandLink>
+						</div>
+					</div>
+				</h:panelGroup>
+
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkNome" value="#{manutencaoEtapaAvaliacaoMBean.checkNome}"/>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-2" onclick="check('form:checkNome')">	
+									<h:outputLabel for="nome" value="Nome:"/>
+									<h:inputText id="nome" label="Nome" maxlength="200" value="#{manutencaoEtapaAvaliacaoMBean.nomeEtapa}"/>
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipoAvaliacao" value="#{manutencaoEtapaAvaliacaoMBean.checkTipoAvaliacao}"/>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-2" onclick="check('form:checkTipoAvaliacao')">
+									<h:outputLabel for="tipoAvaliacao" value="Tipo de Avaliação:"/>
+									<h:selectOneMenu id="tipoAvaliacao" label="tipoAvaliacao" value="#{manutencaoEtapaAvaliacaoMBean.tipoAvaliacao.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{manutencaoEtapaAvaliacaoMBean.tiposAvaliacaoListagem}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodoAvaliacao" value="#{manutencaoEtapaAvaliacaoMBean.checkPeriodoAvaliacao}"/>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-2" onclick="check('form:checkPeriodoAvaliacao')">
+									<h:outputLabel for="periodoAvaliacao" value="Período de Avaliação:"/>
+									<h:selectOneMenu id="periodoAvaliacao" label="periodoAvaliacao" value="#{manutencaoEtapaAvaliacaoMBean.periodoAval.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{manutencaoEtapaAvaliacaoMBean.periodosAvaliacaoListagem}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkEtapa" value="#{manutencaoEtapaAvaliacaoMBean.checkEtapa}"/>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-2" onclick="check('form:checkEtapa')">
+									<h:outputLabel for="tpEtapa" value="Tipo de Etapa:"/>
+									<h:selectOneMenu id="tpEtapa" label="tpEtapa" value="#{manutencaoEtapaAvaliacaoMBean.tipoEtapa.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{manutencaoEtapaAvaliacaoMBean.etapasListagem}"/>	
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkSubEtapa" value="#{manutencaoEtapaAvaliacaoMBean.checkSubEtapa}"/>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-2" onclick="check('form:checkSubEtapa')">
+									<h:outputLabel for="tpSubetapa" value="Fase:"/>
+									<h:selectOneMenu id="tpSubetapa" label="tpSubetapa" value="#{manutencaoEtapaAvaliacaoMBean.subTpEtapa.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{manutencaoEtapaAvaliacaoMBean.subTpEtapasListagem}"/>
+									</h:selectOneMenu>
+								</div>
+							</div> 	
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{manutencaoEtapaAvaliacaoMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2"  onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverter" maxlength="10" id="dataInicial" datePattern="dd/MM/yyyy" inputStyle="width: 20%;"
+						        	value="#{manutencaoEtapaAvaliacaoMBean.inicio}" enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+					        	a
+					        	<rich:calendar converter="dateConverter" maxlength="10" id="dataFinal" datePattern="dd/MM/yyyy" inputStyle="width: 20%;"
+						        	value="#{manutencaoEtapaAvaliacaoMBean.fim}" enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar" style="width: 15%;"
+									value="Consultar" action="#{manutencaoEtapaAvaliacaoMBean.consultar}"/>
+									
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{manutencaoEtapaAvaliacaoMBean.cancelar()}" 
+								immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>			
+							</div>									
+						</div>
+					</div>
+					<h:panelGroup layout="block" rendered="#{not empty manutencaoEtapaAvaliacaoMBean.consultaEtapaAvaliacao}">
+			        	<div class="grid_16 painel azul">
+			        		<div class="conteudo-painel">
+			        			<div class="area-legendas">
+			        				<span>
+		        						<h:outputText value="Legenda:"/>
+		        					</span>
+			        				<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</span>
+									<span>
+										<h:graphicImage value="/images/alterar.png"/>: Alterar
+									</span>
+									<span>
+										<h:graphicImage value="/images/remover.png"/>: Remover
+									</span>
+								</div>
+								<br/>
+								<div class="titulo listagem">
+									Etapas de Avaliação
+								</div>	
+								<div class="form-container" align="center">
+									<rich:dataTable id="tiposAvaliacao" style="width: 100%;" styleClass="listagem tablesorter"
+						        		value="#{manutencaoEtapaAvaliacaoMBean.model}" var="obj">
+						        		<rich:column style="text-align: left;">
+											<f:facet name="header">
+												<div style="text-align: left;">
+													<h:outputText value="Nome"/>
+												</div>
+											</f:facet>
+											<h:outputText value="#{obj.nmEtapaAvaliacao}"/>
+										</rich:column>
+	
+										<rich:column style="text-align: left;">
+											<f:facet name="header">
+												<div style="text-align: left;">
+													<h:outputText value="Tipo de Avaliação"/>
+												</div>
+											</f:facet>
+											<h:outputText value="#{obj.tipoAvaliacao.nmTipoAvaliacao}"/>
+										</rich:column>
+										
+										<rich:column style="text-align: left;">
+											<f:facet name="header">
+												<div style="text-align: left;">
+													<h:outputText value="Tipo de Etapa"/>
+												</div>
+											</f:facet>
+											<h:outputText value="#{obj.tipoEtapa.nmTipoEtapa}"/>
+										</rich:column>
+										
+										<rich:column style="text-align: left;">
+											<f:facet name="header">
+												<div style="text-align: left;">
+													<h:outputText value="Fase"/>
+												</div>
+											</f:facet>
+											<h:outputText value="#{obj.subtipoEtapa.nmSubtipoEtapa}"/>
+										</rich:column>
+										
+										<rich:column style="text-align: left;">
+											<f:facet name="header">
+												<div style="text-align: left;">
+													<h:outputText value="Período"/>
+												</div>
+											</f:facet>
+											<h:outputText value="#{obj.dataInicial}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+											<h:panelGroup rendered="#{not empty obj.dataFinal}">
+												<h:outputText value=" a "/>
+												<h:outputText value="#{obj.dataFinal}">
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText>
+											</h:panelGroup>
+								
+										</rich:column>
+										
+										<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+											<h:link outcome="/avaliacao/etapaAvaliacao/viewEtapaAvaliacao?popup=true&amp;idEtapaAvaliacao=#{obj.id}" rel="_blank" 
+												onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+											</h:link>
+										</rich:column>
+									
+										<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.etapasAvaliacao.gerenciar')}">
+												<h:commandLink action="#{manutencaoEtapaAvaliacaoMBean.preAlterar}">
+													<f:param name="idEtapaAvaliacao" value="#{obj.id}"/>
+													<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+												</h:commandLink>
+											</h:panelGroup>
+											
+											<h:panelGroup rendered="#{not segurancaMBean.isAutorizado('gestaoCursosNovos.etapasAvaliacao.gerenciar')} 
+												AND #{segurancaMBean.isAutorizado('gestaoCursosNovos_etapasAvaliacao_listarVisualizar')}">
+												<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+											</h:panelGroup>
+										</rich:column>
+										
+										<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.etapasAvaliacao.gerenciar')}">
+												<h:commandLink action="#{manutencaoEtapaAvaliacaoMBean.remover}" 
+													onclick="if(!removerInformacao()) return false">
+													<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+												</h:commandLink>
+											</h:panelGroup>
+											
+											<h:panelGroup rendered="#{not segurancaMBean.isAutorizado('gestaoCursosNovos.etapasAvaliacao.gerenciar')} 
+												AND #{segurancaMBean.isAutorizado('gestaoCursosNovos_etapasAvaliacao_listarVisualizar')}">
+												<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover"/>
+											</h:panelGroup>
+										</rich:column>
+					        		</rich:dataTable>
+								</div>
+							</div>
+						</div>
+					</h:panelGroup>
+				</div> 
+				<sucupira:paginacao  valueMBean="#{manutencaoEtapaAvaliacaoMBean}" reRender="form" />
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

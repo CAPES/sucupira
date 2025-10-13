@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:param name="tipoRelatorio" value="landscape" />
+		<ui:define name="conteudo_relatorio">
+		
+		<style>
+		.formataTabela{
+		font-size: 8pt !important;
+		}
+		
+		
+		</style>
+		
+			<h2>Relatório Conceito</h2>
+			
+				<br/>
+				<div class="titulo cinza">
+					Conceito
+				</div>
+				<div class="form-container">
+					<table class="listagem">
+						<thead>
+							<tr>
+								<th colspan="6"></th>
+								<ui:repeat var="quesito" value="#{relatorioConsultaConceitoMBean.quesitosItens}">
+									<th colspan="#{quesito.itens.size()+1}">
+										<center>
+											<h:outputText value="#{relatorioConsultaConceitoMBean.getNomeColuna(quesito.nome)}" title="#{quesito.nome}"/>
+										</center>
+									</th>
+								</ui:repeat>
+							</tr>
+							<tr>
+								<th>IES</th>
+								<th>Programa</th>
+								<th>Nível</th>
+								<th>Nota CA</th>
+								<th>Nota CTC-ES</th>
+								<th>Situação da Ficha</th>
+								<ui:repeat var="quesito" value="#{relatorioConsultaConceitoMBean.quesitosItens}">
+									<th>Conceito</th>
+									<ui:repeat var="item" value="#{quesito.itens}">
+										<th>
+											<h:outputText value="#{relatorioConsultaConceitoMBean.getNomeColuna(item.nome)}" title="#{item.nome}"/>
+										</th>
+									</ui:repeat>
+								</ui:repeat>
+							</tr>
+						</thead>
+						<tbody class="formataTabela">
+						    <c:forEach var="index" items="#{relatorioConsultaConceitoMBean.conceitos}" varStatus="status">
+								<tr>
+									<td class="formataTabela">
+										<h:outputText value="#{index.nomeIes}"/>
+									</td> 
+									<td class="formataTabela">
+										<h:outputText value="#{index.nomePrograma}"/>
+									</td>
+									<td class="formataTabela">
+										<h:outputText value="#{index.nivel}"/>
+									</td>
+									<td class="formataTabela">
+										<h:outputText value="#{index.notaCA}"/>
+									</td>
+									<td class="formataTabela">
+										<h:outputText value="#{index.notaCtcEs}"/>
+									</td>
+									<td class="formataTabela">
+										<h:outputText value="#{index.situacaoFicha}"/>
+									</td>
+									<ui:repeat var="quesito" value="#{relatorioConsultaConceitoMBean.quesitosItens}">
+										<td>
+											<h:outputText value="#{index.preenchimentoQuesito[quesito.id]}" />
+										</td>
+										<ui:repeat var="item" value="#{quesito.itens}">
+											<td>
+												<h:outputText value="#{index.preenchimentoItemQuesito[item.id]}" />
+											</td>
+										</ui:repeat>
+									</ui:repeat>
+								</tr>
+						    </c:forEach>
+						</tbody>
+					</table>
+				</div>
+		</ui:define>
+	</ui:composition>	
+</html>

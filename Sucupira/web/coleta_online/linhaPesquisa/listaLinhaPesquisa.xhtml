@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Linhas de Pesquisa</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<h:form id="form">
+				<h:panelGroup styleClass="grid_16 painel" layout="block">
+					<div class="area-legendas destaque">
+						<h:commandLink id="cadastro" action="#{linhaPesquisaMBean.preCadastrar}" rendered="#{linhaPesquisaMBean.isProgramaAtivo()}">
+							<h:graphicImage value="/images/adicionar.png"/>
+							Cadastrar Linha de Pesquisa
+						</h:commandLink>
+							<h:outputText value="Este programa encontra-se desativado e não permite alteração" 
+													rendered="#{!linhaPesquisaMBean.isProgramaAtivo()}"/>
+					</div>
+				</h:panelGroup>
+						  
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkLinhaPesquisa" value="#{linhaPesquisaMBean.checkLinhaPesquisa}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel for="nome" value="Linha de Pesquisa:" onclick="check('form:checkLinhaPesquisa')"/>
+									<h:inputText id="nome" onclick="check('form:checkLinhaPesquisa')"
+										value="#{linhaPesquisaMBean.nomeLinha}" maxlength="255"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkAreaConcentracao" value="#{linhaPesquisaMBean.checkAreaConcentracao}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel for="areaConcentracao" value="Área de Concentração:" onclick="check('form:checkAreaConcentracao')"/>
+									<h:inputText id="areaConcentracao" onclick="check('form:checkAreaConcentracao')"
+										value="#{linhaPesquisaMBean.nomeArea}" maxlength="255"/>
+								</div>
+							</div>
+														
+							<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{linhaPesquisaMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período de Vigência:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverter"  id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{linhaPesquisaMBean.dataInicio}"
+						        	onchange="check('form:checkPeriodo')" 
+						        	enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+						   		
+						   		<rich:calendar converter="dateConverter"  id="final" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{linhaPesquisaMBean.dataFim}"
+						        	onchange="check('form:checkPeriodo')" 
+						        	enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+							
+							<div class="form-container">								
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox value="#{linhaPesquisaMBean.checkSomenteLinhasAtivas}" id="checkSomenteLinhasAtivas"/>
+								</div>		
+								<div class="form-grid-3" style="padding-top: 20px;">									
+									<h:outputLabel value="Trazer apenas linhas de pesquisa ativas" />
+								</div>
+							</div>							
+														
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									 <h:commandButton styleClass="btn" id="consultar" value="Consultar" action="#{linhaPesquisaMBean.consultar}" style="width: 15%;"/>
+										&nbsp;																		
+									<h:commandButton id="cancelar2" styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{linhaPesquisaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+				        </div>
+			       </div>
+				</div>
+				
+				<h:panelGroup layout="block" rendered="#{not empty linhaPesquisaMBean.linhasPesquisa}">
+				
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								
+								<migracaoPrograma:badgeProgramaMigracao programa="#{linhaPesquisaMBean.programaAtual}" />
+								
+								<h:panelGroup rendered="#{linhaPesquisaMBean.permiteAlterarLinhasPesquisa}">
+									<span>
+										<h:graphicImage value="/images/alterar.png"/>: Alterar
+									</span>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{linhaPesquisaMBean.permiteAlterarLinhasPesquisa}">
+									<span>
+										<h:graphicImage value="/images/remover.png"/>: Remover
+									</span>
+								</h:panelGroup>
+							</div>
+							
+							<div class="form-container">
+								
+								<table class="listagem tablesorter">
+									<caption>Linhas de Pesquisa</caption>
+									<thead>
+										<tr>
+											<th>Linha de Pesquisa</th>
+											<th>Área de Concentração</th>
+											<th>Data de Início</th>
+											<th>Data de Fim</th>
+											<th class="noSorter"/>
+											<h:panelGroup rendered="#{linhaPesquisaMBean.permiteAlterarLinhasPesquisa}">
+												<th class="noSorter"/>
+												<th class="noSorter"/>
+											</h:panelGroup>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat var="l" value="#{linhaPesquisaMBean.linhasPesquisa}">
+											<tr>
+												<td>
+													<h:outputText value="#{l.nome}"/>
+													<migracaoPrograma:badgeEntidadeMigracao entidade="#{l}" programa="#{linhaPesquisaMBean.programaAtual}" />
+												</td>
+												
+												<td>
+													<h:outputText value="${l.areaConcentracaoPrograma.nome}"  rendered="#{not empty l.areaConcentracaoPrograma.nome}"/>
+													<h:outputText value="Não Associado"  rendered="#{ empty l.areaConcentracaoPrograma.nome}" style="font-style: italic; "/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{l.dhInicio}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</td>
+												
+												<td>
+													<h:outputText value="#{l.dhFim}" rendered="#{not empty l.dhFim}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+													<h:outputText value=" - " rendered="#{empty l.dhFim}"/>
+												</td>
+												
+												<td style="width:1%" >
+													<h:link outcome="/coleta_online/linhaPesquisa/viewLinhaPesquisa?popup=true&amp;id_linha_pesquisa=#{l.id}" rel="_blank" 
+														onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													</h:link>
+												</td>
+												
+												<h:panelGroup rendered="#{linhaPesquisaMBean.permiteAlterarLinhasPesquisa}">
+													<td style="width:1%" >
+														<h:commandLink action="#{linhaPesquisaMBean.preAlterar}" 
+															rendered="#{linhaPesquisaMBean.isProgramaAtivo()}">
+															<f:param name="id_linha_pesquisa" value="#{l.id}"/>
+															<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+														</h:commandLink>
+															<h:graphicImage value="/images/alterar_off.png" rendered="#{!linhaPesquisaMBean.isProgramaAtivo()}"/>
+													</td>
+												</h:panelGroup>
+												
+												<h:panelGroup rendered="#{linhaPesquisaMBean.permiteAlterarLinhasPesquisa}">
+													<td style="width:1%" >
+														<h:commandLink action="#{linhaPesquisaMBean.remover}" onclick="if(!removerInformacao()) return false"
+																		rendered="#{linhaPesquisaMBean.isProgramaAtivo()}">
+															<f:param name="id_linha_pesquisa" value="#{l.id}"/>
+															<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+														</h:commandLink>
+														<h:graphicImage value="/images/remover_off.png" rendered="#{!linhaPesquisaMBean.isProgramaAtivo()}"/>
+													</td>
+												</h:panelGroup>
+											</tr>	
+										</ui:repeat>
+									</tbody>
+								</table>
+							
+					        	<sucupira:paginacao valueMBean="#{linhaPesquisaMBean}" reRender="form" />
+					        </div>
+						</div>
+					</div>
+					
+				</h:panelGroup>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

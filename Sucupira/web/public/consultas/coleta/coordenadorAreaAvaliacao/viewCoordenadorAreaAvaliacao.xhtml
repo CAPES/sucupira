@@ -1,0 +1,319 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:c="http://java.sun.com/jsp/jstl/core">
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+  <ui:define name="pos_barra_topo">
+    <div class="container-fluid" id="cabecalho">
+      <div class="row">
+        <div class="col-sm-8 col-md-8 col-lg-9">
+          <h1 class="logo logo-img">
+            <a>Plataforma Sucupira</a>
+          </h1>
+        </div>
+      </div>
+    </div>
+  </ui:define>
+  <ui:define name="conteudo-relatorio">
+    <h:form id="formConsulta">
+	  #{coordenadorAreaAvaliacaoPublicoMBean.visualizar()}
+	  <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Área de Avaliação</h1>
+            <div class="conteudo">
+              <fieldset>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Nome:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText id="nomeArea"
+                      value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.nome}" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">E-mail:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText id="emailArea"
+                      value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.email}" />
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Dados do Coordenador de Área de Avaliação</h1>
+            <div class="conteudo">
+              <fieldset>
+                <h:panelGroup
+                  rendered="#{empty coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenador}">
+                  <h:outputLabel
+                    value="Não existe coordenador associado à essa área de avaliação." />
+                </h:panelGroup>
+                <h:panelGroup
+                  rendered="#{not empty coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenador}">
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Nome:</label>
+                    </div>
+                    <div class="col-md-10">
+                      <h:outputText id="nomeProg"
+                        value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenador.nmPessoa}" />
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Nacionalidade:</label>
+                    </div>
+                    <div class="col-md-10">
+                      <h:outputText id="nacionalidade"
+                        value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenador.pais.nmPais}" />
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Sexo:</label>
+                    </div>
+                    <div class="col-md-10">
+                      <h:outputText id="genero"
+                        value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenador.descricaoTpGenero}" />
+                    </div>
+                  </div>
+                  <h:panelGroup
+                    rendered="#{not empty coordenadorAreaAvaliacaoPublicoMBean.titulacaoCoordenador.grauAcademico.denominacao}">
+                    <div class="row">
+                      <div class="col-md-2">
+                        <label class="control-label">Titulação:</label>
+                      </div>
+                      <div class="col-md-10">
+                        <h:outputText id="titulacaoCoord"
+                          value="#{coordenadorAreaAvaliacaoPublicoMBean.titulacaoCoordenador.grauAcademico.denominacao}" />
+                      </div>
+                    </div>
+                  </h:panelGroup>
+                  <h:panelGroup
+                    rendered="#{not empty coordenadorAreaAvaliacaoPublicoMBean.titulacaoCoordenador.grauAcademico.denominacao}">
+                    <div class="row">
+                      <div class="col-md-2">
+                        <label class="control-label">Área de Conhecimento:</label>
+                      </div>
+                      <div class="col-md-10">
+                        <h:outputText id="areaCoord"
+                          value="#{coordenadorAreaAvaliacaoPublicoMBean.titulacaoCoordenador.areaConhecimento.nome}" />
+                      </div>
+                    </div>
+                  </h:panelGroup>
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Instituição de Ensino:</label>
+                    </div>
+                    <h:panelGroup
+                      rendered="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenadorArea != null}">
+                      <div class="col-md-10">
+                        <h:outputText
+                          value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenadorArea.relacionamentoPessoa.superPapel.pessoa.nomeSigla}" />
+                      </div>
+                    </h:panelGroup>
+                    <h:panelGroup
+                      rendered="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenadorArea == null}">
+                      <div class="col-md-10">
+                        <h:outputText value=" - " />
+                      </div>
+                    </h:panelGroup>
+                  </div>
+                </h:panelGroup>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Dados do Coordenador de Área de Avaliação Adjunto de Programas Acadêmicos</h1>
+            <div class="conteudo">
+              <fieldset>
+                <h:panelGroup
+                  rendered="#{empty coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.adjunto}">
+                  <h:outputLabel
+                    value="Não existe coordenador adjunto de programas acadêmicos associado à essa área de avaliação." />
+                </h:panelGroup>
+                <h:panelGroup
+                  rendered="#{not empty coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.adjunto}">
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Nome:</label>
+                    </div>
+                    <div class="col-md-10">
+                      <h:outputText id="nomeAdj"
+                        value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.adjunto.nmPessoa}" />
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Nacionalidade:</label>
+                    </div>
+                    <div class="col-md-10">
+                      <h:outputText id="nacionalidadeAdj"
+                        value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.adjunto.pais.nmPais}" />
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Sexo:</label>
+                    </div>
+                    <div class="col-md-10">
+                      <h:outputText id="generoAdj"
+                        value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.adjunto.descricaoTpGenero}" />
+                    </div>
+                  </div>
+                  <h:panelGroup
+                    rendered="#{not empty coordenadorAreaAvaliacaoPublicoMBean.titulacaoAdjunto.grauAcademico.denominacao}">
+                    <div class="row">
+                      <div class="col-md-2">
+                        <label class="control-label">Titulação:</label>
+                      </div>
+                      <div class="col-md-10">
+                        <h:outputText id="titulacaoAdj"
+                          value="#{coordenadorAreaAvaliacaoPublicoMBean.titulacaoAdjunto.grauAcademico.denominacao}" />
+                      </div>
+                    </div>
+                  </h:panelGroup>
+                  <h:panelGroup
+                    rendered="#{not empty coordenadorAreaAvaliacaoPublicoMBean.titulacaoAdjunto.areaConhecimento.nome}">
+                    <div class="row">
+                      <div class="col-md-2">
+                        <label class="control-label">Área de Conhecimento:</label>
+                      </div>
+                      <div class="col-md-10">
+                        <h:outputText id="areaAdj"
+                          value="#{coordenadorAreaAvaliacaoPublicoMBean.titulacaoAdjunto.areaConhecimento.nome}" />
+                      </div>
+                    </div>
+                  </h:panelGroup>
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Instituição de Ensino:</label>
+                    </div>
+                    <h:panelGroup
+                      rendered="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenadorAdjunto != null}">
+                      <div class="col-md-10">
+                        <h:outputText
+                          value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenadorAdjunto.relacionamentoPessoa.superPapel.pessoa.nomeSigla}" />
+                      </div>
+                    </h:panelGroup>
+                    <h:panelGroup
+                      rendered="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenadorAdjunto == null}">
+                      <div class="col-md-10">
+                        <h:outputText value=" - " />
+                      </div>
+                    </h:panelGroup>
+                  </div>
+                </h:panelGroup>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Dados do Coordenador de Área de Avaliação Adjunto de Programas Profissionais</h1>
+            <div class="conteudo">
+              <fieldset>
+                <h:panelGroup
+                  rendered="#{empty coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.adjuntoProfissional}">
+                  <h:outputLabel
+                    value="Não existe coordenador adjunto de programas profissionais associado à essa área de avaliação." />
+                </h:panelGroup>
+                <h:panelGroup
+                  rendered="#{not empty coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.adjuntoProfissional}">
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Nome:</label>
+                    </div>
+                    <div class="col-md-10">
+                      <h:outputText id="nomeAdjPro"
+                        value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.adjuntoProfissional.nmPessoa}" />
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Nacionalidade:</label>
+                    </div>
+                    <div class="col-md-10">
+                      <h:outputText id="nacionalidadeAdjPro"
+                        value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.adjuntoProfissional.pais.nmPais}" />
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Sexo:</label>
+                    </div>
+                    <div class="col-md-10">
+                      <h:outputText id="generoAdjPro"
+                        value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.adjuntoProfissional.descricaoTpGenero}" />
+                    </div>
+                  </div>
+                  <h:panelGroup
+                    rendered="#{not empty coordenadorAreaAvaliacaoPublicoMBean.titulacaoAdjuntoProfissional.grauAcademico.denominacao}">
+                    <div class="row">
+                      <div class="col-md-2">
+                        <label class="control-label">Titulação:</label>
+                      </div>
+                      <div class="col-md-10">
+                        <h:outputText id="titulacaoAdjPro"
+                          value="#{coordenadorAreaAvaliacaoPublicoMBean.titulacaoAdjuntoProfissional.grauAcademico.denominacao}" />
+                      </div>
+                    </div>
+                  </h:panelGroup>
+                  <h:panelGroup
+                    rendered="#{not empty coordenadorAreaAvaliacaoPublicoMBean.titulacaoAdjuntoProfissional.areaConhecimento.nome}">
+                    <div class="row">
+                      <div class="col-md-2">
+                        <label class="control-label">Área de Conhecimento:</label>
+                      </div>
+                      <div class="col-md-10">
+                        <h:outputText id="areaAdjPro"
+                          value="#{coordenadorAreaAvaliacaoPublicoMBean.titulacaoAdjuntoProfissional.areaConhecimento.nome}" />
+                      </div>
+                    </div>
+                  </h:panelGroup>
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Instituição de Ensino:</label>
+                    </div>
+                    <h:panelGroup
+                      rendered="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenadorAdjuntoProfissional != null}">
+                      <div class="col-md-10">
+                        <h:outputText
+                          value="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenadorAdjuntoProfissional.relacionamentoPessoa.superPapel.pessoa.nomeSigla}" />
+                      </div>
+                    </h:panelGroup>
+                    <h:panelGroup
+                      rendered="#{coordenadorAreaAvaliacaoPublicoMBean.areaAvaliacaoVisualizada.coordenadorAdjuntoProfissional == null}">
+                      <div class="col-md-10">
+                        <h:outputText value=" - " />
+                      </div>
+                    </h:panelGroup>
+                  </div>
+                </h:panelGroup>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

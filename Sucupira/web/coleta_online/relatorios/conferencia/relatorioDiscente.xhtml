@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			
+			<h2>Relatório de Conferência de Discentes</h2>
+			
+			<table>
+				<tbody>
+					<tr>
+						<td>
+							<b><h:outputText value="Ano de Referência:"/></b>		
+						</td>
+						<td>
+							<h:outputText value="#{relatorioConferenciaProgramaMBean.ano}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td width="19%">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioDiscenteConferenciaMBean.programaIes.instituicaoEnsino.nomeSigla}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td>
+							<b><h:outputText value="Programa:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioDiscenteConferenciaMBean.programaIes.programa.descricao}"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			
+			<br/>
+			
+			<table class="borda">
+				<tbody>
+					<ui:repeat var="discente" value="#{relatorioDiscenteConferenciaMBean.discentes}">
+					
+						<tr>
+							<td colspan="2" style="background-color: #8B8989;">
+								<b><h:outputText value="#{discente.nome}"/></b>
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText value="Tipo de Documento:   "/></b>
+								<h:outputText value="#{discente.pessoa.CPFouPassaporte.descricaoTipoIdentificador}"/>
+							</td>
+							<td >
+								<b><h:outputText value="Número do Documento:   "/></b>
+								<h:outputText value="#{discente.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText value="Data de Nascimento:   "/></b>
+								<h:outputText value="#{discente.pessoa.dtNascimento}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+							</td>
+							<td >
+								<b><h:outputText value="Sexo:   "/></b>
+								<h:outputText value="#{discente.pessoa.descricaoTpGenero}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText value="Nacionalidade:   "/></b>
+								<h:outputText value="#{discente.pessoa.pais.nmNacionalidade}"/>
+							</td>
+							<td >
+								<b><h:outputText value="Abreviatura:   " /></b>
+								<h:outputText value="#{discente.pessoa.sgAbreviatura}"/>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<b><h:outputText value="Raça/Cor:   "/></b>
+								<h:outputText value="#{discente.pessoa.racaCor.nome}" rendered="#{discente.pessoa.racaCor != null}"/>
+								<h:outputText value="-" rendered="#{discente.pessoa.racaCor == null}"/>
+							</td>
+							<td >
+								<b><h:outputText value="Pessoa com Deficiência:   " /></b>
+								<h:outputText value="SIM" rendered="#{discente.pessoa.necessidadeEspecial == true}"/>
+								<h:outputText value="NÃO" rendered="#{discente.pessoa.necessidadeEspecial != true}"/>
+								 
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="2">
+								<b><h:outputText value="E-mail:   "/></b>
+								<h:outputText value="#{discente.pessoa.email}"/>
+							</td>
+						</tr>				
+						
+						<tr>
+							<td colspan="2">
+								<b><h:outputText value="ORCid:   " /></b>
+								<h:outputText value="#{discente.pessoaFisica.orcid.numeroIdentificadorRegistrado}" rendered="#{not empty discente.pessoaFisica.orcid}">
+									<f:converter converterId="orcidConverter"/>
+								</h:outputText>
+								<h:outputText value="-" rendered="#{empty discente.pessoaFisica.orcid}" />
+							</td>
+						</tr>		
+
+						
+						<tr>
+							<td colspan="2" style="padding-left: 5px; padding-right: 5px;">
+								<table>
+									<tbody>
+										<tr/>
+										<tr>
+											<td colspan="3" style="border: 0px;">
+												<h1>Dados Institucionais</h1>
+											</td>
+										</tr>
+										
+										<h:panelGroup rendered="#{relatorioDiscenteConferenciaMBean.emAssociacao}" >
+										<tr>
+											<td colspan="3">
+												<b><h:outputText value="Instituição de Ensino:   "/></b>
+												<h:outputText value="#{discente.associacaoIesDiscenteAtual.instituicaoEnsino.nomeSigla}"/>
+											</td>
+										</tr>
+										</h:panelGroup>
+										<tr>
+											<td colspan="3">
+												<b><h:outputText value="Nível:   "/></b>
+												<h:outputText value="#{discente.grauAcademico.denominacao}"/>
+											</td>
+										</tr>
+										
+										<tr>
+											<td colspan="3">
+												<b><h:outputText value="Curso:   "/></b>
+												<h:outputText value="#{discente.curso.nome}"/>
+											</td>
+										</tr>
+                      
+                                        <h:panelGroup rendered="#{discente.minterDinter.id > 0}" >
+                                        <tr>
+                                            <td colspan="3">
+                                               <b><h:outputText value="Participação em Projetos de Cooperação entre Instituições:   "/></b>
+                                                <h:outputText value="#{discente.minterDinter.descricao}" />
+                                            </td>
+                                        </tr>
+                                        </h:panelGroup>
+										
+										<tr>
+											<td>
+												<b><h:outputText value="Situação:   "/></b>
+												<h:outputText value="#{discente.situacaoAtual.discenteSituacao.denominacao}"/>
+											</td>
+											<td>
+												<b><h:outputText value="Data da situação:   "/></b>
+												<h:outputText value="#{discente.situacaoAtual.data}">
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText>
+											</td>
+											<td>
+												<b><h:outputText value="Data da Matrícula:   "/></b>
+												<h:outputText value="#{discente.dataMatricula}">
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="2" style="padding-left: 5px; padding-right: 5px;" >
+								<h1>Orientações</h1>
+
+								<h:panelGroup rendered="#{empty discente.orientadores}">
+									<h:outputText value="O discente não possui orientador." />
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{not empty discente.orientadores}">
+									<table>
+										<thead>
+											<tr>
+												<th>Orientador</th>
+												<th>Categoria</th>
+												<th>Período de Orientação</th>
+												<th>Principal</th>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="o" value="#{discente.orientadores}">
+												<tr>
+													<td>
+														<h:outputText value="#{o.relacionamentoOrientador.subPapel.pessoa.nmPessoa}" />
+													</td>
+													<td>
+														<h:outputText value="#{o.relacionamentoOrientador.subPapel.tipoPapel.descricaoEstatica}" />
+													</td>
+													<td>
+														<h:outputText value="#{o.inicio}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText> a
+														<h:outputText value="#{o.fim}" rendered="#{not empty o.fim}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>
+														<h:outputText value=" -" rendered="#{empty o.fim}"/>
+													</td>
+													<td>
+														<h:outputText value="Sim" rendered="#{o.inPrincipal}" />
+														<h:outputText value="Não" rendered="#{!o.inPrincipal}" />
+													</td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+								</h:panelGroup>
+								&nbsp;
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2" style="padding-left: 5px; padding-right: 5px;" >
+								<h1>Participação em Projetos de Pesquisa</h1>
+								
+								<h:panelGroup rendered="#{empty relatorioDiscenteConferenciaMBean.projetosPesquisa.get(discente)}">
+									<h:outputText value="O discente não possui participação em projetos de pesquisa." />
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{not empty relatorioDiscenteConferenciaMBean.projetosPesquisa.get(discente)}">
+									<table>
+										<thead>
+											<tr>
+												<th>Projeto de Pesquisa</th>
+												<th>Linha de Pesquisa</th>
+												<th>Área de Concentração</th>
+												<th>Natureza do Projeto</th>
+												<th>Situação</th>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="p" value="#{relatorioDiscenteConferenciaMBean.projetosPesquisa.get(discente).toArray()}">
+												<tr>
+													<td>
+														<h:outputText value="#{p.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.linhaPesquisa.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.linhaPesquisa.areaConcentracaoPrograma.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.natureza.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.situacaoAno.situacao.nome}"/>
+													</td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+								</h:panelGroup>
+								&nbsp;
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2" style="padding-left: 5px; padding-right: 5px;" >
+								<h1>Participação em Produções Intelectuais</h1>
+								
+								<h:panelGroup rendered="#{empty relatorioDiscenteConferenciaMBean.producoes.get(discente)}">
+									<h:outputText value="O discente não possui participação em produções intelectuais." />
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{not empty relatorioDiscenteConferenciaMBean.producoes.get(discente)}">
+									<table>
+										<thead>
+											<tr>
+												<th>Título</th>
+												<th>Tipo da Produção</th>
+												<th>Subtipo da Produção</th>
+												<th>Ano da Publicação</th>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="p" value="#{relatorioDiscenteConferenciaMBean.producoes.get(discente).toArray()}">
+												<tr>
+													<td>
+														<h:outputText value="#{p.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.tipo.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.subtipo.nome}"/>
+													</td>
+													<td>
+														<f:facet name="header">
+															<h:outputText value="Ano da Publicação"/>
+														</f:facet>
+														<h:outputText value="#{p.dataProducao}">
+															<f:convertDateTime pattern="yyyy"/>
+														</h:outputText>											
+													</td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+								</h:panelGroup>
+								&nbsp;
+							</td>
+						</tr>
+					</ui:repeat>
+				</tbody>
+			</table>
+		</ui:define>
+	</ui:composition>
+
+</html>

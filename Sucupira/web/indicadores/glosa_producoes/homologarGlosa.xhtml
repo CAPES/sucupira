@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Indicadores</li>				
+				<li>Homologar Glosa</li>			
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel value="Evento de Glosa:" />
+								<h:selectOneMenu id="evento" value="#{homologarGlosaMBean.eventoGlosa.id}">
+									<f:selectItem  itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{homologarGlosaMBean.eventos}" />
+									<f:ajax execute="form" render="@form" immediate="true"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel value="Consultores:" />
+								<h:selectOneMenu id="consultor" value="#{homologarGlosaMBean.consultor.id}" disabled="#{homologarGlosaMBean.eventoGlosa.id == 0}">
+									<f:selectItem  itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{homologarGlosaMBean.consultores}" />									
+								</h:selectOneMenu>
+							</div>
+						</div>
+									
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipoGlosa" value="#{homologarGlosaMBean.checkTipoGlosa}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Tipo de Glosa:" onclick="check('form:checkTipoGlosa')"/>
+								<h:selectOneMenu id="tipo" value="#{homologarGlosaMBean.tipoGlosa.id}" onchange="check('form:checkTipoGlosa')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{homologarGlosaMBean.tiposGlosa}"/>									
+								</h:selectOneMenu>
+							</div>
+						</div>
+											
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" style="width: 15%;" value="Consultar" id="btnConsultar"
+									action="#{homologarGlosaMBean.consultar}"/>
+								 <h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" id ="btnCancelar"
+									action="#{homologarGlosaMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						<h:panelGroup id="formConsulta" layout="block" rendered="#{not empty homologarGlosaMBean.checkedProducoes}" >
+							<div class="form-container">
+								<div class="form-grid-4">
+									<div class="area-legendas">
+										<span>
+			        						<h:outputText value="Legenda:"/>
+			        					</span>			        														
+										<span>
+											<h:graphicImage value="/images/exclamacao.png"/>: Glosa
+										</span>
+										<span>
+											<h:graphicImage value="/images/ok.png"/>: Estorno
+										</span>										
+										<span>
+											<h:graphicImage value="/images/lupa.png"/>: Visualizar
+										</span>	
+									</div>
+									<div class="titulo">
+										Produções
+									</div>
+									<table class="listagem" width="100%">
+										<thead>
+											<tr>
+												<th class="noSorter">
+													<h:selectBooleanCheckbox onclick="checkAll(this, 'producao')"/>
+												</th>
+												<th>Operação</th>
+												<th>Título</th>
+												<th>Tipo da Produção</th>
+												<th>Data</th>
+												<th>Programa</th>
+												<th></th>
+											</tr>
+										</thead>
+										<tbody>
+										<c:forEach items="#{homologarGlosaMBean.checkedProducoes.keySet()}" var="p">
+											<tr>
+												<td>
+													<h:selectBooleanCheckbox styleClass="producao" value="#{homologarGlosaMBean.checkedProducoes[p]}"/>
+												</td>
+												<td>
+													<c:if test="#{p.historico.adicionou == 'true'}">
+														<h:graphicImage value="/images/exclamacao.png"/>
+													</c:if>
+													<c:if test="#{p.historico.adicionou == 'false'}">
+														<h:graphicImage value="/images/ok.png"/>
+													</c:if>
+												</td>
+												<td>
+													<h:outputText value="#{p.producao.nome}" />
+												</td>
+												<td>
+													<h:outputText value="#{p.producao.tipoProducao}" />
+												</td>												
+												<td>
+													<h:outputText value="#{p.producao.dataProducao}">
+														<f:convertDateTime pattern="yyyy"/>
+													</h:outputText>
+												</td>
+												<td>
+													<h:outputText value="#{p.producao.addPrograma.nomeCodigoPrograma}" />
+												</td>
+												<td width="2%" >
+													<ul class="acoes-tabela" >
+														<li>
+															<h:link outcome="/indicadores/glosa_producoes/viewProducaoGlosa?popup=true&amp;idProducao=#{p.producao.id}" rel="_blank" 
+																onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+															</h:link>
+														</li>
+													</ul>
+												</td>
+											</tr>
+										</c:forEach>
+										</tbody>
+									</table>									
+								</div>
+							</div>
+							<sucupira:paginacao valueMBean="#{homologarGlosaMBean}" reRender="form:formConsulta"/>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">																								
+									<h:commandButton styleClass="btn" id="btnCadastrar" action="#{homologarGlosaMBean.homologar}" 
+										value="Homologar" style="width: 15%;"/>
+										
+									<h:commandButton styleClass="btn" id="btnRecusar" action="#{homologarGlosaMBean.recusar}" 
+										value="Recusar" style="width: 15%;"/>
+																					
+								</div>
+							</div>						
+						</h:panelGroup>						
+						
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatórios</li>
+				<li>Quantitativo Individual de Veículos</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIssn" value="#{relatorioIndividualVeiculoMBean.checkIssn}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="ISSN" onclick="check('form:checkIssn')"/>
+								<sucupira:inputIssn id="issn" value="#{relatorioIndividualVeiculoMBean.issn}" onclick="check('form:checkIssn')"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkTitulo" value="#{relatorioIndividualVeiculoMBean.checkTitulo}"/>
+							</div>
+			        		<div class="form-grid-3">
+								<h:outputLabel value="Título" onclick="check('form:checkTitulo')"/>
+								<h:inputText value="#{relatorioIndividualVeiculoMBean.titulo}" onclick="check('form:checkTitulo')" maxlength="255" size="255"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar" style="width: 15%;"
+									value="Consultar" action="#{relatorioIndividualVeiculoMBean.consultar}"/>
+							
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" immediate="true" style="width: 15%;"
+									action="#{relatorioIndividualVeiculoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+						
+				<h:panelGroup layout="block" styleClass="grid_16 painel azul" rendered="#{not empty relatorioIndividualVeiculoMBean.veiculos}">
+					<div class="conteudo-painel">
+						<div class="area-legendas">
+							<span>
+		        				<h:outputText value="Legenda:"/>
+		        			</span>
+							<span>
+								<h:graphicImage value="/images/relatorio.png"/>: Gerar Relatório
+							</span>
+						</div>
+						
+						<h:panelGroup layout="block" id="formTabela">
+							<table class="listagem tablesorter">
+								<caption>Veículos de Publicação</caption>
+								<thead>
+									<tr>
+										<th style="width: 10%">ISSN</th>
+										<th>Título</th>
+										<th style="width: 1%"></th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat var="v" value="#{relatorioIndividualVeiculoMBean.veiculos}">
+										<tr>
+											<td>
+												<h:outputText value="#{v.identificador.codigo}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{v.titulo}"/>
+											</td>
+											
+											<td width="1%">
+												<h:commandLink action="#{relatorioIndividualVeiculoMBean.gerarRelatorio(v)}">
+													<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+							
+							<sucupira:paginacao valueMBean="#{relatorioIndividualVeiculoMBean}" reRender="formTabela"/>
+						</h:panelGroup>
+			        </div>
+				</h:panelGroup>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

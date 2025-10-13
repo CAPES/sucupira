@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+	
+	<ui:composition>
+		<table>
+			<tr>
+				<td colspan="5">
+					<div class="titulo cinza" style="text-transform: uppercase;">
+						<b><h:outputText value="Projetos"/></b>
+					</div>
+				</td>
+			</tr>
+		</table>
+		
+		<table>
+			<c:forEach items="#{relatorioGeralPropostaMBean.obj.projetos}" var="projeto">
+				<tr>
+					<td colspan="5" class="caption">
+						<h:outputText value="#{projeto.nome}"/>
+					</td>
+				</tr>
+				
+				<tr>
+					<td style="width: 20%;"><b><h:outputText value="Linha de Pesquisa:"/></b></td>
+					<td><h:outputText value="#{projeto.propostaLinha.nome}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Data de Início:"/></b></td>
+					<td><h:outputText value="#{projeto.inicio}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Financiador:"/></b></td>
+					<td>
+						<h:outputText value="#{projeto.descricaoFinanciador}"/> 
+						<h:outputText value="-" rendered="#{empty projeto.descricaoFinanciador}"/>
+					</td>
+					
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Descrição:"/></b></td>
+				</tr>
+				<tr>
+					<td colspan="5"><h:outputText value="#{projeto.descricao}"/></td>
+				</tr>
+				
+				<tr><td colspan="5">&nbsp;</td></tr>
+				
+				<tr>
+					<td colspan="5" style="border-bottom: 1px solid #CCC; font-weight: bold; text-transform: uppercase;">
+						<h:outputText value="Docentes"/>
+					</td>
+				</tr>
+				
+				<tr>
+					<td colspan="5">
+						<table>
+							<tr>
+								<td><b>Nome</b></td>
+								<td><b>Responsável</b></td>
+								<td><b>Categoria</b></td>
+							</tr>
+							
+							<c:forEach items="#{projeto.docentes}" var="docente">
+								<tr>
+									<td><h:outputText value="#{docente.propostaDocente.pessoa.nome}"/></td>
+									<td>
+										<h:outputText value="SIM" rendered="#{docente.responsavel}"/>
+										<h:outputText value="NÃO" rendered="#{!docente.responsavel}"/>
+									</td>
+									<td  ><h:outputText value="#{docente.propostaDocente.categoria.denominacao}"/></td>
+								</tr>
+							</c:forEach>
+						</table>
+					</td>
+					
+				</tr>
+				
+				<tr><td colspan="5">&nbsp;</td></tr>
+			</c:forEach>
+		</table>
+	</ui:composition>
+</html>

@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao"
+	xmlns:navigationTabsButtons="http://java.sun.com/jsf/composite/navigationTabsButtons">
+
+	<ui:composition template="/gestao_recursos/manutencaoRecurso/template/baseManutencaoRecurso.xhtml">
+		<ui:define name="navigationTabs">
+				<navigationTabsButtons:navigationTabs nrAbaAtual="1"
+					managedBean="#{controladorManterRecursoMBean}" />
+		</ui:define>
+		
+		<ui:define name="formContent">
+			<h:messages id="msgDataInvalida" for="dataRecurso" errorClass="mensagem erro" warnClass="mensagem aviso"/>
+			<div class="form-container">
+				<div class="form-grid-1 obrigatorio">
+					<h:outputLabel for="processoSei" value="Número Processo SEI:" />
+					<h:inputText id="processoSei" value="#{manterRecursoDadosGeraisMBean.processoSei}" size="17" maxlength="17" 
+						onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+				</div>
+			</div>
+		
+			<div class="form-container">
+				<div class="form-grid-1 obrigatorio">
+					<h:outputLabel for="dataRecurso" value="Data do Recurso:" />
+					<rich:calendar converter="dateConverter" id="dataRecurso" datePattern="dd/MM/yyyy" maxlength="10"
+						value="#{manterRecursoDadosGeraisMBean.dataRecurso}" enableManualInput="true"
+						oninputkeypress="return formatarMascara(this,event,'##/##/####');"
+								   converterMessage="Data do Recurso: Data inválida."/>
+				</div>
+			</div>
+		
+			<div class="form-container">
+				<div class="form-grid-1 obrigatorio">
+					<h:outputLabel for="tipoRecurso" value="Tipo de Recurso:" />
+					<h:selectOneMenu id="tipoRecurso" value="#{manterRecursoDadosGeraisMBean.tipo.id}" 
+						disabled="#{manterRecursoDadosGeraisMBean.obj != null and manterRecursoDadosGeraisMBean.obj.id != 0}">
+						<f:selectItems value="#{manterRecursoDadosGeraisMBean.tiposRecurso}"/>
+						<f:ajax event="change" render="periodoFicha" listener="#{manterRecursoDadosGeraisMBean.reiniciaDadosTipo}"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+			
+			<h:panelGroup id="periodoFicha">
+				<div class="form-container">
+					<div class="form-grid-2 obrigatorio">
+						<h:outputLabel for="periodoRecurso" value="Período de Avaliação:" />
+						<h:selectOneMenu id="periodoRecurso" value="#{manterRecursoDadosGeraisMBean.periodo.id}" 
+							disabled="#{manterRecursoDadosGeraisMBean.obj != null and manterRecursoDadosGeraisMBean.obj.id != 0}">
+							<f:selectItem itemValue="0" itemLabel="--SELECIONE--"/>
+							<f:selectItems value="#{manterRecursoDadosGeraisMBean.periodosPorTipo}"/>
+							<f:ajax event="change" render="dadosFicha" listener="#{manterRecursoDadosGeraisMBean.removeFichaSelecionada}"/>
+						</h:selectOneMenu>
+					</div>
+				</div>
+				
+				<h:panelGroup id="dadosFicha" >
+					<h:panelGroup rendered="#{manterRecursoDadosGeraisMBean.periodo.id != 0}">
+						<h:panelGroup rendered="#{manterRecursoDadosGeraisMBean.tipo.programa}">
+							
+							<h:panelGroup rendered="#{not empty manterRecursoDadosGeraisMBean.fichaSelecionada}">
+							
+								<br />
+								<div class="form-container">
+									<table class="listagem">
+										<caption>Programa Selecionado</caption>
+										<thead>
+											<th>Programa</th>
+											<th>Instituição de Ensino</th>
+											<th>Modalidade</th>
+											<th>Área de Avaliação</th>
+											<th>Visualizar Programa</th>
+											<th>Visualizar Ficha de Avaliação</th>
+											<th></th>
+										</thead>
+										<tbody>
+											<tr>
+												<td><h:outputText value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.nomePrograma}"/></td>
+												<td><h:outputText value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.instituicaoEnsino}"/></td>
+												<td><h:outputText value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.modalidade}"/></td>
+												<td><h:outputText value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.areaAvaliacao}"/></td>
+												<td><h:link outcome="/gestaoppg/programas/views/viewPrograma?popup=true" rel="_blank"
+														onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+														<f:param name="id_programa" value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.programa.id}"/>
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar Programa" width="16px;" height="16px;"/>
+													</h:link>
+												</td>
+												<td><h:link outcome="/avaliacao/preenchimentoFichaAvaliacao/view/viewPreenchimentoFicha?popup=true" rendered="#{f.id != 0}"
+														rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar Ficha de Avaliação" title="Visualizar Ficha de Avaliação"/>
+														<f:param name="idFicha" value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.id}"/>
+														<f:param name="idTipoAvaliacao" value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.tipoAvaliacao}"/>
+													</h:link>
+												</td>
+												<td>
+													<a4j:commandLink actionListener="#{manterRecursoDadosGeraisMBean.removeFichaSelecionada}" render="dadosFicha" 
+														disabled="#{manterRecursoDadosGeraisMBean.obj != null and manterRecursoDadosGeraisMBean.obj.id != 0}">
+														<h:graphicImage value="/images/remover.png" rendered="#{manterRecursoDadosGeraisMBean.obj == null or manterRecursoDadosGeraisMBean.obj.id == 0}"/>
+														<h:graphicImage value="/images/remover_off.png" rendered="#{manterRecursoDadosGeraisMBean.obj != null and manterRecursoDadosGeraisMBean.obj.id != 0}"/>
+													</a4j:commandLink>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{empty manterRecursoDadosGeraisMBean.fichaSelecionada}">
+							
+								<div class="grid_16 painel azul" style="width: 98%;">
+									<div class="conteudo-painel">
+										<div class="titulo">
+											Selecionar Programa
+										</div>
+										
+										<h:messages id="mensagemBuscaPrograma" for="btnBuscar" errorClass="mensagem erro" warnClass="mensagem aviso"/>
+										
+										<div class="form-container">
+											<div class="form-grid-1" style="width: 3%;">									
+												<br/>
+												<h:selectBooleanCheckbox value="#{manterRecursoDadosGeraisMBean.checkInstituicaoEnsino}" id="checkInstituicaoEnsino">
+													<f:ajax event="change" execute="@this" render="componentePrograma"/>
+												</h:selectBooleanCheckbox>
+											</div>
+											<div class="form-grid-3" style="width: 72%;">									
+												<h:outputLabel for="autocompleteIes" value="Instituição de Ensino Superior:" />																				
+												<sucupira:autocomplete id="autocompleteIes"  onclick="check('checkInstituicaoEnsino')"
+												 		value="#{manterRecursoDadosGeraisMBean.instituicaoEnsino.nmPessoa}" 
+												 		valueId="#{manterRecursoDadosGeraisMBean.instituicaoEnsino.id}" 
+													 	completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+													 	reRender=":form:componentePrograma" execute="@all"/>									
+											</div>									
+										</div>														
+										
+										<div class="form-container">								
+											<div class="form-grid-1" style="width: 3%;">									
+												<br/>
+												<h:selectBooleanCheckbox value="#{manterRecursoDadosGeraisMBean.checkPrograma}" id="checkPrograma"/>
+											</div>
+											<h:panelGroup id="componentePrograma">
+												<div class="form-grid-3">									
+													<h:outputLabel value="Programa:"/>
+													
+													<sucupira:autocomplete id="autocompletePrograma" completionItemsMethod="#{autocompleteMBean.programas}" onclick="check('checkPrograma')"
+														valueId="#{manterRecursoDadosGeraisMBean.programa.id}" value="#{manterRecursoDadosGeraisMBean.programa.nome}" 
+														rendered="#{!manterRecursoDadosGeraisMBean.isExibeComboPrograma()}"/>
+														
+													<h:selectOneMenu id="comboPrograma" value="#{manterRecursoDadosGeraisMBean.programa.id}" onclick="check('checkPrograma')"
+														rendered="#{manterRecursoDadosGeraisMBean.isExibeComboPrograma()}">
+														<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+														<f:selectItems value="#{manterRecursoDadosGeraisMBean.programasPorIes}"/>
+													</h:selectOneMenu>
+												</div>									
+											</h:panelGroup>
+										</div>
+										
+										<div class="form-container">								
+											<div class="form-grid-1" style="width: 3%;">									
+												<br/>
+												<h:selectBooleanCheckbox value="#{manterRecursoDadosGeraisMBean.checkModalidade}" id="checkModalidade"/>
+											</div>		
+											<div class="form-grid-1">									
+												<h:outputLabel for="idModalidade" value="Modalidade:" />										
+												<h:selectOneMenu value="#{manterRecursoDadosGeraisMBean.idModalidade}" id="idModalidade" onchange="check('checkModalidade')">
+													<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+													<f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />
+												</h:selectOneMenu>
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-1" style="width: 3%;">									
+												<br/>
+												<h:selectBooleanCheckbox value="#{manterRecursoDadosGeraisMBean.checkAreaAvaliacao}" id="checkAreaAvaliacao"/>
+											</div>
+											<div class="form-grid-2">									
+												<h:outputLabel for="comboAreaAvaliacao" value="Área de Avaliação:" />
+												<h:selectOneMenu id="comboAreaAvaliacao" value="#{manterRecursoDadosGeraisMBean.idAreaAvaliacao}"
+													onclick="check('checkAreaAvaliacao')">
+													<f:selectItem itemValue="0" itemLabel="--SELECIONE--"/>
+													<f:selectItems value="#{comboBoxMBean.areasAvaliacao}"/>
+												</h:selectOneMenu>																				
+											</div>									
+										</div>	
+										
+										<div class="form-container">
+											<div class="form-grid-4" align="center">
+												<a4j:commandButton id="btnBuscar" styleClass="btn" value="Consultar" style="width: 15%;" execute="dadosFicha" 
+												actionListener="#{manterRecursoDadosGeraisMBean.consultaProgramas}" status="resultado" render="listagemProgramas mensagemBuscaPrograma"/>
+											</div>		
+										</div>
+										
+										<br/>
+										<h:panelGroup id="listagemProgramas">
+											<a4j:status name="resultado">
+												<f:facet name="stop">
+													<h:panelGroup rendered="#{not empty manterRecursoDadosGeraisMBean.listaProgramas}">
+														<div class="titulo-demonstrativo">Resultados</div>
+														
+														<h:dataTable styleClass="listagem" var="f" value="#{manterRecursoDadosGeraisMBean.listaProgramas}">
+															
+															<h:column>
+																<f:facet name="header">
+																	<h:outputText value="Programa" />
+																</f:facet>
+																<h:outputText value="#{f.nomePrograma}"/>
+															</h:column>
+														
+															<h:column>
+																<f:facet name="header">
+																	<h:outputText value="Instituição de Ensino" />
+																</f:facet>
+																<h:outputText value="#{f.instituicaoEnsino}"/>
+															</h:column>
+														
+															<h:column>
+																<f:facet name="header">
+																	<h:outputText value="Modalidade" />
+																</f:facet>
+																<h:outputText value="#{f.modalidade}"/>
+															</h:column>
+															
+															<h:column>
+																<f:facet name="header">
+																	<h:outputText value="Área de Avaliação" />
+																</f:facet>
+																<h:outputText value="#{f.areaAvaliacao}"/>
+															</h:column>
+															
+															<h:column>
+																<f:facet name="header">
+																	Visualizar Programa
+																</f:facet>
+																<h:link outcome="/gestaoppg/programas/views/viewPrograma?popup=true" rel="_blank"
+																	onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																	<f:param name="id_programa" value="#{f.programa.id}"/>
+																	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar Programa" width="16px;" height="16px;"/>
+																</h:link>
+																
+															</h:column>
+		
+															<h:column>
+																<f:facet name="header">
+																	Visualizar Ficha de Avaliação
+																</f:facet>
+																<h:link outcome="/avaliacao/preenchimentoFichaAvaliacao/view/viewPreenchimentoFicha?popup=true" rendered="#{f.id != 0}"
+																	rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																	<h:graphicImage value="/images/lupa.png" alt="Visualizar Ficha de Avaliação" title="Visualizar Ficha de Avaliação"/>
+																	<f:param name="idFicha" value="#{f.id}"/>
+																	<f:param name="idTipoAvaliacao" value="#{f.tipoAvaliacao}"/>
+																</h:link>
+																<h:graphicImage rendered="#{f.id == 0}" value="/images/lupa_off.png" alt="Visualizar Ficha de Avaliação" title="Visualizar Ficha de Avaliação"/>
+															</h:column>
+														
+															<h:column>
+																<a4j:commandLink actionListener="#{manterRecursoDadosGeraisMBean.selecionaFicha(f)}" render="dadosFicha">
+																	<h:graphicImage value="/images/selecionar.png" title="Selecionar"/>
+																</a4j:commandLink>
+															</h:column>
+														
+														</h:dataTable>
+														
+														<sucupira:paginacaoListagem metodoCarregamentoDados="#{manterRecursoDadosGeraisMBean.carregarDadosListagem}" 
+															valueMBean="#{manterRecursoDadosGeraisMBean.controladorPaginacao}"/>
+													</h:panelGroup>
+												</f:facet>
+											</a4j:status>
+										</h:panelGroup>
+										
+									</div>
+									
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{manterRecursoDadosGeraisMBean.tipo.cursosNovos}">
+							<h:panelGroup rendered="#{empty manterRecursoDadosGeraisMBean.fichaSelecionada}">
+								
+								<div class="form-container">
+									
+									<h:messages id="msgProposta" for="consultaProposta" errorClass="mensagem erro" warnClass="mensagem aviso"/>
+								
+									<div class="form-grid-2 obrigatorio">
+										<div class="form-grid-2">
+								            <h:outputLabel value="Número/Ano:" for="numAnoProposta" />
+								            <h:inputText id="numAnoProposta" value="#{manterRecursoDadosGeraisMBean.numProposta}" size="6" maxlength="6" style="width: 25%;" 
+								            	onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+								            /
+								            <h:inputText id="ano" value="#{manterRecursoDadosGeraisMBean.anoProposta}" size="4" maxlength="4" style="width: 20%;"
+								            	onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" onblur="mascara_inteiro(this)"/>
+								            &nbsp;
+								            <a4j:commandLink id="consultaProposta" actionListener="#{manterRecursoDadosGeraisMBean.consultaProposta}" render="dadosFicha msgProposta"
+								            	status="resultado">
+								            	<h:graphicImage value="/images/selecionar.png" />
+								            </a4j:commandLink>
+								        </div>
+									</div>
+								</div>
+								
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{not empty manterRecursoDadosGeraisMBean.fichaSelecionada}">
+								<br />
+								<div class="form-container">
+									<table class="listagem">
+										<caption>Proposta Selecionado</caption>
+										<thead>
+											<th>Número/Ano</th>
+											<th>Programa</th>
+											<th>Instituição de Ensino</th>
+											<th>Modalidade</th>
+											<th>Área de Avaliação</th>
+											<th>Visualizar Proposta</th>
+											<th>Visualizar Ficha de Avaliação</th>
+											<th></th>
+										</thead>
+										<tbody>
+											<tr>
+												<td><h:outputText value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.numeroAno}" /> </td>
+												<td><h:outputText value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.nomePrograma}"/></td>
+												<td><h:outputText value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.instituicaoEnsino}"/></td>
+												<td><h:outputText value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.modalidade}"/></td>
+												<td><h:outputText value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.areaAvaliacao}"/></td>
+												<td><h:link outcome="/cursos_novos/view/viewPropostaPopup?popup=true" target="_blank" 
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage id="lupa" url="/images/lupa.png" alt="Visualizar"  title="Visualizar Proposta" width="16px;" height="16px;"/>
+													<f:param name="proposta" value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.proposta.id}" />
+												</h:link>
+												</td>
+												<td><h:link outcome="/avaliacao/preenchimentoFichaAvaliacao/view/viewPreenchimentoFicha?popup=true" rendered="#{f.id != 0}"
+														rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar Ficha de Avaliação" title="Visualizar Ficha de Avaliação"/>
+														<f:param name="idFicha" value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.id}"/>
+														<f:param name="idTipoAvaliacao" value="#{manterRecursoDadosGeraisMBean.fichaSelecionada.tipoAvaliacao}"/>
+													</h:link>
+												</td>
+												<td>
+													<a4j:commandLink actionListener="#{manterRecursoDadosGeraisMBean.removeFichaSelecionada}" render="dadosFicha" 
+														disabled="#{manterRecursoDadosGeraisMBean.obj != null and manterRecursoDadosGeraisMBean.obj.id != 0}">
+														<h:graphicImage value="/images/remover.png" rendered="#{manterRecursoDadosGeraisMBean.obj != null and manterRecursoDadosGeraisMBean.obj.id == 0}"/>
+														<h:graphicImage value="/images/remover_off.png" rendered="#{manterRecursoDadosGeraisMBean.obj != null and manterRecursoDadosGeraisMBean.obj.id != 0}"/>
+													</a4j:commandLink>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<a4j:status name="resultado">
+						
+							<f:facet name="start">
+								<center><h:graphicImage value="/images/loading.gif" /></center>
+							</f:facet>
+							
+						</a4j:status>
+						
+					</h:panelGroup>
+				</h:panelGroup>
+			</h:panelGroup>
+		
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<navigationTabsButtons:navigationButtons nrAbaAtual="1" isSalvarContinuar="false" isOpcaoSalvar="true" managedBean="#{controladorManterRecursoMBean}"/>
+		</ui:define>
+	</ui:composition>
+</html>

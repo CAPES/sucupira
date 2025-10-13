@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de IES com Atuação como IES Principal</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkInstituicao" value="#{relatorioAtuacaoIESPrincipalMBean.checkInstituicao}">
+									<f:ajax event="change" render=":form:programa" />
+								</h:selectBooleanCheckbox>
+								
+							</div>
+						
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+								<h:outputLabel value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete id="inst"
+									value="#{relatorioAtuacaoIESPrincipalMBean.instituicaoEnsino.nmPessoa}" 
+									valueId="#{relatorioAtuacaoIESPrincipalMBean.instituicaoEnsino.id}" 
+									reRender=":form:programa" 
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{relatorioAtuacaoIESPrincipalMBean.atualizarProgramas}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+						
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{relatorioAtuacaoIESPrincipalMBean.checkPrograma}"/>
+							</div>
+							
+							<c:if test="#{relatorioAtuacaoIESPrincipalMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programas" value="#{relatorioAtuacaoIESPrincipalMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{relatorioAtuacaoIESPrincipalMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							 <c:if test="#{!relatorioAtuacaoIESPrincipalMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="progPpg"
+											value="#{relatorioAtuacaoIESPrincipalMBean.programa.nome}" 
+											valueId="#{relatorioAtuacaoIESPrincipalMBean.programa.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}"/>
+									</div>
+								</div>
+							</c:if>
+							
+						</h:panelGroup>
+						
+		<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAreaAvaliacao" value="#{relatorioAtuacaoIESPrincipalMBean.checkAreaAvaliacao}"/>
+							</div>
+							<div class="form-grid-3" style="width:63%;">
+								<h:outputLabel for="area" value="Área de Avaliação:" onclick="check('form:checkAreaAvaliacao')"/>	
+								<h:selectOneMenu value="#{relatorioAtuacaoIESPrincipalMBean.idAreaAvaliacao}" 
+									id="area" onclick="check('form:checkAreaAvaliacao')" >
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{relatorioAtuacaoIESPrincipalMBean.allAreaAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+		
+					  <div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkGrandeArea" value="#{relatorioAtuacaoIESPrincipalMBean.checkGrandeArea}"/>
+							</div>
+							<div class="form-grid-1">	
+								<h:outputLabel value="Grande Área:" onclick="check('form:checkTipoProjeto')"/>
+								<h:selectOneMenu id="grandeArea" value="#{relatorioAtuacaoIESPrincipalMBean.idGrandeArea}" onchange="check('form:checkGrandeArea')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioAtuacaoIESPrincipalMBean.grandeArea}"/>
+								</h:selectOneMenu>
+							</div>
+						</div> 
+	
+				    		<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkModalidade" value="#{relatorioAtuacaoIESPrincipalMBean.checkModalidade}"/>
+							</div>	
+							<div class="form-grid-3" style="width: 61%;">
+								<h:outputLabel value="Modalidade:" onclick="check('form:checkModalidade')"/>
+								
+								<h:selectOneMenu id="modalidade" value="#{relatorioAtuacaoIESPrincipalMBean.idModalidade}" onclick="check('form:checkModalidade')" style="width:93%">										
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />							
+								</h:selectOneMenu>
+							</div>						
+						</div>
+				        
+				  
+				        
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{relatorioAtuacaoIESPrincipalMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período de Atuação:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverter"  id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{relatorioAtuacaoIESPrincipalMBean.dataInicio}"
+						        	onchange="check('form:checkPeriodo')" 
+						        	enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+						   		
+						   		<rich:calendar converter="dateConverter"  id="final" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{relatorioAtuacaoIESPrincipalMBean.dataFim}"
+						        	onchange="check('form:checkPeriodo')" 
+						        	enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						<sucupira:exportacaoPDF submit="false"
+							radioValue="#{relatorioAtuacaoIESPrincipalMBean.tipoExibicaoRelatorio}"/>
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="btnGetarRelatorio" styleClass="btn" style="width: 15%;" value="Gerar Relatório" 
+									action="#{relatorioAtuacaoIESPrincipalMBean.consultar()}">
+									<f:param name="RenderOutputType" value="#{relatorioAtuacaoIESPrincipalMBean.tipoExibicaoRelatorio}"/>
+								</h:commandButton>
+								
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{relatorioAtuacaoIESPrincipalMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+		
+				</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>
+
+
+

@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+  
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="#{fluxoDiscenteMBean.templateBase}">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+			<li>Relatórios</li>
+			<li>Fluxo Discente</li>			
+			</sucupira:linkModulo>			
+		</ui:define>
+		
+		<ui:define name="conteudo_relatorio">
+			<h:form>
+				<div class="conteudo-painel">	
+				
+					<div class="titulo"> Dados para Consulta </div>
+					
+					<div class="form-container">
+						<div class="form-grid-1 obrigatorio" style="width: 2%;">
+							<h:outputLabel value="Ano:"/>
+						</div>
+						
+						<div class="form-grid-1" style="width: 5%;">
+							<h:inputText id="ano" maxlength="4" size="4" alt="inteiro" value="#{fluxoDiscenteMBean.anoBaseConsulta}"/>
+						</div>
+						
+						<div class="form-grid-1" style="width: 6%;">
+							<h:commandLink style="width: 17%;" id="btn_form_ano" action="#{fluxoDiscenteMBean.gerarRelatorio}">
+								<h:graphicImage value="/images/refresh.png" title="Clique aqui para atualizar o fluxo dos discentes do programa conforme o ano informado."/>
+							</h:commandLink>
+						</div>
+					</div>
+					
+					<br/>
+					
+					<h:panelGroup layout="block" id="conteudoRelatorio">
+						<h:panelGroup rendered="#{fluxoDiscenteMBean.obj != null}">		
+							<div class="titulo"> Dados Básicos do Programa </div>
+							
+							<div class="form-container">
+								<div class="form-grid-2" style="width: 13%;">
+									<b><h:outputText value="Nome:"/></b>
+								</div>
+								<div class="form-grid-2" >
+									<h:outputText id="nomeProg" value="#{fluxoDiscenteMBean.obj.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2" style="width: 13%;">
+									<b><h:outputText value="Código:"/></b>
+								</div>
+								<div class="form-grid-2" >
+									<h:outputText id="codProg" value="#{fluxoDiscenteMBean.obj.codigo}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2" style="width: 13%;">
+									<b><h:outputText value="Área Básica:"/></b>
+								</div>
+								<div class="form-grid-2" >
+									<h:outputText id="codNomeAreaProg" value="#{fluxoDiscenteMBean.obj.areaConhecimento.codigoNome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2" style="width: 13%;">
+									<b><h:outputText value="Área de Avaliação:"/></b>
+								</div>
+								<div class="form-grid-2" >
+									<h:outputText id="areaAvProg" value="#{fluxoDiscenteMBean.obj.areaConhecimento.areaAvaliacao.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2" style="width: 13%;">
+									<b><h:outputText value="Regime Letivo:"/></b>
+								</div>
+								<div class="form-grid-2" >
+									<h:outputText id="tipoRegLetivoProg" value="#{fluxoDiscenteMBean.programaTipoRegimeLetivo.tipoRegimeLetivo.denominacao}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2" style="width: 13%;">
+									<b><h:outputText value="Situação:"/></b>
+								</div>
+								<div class="form-grid-2" >
+									<h:outputText id="sitProg" value="#{fluxoDiscenteMBean.obj.situacaoPrograma.tipoSituacao.denominacao}"/>
+								</div>
+							</div>
+							
+							<br/>			
+							
+							<div class="titulo"> Cursos </div>
+							
+							<rich:dataTable value="#{fluxoDiscenteMBean.obj.cursos}" var="curso" style="width: 100%;">
+								<h:column>
+									<div class="form-container">
+										<div class="titulo-demonstrativo">
+											<h:outputText id="cursoNome" value="#{curso.nome}"/>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-2" style="width: 35%;">
+												<b><h:outputText value="Nível:"/></b>
+											</div>
+											<div class="form-grid-2" >
+												<h:outputText id="grauCurso" value="#{curso.grauAcademico.denominacao}"/>
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-2" style="width: 35%;">
+												<b><h:outputText value="Código:"/></b>
+											</div>
+											<div class="form-grid-2" >
+												<h:outputText id="codigoCurso" value="#{curso.codigo}"/>
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-2" style="width: 35%;">
+												<b><h:outputText value="Situação:"/></b>
+											</div>
+											<div class="form-grid-2">
+												<h:outputText id="sitCurso" value="#{curso.situacaoCurso.tipoSituacao.denominacao}"/>
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-2" style="width: 35%; border-bottom: 1px dashed gray;">
+												<b><h:outputText value="Entradas"/></b>
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-2" style="width: 35%;">
+												<h:outputText value="Alunos ao final do ano base anterior"/>
+											</div>
+											<div class="form-grid-2">
+												<h:outputText  value="#{curso.alunosAnoAnterior}"/>
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-2" style="width: 35%;">
+												<h:outputText value="Alunos novos matriculados"/>
+											</div>
+											<div class="form-grid-2">
+												<h:outputText  value="#{curso.qtMatriculas}"/>
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-2" style="width: 35%; border-bottom: 1px dashed gray;">
+												<b><h:outputText value="Saídas"/></b>
+											</div>
+										</div>
+		
+										<!-- <div class="form-container">
+											<div class="form-grid-2" style="width: 35%;">
+												<h:outputText value="Alunos que saíram e entraram, nesta ordem, no ano base"/>
+											</div>
+											<div class="form-grid-2">
+												<h:outputText value="#{curso.alunosSairamEntraram}" />
+											</div>
+										</div>-->
+											
+										<ui:repeat value="#{curso.hashDiscenteSitucaoCurso[fluxoDiscenteMBean.codigoSaida].keySet().toArray()}" var="idDiscenteSituacao" >
+											<div class="form-container">
+												<div class="form-grid-2" style="width: 35%;">
+													<h:outputText value="#{curso.hashDiscenteSitucaoCurso.get(fluxoDiscenteMBean.codigoSaida).get(idDiscenteSituacao)}"/>
+												</div>
+												<div class="form-grid-2">
+													<h:outputText value="0" rendered="#{curso.hashQuantSituacoes.get(fluxoDiscenteMBean.codigoSaida).get(idDiscenteSituacao) == null}"/>
+													<h:outputText value="#{curso.hashQuantSituacoes.get(fluxoDiscenteMBean.codigoSaida).get(idDiscenteSituacao)}" 
+														rendered="#{curso.hashQuantSituacoes.get(fluxoDiscenteMBean.codigoSaida).get(idDiscenteSituacao) != null}"/>
+												</div>
+											</div>
+										</ui:repeat>
+										
+										<div class="form-container">
+											<div class="form-grid-2" style="width: 35%; border-bottom: 1px dashed gray;">
+												<b><h:outputText value="Resultado"/></b>
+											</div>
+										</div>
+										
+										<div class="form-container">
+											<div class="form-grid-2" style="width: 35%;">
+												<h:outputText value="Alunos ao final do ano base corrente"/>
+											</div>
+											<div class="form-grid-2">
+												<h:outputText  value="#{curso.totalBalancoAlunos}"/>
+											</div>
+										</div>
+										
+										<br/>
+										
+										<div style="width: 40%; margin-top: -17%; float: right; font-size: 12px;">
+											<table style="background-color: #ccc; border-collapse: separate; border-spacing: 0; 
+												-webkit-border-radius: 4px; -moz-border-radius: 4px; border-radius: 4px;">
+												<tr>
+													<td style="padding: 3px 3px 0px 3px;"><b>Entradas</b></td>
+													<td></td>
+													<td style="padding: 3px 3px 0px 3px;"><b>Saídas</b></td>
+													<td></td>
+													<td style="padding: 3px 3px 0px 3px;"><b>Resultado</b></td>
+												</tr>
+												<tr style="background-color: #EDEDED;">
+													<td style="text-align: center;"><h:outputText  value="#{curso.qtMatriculas + curso.alunosAnoAnterior}"/></td>
+													<td style="text-align: center;">-</td>
+													<td style="text-align: center;"><h:outputText  value="#{curso.totalSaidas}"/></td>
+													<td style="text-align: center;">=</td>
+													<td style="text-align: center;"><h:outputText  value="#{curso.totalBalancoAlunos}"/></td>
+												</tr>
+											</table>
+										</div>
+									</div>
+								</h:column>
+							</rich:dataTable>
+							<br/>
+							
+							<sucupira:exportacaoPDF submit="false" radioValue="#{fluxoDiscenteMBean.tipoExibicaoRelatorio}"/>
+							
+							<div class="form-container" align="center">
+								<h:commandButton styleClass="btn" id="btnVoltar" value="Cancelar" action="#{fluxoDiscenteMBean.cancelar()}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+								&nbsp;
+								<h:commandButton id="btnRel" styleClass="btn" value="Gerar Relatório" action="#{fluxoDiscenteMBean.exportarRelatorio}" style="width: 15%;">
+									<f:param name="RenderOutputType" value="#{fluxoDiscenteMBean.tipoExibicaoRelatorio}"/>
+								</h:commandButton>
+							</div>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{fluxoDiscenteMBean.obj == null}">
+							<h:commandButton styleClass="btn" value="Cancelar" action="#{fluxoDiscenteMBean.cancelar()}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+						</h:panelGroup>
+					</h:panelGroup>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Discentes</li>
+				<li>Bolsa Declaratória</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{bolsaDeclaratoriaMBean.cancelarOperacao}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Discentes
+						</h:commandLink>
+					</div>
+				</div>
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<div class="titulo">
+							Identificação
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="Instituição de Ensino:" /> </b>
+							</div>								
+							<div class="form-grid-3">	
+								<h:outputText value="#{bolsaDeclaratoriaMBean.obj.associacaoIesDiscenteAtual.instituicaoEnsino.nomeSigla}" />
+							</div>	
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="Programa:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{bolsaDeclaratoriaMBean.obj.programa.descricao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="Tipo de Documento:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{bolsaDeclaratoriaMBean.obj.pessoa.CPFouPassaporte.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+							</div>
+							
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="Número do Documento:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{bolsaDeclaratoriaMBean.obj.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="Nome:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{bolsaDeclaratoriaMBean.obj.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="Data de Nascimento:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{bolsaDeclaratoriaMBean.obj.pessoa.dtNascimento}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+							</div>
+							
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="Sexo:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{bolsaDeclaratoriaMBean.obj.pessoa.descricaoTpGenero}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="Nacionalidade:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{bolsaDeclaratoriaMBean.obj.pessoa.pais.nmNacionalidade}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="E-mail:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{bolsaDeclaratoriaMBean.obj.correioDiscente.dsCorreioEletronico}"/>
+							</div>
+						</div>
+						<h:panelGroup styleClass="form-container" layout="block" rendered="#{bolsaDeclaratoriaMBean.obj.minterDinter.id > 0}">
+							<div class="form-grid-1" style="width:19%;" >
+								<b><h:outputText value="Projeto de Cooperação entre Instituições - Instituição Receptora:" /> </b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{bolsaDeclaratoriaMBean.obj.minterDinter.descricao}" />
+							</div>
+						</h:panelGroup>
+						
+						<br/>
+						
+						<div class="titulo">
+							Dados Institucionais
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="Nível:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{bolsaDeclaratoriaMBean.obj.grauAcademico.denominacao}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup rendered="#{!bolsaDeclaratoriaMBean.obj.grauAcademico.graduacao}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 19%;">
+									<b><h:outputText value="Curso:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{bolsaDeclaratoriaMBean.obj.curso.nome}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="Situação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{bolsaDeclaratoriaMBean.obj.situacaoAtual.discenteSituacao.denominacao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="Data de Matrícula:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{bolsaDeclaratoriaMBean.obj.dataMatricula}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+							</div>
+						</div>
+						
+						<br/>
+						<div class="titulo">
+							Bolsa Declaratória
+							<span>
+								<h:graphicImage value="/images/ico-help.png" 
+									title="Não devem ser declaradas bolsas fomentadas pela Capes e pelo CNPq."/>
+							</span>
+						</div>
+						
+						<h:panelGroup layout="block" id = "formBolsa" >
+							
+							<div class="form-container">
+								<div class="form-grid-3 obrigatorio" style="width: 90%">
+									<h:outputLabel value="Financiador (Documento)"/>
+									<h:selectOneMenu id="nomeFin" value="#{bolsaDeclaratoriaMBean.discenteBolsa.relacionamento.superPapel.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+										<f:selectItems value="#{bolsaDeclaratoriaMBean.financiadores}" />
+									</h:selectOneMenu>
+								</div>
+								
+								<div class="form-grid-1" style="width: 1%">
+									<br/>					
+									<span>
+										<h:graphicImage value="/images/ico-help.png" 
+											title="Caso o financiador desejado não esteja aparecendo na lista apresentada, será necessário vincular o programa de fomento no item &#34;Financiador&#34; do #{bolsaDeclaratoriaMBean.moduloObjAtual.nome}."/>
+									</span>
+								</div>
+							</div>
+						
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio">	
+									<h:outputLabel for="inicioBolsa" value="Início da Bolsa"/>
+									<rich:calendar converter="dateConverterData"  id="inicioBolsa" datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+							        	value="#{bolsaDeclaratoriaMBean.discenteBolsa.dtInicioBolsa}" enableManualInput="true" 
+							        	title="Início da Bolsa" maxlength="10"
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+								
+								<div class="form-grid-1 obrigatorio">	
+									<h:outputLabel for="fimBolsa" value="Fim da Bolsa"/>
+							   		<rich:calendar converter="dateConverterData"  id="fimBolsa" datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+							        	value="#{bolsaDeclaratoriaMBean.discenteBolsa.dtFimBolsa}" enableManualInput="true" 
+							        	title="Fim da Bolsa" maxlength="10"
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+							</div>
+							
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton 	styleClass="btn" style="width: 15%;" id="add_coord" 
+														value="#{bolsaDeclaratoriaMBean.discenteBolsa.id > 0 ? 'Alterar Bolsa' : 'Inserir Bolsa'}"
+														action="#{bolsaDeclaratoriaMBean.adicionarBolsa}"/>
+									&nbsp;
+									<h:commandButton styleClass="btn" style="width: 15%;" id="cancelar" value="Limpar Dados" >
+										<f:ajax listener="#{bolsaDeclaratoriaMBean.resetDadosBolsa}" render="formBolsa"/>
+									</h:commandButton>
+								</div>
+							</div>
+							
+						</h:panelGroup>
+						
+						<br/>
+						<h:panelGroup layout="block" id="bolsas">
+							<div class="titulo">
+								Bolsas Declaratórias
+							</div>
+							
+							<h:panelGroup rendered="#{empty bolsaDeclaratoriaMBean.bolsasD}">
+								<div class="form-container" >
+									<div class="form-container" >
+										<i><h:outputLabel value="Não existem bolsas declaratórias associadas ao discente." /></i>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{not empty bolsaDeclaratoriaMBean.bolsasD}">
+								<div class="area-legendas">
+									<span>
+										<h:graphicImage value="/images/alterar.png"/>: Alterar
+									</span>
+									<span>
+										<h:graphicImage value="/images/remover.png"/>: Remover
+									</span>
+								</div>
+								
+								<table class="listagem">
+									<thead>
+										<tr>
+											<th>
+												<h:outputText value="Financiador (Documento)"/>
+											</th>
+											<th>
+												<h:outputText value="Período"/>
+											</th>
+											<th>
+												<h:outputText value="Situação"/>
+											</th>
+											<th/>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat value="#{bolsaDeclaratoriaMBean.bolsasD}" var="bolsa">
+											<tr>
+												<td>
+													<h:outputText value="#{bolsa.relacionamento.superPapel.pessoa.descricaoNomeDocumento}"/>									
+												</td>
+												
+												<td>
+													<h:outputText value="#{bolsa.dtInicioBolsa}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText> a
+													<h:outputText value="#{bolsa.dtFimBolsa}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</td>
+												
+												<td>
+													<h:outputText value="#{bolsa.descricaoSituacao}"/>
+												</td>
+												
+												<td width="1%">
+													<h:commandLink id="alterarBolsa"  >
+														<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+														<f:ajax listener="#{bolsaDeclaratoriaMBean.preAlterarBolsa(bolsa)}" render=":form:formBolsa"/>
+													</h:commandLink>
+												</td>
+												
+												<td width="1%">
+													<h:commandLink id="removerBolsa" action="#{bolsaDeclaratoriaMBean.removerBolsa}" onclick="return removerInformacao();" >
+														<f:param name="id_bolsa" value="#{bolsa.id}" />
+														<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</ui:repeat>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<br/>
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnVoltar" value="&lt;&lt; Voltar"
+									action="#{bolsaDeclaratoriaMBean.cancelarOperacao}" />
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

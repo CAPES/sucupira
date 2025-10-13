@@ -1,0 +1,807 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="#{programaViewMBean.templateBase}">
+		
+		<ui:define name="conteudo_relatorio">
+			<h:form id="form">				
+				
+				#{programaViewMBean.visualizar()}
+				
+				<div class="conteudo-painel">						
+					<div class="titulo"> Dados Básicos do Programa </div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3" >
+							<h:outputText id="nomeProg" value="#{programaViewMBean.objView.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Coordenador(a):"/></b>
+						</div>
+						<div class="form-grid-3" >
+							<h:outputText id="nomeCoordenador" value="#{programaViewMBean.objView.coordenadorPrograma.pessoa.nmPessoa}" />
+							<h:outputText value="-" rendered="#{empty programaViewMBean.objView.coordenadorPrograma.pessoa.nmPessoa}" />
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Nome do Programa em Inglês:"/></b>
+						</div>
+						<div class="form-grid-3" >
+							<h:outputText id="nomeProgIngles" value="#{programaViewMBean.objView.nomeIngles}"/>
+							<i><h:outputText value="Não informado." rendered="#{programaViewMBean.objView.nomeIngles == null}" /></i>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Código:"/></b>
+						</div>
+						<div class="form-grid-3" >
+							<h:outputText id="codProg" value="#{programaViewMBean.objView.codigo}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Área Básica:"/></b>
+						</div>
+						<div class="form-grid-3" >
+							<h:outputText id="codNomeAreaProg" value="#{programaViewMBean.objView.areaConhecimento.codigoNome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Área de Avaliação:"/></b>
+						</div>
+						<div class="form-grid-3" >
+							<h:outputText id="areaAvProg" value="#{programaViewMBean.objView.areaConhecimento.areaAvaliacao.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Situação:"/></b>
+						</div>
+						<div class="form-grid-3" >
+							<h:outputText id="sitProg" value="#{programaViewMBean.objView.situacaoPrograma.tipoSituacao.denominacao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Modalidade de Ensino:"/></b>
+						</div>
+						<div class="form-grid-3" >
+							<h:outputText id="modalidadeEnsino" value="#{programaViewMBean.objView.modalidadeEnsino.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Observações:"/></b>
+						</div>
+						<div class="form-grid-3" >
+							<h:outputText id="obsProg" value="#{programaViewMBean.objView.observacoes}"/>
+						</div>
+					</div>
+					
+					<br/>
+					<div class="form-container" style="width: 60%; margin-left: 20%;" align="center">
+						<div class="titulo" >Tipos de Regime Letivo</div>
+						
+						<h:panelGroup styleClass="form-container" rendered="#{empty programaViewMBean.objView.historicoTipoRegimeLetivo}">
+							<div class="form-grid-4" >
+								<i><h:outputLabel value="Não existem tipos de regime letivo cadastrados." /></i>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" rendered="#{not empty programaViewMBean.objView.historicoTipoRegimeLetivo}">
+							<table class="listagem">									
+								<thead>													
+									<tr>											
+										<th>Nome</th>
+										<th width="15%">Ano de Início</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat var="pt" value="#{programaViewMBean.objView.historicoTipoRegimeLetivo.toArray()}">
+										<tr>											
+											<td>
+												<h:outputText  value="#{pt.tipoRegimeLetivo.denominacao}" />
+											</td>
+											<td>
+												<h:outputText  value="#{pt.anoInicio}" />
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>												
+							</table>	
+						</h:panelGroup>
+					</div>
+					
+					<br/>
+					
+					<div class="form-container" style="width: 60%; margin-left: 20%;" align="center">
+						<div class="titulo" >Áreas de Concentração do Programa</div>
+						
+						<h:panelGroup styleClass="form-container" rendered="#{empty programaViewMBean.objView.areasConcentracaoPrograma}">
+							<div class="form-grid-4" >
+								<i><h:outputLabel value="Não existem Áreas de Concentração cadastradas." /></i>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" rendered="#{not empty programaViewMBean.objView.areasConcentracaoPrograma}">
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>Nome</th>
+										<th style="width: 20%; text-align: center;">Data de Início</th>
+										<th style="width: 20%; text-align: center;">Data de Fim</th>
+									</tr>
+								</thead>									
+								<tbody>
+									<ui:repeat var="area" value="#{programaViewMBean.objView.areasConcentracaoPrograma}">
+										<tr>											
+											<td><h:outputText value="#{area.nome}" /></td>
+											<td style="text-align: center;">
+												<h:outputText value="#{area.dataInclusao}">
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText>
+											</td>
+											<td style="text-align: center;">
+												<h:outputText value="#{area.dataExclusao}" rendered="#{not empty area.dataExclusao}">
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText>
+												<h:outputText value=" - " rendered="#{empty area.dataExclusao}"/>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>												
+							</table>
+						</h:panelGroup>
+					</div>
+
+					<br/>	
+										
+					<div class="titulo"> Instituições de Ensino Superior Envolvidas </div>
+					
+					<ui:repeat var="pIes" value="#{programaViewMBean.objView.programasInstituicaoEnsino}" varStatus="i" >
+						<div class="titulo-demonstrativo">
+							<h:outputText id="iesNome" value="#{pIes.instituicaoEnsino.nmPessoa}"/>
+							<h:outputText value="(Coordenadora)" rendered="#{pIes.principal}" style="font-weight:bold;"/>		
+						</div>
+																																									
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="CEP:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="cep" value="#{pIes.cep}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Logradouro:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="logradouro" value="#{pIes.logradouro}"/>
+								<h:outputText id="logradourVazio" value="-" rendered="#{empty pIes.logradouro}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Número:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="numEndereco" value="#{pIes.numero}"/>
+								<h:outputText id="numVazio" value="-" rendered="#{empty pIes.numero}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Complemento:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="complemento" value="#{pIes.complemento}"/>
+								<h:outputText id="complementoVazio" value="-" rendered="#{empty pIes.complemento}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3" style="width: 14%;">
+								<b><h:outputText value="Bairro:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="bairro" value="#{pIes.bairro}"/>
+								<h:outputText id="bairroVazio" value="-" rendered="#{empty pIes.bairro}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Município:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="cidade" value="#{pIes.municipio.descricao}"/>
+							</div>
+						</div>	
+						
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Fax:"/></b>
+							</div>
+							
+							<div class="form-grid-3">
+								<h:outputText value="#{pIes.fax.telefone.descricao}"/>
+							</div>
+						</div>									
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Telefone(s):"/></b>
+							</div>
+							<div class="form-grid-3">
+								<ui:repeat var="t" value="#{pIes.programaInstituicaoEnsinoTelefone}">
+									<h:outputText value="#{t.dddNumero}"/>
+									<b>  Ramal: </b><h:outputText value="#{t.ramal}"/>
+									<br/>
+								</ui:repeat>
+							</div>
+						</div>									
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="E-mail Institucional do Programa:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{pIes.correioEletronico.dsCorreioEletronico}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="URL:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLink value="#{pIes.url}" target="_blank">
+									<h:outputText id="url" value="#{pIes.url}"/>
+									<h:outputText id="urlVazio" value="-" rendered="#{empty pIes.url}"/>
+								</h:outputLink>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Início:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="dtInclusao" value="#{pIes.periodoAtual.dataInclusao}"/>
+							</div>
+						</div>									
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Fim:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="dtExclusao" value="#{pIes.periodoAtual.dataExclusao}"/>
+								<h:outputText id="dtExclusaoVazio" value="-" rendered="#{empty pIes.periodoAtual.dataExclusao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Latitude:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText styleClass="${i.index}lat"  value="#{pIes.nrLatitude}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Longitude:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText styleClass="${i.index}lng"  value="#{pIes.nrLongitude}"/>
+							</div>
+						</div>
+						<h:panelGroup rendered="#{pIes.nrLatitude!=null and pIes.nrLongitude != null}" class="form-container">
+							<div class="form-grid-1">
+								<button id="${i.index}abreMapa">Abrir Mapa</button>
+							</div>
+						</h:panelGroup>
+						<script type="text/javascript">
+							$(function(){
+								$("#${i.index}abreMapa").click(function(){
+									    
+							      var coordenadas = {
+							        lat:parseFloat($(".${i.index}lat").html()),
+							        lng:parseFloat($(".${i.index}lng").html()),
+							        busca: ''
+							      };
+							      abrirMapa(coordenadas,contexto,  true, function(coord){
+							        $(".${i.index}lat").val(parseFloat(coord.lat).toFixed(5));
+							        $(".${i.index}lng").val(parseFloat(coord.lng).toFixed(5));
+							      });
+							      return false; 
+							    });
+							});
+						</script>
+						<br/>
+						
+					</ui:repeat>
+					
+					<div class="titulo"> Cursos </div>
+					
+					<ui:repeat value="#{programaViewMBean.objView.cursos}" var="curso" >
+						<div class="titulo-demonstrativo">
+							<h:outputText id="cursoNome" value="#{curso.nome} - #{curso.grauAcademico.denominacao}"/>		
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 35%;">
+								<b><h:outputText value="Nível:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="grauCurso" value="#{curso.grauAcademico.denominacao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 35%;">
+								<b><h:outputText value="Código:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="codigoCurso" value="#{curso.codigoSNPG}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 35%;">
+								<b><h:outputText value="Nota do curso:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText value="#{curso.csConceito}" />									
+							</div>
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 35%;">
+								<b><h:outputText value="Data da Recomendação:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{curso.dataRecomendacao}" rendered="#{empty curso.dataPublicacaoRecurso and not empty curso.dataRecomendacao}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+								<h:outputText value="#{curso.dataPublicacaoRecurso}" rendered="#{not empty curso.dataPublicacaoRecurso}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+								 <h:outputText value="-" rendered="#{empty curso.dataPublicacaoRecurso and empty curso.dataRecomendacao}" />
+							</div>
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 35%;">
+								<b><h:outputText value="Créditos em Disciplinas para Titulação:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText id="credDisciplina" value="#{curso.creditosDisciplinas}"/>
+							</div>
+						</div>
+						
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 35%;">
+								<b><h:outputText value="Créditos em Trabalhos de Conclusão para Titulação:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText id="credTrabConclusao" value="#{curso.creditosTrabConclusao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 35%;">
+								<b><h:outputText value="Outros Créditos para Titulação:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText id="credTituOutros" value="#{curso.creditosOutros}"/>
+							</div>
+						</div>			
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 35%;">
+								<b><h:outputText value="Equivalência Hora-Aula/Crédito:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText id="equivCredChCurso" value="#{curso.equivalenciaCreditoCargaHoraria}"/>
+							</div>
+						</div>		
+						
+						<c:set var="dataPrevistaCurso" value="#{programaViewMBean.getDataPrevista()}"/>
+						
+						<h:panelGroup rendered="#{not empty curso.inicioFuncionamento or empty dataPrevistaCurso}">
+							<div class="form-container">
+								<div class="form-grid-2" style="width: 35%;">
+									<b><h:outputText value="Data de Início:"/></b>
+								</div>
+								<div class="form-grid-2">
+									<h:outputText value="#{curso.inicioFuncionamento}" rendered="#{curso.inicioFuncionamento != null}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+									<h:outputText value="-" rendered="#{curso.inicioFuncionamento == null}" />
+								</div>
+							</div>
+						</h:panelGroup> 
+						 
+						<h:panelGroup rendered="#{empty curso.inicioFuncionamento and not empty dataPrevistaCurso}">
+							<div class="form-container">
+								<div class="form-grid-2" style="width: 35%;">
+									<b><h:outputText value="Data de Início Prevista:"/></b> 
+								</div>
+								<div class="form-grid-2"> 
+									<h:outputText id="dtPrevista" value="#{dataPrevistaCurso}"/>
+									&nbsp;&nbsp; 
+									<h:graphicImage id="img-info-data-prevista" value="/images/ico-help.png" styleClass="img-info-data-prevista" style="width: 18px;" title="Esta informação refere-se a data homologada no pedido de registro de início de funcionamento"/>
+									<script>  
+										configurarTooltip('img-info-data-prevista', 'Esta informação refere-se a data homologada no pedido de registro de início de funcionamento'); 
+									</script>
+								</div>
+							</div>														
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 35%;">
+								<b><h:outputText value="Situação:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText id="sitCurso" value="#{curso.situacaoCurso.tipoSituacao.denominacao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 35%;">
+								<b><h:outputText value="Observações:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText id="obsCurso" value="#{curso.observacoes}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 35%;">
+								<b><h:outputText value="Último CTC:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText id="ultimoCTC" value="#{programaPublicoMBean.buscaUltimoCTC(curso)}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+						<rich:collapsiblePanel switchType="client" header="Conselho Superior - nº Processo SEI:" expanded="false">
+						
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>Número do processo</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat var="numeroProcesso" value="#{curso.listaNumerosProcessoSei}">
+										<tr>
+											<td>
+												<h:outputText value="#{numeroProcesso}"/>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+							
+						</rich:collapsiblePanel>
+					</div>
+											
+						<h:panelGroup rendered="#{not empty curso.portarias}">
+							<br/>
+							<div class="titulo cinza">Ato(s) Normativo(s)</div>
+							
+							<table class="listagem">
+								<body>
+									<ui:repeat var="portaria" value="#{curso.portarias}">
+										<tr>
+											<td style="border-left: 0px; border-right: 0px;">
+											
+												<div class="form-container">
+													<div class="form-grid-2" style="width: 15%;">
+														<b><h:outputText value="Assunto Normativo:" /></b>						
+													</div>
+													<div class="form-grid-2" style="width: 30%;">
+														<h:outputText value="#{portaria.assuntoNormativo.nome}" />
+													</div>
+													
+													<div class="form-grid-2" style="width: 15%;">
+														<b><h:outputText value="Tipo de Ato Normativo:" /></b>						
+													</div>
+													<div class="form-grid-2" style="width: 20%;">
+														<h:outputText value="#{portaria.tipoAssuntoNormativo.nome}" />
+													</div>					
+												</div>
+											
+												<div class="form-container">
+													<div class="form-grid-2" style="width: 15%;">
+														<b><h:outputText value="Número:" /></b>						
+													</div>
+													<div class="form-grid-2" style="width: 30%;">
+														<h:outputText value="#{portaria.nrPortaria}" />
+													</div>
+													
+													<div class="form-grid-2" style="width: 15%;">
+														<b><h:outputText value="Data da Publicação:" /></b>						
+													</div>
+													<div class="form-grid-2" style="width: 10%;">
+														<h:outputText value="#{portaria.dataPubicacao}" >
+															<f:convertDateTime pattern="dd/MM/yyyy" />
+														</h:outputText>
+													</div>					
+												</div>
+												
+												<div class="form-container">
+													<div class="form-grid-2" style="width: 15%;">
+														<b><h:outputText value="Endereço Eletrônico:"/></b>
+													</div>
+													<div class="form-grid-3">
+														<h:outputLink value="#{portaria.urlPortaria}" target="_blank">
+															<h:outputText  value="#{portaria.urlPortaria}"/>
+															<h:outputText value="" rendered="#{empty portaria.urlPortaria}"/>
+														</h:outputLink>						
+													</div>
+												</div>
+												
+												<div class="form-container">
+													<div class="form-grid-2" style="width: 15%;">
+														<b><h:outputText value="Descrição:" /></b>						
+													</div>
+													<div class="form-grid-2" >
+														<h:outputText value="#{portaria.descricao}" rendered="#{portaria.descricao != null}" />
+														<h:outputText value="-" rendered="#{portaria.descricao == null}" />
+													</div>					
+												</div>
+											</td>
+										</tr>
+									</ui:repeat>
+								</body>
+							</table>
+						</h:panelGroup>
+						<br/>
+					
+						<div class="form-container" style="width: 60%; margin-left: 20%;" align="center">
+							<div class="titulo cinza">
+								Áreas de Concentração do Curso
+							</div>
+							
+							<h:panelGroup layout="block" rendered="#{empty curso.areaConcentracaoProgramaCurso}">
+								<i>Não há áreas de concentração associadas ao curso.</i>
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" rendered="#{not empty curso.areaConcentracaoProgramaCurso}">
+								<table class="listagem">
+									<thead>
+										<tr>
+											<th>Nome</th>
+										</tr>
+									</thead>
+									<tbody>
+										<ui:repeat var="area" value="#{curso.areaConcentracaoProgramaCurso}">
+											<tr>
+												<td>
+													<h:outputText value="#{area.areaConcentracaoPrograma.nome}"/>
+												</td>
+											</tr>	
+										</ui:repeat>
+									</tbody>
+								</table>
+							</h:panelGroup>
+							
+						</div>
+						
+					</ui:repeat>							
+					
+					<br/>
+					<div class="titulo"> Projetos de Cooperação entre Instituições </div>
+					
+					<h:panelGroup layout="block" rendered="#{empty programaViewMBean.progsMinterDinter}">
+						<i>Não há programas de Projetos de Cooperação entre Instituições associados ao programa.</i>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" rendered="#{not empty programaViewMBean.progsMinterDinter}">
+						<ui:repeat var="p" value="#{programaViewMBean.progsMinterDinter}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Tipo:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{p.tipoPrograma.descricao}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Programa Promotor:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{p.programa.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Instituição Promotora:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{p.programaIes.instituicaoEnsino.nmPessoa}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Instituição(ões) Receptora(s):"/></b>
+								</div>
+								<div class="form-grid-3">
+                                    <h:outputText value="#{p.descricaoIesReceptora}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 14%;">
+									<b><h:outputText value="Período de Vigência:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{p.inicio}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+									<h:outputText value=" a "/>
+									<h:outputText value="#{p.fim}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+								</div>
+							</div>
+							
+							<br/>
+						</ui:repeat>
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<migracaoPrograma:viewMigracaoPrograma programa="#{programaViewMBean.objView}"/>
+					</div>
+					
+					<div class="form-container">
+						<rich:collapsiblePanel switchType="client" header="Histórico de Alterações" expanded="false">
+						
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>Responsável</th>
+										<th>Movimentação</th>
+										<th>Descrição</th>										
+										<th>Data da solicitação</th>
+										<th>Data da Situação</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat var="hist" value="#{programaViewMBean.historico}">
+										<tr>
+											<td>
+												<h:outputText value="#{hist.nomeResponsavel}"/>
+											</td>
+											<td>
+												<h:outputText value="#{hist.movimentacao}" escape="false"/>
+											</td>
+											<td>
+												<h:outputText value="#{hist.descricao}" escape="false"/>
+											</td>
+											<h:panelGroup rendered="#{not empty hist.data}">
+												<td>
+													<h:outputText value="#{hist.data}">
+														<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+													</h:outputText>
+												</td>
+											</h:panelGroup>
+											<h:panelGroup rendered="#{empty hist.data}">
+												<td>
+													<h:outputText value="N/A"/>
+												</td>
+											</h:panelGroup>
+											<td>
+												<h:outputText value="#{hist.dataSituacao}">
+													<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+												</h:outputText>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+							
+						</rich:collapsiblePanel>
+					</div>
+					
+					<br/>
+					<div class="form-container">
+						<rich:collapsiblePanel switchType="client" header="Solicitações Associadas" expanded="false">
+							
+							<h:panelGroup layout="block" rendered="#{not empty programaViewMBean.mapaSolicitacao}">
+							
+								<ui:repeat var="tipoSolicitacao" value="#{programaViewMBean.mapaSolicitacao.keySet().toArray()}">
+									
+									<rich:collapsiblePanel switchType="client" header="#{tipoSolicitacao.descricao}" expanded="false">
+										<table class="listagem">
+											<thead>
+												<tr>
+													<th>Número/Ano</th>
+													<th>Data da Solicitação</th>
+													<th>Data da Situação</th>
+													<th>Situação</th>
+													<th>Operação</th>
+												</tr>
+											</thead>
+											<tbody>
+												<ui:repeat var="solicitacao" value="#{programaViewMBean.mapaSolicitacao.get(tipoSolicitacao)}">
+													<tr>
+														<td>
+															<h:outputText value="#{solicitacao.numeroAno}" />
+														</td>
+														<td>
+															<h:outputText value="#{solicitacao.dataSolicitacao}">
+																<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+															</h:outputText>
+														</td>
+														<td>
+															<h:outputText value="#{solicitacao.situacao.dataCadastro}">
+																<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+															</h:outputText>
+														</td>
+														<td>
+															<h:outputText value="#{solicitacao.situacao.descricaoStatus}" />
+														</td>
+														<td>
+															<h:outputText value="#{programaViewMBean.getDescricaoOperacaoHtml(solicitacao)}" escape="false"/>
+														</td>
+													</tr>
+												</ui:repeat>
+											</tbody>
+										</table>
+									</rich:collapsiblePanel>
+									
+								</ui:repeat>
+							
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" rendered="#{empty programaViewMBean.mapaSolicitacao}">
+								<i>Não há solicitações associadas.</i>
+							</h:panelGroup>
+							
+						</rich:collapsiblePanel>
+					</div>
+					
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    <h:form id="formHistorico">	
+		<rich:collapsiblePanel header="Histórico" switchType="client" expanded="false" rendered="true">
+			
+			<table class="table table-bordered table-condensed">
+				<thead>
+					<tr>
+						<c:if test="#{consultadorPropostaMinterDinterMBean.exibirHistorico()}">
+							<td>
+								<h:outputLabel value="Usuário"/>
+							</td>
+						</c:if>
+						<td><h:outputLabel value="Data"/></td>
+						<td><h:outputLabel value="Situação"/></td>
+					</tr>
+				</thead>
+				<c:forEach var="sit" items="#{consultadorPropostaMinterDinterMBean.objView.historico}">
+					<c:if test="#{consultadorPropostaMinterDinterMBean.exibirHistorico() || sit.tipo.visivel}">
+						<tr>
+							<c:if test="#{consultadorPropostaMinterDinterMBean.exibirHistorico()}">
+								<td>
+									<h:outputText value="#{sit.pessoa.nmPessoa}"/>
+								</td>
+							</c:if>
+							<td>
+								<h:outputText value="#{sit.dataCadastro}"/>
+							</td>
+							<td>
+								<h:outputText value="#{sit.tipo.nome}"/>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								<b><h:outputText value="Descrição:"/> </b>
+								<h:outputText value="#{sit.descricao}"/>
+							</td>
+						</tr>
+					</c:if>
+				</c:forEach>
+			</table>
+			
+		</rich:collapsiblePanel>
+	</h:form>
+</html>

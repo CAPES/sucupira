@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Período de Avaliação</li>
+				<li>#{manutencaoPeriodoAvaliacaoMBean.descricaoOperacao}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="listarPeriodo" action="#{manutencaoPeriodoAvaliacaoMBean.consultar}">
+							<h:graphicImage value="/images/listagem.png" />
+							Listar Período de Avaliação
+						</h:commandLink>	
+					</div>
+				</div>
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo" >
+							Cadastro do Período de Avaliação
+						</div>
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel value="Nome do Período de Avaliação:"/>
+								<h:inputText id="nome" value="#{manutencaoPeriodoAvaliacaoMBean.obj.nmPeriodoAvaliacao}" maxlength="255" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Tipo da Avaliação:"/>
+								<h:selectOneMenu id="tipoAvaliacao" value="#{manutencaoPeriodoAvaliacaoMBean.obj.tipoAvaliacao.id}">
+									<f:selectItem itemValue="0" itemLabel="--SELECIONE--" />
+									<f:selectItems value="#{manutencaoPeriodoAvaliacaoMBean.allTiposAvaliacaoCombo}" />
+									<a4j:ajax event="change" execute="@form" render="@form"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup id="calendario" rendered="#{manutencaoPeriodoAvaliacaoMBean.exibeCalendarios}">
+							<div class="form-container" >
+								<div class="form-grid-2 obrigatorio">
+									<h:outputLabel value="Calendário:"/>
+									<h:selectOneMenu id="idCalendario" value="#{manutencaoPeriodoAvaliacaoMBean.calendarioVigente.id}">
+										<f:selectItem itemValue="0" itemLabel="--SELECIONE--" />										
+										<f:selectItems value="#{manutencaoPeriodoAvaliacaoMBean.calendariosCombo}"/>
+										<a4j:ajax event="change" render="@form"/>
+									</h:selectOneMenu>
+								</div>
+								
+								<div class="form-grid-1" >
+									<br/>
+									<h:commandLink id="addCalendario" alt="Adicionar Calendário" action="#{manutencaoPeriodoAvaliacaoMBean.adicionarCalendario}" style="width: 3%;">
+										<a4j:ajax execute="@form" render="@all"/>
+							           	<h:graphicImage url="/images/adicionar.png"/>
+								 	</h:commandLink>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<br/>
+						
+						<div class="form-container" align="center">
+							<h:panelGroup layout="block" styleClass="form-grid-4" id="calendarioTable"
+								rendered="#{not empty manutencaoPeriodoAvaliacaoMBean.calendarios and manutencaoPeriodoAvaliacaoMBean.exibeCalendarios}">
+								<table class="listagem" style="width: 60%;">
+									<caption>Listagem de Calendários</caption>
+									<tbody>
+										<c:forEach items="#{manutencaoPeriodoAvaliacaoMBean.calendarios}" var="cal">
+											<tr>
+												<td>
+													<h:outputText value="#{cal.denominacao}" />
+												</td>
+												<td style="width: 1%">
+													<h:commandLink alt="Remover" action="#{manutencaoPeriodoAvaliacaoMBean.removerCalendario(cal.id)}"
+														onclick="if(!removerInformacao()) return false">
+														<h:graphicImage url="/images/remover.png" alt="Remover" title="Remover"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</c:forEach>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</div>
+						
+						<div class="form-container">									
+							<div class="form-grid-4" align="center">							
+								<h:commandButton id="btnCadastrar" styleClass="btn" action="#{manutencaoPeriodoAvaliacaoMBean.cadastrar}"
+									value="#{manutencaoPeriodoAvaliacaoMBean.descricaoBotao}" style="width: 15%;"/>
+								
+								<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" action="#{manutencaoPeriodoAvaliacaoMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{!manutencaoPeriodoAvaliacaoMBean.alterar}"/>
+									
+								<h:commandButton id="cancelar" styleClass="btn" value="Cancelar" action="#{manutencaoPeriodoAvaliacaoMBean.cancelarAlterar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{manutencaoPeriodoAvaliacaoMBean.alterar}"/>	
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

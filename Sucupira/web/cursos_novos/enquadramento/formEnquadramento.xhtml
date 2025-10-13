@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:cursosNovos="http://java.sun.com/jsf/composite/cursosNovos">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Enquadramento</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<rich:dataTable id="propostasSelecionadas" styleClass="listagem" value="#{enquadramentoPropostaMBean.listaPropostaSelecionada}" var="proposta">
+							<f:facet name="caption">
+								<h:outputText value="Propostas Selecionadas" />
+							</f:facet>
+							<rich:column>
+								<f:facet name="header">
+									<h:outputLabel value="Nº/Ano" />
+								</f:facet>
+								<h:outputText value="#{proposta.numeroAno}" />
+							</rich:column>
+							<rich:column>
+								<f:facet name="header">
+									<h:outputLabel value="Nome" />
+								</f:facet>
+								<h:outputText value="#{proposta.descricaoPrograma}" />
+							</rich:column>
+							<rich:column>
+								<f:facet name="header">
+									<h:outputLabel value="Instituição de Ensino" />
+								</f:facet>
+								<h:outputText value="#{proposta.intituicaoEnsino.instituicao.nomeSigla}" />
+							</rich:column>
+							<rich:column>
+								<f:facet name="header">
+									<h:outputLabel value="Área de Conhecimento" />
+								</f:facet>
+								<h:outputText value="#{proposta.areaConhecimento.nome}" />
+							</rich:column>
+							<rich:column>
+								<f:facet name="header">
+									<h:outputLabel value="Área de Avaliação" />
+								</f:facet>
+								<h:outputText value="#{proposta.areaAvaliacao.nome}" />
+							</rich:column>
+							
+							<rich:column>
+								<f:facet name="header">
+									<h:outputLabel value="Modalidade" />
+								</f:facet>
+								<h:outputText value="#{proposta.modalidade.nome}" />
+							</rich:column>
+							
+							<rich:column>
+								<f:facet name="header">
+									<h:outputLabel value="Situação" />
+								</f:facet>
+								<h:outputText value="#{proposta.situacao.tipo.nome}" />
+							</rich:column>
+						
+							<rich:column>
+								<h:link outcome="/cursos_novos/view/viewPropostaPopup?popup=true" target="_blank" 
+									onclick="window.open(this.href, this.target, 'width=1024,height=768,scrollbars=yes,resizable=yes'); return false">
+									<h:graphicImage id="lupa" url="/images/lupa.png" alt="Visualizar"  title="Visualizar" width="16px;" height="16px;"/>
+									<f:param name="proposta" value="#{proposta.id}" />
+								</h:link>
+							</rich:column>
+						</rich:dataTable>
+						<br/>
+						<center>
+							<rich:dataScroller for="propostasSelecionadas" maxPages="3" fastStep="1" />
+						</center>
+					
+					
+						<div class="form-container">
+							<div class="form-grid-1" style="width : 30%; margin-right: 0%;">
+								<h:outputLabel value="Necessita alteração de Área de Avaliação: "/>
+								
+							</div>
+							<div class="form-grid-1 obrigatorio">
+								<h:selectBooleanCheckbox style="width : 5%; margin-left: 0%;" id="radioAlterar" valueChangeListener="#{enquadramentoPropostaMBean.alteracaoArea}"
+									value="#{enquadramentoPropostaMBean.alterarArea}" >
+									 <f:ajax execute="@this" render="selecionarArea" />  
+								</h:selectBooleanCheckbox>
+							</div>
+							
+						</div>
+
+						<h:panelGroup id="selecionarArea" >
+							<h:panelGroup layout="block" rendered="#{enquadramentoPropostaMBean.alterarArea}">
+								
+								<sucupira:treeAreaConhecimento id="arvore" renderSelection=":form:areaAvaliacaoAtual" 
+								label="Nova Área de Conhecimento" afterSelection="#{enquadramentoPropostaMBean.buscarAreaAvaliacao}"/>
+								
+								
+								<div class="form-container">
+									<div class="form-grid-2 ">
+										<h:outputLabel for="areaAvaliacaoAtual" value="Nova Área de Avaliação"/>
+										<h:inputText disabled="true" id="areaAvaliacaoAtual" value="#{enquadramentoPropostaMBean.areaAlteracao.areaAvaliacao.nome}" />
+									</div>
+								</div>
+
+							</h:panelGroup>
+						</h:panelGroup>
+						
+					
+						<div class="form-container">
+							<div class="form-grid-4">
+								<h:outputLabel value="Justificativa:" />
+								<h:inputTextarea value="#{enquadramentoPropostaMBean.justificativa}" rows="5" maxlength="4000"
+									onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+									onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+									onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdJustificativa">${empty enquadramentoPropostaMBean.justificativa.length() ? '0' : enquadramentoPropostaMBean.justificativa.length()}</span>/4000
+							</div>
+						</div>
+					
+						<sucupira:confirmacaoCPFSenha />
+					
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+				
+								<h:commandButton styleClass="btn sucess" id="admitir" value="Enquadrar" style="width: 25%;" 
+									action="#{enquadramentoPropostaMBean.enquadrar}" onclick="if(!confirm('Deseja realmente enquadrar a(s) proposta(s) acima?')) return false;"/>
+									
+								<h:commandButton styleClass="btn" id="cancelar" value="Cancelar" style="width: 25%;" 
+									action="#{enquadramentoPropostaMBean.cancelarOperacao}"/>
+			
+							</div>
+						</div>
+					
+					</div>
+				</div>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

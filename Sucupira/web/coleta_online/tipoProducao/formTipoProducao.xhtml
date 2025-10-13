@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Tipo de Produção</li>
+				<li>#{tipoProducaoMBean.descricaoOperacao}</li>
+			</sucupira:linkModulo>
+			
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{tipoProducaoMBean.consultar}">
+							<h:graphicImage value="/images/listagem.png" />
+							Listar Tipos de Produção
+						</h:commandLink>	
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados Básicos
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel for="nome" value="Tipo de Produção"/>
+								<h:inputText id="nome" value="#{tipoProducaoMBean.obj.nome}" maxlength="255"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;"
+									value="#{tipoProducaoMBean.descricaoOperacao}" action="#{tipoProducaoMBean.cadastrar}"/>
+									
+								<h:commandButton styleClass="btn" id="btnCancelarAlterar" value="Cancelar" action="#{tipoProducaoMBean.cancelarAlterar()}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{tipoProducaoMBean.alterar}"/>	
+										
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{tipoProducaoMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{!tipoProducaoMBean.alterar}"/>	
+									
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

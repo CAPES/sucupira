@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo ultimoLink="#{true}">			
+			</sucupira:linkModulo>			
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form styleClass="formAbas">
+				<div class="grid_16 painel">
+					<div class="conteudo-painel">
+						<ul class="nav-tabs">
+							<li><a id="aba1" href="#aba1">Cadastros</a></li>
+							<li><a id="aba2" href="#aba2">Homologações</a></li>
+							<li><a id="aba3" href="#aba3">Configurações</a></li>
+							<li><a id="aba4" href="#aba4">Consultas e Relatórios</a></li>
+						</ul>
+						
+						<div class="abas-conteudo">
+							<div id="aba1" class="aba">
+								<span id="operacoes-subsistema" class="reduzido" >
+									
+									<ul>	
+										<li>Manutenção da Lista de Valores Em Item de Formulário
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.listaValorItemFormulario.gerenciar')}">
+													<li> 
+														<h:commandLink id="cadastrarValorItem" action="#{listaValorItemMBean.preCadastrar}" value="Cadastrar"/>
+													</li>
+												</h:panelGroup>
+												<li> 
+													<h:commandLink id="listarValorItem" action="#{listaValorItemMBean.irParaListar}" value="Listar/Alterar"/>
+												</li>
+											</ul>
+										</li>
+										
+										<li>Manutenção de Programa de Fomento Externo
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.programaFomentoExterno.gerenciar')}">
+													<li>
+														<h:commandLink id="cadastrarFomentoExterno" action="#{programaFomentoExternoMBean.preCadastrar}" value="Cadastrar"/>
+													</li>
+												</h:panelGroup>
+												<li>
+													<h:commandLink id="listarFomentoExterno" action="#{programaFomentoExternoMBean.irParalistar}" value="Listar/Alterar"/>
+												</li>
+											</ul>
+										</li>	
+										
+										<li> Manutenção do Regime Letivo
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.regimeLetivo.gerenciar')}">
+													<li> 
+														<h:commandLink id="cadastrarManutencaoRegimeLetivo" action="#{manutencaoRegimeLetivoMBean.init}" value="Cadastrar" />
+													</li>
+												</h:panelGroup>
+												<li> 
+													<h:commandLink id="listarManutencaoRegimeLetivo" action="#{manutencaoRegimeLetivoMBean.listar()}" value="Listar/Alterar" />
+												</li>
+											</ul>
+										</li>
+										
+										<li>Manutenção de Financiadores
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.financiador.gerenciar')}">
+													<li>
+														<h:commandLink id="cadastroManutencaoCadastroFinanciadores" value="Cadastrar" action="#{manutencaoCadastroFinanciadoresMBean.entrarCadastroFinanciadores}"  />
+													</li>
+												</h:panelGroup>
+												<li>
+													<h:commandLink id="listarManutencaoCadastroFinanciadores" value="Listar/Alterar" action="#{manutencaoCadastroFinanciadoresMBean.entrarListagemFinanciador}" />
+													
+												</li>
+											</ul>
+										</li>
+										
+										<li>Manutenção de Editoras
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline_editoras_gerenciar')}">
+													<li>
+														<h:commandLink id="cadastroManutencaoCadastroEditoras" value="Cadastrar" action="#{manutencaoEditoraMBean.entrarCadastroEditora}"  />
+													</li>
+												</h:panelGroup>
+												<li>
+													<h:commandLink id="listarManutencaoCadastroEditoras" value="Listar/Alterar" action="#{manutencaoEditoraMBean.entrarListagemEditora}" />
+													
+												</li>
+											</ul>
+										</li>
+										
+										<li> Manutenção do Subtipo de Produção
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.subTipoProducao.gerenciar')}">
+													<li> 
+														<h:commandLink id="cadastrarSubtipoProducao" action="#{subtipoProducaoMBean.preCadastrar}" value="Cadastrar"/>
+													</li>
+												</h:panelGroup>
+												<li> 
+													<h:commandLink id="listarSubtipoProducao" action="#{subtipoProducaoMBean.consultar}" value="Listar/Alterar"/>
+												</li>
+											</ul>
+										</li>
+										
+										<li>Manutenção dos Formulários de Produção
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.formularioProducao.gerenciar')}">
+													<li>
+														<h:commandLink id="cadastrarFormularioProducao" action="/coleta_online/formularioProducao/formularioProducao" value="Cadastrar">
+															<f:param name="operacao" value="cadastro"/>
+														</h:commandLink>
+													</li>
+												</h:panelGroup>
+												<li>
+													<h:commandLink id="listarFormularioProducao" action="/coleta_online/formularioProducao/listaFormularioProducao" value="Listar/Alterar"/>
+												</li>
+											</ul>
+										</li>
+										
+										<li>Manutenção do Tipo de Chamada de Atendimento
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.tipoChamadaAtendimento.gerenciar')}">
+													<li>
+														<h:commandLink id="cadastrarTipoChamado" value="Cadastrar" action="#{tipoChamadoMBean.preCadastrar}"/>
+													</li>
+												</h:panelGroup>
+												<li>
+													<h:commandLink id="listarTipoChamado" value="Listar/Alterar" action="#{tipoChamadoMBean.listar}"/>
+												</li>
+											</ul>
+										</li>
+										
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline_manutencaoTrabalhoConclusao_gerenciar') 
+																	|| segurancaMBean.isAutorizado('coletaOnline_manutencaoTrabalhoConclusao_visualizar')}">
+											<li>Manutenção de Documentos de Trabalhos de Conclusão
+												<ul>
+													<li>
+														<h:commandLink id="listarAlterarDocumento" value="Listar/Alterar" action="#{consultaGeralTrabalhoConclusaoMBean.iniciarConsulta}">
+															<f:param name="alterarDocumento" value="true"/>
+														</h:commandLink>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnLine_discentes_gerenciarDAV')}">
+											<li>Manutenção de Discentes
+												<ul>
+													<li>
+														<h:commandLink id="cadastrarDiscente" action="#{discenteDavMBean.preCadastrar}" value="Cadastrar" />
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+									</ul>
+								</span>
+							</div>
+							
+							<div id="aba2" class="aba">
+								<span id="operacoes-subsistema" class="reduzido">
+									<ul>
+										<li>Dados do Coleta
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg.homologacoes.homologarDadosColeta')}">
+													<li>
+														<h:commandLink id="negarEnvioColeta" value="Negar" action="#{envioColetaMBean.entrarListagemEnvioColeta}">
+															<f:param name="operacaoHomologarOuNegar" value="#{true}"/>
+														</h:commandLink>
+													</li>
+												</h:panelGroup>
+												<li>
+													<h:commandLink id="listarEnvioColeta" value="Listar" action="#{envioColetaMBean.entrarListagemEnvioColeta}">
+														<f:param name="operacaoHomologarOuNegar" value="#{false}"/>
+													</h:commandLink>
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</span>
+							</div>
+						
+							<div id="aba3" class="aba">
+								<span id="operacoes-subsistema" class="reduzido" >
+									<ul>
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.calendarioEvento.gerenciar') || segurancaMBean.isAutorizado('gestaoPlanejamento_calendarioEvento_listarVisualizar')}">
+											<li>Manutenção de Calendário da Coleta de Dados
+												<ul>
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.calendarioEvento.gerenciar')}">
+														<li>
+															<h:commandLink id="cadastrarCalendarioColeta" action="#{calendarioColetaDadosMBean.preCadastrar}" value="Cadastrar"/>
+														</li>
+													</h:panelGroup>
+													<li>
+														<h:commandLink id="listarCalendarioColeta" action="#{calendarioColetaDadosMBean.entrarListagem}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.clientelaColetaDados.gerenciar') || segurancaMBean.isAutorizado('gestaoPlanejamento_clientelaColetaDados_listarVisualizar')}">
+											<li>Manutenção da Clientela da Coleta de Dados
+												<ul>
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.clientelaColetaDados.gerenciar')}">
+														<li>
+															<h:commandLink id="cadastrarClientelaEnvioColeta" action="#{clientelaEnvioColetaMBean.preCadastrar}" value="Cadastrar"/>
+														</li>
+													</h:panelGroup>
+													<li>
+														<h:commandLink id="listarClientelaEnvioColeta" action="#{clientelaEnvioColetaMBean.executorListagem.entrarListagem}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.regrasVerificacaoInformacoes.gerenciar')}">
+											<li>Manutenção das Regras de Verificação das Informações
+												<ul>
+													<li> 
+														<h:commandLink id="cadastrarRegraVerificacao" action="#{regraVerificacaoMBean.preCadastrar}" value="Cadastrar"/>
+													</li>
+													<li> 
+														<h:commandLink id="listarRegraVerificacao" action="#{regraVerificacaoMBean.preConsultar}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.regrasVerificacao.verificar')}">
+											<li>Regras de Verificações das Informações
+												<ul>
+													<li> 
+														<h:commandLink id="cadastrarRegraCalendario" action="#{regraCalendarioMBean.preCadastrar}" value="Associar Regras à Coleta de Dados" />
+													</li>
+													<li> 
+														<h:commandLink id="listarRegraCalendario" action="#{relatorioRegraVerificacaoMBean.preGerarRelatorio}" value="Verificar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.calendarioEvento.gerenciar') || segurancaMBean.isAutorizado('gestaoPlanejamento_calendarioEvento_listarVisualizar')}">
+											<li>Manutenção de Calendário de Eventos de Solicitações
+												<ul>
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.calendarioEvento.gerenciar')}">
+														<li>
+															<h:commandLink id="cadastrarManutencaoCalendarioSolicitacoes" action="#{manutencaoCalendarioSolicitacoesMBean.preCadastrar}" value="Cadastrar"/>
+														</li>
+													</h:panelGroup>
+													<li>
+														<h:commandLink id="listarManutencaoCalendarioSolicitacoes" action="#{manutencaoCalendarioSolicitacoesMBean.irParaListar}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>	
+										
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnLine_manuais_gerenciar')}">
+											<li>Manutenção de Documentos de Apoio ao Preenchimento
+												<ul>
+													<li>
+														<h:commandLink id="cadastrarmanutencaoManuais" action="#{manualMBean.preCadastrar()}" value="Cadastrar"/>
+													</li>
+													<li>
+														<h:commandLink id="manutencaoManuais" action="#{manualMBean.listarManuais}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+									</ul>
+								</span>
+							</div>
+							
+                 			<div id="aba4" class="aba">
+								<span id="operacoes-subsistema" class="reduzido" >
+									<ul>
+										<li>Consultas Gerais
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.areasConcentracao')}">
+													<li>
+														<h:commandLink id="consultaGeralAreaConcentracao" value="Áreas de Concentração" action="#{consultaGeralAreaConcentracaoMBean.irParaConsulta()}"  />
+													</li>
+												</h:panelGroup>
+												
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.discente')}">
+													<li>
+														<h:commandLink id="consultaGeralDiscente" value="Discentes" action="#{consultaGeralDiscenteMBean.iniciarConsulta}"  />
+													</li>
+												</h:panelGroup>
+												
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.disciplina')}">
+													<li>
+														<h:commandLink id="consultaGeralDisciplina" value="Disciplinas" action="#{consultaGeralDisciplinaMBean.iniciarConsulta}"  />
+													</li>
+												</h:panelGroup>
+												
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.docente')}">
+													<li>
+														<h:commandLink id="consultaGeralDocente" value="Docentes" action="#{consultaGeralDocenteMBean.irParaConsultar()}"  />
+													</li>
+												</h:panelGroup>
+												
+												<h:panelGroup>
+													<li>
+														<h:link outcome="/coleta_online/consultaGeralEgresso/listaConsultaGeralEgresso">
+															Egressos
+														</h:link>
+													</li>
+												</h:panelGroup>
+												
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.linhaPesquisa')}">
+													<li>
+														<h:commandLink id="consultaGeralFinanciadores" value="Financiadores" action="#{consultaGeralFinanciadoresMBean.iniciarConsulta}"/>														
+													</li>
+												</h:panelGroup>
+												
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.linhaPesquisa')}">
+													<li>
+														<h:commandLink id="consultaGeralLinhaPesquisa" value="Linhas de Pesquisa" action="#{consultaGeralLinhaPesquisaMBean.iniciarConsulta()}"  />
+													</li>
+												</h:panelGroup>
+												
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.participanteExterno')}">
+													<li>
+														<h:commandLink id="consultaGeralParticiExterno" value="Participantes Externos" action="#{consultaGeralParticiExternoMBean.irParaConsultar()}"  />
+													</li>
+												</h:panelGroup>
+												
+												<h:panelGroup>
+													<li>
+														<h:link outcome="/coleta_online/consultaGeralPosDoc/listaConsultaGeralPosDoc">
+															Pós-Doc
+														</h:link>
+													</li>
+												</h:panelGroup>
+					
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.linhaPesquisa')}">
+													<li>
+														<h:commandLink id="consultaGeralProducaoIntelectual" value="Produção Intelectual" action="#{consultaGeralProducaoIntelectualMBean.entrarConsultaGeralProducoes}"/>														
+													</li>
+												</h:panelGroup>	
+												
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.propostaPrograma')}">
+													<li>
+														<h:commandLink id="consultaGeralPropostaPrograma" value="Proposta de Programa" action="#{consultaGeralPropostaProgramaMBean.irParaConsulta()}"  />
+													</li>
+												</h:panelGroup>
+												
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.projetoPesquisa')}">
+													<li>
+														<h:commandLink id="consultaGeralProjetoPesquisa" value="Projetos de Pesquisa" action="#{consultaGeralProjetoPesquisaMBean.irParaConsultar()}"  />
+													</li>
+												</h:panelGroup>
+
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.linhaPesquisa')}">
+													<li>
+														<h:commandLink id="consultaGeralTrabalhoConclusao" value="Trabalhos de Conclusão" action="#{consultaGeralTrabalhoConclusaoMBean.iniciarConsulta}"/>														
+													</li>
+												</h:panelGroup>
+												
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.consultaGeral.turma')}">
+													<li>
+														<h:commandLink id="consultaGeralTurma" value="Turmas" action="#{consultaGeralTurmaMBean.irParaConsultar()}"  />
+													</li>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('sucupira_acompanhamentoIndicacaoDestaques_consultar')}">
+													<li>
+														<h:commandLink id="acompanhamentoDestaques" value="Destaques" 
+																action="#{acompanhamentoIndicacaoDestaquesMBean.entrarListagem}"/>
+													</li>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('sucupira_acompanhamentoIndicacaoDestaques_consultar')}">
+													<li>
+														<h:commandLink id="consultaGeralSecretarios" value="Consulta Geral de Apoio ao Preenchimento de Programas" 
+																action="#{consultaGeralSecretarioProgramaMBean.entrarListagem}"/>
+													</li>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoppg_regimentoProgramas_gerenciar')}">
+													<li>
+														<h:commandLink id="consultaGestorDavRegimentoInterno" value="Regimentos Internos de Programas" 
+																action="#{regimentoInternoProgramaMBean.iniciaListagem()}"/>
+													</li>
+												</h:panelGroup>
+												
+											</ul>
+										</li>
+										
+										<li>Relatórios
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.relatorio.conferenciaProgramaPelaDAV')}">
+													<li>
+														<h:commandLink id="relatorioConferenciaPrograma" value="Conferência de Programas" action="#{relatorioConferenciaProgramaMBean.entrarRelatorioCAPES}"/>
+													</li>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.relatorio.consolidacaoProgramaPelaDAV')}">
+													<li>
+														<h:commandLink id="relConsolidacaoPrograma" value="Consolidação de Programas" action="#{relConsolidacaoProgramaMBean.entrarRelatorio}"/>
+													</li>
+												</h:panelGroup>
+<!-- 												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline_envioPendenteColeta_visualizar')}"> -->
+<!-- 													<li> -->
+<!-- 														<h:commandLink id="relEnvioPendenteColeta" value="Relatório de Envio Pendente do Coleta" action="#{relEnvioPendenteColetaMBean.iniciar}"/> -->
+<!-- 													</li> -->
+<!-- 												</h:panelGroup> -->
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline_relatorioGeralFinanciadores')}">
+													<li>
+														<h:commandLink id="relFinanciador" value="Relatório Geral de Financiadores" action="#{relatorioFinanciadorMBean.preGerarRelatorio}"/>
+													</li>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline_relatorioProgramaFomentoExterno')}">
+													<li>
+														<h:commandLink id="relFomentoExterno" value="Relatório Geral de Programas de Fomento Externo" action="#{relatorioFomentoExternoMBean.preGerarRelatorio}"/>
+													</li>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline_relatorioSintetizadoDiscentes')}">
+													<li>
+														<h:commandLink id="relDiscente" value="Relatório Sintetizado de Discentes" action="#{relatorioDiscenteIesMBean.preGerarRelatorio}"/>
+													</li>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnLine_relatorio_quantitativoDiscente')}">
+													<li>
+														<h:commandLink value="Quantitativo de Discente" action="#{relatorioQuantitativoDiscenteMBean.entrarConsulta}"/>
+													</li>							
+												</h:panelGroup>
+												<li>
+													<h:commandLink id="rel_dados_brutos_coleta" action="/coleta_online/envioColeta/relatorioGeral/formRelatorioGeralEnvioColeta.xhtml"  value="Dados Enviados do Coleta" /> <br/>
+												</li>
+                                                <h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnLine_relatorio_discentesBolsistas')}">
+                                                    <li>
+                                                        <h:commandLink id="relatorioDiscentesBolsistas" action="/coleta_online/relDiscenteBolsista/consultadorDiscenteBolsista" value="Discentes Bolsistas" />
+                                                    </li>
+                                                </h:panelGroup>
+											</ul>
+										</li>
+										<li>Chamados de Atendimento
+											<ul>
+												<li>
+													<h:commandLink id="respostaChamado" value="Consultar" action="#{respostaChamadoMBean.preListar}"/>
+												</li>
+											</ul>
+										</li>
+										
+										<li>Fila de Processamento do Envio do Coleta
+											<ul>
+												<li>
+													<h:commandLink id="filaProcessamento" value="Consultar" action="#{filaProcessamentoMBean.entrarFilaProcessamento}"/>
+												</li>
+											</ul>
+										</li>
+										
+										<li>Acompanhamento do Envio do Coleta
+											<ul>
+												<li>
+													<h:commandLink action="#{painelAcompanhamentoEnvioColetaMBean.entraPainelAcompanhamentoDav}" value="Por Programa" />
+												</li>
+												<li>
+													<h:commandLink action="#{relatorioDadosEnviadosAgrupadosMBean.inicia}" value="Por Instituição de Ensino / Área de Avaliação" >
+														<f:param name="agrupador" value="1"/>
+													</h:commandLink>
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</span>
+							</div>
+						</div>
+					</div> 
+				</div>
+				
+			</h:form>
+			<script type="text/javascript">
+				configurarAbas(".formAbas");
+			</script>
+			
+			<ui:param name="aba" value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba'): 'aba1'}" />
+			
+			<script type="text/javascript">
+				exibirAba(#{aba});
+			</script>		
+		</ui:define>
+		
+	</ui:composition>
+</html>

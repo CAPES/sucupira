@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="#{producaoMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<h:form id="form">					
+				<div class="conteudo-painel">
+					#{producaoMBean.visualizar()}
+					
+					<div class="titulo">
+						Produção Intelectual
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{producaoMBean.objView.instituicaoEnsino.nomeSigla}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Programa:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{producaoMBean.objView.programa.descricao}"/>
+						</div>
+					</div>
+					
+					<br/>
+					
+					<div class="titulo-demonstrativo">Dados Gerais</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Ano da Publicação:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{producaoMBean.objView.dataProducao}">
+								<f:convertDateTime pattern="yyyy"/>
+							</h:outputText>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Título:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{producaoMBean.objView.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 35%;">
+							<b><h:outputText value="A Produção é vinculada a Trabalho de Conclusão?"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="SIM" rendered="#{producaoMBean.objView.trabalhoVinculado}"/>
+							<h:outputText value="NÃO" rendered="#{not producaoMBean.objView.trabalhoVinculado}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 35%;">
+							<b><h:outputText value="É um dos 5 trabalhos mais relevantes de seu programa?  "/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="SIM" rendered="#{producaoMBean.objView.selecionada}"/>
+							<h:outputText value="NÃO" rendered="#{!producaoMBean.objView.selecionada}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 35%;">
+							<b><h:outputText value="A Produção foi importada do Lattes?"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="SIM" rendered="#{producaoMBean.objView.importadaLattes}"/>
+							<h:outputText value="NÃO" rendered="#{not producaoMBean.objView.importadaLattes}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							<table class="listagem">
+								<caption>Autores</caption>
+								<thead>
+									<tr>
+										<th>Ordem</th>
+										<th>Nome</th>
+										<th>Categoria</th>
+									</tr>
+								</thead>
+								
+								<ui:repeat value="#{producaoMBean.autores}" var="a">
+									<tr>
+										<td>
+											<h:outputText value="#{a.numeroOrdem}"/>
+										</td>
+										<td>
+											<h:outputText value="#{a.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{a.descricaoCategoria}"/>
+										</td>
+									</tr>
+								</ui:repeat>
+							</table>
+						</div>
+					</div>
+					<br/>
+					
+					<h:panelGroup rendered="#{empty producaoMBean.objView.trabalhosAssociados}">
+						<div class="titulo" style="width: 97%; margin-left: 10px;">
+							Trabalhos de Conclusão Associados
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 36%; margin-left: 20px;">
+								<i><h:outputText value="Não existem trabalhos de conclusão associados"/></i>
+							</div>
+						</div>
+						<br/>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{not empty producaoMBean.objView.trabalhosAssociados}">
+						<div class="form-container">
+							<div class="form-grid-4">
+								<table class="listagem">
+									<caption>Trabalhos de Conclusão Associados</caption>
+									<thead>
+										<tr>
+											<th>Discente</th>
+											<th>Nome</th>
+										</tr>
+									</thead>
+									
+									<ui:repeat value="#{producaoMBean.objView.trabalhosAssociados}" var="tcc">
+										<tr>
+											<td>
+												<h:outputText value="#{tcc.trabalhoConclusao.autorSelecionado.relacionamento.pessoa.nmPessoa}" />
+											</td>
+											<td>
+												<h:outputText value="#{tcc.trabalhoConclusao.producao.nome}" />
+											</td>
+										</tr>
+									</ui:repeat>
+								</table>
+							</div>
+						</div>
+						<br/>
+					</h:panelGroup>
+					
+					<div class="titulo-demonstrativo">Detalhamento</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Tipo:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{producaoMBean.objView.tipo.nome}"/>
+						</div>
+					</div>
+
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Subtipo:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{producaoMBean.objView.subtipo.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							<table class="listagem">
+								<caption><h:outputText value="#{producaoMBean.objView.formulario.nome}"/></caption>
+								<ui:repeat value="#{producaoMBean.objView.formulario.itens}" var="item">
+									<tr>
+										<td>
+											<div class="form-container">
+												<div class="form-grid-1" style="width: 14%;">
+													<b><h:outputText value="#{item.label}:"/></b>
+												</div>
+												<div class="form-grid-3">
+													<h:link outcome="/coleta_online/producaoIntelectual/viewArquivoProducao?popup=true&amp;idProducao=#{producaoMBean.objView.id}&amp;idItem=#{item.id}" 
+															rendered="#{item.tipoDado.upload and not empty item.valorItem.valor 
+															and (componenteFormulario.isArquivoPdfDocDocx(item.valorItem) 
+															or componenteFormulario.isArquivoImagem(item.valorItem)
+															or componenteFormulario.isArquivoXlsXlsxCsv(item.valorItem)
+															or componenteFormulario.isArquivoHtml(item.valorItem)
+															or componenteFormulario.isArquivoPptOrPptx(item.valorItem)
+															)}" rel="_blank"
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false" 
+															value="#{componenteFormulario.recuperarNomeArquivo(item.valorItem)}">
+													</h:link>
+													<h:link outcome="/coleta_online/producaoIntelectual/viewArquivoProducaoVideo?popup=true&amp;idProducao=#{producaoMBean.objView.id}&amp;idItem=#{item.id}" 
+															rendered="#{item.tipoDado.upload and not empty item.valorItem.valor 
+															and componenteFormulario.isArquivoMp4Webm(item.valorItem)
+															}" rel="_blank"
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false" 
+															value="#{componenteFormulario.recuperarNomeArquivo(item.valorItem)}">
+													</h:link>
+													<h:outputText value="#{componenteFormulario.getValorOrDefault(item.valorItem)}" rendered="#{!item.tipoDado.upload or empty item.valorItem.valor}"/>
+													
+													<h:panelGroup rendered="#{item.tipoDado.upload and not empty item.valorItem.valor and componenteFormulario.isArquivoZip(item.valorItem)}">
+														<h:outputText value="#{componenteFormulario.recuperarNomeArquivo(item.valorItem)}:"/>
+														<br/>
+														
+														<ui:repeat var="arquivo" value="#{componenteFormulario.arquivos}" >	
+															<h:link outcome="/coleta_online/producaoIntelectual/viewArquivoProducao?popup=true&amp;idProducao=#{producaoMBean.objView.id}&amp;idItem=#{item.id}&amp;nome=#{arquivo.nome}"
+															rendered="#{not empty arquivo.nome and componenteFormulario.isExibirLinkArquivoZip(arquivo.nome)}" rel="_blank"
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false" 
+															value="#{arquivo.nome}"/>
+															
+															<br/>
+															
+															<h:outputText value="#{arquivo.nome}" rendered="#{!componenteFormulario.isExibirLinkArquivoZip(arquivo.nome)}"/>
+															
+														</ui:repeat>
+													</h:panelGroup> 
+										
+												</div>
+											</div>
+										</td>
+									</tr>
+								</ui:repeat>
+							</table>
+						</div>
+					</div>
+					
+					<br/>
+					<div class="titulo-demonstrativo">Contexto</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Área de Concentração:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{producaoMBean.objView.areaConcentracao.nome}"/>
+							<h:outputText value="NÃO INFORMADA" rendered="#{empty producaoMBean.objView.areaConcentracao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Linha de Pesquisa:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{producaoMBean.objView.linhaPesquisa.nome}" rendered="#{not empty producaoMBean.objView.linhaPesquisa}"/>
+							<h:outputText value="NÃO INFORMADA" rendered="#{empty producaoMBean.objView.linhaPesquisa}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Projeto de Pesquisa:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{producaoMBean.objView.projeto.nome}" rendered="#{not empty producaoMBean.objView.projeto}"/>
+							<h:outputText value="NÃO INFORMADO" rendered="#{empty producaoMBean.objView.projeto}"/>
+						</div>
+					</div>
+					
+					<migracaoPrograma:viewMigracaoEntidade entidade="#{producaoMBean.objView}" programa="#{producaoMBean.objView.programa}" />
+					
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

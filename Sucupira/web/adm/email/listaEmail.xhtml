@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Reenviar E-mail</li>
+			
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Dados para Consulta
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkEmail" value="#{emailMBean.checkEmail}"/>						
+						</div>
+						<div class="form-grid-3" style="width: 55%;">
+							<h:outputLabel value="E-mail Destinatário:" onclick="check('form:checkEmail')" />
+							<h:inputText value="#{emailMBean.obj.emailDestinatario}" onclick="check('form:checkEmail')" />
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkAssunto" value="#{emailMBean.checkAssunto}" />
+						</div>
+						<div class="form-grid-3" style="width: 55%;">
+							<h:outputLabel value="Assunto:" onclick="check('form:checkAssunto')"/>
+							<h:inputText value="#{emailMBean.obj.assunto}" onclick="check('form:checkAssunto')" />
+						</div>					
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox id="checkPeriodo" value="#{emailMBean.checkPeriodo}"/>
+						</div>
+						<div class="form-grid-2" onclick="check('form:checkPeriodo')">
+							<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+							<rich:calendar converter="dateConverter"  id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+					        	value="#{emailMBean.dataInicio}"
+					        	onchange="check('form:checkPeriodo')" 
+					        	enableManualInput="true" title="Data Inicial"
+					        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+					   		
+					   		<rich:calendar converter="dateConverter"  id="final" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+					        	value="#{emailMBean.dataFim}"
+					        	onchange="check('form:checkPeriodo')" 
+					        	enableManualInput="true" title="Data Final"
+					        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="consultar" value="Consultar" action="#{emailMBean.consultar}" style="width: 15%;"/>
+							<h:commandButton styleClass="btn" id="cancelar" value="Cancelar" action="#{emailMBean.cancelar}" style="width: 15%;"  
+								onclick="if(!cancelarOperacao()) return false"/>
+						</div>
+					</div>
+					<br />
+					<h:panelGroup layout="block" rendered="#{not empty emailMBean.emails}">
+						<div class="area-legendas">
+							<span>
+		        				<h:outputText value="Legenda:"/>
+		        			</span>
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar
+							</span>
+							<span>
+								<h:graphicImage value="/images/selecionar.png"/>: Reenviar
+							</span>
+						</div>
+						
+						<br />
+						
+						<div class="titulo">
+							E-mails Enviados
+						</div>
+						<table class="listagem tablesorter">
+							<thead>
+								<tr>
+									<th>Assunto</th>
+									<th>E-mail Destinatário</th>
+									<th>Data e Hora de Envio</th>
+									<th></th>
+									<th></th>					
+								</tr>				
+							</thead>
+							<tbody>
+								<ui:repeat var="email" value="#{emailMBean.emails}">
+									<tr>
+										<td>
+											<h:outputText value="#{email.assunto}"/>
+										</td>
+										<td>
+											<h:outputText value="#{email.emailDestinatario}"/>
+										</td>
+										<td>										
+											<h:outputText value="#{email.dhEnvio}">
+												<f:convertDateTime pattern="dd/MM/yyyy HH:mm" />
+											</h:outputText>										
+										</td>
+										<td style="width: 3%;">
+											<h:link outcome="/adm/email/viewEmail?popup=true&amp;idEmail=#{email.id}" 
+												rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=600,scrollbars=yes,resizable=yes'); return false">
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>												
+											</h:link>
+										</td>
+										<td style="width: 3%;">
+											<h:commandLink action="#{emailMBean.reenviarEmail(email)}">
+												<h:graphicImage value="/images/selecionar.png" alt="Reenviar" title="Reenviar"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</ui:repeat>						
+							</tbody>			
+						</table>
+						<sucupira:paginacao  valueMBean="#{emailMBean}" reRender="form" />
+					</h:panelGroup>
+				</div>
+			</div>
+		</h:form>
+			
+	</ui:define>
+</ui:composition>
+</html>

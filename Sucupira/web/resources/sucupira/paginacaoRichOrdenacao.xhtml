@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+	
+	<composite:interface>
+		<composite:attribute name="valueMBean" shortDescription="ManagedBean no qual será utilizado a paginação." required="true" />
+		<composite:attribute name="reRender" shortDescription="Componente que será renderizado ao executar operação sobre a paginacao"/>
+		<composite:attribute name="metodoCarregamentoDados" method-signature="void action()" required="true"
+			shortDescription="Método executado após a operação de paginacao com intuito de carregar os novos dados da listagem"/>
+		<composite:attribute name="habilitaImmediate" default="false" shortDescription="Habilita o atributo 'immediate' nos componentes de 'próxima página' e 'página anterior'"/>
+		<composite:attribute name="habilitaComboPagina" default="true" shortDescription="Habilita a manipulação do combo de páginas na paginação"/>
+
+		<composite:attribute name="classCheckPai" default=""/>
+		<composite:attribute name="classCheckFilho" default=""/>
+
+	</composite:interface>
+	<composite:implementation>
+		<h:panelGroup id="paginacao">
+		
+			<div class="paginacao" style="text-align:center; ">
+			
+				<div style="text-align: center;">
+					<a4j:status name="#{cc.attrs.id}" >
+	                    <f:facet name="start">                        
+	                        <h:graphicImage id="autocomplete_loading" url="/images/ajax-loader.gif" style="width:25px; height:25px;" alt="ai"/>
+	                        <br/>
+	                    </f:facet>
+		            </a4j:status>			
+				</div>
+			
+				<ul>
+					<li class="pag-inicio">
+						<a4j:commandLink id="btInicio" value="Início" action="#{cc.attrs.metodoCarregamentoDados}" status="#{cc.attrs.id}"
+							actionListener="#{cc.attrs.valueMBean.primeiraPagina}" render="paginacao #{cc.attrs.reRender}"
+							disabled="#{cc.attrs.valueMBean.paginacao.anteriorDesabilitado}" onclick="selecionarOrdenacao(this);"
+							oncomplete="montarTabelaOrdenacao();realizarSort();verificaCheckAll('#{cc.attrs.classCheckPai}', '#{cc.attrs.classCheckFilho}');" execute="paginacao"/>
+					</li>
+					<li class="pag-anterior">
+						<a4j:commandLink id="btAnterior" value="Anterior" action="#{cc.attrs.metodoCarregamentoDados}" status="#{cc.attrs.id}"
+							disabled="#{cc.attrs.valueMBean.paginacao.anteriorDesabilitado}" onclick="selecionarOrdenacao(this);"
+							actionListener="#{cc.attrs.valueMBean.paginaAnterior}" render="paginacao #{cc.attrs.reRender}" immediate="#{cc.attrs.habilitaImmediate}"
+							oncomplete="montarTabelaOrdenacao();realizarSort();verificaCheckAll('#{cc.attrs.classCheckPai}', '#{cc.attrs.classCheckFilho}');" execute="paginacao"/>
+					</li>
+					
+					<li >
+						<h:selectOneMenu id="cmbPagina" value="#{cc.attrs.valueMBean.paginacao.paginaAtual}" disabled="#{!cc.attrs.habilitaComboPagina}">
+							<f:selectItems value="#{cc.attrs.valueMBean.listaPaginas}" />
+							<a4j:ajax event="valueChange" listener="#{cc.attrs.metodoCarregamentoDados}" status="#{cc.attrs.id}"
+								render="div_paginacao paginacao #{cc.attrs.reRender}"  onbeforesubmit="selecionarOrdenacao(this);" 
+								oncomplete="montarTabelaOrdenacao();realizarSort();verificaCheckAll('#{cc.attrs.classCheckPai}', '#{cc.attrs.classCheckFilho}');" execute="paginacao" />
+						</h:selectOneMenu>
+					</li>
+					<li class="pag-proxima">
+						<a4j:commandLink id="btProximo" value="Próxima" action="#{cc.attrs.metodoCarregamentoDados}" status="#{cc.attrs.id}"
+							disabled="#{cc.attrs.valueMBean.paginacao.proximoDesabilitado}" onclick="selecionarOrdenacao(this);"
+							actionListener="#{cc.attrs.valueMBean.proximaPagina}" render="paginacao #{cc.attrs.reRender}" immediate="#{cc.attrs.habilitaImmediate}"
+							oncomplete="montarTabelaOrdenacao();realizarSort();verificaCheckAll('#{cc.attrs.classCheckPai}', '#{cc.attrs.classCheckFilho}');" execute="paginacao"/>
+					</li>
+					<li class="pag-fim">
+						<a4j:commandLink id="btFim" value="Fim" action="#{cc.attrs.metodoCarregamentoDados}" status="#{cc.attrs.id}"
+							actionListener="#{cc.attrs.valueMBean.ultimaPagina}" onclick="selecionarOrdenacao(this);" 
+							disabled="#{cc.attrs.valueMBean.paginacao.proximoDesabilitado}" render="paginacao #{cc.attrs.reRender}"
+							oncomplete="montarTabelaOrdenacao();realizarSort();verificaCheckAll('#{cc.attrs.classCheckPai}', '#{cc.attrs.classCheckFilho}');" execute="paginacao"/>
+					</li>
+				</ul>
+				
+			</div>
+			
+			<h:panelGroup layout="block" styleClass="paginacao" style="text-align:center;" id="div_paginacao">
+				<ul>
+					<li>
+						<h:outputText value="#{cc.attrs.valueMBean.contadorTelaBusca}"/>
+						<ui:param name="orderby" value="#{not empty session.getAttribute('orderby') ? session.getAttribute('orderby'): -1}" />
+						<ui:param name="colunasort" value="#{not empty session.getAttribute('colunasort') ? session.getAttribute('colunasort'): -1}" />
+							
+						
+						<h:panelGroup rendered="#{orderby != -1}">
+							<script type="text/javascript">
+								
+								jQuery(document).ready(function(){
+									jQuery('table.tablesorter').trigger('sorton',[[[#{orderby},#{colunasort}]]]);
+								});
+	
+								function realizarSort(){
+									jQuery('table.tablesorter').trigger('sorton',[[[#{orderby},#{colunasort}]]]);
+								}
+							 </script>		
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{orderby == -1}">
+							<script type="text/javascript">
+								function realizarSort(){
+									
+								}
+							 </script>		
+						</h:panelGroup>						
+						
+						#{session.removeAttribute('orderby')}
+						#{session.removeAttribute('colunasort')}
+						
+					</li>
+				</ul>
+			</h:panelGroup>
+		</h:panelGroup>
+	</composite:implementation>
+</html>

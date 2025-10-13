@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/base_minter_dinter.xhtml">
+		<ui:define name="conteudo_projeto">
+			<div class="titulo-demonstrativo" >
+				Alteração de Área de Concentração
+			</div>
+			<h:form id="alterarArea">			
+				<div class="form-container">
+					<div class="form-grid-2 obrigatorio">
+						<h:outputLabel value="Nome:" />
+						<h:inputText value="#{areasConcentracaoProjetoMinterDinterMBean.areaConcentracao.nome}" />
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-2 obrigatorio" style="width:40%;">
+						<h:outputLabel value="Data de Início:" />
+						<rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" inputStyle="width: 30%;"
+				        	value="#{areasConcentracaoProjetoMinterDinterMBean.areaConcentracao.dataInicio}" enableManualInput="true" title="Data de Início"
+				        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+					</div>
+					<div class="form-grid-2" style="width:40%;">
+						<h:outputLabel value="Data de Fim:" />
+						<rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" inputStyle="width: 30%;"
+				        	value="#{areasConcentracaoProjetoMinterDinterMBean.areaConcentracao.dataFim}" enableManualInput="true" title="Data de Fim"
+				        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-4" align="center">
+						<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" action="#{areasConcentracaoProjetoMinterDinterMBean.cancelarAlteracao}"
+						onclick="if(!cancelarOperacao()) return false"/>
+						
+						<h:commandButton styleClass="btn" style="width: 22% !important;" value="Alterar" action="#{areasConcentracaoProjetoMinterDinterMBean.alterarArea}"/>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

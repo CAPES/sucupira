@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:param name="tipoRelatorio" value="landscape"/>
+		
+		<ui:define name="conteudo_relatorio">
+			<h2>Relatório do Quantitativo de Produções por Veículos</h2>
+			
+			<table>
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 11%;">
+						<b><h:outputText value="Ano:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{relatorioQuantitativoVeiculoMBean.ano}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 11%;">
+						<b><h:outputText value="Área de Avaliação:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText value="#{relatorioQuantitativoVeiculoMBean.area.nome}"/>
+					</div>
+				</div>
+			</table>
+			
+			<br/>
+			
+			<div class="titulo cinza">
+				<b><h:outputText value="Veículos (${fn:length(relatorioQuantitativoVeiculoMBean.dadosRelatorio)})"/></b>
+			</div>
+			
+			<table class="listagem tablesorter">
+				<thead>
+					<tr>
+						<th style="text-align: center; width: 1%"><b>ISSN</b></th>
+						<th><b>Título</b></th>
+						<th style="width: 1%"><b>Última Classificação</b></th>
+						<th style="width: 1%"><b>Produções Associadas</b></th>
+						<th style="width: 1%"><b>JCR</b></th>
+						<th style="width: 1%"><b>SJR</b></th>
+					</tr>
+				</thead>
+				
+				<tbody>
+					<ui:repeat var="d" value="#{relatorioQuantitativoVeiculoMBean.dadosRelatorio}">
+						<tr>
+							<td>
+								<h:outputText value="#{d.issn}"/>
+							</td>
+							
+							<td>
+								<h:outputText value="#{d.veiculo}"/>
+							</td>
+							
+							<td>
+								<h:outputText value="#{d.classificacao}"/>
+							</td>
+							
+							<td>
+								<h:outputText value="#{d.qtdProducoes}"/>
+							</td>
+							
+							<td>
+								<h:outputText value="#{d.jcr}"/>
+							</td>
+							
+							<td>
+								<h:outputText value="#{d.sjr}"/>
+							</td>
+						</tr>
+					</ui:repeat>
+				</tbody>
+			</table>
+		</ui:define>
+	</ui:composition>
+</html>

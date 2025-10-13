@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Formulário de Produção</li>
+				<li>#{formularioProducaoMBean.descricaoOperacao}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<div class="grid_16 painel">
+				<div class="area-legendas destaque">
+					<h:link id="btnListar" outcome="/coleta_online/formularioProducao/listaFormularioProducao">
+						<h:graphicImage value="/images/listagem.png" />
+						Listar Formulários de Produção
+					</h:link>	
+				</div>
+			</div>
+			
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<h:form id="form" >
+						<div class="titulo">
+							Dados Básicos
+						</div>
+						
+						<div class="form-grid-2">
+							<h:messages for="form" errorClass="mensagem erro" infoClass="mensagem sucesso" warnClass="mensagem aviso"/>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel for="nome" value="Formulário de Produção"/>
+								<h:inputText id="nome" title="Formulário de Produção" value="#{formularioProducaoMBean.obj.nome}" maxlength="255"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio" style="width: 25%;">
+								<label for="ano"> Ano de Referência </label>
+								<h:inputText id="ano" title="Ano de Referência" value="#{formularioProducaoMBean.obj.anoReferencia}" styleClass="maskano" maxlength="4" style="width: 92%;"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio" style="width: 25%;">
+								<h:outputLabel value="Tipo de Produção"/>
+								<h:selectOneMenu id="tipo" value="#{formularioProducaoMBean.obj.tipo.id}" disabled="#{formularioProducaoMBean.obj.id > 0}" 
+									 title="Tipo de Produção">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{formularioProducaoMBean.tiposProducao}"/>
+									<f:ajax event="change" execute="@this" render="subtipo"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio" >
+								<h:outputLabel value="Subtipo de Produção"/>
+								<h:selectOneMenu id="subtipo" value="#{formularioProducaoMBean.obj.subtipo.id}" disabled="#{formularioProducaoMBean.obj.id > 0}"
+									 title="Subtipo de Produção">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{formularioProducaoMBean.subtiposProducao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup id="areas">
+							<div class="form-container">
+								<div class="form-grid-2" >
+									<h:outputLabel value="Área de Avaliação:" />
+									
+									<h:selectOneMenu value="#{formularioProducaoMBean.areaAdicionar.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{areaAvaliacaoMBean.areasAvaliacao}" />
+									</h:selectOneMenu>
+								</div>
+								<div class="form-grid-1" style="width:5%;">
+									<h:commandLink id="addArea" title="Adicionar Área">
+										<h:graphicImage url="/images/adicionar.png" style="margin-left: -20px; padding-top: 21px;"/>
+										
+										<f:ajax listener="#{formularioProducaoMBean.adicionarArea}" 
+											execute=":form:areas" 
+											render=":form:areas" />
+										
+									</h:commandLink>
+									<span>
+										<h:graphicImage value="/images/ico-help.png" style="padding-left: 10px; padding-top: 20px;" 
+										title="Se nenhuma área for adicionada, o formulário servirá para todas."/>
+									</span>
+								</div>
+							</div>
+							
+							<h:panelGroup rendered="#{not empty formularioProducaoMBean.areas}">
+								<div class="form-container">
+									<div class="form-grid-2" >
+										<table class="listagem">									
+											<thead>													
+												<tr>											
+													<th>Área</th>								
+													<th width="1%"/>
+												</tr>
+											</thead>
+											<tbody>
+												<ui:repeat value="#{formularioProducaoMBean.areas}" varStatus="i" var="area">
+													<tr>											
+														<td>
+															<h:outputLabel value="#{area.nome}" style="width: 90%"/>
+														</td>
+														<td>
+															<h:commandLink title="Remover">
+																<f:ajax render="@form"  listener="#{formularioProducaoMBean.removerArea}" />
+																<h:graphicImage url="/images/remover.png"/>
+																<f:param name="index" value="#{i.index}"/>
+															</h:commandLink>
+														</td>											
+													</tr>
+												</ui:repeat>
+											</tbody>												
+										</table>	
+										<br/>
+									</div>
+								</div>
+							</h:panelGroup>
+								
+						</h:panelGroup>
+						
+						<br />
+						
+						<a4j:region>
+							<div class="titulo">
+								Itens do Formulário
+							</div>
+							
+							<div class="area-legendas destaque">
+									<a4j:commandLink id="btnAddNovoItem" render="item:campos" actionListener="#{formularioProducaoMBean.cancelaItem}" 
+										oncomplete="openModalAddItem();" execute="@form">
+										<h:graphicImage value="/images/adicionar.png" alt="Adicionar novo item ao formulário de produção." 
+										title="Adicionar novo item ao formulário de produção."/>
+										Adicionar novo item ao formulário de produção
+									</a4j:commandLink>
+									
+									<a4j:commandLink id="btnCopiarItens" render="item:camposFormularios" actionListener="#{formularioProducaoMBean.cancelaCopia}" 
+										oncomplete="openModalCopiarItens();" execute="@form" rendered="#{formularioProducaoMBean.obj.id == 0}">
+										<h:graphicImage value="/images/icones/gestao_mat_avaliacao2.png" alt="Copiar itens de outro formulário." 
+										title="Copiar itens de outro formulário."/>
+										Copiar itens de outro formulário
+									</a4j:commandLink>
+									
+							</div>
+							
+							<br />
+							
+							<h:panelGroup layout="block" styleClass="form-container" id="itensAdicionado" 
+								rendered="#{not empty formularioProducaoMBean.controladorOrdenacao.itens}">
+								
+								<div class="area-legendas">
+									<span>
+				       					Segure e arraste os itens para movê-los.
+				       				</span>
+				       			</div>
+							
+								<rich:dragIndicator id="ind" draggingClass="default">
+							        Solte o item na posição desejada.
+							    </rich:dragIndicator>
+								
+								<div class="form-grid-4">
+						        	<h:dataTable id="itens" style="width: 100%;" styleClass="listagem" 
+						        		columnClasses=",coluna_primaria,,,,,coluna_icone,coluna_icone" 
+						        		value="#{formularioProducaoMBean.controladorOrdenacao.itens.toArray()}" var="i">
+						        		
+		           						<h:column style="text-align: right; width:1%;">
+											<f:facet name="header">
+												<div align="right">
+													<h:outputText value="Ordem"/>
+												</div>
+											</f:facet>
+											
+											<rich:panel>
+												<a4j:outputPanel layout="block" styleClass="default">
+													<rich:dragSource type="item" dragValue="#{i.nrOrdem}" dragIndicator="ind"/>
+													<h:outputText value="#{i.nrOrdem}" />
+												</a4j:outputPanel>
+												<rich:dropTarget acceptedTypes="item" dropValue="#{i.nrOrdem}" dropListener="#{formularioProducaoMBean.reordenaItens}" 
+													render=":form:itensAdicionado"/>
+											</rich:panel>
+										</h:column>
+								
+										<h:column style="text-align: left;">
+											<f:facet name="header">
+												<div align="left">
+													<h:outputText value="Item"/>
+												</div>
+											</f:facet>
+											
+											<rich:panel>
+												<a4j:outputPanel layout="block" styleClass="default">
+													<rich:dragSource type="item" dragValue="#{i.nrOrdem}" dragIndicator="ind"/>
+													<h:outputText value="#{i.objeto.label}"/>
+												</a4j:outputPanel>
+												<rich:dropTarget acceptedTypes="item" dropValue="#{i.nrOrdem}" dropListener="#{formularioProducaoMBean.reordenaItens}" 
+													render=":form:itensAdicionado"/>
+											</rich:panel>
+										</h:column>
+										
+										<h:column style="text-align: left;">
+											<f:facet name="header">
+												<div align="left">
+													<h:outputText value="Tipo de Dado"/>
+												</div>
+											</f:facet>
+											
+											<rich:panel>
+												<a4j:outputPanel layout="block" styleClass="default">
+													<rich:dragSource type="item" dragValue="#{i.nrOrdem}" dragIndicator="ind"/>
+													<h:outputText value="#{i.objeto.tipoDado.nome}"/>
+												</a4j:outputPanel>
+												<rich:dropTarget acceptedTypes="item" dropValue="#{i.nrOrdem}" dropListener="#{formularioProducaoMBean.reordenaItens}" 
+													render=":form:itensAdicionado"/>
+											</rich:panel>
+										</h:column>
+										
+										<h:column style="text-align: left;">
+											<f:facet name="header">
+												<div align="left">
+													<h:outputText value="Valor Referente do Lattes"/>
+												</div>
+											</f:facet>
+											
+											<rich:panel>
+												<a4j:outputPanel layout="block" styleClass="default">
+													<rich:dragSource type="item" dragValue="#{i.nrOrdem}" dragIndicator="ind"/>
+													<h:outputText value="#{i.objeto.campoLattes}"/>
+												</a4j:outputPanel>
+												<rich:dropTarget acceptedTypes="item" dropValue="#{i.nrOrdem}" dropListener="#{formularioProducaoMBean.reordenaItens}" 
+													render=":form:itensAdicionado"/>
+											</rich:panel>
+										</h:column>
+																				
+										<h:column style="text-align: right;width: 14%;">
+											<f:facet name="header">
+												<div align="right">
+													<h:outputText value="Tamanho do Campo"/>
+												</div>
+											</f:facet>
+											
+											<rich:panel>
+												<a4j:outputPanel layout="block" styleClass="default">
+													<rich:dragSource type="item" dragValue="#{i.nrOrdem}" dragIndicator="ind"/>
+													<h:outputText id="qtCaracter" value="#{i.objeto.qtCaracter}"/>
+												</a4j:outputPanel>
+												<rich:dropTarget acceptedTypes="item" dropValue="#{i.nrOrdem}" dropListener="#{formularioProducaoMBean.reordenaItens}" 
+													render=":form:itensAdicionado"/>
+											</rich:panel>
+										</h:column>
+										
+										<h:column style="text-align: right;width: 14%;">
+											<f:facet name="header">
+												<div align="center">
+													<h:outputText value="Obrigatório?"/>
+												</div>
+											</f:facet>
+											
+											<rich:panel>
+												<a4j:outputPanel layout="block" styleClass="default">
+													<rich:dragSource type="item" dragValue="#{i.nrOrdem}" dragIndicator="ind"/>
+													<h:outputText id="obrigatorioSim" rendered="#{i.objeto.obrigatorio}" value="SIM"/>
+													<h:outputText id="obrigatorioNao" rendered="#{!i.objeto.obrigatorio}" value="NÃO"/>
+												</a4j:outputPanel>
+												<rich:dropTarget acceptedTypes="item" dropValue="#{i.nrOrdem}" dropListener="#{formularioProducaoMBean.reordenaItens}" 
+													render=":form:itensAdicionado"/>
+											</rich:panel>
+										</h:column>
+	
+										<h:column style="text-align: center; width: 1%;" headerClass="noSorter">
+											<a4j:commandLink id="btnAlteraItem" render="item:campos" actionListener="#{formularioProducaoMBean.altItem}" 
+												oncomplete="openModalAddItem();">
+												<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+												<f:param name="nr_ordem_item" value="#{i.nrOrdem}"/>
+											</a4j:commandLink>
+										</h:column>
+										
+										<h:column style="text-align: center; width: 1%;">
+											<h:commandLink action="#{formularioProducaoMBean.removerItem}" onclick="if(!removerInformacao()) return false" immediate="true">
+												<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+												<f:param name="nr_ordem_item" value="#{i.nrOrdem}"/>
+											</h:commandLink>
+										</h:column>
+						        	</h:dataTable>
+						        </div>
+							</h:panelGroup>
+						</a4j:region>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;"
+									value="#{formularioProducaoMBean.descricaoOperacao}" action="#{formularioProducaoMBean.cadastrar}"/>
+									
+								<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar"
+									action="/coleta_online/formularioProducao/listaFormularioProducao"  
+									onclick="if(!cancelarOperacao()) return false"/>
+									
+							</div>
+						</div>
+					</h:form>
+				
+				</div>
+				
+			</div>
+			
+			<div id="modalCopiarItens" title="Copiar Itens" >
+				<h:form id="formulario" >
+					<h:panelGroup id="camposCopiar">
+						<div class="form-grid-4">
+							<h:messages for="camposCopiar" errorClass="mensagem erro" infoClass="mensagem sucesso" warnClass="mensagem aviso"/>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-4 obrigatorio" >
+								<h:outputLabel value="Formulário"/>
+								<h:selectOneMenu id="formulario" value="#{formularioProducaoMBean.formularioCopia.id}" title="Formulário">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{formularioProducaoMBean.comboFormularios}"/>
+									<f:ajax event="change" execute="@this" render="camposCopiar"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="cancelaCopia" style="width: 20% !important;" value="Cancelar" immediate="true"
+									action="#{formularioProducaoMBean.cancelaCopia}" onclick="if(!cancelarOperacao()) return false;">
+								</h:commandButton>
+							
+								<h:commandButton styleClass="btn" id="copiarItens" style="width: 20% !important;" value="Copiar"  
+									onclick="if(!confirmarCopia(#{not empty formularioProducaoMBean.controladorOrdenacao.itens})) return false" >
+									
+									<f:ajax render=":form camposCopiar" execute="@form" listener="#{formularioProducaoMBean.copiarItens}"/>
+								</h:commandButton>
+								
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:form>
+			</div>
+			
+			<div id="modalAddItem" title="Itens do Formulário" >
+				<h:form id="item" >
+					<h:panelGroup id="campos">
+						<div class="form-grid-2">
+							<h:messages for="campos" errorClass="mensagem erro" infoClass="mensagem sucesso" warnClass="mensagem aviso"/>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio" style="width: 40%;">
+								<h:outputLabel value="Tipo de Dado"/>
+								<h:selectOneMenu id="tipoDado" value="#{formularioProducaoMBean.item.tipoDado.id}"
+									disabled="#{formularioProducaoMBean.item.id > 0}" title="Tipo de Dado">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{formularioProducaoMBean.tiposDado}"/>
+									<f:ajax event="change" execute="@this" render="campos"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup id="campos-lista-valores" rendered="#{formularioProducaoMBean.isExibeListaValores}">
+							<div class="form-container">
+								<div class="form-grid-2 #{formularioProducaoMBean.viewListaValores ? 'obrigatorio' : ''}" style="width: 40%;">
+									<h:outputLabel value="Lista de Valores"/>
+									<h:selectOneMenu id="listaValor" value="#{formularioProducaoMBean.item.listaValor.id}" title="Lista de Valores" 
+										disabled="#{!formularioProducaoMBean.viewListaValores}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{formularioProducaoMBean.listaValores}"/>
+										
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel for="label" value="Descrição do Item"/>
+								<h:inputText id="label" value="#{formularioProducaoMBean.item.label}" maxlength="80" 
+									title="Descrição do Item"/>
+							</div>
+						</div>
+						
+						<h:panelGroup id="campos-valor-referente-lattes" rendered="#{formularioProducaoMBean.isExibeValorReferenteLattes}">
+							<div class="form-container">
+								<div class="form-grid-3">
+									<h:outputLabel for="valorlattes" value="Valor Referente do Lattes"/>
+									<h:inputText id="valorlattes" value="#{formularioProducaoMBean.item.campoLattes}" maxlength="255"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-3">
+								<h:outputLabel for="txtAjuda" value="Texto de Ajuda"/>
+								<h:inputText id="txtAjuda" value="#{formularioProducaoMBean.item.textoAjuda}" maxlength="1000"/>
+							</div>
+						</div>
+						
+						<h:panelGroup id="campos-tamanho" rendered="#{formularioProducaoMBean.isExibeTamanho}">
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio" style="width:16%;" >
+									<h:outputLabel for="tamanho" value="Tamanho do Campo"/>
+									<h:inputText id="tamanho" value="#{formularioProducaoMBean.item.qtCaracter}" 
+										size="5" onkeydown="limitarCampo(this, 5); mascara_inteiro(this);" onkeyup="limitarCampo(this, 5); mascara_inteiro(this);" 
+										onblur="limitarCampo(this, 5); mascara_inteiro(this);" alt="inteiro" validator="requiredFieldValidator"
+										title="Tamanho do Campo" rendered="#{formularioProducaoMBean.item.tipoDado.id != 1}"/>
+										
+									<h:inputText id="tamanho2" value="#{formularioProducaoMBean.item.qtCaracter}"
+										size="5" onkeydown="limitarCampo(this, 1); mascara_inteiro(this);" onkeyup="limitarCampo(this, 1); mascara_inteiro(this);" 
+										onblur="limitarCampo(this, 1); mascara_inteiro(this);" alt="inteiro" validator="requiredFieldValidator" 
+										title="Tamanho do Campo" rendered="#{formularioProducaoMBean.item.tipoDado.id == 1}"/>
+								</div>
+								<h:panelGroup rendered="#{formularioProducaoMBean.item.tipoDado.id == 1}">
+									<div class="form-grid-3" style="width:5%;" >
+										<br />
+										<span >
+											<h:graphicImage value="/images/ico-help.png" title="O tamanho máximo permitido para campos do tipo numérico é 9 dígitos."/>
+										</span>	
+									</div>
+								</h:panelGroup>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup id="campos-mascara" rendered="#{formularioProducaoMBean.isExibeMascara}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width:20%;" >
+									<h:outputLabel for="mascara" value="Máscara"/>
+									<h:inputText id="mascara" value="#{formularioProducaoMBean.item.mascara}" maxlength="100"	/>
+								</div>
+								<div class="form-grid-3">
+									<br />
+									<rich:panel style="width:5%;border: 0 none; background-color: transparent; padding-top: 1.2%;" >
+		                 						<h:graphicImage value="/images/ico-help.png" title="Máscara" />
+										<rich:tooltip mode="ajax" styleClass="tooltip" >
+		                   					<span >
+		                   						O campo de máscara tem como objetivo definir como o dado deve ser representado. <br/>Para isto, deve-se usar a seguinte legenda:
+												<br/>
+												<strong>9</strong>: indica que o campo aceitará apenas caracteres numéricos.
+												<br/>
+												<strong>#</strong>: indica que o campo aceitará caracteres alfanuméricos.
+												<br/>
+												É possível incluir algumas pontuações (. , / ; -) entre os valores acima. <br/>Exemplos de máscaras:
+												<br/><strong>99-999.999</strong>
+												<br/><strong>###-999-###</strong>
+												<br/><strong>99.999.999-#</strong>
+		                 							</span>
+		                   				</rich:tooltip>
+									</rich:panel>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup id="campos-check_producao" rendered="#{formularioProducaoMBean.isExibeCheckProducao}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 22%; margin-right: 0;">
+									<h:outputText value="Reprenta a própria produção?"/>
+								</div>
+								<div class="form-grid-1" style="width: 3%;">
+									<h:selectBooleanCheckbox id="checkProducao" value="#{formularioProducaoMBean.item.uploadProducao}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-2">
+								<h:outputText value="Obrigatório?" style="float:left"/>
+								<h:selectBooleanCheckbox id="checkObrigatorio" value="#{formularioProducaoMBean.item.obrigatorio}" style="width:20px;"/>
+							</div>
+						</div>
+						
+						<h:panelGroup id="campo-item-condicional">
+							<h:panelGroup rendered="#{formularioProducaoMBean.exibeItemCondicional}">
+								<div class="form-container">
+									<div class="form-grid-2">
+										<h:selectBooleanCheckbox id="checkItemCondicional" value="#{formularioProducaoMBean.checkCondicional}" style="width:20px;"> 
+											<f:ajax event="change" execute="@this" render="campo-item-condicional"/>
+										</h:selectBooleanCheckbox>
+										<h:outputLabel for="checkItemCondicional" value="Item condicional?" style="float:left"/>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{formularioProducaoMBean.checkCondicional}">
+								<div class="form-container">
+									<div class="form-grid-2 obrigatorio" style="width: 40%;">
+										<h:outputLabel value="Campo"/>
+										<h:selectOneMenu value="#{formularioProducaoMBean.itemSelecionado}" title="Campo">
+											<f:converter binding="#{formularioProducaoMBean}"/>
+											<f:selectItem itemLabel="-- SELECIONE --"/>
+											<f:selectItems value="#{formularioProducaoMBean.listaItens}"/>
+											<f:ajax event="change" execute="@this" render="campo-item-condicional"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</h:panelGroup>
+						
+							<h:panelGroup rendered="#{formularioProducaoMBean.campoTipoBoolean and formularioProducaoMBean.checkCondicional}">
+								<div class="form-container">
+									<div class="form-grid-2 obrigatorio" style="width:40%;" >
+										<h:outputLabel value="Valor"/>
+										<h:selectOneMenu value="#{formularioProducaoMBean.item.valorItemCondicional}" styleClass="radioSimNao">
+											<f:selectItem itemLabel="-- SELECIONE --"/>
+											<f:selectItem itemValue="true" itemLabel="Sim"/>
+										 	<f:selectItem itemValue="false" itemLabel="Não"/>
+										 	<f:ajax event="change" execute="@this" render="campo-item-condicional"/>
+										</h:selectOneMenu>
+									</div>
+							
+									<div class="form-grid-3" style="width:5%; padding-top: 18px;">
+										<span >
+											<h:graphicImage value="/images/ico-help.png" title="O campo condicionado irá aparecer quando o valor informado for informado/selecionado."/>
+										</span>	
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{formularioProducaoMBean.campoTipoCombo and formularioProducaoMBean.checkCondicional}">
+								<div class="form-container">
+									<div class="form-grid-2 obrigatorio" style="width:40%;" >
+										<h:outputLabel value="Valor"/>
+										<h:selectOneMenu value="#{formularioProducaoMBean.item.valorItemCondicional}">
+											<f:selectItem itemLabel="-- SELECIONE --"/>
+											<f:selectItems value="#{formularioProducaoMBean.getValoresCombo()}"/>
+											<f:ajax event="change" execute="@this" render="campo-item-condicional"/>
+										</h:selectOneMenu>
+									</div>
+							
+									<div class="form-grid-3" style="width:5%; padding-top: 18px;">
+										<span >
+											<h:graphicImage value="/images/ico-help.png" title="O campo condicionado irá aparecer quando o valor informado for informado/selecionado."/>
+										</span>	
+									</div>
+								</div>
+							</h:panelGroup>
+						
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="cancelaItem" style="width: 15%;" value="Cancelar" immediate="true"
+									action="#{formularioProducaoMBean.cancelaItem}" onclick="if(!cancelarOperacao()) return false;">
+								</h:commandButton>
+							
+								<h:commandButton styleClass="btn" id="addItem" style="width: 15%;" value="Adicionar Item" 
+									rendered="#{formularioProducaoMBean.item.numeroOrdem == 0}">
+									<f:ajax render=":form campos" execute="@form" listener="#{formularioProducaoMBean.addItem}" />
+								</h:commandButton>
+								
+								<h:commandButton styleClass="btn" id="altItem" style="width: 15%;" value="Alterar Item"
+									rendered="#{formularioProducaoMBean.item.numeroOrdem > 0}">
+									<f:ajax render=":form campos" execute="@form" listener="#{formularioProducaoMBean.alteraItem}" />
+								</h:commandButton>
+							</div>
+						</div>
+						
+					</h:panelGroup>
+				</h:form>
+			</div>
+			
+			<script type="text/javascript">
+				$("#modalAddItem").dialog({
+					width: 800,
+					height: 650,
+					resizable: false,
+			    	modal: true,
+			        autoOpen: false,
+			        beforeClose: function(event, ui) { document.getElementById("item").submit(); }
+			    });
+				
+				function openModalAddItem(){
+					$("#modalAddItem").dialog("open");
+					var body = document.body,
+				    html = document.documentElement;
+
+					var height = Math.max( body.scrollHeight, body.offsetHeight, 
+					                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+					$(".ui-widget-overlay").css("height",height);
+				};
+				
+				function closeModalAddItem(){
+					$("#modalAddItem").dialog("close");
+				};
+				
+				$("#modalCopiarItens").dialog({
+					width: 600,
+					height: 200,
+					resizable: false,
+			    	modal: true,
+			        autoOpen: false,
+			        beforeClose: function(event, ui) { document.getElementById("formulario").submit(); }
+			    });
+				
+				function openModalCopiarItens(){
+					$("#modalCopiarItens").dialog("open");
+					var body = document.body,
+				    html = document.documentElement;
+
+					var height = Math.max( body.scrollHeight, body.offsetHeight, 
+					                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+					$(".ui-widget-overlay").css("height",height);
+				};
+				
+				function closeModalCopiarItens(){
+					$("#modalCopiarItens").dialog("close");
+				};
+				
+				function confirmarCopia(possuiItens){
+					if (possuiItens) {
+						if (confirm('Está operação irá remover todos os itens já adicionados e irá substituir pelos itens do formulário selecionado. Deseja confirmar a copia?')){
+							closeModalCopiarItens();
+							return true;
+						} else
+							return false;
+					} else{
+						closeModalCopiarItens();
+						return true;
+					}
+				};
+				
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_coleta.xhtml">
+	<ui:define name="topo">
+		<style>
+.cortina ul.cortina-menu li {
+	width: 170px;
+}
+
+.cortina ul.cortina-menu.escondido li {
+	width: 5px;
+}
+</style>
+
+	</ui:define>
+
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Proposta de Programa</li>
+
+		</sucupira:linkModulo>
+	</ui:define>
+	<ui:define name="conteudo_portal">
+		<h:form id="formGeral" enctype="multipart/form-data">
+			<div id="conteudo">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<div class="titulo">
+							Documentos Anexados
+						</div>
+						
+						<h:panelGroup class="form-container" id="panelAnexos">
+							<h:panelGroup class="form-container" rendered="#{empty conteudoMetadadoMBean.listaMetadadosPrograma and conteudoMetadadoMBean.isProgramaAtivo()}">
+								<i>Não é possível anexar documentos para o ano selecionado.</i>
+								<br/>
+							</h:panelGroup>
+								<h:panelGroup class="form-container" rendered="#{!conteudoMetadadoMBean.isProgramaAtivo()}">
+								<i>Não é possível anexar documentos para programas desativados.</i>
+								<br/>
+							</h:panelGroup>
+							<h:panelGroup class="form-container" rendered="#{not empty conteudoMetadadoMBean.listaMetadadosPrograma and conteudoMetadadoMBean.isProgramaAtivo()}">
+								<h:panelGroup rendered="#{conteudoMetadadoMBean.exibirAnexos}">
+									<div class="form-grid-3" style="margin-right: 0px;">
+										<h:outputLabel value="Arquivo: "/>
+										<t:inputFileUpload size="46" id="anexo" styleClass="upload_file" value="#{conteudoMetadadoMBean.anexo}"/>
+									</div>
+								
+									<div class="form-grid-1">
+										<br/>
+										<h:commandLink action="#{conteudoMetadadoMBean.anexarDocumento}" title="Adicionar Documento"  style="width: 3%;">														
+											<h:graphicImage url="/images/adicionar.png"/>
+										</h:commandLink>										
+									</div>
+									<br/><br/>	
+									<br/><br/>
+								</h:panelGroup>
+								<h:panelGroup layout="block" rendered="#{!empty conteudoMetadadoMBean.documentos}">
+									<table class="listagem">
+										<thead>
+											<tr>
+												<th>Nome</th>
+												<th>Tamanho <span style="color: red;"> (Máximo:500Mb) </span> </th>
+												<th></th>
+											</tr>
+										</thead>
+										<c:forEach items="#{conteudoMetadadoMBean.documentos}" var="doc">
+											<tr>
+												<td>
+													<h:commandLink style="font-weight: bold;" title="Download" action="#{arquivoMBean.recuperaArquivo(doc.arquivo.id)}" >
+														<h:outputText value="#{doc.arquivo.nome}"/>
+													</h:commandLink>
+												</td>
+												
+												<td>
+													<h:outputText value="#{doc.arquivo.size}"/>
+												</td>
+												
+												<td style="text-align: center; width: 1%;">
+													<h:panelGroup rendered="#{!conteudoMetadadoMBean.exibirAnexos}">
+														<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false" disabled="true">
+															<h:graphicImage value="/images/remover.png" width="13px" style="filter: grayscale(1);"/>
+															<f:ajax listener="#{conteudoMetadadoMBean.removerAnexo(doc.id)}" render="panelAnexos" execute="panelAnexos"/>
+														</h:commandLink>
+													</h:panelGroup>
+													<h:panelGroup rendered="#{conteudoMetadadoMBean.exibirAnexos}">
+														<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false">
+															<h:graphicImage value="/images/remover.png" width="13px"/>
+															<f:ajax listener="#{conteudoMetadadoMBean.removerAnexo(doc.id)}" render="panelAnexos" execute="panelAnexos"/>
+														</h:commandLink>
+													</h:panelGroup>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+								</h:panelGroup>
+								
+							</h:panelGroup>
+						</h:panelGroup>
+						<br/>
+						
+						<div class="titulo">
+							Período
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1">
+								<h:selectOneMenu id="periodo" value="#{conteudoMetadadoMBean.periodo}" onchange="#{rich:element('runPreencherPropostaPeriodo')}.click();"
+											valueChangeListener="#{conteudoMetadadoMBean.alterarValoresConsultaPeriodo}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{conteudoMetadadoMBean.periodosAvaliacao}"/>
+									<f:ajax event="change" render="@form"/>
+								</h:selectOneMenu>
+							</div>
+							
+							<h:commandLink action="#{conteudoMetadadoMBean.preencherConteudoMetadado}" id="runPreencherPropostaPeriodo" value="Preencher Proposta" style="display: none;"/>
+							
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<h:selectBooleanCheckbox value="#{conteudoMetadadoMBean.exibirConsultaPorAno}" valueChangeListener="#{conteudoMetadadoMBean.alterarValoresConsulta}">
+									<f:ajax event="change" render="@form"/>
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Consultar anos anteriores" />	
+							</div>
+						</div>
+						
+						<br/>
+						
+						<h:panelGroup id="anoBase" rendered="#{conteudoMetadadoMBean.exibirConsultaPorAno}" >
+							<div class="titulo">
+								Ano Base
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1">
+									<h:selectOneMenu id="ano" value="#{conteudoMetadadoMBean.ano}" onchange="#{rich:element('runPreencherProposta')}.click();"
+												valueChangeListener="#{conteudoMetadadoMBean.alterarValoresConsulta}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{conteudoMetadadoMBean.anosFormulario}"/>
+									</h:selectOneMenu>
+								</div>
+								
+								<h:commandLink action="#{conteudoMetadadoMBean.preencherConteudoMetadado}" id="runPreencherProposta" value="Preencher Proposta" style="display: none;"/>
+								
+							</div>
+						</h:panelGroup>
+
+						<br/>
+						<div class="titulo">
+							Quesitos
+						</div>
+					
+						<h:panelGroup layout="block" rendered="#{empty conteudoMetadadoMBean.listaMetadadosPrograma}">
+							<i>Não existem quesitos cadastrados para o preenchimento da proposta no ano selecionado.</i>
+						</h:panelGroup>
+					
+						<h:panelGroup layout="block" rendered="#{not empty conteudoMetadadoMBean.listaMetadadosPrograma}">
+							<div class="cortina">
+								<ul class="cortina-menu">
+									<li class="btn"><a href="#"></a></li>
+
+									<c:forEach items="#{conteudoMetadadoMBean.listaMetadadosPrograma}" var="m">
+										<li class="${conteudoMetadadoMBean.isAbaAtiva(m.id) ? 'titulo_azul' : 'titulo_cinza'}">
+											<h:commandLink title="#{m.textoAjuda}"
+												action="${conteudoMetadadoMBean.setMetadadosAtivo(m.nrOrdemApresentacao)}" >
+												<h:outputText value="(#{m.nrOrdemApresentacao}) #{m.nmItemPropostaPrograma} " />
+											</h:commandLink>
+										</li>
+									</c:forEach>
+								</ul>
+								<div class="cortina-conteudo">
+									<span alt="#{conteudoMetadadoMBean.metadadosAtivo.textoAjuda}" title="#{conteudoMetadadoMBean.metadadosAtivo.textoAjuda}"><h4 class="titulo-demonstrativo">${conteudoMetadadoMBean.metadadosAtivo.nmItemPropostaPrograma}</h4></span>
+									<h:panelGroup layout="block" rendered="#{!conteudoMetadadoMBean.formulario.avancado}">
+									<a4j:region>
+									<c:forEach items="#{conteudoMetadadoMBean.metadadosAtivo.detalhesMetadadoPrograma}" var="d" varStatus="status">
+										<div class="form-container">
+											<div class="form-grid-2" style="width: 93%;">
+												<div class="form-grid-1" style="width: 97%;">
+													<h:outputText value="#{d.nmDetalheMetadadoPrograma}" />
+													<c:if test="#{not empty d.textoAjuda}">
+														<span alt="${d.textoAjuda}" title="${d.textoAjuda}" style="padding-left: 1%;">
+															<h:graphicImage alt="${d.textoAjuda}" title="${d.textoAjuda}" value="/images/ico-help.png"/>
+														</span>
+													</c:if>
+												</div>
+												
+
+												<h:selectOneMenu value="#{d.inRespostaSim}" disabled="#{not conteudoMetadadoMBean.permiteAlterarPropostaPrograma}"
+													id="simnao-${status.index}"
+													style="width: 10%; margin-bottom: 1%;"
+													rendered="#{d.inHabilitaConteudo}">
+													<f:selectItem itemLabel="Sim" itemValue="#{true}" />
+													<f:selectItem itemLabel="Não" itemValue="#{false}" />
+													<a4j:ajax event="change" listener="#{conteudoMetadadoMBean.changeComboInRespostaSim}" execute="@all" render="justificativa-#{status.index}"/>
+													<f:param name="index_metadado" value="${status.index}" /> 
+												</h:selectOneMenu>
+												
+												<h:panelGroup layout="block" id="justificativa-#{status.index}" rendered="#{d.tipoDado == 'A'}">
+													<h:panelGroup layout="block" rendered="#{(d.inRespostaSim and d.inHabilitaConteudo) or !d.inHabilitaConteudo}">
+														<h:inputTextarea class="portalColetaCoordenador"
+															value="#{d.conteudoMetadadoAtual.vlConteudoMetadado}"
+															id="obs-${status.index}" label="Observações" rows="10"
+															style="width: 100%;" 
+															disabled="#{not conteudoMetadadoMBean.permiteAlterarPropostaPrograma}"
+															
+															onkeydown="limitarCampo(this, ${d.qtCaracteres});contarCaracteres(this, 'qtdCaracters_${status.index}');" 
+															onkeyup="limitarCampo(this, ${d.qtCaracteres});contarCaracteres(this, 'qtdCaracters_${status.index}');"
+															onblur="limitarCampo(this, ${d.qtCaracteres});contarCaracteres(this, 'qtdCaracters_${status.index}');"/>
+															
+															Quantidade de caracteres digitados: 
+														
+															<span id="qtdCaracters_#{status.index}">${empty d.conteudoMetadadoAtual.vlConteudoMetadado.length() ? '0' : d.conteudoMetadadoAtual.vlConteudoMetadado.length()}</span>/#{d.qtCaracteres}
+														
+														
+													</h:panelGroup>
+												</h:panelGroup>
+												<h:panelGroup layout="block" id="justificativa-num-#{status.index}" rendered="#{d.tipoDado == 'N'}">
+													
+													<h:panelGroup layout="block" rendered="#{!d.inHabilitaConteudo}">
+														<h:inputText class="portalColetaCoordenador"
+															value="#{d.conteudoMetadadoAtual.vlConteudoMetadado}"
+															id="numero-${status.index}" label="Observações"
+															style="width: 10%;" 
+															size="6" maxlength="6"
+															onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"
+															disabled="#{not conteudoMetadadoMBean.permiteAlterarPropostaPrograma}"/>
+														
+													</h:panelGroup>
+												</h:panelGroup>
+											</div>
+										</div>
+									</c:forEach>
+									</a4j:region>
+									</h:panelGroup>
+									<h:panelGroup id="itens" layout="block" rendered="#{conteudoMetadadoMBean.formulario.avancado}">
+										<a4j:region>
+											<c:forEach var="item" items="#{conteudoMetadadoMBean.metadadosAtivo.itens}">
+											  <div class="row">
+												<div class="col-md-#{item.tamanhoGrid * 3}">
+													<div class="form-group #{item.obrigatorio ? 'required': ''}">
+														<h:panelGroup layout="block" rendered="#{conteudoMetadadoMBean.isMostrarItemCondicional(item)}">
+															<label class="control-label"><h:outputLabel value="#{item.label}" /></label>
+															<h:panelGroup rendered="#{item.existeAjuda}">
+																<span class="glyphicon glyphicon-question-sign" title="#{item.textoAjuda}" />
+															</h:panelGroup>
+														</h:panelGroup>
+														<div class="input-group padrao">
+															
+															<h:panelGroup layout="block" rendered="#{item.tipoDado.inteiro and conteudoMetadadoMBean.isMostrarItemCondicional(item)}">													
+																<h:inputText value="#{item.valor}" disabled="#{not conteudoMetadadoMBean.permiteAlterarPropostaPrograma}"
+																	size="#{item.qtCaracter}" id="in_#{item.id}" styleClass="form-control" title="#{item.textoAjuda}" alt="inteiro"
+																	onkeydown="limitarCampo(this, '#{item.getTamanhoCaracterCorreto(item.qtCaracter)}');" onkeyup="limitarCampo(this, '#{item.getTamanhoCaracterCorreto(item.qtCaracter)}');" onblur="limitarCampo(this, '#{item.getTamanhoCaracterCorreto(item.qtCaracter)}');"/>
+																
+																<script type="text/javascript">
+																	jQuery('in_#{item.id}').setMask('#{item.mascara}');
+																</script>
+															
+															</h:panelGroup>
+								
+															<h:panelGroup layout="block" rendered="#{item.tipoDado.numerico and conteudoMetadadoMBean.isMostrarItemCondicional(item)}">							
+																<h:inputText value="#{item.valor}" alt="decimal" disabled="#{not conteudoMetadadoMBean.permiteAlterarPropostaPrograma}"
+																	size="#{item.qtCaracter}" maxlength="#{item.qtCaracter}"
+																	id="dec_#{item.id}" styleClass="form-control"/>									
+																<script type="text/javascript">
+																	jQuery('dec_#{item.id}').setMask('#{item.mascara}');
+																</script>							
+															</h:panelGroup>
+								
+								
+															<h:panelGroup layout="block" rendered="#{item.tipoDado.string and conteudoMetadadoMBean.isMostrarItemCondicional(item)}">
+															
+																<c:if test="#{!item.textArea}">
+																	<h:inputText value="#{item.valor}" size="#{item.qtCaracter}" disabled="#{not conteudoMetadadoMBean.permiteAlterarPropostaPrograma}"
+																		maxlength="#{item.qtCaracter}" id="tex_#{item.id}" styleClass="form-control"/>
+																	
+																	<script type="text/javascript">
+																		jQuery('.tex_#{item.id}').setMask('#{item.mascara}');
+																	</script>
+																</c:if>
+								
+																<c:if test="#{item.textArea}">
+																	<h:inputTextarea value="#{item.valor}" disabled="#{not conteudoMetadadoMBean.permiteAlterarPropostaPrograma}"
+																		id="textArea#{item.id}" rows="5" maxlength="#{item.qtCaracter}" style="width:90%;" styleClass="form-control"
+																		onkeydown="limitarCampo(this, #{item.qtCaracter});contarCaracteres(this, 'qtd#{item.id}');"
+																		onkeyup="limitarCampo(this, #{item.qtCaracter});contarCaracteres(this, 'qtd#{item.id}');" 
+																		onblur="limitarCampo(this, #{item.qtCaracter});contarCaracteres(this, 'qtd#{item.id}');"/>
+																		
+																</c:if>							
+															</h:panelGroup>
+								
+								
+															<h:panelGroup layout="block" rendered="#{item.tipoDado.data and conteudoMetadadoMBean.isMostrarItemCondicional(item)}">							
+																<rich:calendar converter="dateConverter"  value="#{item.valorData}" datePattern="dd/MM/yyyy"
+																	inputStyle="width: 45%;" enableManualInput="true" title="#{item.label}"
+																	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>							
+															</h:panelGroup>
+								
+															<h:panelGroup layout="block" rendered="#{item.tipoDado.boolean and conteudoMetadadoMBean.isMostrarItemCondicional(item)}">							
+																<h:panelGroup layout="block" rendered="#{conteudoMetadadoMBean.isOrigemItemCondicional(item)}">
+																	<h:selectOneRadio value="#{item.valor}" styleClass="radioSimNao">
+																		<f:selectItems value="#{componenteFormulario.simNao}" />
+																		<f:ajax event="change" render="itens" listener="#{conteudoMetadadoMBean.isMostrarItemCondicional(item)}"/>
+																	</h:selectOneRadio>
+																</h:panelGroup>	
+																<h:panelGroup layout="block" rendered="#{!conteudoMetadadoMBean.isOrigemItemCondicional(item)}">
+																	<h:selectOneRadio value="#{item.valor}"  styleClass="radioSimNao">
+																		<f:selectItems value="#{componenteFormulario.simNao}"/>
+																	</h:selectOneRadio>
+																</h:panelGroup>	
+															</h:panelGroup>
+								
+															
+															<h:panelGroup layout="block" rendered="#{item.tipoDado.combo and conteudoMetadadoMBean.isMostrarItemCondicional(item)}">	
+																<h:panelGroup layout="block" rendered="#{conteudoMetadadoMBean.isOrigemItemCondicional(item)}">						
+																	<h:selectOneMenu value="#{item.idValor}" styleClass="form-control">
+																		<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+																		<f:selectItems value="#{componenteFormulario.getValoresCombo(item)}"/>
+																		<f:ajax event="change" render="itens" listener="#{conteudoMetadadoMBean.isMostrarItemCondicional(item)}"/>
+																	</h:selectOneMenu>
+																</h:panelGroup>	
+																<h:panelGroup layout="block" rendered="#{!conteudoMetadadoMBean.isOrigemItemCondicional(item)}">
+																	<h:selectOneMenu value="#{item.idValor}" styleClass="form-control" >
+																		<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+																		<f:selectItems value="#{componenteFormulario.getValoresCombo(item)}" />
+																	</h:selectOneMenu>
+																</h:panelGroup>		
+																
+															</h:panelGroup>
+															
+															<h:panelGroup layout="block" rendered="#{item.tipoDado.autocomplete and conteudoMetadadoMBean.isMostrarItemCondicional(item)}">
+																<ui:param name="seletor"
+																	value="#{componenteFormulario.getMetodoAutoComplete(item.listaValor.classe)}" />
+																
+																<h:panelGroup layout="block" rendered="#{cc.attrs.disableAutoCompleteId == 0 or item.listaValor.id != cc.attrs.disableAutoCompleteId}">
+																	<sucupira:autocomplete value="#{item.valor}" size="#{item.qtCaracter}" styleInput="form-control"
+																			valueId="#{item.idValor}" id="seletor_#{item.id}" completionItemsMethod="#{seletor.listaItens}"/>
+																</h:panelGroup>
+																<h:panelGroup layout="block" rendered="#{cc.attrs.disableAutoCompleteId != 0 and item.listaValor.id == cc.attrs.disableAutoCompleteId}">
+																	<h:inputText value="#{item.valor}" size="#{item.qtCaracter}"
+																		maxlength="#{item.qtCaracter}" id="auto_tex_#{item.id}" styleClass="form-control"/>
+																	<h:inputHidden value="#{item.idValor}" id="in_tex_#{item.id}"/>
+																	<script type="text/javascript">
+																		jQuery('.tex_#{item.id}').setMask('#{item.mascara}');
+																		jQuery(getId('in_tex_#{item.id}')).val(0);
+																	</script>
+																</h:panelGroup>	
+															</h:panelGroup>	
+														</div>
+														<h:panelGroup layout="block" rendered="#{item.tipoDado.string and conteudoMetadadoMBean.isMostrarItemCondicional(item)}">
+															<c:if test="#{item.textArea}">
+																Quantidade de caracteres digitados:
+																<span id="qtd#{item.id}">0</span>/#{item.qtCaracter}
+															</c:if>
+														</h:panelGroup>
+														
+													</div>
+												</div>
+											  </div>
+												
+											</c:forEach>
+										</a4j:region>
+									</h:panelGroup>
+									
+									<br />
+
+									<div class="form-grid-3" align="center">
+										<h:commandButton id="btnAnt" styleClass="btn"
+											value="&lt;&lt; Voltar"
+											action="#{conteudoMetadadoMBean.voltar}"
+											rendered="#{conteudoMetadadoMBean.mostraBotaoVoltar}" >
+											
+											<f:param name="ordemApresentacao" value="#{conteudoMetadadoMBean.metadadosAtivo.nrOrdemApresentacao}"/>
+											
+										</h:commandButton>
+										<h:commandButton id="btnCancelar" styleClass="btn"
+											value="Cancelar" action="#{conteudoMetadadoMBean.cancelar}"
+											immediate="true" onclick="return cancelarOperacao()" />
+										<h:commandButton id="btnProx" styleClass="btn"
+											value="Salvar e Avançar >>"
+											action="#{conteudoMetadadoMBean.avancar}"
+											rendered="#{!conteudoMetadadoMBean.botaoCadastrar}"
+											disabled="#{!conteudoMetadadoMBean.isProgramaAtivo()}">											
+										
+											<f:param name="ordemApresentacao" value="#{conteudoMetadadoMBean.metadadosAtivo.nrOrdemApresentacao}"/>
+										
+										</h:commandButton>
+										<h:commandButton id="btnCadastrar" styleClass="btn"
+											value="Salvar e Concluir"
+											action="#{conteudoMetadadoMBean.avancar}"
+											rendered="#{conteudoMetadadoMBean.botaoCadastrar}"
+											disabled="#{!conteudoMetadadoMBean.isProgramaAtivo()}">
+											
+											<f:param name="ordemApresentacao" value="#{conteudoMetadadoMBean.metadadosAtivo.nrOrdemApresentacao}"/>
+											
+										</h:commandButton>
+									</div>
+								</div>
+							</div>
+						</h:panelGroup>
+					</div>
+				</div>
+			</div>
+		</h:form>
+		<script type="text/javascript">
+				
+
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery("textarea"), function(i, val) {
+						 contarCaracteres(val, 'qtdCaracters_'+i);
+					 });
+				});
+			</script>
+	</ui:define>
+</ui:composition>
+</html>

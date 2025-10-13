@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Tipo de Chamado</li>
+				<li>Cadastrar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="listar" action="#{tipoChamadoMBean.listar}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Tipos de Chamado
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados do Tipo de Chamado
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">	
+								<h:outputLabel for="nome" value="Tipo de Chamado:"/>
+								<h:inputText id="nome" value="#{tipoChamadoMBean.obj.nome}" maxlength="255"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3">
+								<h:outputLabel for="descricao" value="Descrição:" />
+								<h:inputTextarea
+									value="#{tipoChamadoMBean.obj.descricao}"
+									id="descricao" label="Descrição"
+									maxlength="4000"
+									onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+									onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+									onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty tipoChamadoMBean.obj.descricao.length() ? '0' : tipoChamadoMBean.obj.descricao.length()}</span>/4000
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;" value="#{tipoChamadoMBean.descricaoBotao}" action="#{tipoChamadoMBean.salvar}"/>
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" id="cacnelar" action="#{tipoChamadoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

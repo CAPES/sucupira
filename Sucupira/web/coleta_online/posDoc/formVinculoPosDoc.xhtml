@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:ui="http://java.sun.com/jsf/facelets"
+			xmlns:h="http://java.sun.com/jsf/html"
+			xmlns:f="http://java.sun.com/jsf/core"
+			xmlns:rich="http://richfaces.org/rich"
+			xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+			xmlns:a4j="http://richfaces.org/a4j">
+
+<ui:composition template="/layout/base_coleta.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo >
+			<li>Pós-Doc</li>
+			<li>#{manutencaoPosDocMBean.descricaoAcao}</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo_portal">
+		<h:form id="formVinculo">
+			<div id="conteudo">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">Dados do Pós-Doc</div>
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Programa:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{manutencaoPosDocMBean.obj.programa.nome}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Nome:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{manutencaoPosDocMBean.obj.pessoa.nmPessoa}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Tipo de Documento:" /></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{manutencaoPosDocMBean.obj.pessoa.CPFouPassaporte.tipoIdentificadorRegistrado.dsTipoIdentificador}" />
+							</div>
+							<div class="form-grid-1">
+								<b><h:outputText value="Número do Documento:" /></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{manutencaoPosDocMBean.obj.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Nacionalidade:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{manutencaoPosDocMBean.obj.pessoa.pais.nmNacionalidade}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Data de Nascimento:" /></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{manutencaoPosDocMBean.obj.pessoa.dtNascimento}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+							</div>
+							<div class="form-grid-1">
+								<b><h:outputText value="Sexo:" /></b>
+							</div>
+							<div class="form-grid-1">
+								<h:outputText value="#{manutencaoPosDocMBean.obj.pessoaFisica.descricaoTpGenero}" />
+							</div>
+						</div>
+
+						<br/>
+						<div class="titulo">Participação no Programa</div>
+						<div class="form-container">
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>Tipo de Participação</th>
+										<th>Período</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat var="vinculo" value="#{manutencaoPosDocMBean.obj.vinculos}">
+										<tr>
+											<td>Pós-Doc</td>
+											<td>
+												<h:outputText value="#{vinculo.dataInicio}">
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText>
+												<h:panelGroup rendered="#{not empty vinculo.dataFim}">
+													<h:outputText value=" a " />
+													<h:outputText value="#{vinculo.dataFim}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</h:panelGroup>
+											</td>
+										</tr>
+									</ui:repeat>
+									<h:panelGroup rendered="#{not empty manutencaoPosDocMBean.obj.mapaDiscentePeriodos}">
+										<ui:repeat var="grau" value="#{manutencaoPosDocMBean.obj.mapaDiscentePeriodos.keySet().toArray()}">
+										
+											<tr>
+												<td>
+													<h:outputText value="#{grau}"/>
+												</td>
+												<td>
+													<h:outputText value="#{manutencaoPosDocMBean.obj.mapaDiscentePeriodos.get(grau)}"/>
+												</td>
+											</tr>
+										</ui:repeat>
+									</h:panelGroup>
+									<h:panelGroup rendered="#{not empty manutencaoPosDocMBean.obj.getParticipacoesPessoaPrograma().docente}">
+										<ui:repeat var="categoriaDocente" value="#{manutencaoPosDocMBean.obj.getParticipacoesPessoaPrograma().docente.categorias}">
+											<tr>
+												<td>Docente <h:outputText value="(#{categoriaDocente.categoriaDocente.denominacao})" /></td>
+												<td>
+													<h:outputText value="#{categoriaDocente.dtInicio}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+													<h:outputText value=" a " />
+													<h:outputText value="#{categoriaDocente.dtFim}" rendered="#{not empty categoriaDocente.dtFim}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</td>
+											</tr>
+										</ui:repeat>
+									</h:panelGroup>
+									<h:panelGroup rendered="#{not empty manutencaoPosDocMBean.obj.getParticipacoesPessoaPrograma().partExterno}">
+										<ui:repeat var="tipoParticipacao" value="#{manutencaoPosDocMBean.obj.getParticipacoesPessoaPrograma().partExterno.tiposParticipacao}">
+											<tr>
+												<td>Participante Externo (#{tipoParticipacao.tipoParticipacao.nome})</td>
+												<td>
+													<h:outputText value="#{tipoParticipacao.dataInicio}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+													<h:outputText value="a #{tipoParticipacao.dataFim}" rendered="#{not empty tipoParticipacao.dataInicio}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</td>
+											</tr>
+										</ui:repeat>
+									</h:panelGroup>
+								</tbody>
+							</table>
+						</div>
+
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+
+								<h:outputLabel
+									value="#{manutencaoPosDocMBean.vincular ? 'Início do Vínculo' : 'Fim do Vínculo'}" />
+								<rich:calendar id="dtInicio" converter="dateConverter"
+									maxlength="10" value="#{manutencaoPosDocMBean.dataVinculo}"
+									popup="true" datePattern="dd/MM/yyyy" enableManualInput="true"
+									title="#{manutencaoPosDocMBean.vincular ? 'Início do Vínculo' : 'Fim do Vínculo'}"
+									oninputkeypress="return formatarMascara(this,event,'##/##/####');"
+									onchange="atualizaBotao();" 
+									oninputkeyup="atualizaBotao();" />
+									
+								<a4j:jsFunction name="atualizaBotao" render="botoes" execute="dtInicio"/>
+							</div>
+						</div>
+
+						<h:panelGroup id="botoes">
+							<div class="form-container">
+								<div class="form-grid-4"
+									style="align: center; text-align: center;">
+									<h:commandButton id="botaoDesvincular" value="Desvincular"
+										styleClass="btn" style="width: 15%;"
+										rendered="#{!manutencaoPosDocMBean.vincular}"
+										action="#{manutencaoPosDocMBean.desvincular}"
+										onclick="return caixaDialogo(#{manutencaoPosDocMBean.mostrarReferencia}, '#{manutencaoPosDocMBean.alertaReferencia}');" />
+
+									<h:commandButton id="botaoVinculo"
+										value="#{manutencaoPosDocMBean.descricaoAcao}"
+										styleClass="btn" style="width: 15%;"
+										rendered="#{manutencaoPosDocMBean.vincular}"
+										action="#{manutencaoPosDocMBean.vincular}" />
+									<h:commandButton id="btnCancelarOperacao" value="Cancelar"
+										styleClass="btn" onclick="return cancelarOperacao();"
+										action="/coleta_online/posDoc/listagemManutencaoPosDoc" />
+								</div>
+
+							</div>
+						</h:panelGroup>
+					</div>
+				</div>
+			</div>
+		</h:form>
+		
+		<script type="text/javascript">
+			function caixaDialogo(mostrarReferencia, alertaReferencia) {
+				if(mostrarReferencia){
+					return confirm(alertaReferencia);
+				}
+				return true;
+			}
+		</script>
+	</ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+  xmlns:quantitativo="http://java.sun.com/jsf/composite/quantitativoProgramaCurso">
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+  <ui:define name="menu_navegacao">
+    <sucupira:migalhaPublico>
+      <li>Cursos Avaliados e Reconhecidos</li>
+      <quantitativo:migalhaQuantitativoProgramaCurso
+        linkAtual="Programa" />
+    </sucupira:migalhaPublico>
+  </ui:define>
+  <ui:define name="conteudo_publico">
+    <h:form id="form">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="conteudo-container">
+              <h1>Cursos Avaliados e Reconhecidos</h1>
+              <div class="conteudo">
+                <fieldset>
+                
+                  <div class="row">
+                    <div class="col-xs-12 col-md-8">
+                      <div class="form-group">
+                        <label class="control-label"
+                          onclick="check('form:checkIes')">Instituição de Ensino:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkIes"
+                              value="#{dadosQuantitativosProgramaPublicoMBean.checkIes}" />
+                          </div>
+                          <sucupira:autocomplete valueId="#{dadosQuantitativosProgramaPublicoMBean.buscaIdIes}" onclick="check('form:checkIes')" 
+							  id="inst" completionItemsMethod="#{dadosQuantitativosProgramaPublicoMBean.autoCompleteIes}"
+							  styleInput="form-control"/>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-xs-12 col-md-4">
+                      <div class="form-group">
+                        <label class="control-label">Região:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkRegiao"
+                              value="#{dadosQuantitativosProgramaPublicoMBean.checkRegiao}" />
+                          </div>
+                          <h:selectOneMenu
+                            value="#{dadosQuantitativosProgramaPublicoMBean.buscaRegiao}"
+                            id="comboRegiao"
+                            onclick="check('form:checkRegiao')"
+                            class="form-control">
+                            <f:selectItem itemLabel="-- SELECIONE --"
+                             	  itemValue="0" />
+                            <f:selectItems
+                              value="#{dadosQuantitativosProgramaPublicoMBean.comboRegioes}" />
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-xs-12 col-md-4">
+                      <div class="form-group">
+                        <label class="control-label">UF:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkSiglaUf"
+                              value="#{dadosQuantitativosProgramaPublicoMBean.checkSiglaUf}" />
+                          </div>
+                          <h:selectOneMenu
+                            value="#{dadosQuantitativosProgramaPublicoMBean.buscaUf}"
+                            id="comboUf"
+                            onclick="check('form:checkSiglaUf')"
+                            class="form-control">
+                            <f:selectItem itemLabel="-- SELECIONE --"
+                             	  itemValue="" />
+                            <f:selectItems
+                              value="#{dadosQuantitativosProgramaPublicoMBean.comboUfs}" />
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-xs-12 col-md-4">
+                      <div class="form-group">
+                        <label class="control-label">Área de Avaliação:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkAreaAvaliacao"
+                              value="#{dadosQuantitativosProgramaPublicoMBean.checkAreaAvaliacao}" />
+                          </div>
+                          <h:selectOneMenu
+                            value="#{dadosQuantitativosProgramaPublicoMBean.buscaIdAreaAvaliacao}"
+                            id="comboAreaAvaliacao"
+                            onclick="check('form:checkAreaAvaliacao')"
+                            class="form-control">
+                            <f:selectItem itemLabel="-- SELECIONE --"
+                             	  itemValue="0" />
+                            <f:selectItems
+                              value="#{dadosQuantitativosProgramaPublicoMBean.comboAreasAvaliacao}" />
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-xs-12 col-md-4">
+                      <div class="form-group">
+                        <label class="control-label">Modalidade de ensino:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkModalidadeEnsino"
+                              value="#{dadosQuantitativosProgramaPublicoMBean.checkModalidadeEnsino}" />
+                          </div>
+                          <h:selectOneMenu
+                            value="#{dadosQuantitativosProgramaPublicoMBean.idModalidadeEnsino}"
+                            id="comboModalidadeEnsino"
+                            onclick="check('form:checkModalidadeEnsino')"
+                            class="form-control">
+                            <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                            <f:selectItems
+                              value="#{dadosQuantitativosProgramaPublicoMBean.comboModalidadeEnsino}" />
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-xs-12 col-md-4">
+                      <div class="form-group">
+                        <label class="control-label">Modalidade:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkModalidade"
+                              value="#{dadosQuantitativosProgramaPublicoMBean.checkModalidade}" />
+                          </div>
+                          <h:selectOneMenu
+                            value="#{dadosQuantitativosProgramaPublicoMBean.modalidade}"
+                            id="comboModalidade"
+                            onclick="check('form:checkModalidade')"
+                            class="form-control">
+                            <f:selectItem itemLabel="-- SELECIONE --"
+                             	  itemValue="0" />
+                            <f:selectItems
+                              value="#{dadosQuantitativosProgramaPublicoMBean.comboModalidade}" />
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <h:panelGroup id="combo_conceito_curso">
+                    <div class="row">
+                      <div class="col-xs-12 col-md-4">
+                        <div class="form-group">
+                          <label class="control-label" for="conceitoCurso">Nota do Curso: </label>
+                          <div class="input-group">
+                            <div class="input-group-addon">
+                              <h:selectBooleanCheckbox value="#{dadosQuantitativosProgramaPublicoMBean.checkConceitoCurso}" id="checkConceitoCurso" />
+                            </div>
+                            <h:selectOneMenu value="#{dadosQuantitativosProgramaPublicoMBean.buscaConceitoCurso}" id="conceitoCurso"
+                              onchange="check('checkConceitoCurso')" style="width:25%" class="form-control" onclick="check('form:checkConceitoCurso')">
+                              <f:selectItems value="#{dadosQuantitativosProgramaPublicoMBean.comboConceitos}" />
+                            </h:selectOneMenu>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </h:panelGroup>
+                  
+                  <h:panelGroup id="combo_conceito_programa">
+                    <div class="row">
+                      <div class="col-xs-12 col-md-4">
+                        <div class="form-group">
+                          <label class="control-label" for="conceitoCurso">Nota do Programa: </label>
+                          <div class="input-group">
+                            <div class="input-group-addon">
+                              <h:selectBooleanCheckbox value="#{dadosQuantitativosProgramaPublicoMBean.checkConceitoPrograma}" id="checkConceitoPrograma" />
+                            </div>
+                            <h:selectOneMenu value="#{dadosQuantitativosProgramaPublicoMBean.buscaConceitoPrograma}" id="conceitoPrograma"
+                              onchange="check('checkConceitoPrograma')" style="width:25%" class="form-control" onclick="check('form:checkConceitoPrograma')">
+                              <f:selectItems value="#{dadosQuantitativosProgramaPublicoMBean.comboConceitos}" />
+                            </h:selectOneMenu>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </h:panelGroup>
+                  
+                  <div class="row">
+                    <div class="col-xs-12 controles text-center">
+                      <div class="btn-group">
+                        <h:commandButton styleClass="btn btn-primary" id="consultar" value="Consultar">
+                          <a4j:ajax listener="#{dadosQuantitativosProgramaPublicoMBean.realizarBuscaAvancada}" oncomplete="window.scrollTo(0, 0);" 
+                          	execute="@form" render="listagemProgramas :mensagensGeraisDoSistema" status="resultado"/>
+                        </h:commandButton>
+                        
+                      	<h:commandButton styleClass="btn btn-default"
+                          id="cancelar" value="Cancelar"
+                          immediate="true"
+                          action="#{discentePublicoMBean.cancelarColeta}"
+                          onclick="if(!cancelarOperacao()) return false" />
+                          
+                        <h:commandLink  styleClass="btn btn-success" id="gerarXLS" value="Gerar XLS"
+                       		action="#{dadosQuantitativosProgramaPublicoMBean.gerarRelatorioPrograma()}">
+                        	<f:param name="buscaAvancada"/>
+                        </h:commandLink>
+                      </div>
+                    </div>
+                  </div>
+                  <a4j:status name="resultado">
+                  
+                  	<f:facet name="start">
+                  	  <div class="row">
+                  		 <div class="col-xs-12 col-md-12 text-center">
+                  			<h:graphicImage value="/images/loading.gif" alt="carregando" style="margin: 10px;"/>		
+                  		</div>
+                  	  </div>
+                  	</f:facet>
+                  	
+                  </a4j:status>
+                  
+				<h:panelGroup id="listagemProgramas">                	
+	                <h:panelGroup rendered="#{not empty dadosQuantitativosProgramaPublicoMBean.listaProgramas}">
+	                	<br/>
+	                	<div class="col-xs-12 table-responsive">
+	                    <div class="resultados">
+	                      <table class="table table-striped table-bordered"
+	                        style="border-top: 0;">
+	                        <thead>
+	                          <tr>
+	                            <th><b>Programa</b></th>
+	                            <th>
+	                              <center>
+	                                <b>IES</b>
+	                              </center>
+	                            </th>
+	                            <th>
+	                              <center>
+	                                <b>UF</b>
+	                              </center>
+	                            </th>
+	                            <th>
+	                              <center>
+	                                <b>ME</b>
+	                              </center>
+	                            </th>
+	                            <th>
+	                              <center>
+	                                <b>DO</b>
+	                              </center>
+	                            </th>
+	                            <th>
+	                              <center>
+	                                <b>MP</b>
+	                              </center>
+	                            </th>
+	
+	                              <th>
+	                                  <center>
+	                                      <b>DP</b>
+	                                  </center>
+	                              </th>
+	                          </tr>
+	                        </thead>
+	                        <tbody>
+	                          <ui:repeat var="programa"
+	                            value="#{dadosQuantitativosProgramaPublicoMBean.listaProgramas}">
+	                            <c:set
+	                              value="#{dadosQuantitativosProgramaPublicoMBean.mapaQuantitativoProgramas.get(programa.id)}"
+	                              var="mapa" />
+	                            <tr>
+	                              <td><h:link
+	                                  outcome="/public/consultas/coleta/programa/viewPrograma.xhtml?popup=true&amp;cd_programa=#{programa.codigo}"
+	                                  rel="_blank"
+	                                  onclick="window.open(this.href, this.target, 'width=1024,height=557,scrollbars=yes,resizable=yes'); return false"
+	                                  value="#{programa.descricao}" /></td>
+	                              <td><h:outputText
+	                                  value="#{programa.descricaoIes()}" /></td>
+	                              <td><h:outputText
+	                                  value="#{programa.uf}" /></td>
+	                              <td style="text-align: center;"><h:outputText
+	                                  value="#{mapa.get('MES')}"
+	                                  rendered="#{mapa.get('MES') != null}" />
+	                                <h:outputText value="-"
+	                                  rendered="#{mapa.get('MES') == null}" />
+	                              </td>
+	                              <td style="text-align: center;"><h:outputText
+	                                  value="#{mapa.get('DOU')}"
+	                                  rendered="#{mapa.get('DOU') != null}" />
+	                                <h:outputText value="-"
+	                                  rendered="#{mapa.get('DOU') == null}" />
+	                              </td>
+	                              <td style="text-align: center;"><h:outputText
+	                                  value="#{mapa.get('MEP')}"
+	                                  rendered="#{mapa.get('MEP') != null}" />
+	                                <h:outputText value="-"
+	                                  rendered="#{mapa.get('MEP') == null}" />
+	                              </td>
+	
+	                                <td style="text-align: center;"><h:outputText
+	                                        value="#{mapa.get('DP')}"
+	                                        rendered="#{mapa.get('DP') != null}" />
+	                                    <h:outputText value="-"
+	                                                  rendered="#{mapa.get('DP') == null}" />
+	                                </td>
+	
+	                            </tr>
+	                          </ui:repeat>
+	                        </tbody>
+	                      </table>
+	                    </div>
+	                    <br /> <b> ME: Mestrado Acadêmico<br /> DO:
+	                      Doutorado<br /> MP: Mestrado Profissional<br/> DP: Doutorado Profissional
+	                    </b> <br />
+	                  </div>
+	                </h:panelGroup>
+	           	  </h:panelGroup>
+	          	</fieldset>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

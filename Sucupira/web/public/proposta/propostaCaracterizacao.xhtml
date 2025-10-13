@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+<ui:composition template="/layout/public/base_proposta.xhtml">
+	<ui:define name="pagina_atual">
+		<li><h:outputText value="#{propostaCaracterizacaoMBean.titulo}"/></li>
+	</ui:define>
+
+	<ui:define name="conteudo_proposta">
+		
+		<h3>Caracterização da Proposta</h3>
+		
+		<div class="row">
+		    <div class="col-md-12">
+			  <div class="form-group required">
+				<label class="control-label"><h:outputLabel value="Contextualização Institucional e Regional da Proposta:"/></label>
+				<div class="input-group padrao">
+					<h:inputTextarea id="contextualizacao" rows="5" styleClass="form-control" style="resize: none;"
+						value="#{propostaCaracterizacaoMBean.caracterizacao.contextualizacao}"
+						onkeydown="limitarCampo(this, 20000);contarCaracteres(this,'qtdCaracterizacao');" 
+						onkeyup="limitarCampo(this, 20000);contarCaracteres(this,'qtdCaracterizacao');"
+						onblur="limitarCampo(this, 20000);contarCaracteres(this,'qtdCaracterizacao');"/>
+				</div>
+				Quantidade de caracteres digitados:
+				<span id="qtdCaracterizacao">${empty propostaCaracterizacaoMBean.caracterizacao.contextualizacao.length() ? 
+					'0' : propostaCaracterizacaoMBean.caracterizacao.contextualizacao.length()}</span>/20000
+			  </div>
+		    </div>
+		</div>
+		
+		<div class="row">
+		    <div class="col-md-12">
+			  <div class="form-group required">
+				<label class="control-label"><h:outputLabel value="Histórico do Curso:"/></label>
+				<div class="input-group padrao">
+					<h:inputTextarea id="historico" rows="5"  styleClass="form-control" style="resize: none;"
+						value="#{propostaCaracterizacaoMBean.caracterizacao.historicoCurso}"
+						onkeydown="limitarCampo(this, 20000);contarCaracteres(this,'qtdHistorico');" 
+						onkeyup="limitarCampo(this, 20000);contarCaracteres(this,'qtdHistorico');"
+						onblur="limitarCampo(this, 20000);contarCaracteres(this,'qtdHistorico');"/>
+				</div>
+				Quantidade de caracteres digitados:
+				<span id="qtdHistorico">${empty propostaCaracterizacaoMBean.caracterizacao.historicoCurso.length() ? 
+					'0' : propostaCaracterizacaoMBean.caracterizacao.historicoCurso.length()}</span>/20000
+			  </div>
+			</div>
+		</div>
+		
+		<div class="row">
+		    <div class="col-md-12">
+			  <div class="form-group required">
+				<label class="control-label"><h:outputLabel value="Cooperação e Intercâmbio:"/></label>
+				<div class="input-group padrao">
+					<h:inputTextarea id="cooperacao" rows="5" styleClass="form-control" style="resize: none;"
+						value="#{propostaCaracterizacaoMBean.caracterizacao.cooperacaoIntercambio}"
+						onkeydown="limitarCampo(this, 20000);contarCaracteres(this,'qtdCooperacao');" 
+						onkeyup="limitarCampo(this, 20000);contarCaracteres(this,'qtdCooperacao');"
+						onblur="limitarCampo(this, 20000);contarCaracteres(this,'qtdCooperacao');"/>
+				</div>
+				Quantidade de caracteres digitados:
+				<span id="qtdCooperacao">${empty propostaCaracterizacaoMBean.caracterizacao.cooperacaoIntercambio.length() ? 
+					'0' : propostaCaracterizacaoMBean.caracterizacao.cooperacaoIntercambio.length()}</span>/20000
+			  </div>
+		    </div>
+		</div>
+		
+		<h3>Município da Oferta da Proposta</h3>
+		<div class="row">
+			<div class="col-md-3">
+				<div class="form-group required">
+					<label class="control-label"> 
+						<h:outputLabel value="UF:"/>
+					</label>
+					<div class="input-group padrao">
+						<h:selectOneMenu value="#{propostaCaracterizacaoMBean.idUF}" styleClass="form-control input-sm" id="uf">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+							<f:selectItems value="#{comboBoxMBean.getUfs()}" />
+							<f:ajax event="change" execute="@this" render="municipios"/>
+						</h:selectOneMenu>
+					</div>
+				</div>
+			</div>
+			<h:panelGroup id="municipios">
+				<div class="col-md-9">
+					<div class="form-group required">
+						<label class="control-label">
+							<h:outputLabel value="Município:" />
+						</label>
+						<div class="input-group padrao">
+							<h:selectOneMenu value="#{propostaCaracterizacaoMBean.proposta.municipioOfertado.id}" id="municipio" styleClass="form-control input-sm" disabled="#{propostaCaracterizacaoMBean.idUF eq 0}">
+								<c:choose>
+									<c:when test="#{propostaCaracterizacaoMBean.idUF gt 0}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									</c:when>
+									<c:otherwise>
+										<f:selectItem itemLabel="-- SELECIONE UMA UF --" itemValue="0" />											
+									</c:otherwise>
+								</c:choose>	
+								<f:selectItems value="#{comboBoxMBean.getMunicipios(propostaCaracterizacaoMBean.idUF)}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+				</div>
+			</h:panelGroup>
+		</div>
+		
+		<hr/>
+		
+		<div class="row">
+          <div class="col-md-12 controles text-center">
+            <div class="btn-group">
+				<h:commandButton styleClass="btn btn-primary" value="&lt;&lt; Voltar" action="#{propostaCaracterizacaoMBean.voltar}"/>
+				
+				<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{solicitacaoPropostaProgramaMBean.minhasPropostas}"
+					onclick="if(!cancelarOperacao()) return false"/>
+					
+				<h:commandButton styleClass="btn btn-primary" value="Avançar >>" action="#{propostaCaracterizacaoMBean.proximo}"/>
+			</div>
+		  </div>
+		</div>
+	</ui:define>
+</ui:composition>
+
+</html>

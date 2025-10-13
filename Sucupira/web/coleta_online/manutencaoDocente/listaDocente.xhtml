@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Docentes</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+				        
+		<ui:define name="conteudo_portal">
+						
+			<h:form id="form">	
+				<div class="grid_16 painel" >
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnCadastro" action="#{cadastroDocenteMBean.preCadastrar()}" rendered="#{manutencaoDocenteMBean.isProgramaAtivo()}">
+							<h:graphicImage value="/images/adicionar.png"/>
+							Cadastrar Docente
+						</h:commandLink>
+						<h:outputText value="Este programa encontra-se desativado e não permite alteração" 
+													rendered="#{!manutencaoDocenteMBean.isProgramaAtivo()}"/>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-1 obrigatorio" style="width: 5%;" >
+								<h:outputLabel value="Ano:" />
+								<h:inputText id="ano" maxlength="4" label="Ano" value="#{manutencaoDocenteMBean.ano}"
+									onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkDocente" value="#{manutencaoDocenteMBean.checkDocente}"/>
+							</div>
+							<div class="form-grid-3" style="width: 71.83%;">
+								<h:outputLabel value="Docente:" onclick="check('form:checkDocente')"/>
+								<h:inputText id="nome" maxlength="100" size="100" onclick="check('form:checkDocente')"
+									value="#{manutencaoDocenteMBean.nomeDocente}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" rendered="#{not empty manutencaoDocenteMBean.comboMinterDinter}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkMinterDinter" value="#{manutencaoDocenteMBean.checkMinterDinter}">
+										<f:ajax execute="@this"/>
+									</h:selectBooleanCheckbox>
+								</div>
+								<div class="form-grid-1" style="width: 80%;" >
+									<h:outputLabel for="minterdinter" value="Projeto de Cooperação entre Instituições - Instituição Receptora"/>
+									<h:selectOneMenu id="minterdinter" value="#{manutencaoDocenteMBean.programaMinterDinter.id}" 
+										onclick="check('form:checkMinterDinter')" title="Projeto de Cooperação entre Instituições - Instituição Receptora">
+										<f:validator disabled="#{!manutencaoDocenteMBean.checkMinterDinter}" validatorId="searchFieldValidator"/>
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems value="#{manutencaoDocenteMBean.comboMinterDinter}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+
+                        <h:panelGroup rendered="#{manutencaoDocenteMBean.programaEmRede and manutencaoDocenteMBean.iesPrincipal}">
+                            <div class="form-container">
+                                <div class="form-grid-1" style="width: 3%;">
+                                    <br/>
+                                    <h:selectBooleanCheckbox id="checkInstituicao" value="#{manutencaoDocenteMBean.checkInstituicao}" >
+                                        <f:ajax execute="@this"/>
+                                    </h:selectBooleanCheckbox>
+                                </div>
+
+                                <div class="form-grid-3">
+                                    <h:outputLabel for="ies" value="Instituição de Ensino Superior" />
+                                    <h:selectOneMenu id="ies" title="Instituição de Ensino Superior"
+                                                     value="#{manutencaoDocenteMBean.ies.id}"
+                                                     onclick="check('form:checkInstituicao')"
+                                                     disabled="#{!manutencaoDocenteMBean.programaEmRede}">
+                                        <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                                        <f:selectItems value="#{manutencaoDocenteMBean.comboIes}" id="selectIES"/>
+                                    </h:selectOneMenu>
+                                </div>
+                            </div>
+                        </h:panelGroup>
+
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkCategoria" value="#{manutencaoDocenteMBean.checkCategoria}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Categoria:" for="categoria" onclick="check('form:checkCategoria')"/>
+								<h:selectOneMenu id="categoria" onchange="check('form:checkCategoria')"
+									value="#{manutencaoDocenteMBean.idCategoria}" >
+									
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{manutencaoDocenteMBean.comboCategoria}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkBolsaProdutividade" value="#{manutencaoDocenteMBean.checkBolsaProdutividade}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Bolsa de Produtividade e Pesquisa:" for="bolsaProdutividade" onclick="check('form:checkBolsaProdutividade')"/>
+								<h:selectOneMenu id="bolsaProdutividade" onchange="check('form:checkBolsaProdutividade')"
+									value="#{manutencaoDocenteMBean.bolsaProdutividade}" >
+									
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue=""/>
+									<f:selectItems value="#{comboBoxMBean.categoriaSicaBolsa}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{manutencaoDocenteMBean.realizarConsulta}" style="width: 15%;" />	
+									 &nbsp;																		
+								<h:commandButton styleClass="btn" id="btnCancelar1" style="width: 15%;" value="Cancelar" 
+									action="#{manutencaoDocenteMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+		        </div>
+		        
+		        <h:panelGroup layout="block" rendered="#{not empty manutencaoDocenteMBean.docentes}">
+		        	<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel">
+		        			<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png" /> : Visualizar
+								</span>
+								
+								<migracaoPrograma:badgeProgramaMigracao programa="#{manutencaoDocenteMBean.programaAtual}" />
+								
+								<span>								
+									<h:graphicImage value="/images/vincular.png" /> : Vincular
+								</span>
+								
+								<!-- 09/06/22 - Nova coluna para implementar a migração de programa entre IES -->
+							<h:panelGroup rendered="#{manutencaoDocenteMBean.programaEmRede and manutencaoDocenteMBean.iesPrincipal}">
+								<h:panelGroup rendered="#{manutencaoDiscenteMBean.iesPrincipal and manutencaoDiscenteMBean.programaEmRede}">
+								<span>
+									<h:graphicImage value="/images/transf_discente.png" alt=" Transferir entre IES" title=" Transferir entre IES"/> Transferir entre IES
+								</span>
+								</h:panelGroup>
+							</h:panelGroup>	
+								<!-- fim -->
+								<span>
+									<h:graphicImage value="/images/desvincular.png" /> : Desvincular
+								</span>
+								
+								<span>
+									<h:graphicImage value="/images/alterar.png" /> : Alterar
+								</span>
+								
+								<span>							
+									<h:graphicImage value="/images/gerenciar_referencias.png" />: Gerenciar Referências								
+								</span>
+								
+								<span>							
+									<h:graphicImage value="/images/remover.png" /> : Remover								
+								</span>
+								
+								
+								
+							</div>
+		        			&nbsp;
+		        			<div class="form-container">
+		        				<table class="listagem tablesorter" >
+									<caption>Docentes</caption>
+									<thead>
+										<tr>
+											<th>Docente</th>
+											<th>Categoria</th>
+											<th class="noSorter"></th>
+											<th class="noSorter"></th>
+											<th class="noSorter"></th>
+											<th class="noSorter"></th>
+											<th class="noSorter"></th>
+										</tr>
+									</thead>
+									<tbody>
+
+
+                                        <ui:repeat var="idIesTable" value="#{manutencaoDocenteMBean.mapDocentes.keySet().toArray()}">
+                                            <ui:repeat var="d" value="#{manutencaoDocenteMBean.mapDocentes.get(idIesTable)}" varStatus="status">
+                                                <h:panelGroup rendered="#{status.index == 0 and manutencaoDocenteMBean.programaEmRede}">
+                                                    <tr>
+                                                        <td colspan="10">
+                                                            <b><h:outputText value="#{d.programaInstituicaoEnsino.instituicaoEnsino.nmPessoa}"/></b>
+                                                        </td>
+                                                    </tr>
+                                                </h:panelGroup>
+
+
+
+                                                <tr>
+                                                    <td style="width:85%;" >
+                                                         <h:outputText value="#{d.pessoa.nmPessoa}" />
+                                                         <migracaoPrograma:badgeEntidadeMigracao entidade="#{d}" programa="#{manutencaoDocenteMBean.programaAtual}" />
+                                                    </td>
+
+                                                    <td>
+                                                        <ui:repeat var="c" value="#{d.categorias}">
+                                                            <h:outputText value="#{c.categoriaDocente.denominacao}"/><br/>
+                                                        </ui:repeat>
+                                                    </td>
+
+                                                    <td style="text-align:right;" >
+                                                        <h:link outcome="/coleta_online/manutencaoDocente/viewDocente?popup=true&amp;id_docente=#{d.id}"
+                                                            rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                                                            <h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+                                                        </h:link>
+                                                    </td>
+
+                                                    <td>
+                                                        <h:graphicImage value="/images/desvincular_off.png" alt="Atualizar Vínculo" title="Atualizar Vínculo"
+                                                            rendered="${not d.vinculado and cadastroDocenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) and manutencaoDocenteMBean.isProgramaAtivo()}"/>
+
+                                                        <h:commandLink action="#{manutencaoDocenteMBean.preVinculo}" tittle="Desvincular"
+                                                            rendered="#{d.vinculado and not cadastroDocenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) and manutencaoDocenteMBean.isProgramaAtivo()}">
+                                                            <h:graphicImage value="/images/desvincular.png" alt="Desvincular" title="Desvincular"/>
+                                                            <f:param name="id_docente" value="#{d.id}" />
+                                                        </h:commandLink>
+
+
+                                                        <h:graphicImage value="/images/vincular_off.png" alt="Vincular" title="Vincular" rendered="${d.vinculado and cadastroDocenteMBeancadastroDocenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) or not manutencaoDocenteMBean.isProgramaAtivo()}"/>
+
+                                                        <h:commandLink action="#{manutencaoDocenteMBean.preVinculo}" tittle="Vincular"
+                                                            rendered="#{!d.vinculado and not cadastroDocenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) and manutencaoDocenteMBean.isProgramaAtivo()}">
+                                                            <h:graphicImage value="/images/vincular.png" alt="Vincular" title="Vincular"/>
+                                                            <f:param name="id_docente" value="#{d.id}" />
+                                                        </h:commandLink>
+                                                    </td>
+                                                    <!-- 09/06/22 - Nova funcionalidade transferir entre IES -->	
+													<h:panelGroup rendered="#{manutencaoDocenteMBean.programaEmRede and manutencaoDocenteMBean.iesPrincipal and manutencaoDocenteMBean.isProgramaAtivo()}">
+							                        <td>
+                                                    	<h:commandLink action="#{manutencaoDocenteIesMBean.preAlterar}" tittle="Transferir" > <!-- rendered="#{!d.vinculado and not cadastroDocenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d)}" -->
+                                                            <h:graphicImage value="/images/transf_discente.png" alt="Transferir" title="Transferir"/>
+                                                            <f:param name="id_docente" value="#{d.id}" />
+                                                        </h:commandLink>
+                                                    	
+                                                    </td>
+                                                    </h:panelGroup>
+													<!-- Fim -->
+                                                    <td>
+                                                        <h:commandLink action="#{cadastroDocenteMBean.preAlterar}" title="Alterar"
+                                                            rendered="#{(not cadastroDocenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) and manutencaoDocenteMBean.isProgramaAtivo()) }">
+                                                            <h:graphicImage value="/images/alterar.png" />
+                                                            <f:param name="id_docente" value="#{d.id}" />
+                                                        </h:commandLink>
+
+                                                        <h:graphicImage value="/images/alterar_off.png" rendered="#{( cadastroDocenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) or not manutencaoDocenteMBean.isProgramaAtivo())}"/>
+                                                    </td>
+
+                                                    <td>
+                                                        <h:commandLink action="#{manutencaoDocenteMBean.preGerenciarReferencias}" title="Gerenciar Referências"  rendered="#{not cadastroDocenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) and manutencaoDocenteMBean.isProgramaAtivo()}">
+                                                            <h:graphicImage value="/images/gerenciar_referencias.png" />
+                                                            <f:param name="id_docente" value="#{d.id}" />
+                                                        </h:commandLink>
+
+                                                        <h:graphicImage value="/images/gerenciar_referencias_off.png" rendered="#{cadastroDocenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) or not manutencaoDocenteMBean.isProgramaAtivo()}"/>
+
+                                                    </td>
+
+                                                    <td>
+                                                        <h:commandLink action="#{manutencaoDocenteMBean.removerDocente}" title="Remover" rendered="#{not cadastroDocenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) and manutencaoDocenteMBean.isProgramaAtivo()}"
+                                                            onclick="return removerInformacao();" >
+                                                            <h:graphicImage value="/images/remover.png" />
+                                                            <f:param name="id_docente" value="#{d.id}" />
+                                                        </h:commandLink>
+
+                                                        <h:graphicImage value="/images/remover_off.png"  rendered="#{ cadastroDocenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) or not manutencaoDocenteMBean.isProgramaAtivo()}"/>
+                                                    </td>
+                                                </tr>
+                                            </ui:repeat>
+                                        </ui:repeat>
+									</tbody>	
+								</table>	
+					        	<sucupira:paginacao  valueMBean="#{manutencaoDocenteMBean}" reRender="form" />
+					        </div>
+			        	</div>
+			        </div>
+		        </h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

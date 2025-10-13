@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			<h2>Relatório de Entrada de Dados</h2>
+			
+			<c:forEach items="#{resgistroEntradaMBean.rastreioOperacao.keySet()}" var="chave" >
+				<br/>
+				<div class="titulo cinza">
+					#{chave}
+				</div>
+				<div class="form-container">
+					<table class="listagem">
+						<thead>
+							<tr>
+								<th>IP</th>
+								<th>Tempo de Operação</th>
+								<th>Data de Entrada</th>
+								<th>Data de Saída</th>
+							</tr>
+						</thead>
+						<tbody>
+							<c:forEach items="#{resgistroEntradaMBean.rastreioOperacao.get(chave)}" var="index" >
+								<tr>
+									<td>
+										<h:outputText value="#{index.registroEntrada.ip}"/>
+									</td>
+									<td>
+										<h:outputText value="#{index.tempoOperacao}"/>
+									</td>
+									<td>
+										<h:outputText value="#{index.registroEntrada.dataEntrada}"/>
+									</td>
+									<td>
+										<h:outputText value="#{index.registroEntrada.dataSaida}"/>
+										<h:panelGroup rendered="#{empty index.registroEntrada.dataSaida}">
+											<h:outputText value="-"/>
+										</h:panelGroup>
+									</td>
+								</tr>
+							</c:forEach>
+						</tbody>
+					</table>
+				</div>
+			</c:forEach>
+		</ui:define>
+	</ui:composition>	
+</html>

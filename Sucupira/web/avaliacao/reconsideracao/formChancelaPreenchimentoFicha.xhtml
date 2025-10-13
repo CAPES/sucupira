@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Homologação da Ficha de Reconsideração</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							<h:outputText value="#{consultadorReconsideracaoMBean.obj.ficha.nome}"/>
+						</div>
+						
+						<ui:include src="/avaliacao/reconsideracao/viewIdentificacaoFicha.xhtml"/>
+						
+						<br/>
+						
+						<ui:include src="/avaliacao/reconsideracao/viewInfoFicha.xhtml"/>
+						
+					</div>
+					
+					<div class="conteudo-painel">
+						<sucupira:confirmacaoCPFSenha/>
+					
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton id="alterar" styleClass="btn" style="width: 15%;" value="Alterar" 
+									action="#{chancelarPreenchimentoFichaReconsideracaoMBean.alterar}"/>
+									
+								 <h:commandButton styleClass="btn" id="consultar" value="Homologar" 
+									action="#{chancelarPreenchimentoFichaReconsideracaoMBean.chancelar}" style="width: 15%;"/>
+									
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{chancelarPreenchimentoFichaReconsideracaoMBean.voltarListagem}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+					</div>
+										
+				</div>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

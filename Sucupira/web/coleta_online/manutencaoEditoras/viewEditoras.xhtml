@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition
+		template="#{manutencaoEditoraMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<h:form id="formView">					
+				#{manutencaoEditoraMBean.visualizar()}
+				<div class="conteudo-painel">
+					<div class="titulo">Editora</div>
+					
+					<h:panelGroup rendered="#{not empty manutencaoEditoraMBean.objView}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 20%;">
+								<b>
+									<h:outputLabel value="Sigla: " for="sigla" />
+								</b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="sigla"
+									value="#{manutencaoEditoraMBean.objView.siglaEditora}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 20%;">
+								<b>
+									<h:outputLabel value="Nome: " for="nome" />
+								</b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="nome"
+									value="#{manutencaoEditoraMBean.objView.nomeEditora}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 20%;">
+								<b><h:outputLabel for="estado" value="Estado:" />
+								</b>
+							</div>
+							<div class="form-grid-3" style="width: 75%;">
+								<h:outputText id="estado"
+									value="#{manutencaoEditoraMBean.objView.municipio.uf.nmUf}" />
+							</div>
+						</div>
+						
+						
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 20%;">
+								<b><h:outputLabel for="municipio" value="Município:" />
+								</b>
+							</div>
+							<div class="form-grid-3" style="width: 75%;">
+								<h:outputText id="municipio"
+									value="#{manutencaoEditoraMBean.objView.municipio.nmMunicipio}" />
+							</div>
+						</div>
+						
+						
+						
+	
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 20%;">
+								<b><h:outputLabel for="tipo"
+										value="Tipo:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="tipo"
+									value="#{manutencaoEditoraMBean.objView.tipoEditora.dsTpEditora}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 20%;">
+								<b><h:outputLabel for="natureza" value="Natureza:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="natureza" 
+									value="#{manutencaoEditoraMBean.objView.tipoNatureza.dsTpNaturezaEditora}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 20%;">
+								<b><h:outputLabel for="email" value="E-mail:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="email"
+									value="#{manutencaoEditoraMBean.objView.dsCorreioEletronico}" />
+									
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 20%;">
+								<b><h:outputLabel for="url"
+										value="URL:" /></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText id="url" 
+									value="#{manutencaoEditoraMBean.objView.dsUrl}" />
+									
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<br/>
+					
+					<div class="form-container" align="center">
+						<div class="titulo listagem" style="width: 70%;">
+							Telefone
+						</div>
+			        	<rich:dataTable id="telefones" style="width: 70%;" styleClass="listagem"
+			        		value="#{manutencaoEditoraMBean.objView.telefones}" var="a" rendered="#{not empty manutencaoEditoraMBean.objView.telefones}">
+			        		
+			        		<rich:column style="text-align: left;">
+								<f:facet name="header">
+									<div style="text-align: left;">
+										<h:outputText value="DDD"/>
+									</div>
+								</f:facet>
+								<h:outputText value="#{a.cdArea}"/>
+							</rich:column>
+							<rich:column style="text-align: left;">
+								<f:facet name="header">
+									<div style="text-align: left;">
+										<h:outputText value="Telefone"/>
+									</div>
+								</f:facet>
+								<h:outputText value="#{a.nrTelefone}"/>
+							</rich:column>
+							<rich:column style="text-align: left;">
+								<f:facet name="header">
+									<div style="text-align: left;">
+										<h:outputText value="Ramal"/>
+									</div>
+								</f:facet>
+								<h:outputText value="#{a.dsRamal}"/>
+							</rich:column>
+						</rich:dataTable>
+						<i><h:outputText value="Não existem telefones vinculados a editora" rendered="#{empty manutencaoEditoraMBean.objView.telefones}" /></i>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

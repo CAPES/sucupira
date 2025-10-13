@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+  <ui:define name="menu_navegacao">
+    <sucupira:migalhaPublico>
+      <li>Avaliação Quadrienal</li>
+      <li><b>Consulta de Resultados</b></li>
+    </sucupira:migalhaPublico>
+  </ui:define>
+  <ui:define name="conteudo_publico">
+    <h:form id="form">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="conteudo-container">
+              <h1>Dados para Consulta</h1>
+              <div class="conteudo">
+                <fieldset>
+                
+                  <div class="row">
+                    <div class="col-xs-12 col-md-8">
+                      <div class="form-group required">
+                        <label class="control-label" onclick="check('form:checkPeriodo')">Período de Avaliação:</label>
+                        <div class="input-group">
+                          <h:selectOneMenu id="periodoAvaliacao" value="#{consultaPublicaFichaAvaliacaoMBean.periodo.id}" onchange="check('form:checkPeriodo')" styleClass="form-control">
+                            <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                            <f:selectItems value="#{consultaPublicaFichaAvaliacaoMBean.periodosAvaliacao}"/>
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-xs-12 col-md-8">
+                      <div class="form-group">
+                        <label class="control-label" onclick="check('form:checkInstituicao')">Instituição de Ensino Superior:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkInstituicao" value="#{consultaPublicaFichaAvaliacaoMBean.checkInstituicao}" />
+                          </div>
+                          <sucupira:autocomplete id="inst" value="#{consultaPublicaFichaAvaliacaoMBean.instituicaoEnsino.nmPessoa}" valueId="#{consultaPublicaFichaAvaliacaoMBean.instituicaoEnsino.id}" 
+                            onclick="check('form:checkInstituicao')" completionItemsMethod="#{instituicaoEnsinoMBean.autoCompletePublico}" styleInput="form-control" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+              	  <div class="row">
+              		<div class="col-xs-12 col-md-8">
+		              <h:panelGroup id="programas">
+		                <label class="control-label">Programa:</label>
+		                <div class="row">
+		                  <div class="col-md-11">
+		                    <div class="input-group">
+		                      <div class="input-group-addon">
+		                        <h:selectBooleanCheckbox id="checkPrograma" value="#{consultaPublicaFichaAvaliacaoMBean.checkPrograma}" />
+		                      </div>
+		                        <sucupira:autocomplete id="programa" value="#{consultaPublicaFichaAvaliacaoMBean.programa.nome}" completionItemsMethod="#{consultaPublicaFichaAvaliacaoMBean.autocompleteProgramas}"
+		                          valueId="#{consultaPublicaFichaAvaliacaoMBean.programa.id}" styleInput="form-control" />
+	                        </div>
+		                  </div>
+		                  <div class="col-md-1">
+		                    <div class="bt-remove">
+		                      <h:commandLink id="addProg">
+		                        <span class="icone glyphicon glyphicon-plus" />
+		                        <f:ajax listener="#{consultaPublicaFichaAvaliacaoMBean.adicionaPrograma}" execute=":form:programas" render=":form:programas" />
+	                          </h:commandLink>
+		                    </div>
+		                  </div>
+		                </div>
+		                <h:panelGroup rendered="#{not empty consultaPublicaFichaAvaliacaoMBean.listaProgramas}">
+		                  <div class="col-xs-12 table-responsive">
+		                    <div class="resultados">
+		                      <table class="table table-striped table-bordered">
+		                        <caption/>
+		                        <thead>
+		                          <tr>
+		                            <td colspan="2"><b><h:outputText value="Programa(s) na consulta" /></b></td>
+	                              </tr>
+		                        </thead>
+                                <tbody>
+		                          <ui:repeat var="prog" value="#{consultaPublicaFichaAvaliacaoMBean.listaProgramas}">
+		                            <tr>
+		                              <td><h:outputText value="#{prog.nome}" /></td>
+		                              <td width="1%">
+                                        <h:commandLink>
+		                                  <div class="bt-remove">
+		                                    <span class="glyphicon glyphicon-remove" />
+		                                  </div>
+		                                  <f:ajax listener="#{consultaPublicaFichaAvaliacaoMBean.removerPrograma(prog)}" execute=":form:programas" render=":form:programas" />
+		                                </h:commandLink>
+                                      </td>
+		                            </tr>
+		                          </ui:repeat>
+                                </tbody>
+	                          </table>
+	                        </div>
+		                  </div>
+		                </h:panelGroup>
+                        <h:panelGroup rendered="#{empty consultaPublicaFichaAvaliacaoMBean.listaProgramas}">
+                          <br/>
+                        </h:panelGroup>
+		              </h:panelGroup>
+	                </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-xs-12 col-md-8">
+                      <div class="form-group">
+                        <label class="control-label" onclick="check('checkAreaAv')" for="autocompleteAreaAv"> Área de Avaliação: </label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox value="#{consultaPublicaFichaAvaliacaoMBean.checkAreaAvaliacao}" id="checkAreaAv" />
+                          </div>
+                          <sucupira:autocomplete id="autocompleteAreaAv" onclick="check('checkAreaAv')"
+                            value="#{consultaPublicaFichaAvaliacaoMBean.areaAvaliacao.nome}" valueId="#{consultaPublicaFichaAvaliacaoMBean.areaAvaliacao.id}"
+                            completionItemsMethod="#{autocompleteMBean.areaAvaliacao}" styleInput="form-control" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-xs-12 col-md-4">
+                      <div class="form-group">
+                        <label class="control-label">Modalidade:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox value="#{consultaPublicaFichaAvaliacaoMBean.checkModalidade}" id="checkModalidade" />
+                          </div>
+                          <h:selectOneMenu value="#{consultaPublicaFichaAvaliacaoMBean.modalidade.id}" id="idModalidade"
+                            onchange="check('checkModalidade')" class="form-control">
+                            <f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+                            <f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-xs-12 controles text-center">
+                      <div class="btn-group">
+                        <h:commandButton styleClass="btn btn-primary" id="consultar" value="Consultar">
+                          <a4j:ajax listener="#{consultaPublicaFichaAvaliacaoMBean.consultar}" oncomplete="window.scrollTo(0, 0);" execute="@form" render="listagemProgramas :mensagensGeraisDoSistema" status="resultado"/>
+                        </h:commandButton>
+                        <h:commandButton styleClass="btn btn-default" immediate="true" id="cancelar" value="Cancelar" action="#{consultaPublicaFichaAvaliacaoMBean.cancelarConsulta}" onclick="if(!cancelarOperacao()) return false" />
+                        <h:commandLink actionListener="#{consultaPublicaFichaAvaliacaoMBean.gerarXLS}" styleClass="btn btn-success" id="gerarXLS" value="Gerar XLS" />
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <a4j:status name="resultado">
+                    <f:facet name="start">
+                      <div class="row">
+                       <div class="col-xs-12 col-md-12 text-center">
+                        <h:graphicImage value="/images/loading.gif" alt="carregando" style="margin: 10px;"/>   
+                      </div>
+                      </div>
+                    </f:facet>
+                  </a4j:status>
+                  
+                  <div class="row">
+                    <div class="col-md-12">
+                      <div class="conteudo-container">
+                        <div class="conteudo">
+                          <h:panelGroup id="listagemProgramas">
+                            <a4j:status name="resultado">
+                              <f:facet name="stop">
+                                <h:panelGroup rendered="#{not empty consultaPublicaFichaAvaliacaoMBean.fichas}">
+                                  <p class="bg-info" style="margin: 20px 0 0 0; padding: 15px; border-radius: 5px; text-align: center">
+                                    Legenda: <span class="glyphicon glyphicon-search" style="padding-left: 15px"></span> Visualizar
+                                    <span class="glyphicon glyphicon-file" style="padding-left: 15px"></span> Gerar Relatório
+                                  </p>
+                                  <div class="col-xs-12 table-responsive">
+                                    <div class="resultados">
+                                      <table class="table table-striped table-bordered">
+                                        <caption />
+                                        <thead>
+                                          <tr>
+                                            <th>Programa</th>
+                                            <th>Instituição de Ensino</th>
+                                            <th>Modalidade</th>
+                                            <th>Área de Avaliação</th>
+                                            <th>&nbsp;</th>
+                                            <th>&nbsp;</th>
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          <ui:repeat value="#{consultaPublicaFichaAvaliacaoMBean.fichas}" var="f">
+                                            <tr>
+                                              <td><h:outputText value="#{f.programa.descricao}" /></td>
+                                              <td><h:outputText value="#{f.programa.iesPrincipal.nomeSigla}" /></td>
+                                              <td><h:outputText value="#{f.programa.modalidade.getSiglaModalidade(f.programa.modalidade.id)}" /></td>
+                                              <td><h:outputText value="#{f.programa.areaConhecimento.areaAvaliacao.nome}" /></td>
+                                              <td width="1%">
+                                                <h:link outcome="/public/consultas/avaliacao/viewPreenchimentoFicha?popup=true"
+                                                  rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=557,scrollbars=yes,resizable=yes'); return false">
+                                                  <span class="icone glyphicon glyphicon-search" title="Visualizar" />
+                                                  <f:param name="idFicha" value="#{f.id}"/>
+                                                </h:link>
+                                              </td>
+                                              <td width="1%">
+                                                <h:link outcome="/public/consultas/avaliacao/gerarRelatorioView?popup=true" 
+                                                  rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                                                  <span class="icone glyphicon glyphicon-file" title="Gerar Relatório" />
+                                                  <f:param name="idFicha" value="#{f.id}"/>
+                                                  <f:param name="idTipoAvaliacao" value="#{f.tipoAvaliacao}"/>
+                                                  <f:param name="publico" value="true"/>
+                                                </h:link>
+                                              </td>
+                                            </tr>
+                                          </ui:repeat>
+                                        </tbody>
+                                      </table>
+                                      <sucupira:paginacao valueMBean="#{consultaPublicaFichaAvaliacaoMBean}" reRender="listagemProgramas" formStyle="form-control" />
+                                    </div>
+                                  </div>
+                                  <br />
+                                </h:panelGroup>
+                              </f:facet>
+                            
+                            </a4j:status>
+                          </h:panelGroup>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

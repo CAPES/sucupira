@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de Propostas Recomendadas</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+					
+						<div class="form-container">
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkNumeroAno" value="#{concluirPropostaProgramaMBean.checkNumeroAno}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Número/Ano da Proposta:" onclick="check('form:checkNumeroAno')"/>
+									<h:inputText id="numeroProposta" value="#{concluirPropostaProgramaMBean.numero}" size="6" maxlength="6"
+										alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')"/>/
+									<h:inputText id="ano" value="#{concluirPropostaProgramaMBean.ano}" size="4" maxlength="4"
+										alt="ano" style="width: 20%;" onclick="check('form:checkNumeroAno')"/>
+								</div>
+							</div>
+									
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkIes" value="#{concluirPropostaProgramaMBean.checkIes}"/>
+								</div>
+			
+								<div class="form-grid-3">
+									<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')" />
+									
+									<sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+										value="#{concluirPropostaProgramaMBean.instituicaoEnsino.nmPessoa}" 
+										valueId="#{concluirPropostaProgramaMBean.instituicaoEnsino.id}" 
+				 						onclick="check('form:checkIes')"/>
+								</div>
+							</div>	        							
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{concluirPropostaProgramaMBean.checkPrograma}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+									<h:inputText id="programa" style="width: 100%; max-width: 100%;" onclick="check('form:checkPrograma')" 
+										value="#{concluirPropostaProgramaMBean.programa}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkModalidade" value="#{concluirPropostaProgramaMBean.checkModalidade}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Modalidade:" onclick="check('form:checkModalidade')"/>
+									<h:selectOneMenu id="modalidade" onclick="check('form:checkModalidade')"
+										value="#{concluirPropostaProgramaMBean.modalidade.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{concluirPropostaProgramaMBean.modalidades}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>	
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkArea" value="#{concluirPropostaProgramaMBean.checkAreaAvaliacao}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Área de Avaliação:" onclick="check('form:checkArea')"/>
+									<h:selectOneMenu id="area" onclick="check('form:checkArea')" 
+										value="#{concluirPropostaProgramaMBean.areaAvaliacao.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{concluirPropostaProgramaMBean.areasAvaliacao}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>						
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkEtapa" value="#{concluirPropostaProgramaMBean.checkEtapaAvaliacao}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Etapa da Homologação:" onclick="check('form:checkEtapa')"/>
+									<h:selectOneMenu id="etapa" onclick="check('form:checkEtapa')" 
+										value="#{concluirPropostaProgramaMBean.etapa.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{concluirPropostaProgramaMBean.etapasHomologacao}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<h:panelGroup id="comboSituacao">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br/>
+										<h:selectBooleanCheckbox id="checkSituacao" value="#{concluirPropostaProgramaMBean.checkSituacao}"
+											disabled="#{concluirPropostaProgramaMBean.disabledSituacao}"/>
+									</div>
+									<div class="form-grid-2">
+										<h:outputLabel value="Situação da Proposta:"/>
+										<h:selectOneMenu id="situacao" value="#{concluirPropostaProgramaMBean.situacao.id}" onchange="check('form:checkSituacao')"
+											disabled="#{concluirPropostaProgramaMBean.disabledSituacao}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{concluirPropostaProgramaMBean.situacoes}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkCalendario"  value="#{concluirPropostaProgramaMBean.checkCalendario}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Calendário:" onclick="check('form:checkCalendario')"/>
+									<h:selectOneMenu id="calendario" onclick="check('form:checkCalendario')" 
+										value="#{concluirPropostaProgramaMBean.calendario.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{concluirPropostaProgramaMBean.calendarios}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkPeriodo" value="#{concluirPropostaProgramaMBean.checkPeriodo}"/>
+								</div>
+								<div class="form-grid-2" style="width:60%;">
+									<h:outputLabel value="Período da Solicitação:" onclick="check('form:checkPeriodo')"/>
+									<rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							        	value="#{concluirPropostaProgramaMBean.dataInicial}" enableManualInput="true" title="Período Inicial"
+							        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+							   		<rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							        	value="#{concluirPropostaProgramaMBean.dataFinal}" enableManualInput="true" title="Período Final"
+							        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+							</div>
+							
+							<sucupira:exportacaoPDF label="Exportar relatório para:" submit="false" 
+								exibir="#{concluirPropostaProgramaMBean.exibirTipoRelatorio}"
+								radioValue="#{concluirPropostaProgramaMBean.tipoExibicaoRelatorio}"/>
+									
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+										action="#{concluirPropostaProgramaMBean.consultarRelatorio}" style="width: 15%;"/>
+									
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{concluirPropostaProgramaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+				        </div>
+					
+						<h:panelGroup layout="block" id="areas" rendered="#{not empty concluirPropostaProgramaMBean.propostasRelatorio}">
+						
+							<br />
+						
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar Proposta
+								</span>
+								<span>
+									<h:graphicImage value="/images/note_view.png"/>: Visualizar Programa
+								</span>
+							</div>
+							
+							<div class="conteudo-painel redirectResult">
+							
+								<table class="listagem tablesorter">
+									<caption>Propostas Encontradas - #{concluirPropostaProgramaMBean.paginacao.totalRegistros}</caption>
+									<thead>
+										<tr>
+											<th>Proposta</th>
+											<th>Instituição de Ensino</th>
+											<th>Programa</th>
+											<th>Modalidade</th>
+											<th>Área de Avaliação</th>
+											<th>Etapa da Homologação</th>
+											<th>Data de Conclusão</th>
+											<th class="noSorter" style="width: 1%;"></th>
+											<th class="noSorter" style="width: 1%;"></th>										
+										</tr>
+									</thead>
+									<a4j:repeat var="ficha" value="#{concluirPropostaProgramaMBean.propostasRelatorio}">
+										<tr>
+											<td>
+												<h:outputText value="#{ficha.proposta.numeroAno}"/>
+											</td>
+										
+											<td>
+												<h:outputText value="#{ficha.proposta.programaCriado.iesPrincipal.sgInstituicaoEnsino}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{ficha.proposta.programaCriado.descricao}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{ficha.proposta.programaCriado.modalidade.nome}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{ficha.proposta.programaCriado.areaConhecimento.areaAvaliacao.nome}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{ficha.etapaHomologacao.nmEtapaAvaliacao}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{ficha.proposta.situacao.dataCadastro}"/>
+											</td>
+											
+											<td style="width: 1%;">
+												<h:commandLink action="#{consultadorPropostaMBean.visualizar(ficha.proposta,false)}">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:commandLink>
+											</td>	
+											
+											<td style="width: 1%;">
+												<h:link outcome="/gestaoppg/programas/views/viewPrograma?popup=true" rel="_blank"
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage value="/images/note_view.png" alt="Visualizar Programa" title="Visualizar Programa"/>
+													<f:param name="id_programa" value="#{ficha.proposta.programaCriado.id}"/>
+												</h:link>
+											</td>
+	
+										</tr>
+									</a4j:repeat>
+								</table>
+								<sucupira:paginacao  valueMBean="#{concluirPropostaProgramaMBean}" reRender="form" />
+							</div>
+						
+						</h:panelGroup>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

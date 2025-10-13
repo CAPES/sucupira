@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Consultas</li>
+				<li>Produções Glosadas</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+								</div>
+								<div class="form-grid-2 obrigatorio">
+									<h:outputLabel value="Evento de Glosa"/>
+									<h:selectOneMenu id="evento" value="#{relatorioGlosaProducoesMBean.evento.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{relatorioGlosaProducoesMBean.eventos}"/>
+										<f:ajax event="change" execute="form" render="form"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<h:panelGroup rendered="#{!relatorioGlosaProducoesMBean.coordenador}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br/>
+									</div>
+									<div class="form-grid-2 obrigatorio">
+										<h:outputLabel for="areaAvaliacao" value="Área de Avaliação:"/>
+										<h:selectOneMenu id="areaAvaliacao" label="areaAvaliacao" value="#{relatorioGlosaProducoesMBean.area.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{relatorioGlosaProducoesMBean.areasAvaliacao}"/>										
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</h:panelGroup>
+						
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{relatorioGlosaProducoesMBean.checkPrograma}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel for="programa" value="Programa" onclick="check('form:checkPrograma')"/>
+									<sucupira:autocomplete id="programa" onclick="check('form:checkPrograma')" completionItemsMethod="#{autocompleteMBean.programas}" 
+										value="#{relatorioGlosaProducoesMBean.programa.nome}" valueId="#{relatorioGlosaProducoesMBean.programa.id}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkTipo" value="#{relatorioGlosaProducoesMBean.checkTipo}"/>
+								</div>
+								<div class="form-grid-2" onclick="check('form:checkTipo')">
+									<h:outputLabel for="tipos" value="Tipo de Produção"/>
+									<h:selectOneMenu id="tipos" value="#{relatorioGlosaProducoesMBean.tipoProducao.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{relatorioGlosaProducoesMBean.tipos}"/>
+										<a4j:ajax event="change" execute="form" render=":form:subTipos"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkSubTipo" value="#{relatorioGlosaProducoesMBean.checkSubTipo}"/>
+								</div>
+								<div class="form-grid-2"  onclick="check('form:checkSubTipo')">
+									<h:outputLabel for="subTipos" value="Subtipo de Produção"/>
+									<h:selectOneMenu id="subTipos" value="#{relatorioGlosaProducoesMBean.subTipoProducao.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{relatorioGlosaProducoesMBean.subTipos}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<sucupira:exportacaoPDF submit="false" radioValue="#{relatorioGlosaProducoesMBean.tipoExibicaoRelatorio}"/>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+										action="#{relatorioGlosaProducoesMBean.consultar}" style="width: 15%;"/>
+										
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+										action="#{relatorioGlosaProducoesMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+						
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" styleClass="grid_16 painel azul" rendered="#{not empty relatorioGlosaProducoesMBean.producoes}">
+					<div class="conteudo-painel">
+						<div class="area-legendas">
+							<span>
+		        				<h:outputText value="Legenda:"/>
+		        			</span>
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar
+							</span>
+						</div>
+						
+						<table class="listagem tablesorter">
+							<caption>Produções Glosadas</caption>
+							<thead>
+								<tr>
+									<th>Título</th>
+									<th>Tipo de Produção</th>
+									<th>Responsável pela glosa</th>
+									<th>Data - Hora</th>
+									<th width="1%"/>
+								</tr>
+							</thead>
+							<tbody>
+								<c:forEach var="p" items="#{relatorioGlosaProducoesMBean.producoes}">
+									<tr>
+										<td>
+											<h:outputText value="#{p.nomeProducao}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{p.nomeTipoProducao}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{p.nomeResponsavel}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{p.data}">
+												<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+											</h:outputText>
+										</td>
+										
+										<td width="1%">
+											<ul class="acoes-tabela" >
+												<li>
+													<h:link outcome="/indicadores/glosa_producoes/viewProducaoGlosa?popup=true&amp;idProducao=#{p.idAddProducao}" rel="_blank" 
+														onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													</h:link>
+												</li>
+											</ul>
+										</td>
+									</tr>
+								</c:forEach>
+							</tbody>
+						</table>
+						
+						<sucupira:paginacao valueMBean="#{relatorioGlosaProducoesMBean}" reRender="form"/>
+			        </div>
+				</h:panelGroup>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

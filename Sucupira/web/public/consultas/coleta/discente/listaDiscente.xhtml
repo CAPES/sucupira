@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+  <ui:define name="menu_navegacao">
+    <sucupira:migalhaPublico>
+      <li>Coleta CAPES</li>
+      <li><b>Discentes</b></li>
+    </sucupira:migalhaPublico>
+  </ui:define>
+  <ui:define name="conteudo_publico">
+    <h:form id="form">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Discentes</h1>
+            <div class="conteudo">
+              <fieldset>
+                  <sucupira:baseConsultasPublica
+                    mBean="#{discentePublicoMBean}" />
+                  <div class="row">
+                    <div class="col-xs-12 col-md-8">
+                      <div class="form-group">
+                        <label class="control-label"
+                          onclick="check('form:checkDiscente')">Discente:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkDiscente"
+                              value="#{discentePublicoMBean.checkDiscente}" />
+                          </div>
+                          <h:inputText class="form-control"
+                            id="discente"
+                            onclick="check('form:checkDiscente')"
+                            value="#{discentePublicoMBean.nomeDiscente}"
+                            maxlength="255" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-4">
+                      <div class="form-group">
+                        <label class="control-label"
+                          onclick="check('form:checkNivel')">Nível:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkNivel"
+                              value="#{discentePublicoMBean.checkNivel}" />
+                          </div>
+                          <h:selectOneMenu id="nivel"
+                            onclick="check('form:checkNivel')"
+                            value="#{discentePublicoMBean.idNivel}"
+                            class="form-control">
+                            <f:selectItem itemLabel="-- SELECIONE --"
+                              itemValue="0" />
+                            <f:selectItems
+                              value="#{grauAcademicoMBean.grausTitulacao}" />
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-4">
+                      <div class="form-group">
+                        <label class="control-label"
+                          onclick="check('form:checkSituacao')">Situação:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkSituacao"
+                              value="#{discentePublicoMBean.checkSituacao}" />
+                          </div>
+                          <h:selectOneMenu id="situacao"
+                            onchange="check('form:checkSituacao')"
+                            value="#{discentePublicoMBean.idSituacao}"
+                            class="form-control">
+                            <f:selectItem itemLabel="-- SELECIONE --"
+                              itemValue="0" />
+                            <f:selectItems
+                              value="#{discentePublicoMBean.comboSituacao}" />
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 controles text-center">
+                      <div class="btn-group">
+                        <h:commandButton styleClass="btn btn-primary" id="consultar" value="Consultar">
+                          <a4j:ajax listener="#{discentePublicoMBean.consultar}" oncomplete="window.scrollTo(0, 0);" 
+                          	execute="@form" render="listagemDiscente :mensagensGeraisDoSistema" status="resultado"/>
+                        </h:commandButton>
+                        <h:commandButton styleClass="btn btn-default"
+                          id="cancelar" value="Cancelar"
+                          immediate="true"
+                          action="#{discentePublicoMBean.cancelarColeta}"
+                          onclick="if(!cancelarOperacao()) return false" />
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <a4j:status name="resultado">
+                  
+                  	<f:facet name="start">
+                  	  <div class="row">
+                  		 <div class="col-xs-12 col-md-12 text-center">
+                  			<h:graphicImage value="/images/loading.gif" alt="carregando" style="margin: 10px;"/>		
+                  		</div>
+                  	  </div>
+                  	</f:facet>
+                  	
+                  </a4j:status>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-md-12">
+            <div class="conteudo-container">
+              <div class="conteudo">
+                  <h:panelGroup id="listagemDiscente">
+	                  <a4j:status name="resultado">
+	                  
+	                  	<f:facet name="stop">
+                  
+		                  <h:panelGroup rendered="#{not empty discentePublicoMBean.discentes}">
+		                    <p class="bg-info" style="margin: 50px 0 0 0; padding: 15px; border-radius: 5px; text-align: center">
+		                      Legenda: <span class="glyphicon glyphicon-search" style="padding-left: 15px"/> Visualizar
+		                    </p>
+		                     <div class="col-xs-12 table-responsive">
+		                      <div class="resultados">
+		                        <table
+		                          class="table table-striped table-bordered">
+		                          <caption />
+		                          <thead>
+		                            <tr>
+		                              <th>Discente</th>
+		                              <th>Nível</th>
+		                              <th>Situação</th>
+		                              <c:if
+		                                test="${discentePublicoMBean.buscarTodasIes}">
+		                                <th>Instituição de Ensino</th>
+		                              </c:if>
+		                              <th width="1%" />
+		                            </tr>
+		                          </thead>
+		                          <tbody>
+		                            <ui:repeat var="d"
+		                              value="#{discentePublicoMBean.discentes}">
+		                              <tr>
+		                                <td><h:outputText value="#{d.nome}" /></td>
+		                                <td><h:outputText value="#{d.nivel}" /></td>
+		                                <td><h:outputText value="#{d.situacao}" /></td>
+		                                <c:if test="${discentePublicoMBean.buscarTodasIes}">
+		                                  <td><h:outputText value="#{d.ies}" /></td>
+		                                </c:if>
+		                                <td>
+		                                  <h:link outcome="/public/consultas/coleta/discente/viewDiscente?popup=true&amp;idDiscente=#{d.idDiscente}&amp;anoView=#{discentePublicoMBean.ano}"
+		                                    onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false" rel="_blank">
+		                                    <span class="icone glyphicon glyphicon-search"/>
+		                                  </h:link>
+		                                </td>
+		                              </tr>
+		                            </ui:repeat>
+		                          </tbody>
+		                        </table>
+		                        <sucupira:paginacao
+		                          valueMBean="#{discentePublicoMBean}" reRender="form" formStyle="form-control" />
+		                        </div>
+		                      </div>
+		                    </h:panelGroup>
+		                  </f:facet>
+		                </a4j:status>
+                  </h:panelGroup>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

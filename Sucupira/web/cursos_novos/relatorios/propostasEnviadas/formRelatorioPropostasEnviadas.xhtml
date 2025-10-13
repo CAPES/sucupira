@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+  <ui:define name="caminhoPagina">
+    <sucupira:linkModulo>
+      <li>Proposta de Cursos Novos</li>
+      <li>Relatório de Propostas Enviadas</li>
+    </sucupira:linkModulo>
+  </ui:define>
+
+  <ui:define name="conteudo">
+    <h:form id="form">
+      <div class="grid_16 painel azul">
+        <div class="conteudo-painel">
+          <div class="titulo">Dados para Consulta</div>
+
+          <div class="form-container">
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 2%;">
+                <br />
+                <h:selectBooleanCheckbox id="checkIes" value="#{relatorioPropostasEnviadasMBean.checkIes}" />
+              </div>
+              <div class="form-grid-3">
+                <h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')" />
+                <sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+                  value="#{relatorioPropostasEnviadasMBean.ies.nmPessoa}" valueId="#{relatorioPropostasEnviadasMBean.ies.id}" onclick="check('form:checkIes')" />
+              </div>
+            </div>
+
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 2%;">
+                <br />
+                <h:selectBooleanCheckbox id="checkPrograma" value="#{relatorioPropostasEnviadasMBean.checkPrograma}" />
+              </div>
+              <div class="form-grid-3">
+                <h:outputLabel value="Programa:" onclick="check('form:checkPrograma')" />
+                <h:inputText id="programa" onclick="check('form:checkPrograma')" value="#{relatorioPropostasEnviadasMBean.programa.nome}" />
+              </div>
+            </div>
+
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 2%;">
+                <br />
+                <h:selectBooleanCheckbox id="checkNivel" value="#{relatorioPropostasEnviadasMBean.checkNivel}" />
+              </div>
+              <div class="form-grid-1">
+                <h:outputLabel value="Nível:" onclick="check('form:checkNivel')" />
+                <h:selectOneMenu id="nivel" onclick="check('form:checkNivel')" value="#{relatorioPropostasEnviadasMBean.grauAcademico.id}">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{grauAcademicoMBean.grausPosGraduacao}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+            <!-- 22/10/21 - Incluir filtro status jurídico -->
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkStatusJuridico" value="#{relatorioPropostasEnviadasMBean.checkStatusJuridico}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Status Jurídico:" onclick="check('form:checkStatusJuridico')"/>
+								
+								<h:selectOneMenu id="statusJuridico" value="#{relatorioPropostasEnviadasMBean.statusJuridico}" onchange="check('form:checkStatusJuridico');" >
+									<f:selectItems value="#{relatorioPropostasEnviadasMBean.comboStatusJuridico}"/>										
+								</h:selectOneMenu>
+							</div>
+						</div>
+
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 2%;">
+                <br />
+                <h:selectBooleanCheckbox id="checkAreaAvaliacao" value="#{relatorioPropostasEnviadasMBean.checkAreaAvaliacao}" />
+              </div>
+              <div class="form-grid-2">
+                <h:outputLabel value="Área de Avaliação:" onclick="check('form:checkAreaAvaliacao')" />
+                <h:selectOneMenu id="area" onclick="check('form:checkAreaAvaliacao')" value="#{relatorioPropostasEnviadasMBean.areaAvaliacao.id}">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{relatorioPropostasEnviadasMBean.areasAvaliacao}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 2%;">
+                <br />
+                <h:selectBooleanCheckbox id="checkPeriodo" value="#{relatorioPropostasEnviadasMBean.checkPeriodo}" />
+              </div>
+              <div class="form-grid-2" style="width: 60%;" onclick="check('form:checkPeriodo')">
+                <h:outputLabel value="Período de Envio:" onclick="check('form:checkPeriodo')" />
+                <rich:calendar converter="dateConverter" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+                  value="#{relatorioPropostasEnviadasMBean.dataInicial}" enableManualInput="true" title="Data Inicial"
+                  oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+                a
+                <rich:calendar converter="dateConverter" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+                  value="#{relatorioPropostasEnviadasMBean.dataFinal}" enableManualInput="true" title="Data Final"
+                  oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+              </div>
+            </div>
+
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 2%;">
+                <br />
+                <h:selectBooleanCheckbox id="checkHomologados" value="#{relatorioPropostasEnviadasMBean.apenasHomologados}" />
+              </div>
+              <div class="form-grid-3">
+                <br />
+                <h:outputLabel onclick="check('form:checkHomologados')" value="Considerar apenas programas homologados pela Pró-reitoria" />
+              </div>
+            </div>
+
+            <sucupira:exportacaoPDF submit="false" radioValue="#{relatorioPropostasEnviadasMBean.tipoExibicaoRelatorio}" />
+
+            <div class="form-container">
+              <div class="form-grid-4" align="center">
+                <h:commandButton styleClass="btn" id="gerarRelatorio" value="Gerar Relatório" action="#{relatorioPropostasEnviadasMBean.gerarRelatorio}" style="width: 15%;" />
+                <h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" action="#{relatorioPropostasEnviadasMBean.cancelar}" onclick="if(!cancelarOperacao()) return false" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Consulta Geral de Pós-Doc</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">	
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{consultaGeralPosDocMBean.checkIes}">
+									<a4j:ajax  event="change" render=":form:programa"/>
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkIes')">
+								<h:outputLabel value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete 
+									value="#{consultaGeralPosDocMBean.ies.nmPessoa}" 
+									valueId="#{consultaGeralPosDocMBean.ies.id}" 
+									reRender=":form" id="inst"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{consultaGeralPosDocMBean.atualizarProgramas}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{consultaGeralPosDocMBean.checkPrograma}"/>
+							</div>
+							
+							<c:if test="#{consultaGeralPosDocMBean.checkIes}">
+								<div class="form-container">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programadis" value="#{consultaGeralPosDocMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{consultaGeralPosDocMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!consultaGeralPosDocMBean.checkIes}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="programaAutoComplete"
+											value="#{consultaGeralPosDocMBean.programa.nome}" 
+											valueId="#{consultaGeralPosDocMBean.programa.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocompleteSemRestricao}"/>
+									</div>
+								</div>
+							</c:if>
+						</h:panelGroup>
+				        
+				        <div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkNome" value="#{consultaGeralPosDocMBean.checkNome}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkNome')">
+								<h:outputLabel value="Nome:" />
+								<h:inputText id="nomePosDoc" value="#{consultaGeralPosDocMBean.nome}" maxlength="255" />
+							</div>
+						</div>
+
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{consultaGeralPosDocMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2"  onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverterPeriodo"  id="periodoInicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultaGeralPosDocMBean.dataInicial}" enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+					        	à
+					        	<rich:calendar converter="dateConverterPeriodo"  id="periodoFinal" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultaGeralPosDocMBean.dataFinal}" enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+							</div>
+						</div>
+						
+						<sucupira:exportacaoPDF label="Gerar relatório em:" submit="true" 
+								exibir="#{consultaGeralPosDocMBean.exibirTipoRelatorio}"
+								radioValue="#{consultaGeralPosDocMBean.tipoExibicaoRelatorio}"/>
+								
+								<div align="center">
+									<h:outputText escape="false" style="text-align: center;" rendered="#{consultaGeralPosDocMBean.tipoExibicaoRelatorio == 'xls'}"   
+									  styleClass="area-legendas" value=" A consulta trará no máximo 300 registros também na geração do relatório xls."/>
+							    </div>
+								
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{consultaGeralPosDocMBean.consultar}" style="width: 15%;"/>
+									
+								<h:commandButton styleClass="btn" id="btnCancelar" style="width: 15%;" value="Cancelar" 
+									action="#{consultaGeralPosDocMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					
+					
+						<h:panelGroup layout="block" rendered="#{not empty consultaGeralPosDocMBean.resultadoConsulta}">
+							<br/>
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar Datas
+								</span>
+							</div>
+							<br/>
+							
+							<ui:repeat value="#{consultaGeralPosDocMBean.resultadoConsulta.keySet().toArray()}" var="r" >
+								<div class="titulo">#{consultaGeralPosDocMBean.mapIdNomeIes.get(r)}</div>
+								<ui:repeat value="#{consultaGeralPosDocMBean.resultadoConsulta.get(r).keySet().toArray()}" var="programa" >
+									
+									<div class="titulo-demonstrativo">#{consultaGeralPosDocMBean.mapIdNomePrograma.get(programa)}</div>
+									<br/>
+									<div class="titulo cinza">
+					                	<h:outputText value="Pós-Doc"/>
+					                </div>
+									
+									<table class="listagem tablesorter" >
+										<thead>
+											<tr>
+												<th>Nome</th>
+												<th></th>
+												<th></th>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat value="#{consultaGeralPosDocMBean.resultadoConsulta.get(r).get(programa)}" var="pd" >
+												<tr> 
+													<td >
+														 <h:outputText  value="#{pd.pessoa.nmPessoa}" />
+													</td>
+													<td style="width: 3%;" >
+														<h:link id="visualizar"  outcome="/coleta_online/posDoc/viewPosDoc" rel="_blank"
+																		onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<f:param name="popup" value="true" />
+															<f:param name="idPosDoc" value="#{pd.id}" />
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:link>
+													</td>
+													<td style="width: 3%;" >
+														<h:commandLink id="alterar" action="/coleta_online/consultaGeralPosDoc/formVinculosConsultaGeralPosDoc" >
+															<h:graphicImage value="/images/alterar.png"  alt="Alterar Datas" title="Alterar Datas" />
+															<f:param name="idPosDoc" value="#{pd.id}" />
+														</h:commandLink>
+													</td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+									<br/>
+		               			</ui:repeat>
+							</ui:repeat>
+						</h:panelGroup>
+					</div>
+		        </div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

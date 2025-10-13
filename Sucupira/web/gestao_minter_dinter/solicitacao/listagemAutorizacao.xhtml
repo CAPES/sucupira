@@ -1,0 +1,130 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:minterDinter="http://java.sun.com/jsf/composite/minterDinter">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Solicitações de Projetos de Cooperação entre Instituições</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<minterDinter:filtroSolicitacao controlador="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.consultador}"/>
+						
+						<br/>
+						
+						<h:panelGroup rendered="#{not empty autorizacaoSolicitacaoProgramaMinterDinterMBean.consultador.solicitacoes}">
+							<h:panelGroup id="resultado">
+							
+								<div class="area-legendas">
+			        				<span>
+			        					<h:outputText value="Legenda:"/>
+			        				</span>
+									<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</span>
+									<span>
+										<h:graphicImage value="/images/selecionar.png"/>: Selecionar
+									</span>
+								</div>
+								
+								<br/>
+								
+								<div class="titulo">
+									<h:outputText value="Resultados" />
+								</div>
+								
+								<h:dataTable styleClass="listagem" value="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.consultador.solicitacoes}" var="solicitacao">
+									<h:column>
+										<f:facet name="header">
+											<h:outputLabel value="Número/Ano" />
+										</f:facet>
+										
+										<h:outputText value="#{solicitacao.solicitacao.numeroAno}" />
+									</h:column>
+									
+									<h:column>
+										<f:facet name="header">
+											<h:outputLabel value="Instituição de Ensino" />
+										</f:facet>
+										
+										<h:outputText value="#{solicitacao.solicitacao.programaInstituicaoEnsino.instituicaoEnsino.nomeSigla}" />
+									</h:column>
+									
+									<h:column>
+										<f:facet name="header">
+											<h:outputLabel value="Programa" />
+										</f:facet>
+										
+										<h:outputText value="#{solicitacao.solicitacao.programaInstituicaoEnsino.programa.descricao}" />
+									</h:column>
+									
+									<h:column>
+										<f:facet name="header">
+											<h:outputLabel value="Data da Solicitação" />
+										</f:facet>
+										
+										<h:outputText value="#{solicitacao.solicitacao.dataSolicitacao}" >
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</h:column>
+									
+									<h:column>
+										<f:facet name="header">
+											<h:outputLabel value="Situação" />
+										</f:facet>
+										
+										<h:outputText value="#{solicitacao.solicitacao.situacao.descricaoStatus}" />
+									</h:column>
+									
+									<h:column>
+										<f:facet name="header">
+											<h:outputLabel value="Tipo de Projeto" />
+										</f:facet>
+										
+										<h:outputText value="#{solicitacao.tipo.denominacao}" />
+									</h:column>
+									
+									<h:column>
+										<h:link outcome="#{visualizacaoSolicitacaoProgramaMinterDinterMBean.iniciaVisualizacao()}" target="_blank" 
+											onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage value="/images/lupa.png" title="Visualizar"/>
+											<f:param name="idSolicitacao" value="#{solicitacao.id}"/>
+											<f:param name="popup" value="true"/>
+										</h:link>
+									</h:column>
+									
+									<h:column>
+										<h:link outcome="/gestao_minter_dinter/solicitacao/formAutorizacao" 
+											rendered="#{solicitacaoProgramaMinterDinterHelper.isPermiteAcessoProReitor(solicitacao.solicitacao.situacao.status)}">
+											<h:graphicImage value="/images/selecionar.png" title="Selecionar"/>
+											<f:param name="idSolicitacao" value="#{solicitacao.id}"/>
+										</h:link>
+										
+										<h:graphicImage value="/images/selecionar_off.png" title="Selecionar" 
+											rendered="#{!solicitacaoProgramaMinterDinterHelper.isPermiteAcessoProReitor(solicitacao.solicitacao.situacao.status)}"/>
+									</h:column>
+									
+								</h:dataTable>
+								<sucupira:paginacaoListagem valueMBean="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.consultador.controladorPaginacao}" reRender="resultado" 
+									metodoCarregamentoDados="#{autorizacaoSolicitacaoProgramaMinterDinterMBean.consultador.carregarDadosListagem}"/>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+
+</html>

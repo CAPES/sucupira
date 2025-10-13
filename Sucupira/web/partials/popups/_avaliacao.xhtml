@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	<ui:composition id="avaliacao"> 
+		<h:form id="formAvaliacao">
+	      <div class="content-box">
+	        <div class="box-header">
+	          <h2><h:outputText value="#{msg['texto.conheca.a.avaliacao']}" /></h2>
+	        </div>
+	        <div class="box-body">
+	          <div class="links">
+	            <ul>
+	              <li><div style="font-weight: bold;"><h:outputText value="#{msg['texto.avaliacao']}" /></div></li>
+	              <li><a href="#{msg['link.sobre.a.avaliacao']}" target="_blank"><h:outputText value="#{msg['label.sobre.a.avaliacao']}" /></a></li>
+	              <li><a href="#{msg['link.pagina.areas']}" target="_blank"><h:outputText value="#{msg['label.paginas.da.area']}" /></a></li>
+	              <li><a href="#{msg['link.legislacao']}" target="_blank"><h:outputText value="#{msg['label.legislacao']}" /></a></li>
+	              <br/>
+	              <li><div style="font-weight: bold;"><h:outputText value="#{msg['texto.informacoes.gerais']}" /></div></li>
+	                <ul>
+	                  <li><h:commandLink action="#{areaConhecimentoPublicaMBean.entrarConsultaPublica}"><h:outputText value="#{msg['label.areas.de.avaliacao.conhecimento']}" /></h:commandLink></li>
+	                  <li><h:commandLink action="#{portariaPublicaMBean.entrarConsultaPublica}"><h:outputText value="#{msg['label.portarias.de.homologacao']}" /></h:commandLink></li>
+	                </ul>
+	              <br/>
+	              <li><div style="font-weight: bold;"><h:outputText value="#{msg['texto.coordenacoes']}" /></div></li>
+	                <ul>
+	                  <li><h:commandLink action="#{coordenadorAreaAvaliacaoPublicoMBean.entrarConsultaPublica}"><h:outputText value="#{msg['label.coordenacoes.area.avaliacao']}" /></h:commandLink></li>
+	                  <li><h:commandLink action="#{coordenadorProgramaPublicoMBean.entrarConsultaPublica}"><h:outputText value="#{msg['label.coordenacao.de.programa']}" /></h:commandLink></li>
+	                </ul>
+	                <br/>
+	                <h:panelGroup rendered="#{not empty manualMBean.manuaisAvaliacao}">
+	              		<li><div style="font-weight: bold;"><h:outputText value="#{msg['texto.apoio.ao.preenchimento']}" /></div></li>
+	                	<ul>
+		                  <c:forEach items="#{manualMBean.manuaisAvaliacao}" var="manual"> 
+				          		<li><h:commandLink value="#{manual.descricao}" action="#{manualMBean.abrirManualPorId(manual.idArquivo)}" /></li>
+				          </c:forEach>
+		                </ul>
+	                </h:panelGroup>
+	            </ul>
+	          </div>
+	        </div>
+	      </div>
+	    </h:form>
+  </ui:composition>
+</html>

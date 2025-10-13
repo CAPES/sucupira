@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:c="http://java.sun.com/jsp/jstl/core"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+    xmlns:componenteFormulario="http://java.sun.com/jsf/composite/componenteFormulario">
+
+<ui:composition template="/layout/base_portal.xhtml">	
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>
+				Cadastro de documentos
+			</li>
+		</sucupira:linkModulo>
+	</ui:define>
+	
+	<ui:define name="conteudo">
+	
+		<h:form id="formCadastro" enctype="multipart/form-data">
+		
+		<h:messages for=":formCadastro:recuperar" errorClass="mensagem erro" infoClass="mensagem sucesso"
+		  		warnClass="mensagem aviso"/>
+		  		
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Cadastro de documentos
+					</div>	
+					
+					<componenteFormulario:uploadMultiploArquivo labelCampo="Documentos:" idCampo="documentos"
+																	mBeanAnexo="#{inserirArquivosMBean}"
+																	renderTextoAjuda="false" obrigatorio="false"/>
+																	
+					<br/>
+					<div class="form-grid-4" align="center">
+						<h:commandButton id="cadastro" action="#{inserirArquivosMBean.cadastrarDocumentos}" 
+								value="Cadastrar" styleClass="btn only-one-click" />
+					</div>
+					
+<!-- 					<div class="form-grid-4" align="center"> -->
+<!-- 						<h:commandButton id="recuperar" action="#{inserirArquivosMBean.recuperaArquivo}"  -->
+<!-- 								value="Recuperar" styleClass="btn only-one-click"  /> -->
+<!-- 					</div> -->
+					
+					<div class="form-grid-4" align="center">
+						<h:commandLink value="Recuperar" styleClass="btn only-one-click"
+									   action="#{inserirArquivosMBean.recuperaArquivo}"
+									   target="_blank">
+						</h:commandLink>
+					</div>
+																		
+					<h:panelGroup rendered="#{not empty inserirArquivosMBean.ids}" styleClass="form-grid-4">
+						<h:outputLabel value="Ids dos documentos inseridos:"/>
+						<h:inputTextarea id="ids" rows="5" value="#{inserirArquivosMBean.ids}" disabled="true" style="width: 320px;"/>
+					</h:panelGroup>	
+																						
+				</div>
+				
+			</div>
+				
+		</h:form>
+	</ui:define>
+</ui:composition>
+ 
+</html>

@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:formPrograma="http://java.sun.com/jsf/composite/formPrograma"
+      xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="/gestaoppg/programas/forms/baseFormPrograma.xhtml">
+		
+		<ui:define name="navigationTabs">
+			<formPrograma:navigationTabs nrAbaAtual="1"/>
+		</ui:define>
+	
+		<ui:define name="formContent">
+								
+			<div class="form-container">
+				<div class="form-grid-3 obrigatorio">	
+					<h:panelGroup layout="block" rendered="#{programaMBean.moduloGestaoPPG}">
+						<h:outputLabel for="nome" value="Nome" />
+						<h:inputText value="#{programaMBean.obj.nome}" id="nome" maxlength="255" />
+					</h:panelGroup>
+					<h:panelGroup layout="block" rendered="#{!programaMBean.moduloGestaoPPG}">
+						<b>Nome: </b>	
+						<h:outputText value="#{programaMBean.obj.nome}" id="nomeOutput" />
+					</h:panelGroup>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-3 obrigatorio">
+					<b>Código: </b>
+					<h:outputText value="#{programaMBean.obj.codigo}" id="codigoPrograma" />
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-4">
+					<b>Coordenador(a): </b>	
+					<h:outputText id="nomeCoordenador" value="#{programaMBean.obj.coordenadorPrograma.pessoa.nmPessoa}" />
+					<h:outputText value="-" rendered="#{empty programaMBean.obj.coordenadorPrograma.pessoa.nmPessoa}" />
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-4">
+					<b>Área Básica: </b>	
+					<h:outputText id="areaBasicaProg" value="#{programaMBean.obj.areaConhecimento.nome} (#{programaMBean.obj.areaConhecimento.codigo})" />									
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-4">
+					<b>Área de Avaliação: </b>	
+					<h:outputText id="areaAvProg" value="#{programaMBean.obj.areaConhecimento.areaAvaliacao.nome}" />									
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-4">
+					<b>Modalidade: </b>
+					<h:outputText id="modalidade" value="#{programaMBean.obj.modalidade.nome}" />
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-4">
+					<b>Modalidade de Ensino: </b>
+					<h:outputText id="modalidadeEnsino" value="#{programaMBean.obj.modalidadeEnsino.nome.toUpperCase()}" />
+				</div>
+			</div>
+			
+			<ui:repeat var="curso" value="#{programaMBean.obj.cursos}">
+				<div class="form-container">
+					<div class="form-grid-4">
+						<b>Nota do curso de #{curso.grauAcademico.denominacao}: </b>	
+						<h:outputText value="#{curso.csConceito}" />
+					</div>
+				</div>
+			</ui:repeat>
+			
+			<div class="form-container">
+				<div class="form-grid-4">
+					<b>Data de Recomendação: </b>
+					<h:outputText value="#{programaMBean.obj.dataRecomendacao}" datePattern="dd/MM/yyyy" />	
+				</div>
+			</div>
+		<c:if test="#{programaMBean.perfilDAV}">
+			<div class="form-container">
+				<div class="form-grid-3">
+					<h:outputLabel for="nomeIngles" value="Nome do Programa em Inglês" />
+					<h:inputText label="Nome do Programas em Inglês"
+						value="#{programaMBean.obj.nomeIngles}" id="nomeIngles"
+						maxlength="255" />
+				</div>
+			</div>
+		</c:if>
+		<c:if test="#{!programaMBean.perfilDAV}">
+			<div class="form-container">
+				<div class="form-grid-3 obrigatorio">
+					<h:outputLabel for="nomeIngles" value="Nome do Programa em Inglês" />
+					<h:inputText  label="Nome do Programa em Inglês" value="#{programaMBean.obj.nomeIngles}" id="nomeIngles" maxlength="255"
+					disabled="#{manutencaoDiscenteMBean.desabilitaCadastroDiscente}" />		
+				</div>
+			</div>
+		</c:if>
+		<h:panelGroup layout="block" styleClass="form-container" rendered="#{programaMBean.moduloGestaoPPG}">
+				<div class="form-grid-4">
+					<h:outputLabel for="justificativa" value="Observações"/>
+					<h:inputTextarea id="justificativa" rows="5" maxlength="4000"  
+						value="#{programaMBean.obj.observacoes}"
+						onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+						onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+						onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+					Quantidade de caracteres digitados:
+					<span id="qtdJustificativa">${empty programaMBean.obj.observacoes.length() ? '0' : programaMBean.obj.observacoes.length()}</span>/4000
+				</div>							
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{programaMBean.exibeProgramaFormacao}">
+			
+				<div class="form-container">
+					<div class="form-grid-4">
+						<h:selectBooleanCheckbox style="width: 1%;" value="#{programaMBean.obj.programaFormacao}" >
+							<f:ajax event="change" execute="@this" />
+						</h:selectBooleanCheckbox>
+						<span>Programa de Formação para Professores (PROFs).</span>
+					</div>
+				</div>
+			
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{programaMBean.isPerfilDAV()}">
+			
+				<div class="form-container">
+					<div class="form-grid-4">
+						<h:selectBooleanCheckbox style="width: 1%;" value="#{programaMBean.obj.multicamp}">
+							<f:ajax event="change" execute="@this" />
+						</h:selectBooleanCheckbox>
+						<span>Programa Multicampi</span>
+					</div>
+				</div>
+			
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{!programaMBean.isPerfilDAV()}">
+			
+			<c:if test="#{programaMBean.obj.multicamp == true }">
+				<div class="form-container">
+					<div class="form-grid-4">
+						<h:selectBooleanCheckbox style="width: 1%;" value="#{programaMBean.obj.multicamp}" disabled="true">
+							<f:ajax event="change" execute="@this" />
+						</h:selectBooleanCheckbox>
+						<span>Programa Multicampi</span>
+					</div>
+				</div>
+			</c:if>
+			</h:panelGroup>
+			
+			
+			
+			<migracaoPrograma:viewMigracaoPrograma programa="#{programaMBean.obj}"/>
+			
+			<br/>
+			<div class="titulo">
+				Tipos de Regime Letivo
+				<span>
+					<h:graphicImage value="/images/ico-help.png" 
+					title="O regime letivo só deverá ser informado quando, no decorrer do funcionamento do programa, este for alterado. O regime letivo anterior não deverá ser excluído."/>
+				</span>
+			</div>
+			
+            <c:if test="#{programaMBean.permiteAlterarDadosProgramaEmRede}">
+    			<div class="form-container" align="center">
+    				<h:panelGroup layout="block"  style="width: 60%;" >
+    					<div class="area-legendas">
+    						<span>
+    							<h:outputText value="Legenda:"/>
+    						</span>
+    						<span>
+    							<h:graphicImage value="/images/adicionar.png"/> Adicionar Tipo de Regime Letivo
+    						</span>
+    					</div>
+    				</h:panelGroup>
+    			</div>
+            </c:if>
+			
+			<h:panelGroup layout="block" id="form_lista_tipo_regime">
+			
+                <c:if test="#{programaMBean.permiteAlterarDadosProgramaEmRede}">
+    				<div class="form-grid-2">
+    					<h:messages for="add_tp_regime_letivo" errorClass="mensagem erro"/>
+    				</div>
+    				
+    				<div class="form-container">
+    					<div class="form-grid-1 obrigatorio" style="padding-left: 27%">
+    						<h:outputLabel for="idRegimeLetivo" value="Tipo de Regime Letivo"/>
+    						<h:selectOneMenu value="#{programaMBean.programaTipoRegimeLetivo.tipoRegimeLetivo.id}" id="idRegimeLetivo" >
+    							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+    							<f:selectItems value="#{comboBoxMBean.regimesLetivos}" />
+    						</h:selectOneMenu>
+    					</div>
+    					<div class="form-grid-1 obrigatorio">
+    						<h:outputLabel value="Ano de Início" for="ano_inicio" style="text-align: left"/>
+    						<h:inputText id="ano_inicio" maxlength="4" label="Ano" style="width: 50%" 
+    							value="#{programaMBean.programaTipoRegimeLetivo.anoInicio}" 
+    							onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+    						<h:commandLink style="padding-left: 18px;" id="add_tp_regime_letivo">																	
+    							<h:graphicImage value="/images/adicionar.png" alt="Adicionar" title="Adicionar"/>
+    							<f:ajax listener="#{programaMBean.adicionarTipoRegimeLetivo}" execute="form_lista_tipo_regime" render="form_lista_tipo_regime"/>										
+    						</h:commandLink>
+    					</div>
+    				</div>
+    				<br/>
+                </c:if>
+				<div class="form-container" align="center">
+					
+					<h:panelGroup layout="block" rendered="#{not empty programaMBean.obj.historicoTipoRegimeLetivo}">					
+					
+						<div style="width: 60%;">
+							
+							<div class="area-legendas">
+								<span>
+									<h:outputText value="Legenda:"/>
+								</span>
+                                <c:if test="#{programaMBean.permiteAlterarDadosProgramaEmRede}">
+    								<span>													
+    									<h:graphicImage value="/images/remover.png" /> : Remover													
+    								</span>
+                                </c:if>
+                                <c:if test="#{!programaMBean.permiteAlterarDadosProgramaEmRede}">
+                                  <span>                     
+                                    <h:graphicImage value="/images/remover_off.png" /> : Remover                          
+                                  </span>
+                                </c:if>
+							</div>
+							
+							<table class="listagem">									
+								<thead>													
+									<tr>											
+										<th>Nome</th>
+										<th width="15%">Ano de Início</th>
+										<th width="1%"/>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat var="pt" value="#{programaMBean.obj.historicoTipoRegimeLetivo.toArray()}">
+										<tr>											
+											<td>
+												<h:outputText  value="#{pt.tipoRegimeLetivo.denominacao}" />
+											</td>
+											<td>
+												<h:outputText  value="#{pt.anoInicio}" />
+											</td>
+											<td>
+												<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false" rendered="#{programaMBean.permiteAlterarDadosProgramaEmRede}">
+													<h:graphicImage url="/images/remover.png"/>
+													<f:ajax listener="#{programaMBean.removerTipoRegimeLetivo(pt)}" render=":form:form_lista_tipo_regime"/>
+												</h:commandLink>
+                                                <h:graphicImage value="/images/remover_off.png" rendered="#{!programaMBean.permiteAlterarDadosProgramaEmRede}" />
+											</td>											
+										</tr>
+									</ui:repeat>
+								</tbody>												
+							</table>	
+							
+						</div>
+				
+					</h:panelGroup>
+					
+				</div>
+			
+			</h:panelGroup>
+				
+			<br/>
+			<div class="titulo">
+				Áreas de Concentração
+				<span>
+					<h:graphicImage value="/images/ico-help.png" 
+					title="As Áreas de Concentração são domínios restritos de especialização, nos quais atua o programa e para os quais estão direcionadas suas atividades. Às áreas de concentração serão atreladas linhas de pesquisa, disciplinas e produções intelectuais."/>
+				</span>
+			</div>
+			
+            <c:if test="#{programaMBean.permiteAlterarDadosProgramaEmRede}">
+    			<div class="form-container">	
+    				<div class="form-grid-2 obrigatorio">
+    					<h:outputLabel for="areaConcentracao" value="Área de Concentração" />
+    					<h:inputText  label="Área de Concentração" 	value="#{programaMBean.areaConcentracao.nome}" id="areaConcentracao" maxlength="100"/>						
+    				</div>
+    			</div>
+    			
+    			<div class="form-container">
+    				<div class="form-grid-1 obrigatorio" style="width:10%;">
+    					<h:outputLabel value="Data de Início" />
+    					<rich:calendar id="dataInicio" converter="dateConverter" 
+    						datePattern="dd/MM/yyyy" maxlength="10" inputStyle="width: 80%;"
+    			        	value="#{programaMBean.areaConcentracao.dataInclusao}" 
+    			        	enableManualInput="true" title="Data de Início"
+    			        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+    				</div>
+    				<div class="form-grid-1" style="width:10%;">
+    					<h:outputLabel value="Data de Fim"/>
+    					<rich:calendar id="datafim"  converter="dateConverter" 
+    						datePattern="dd/MM/yyyy" maxlength="10" inputStyle="width: 80%;"
+    			        	value="#{programaMBean.areaConcentracao.dataExclusao}" 
+    			        	enableManualInput="true" title="Data de Fim"
+    			        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+    				</div>
+    			</div>
+    										
+    			<div class="form-container">		
+    				<div class="form-grid-4" align="center">
+    					<h:commandButton id="btnAddAreaConcentracao" value="Adicionar" styleClass="btn" title="Adicionar" 
+    						action="#{programaMBean.adicionarAreaConcentracao}" />
+    				</div>
+    			</div>
+            </c:if>
+			
+			<c:if test="#{not empty programaMBean.obj.areasConcentracaoPrograma}">
+				
+				<br/>
+				<div class="form-container">
+					<div class="area-legendas">
+						<span>
+	       					<h:outputText value="Legenda:"/>
+	       				</span>
+						<span>
+							<h:graphicImage value="/images/lupa.png"/>: Visualizar
+						</span>
+                        <c:if test="#{programaMBean.permiteAlterarDadosProgramaEmRede}">
+						<span>
+							<h:graphicImage value="/images/remover.png" /> : Remover
+						</span>
+                        </c:if>
+                        <c:if test="#{!programaMBean.permiteAlterarDadosProgramaEmRede}">
+                          <span>
+                            <h:graphicImage value="/images/remover_off.png" /> : Remover
+                          </span>
+                        </c:if>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<table class="listagem">									
+						<thead>													
+							<tr>											
+								<th>Nome</th>
+								<th width="15%">Data de Início</th>
+								<th width="15%">Data de Fim</th>
+								<th width="1%"/>											
+								<th width="1%"/>
+							</tr>
+						</thead>
+						<tbody>
+							<c:forEach items="#{programaMBean.obj.areasConcentracaoPrograma}" varStatus="i" var="areaConcentracao">
+								<tr>											
+									<td>
+										<h:inputText  value="#{areaConcentracao.nome}" style="width: 90%" maxlength="100" disabled="#{not programaMBean.isPermiteAlterarNomeArea(areaConcentracao)}"/>
+									</td>
+									<td>
+										<rich:calendar converter="dateConverter"   datePattern="dd/MM/yyyy" inputStyle="width: 75%;"
+											value="#{areaConcentracao.dataInclusao}" 
+											enableManualInput="true" title="Data de Início"
+											oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" 
+											disabled="#{not programaMBean.isPermiteAlterarVigenciaArea(areaConcentracao) or !programaMBean.permiteAlterarDadosProgramaEmRede}"/>
+									</td>
+									<td>
+										<rich:calendar converter="dateConverter"   datePattern="dd/MM/yyyy" inputStyle="width: 75%;"
+											value="#{areaConcentracao.dataExclusao}" 
+											enableManualInput="true" title="Data de Fim"
+											oninputkeypress="return formatarMascara(this,event,'##/##/####',10);" 
+											disabled="#{not programaMBean.isPermiteAlterarVigenciaArea(areaConcentracao) or !programaMBean.permiteAlterarDadosProgramaEmRede}"/>
+									</td>
+									<td>
+										<h:link outcome="/gestaoppg/programas/views/viewAreaConcentracao?popup=true&amp;id_area_concentracao=#{areaConcentracao.id}" 
+											rendered="#{areaConcentracao.id > 0}" rel="_blank"
+											onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:link>
+										<h:graphicImage value="/images/lupa_off.png" alt="Visualizar" title="Visualizar" rendered="#{areaConcentracao.id == 0}"/>
+									</td>
+									<td>
+										<h:commandLink action="#{programaMBean.removerAreaConcentracao}"  title="Remover" onclick="if(!removerInformacao()) return false" rendered="#{programaMBean.isPermiteRemoverArea(areaConcentracao) and programaMBean.permiteAlterarDadosProgramaEmRede}" >
+											<h:graphicImage url="/images/remover.png"/>
+											<f:param name="index" value="#{i.index}"/>
+										</h:commandLink>
+										<h:graphicImage url="/images/remover_off.png" rendered="#{not programaMBean.isPermiteRemoverArea(areaConcentracao) or !programaMBean.permiteAlterarDadosProgramaEmRede}"/>
+									</td>											
+								</tr>
+							</c:forEach>
+						</tbody>												
+					</table>	
+				</div>
+				
+			</c:if>
+				
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<formPrograma:navigationButtons nrAbaAtual="1"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

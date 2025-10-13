@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			
+			<h2>Relatório de Conferência de Docentes</h2>
+			
+			<table>
+				<tbody>
+					<tr>
+						<td>
+							<b><h:outputText value="Ano de Referência:"/></b>		
+						</td>
+						<td>
+							<h:outputText value="#{relatorioConferenciaProgramaMBean.ano}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td width="19%">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioDocenteConferenciaMBean.programaIes.instituicaoEnsino.nomeSigla}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td>
+							<b><h:outputText value="Programa:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioDocenteConferenciaMBean.programaIes.programa.descricao}"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			
+			<br/>
+
+			<c:if test="#{!relatorioConferenciaProgramaMBean.agruparDocenteCategoria}">
+				<table class="borda">
+					<tbody>
+					
+						<ui:repeat var="docente" value="#{relatorioDocenteConferenciaMBean.docentes}">
+							
+							<ui:include src="/coleta_online/relatorios/conferencia/conteudoRelatorioDocente.xhtml"/>
+							
+						</ui:repeat>
+					</tbody>
+				</table>
+			</c:if>
+			
+			<c:if test="#{relatorioConferenciaProgramaMBean.agruparDocenteCategoria}">
+				<table class="borda">
+					<tbody>
+					
+						<ui:repeat value="#{relatorioDocenteConferenciaMBean.mapaCategoriaDocente.keySet().toArray()}" var="categoriaDocente" >
+							
+							<tr>
+								<td style="background-color: #8B8989;">
+									<b><h:outputText value="#{categoriaDocente.denominacao}" /></b>
+								</td>
+							</tr>
+
+							
+							<ui:repeat value="#{relatorioDocenteConferenciaMBean.mapaCategoriaDocente.get(categoriaDocente).toArray()}" var="docente" >
+								<tr>
+									<td style="padding-left: 5px; padding-right: 5px;">
+										<table>
+											<tbody>
+												<ui:include src="/coleta_online/relatorios/conferencia/conteudoRelatorioDocente.xhtml"/>
+											</tbody>
+										</table>
+									</td>
+								</tr>
+							</ui:repeat>
+							
+							
+						</ui:repeat>
+						
+					</tbody>
+				</table>
+			</c:if>
+		</ui:define>
+	</ui:composition>
+
+</html>

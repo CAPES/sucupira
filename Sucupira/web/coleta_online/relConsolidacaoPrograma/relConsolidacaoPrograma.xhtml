@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+				<h2>Relatório de Consolidação de Programa</h2>
+
+				<table>
+					<tbody>
+						<tr>
+							<td width="19%"><b><h:outputText value="Instituição de Ensino:"/></b></td>
+							<td colspan="2"><h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.descricaoInstituicaoEnsino}" /></td>
+						</tr>
+						
+						<tr>
+							<td><b><h:outputText value="Programa:"/></b></td>
+							<td colspan="2"><h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.descricaoPrograma}"/></td>
+						</tr>
+						
+						<tr>
+							<td><b><h:outputText value="Ano de Referência:"/></b></td>
+							<td colspan="2"><h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.ano}" /></td>
+						</tr>
+					</tbody>
+				</table>
+
+				<br/>
+				<div class="form-container">						  
+					<div class="form-container">
+						<table>
+							<tr>
+								<td class="caption" colspan="3">Pessoas Envolvidas</td>
+							</tr>
+							<tbody>
+								<ui:repeat value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.discentes}" var="d">
+									<tr>
+										<td colspan="3" style="text-align: center; border-bottom: 1px dashed;">
+											<b><h:outputText value="Discentes de #{d.nomeGrauAcademico}"/></b>
+										</td>
+									</tr>
+									
+									<ui:repeat value="#{d.situacoes}" var="sit">
+										<tr>
+											<td colspan="3">
+												<b><h:outputText value="#{sit.nomeDiscenteSituacao}: "/></b>
+												<h:outputText value="#{sit.qtDiscente}" />
+											</td>
+										</tr>
+									</ui:repeat>
+									
+									<tr>
+										<td colspan="3" style="text-align: right;">											
+											<b><h:outputText value="Total de Discentes Ativos: "/></b>
+											<h:outputText value="#{d.totalAtivos}" />	
+										</td>																	
+									</tr>
+									
+									<tr>
+										<td colspan="3" style="text-align: right;">											
+											<b><h:outputText value="Total de Discentes Inativos: "/></b>
+											<h:outputText value="#{d.totalInativos}" />	
+										</td>																	
+									</tr>
+									
+									<tr>
+										<td colspan="3" style="text-align: right;">											
+											<b><h:outputText value="Total de Discentes: "/></b>
+											<h:outputText value="#{d.totalDiscente}" />	
+										</td>																	
+									</tr>
+									<tr>
+										<td colspan="3" style="text-align: left;">											
+											<b><h:outputText value="Tempo médio de titulação: "/></b>
+											<h:outputText value="#{d.tempoMedioTitulacao} meses" />	
+										</td>																	
+									</tr>
+								</ui:repeat>
+								
+								<tr><td colspan="3">&nbsp;</td></tr>
+								
+								<tr>																				
+									<td colspan="3" style="text-align: center; border-bottom: 1px dashed;">
+										<b><h:outputText value="Docentes"/></b>
+									</td>
+								</tr>
+								
+								<tr>
+									<td>
+										<b><h:outputText value="Docentes Permanentes: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.docente.qtPermanente}" />										
+									</td>									
+									<td>
+										<b><h:outputText value="Docentes Colaboradores: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.docente.qtColoborador}" />										
+									</td>
+									<td>
+										<b><h:outputText value="Docentes Visitantes: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.docente.qtVisitante}" />										
+									</td>
+								</tr>
+								
+								<tr>
+									<td colspan="3" style="text-align: right;">
+										<br/>
+										<b><h:outputText value="Total de Docentes: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.docente.qtTotalDocente}" />
+									</td>									
+								</tr>
+								
+								<tr><td colspan="3">&nbsp;</td></tr>
+								
+								<tr>																				
+									<td colspan="3" style="text-align: center; border-bottom: 1px dashed;">
+										<b><h:outputText value="Participantes Externos"/></b>
+									</td>
+								</tr>
+								
+								<tr>									
+									<td colspan="3" style="text-align: right;">
+										<b><h:outputText value="Total de Participantes Externos: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.qtParticipanteExterno}" />
+										<br/>										
+									</td>
+								</tr>	
+								
+								<tr><td colspan="3">&nbsp;</td></tr>
+								
+								<tr>																				
+									<td colspan="3" style="text-align: center; border-bottom: 1px dashed;">
+										<b><h:outputText value="Pós-Doc"/></b>
+									</td>
+								</tr>
+								
+								<tr>									
+									<td colspan="3" style="text-align: right;">
+										<b><h:outputText value="Total de Pós-Doc: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.qtPosDoc}" />
+										<br/>										
+									</td>
+								</tr>
+								
+								<tr><td colspan="3">&nbsp;</td></tr>
+								
+								<tr>																				
+									<td colspan="3" style="text-align: center; border-bottom: 1px dashed;">
+										<b><h:outputText value="Egressos"/></b>
+									</td>
+								</tr>
+								
+								<ui:repeat value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.grauAcademicoEgresso.keySet().toArray()}" var="grau">
+										<tr>
+											<td>
+												<b><h:outputText value="#{grau}"/></b>
+											</td>
+											<td>
+												<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.grauAcademicoEgresso.get(grau)}"/>
+											</td>
+										</tr>
+								</ui:repeat>
+								
+								<tr>									
+									<td colspan="3" style="text-align: right;">
+										<b><h:outputText value="Total de Egressos: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.totalEgressos}" />
+										<br/>										
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<br/>
+						
+						<table>
+							<tbody>
+								<tr>
+									<td class="caption" colspan="3">Assuntos do Programa</td>
+								</tr>
+								<tr>
+									<td colspan="3">
+										<b><h:outputText value="Disciplinas: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.qtDisciplina}" />	
+									</td>																	
+								</tr>
+								
+								<tr>
+									<td colspan="3">
+										<b><h:outputText value="Financiadores: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.qtFinanciador}" />	
+									</td>																	
+								</tr>
+								
+								<tr>
+									<td colspan="3">
+										<b><h:outputText value="Turmas: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.qtTurma}" />	
+									</td>																	
+								</tr>
+								
+								<tr>
+									<td colspan="3">
+										<b><h:outputText value="Turmas Associadas à Projetos de Cooperação entre Instituições: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.qtTurmaMinterDinter}" />	
+									</td>																	
+								</tr>
+							</tbody>
+						</table>
+						<br/>
+						
+						<table>
+							<tbody>
+								<tr>
+									<td class="caption" colspan="3">Contexto de Pesquisa</td>
+								</tr>
+								<tr>
+									<td colspan="3">
+										<b><h:outputText value="Áreas de Concentração: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.qtAreaConcentracao}" />	
+									</td>																	
+								</tr>
+								
+								<tr>
+									<td colspan="3">
+										<b><h:outputText value="Linhas de Pesquisa: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.qtLinhaPesquisa}" />	
+									</td>																	
+								</tr>
+								
+								<tr>
+									<td colspan="3">
+										<b><h:outputText value="Projetos de Pesquisa Em Andamento: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.qtProjetoAndamento}" />	
+									</td>																	
+								</tr>
+								
+								<tr>
+									<td colspan="3">
+										<b><h:outputText value="Projetos de Pesquisa Concluídos: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.qtProjetoConcluido}" />	
+									</td>																	
+								</tr>
+							</tbody>
+						</table>
+						<br/>
+						
+						<ui:repeat var="p" value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.producoes}">
+							<table>
+								<tbody>
+									<tr>
+										<td class="caption" colspan="3">Produção #{p.nomeTipo}</td>
+									</tr>
+									<tr>
+										<td>		
+											<b><h:outputText value="Produção "/></b>
+											<h:outputText value="#{p.qtAutorDiscente}" />
+											<b><h:outputText value=" com participação de discentes"/></b>																													
+										</td>									
+										<td colspan="2">
+											<b><h:outputText value="Produção "/></b>
+											<h:outputText value="#{p.qtAutorNaoDiscente}" />
+										    <b><h:outputText value=" sem participação de discentes"/></b>
+										</td>
+									</tr>
+									<!-- 21/07/21 -->										
+									<tr>
+									<td colspan="2">
+											<b><h:outputText value="Produção "/></b>
+											<h:outputText value="#{p.qtAutorEgresso}" />
+										    <b><h:outputText value=" com participação de egressos"/></b>
+										</td>
+									
+									</tr>
+									<tr>
+										<td colspan="3" style="text-align: right;">
+											<br/>
+											<b><h:outputText value="Total de Produções: "/></b>
+											<h:outputText value="#{p.qtProducao}" />
+										</td>									
+									</tr>
+								</tbody>
+							</table>
+							<br/>
+						</ui:repeat>
+						
+						<table>
+							<tbody>
+								<tr>
+									<td class="caption" colspan="3">Trabalhos de Conclusão de Curso</td>
+								</tr>
+								<ui:repeat var="t" value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.trabalhos}">
+									<tr>
+										<td>
+											<b><h:outputText value="#{t.nomeGrauAcademico}: "/></b>
+											<h:outputText value="#{t.qtTrabalhoConclusao}"/>
+										</td>
+									</tr>
+								</ui:repeat>
+								
+								<tr>
+									<td colspan="3" style="text-align: right;">
+										<br/>
+										<b><h:outputText value="Total de Trabalhos de Conclusão: "/></b>
+										<h:outputText value="#{relConsolidacaoProgramaMBean.consolidacaoProgramaDTO.totalTrabalhoConclusao}" />
+									</td>									
+								</tr>																							
+							</tbody>
+						</table>
+						<br/>						
+					</div>					
+				</div>
+		</ui:define>
+	</ui:composition>
+</html>

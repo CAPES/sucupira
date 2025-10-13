@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Consulta de Programas</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+					<sucupira:filtrosConsultaAvaliacaoProgramas mBean="#{consultadorAvaliacaoProgramaConsultorMBean}"/>
+						
+						<div class="form-grid-4" >
+							<h:panelGroup id="listaPrograma" rendered="#{not empty consultadorAvaliacaoProgramaConsultorMBean.listaProgramas}">
+								<div class="form-container" >
+									<br/>
+									<h:panelGroup styleClass="area-legendas">
+										<span>
+			   								<h:outputText value="Legenda:"/>
+			   							</span>
+										<span>
+											<h:graphicImage value="/images/lupa.png"/>: Visualizar
+										</span>
+									</h:panelGroup>
+									
+									<div class="titulo">
+										Programas
+									</div>
+									
+									<table class="listagem">
+										<thead>
+											<tr>
+												<th>Programa</th>
+												<th>Instituição de Ensino</th>
+												<th>Área de Avaliação</th>
+												<th>Área Básica</th>
+												<th>Modalidade</th>
+												<th>Situação do Programa</th>
+												<th>Situação da Avaliação</th>
+												<th>Anos Avaliados</th>
+												<th></th>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="avalPrograma" value="#{consultadorAvaliacaoProgramaConsultorMBean.listaProgramas}">
+												<tr>
+													<td><h:outputText value="#{avalPrograma.programa.descricao}" /></td>
+													<td><h:outputText value="#{avalPrograma.programa.iesPrincipal.sgInstituicaoEnsino}" /></td>
+													<td><h:outputText value="#{avalPrograma.programa.areaConhecimento.areaAvaliacao.nome}"/></td>
+													<td><h:outputText value="#{avalPrograma.programa.areaConhecimento.nome}" /></td>
+													<td><h:outputText value="#{avalPrograma.programa.modalidade.nome}" /></td>
+													<td><h:outputText value="#{avalPrograma.programa.situacaoPrograma.tipoSituacao.denominacao}" /></td>
+													<td><h:outputText value="#{avalPrograma.situacao.tipo.descricao}" /></td>
+													<td>
+														<ui:repeat var="calendario" value="#{consultadorAvaliacaoProgramaConsultorMBean.periodo.calendarioEventos}">
+															<h:panelGroup rendered="#{consultadorAvaliacaoProgramaConsultorMBean.mapaColetaCalendario[avalPrograma.programa].containsKey(calendario)}">
+																<h:link outcome="/coleta_online/envioColeta/dadosFotoEnvioColeta?popup=true" value="#{calendario.anoBase}" title="Visualização do envio #{calendario.anoBase}"
+																	rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																	<f:param value="#{consultadorAvaliacaoProgramaConsultorMBean.mapaColetaCalendario[avalPrograma.programa][calendario]}" 
+																		name="id_add_programa" />
+																</h:link>
+																<h:commandLink action="#{consultadorAvaliacaoProgramaConsultorMBean.gerarRelatorio}" target="_blank" 
+																	title="Relatório de envio #{calendario.anoBase}">
+																	<h:graphicImage value="/images/relatorio.png" alt="Relatório de envio #{calendario.anoBase}" title="Relatório de envio #{calendario.anoBase}"/>
+																	<f:param name="calendario" value="#{calendario.id}"/>
+																	<f:param name="programa"  value="#{avalPrograma.programa.id}"/>
+																</h:commandLink>
+																<br />
+															</h:panelGroup>
+														</ui:repeat>
+													</td>
+													<td>
+														<h:link outcome="/gestaoppg/programas/views/viewPrograma?popup=true&amp;id_programa=#{avalPrograma.programa.id}" rel="_blank"
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:link>
+													</td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+									
+									<br />
+									
+									<sucupira:paginacao valueMBean="#{consultadorAvaliacaoProgramaConsultorMBean}" reRender="listaPrograma"  />
+								</div>
+							</h:panelGroup>
+						</div>
+						
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

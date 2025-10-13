@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Proposta de Projetos de Cooperação entre Instituições</li>
+				<li>Consultar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				<sucupira:filtrosConsultasMinterDinter/>
+				
+				<h:panelGroup id="propostas" layout="block" rendered="#{not empty consultadorPropostaMinterDinterMBean.mapaPropostas}">
+					<div class="grid_16 painel azul">
+			        	<div class="conteudo-painel">
+			        		<div class="area-legendas">
+								<c:if test="#{consultadorPropostaMinterDinterMBean.visualizar or !consultadorPropostaMinterDinterMBean.relatorio}">
+									<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</span>
+								</c:if>
+								<c:if test="#{consultadorPropostaMinterDinterMBean.responder || consultadorPropostaMinterDinterMBean.homologar || consultadorPropostaMinterDinterMBean.analisar || consultadorPropostaMinterDinterMBean.operacao}">
+									<span>
+										<h:graphicImage value="/images/selecionar.png" />
+										 :
+										<h:outputText rendered="#{consultadorPropostaMinterDinterMBean.analisar}" value="Analisar "/>
+										<h:outputText rendered="#{consultadorPropostaMinterDinterMBean.homologar}" value="Homologar "/>
+										<h:outputText rendered="#{consultadorPropostaMinterDinterMBean.responder}" value="Responder "/>
+										<h:outputText rendered="#{consultadorPropostaMinterDinterMBean.operacao}" value="#{consultadorPropostaMinterDinterMBean.textoOperacao}" />
+									</span>
+								</c:if>
+							</div>
+							
+							<div class="form-container">
+								<table class="listagem tablesorter">
+									<caption>Propostas</caption>
+								</table>
+								<div class="form-container">
+								</div>
+								<table class="listagem tablesorter">
+									<ui:repeat value="#{consultadorPropostaMinterDinterMBean.mapaPropostas.keySet().toArray()}" var="ies" >
+										
+										<c:set var="propostas" value="#{consultadorPropostaMinterDinterMBean.mapaPropostas[ies]}"/>
+										
+										<tr>
+											<td>
+												<div class="titulo cinza">
+													<b><h:outputText value="#{ies.nomeSigla}"/> - <h:outputText value="#{propostas.size()}"/></b>
+												</div>
+												
+												<table class="listagem tablesorter">
+													<thead>
+														<tr>
+															<th class="noSorter">Número/Ano</th>
+															<th>Programa</th>
+															<th>Área de Avaliação</th>
+															<th>IES Promotora</th>
+															<th>IES Receptora</th>
+															<th>Tipo</th>
+															<th>Situação</th>
+															<c:if test="#{consultadorPropostaMinterDinterMBean.exibirAvaliacao}">
+																<th>Comissão</th>
+															</c:if>
+															<th class="noSorter"></th>
+															<c:if test="#{consultadorPropostaMinterDinterMBean.operacao}">
+																<th class="noSorter"></th>
+															</c:if>
+														</tr>
+													</thead>
+													<ui:repeat var="p" value="#{propostas}">
+														
+														<tr>
+															<td>
+																<h:outputText value="#{p.numeroAno}"/>
+															</td>
+															<td>
+																<h:outputText value="#{p.programa.nome}"/>
+															</td>
+															<td>
+																<h:outputText value="#{p.programa.areaConhecimento.areaAvaliacao.nome}"/>
+															</td>
+															<td>
+																<h:outputText value="#{p.iesPromotora.nomeSigla}"/>
+															</td>
+															<td>
+																<h:outputText value="#{p.iesReceptora.nomeSigla}"/>
+															</td>
+															<td>
+																<h:outputText value="#{p.tipo}"/>
+															</td>
+															<td style="text-align: center;" nowrap="nowrap">
+																<h:outputText value="#{p.situacao.tipo.nome}"/>
+															</td>
+															<c:if test="#{consultadorPropostaMinterDinterMBean.exibirAvaliacao}">
+																<td>
+																	<b>NAFA</b>:<h:outputText value="#{consultadorPropostaMinterDinterMBean.getNotaAprovacaoFichaComissao(p.id).first}"/>
+																	<br />
+																	<b>Apr</b>:<h:outputText value="#{consultadorPropostaMinterDinterMBean.getNotaAprovacaoFichaComissao(p.id).second}"/>
+																</td>
+															</c:if>
+															<td class="noSorter">
+																<h:commandLink action="#{consultadorPropostaMinterDinterMBean.visualizar(p)}">
+																	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+																</h:commandLink>
+															</td>
+															
+															<c:if test="#{consultadorPropostaMinterDinterMBean.operacao}">
+																<td class="noSorter">
+																	<h:commandLink action="#{consultadorPropostaMinterDinterMBean.selecionar(p)}">
+																		<h:graphicImage value="/images/selecionar.png" alt="#{consultadorPropostaMinterDinterMBean.textoOperacao}" title="#{consultadorPropostaMBean.textoOperacao}"/>
+																	</h:commandLink>
+																</td>
+															</c:if>
+														</tr>
+													</ui:repeat>
+												</table>
+												<br/>
+											</td>
+										</tr>
+									</ui:repeat>
+								</table>
+								<c:if test="#{consultadorPropostaMinterDinterMBean.exibirAvaliacao}">
+									<table>
+										<caption>Legenda</caption>
+										<tr>
+											<td><b>NAFA</b> : Nota Atribuida a Ficha de Avaliação</td>
+										</tr>
+										<tr>
+											<td><b>Apr</b> : Aprovada</td>
+										</tr>
+									</table>
+								</c:if>
+								<sucupira:paginacao  valueMBean="#{consultadorPropostaMinterDinterMBean}" reRender="propostas" />
+					        </div>
+				        </div>
+					</div>
+				</h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

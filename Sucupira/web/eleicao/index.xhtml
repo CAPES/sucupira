@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo ultimoLink="#{true}">
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form styleClass="formAbas">
+				<div class="grid_16 painel">
+					<div class="conteudo-painel">
+						<ul class="nav-tabs">
+							<li><a id="aba1" href="#aba1">Cadastros</a></li>
+							
+							<h:panelGroup rendered="#{moduloEleicaoMBean.permissaoGerenciar}">
+								<li><a id="aba2" href="#aba2">Consultas e Relatórios</a></li>
+							</h:panelGroup>
+						</ul>
+						
+						<div class="abas-conteudo">
+                    			<div id="aba1" class="aba">
+								<span id="operacoes-subsistema" class="reduzido">
+									<ul>
+										<h:panelGroup rendered="#{moduloEleicaoMBean.permissaoGerenciar}">
+											<li>Definir Público
+												<ul>
+													<li>
+														<h:commandLink id="cadDefinirPublico" action="#{definirPublicoMBean.preCadastrar}" value="Cadastrar"/>
+													</li>
+													<li>
+														<h:commandLink id="listarDefinirPublico" action="#{definirPublicoMBean.listar}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+											<li>Definir Indicáveis
+												<ul>
+													<li>
+														<h:commandLink id="cadDefinirIndicaveis" action="#{definirIndicaveisMBean.preCadastrar}" value="Cadastrar"/>
+													</li>
+													<li>
+														<h:commandLink id="listarDefinirIndicaveis" action="#{definirIndicaveisMBean.listar}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+											
+											<li>Evento de Indicação
+												<ul>
+													<li>
+														<h:commandLink id="cadastroEventoIndicacao" action="#{eventoIndicacaoMBean.preCadastrar}" value="Cadastrar"/>
+													</li>
+													<li>
+														<h:commandLink id="listarEventoIndicacao" action="#{eventoIndicacaoMBean.listar}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+<!-- 										<h:panelGroup rendered="#{moduloEleicaoMBean.permissaoIndicar}"> -->
+<!-- 											<li>Indicar Coordenador de Área -->
+<!-- 												<ul> -->
+<!-- 													<li> -->
+<!-- 														<h:commandLink id="listarIndicarCoordenadorArea" action="#{indicarCoordenadorAreaMBean.iniciar}" value="Indicar"/> -->
+<!-- 													</li> -->
+<!-- 												</ul> -->
+<!-- 											</li> -->
+<!-- 										</h:panelGroup> -->
+									</ul>
+								</span>
+							</div>
+							
+							<h:panelGroup rendered="#{moduloEleicaoMBean.permissaoGerenciar}">
+								<div id="aba2" class="aba">
+									<span id="operacoes-subsistema" class="reduzido">
+										<ul>
+											<li>Relatórios
+												<ul>
+													<li>
+														<h:commandLink id="relatorioIndicadosArea" action="#{relatorioIndicacaoAreaMBean.iniciar}" value="Indicados por Área"/>
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</span>
+								</div>
+							</h:panelGroup>
+						</div>
+					</div>
+				</div>
+			</h:form>
+			
+			<script type="text/javascript">
+				configurarAbas(".formAbas");
+			</script>
+			
+			<ui:param name="aba" value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba'): 'aba1'}" />
+			
+			<script type="text/javascript">
+				exibirAba(#{aba});
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

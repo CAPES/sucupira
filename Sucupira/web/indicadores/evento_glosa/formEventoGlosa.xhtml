@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Evento de Glosa</li>
+				<li>Cadastrar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{eventoGlosaMBean.voltarListagem}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Eventos de Glosa
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="form-container">
+							<div class="titulo">
+								Dados Básicos
+							</div>
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio">	
+									<h:outputLabel for="nome" value="Nome do Evento"/>
+									<h:inputText id="nome" label="Nome do Evento" maxlength="200"  value="#{eventoGlosaMBean.obj.nome}"/>
+								</div>
+							</div>
+														
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio">	
+									<h:outputLabel for="Data Inicial" value="Data Inicial"/>
+									<rich:calendar converter="dateConverter" id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 40%;" maxlength="10" 
+										disabled="#{eventoGlosaMBean.eventoUsado}"
+							        	value="#{eventoGlosaMBean.obj.dataInicial}"  
+							        	enableManualInput="true" title="Data Inicial"
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+
+								<div class="form-grid-1 obrigatorio">	
+									<h:outputLabel for="Data Final" value="Data Final"/>
+									<rich:calendar converter="dateConverter" id="final" datePattern="dd/MM/yyyy" inputStyle="width: 40%;" maxlength="10"
+							        	value="#{eventoGlosaMBean.obj.dataFinal}" 
+							        	enableManualInput="true" title="Data Final"
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio">
+									<h:outputLabel value="Ano Base"/>
+									<h:inputText value="#{eventoGlosaMBean.ano}" id="anoBase" label="Ano Base" size="4" maxlength="4" alt="ano" style="width: 20%;"/>
+									<h:commandLink id="adicionar" actionListener="#{eventoGlosaMBean.adicionarAno}">
+										<h:graphicImage value="/images/adicionar.png" alt="Adicionar Ano Base" title="Adicionar Ano Base"/>
+									</h:commandLink>
+								</div>
+							</div>
+							
+							<h:panelGroup rendered="#{not empty eventoGlosaMBean.anos}">
+								<div class="form-container">
+									<div class="form-grid-4">
+										<table class="listagem tablesorter">
+											<caption>Anos Base</caption>
+										</table>
+										<div class="form-container">
+											<c:forEach var="a" items="#{eventoGlosaMBean.anos}">
+												<div class="form-grid-1" style="width: 5%;">
+													<b><h:outputText value="#{a.ano}"/></b>
+													<h:commandLink actionListener="#{eventoGlosaMBean.removerAno(a)}">
+														<h:graphicImage value="/images/remover.png" width="25%" alt="Remover Ano Base" title="Remover Ano Base"/>
+													</h:commandLink>
+												</div>
+											</c:forEach>
+										</div>
+									</div>
+								</div>
+							</h:panelGroup>
+															
+							<div class="form-container">
+								<div class="form-grid-4 obrigatorio">	
+									<h:outputLabel for="descricao" value="Descrição do Evento"/>
+									<h:inputTextarea id="descricao" rows="10"
+									 label="Descrição do Evento" maxlength="4000"  value="#{eventoGlosaMBean.obj.descricao}"
+									 onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');"
+									 onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');"
+									 onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdDescricao');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdDescricao">${empty eventoGlosaMBean.obj.descricao.length() ? '0' : eventoGlosaMBean.obj.descricao.length()}</span>/4000
+							
+								</div>
+							</div>
+								
+								
+							<div class="form-container">
+								<div class="form-grid-4">
+									<table class="listagem tablesorter">
+										<caption>Áreas de Avaliação</caption>
+										<thead>
+											<tr>
+												<th class="noSorter">
+													<h:selectBooleanCheckbox onclick="checkAll(this, 'area')"/>
+												</th>
+												<th class="noSorter">Nome</th>
+											</tr>
+										</thead>
+										<c:forEach var="a" items="#{eventoGlosaMBean.areas}">
+											<tr>
+												<td>
+													<h:selectBooleanCheckbox styleClass="area" 
+														disabled="#{a.disable}"
+														value="#{eventoGlosaMBean.checkedAreas[a]}" 
+														checked="#{eventoGlosaMBean.checkedAreas[a]}" />
+												</td>
+												<td>
+													<h:outputText value="#{a.nome}"/>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+								</div>
+							</div>							
+						</div>
+						<br />
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Cadastrar" action="#{eventoGlosaMBean.cadastrar}" rendered="#{eventoGlosaMBean.obj.id == 0}"/>
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Alterar" action="#{eventoGlosaMBean.alterar}" rendered="#{eventoGlosaMBean.obj.id != 0}"/>
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" action="#{eventoGlosaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+					</div>
+				</div>
+				
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

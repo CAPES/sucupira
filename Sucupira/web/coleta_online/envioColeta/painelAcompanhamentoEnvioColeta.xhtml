@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_portal.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Painel de Acompanhamento do Envio dos Dados do Coleta</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form id="form">
+
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+
+					<div class="titulo">Dados da Consulta</div>
+				
+					<h:messages for="btnConsultar" warnClass="mensagem aviso" errorClass="mensagem erro" id="mensagens"/>
+
+					<div class="form-container">
+						<div class="form-grid-3 obrigatorio">
+							<h:outputLabel value="Calendário:" onclick="check('form:checkCalendario')"/>
+							<h:selectOneMenu id="calendario" value="#{painelAcompanhamentoEnvioColetaMBean.idCalendario}">
+								<f:selectItems value="#{comboBoxMBean.calendariosColeta}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{painelAcompanhamentoEnvioColetaMBean.acessoProReitor}">
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel value="Instituição de Ensino:"/>
+								<h:selectOneMenu id="instituicao" value="#{painelAcompanhamentoEnvioColetaMBean.idIes}">
+									<f:selectItems value="#{portalColetaOnlineMBean.instituicoesProReitor}"/>
+									<f:ajax execute="@this" render="programa" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{painelAcompanhamentoEnvioColetaMBean.acessoDav}">
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel value="Instituição de Ensino Superior:"/>
+								<sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									valueId="#{painelAcompanhamentoEnvioColetaMBean.idIes}" reRender=":form:programa" />
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<div class="form-grid-3 obrigatorio">
+							<h:outputLabel value="Programa:"/>
+							<h:selectOneMenu id="programa" value="#{painelAcompanhamentoEnvioColetaMBean.idPrograma}">
+								<f:selectItems value="#{painelAcompanhamentoEnvioColetaMBean.programas}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							 <a4j:commandButton id="btnConsultar" styleClass="btn" value="Consultar" execute="calendario programa instituicao" render="mensagens quadro"
+								actionListener="#{painelAcompanhamentoEnvioColetaMBean.carregaPainel}" style="width: 15%;" status="quadro"/>	
+											
+							<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+								action="#{painelAcompanhamentoEnvioColetaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+						</div>
+					</div>
+					<h:panelGroup id="quadro">
+						<div class="form-container">
+							
+							<a4j:status name="quadro">
+								
+								<f:facet name="start">
+									<h:graphicImage url="/images/ajax-loader.gif" />
+								</f:facet>
+								
+								<f:facet name="stop">
+									<br />
+									<h:panelGroup rendered="#{not empty painelAcompanhamentoEnvioColetaMBean.entidades}">
+										<div class="titulo-demonstrativo">Painel</div>
+										
+										<table class="listagem">
+											<thead>
+												<tr>
+													<th colspan="2"></th>
+													<h:panelGroup rendered="#{painelAcompanhamentoEnvioColetaMBean.acessoDav}">
+														<th></th>
+													</h:panelGroup>
+													<th colspan="4" style="text-align: center;">Situações</th>
+												</tr>
+												<tr>
+													<th>Programa</th>
+													<h:panelGroup rendered="#{painelAcompanhamentoEnvioColetaMBean.acessoDav}">
+														<th>Clientela</th>
+													</h:panelGroup>
+													<th>Data/Hora de Envio</th>
+													<h:panelGroup rendered="#{painelAcompanhamentoEnvioColetaMBean.mostrarDataHomologacao}"> 
+														<th>Data/Hora da Homologação</th>
+													</h:panelGroup>
+													<th style="text-align: center;">Enviada</th>
+													<th style="text-align: center;">Homologado pela Pró-Reitoria</th>
+													<th style="text-align: center;">Retornada</th>
+													<th style="text-align: center;">Negada</th>
+												</tr>
+											</thead>
+										
+											<tbody>
+												<ui:repeat var="envio" value="#{painelAcompanhamentoEnvioColetaMBean.entidades}">
+													<tr>
+														<td>
+															<h:link outcome="/coleta_online/envioColeta/dadosFotoEnvioColeta?popup=true" value="#{envio.nomeCodigoPrograma}" rendered="#{envio.idEnvio > 0}"
+																rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																<f:param value="#{envio.idEnvio}" name="id_add_programa" />
+															</h:link>
+															<h:outputText value="#{envio.nomeCodigoPrograma}" rendered="#{envio.idEnvio == 0}" />
+														</td>
+														
+														<h:panelGroup rendered="#{painelAcompanhamentoEnvioColetaMBean.acessoDav}">
+															<td>
+																<h:outputText value="#{envio.nomeClientela}" />
+															</td>
+														</h:panelGroup>
+														
+														<td>
+															<h:outputText value="#{envio.dataEnvio}" >
+																<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss"/>
+															</h:outputText>
+														</td>
+														
+														<h:panelGroup rendered="#{painelAcompanhamentoEnvioColetaMBean.mostrarDataHomologacao}">
+															<td>
+																<h:outputText rendered="#{painelAcompanhamentoEnvioColetaMBean.existeSituacaoHomologada(envio.idEnvio)}"
+																value="#{painelAcompanhamentoEnvioColetaMBean.getDataSituacaoHomologada(envio.idEnvio)}" >
+																	<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss"/>
+																</h:outputText>
+															</td>
+														</h:panelGroup>
+														
+														
+														<h:panelGroup rendered="#{envio.idEnvio > 0}">
+															
+															<td style="text-align: center;" bgcolor="#{painelAcompanhamentoEnvioColetaMBean.existeSituacaoNegada(envio.idEnvio) ? '#F2DEDE' : (painelAcompanhamentoEnvioColetaMBean.existeSituacaoRetornada(envio.idEnvio) ? '#FCF8E3' : '#DFF0D8')}">
+																<h:panelGroup rendered="#{painelAcompanhamentoEnvioColetaMBean.existeSituacaoEnviada(envio.idEnvio)}">
+																	<h:graphicImage value="/images/ico-sucesso.png" />
+																</h:panelGroup>
+															</td>
+															<td style="text-align: center;" bgcolor="#{painelAcompanhamentoEnvioColetaMBean.existeSituacaoNegada(envio.idEnvio) ? '#F2DEDE' : (painelAcompanhamentoEnvioColetaMBean.existeSituacaoRetornada(envio.idEnvio) ? '#FCF8E3' : '#DFF0D8')}">
+																<h:panelGroup rendered="#{painelAcompanhamentoEnvioColetaMBean.existeSituacaoHomologada(envio.idEnvio)}">
+																	<h:graphicImage value="/images/ico-sucesso.png" />
+																</h:panelGroup>
+															</td>
+															<td style="text-align: center;" bgcolor="#{painelAcompanhamentoEnvioColetaMBean.existeSituacaoNegada(envio.idEnvio) ? '#F2DEDE' : (painelAcompanhamentoEnvioColetaMBean.existeSituacaoRetornada(envio.idEnvio) ? '#FCF8E3' : '#DFF0D8')}">
+																<h:panelGroup rendered="#{painelAcompanhamentoEnvioColetaMBean.existeSituacaoRetornada(envio.idEnvio)}">
+																	<h:graphicImage value="/images/ico-sucesso.png" />
+																</h:panelGroup>
+															</td>
+															<td style="text-align: center;" bgcolor="#{painelAcompanhamentoEnvioColetaMBean.existeSituacaoNegada(envio.idEnvio) ? '#F2DEDE' : (painelAcompanhamentoEnvioColetaMBean.existeSituacaoRetornada(envio.idEnvio) ? '#FCF8E3' : '#DFF0D8')}">
+																<h:panelGroup rendered="#{painelAcompanhamentoEnvioColetaMBean.existeSituacaoNegada(envio.idEnvio)}">
+																	<h:graphicImage value="/images/ico-sucesso.png" />
+																</h:panelGroup>
+															</td>
+														</h:panelGroup>
+														<h:panelGroup rendered="#{envio.idEnvio == 0}">
+															<td style="text-align: center;" bgcolor="#FCF8E3">
+																<h:graphicImage value="/images/ico-aviso.png" title="#{envio.situacaoFila}" alt="#{envio.situacaoFila}"/>
+															</td>
+															<td colspan="3" style="text-align: center;" bgcolor="#FCF8E3">
+															</td>
+														</h:panelGroup>
+													</tr>
+												</ui:repeat>
+											</tbody>
+										
+										</table>
+										
+									</h:panelGroup>
+								</f:facet>
+								
+							</a4j:status>
+							
+						</div>
+					</h:panelGroup>
+
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

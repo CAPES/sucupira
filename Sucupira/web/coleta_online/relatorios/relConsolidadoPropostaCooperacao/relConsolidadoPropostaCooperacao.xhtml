@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+<ui:composition template="/layout/base_relatorio.xhtml">
+	<ui:define name="conteudo_relatorio">
+		<c:forEach items="#{relatorioConsolidadoPCIMBean.mapRegistros.keySet()}" var="chave">
+		
+			<ui:repeat var="proposta" value="#{relatorioConsolidadoPCIMBean.mapRegistros.get(chave)}">
+				<div align="center">
+					<h1>RELATÓRIO CONSOLIDADO DE PROJETOS DE COOPERAÇÃO ENTRE INSTITUIÇÕES - PCI</h1>
+				</div>
+				
+				<table align="center">
+					<div>
+					<tr align="center">
+						<td colspan="4" style="width: 18%" >
+						<div class="titulo cinza" align="center">	
+							<b><h:outputText value="IDENTIFICAÇÃO DO PROJETO"/></b>
+						</div>
+						</td>
+					</tr>
+					</div>
+					<tr>
+						<td style="width: 100%">
+							<div class="titulo cinza" align="left">	
+								<h:outputText value="#{relatorio}" />
+								<b><h:outputText value="NÚMERO/ANO:"/> &nbsp; <h:outputText value="#{proposta.codigoProposta}"/></b>
+							</div>	
+						</td>
+					</tr>
+					<tr>
+						<td>
+						<div class="titulo cinza" align="left">
+							<b><h:outputText value="Tipo de projeto:"/>&nbsp;</b><h:outputText value="#{proposta.tipoSolicitacao.descricao}"/>
+						
+						</div>
+						</td>
+					</tr>
+				</table>
+				<table>
+					<tr>
+						<td colspan="4" style="width: 100%" >
+							<h:outputText value="Instituição Promotora:"/>&nbsp;<b> <h:outputText value="#{proposta.instituicaoEnsinoPromotora}"/>(<h:outputText value="#{proposta.siglaIesPromotora}"/>) </b>
+						</td>
+					</tr>
+					
+					<tr>
+						<td colspan="4" style="width: 100%" >
+							<h:outputText value="Instituição Receptora:"/>&nbsp;<b> <h:outputText value="#{proposta.instituicaoEnsinoReceptora}"/>(<h:outputText value="#{proposta.siglaIesReceptora}"/>) </b>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="4" style="width: 100%" >
+							<h:outputText value="Coordenador(a) do Programa Promotor: "/> &nbsp;<b> <h:outputText value="#{proposta.nomeCoordenadorProgramaPromotor}"/></b>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="6" style="width: 100%" >
+							<h:outputText value="Coordenador(a) do Projeto na Instituição Promotora: "/> &nbsp;<b><h:outputText value="#{proposta.nomeCoordenadorProjetoInstituicaoPromotora}"/></b>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="6" style="width: 100%" >
+							<h:outputText value="Coordenador(a) do Projeto na Instituição Receptora: "/>&nbsp;<b><h:outputText value="#{proposta.nomeCoordenadorProjetoInstituicaoReceptora}"/></b>
+						</td>
+					</tr>
+					
+					<tr>
+						<td style="width: 18%" >
+							<h:outputText value="Data de Início: "/>&nbsp;<b><h:outputText value="#{proposta.dataInicio}"/></b>
+						</td>
+						<td style="width: 18%" >
+							<h:outputText value="Data de Fim: "/>&nbsp;<b><h:outputText value="#{proposta.dataFim}"/></b>
+						</td>
+						
+					</tr>
+					<tr>
+						<td style="width: 18%" >
+							<h:outputText value="Número de vagas: "/>&nbsp;<b><h:outputText value="#{proposta.numeroVagas}"/> </b>
+						</td>
+						<td style="width: 18%" >
+							<h:outputText value="Local de Execução: "/>&nbsp;<b><h:outputText value="#{proposta.localExecucao}"/></b>
+						</td>
+						
+					</tr>
+					
+				</table>
+				
+				<br></br>
+				
+				<table>
+					<tr>
+						<td colspan="4"><b>Disciplinas ofertadas no projeto</b></td>
+					</tr>
+					<tr>
+						<td class="caption" width="15%">Período/Ano</td>
+						<td class="caption">Disciplinas</td>
+						<td class="caption">Docente</td>
+						<td class="caption" width="20%">Cursos</td>
+					</tr>
+					<ui:repeat var="disciplina" value="#{proposta.listaDisciplinas}">
+						<tr>
+							<td><h:outputText value="#{disciplina.periodoAno}"/></td>
+							<td><h:outputText value="#{disciplina.disciplina}"/></td>
+							<td><h:outputText value="#{disciplina.docente}"/></td>
+							<td><h:outputText value="#{disciplina.curso}"/></td>
+						</tr>
+					</ui:repeat>
+				</table>
+				
+				<br></br>
+				
+				<table>
+					<tr>
+						<td colspan="4"><b>Docentes que atuam/atuaram no projeto</b></td>
+					</tr>
+					<tr>
+						<td class="caption">Nome</td>
+						<td class="caption">Categoria</td>
+						<td class="caption">Período de Atuação</td>
+					</tr>
+					<ui:repeat var="docente" value="#{proposta.listaDocentesParticipantesPCI}">
+						<tr>
+							<td><h:outputText value="#{docente.nomeDocente}"/></td>
+							<td><h:outputText value="#{docente.categoriaDocente}"/></td>
+							<td><h:outputText value="#{docente.periodoAtuacao}"/></td>
+						
+						</tr>
+					</ui:repeat>
+				</table>
+				
+				<br></br>
+				
+				<table>
+					<tr>
+						<td colspan="4"><b>Discentes participantes do projeto</b></td>
+					</tr>
+					<tr>
+						<td class="caption">Nome</td>
+						<td class="caption">Orientador</td>
+						<td class="caption" width="18%">Nível</td>
+						<td class="caption" width="20%">Situação</td>
+					</tr>
+					<ui:repeat var="discente" value="#{proposta.listaDiscentesParticipantePCI}">
+						<tr>
+							<td ><h:outputText value="#{discente.nomeDiscente}"/></td>
+							<td><h:outputText value="#{discente.orientador}"/></td>
+							<td><h:outputText value="#{discente.nivel}"/></td>
+							<td><h:outputText value="#{discente.situacao}"/></td>
+						
+						</tr>
+					</ui:repeat>
+				</table>
+				
+				<br></br>
+				
+				<table>
+					<tr>
+						<td colspan="4"><b>Projetos de Pesquisa com participação de discentes do projeto</b></td>
+					</tr>
+					<tr>
+						<td class="caption">Nome do Projeto</td>
+						<td class="caption">Linha de pesquisa</td>
+						<td class="caption">Área de Concentração</td>
+						<td class="caption">Natureza do projeto</td>
+						<td class="caption">Situação Ano</td>
+					</tr>
+					<ui:repeat var="projeto" value="#{proposta.listaProjetosPesquisaDiscentePCI}">
+						<tr>
+							<td width="25%"><h:outputText value="#{projeto.nomeDoProjeto}"/></td>
+							<td width="20%"><h:outputText value="#{projeto.linhaPesquisa}"/></td>
+							<td width="20%"><h:outputText value="#{projeto.areaConcentracao}"/></td>
+							<td width="15%"><h:outputText value="#{projeto.naturezaProjeto}"/></td>
+							<td width="15%"><h:outputText value="#{projeto.situacaoAno}"/></td>
+						</tr>
+					</ui:repeat>
+				</table>
+				
+				<br></br>
+				
+				<table>
+					<tr>
+						<td colspan="4"><b>Trabalhos de conclusão dos discentes participantes do projeto</b></td>
+					</tr>
+					<tr>
+						<td class="caption">Título</td>
+						<td class="caption">Autor</td>
+						<td class="caption">Tipo de Trabalho de Conclusão</td>
+						<td class="caption">Data de Defesa</td>
+					</tr>
+					<ui:repeat var="trabalho" value="#{proposta.listaTrabalhoConclusaoDiscentePCI}">
+						<tr>
+							<td width="30%"><h:outputText value="#{trabalho.titulo}"/></td>
+							<td width="20%"><h:outputText value="#{trabalho.autor}"/></td>
+							<td width="15%"><h:outputText value="#{trabalho.tipoTrabalhoConclusao}"/></td>
+							<td width="15%"><h:outputText value="#{trabalho.dataDefesa}"/></td>
+						</tr>
+					</ui:repeat>
+				</table>
+				
+				<br></br>
+				
+				<table>
+					<tr>
+						<td colspan="4"><b>Produções Intelectuais com a participação de discentes do projeto</b></td>
+					</tr>
+					<tr>
+						<td class="caption">Título</td>
+						<td class="caption">Discente</td>
+						<td class="caption">Tipo de Produção</td>
+						<td class="caption">Subtipo de Produção</td>
+						<td class="caption">Ano da Publicação</td>
+					</tr>
+					<ui:repeat var="producao" value="#{proposta.listaProducaoIntelectualDiscentePCI}">
+						<tr>
+							<td width="30%"><h:outputText value="#{producao.titulo}"/></td>
+							<td width="20%"><h:outputText value="#{producao.discente}"/></td>
+							<td width="18%"><h:outputText value="#{producao.tipoProducao}"/></td>
+							<td width="15%"><h:outputText value="#{producao.subTipoProducao}"/></td>
+							<td width="12%" align="center"><h:outputText value="#{producao.anoPublicacao}"/></td>
+						</tr>
+					</ui:repeat>
+				</table>
+				
+				<br></br>
+			</ui:repeat>
+		</c:forEach>					
+	</ui:define>
+</ui:composition>
+</html>

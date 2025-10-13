@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:trabalhoConclusao="http://java.sun.com/jsf/composite/trabalhoConclusao">
+
+	<ui:composition template="/coleta_online/manutencaoTrabalhoConclusao/forms/baseFormTrabalhoConclusao.xhtml">
+	
+		<ui:define name="navigationTabs">
+			<trabalhoConclusao:navigationTabs nrAbaAtual="6"/>
+		</ui:define>
+		
+		<ui:define name="formContent">
+			<div class="form-container">
+				<h:panelGroup layout="block" styleClass="form-grid-4" id="msgErros" >
+					<h:messages for="link_add_fin" errorClass="mensagem erro"/>
+				</h:panelGroup>
+			</div>
+			
+			
+			<div class="form-container"  align="center" >
+				<div class="area-legendas"  >
+					<h:outputText escape="false" style="text-align: justify;"	value="A CAPES alerta que a divulgação indevida de teses e dissertações não autorizadas é de responsabilidade do programa de pós-graduação que efetuou o upload, e que se exime de qualquer responsabilidade advinda da supracitada divulgação. Favor verificar e confirmar a autorização do autor da tese/dissertação para divulgação do trabalho."/>									
+				</div>
+			</div>
+			
+			<h:panelGroup layout="block"  styleClass="form-container">
+				<div class="form-container">
+					<div class="form-grid-2">																			
+						<h:outputLabel for="autorizarDivulgacao" value="Deseja autorizar a divulgação do trabalho?">		
+							<span>
+								<h:graphicImage value="/images/ico-help.png" 
+								title="O arquivo do trabalho de conclusão deve ser anexado obrigatoriamente. Há opção de escolher entre a divulgação ou não desse documento pela CAPES."/>
+							</span>	
+						</h:outputLabel>																		
+						<h:selectOneRadio id="cadastrarTodos" value="#{manutencaoTrabalhoConclusaoMBean.obj.divulgacaoAutorizada }">									        
+					        <f:selectItem itemValue="true" itemLabel="Sim"/>
+					        <f:selectItem itemValue="false" itemLabel="Não"/>
+					         <f:ajax render="teste"/>
+				        </h:selectOneRadio>																				
+			  		</div>
+			  	</div>				
+			</h:panelGroup>
+				
+			<br/>	
+	<h:panelGroup id="teste" layout="block"  styleClass="form-container">
+            <div class="form-container" rendered="#{!manutencaoTrabalhoConclusaoMBean.obj.divulgacaoAutorizada}">
+                <div class="form-grid-2 obrigatorio"  style="width:95%;">
+                    <h:outputLabel value="Justificativa" rendered="#{!manutencaoTrabalhoConclusaoMBean.obj.divulgacaoAutorizada}"/>
+                    <h:inputTextarea id="Justificativa" value="#{manutencaoTrabalhoConclusaoMBean.obj.dsJustificativa}" rows="10" 
+                        onkeydown="limitarCampo(this, 1000);contarCaracteres(this, 'qtdCaracteres');"
+                        onkeyup="limitarCampo(this, 1000;contarCaracteres(this, 'qtdCaracteres');" 
+                        onblur="limitarCampo(this, 1000);contarCaracteres(this, 'qtdCaracteres');"
+                        rendered="#{!manutencaoTrabalhoConclusaoMBean.obj.divulgacaoAutorizada}">
+                      
+                        </h:inputTextarea>
+                </div>
+                <h:outputLabel rendered="#{!manutencaoTrabalhoConclusaoMBean.obj.divulgacaoAutorizada}">Quantidade de caracteres digitados: <span id="qtdCaracteres">0</span>/1000</h:outputLabel>
+            </div>
+            </h:panelGroup>
+			<br/>
+			<h:panelGroup layout="block"  styleClass="form-container" style="margin-left: 55px;">
+																			
+				<div class="form-grid-1"  style="margin-right: 0px; width: 50px;">	
+					<h:selectBooleanCheckbox id="termos" value="#{manutencaoTrabalhoConclusaoMBean.aceitacaoTermos}">
+						<f:ajax render="arquivosManipulacao form:legendas" />											
+					</h:selectBooleanCheckbox>
+		        </div>	
+		        <div class="form-grid-3">	
+					<h:outputText value="Estou ciente dos termos e das responsabilidades de divulgação indevida desse trabalho de conclusão de curso." style="font-weight: bold;"/>
+		        </div>	
+		        								
+			</h:panelGroup>
+					
+			<br/>
+			<h:panelGroup layout="block" id="legendas">
+				<h:panelGroup rendered="#{manutencaoTrabalhoConclusaoMBean.aceitacaoTermos or not empty manutencaoTrabalhoConclusaoMBean.obj.arquivo}" styleClass="area-legendas">
+					<c:if test="#{empty manutencaoTrabalhoConclusaoMBean.obj.arquivo}">		
+						<span>
+							<h:outputText value="Legenda:"/>
+						</span>							
+						<span>
+							<h:graphicImage value="/images/adicionar.png"/>: Anexar
+						</span>
+					</c:if>
+					<c:if test="#{not empty manutencaoTrabalhoConclusaoMBean.obj.arquivo}">
+						<span>
+							<h:outputText value="Legenda:"/>
+						</span>	
+						<span>
+							<h:graphicImage value="/images/remover.png"/>: Remover
+						</span>
+					</c:if>
+				</h:panelGroup>
+			</h:panelGroup>
+					
+			<h:panelGroup layout="block" id="arquivosManipulacao">
+				<div class="form-container">
+					<c:if test="#{manutencaoTrabalhoConclusaoMBean.obj.arquivo == null and manutencaoTrabalhoConclusaoMBean.aceitacaoTermos}">
+						<div class="form-grid-2 obrigatorio" style="margin-right: 0px;">
+							<h:outputLabel for="anexo" value="Documento:">
+								<span>
+									<h:graphicImage value="/images/ico-help.png" title="O limite máximo de upload do arquivo é de 500 MB. Caso o arquivo exceda o tamanho de 500 MB, deverá ser anexado um documento provisório, indicando que o trabalho será enviado por correio, em mídia digital, para o endereço: CGI/DAV CAPES - Setor Bancário Norte, Quadra 2, Bloco L, Lote 6, CEP: 70.040-031."/>
+								</span>
+							</h:outputLabel>
+							<t:inputFileUpload size="46" id="anexo" styleClass="upload_file" value="#{manutencaoTrabalhoConclusaoMBean.anexo}"/>
+						</div>
+						
+						<div class="form-grid-1">
+							<br/>
+							<h:commandLink action="#{manutencaoTrabalhoConclusaoMBean.adicionarAnexo}" title="Adicionar Documento"  style="width: 3%;">														
+								<h:graphicImage url="/images/adicionar.png"/>
+							</h:commandLink>										
+						</div>											
+					</c:if>
+					
+					<h:panelGroup layout="block" styleClass="form-grid-4" id="anexos" rendered="#{manutencaoTrabalhoConclusaoMBean.obj.arquivo != null}">
+						<br/>
+						<table class="listagem">
+							<caption>Anexo</caption>
+							<thead>
+								<tr>
+									<th>Nome</th>
+									<th>Tipo</th>
+									<th>Tamanho <span style="color: red;"> (Máximo:500Mb) </span> </th>
+									<th></th>
+								</tr>
+							</thead>
+							<tr>
+								<td>
+									<h:outputText value="#{manutencaoTrabalhoConclusaoMBean.obj.arquivo.nome}"/>
+								</td>
+								
+								<td>
+									<h:outputText value="#{manutencaoTrabalhoConclusaoMBean.obj.arquivo.contentType}"/>
+								</td>
+								
+								<td>
+									<h:outputText value="#{manutencaoTrabalhoConclusaoMBean.obj.arquivo.size}"/>
+								</td>
+								
+								<td style="text-align: center; width: 1%;">
+									<h:commandLink title="Remover">
+										<h:graphicImage value="/images/remover.png"/>
+										<f:ajax render="@form" execute="@form" listener="#{manutencaoTrabalhoConclusaoMBean.removerAnexo}"/>
+									</h:commandLink>
+								</td>
+							</tr>
+						</table>
+						<br/>
+					</h:panelGroup>
+				</div>
+			</h:panelGroup>
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<trabalhoConclusao:navigationButtons nrAbaAtual="6"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

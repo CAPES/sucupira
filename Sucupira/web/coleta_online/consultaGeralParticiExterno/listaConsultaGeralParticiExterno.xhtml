@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Consulta Geral de Participantes Externos</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkInstituicao" value="#{consultaGeralParticiExternoMBean.checkInstituicao}">
+									<a4j:ajax  event="change" render=":form:programa"/>
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+								<h:outputLabel value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete 
+									value="#{consultaGeralParticiExternoMBean.instituicaoEnsino.nmPessoa}" 
+									valueId="#{consultaGeralParticiExternoMBean.instituicaoEnsino.id}" 
+									reRender=":form" id="inst"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{consultaGeralParticiExternoMBean.atualizarProgramas}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+						
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{consultaGeralParticiExternoMBean.checkPrograma}"/>
+							</div>
+							
+							<c:if test="#{consultaGeralParticiExternoMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programapar" value="#{consultaGeralParticiExternoMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{consultaGeralParticiExternoMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!consultaGeralParticiExternoMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="programaAutoComplete" 
+											value="#{consultaGeralParticiExternoMBean.programa.nome}" 
+											valueId="#{consultaGeralParticiExternoMBean.programa.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocompleteSemRestricao}"/>
+									</div>
+								</div>
+							</c:if>
+							
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkParticipanteEx" value="#{consultaGeralParticiExternoMBean.checkParticipante}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkParticipanteEx')">
+								<h:outputLabel value="Participante Externo:" />
+								<h:inputText id="nomeParticipante" value="#{consultaGeralParticiExternoMBean.nomeParticipante}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkBolsaProdutividade" value="#{consultaGeralParticiExternoMBean.checkBolsaProdutividade}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Bolsa de Produtividade e Pesquisa:" for="bolsaProdutividade" onclick="check('form:checkBolsaProdutividade')"/>
+								<h:selectOneMenu id="bolsaProdutividade" onchange="check('form:checkBolsaProdutividade')" value="#{consultaGeralParticiExternoMBean.bolsaProdutividade}" >
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue=""/>
+									<f:selectItems value="#{comboBoxMBean.categoriaSicaBolsa}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{consultaGeralParticiExternoMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2"  onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverterPeriodo"  id="periodoInicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultaGeralParticiExternoMBean.dataInicial}" enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+					        	à
+					        	<rich:calendar converter="dateConverterPeriodo"  id="periodoFinal" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultaGeralParticiExternoMBean.dataFinal}" enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<h:outputLabel value="Tipo de Participação:"/>
+							</div>
+							
+							<div class="form-container">
+								<ul style="list-style: none">
+									<c:forEach items="#{consultaGeralParticiExternoMBean.tiposParticipacaoSelecionado}" var="tipoSelecao" >
+											<li>
+												<div class="form-grid-1" style="width: 3%;">	
+													<h:selectBooleanCheckbox value="#{tipoSelecao.marcado}" />
+												</div>	
+												<div class="form-grid-1" style="width: 9%;">										
+													<h:outputLabel value="#{tipoSelecao.nome}" />
+												</div>
+											</li>
+									</c:forEach>
+								</ul>
+							</div>
+						</div>
+						
+						<sucupira:exportacaoPDF label="Gerar relatório em:" submit="true" 
+								exibir="#{consultaGeralParticiExternoMBean.exibirTipoRelatorio}"
+								radioValue="#{consultaGeralParticiExternoMBean.tipoExibicaoRelatorio}" /> 
+								
+						<div align="center">
+							<h:outputText escape="false" style="text-align: center;" rendered="#{consultaGeralParticiExternoMBean.tipoExibicaoRelatorio == 'xls'}"   
+							  styleClass="area-legendas" value=" A consulta trará no máximo 300 registros também na geração do relatório xls."/>
+					    </div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" style="width: 15%;" value="Consultar" 
+									action="#{consultaGeralParticiExternoMBean.consultar}"/>
+								&nbsp;																			
+								<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar" 
+									action="#{consultaGeralParticiExternoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+						<h:panelGroup rendered="#{not empty consultaGeralParticiExternoMBean.resultadoConsulta}">
+							
+							<br/>
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar Datas
+								</span>
+							</div>
+							
+							<br/>
+							<ui:repeat var="ies" value="#{consultaGeralParticiExternoMBean.resultadoConsulta.keySet().toArray()}">
+							
+								<div class="titulo">
+									#{ies.nomeSigla}
+								</div>
+								
+								<ui:repeat var="programa" value="#{consultaGeralParticiExternoMBean.resultadoConsulta.get(ies).keySet().toArray()}">
+									
+									<div class="titulo-demonstrativo">
+										#{programa.descricao}
+									</div>
+									
+									<br/>
+									<div class="titulo cinza">
+					                	<h:outputText value="Participante Externo"/>
+					                </div>
+									
+									<table class="listagem tablesorter" >
+										<thead>
+											<tr>
+												<th>Nome</th>
+												<th>Tipos de Participação</th>
+												<th></th>
+												<th></th>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="p" value="#{consultaGeralParticiExternoMBean.resultadoConsulta.get(ies).get(programa)}">
+												<tr> 
+													<td >
+														 <h:outputText  value="#{p.pessoa.nmPessoa}" />
+													</td>
+													<td >
+														 <h:outputText  value="#{p.descricaoTipoParticipacao}" />
+													</td>
+													
+													<td style="width:1%;">
+														<h:link title="Visualizar" outcome="/coleta_online/participanteExterno/viewParticipanteExterno?popup=true&amp;id_participante=#{p.id}" rel="_blank" 
+															onclick="window.open(this.href, this.target, 'width=1024,height=750,scrollbars=yes,resizable=yes'); return false">
+															<h:graphicImage value="/images/lupa.png"/>
+														</h:link>
+													</td>
+													
+													<td style="width: 3%;" >
+														<h:commandLink id="alterar" action="/coleta_online/consultaGeralParticiExterno/formVinculosConsultaGeralParticipante" >
+															<h:graphicImage value="/images/alterar.png"  alt="Alterar Datas" title="Alterar Datas" />
+															<f:param name="idParticipante" value="#{p.id}" />
+														</h:commandLink>
+													</td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+									<br/>
+									
+								</ui:repeat>
+								
+							</ui:repeat>
+							
+						</h:panelGroup>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

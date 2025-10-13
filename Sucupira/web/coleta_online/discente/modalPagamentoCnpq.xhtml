@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+  xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:h="http://java.sun.com/jsf/html">
+
+<ui:composition>
+  <ui:repeat value="#{viewDiscenteMBean.dadosBolsa.bolsasCnpqDTO}" var="bolsaCnpq" varStatus="ordem">
+    <h:form id="formModalPagamentosCnpq${ordem.index}">
+      <div id="modalPagamentosCnpq${ordem.index}" title="Dados da Bolsa">
+        <h:panelGroup id="pagamentosCnpq">
+          <div class="form-container">
+            <div class="form-grid-1">
+              <b><h:outputText value="Nome da Bolsa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="-" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Sigla da Bolsa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="-" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Instituição de Ensino:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="-" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Modalidade:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsaCnpq.modalidadeBolsa}" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Situação da Bolsa:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="-" />
+            </div>
+            <div class="form-grid-1">
+              <b><h:outputText value="Período:" /></b>
+            </div>
+            <div class="form-grid-3">
+              <h:outputText value="#{bolsaCnpq.inicioBolsa}">
+                <f:converter converterId="stringDateConverter" />
+              </h:outputText>
+              a
+              <h:outputText value="#{bolsaCnpq.fimBolsa}">
+                <f:converter converterId="stringDateConverter" />
+              </h:outputText>
+            </div>
+
+            <table class="listagem">
+              <caption>Pagamentos</caption>
+              <thead>
+                <tr>
+                  <th><h:outputText value="Valor" /></th>
+                  <th><h:outputText value="Status do Pagamento" /></th>
+                  <th><h:outputText value="Data do Pagamento" /></th>
+                  <th><h:outputText value="Data de Referência" /></th>
+                  <th><h:outputText value="Tipo do Pagamento" /></th>
+                  <th><h:outputText value="Tipo de Lançamento" /></th>
+                </tr>
+              </thead>
+              <tbody>
+                <ui:repeat value="#{bolsaCnpq.listaPagamentos}" var="pagamentoCnpq">
+                  <tr>
+                    <td><h:outputText value="-" /></td>
+                    <td><h:outputText value="#{pagamentoCnpq.statusPagamento}" /></td>
+                    <td><h:outputText value="-" />
+                    </td>
+                    <td>
+                      <h:outputText value="#{pagamentoCnpq.dataReferencia}">
+                        <f:converter converterId="stringDateConverter" />
+                      </h:outputText>
+                    </td>
+                    <td><h:outputText value="-" /></td>
+                    <td><h:outputText value="-" /></td>
+                  </tr>
+                </ui:repeat>
+              </tbody>
+            </table>
+          </div>
+        </h:panelGroup>
+      </div>
+    </h:form>
+
+    <script type="text/javascript">
+  	jQuery(getId("modalPagamentosCnpq${ordem.index}")).dialog({
+  		width: 800,
+  		height: 400,
+  		resizable: false,
+      	modal: true,
+          autoOpen: false
+      });
+  
+  	$(function(){
+  	    $('#linkPagamentosCnpq${ordem.index}').click(function() {
+  	    	jQuery(getId("modalPagamentosCnpq${ordem.index}")).dialog("open");
+  	    });
+  	});
+    </script>
+  </ui:repeat>
+</ui:composition>
+</html>

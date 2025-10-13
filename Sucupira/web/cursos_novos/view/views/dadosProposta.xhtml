@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<h:form id="form">
+	<div class="titulo">Dados da Proposta de Programa</div>
+
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 14%;">
+			<b><h:outputText value="Número/Ano:" /></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText value="#{visualizacaoPropostaCursoNovoMBean.obj.numeroAno}" />
+		</div>
+	</div>
+	<h:panelGroup rendered="#{visualizacaoPropostaCursoNovoMBean.exibirHistorico()}">
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 14%;">
+				<b><h:outputText value="Data da Situação:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoPropostaCursoNovoMBean.obj.situacao.dataCadastro}">
+					<f:convertDateTime pattern="dd/MM/yyyy" />
+				</h:outputText>
+			</div>
+		</div>
+	
+		<div class="form-container">
+			<div class="form-grid-1" style="width: 14%;">
+				<b><h:outputText value="Situação:" /></b>
+			</div>
+			<div class="form-grid-3">
+				<h:outputText
+					value="#{visualizacaoPropostaCursoNovoMBean.obj.situacao.tipo.nome}" />
+			</div>
+		</div>
+	</h:panelGroup>
+	
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 14%;">
+			<b><h:outputText value="Instituição de Ensino:" /></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText
+				value="#{visualizacaoPropostaCursoNovoMBean.obj.intituicaoEnsino.instituicao.nmPessoa}" />
+		</div>
+	</div>
+
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 14%;">
+			<b><h:outputText value="Pró-Reitor(a):" /></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText
+				value="#{visualizacaoPropostaCursoNovoMBean.obj.intituicaoEnsino.proReitor.nome}" />
+		</div>
+	</div>
+
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 14%;">
+			<b><h:outputText value="Programa:" /></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText
+				value="#{visualizacaoPropostaCursoNovoMBean.obj.descricaoPrograma}" />
+		</div>
+	</div>
+	
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 14%;">
+			<b><h:outputText value="Modalidade de Ensino:" /></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText
+				value="#{visualizacaoPropostaCursoNovoMBean.obj.modalidadeEnsino.nome}" />
+		</div>
+	</div>
+
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 14%;">
+			<b><h:outputText value="Área Básica:" /></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText
+				value="#{visualizacaoPropostaCursoNovoMBean.obj.areaConhecimento.nome}" />
+		</div>
+	</div>
+
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 14%;">
+			<b><h:outputText value="Área de Avaliação:" /></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText
+				value="#{visualizacaoPropostaCursoNovoMBean.obj.areaAvaliacao.nome}" />
+		</div>
+	</div>
+	
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 14%;">
+			<b><h:outputText value="Proposta em Associação?" /></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText value="SIM" rendered="#{visualizacaoPropostaCursoNovoMBean.obj.instituicoes.size() > 1}" />
+			<h:outputText value="NÃO" rendered="#{visualizacaoPropostaCursoNovoMBean.obj.instituicoes.size() == 1}" />
+		</div>
+	</div>
+	
+
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 14%;">
+			<b><h:outputText value="Coordenador(a):" /></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText value="#{visualizacaoPropostaCursoNovoMBean.obj.pessoa.nmPessoa}" />
+		</div>
+	</div>
+
+	<h:panelGroup layout="block" id="associacao"
+		rendered="#{visualizacaoPropostaCursoNovoMBean.obj.instituicoes.size() > 1}">
+	   <br/>
+
+		<h:dataTable value="#{visualizacaoPropostaCursoNovoMBean.obj.instituicoes}" var="ies" styleClass="listagem">
+			
+			<h:column>
+				<f:facet name="header">Sigla</f:facet>
+				<h:outputText value="#{ies.instituicao.sgInstituicaoEnsino}" />
+			</h:column>
+			<h:column>
+				<f:facet name="header">Nome</f:facet>
+				<h:outputText value="#{ies.instituicao.nmPessoa}" />
+			</h:column>
+			<h:column>
+				<f:facet name="header">Estado</f:facet>
+				<h:outputText value="#{ies.instituicao.enderecoFisico.municipio.uf.nmUf}" />
+			</h:column>
+			<h:column>
+				<f:facet name="header">Principal</f:facet>
+				<h:outputText value="SIM" rendered="#{ies.principal}" /> <h:outputText
+							value="NÃO" rendered="#{!ies.principal}" />
+			</h:column>
+			
+		</h:dataTable>
+	</h:panelGroup>
+
+
+</h:form>
+</html>

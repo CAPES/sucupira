@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Consulta Geral de Disciplinas</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">	
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkInstituicao" value="#{consultaGeralDisciplinaMBean.checkInstituicao}">
+									<a4j:ajax  event="change" render=":form:programa"/>
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+								<h:outputLabel value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete 
+									value="#{consultaGeralDisciplinaMBean.instituicaoEnsino.nmPessoa}" 
+									valueId="#{consultaGeralDisciplinaMBean.instituicaoEnsino.id}" 
+									reRender=":form" id="inst"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{consultaGeralDisciplinaMBean.atualizarProgramas}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{consultaGeralDisciplinaMBean.checkPrograma}"/>
+							</div>
+							
+							<c:if test="#{consultaGeralDisciplinaMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programadis" value="#{consultaGeralDisciplinaMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{consultaGeralDisciplinaMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!consultaGeralDisciplinaMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="programaAutoComplete"
+											value="#{consultaGeralDisciplinaMBean.programa.nome}" 
+											valueId="#{consultaGeralDisciplinaMBean.programa.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocompleteSemRestricao}"/>
+									</div>
+								</div>
+							</c:if>
+						</h:panelGroup>
+				        
+				        <div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkDisciplina" value="#{consultaGeralDisciplinaMBean.checkDisciplina}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkDisciplina')">
+								<h:outputLabel value="Disciplina:" />
+								<h:inputText id="nomeDisciplina" value="#{consultaGeralDisciplinaMBean.nomeDisciplina}" maxlength="255" />
+							</div>
+						</div>
+				        
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkNivel" value="#{consultaGeralDisciplinaMBean.checkNivel}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Nível:" for="nivel" onclick="check('form:checkNivel')"/>
+								<h:selectOneMenu id="nivel" onchange="check('form:checkNivel')" 
+									value="#{consultaGeralDisciplinaMBean.nivel}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{grauAcademicoMBean.grausPosGraduacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{consultaGeralDisciplinaMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2"  onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverterPeriodo"  id="periodoInicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultaGeralDisciplinaMBean.dataInicial}" enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+					        	à
+					        	<rich:calendar converter="dateConverterPeriodo"  id="periodoFinal" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultaGeralDisciplinaMBean.dataFinal}" enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+							</div>
+						</div>
+						
+						<sucupira:exportacaoPDF label="Gerar relatório em:" submit="true" 
+								exibir="#{consultaGeralDisciplinaMBean.exibirTipoRelatorio}"
+								radioValue="#{consultaGeralDisciplinaMBean.tipoExibicaoRelatorio}"/>
+								
+								<div align="center">
+									<h:outputText escape="false" style="text-align: center;" rendered="#{consultaGeralDisciplinaMBean.tipoExibicaoRelatorio == 'xls'}"   
+									  styleClass="area-legendas" value=" A consulta trará no máximo 300 registros também na geração do relatório xls."/>
+							    </div>
+								
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{consultaGeralDisciplinaMBean.consultar}" style="width: 15%;"/>
+									
+								<h:commandButton styleClass="btn" id="btnCancelar" style="width: 15%;" value="Cancelar" 
+									action="#{consultaGeralDisciplinaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					
+					
+						<h:panelGroup layout="block" rendered="#{not empty consultaGeralDisciplinaMBean.resultadoConsulta}">
+							<br/>
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+							</div>
+							<br/>
+							
+							<c:forEach items="#{consultaGeralDisciplinaMBean.resultadoConsulta}" var="r" >
+								<div class="titulo">#{consultaGeralDisciplinaMBean.mapIdNomeIes.get(r.key)}</div>
+								<c:forEach items="#{r.value}" var="programa" >
+									
+									<div class="titulo-demonstrativo">#{consultaGeralDisciplinaMBean.mapIdNomePrograma.get(programa.key)}</div>
+									<br/>
+									<div class="titulo cinza">
+					                	<h:outputText value="Disciplinas"/>
+					                </div>
+									
+									<table class="listagem tablesorter" >
+										<thead>
+											<tr>
+												<th>Nome</th>
+												<th>Sigla</th>
+												<th>Número</th>
+												<th>Créditos</th>
+												<th style="text-align: center;">Data de Início</th>
+												<th style="text-align: center;">Data de Fim</th>
+												<th></th>
+											</tr>
+										</thead>
+										<tbody>
+											<c:forEach items="#{programa.value}" var="d" >
+												<tr> 
+													<td >
+														 <h:outputText  value="#{d.nome}" />
+													</td>
+													<td >
+														 <h:outputText  value="#{d.sigla}" />
+													</td>
+													<td >
+														 <h:outputText  value="#{d.numero}" />
+													</td>
+													<td >
+														 <h:outputText  value="#{d.creditos}" />
+													</td>
+													<td style="text-align: center;">
+														<h:outputText value="#{d.dataInclusao}">
+															<f:convertDateTime pattern="dd/MM/yyyy" />
+														</h:outputText>
+													</td>
+													<td style="text-align: center;">
+														<h:outputText value="#{d.dataExclusao}">
+															<f:convertDateTime pattern="dd/MM/yyyy" />
+														</h:outputText>
+														<h:outputText value="-" rendered="#{empty d.dataExclusao}"/>
+													</td>
+													<td style="width: 3%;" >
+														<h:link outcome="/coleta_online/disciplina/viewDisciplina?popup=true&amp;idDisciplina=#{d.id}" rel="_blank" 
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:link>
+													</td>
+												</tr>
+											</c:forEach>
+										</tbody>
+									</table>
+									<br/>
+		               			</c:forEach>
+							</c:forEach>
+						</h:panelGroup>
+					</div>
+		        </div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

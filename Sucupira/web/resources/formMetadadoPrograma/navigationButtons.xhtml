@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+	
+	<composite:interface>
+		<composite:attribute name="nrAbaAtual" default="1" shortDescription="Indica o número da aba atual"/>
+	</composite:interface>
+	
+	<composite:implementation>
+		<div class="form-container">
+			<div class="form-grid-4" align="center">
+				<h:commandButton styleClass="btn" id="voltar" style="width: 15%;" value="&lt;&lt; Voltar" rendered="#{cc.attrs.nrAbaAtual > 1 and !formularioMetadadoAvancadoMBean.tipoFormAvancado}"
+					action="#{formularioMetadadoProgramaMBean.mudarAba(cc.attrs.nrAbaAtual, cc.attrs.nrAbaAtual - 1)}" />
+				<h:commandButton styleClass="btn" id="voltarAvancado" style="width: 15%;" value="&lt;&lt; Voltar" rendered="#{cc.attrs.nrAbaAtual > 1 and formularioMetadadoAvancadoMBean.tipoFormAvancado}"
+					action="#{formularioMetadadoAvancadoMBean.mudarAba(cc.attrs.nrAbaAtual, cc.attrs.nrAbaAtual - 1)}" />
+				&nbsp;
+				<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{formularioMetadadoProgramaMBean.cancelar}" 
+					immediate="true" style="width: 15%;" onclick="return cancelarOperacao();"/>
+				&nbsp;
+				<h:commandButton styleClass="btn" id="proximo" style="width: 17% !important;" rendered="#{cc.attrs.nrAbaAtual == 1 or !formularioMetadadoAvancadoMBean.tipoFormAvancado}"
+					value="#{formularioMetadadoProgramaMBean.ultimaAba(cc.attrs.nrAbaAtual) ? 'Concluir' : 'Salvar e Avançar >>'}" 
+					action="#{formularioMetadadoProgramaMBean.proximaAba(cc.attrs.nrAbaAtual)}" />
+					
+				<h:commandButton styleClass="btn" id="proximoAvancado" style="width: 17% !important;" rendered="#{cc.attrs.nrAbaAtual > 1 and formularioMetadadoAvancadoMBean.tipoFormAvancado}"
+					value="#{formularioMetadadoAvancadoMBean.ultimaAba(cc.attrs.nrAbaAtual) ? 'Concluir' : 'Salvar e Avançar >>>'}" 
+					action="#{formularioMetadadoAvancadoMBean.proximaAba(cc.attrs.nrAbaAtual)}" />
+			</div>
+		</div>
+				
+	</composite:implementation>
+
+</html>

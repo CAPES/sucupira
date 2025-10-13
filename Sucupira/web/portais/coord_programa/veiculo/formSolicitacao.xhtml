@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:t="http://myfaces.apache.org/tomahawk"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+  <ui:define name="caminhoPagina">
+    <sucupira:linkModulo>
+      <li>Solicitação de Cadastro de Veículos</li>
+    </sucupira:linkModulo>
+  </ui:define>
+
+  <ui:define name="conteudo">
+    <h:form id="form">
+      <div class="grid_16 painel azul">
+        <div class="conteudo-painel">
+          <div class="titulo">Dados da Solicitação</div>
+          
+          <c:if test="#{solicitarCadastroVeiculoMBean.alterar}">
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 17%;">
+                <b><h:outputText value="Número/Ano:" /></b>
+              </div>
+              <div class="form-grid-3">
+                <h:outputText value="#{solicitarCadastroVeiculoMBean.obj.solicitacao.numeroAno}" />
+              </div>
+            </div>
+          </c:if>
+
+          <c:if test="#{solicitarCadastroVeiculoMBean.alterar}">
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 17%;">
+                <b><h:outputText value="Instituição de Ensino:" /></b>
+              </div>
+              <div class="form-grid-3">
+                <h:outputText value="#{solicitarCadastroVeiculoMBean.nomeIes}" />              
+              </div>
+            </div>
+          </c:if>
+
+          <c:if test="#{solicitarCadastroVeiculoMBean.alterar}">
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 17%;">
+                <b><h:outputText value="Programa:" /></b>
+              </div>
+              <div class="form-grid-3">
+                <h:outputText value="#{solicitarCadastroVeiculoMBean.nomePrograma}" />
+              </div>
+            </div>
+          </c:if>
+
+          <c:if test="#{solicitarCadastroVeiculoMBean.alterar}">
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 17%;">
+                <b><h:outputText value="Tipo de Solicitação:" /></b>
+              </div>
+              <div class="form-grid-3">
+                <h:outputText value="#{solicitarCadastroVeiculoMBean.obj.solicitacao.tipo.descricao}" />
+              </div>
+            </div>
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 17%;">
+                <b><h:outputText value="Data da Solicitação:" /></b>
+              </div>
+              <div class="form-grid-3">
+                <h:outputText value="#{solicitarCadastroVeiculoMBean.obj.solicitacao.dataSolicitacao}">
+                  <f:convertDateTime pattern="dd/MM/yyyy" />
+                </h:outputText>
+              </div>
+            </div>
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 17%;">
+                <b><h:outputText value="Situação:" /></b>
+              </div>
+              <div class="form-grid-3">
+                <h:outputText value="#{solicitarCadastroVeiculoMBean.obj.solicitacao.status.descricao}" />
+              </div>
+            </div>
+          </c:if>
+          <br />
+          
+          <div class="titulo-demonstrativo">Dados Básicos do Veículo</div>
+          <div class="form-container">
+            <c:if test="#{solicitarCadastroVeiculoMBean.permiteEnviar}">
+              <div class="form-grid-3 obrigatorio">
+                <h:outputLabel for="nome" value="Título" />
+                <h:inputText id="nome" maxlength="120" value="#{solicitarCadastroVeiculoMBean.obj.nmVeiculo}" />
+                <span>
+                  <h:graphicImage value="/images/ico-help.png" style="float:right; margin-right: -32px; margin-bottom: 10px;" title="O título deve ser do veículo, i.e., do periódico, e não de artigos ou produções intelectuais." />
+                </span>
+              </div>
+            </c:if>
+
+            <c:if test="#{!solicitarCadastroVeiculoMBean.permiteEnviar}">
+              <div class="form-grid-1" style="width: 17%;">
+                <b><h:outputText value="Título:" /></b>
+              </div>
+              <div class="form-grid-3">
+                <h:outputText value="#{solicitarCadastroVeiculoMBean.obj.nmVeiculo}" />
+              </div>
+            </c:if>
+          </div>
+
+          <div class="form-container">
+            <c:if test="#{solicitarCadastroVeiculoMBean.permiteEnviar}">
+              <div class="form-grid-2 obrigatorio">
+                <h:outputLabel value="Subtipo de Produção - Tipo de Veículo" />
+                <h:selectOneMenu id="subtipoProducao" value="#{solicitarCadastroVeiculoMBean.obj.subtipoProducao.id}"
+                  disabled="#{!solicitarCadastroVeiculoMBean.permiteEnviar || solicitarCadastroVeiculoMBean.disableSubtipo || solicitarCadastroVeiculoMBean.obj.getSolicitacao().isBotaoRetornado()}">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{subtipoProducaoMBean.subtiposAtivosCombo}" />
+                  <f:ajax event="change" render="tipoIdentificador" />
+                </h:selectOneMenu>
+              </div>
+            </c:if>
+
+            <c:if test="#{!solicitarCadastroVeiculoMBean.permiteEnviar}">
+              <div class="form-grid-1" style="width: 17%;">
+                <b><h:outputText value="Subtipo de Produção - Tipo de Veículo:" /></b>
+              </div>
+              <div class="form-grid-3">
+                <h:outputText value="#{solicitarCadastroVeiculoMBean.obj.stringTipoVeiculo}" />
+              </div>
+            </c:if>
+          </div>
+
+          <div class="form-container">
+            <c:if test="#{solicitarCadastroVeiculoMBean.permiteEnviar}">
+              <div class="form-grid-1 obrigatorio">
+                <h:outputLabel value="Tipo do Identificador" />
+                <h:selectOneMenu id="tipoIdentificador" onchange="setarMask();" value="#{solicitarCadastroVeiculoMBean.obj.identificadorSolicitacaoCadastroVeiculo.tipoIdentificadorVeiculo.id}"
+                  disabled="#{!solicitarCadastroVeiculoMBean.permiteEnviar || solicitarCadastroVeiculoMBean.disableTipoIdentificador || solicitarCadastroVeiculoMBean.obj.getSolicitacao().isBotaoRetornado()}">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{solicitarCadastroVeiculoMBean.tiposIdentificadorVeiculosBySubTipoProducao}" />
+                </h:selectOneMenu>
+              </div>
+            </c:if>
+
+            <c:if test="#{!solicitarCadastroVeiculoMBean.permiteEnviar}">
+              <div class="form-grid-1" style="width: 17%;">
+                <b><h:outputText value="Tipo do Identificador:" /></b>
+              </div>
+              <div class="form-grid-3">
+                <h:outputText value="#{solicitarCadastroVeiculoMBean.obj.identificadorSolicitacaoCadastroVeiculo.tipoIdentificadorVeiculo.sigla}" />
+              </div>
+            </c:if>
+
+          </div>
+
+
+          <div class="form-container">
+            <c:if test="#{solicitarCadastroVeiculoMBean.permiteEnviar}">
+              <div class="form-grid-2 obrigatorio">
+                <h:outputLabel for="vlIdent" value="Valor do Identificador" />
+                <h:inputText id="vlIdent" maxlength="13" style="width: 42%" value="#{solicitarCadastroVeiculoMBean.obj.identificadorSolicitacaoCadastroVeiculo.cdIdentificadorRegistrado}" />
+                <span>
+                  <h:graphicImage id="textoAjuda" value="/images/ico-help.png" style="vertical-align:top; padding-left: 2%" title="Exemplo: Nº de ISSN, ISBN, etc." />
+                </span>
+              </div>
+            </c:if>
+
+            <c:if test="#{!solicitarCadastroVeiculoMBean.permiteEnviar}">
+              <div class="form-grid-1" style="width: 17%;">
+                <b><h:outputText value="Valor do Identificador:" /></b>
+              </div>
+              <div class="form-grid-3">
+                <h:outputText
+                  value="#{solicitarCadastroVeiculoMBean.obj.identificadorSolicitacaoCadastroVeiculo.cdIdentificadorRegistrado}" />
+              </div>
+            </c:if>
+          </div>
+
+          <div class="form-container">
+            <c:if test="#{solicitarCadastroVeiculoMBean.permiteEnviar}">
+              <div class="form-grid-4">
+                <h:outputLabel for="justificativa" value="Justificativa" />
+                <h:inputTextarea id="justificativa" rows="5" maxlength="4000" value="#{solicitarCadastroVeiculoMBean.obj.descricao}"
+                  onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+                  onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+                  onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" />
+                Quantidade de caracteres digitados: <span id="qtdJustificativa">0</span>/4000
+              </div>
+            </c:if>
+          </div>
+
+          <c:if test="#{solicitarCadastroVeiculoMBean.alterar}">
+            <br />
+            
+            <rich:collapsiblePanel header="Histórico" switchType="client" expanded="false">
+              <div class="form-container">
+                <div class="form-grid-4">
+                  <table class="listagem">
+                    <caption>Histórico</caption>
+                    <thead>
+                      <tr>
+                        <th>Usuário</th>
+                        <th>Data</th>
+                        <th>Situação</th>
+                      </tr>
+                    </thead>
+                    <c:forEach items="#{solicitarCadastroVeiculoMBean.obj.solicitacao.historicoSolicitacao}" var="h">
+                      <tr>
+                        <td><h:outputText value="#{h.nomePessoa} ( #{h.nomeFuncao} )" /></td>
+                        <td>
+                          <h:outputText value="#{h.dataCadastro}">
+                            <f:convertDateTime pattern="dd/MM/yyyy HH:mm" />
+                          </h:outputText>
+                        </td>
+                        <td><h:outputText value="#{h.descricaoStatus}" /></td>
+                      </tr>
+                      <tr>
+                        <td colspan="3">
+                          <b><h:outputText value="Justificativa/Parecer:" /></b>
+                          <h:outputText value="#{h.observacao}" />
+                        </td>
+                      </tr>
+                    </c:forEach>
+                  </table>
+                </div>
+              </div>
+              <br />
+            </rich:collapsiblePanel>
+          </c:if>
+
+          <sucupira:confirmacaoCPFSenha rendered="#{solicitarCadastroVeiculoMBean.permiteEnviar}" />
+
+          <div class="form-container">
+            <div class="form-grid-4" align="center">
+              <h:commandButton styleClass="btn" id="enviar" style="width: 15%;" value="Enviar" action="#{solicitarCadastroVeiculoMBean.cadastrar(false)}"
+                rendered="#{!solicitarCadastroVeiculoMBean.alterar and solicitarCadastroVeiculoMBean.permiteEnviar}" />
+              <h:commandButton styleClass="btn" id="reenviar" style="width: 15%;" value="Reenviar" action="#{solicitarCadastroVeiculoMBean.reEnviar(false)}"
+                rendered="#{solicitarCadastroVeiculoMBean.alterar and solicitarCadastroVeiculoMBean.permiteEnviar}" onclick="return verificar();" />
+              <h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar" rendered="#{solicitarCadastroVeiculoMBean.permiteEnviar}"
+                action="#{solicitarCadastroVeiculoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false" />
+              <h:commandButton styleClass="btn" id="voltar" style="width: 15%;" value="Voltar" rendered="#{not solicitarCadastroVeiculoMBean.permiteEnviar}"
+                action="#{solicitarCadastroVeiculoMBean.cancelar}" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </h:form>
+
+    <script type="text/javascript">
+			function verificar(){
+				var campo = document.getElementById('form:vlIdent');				
+		    	if (campo.value == '') {
+		    		return confirm('O valor do identificador n\u00e3o foi informado, a solicita\u00e7\u00e3o ser\u00e1 avaliada pela CAPES e estar\u00e1 sujeita a mudan\u00e7as. Deseja realmente solicitar o ve\u00edculo sem valor do identificador?');
+				}
+
+				return true;
+		    }
+		
+			jQuery(document).ready(function(){
+				 jQuery.each(jQuery(getId("form:justificativa")), function(i, val) {
+					 contarCaracteres(val, 'qtdJustificativa');
+				 });
+			});
+			
+			function atualizarMask(event) {
+				if(event.status == "success") {
+					setarMask();
+				} 
+			}
+
+			function setarMask() {
+				var campo = document.getElementById('form:vlIdent');
+				var select = document.getElementById('form:tipoIdentificador');
+				var ajuda = document.getElementById('form:textoAjuda');
+
+				if(select.value == 1) {
+					jQuery(campo).setMask('issn');
+					ajuda.style.display="inline";
+					ajuda.title = 'Informe um ISSN no formato XXXX-XXXX. O ISSN pode terminar com um \'X\'.';					
+				} else if (select.value == 2) {
+					ajuda.style.display="inline";
+					ajuda.title = 'Informe um ISBN de 10 ou 13 digitos numericos. O ISBN-10 pode terminar com um \'X\'.';
+					jQuery(campo).setMask('999999999X999');				
+				} else {
+					ajuda.style.display="none";
+					jQuery(campo).setMask('#############');
+				}
+			}
+
+			setarMask();
+
+		</script>
+  </ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Áreas de Conhecimento</li>
+				<li>#{areaConhecimentoMBean.descricaoOperacao}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{areaConhecimentoMBean.voltarListagem}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Áreas de Conhecimento
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados Básicos
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">						
+								<h:outputLabel for="idAbrangencia" value="Abrangência"/>
+								<h:selectOneMenu id="idAbrangencia" value="#{areaConhecimentoMBean.obj.tipoAreaConhecimento.id}" >
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{areaConhecimentoMBean.tiposAreaConhecimento}"/>
+									<f:ajax listener="#{areaConhecimentoMBean.selecionaAbrangencia}" render="form:predecessor:predecessor"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">	
+								<h:outputLabel for="nome" value="Nome"/>						
+								<h:inputText id="nome" label="Nome" maxlength="255" value="#{areaConhecimentoMBean.obj.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">						
+								<h:outputLabel value="Predecessor Hierárquico" />
+								<sucupira:autocomplete value="#{areaConhecimentoMBean.obj.areaConhecimento.nome}" 
+									disabled="#{!areaConhecimentoMBean.abrangenciaSelecionada}"
+									valueId="#{areaConhecimentoMBean.obj.areaConhecimento.id}" 
+				 					completionItemsMethod="#{areaConhecimentoMBean.autocompleteByTipo}" id="predecessor"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">						
+								<h:outputLabel for="areaAvaliacao" value="Área de Avaliação" />
+								<h:selectOneMenu id="areaAvaliacao" value="#{areaConhecimentoMBean.obj.areaAvaliacao.id}" >
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{areaConhecimentoMBean.areasAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						
+						<c:if test="${false}">
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio">						
+									<h:outputLabel for="tabelaCNPQ" value="Equivalência com a Tabela CNPQ" />
+									<h:inputText id="tabelaCNPQ" label="Equivalência com a Tabela CNPQ" 
+										value="#{areaConhecimentoMBean.obj.eqTabelaCnpq}"/>
+								</div>
+							</div>
+						</c:if>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;" 
+									value="Cadastrar" action="#{areaConhecimentoMBean.cadastrar}"
+									rendered="#{!areaConhecimentoMBean.alterar}"/>
+								<h:commandButton id="btnCancelar1" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{areaConhecimentoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"
+									rendered="#{!areaConhecimentoMBean.alterar}"/>
+									
+								<h:commandButton styleClass="btn" id="alterar" style="width: 15%;" 
+									value="Alterar" action="#{areaConhecimentoMBean.alterar}"
+									rendered="#{areaConhecimentoMBean.alterar}"/>
+								<h:commandButton id="btnCancelar2" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{areaConhecimentoMBean.voltarListagem}" onclick="if(!cancelarOperacao()) return false"
+									rendered="#{areaConhecimentoMBean.alterar}"/>
+							</div>									
+						</div>
+					</div>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

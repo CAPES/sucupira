@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<br/>
+						
+		<table class="listagem">
+			<caption>Instituições Participantes</caption>
+			<tr>
+				<td>
+					<b><h:outputText value="Instituição Promotora"/></b>
+				</td>
+				
+				<td>
+					<h:outputText value="#{visualizacaoProjetoMinterDinterMBean.obj.iesPromotora.nomeSigla}"/>
+				</td>
+				
+				<td style="width: 1%;">
+					<a4j:commandLink render="instituicoesPromotora" oncomplete="openModalIesPromotora();" action="#{dadosInstituicoesProjetoMinterDinterMBean.visualizar(visualizacaoProjetoMinterDinterMBean.obj)}">
+						<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+					</a4j:commandLink>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<b><h:outputText value="Instituição Receptora"/></b>
+				</td>
+				
+				<td>
+					<h:outputText value="#{visualizacaoProjetoMinterDinterMBean.obj.iesReceptora.nomeSigla}"/>
+				</td>
+				
+				<td style="width: 1%;">
+					<a4j:commandLink render="instituicoesReceptora" oncomplete="openModalIesReceptora();" action="#{dadosInstituicoesProjetoMinterDinterMBean.visualizar(visualizacaoProjetoMinterDinterMBean.obj)}">
+						<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+					</a4j:commandLink>
+				</td>
+			</tr>
+		</table>
+
+		<h:form id="formModalIesPromotora">
+			<div id="modalIesPromotora" title="Instituição de Ensino Promotora">
+				<h:panelGroup id="instituicoesPromotora">
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="nmIes" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotoraView.nmPessoa}"/>
+						</div>
+					</div>
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Logradouro:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="logradouro" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotoraView.enderecoFisico.descricao}"/>
+						</div>
+						<div class="form-grid-1" style="width: 5%;">
+							<b><h:outputText value="CEP:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="cep" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotoraView.enderecoFisico.nrCepFormatado}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Complemento:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="complemento" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotoraView.enderecoFisico.dsComplemento}"/>
+							<h:outputText id="complementoVazio" value="-" rendered="#{empty dadosInstituicoesProjetoMinterDinterMBean.iesPromotoraView.enderecoFisico.dsComplemento}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Município:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="cidade" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotoraView.enderecoFisico.municipio.nmMunicipio}"/>
+						</div>
+						<div class="form-grid-1" style="width: 5%;">
+							<b><h:outputText value="UF:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="uf" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotoraView.enderecoFisico.municipio.uf.sgUf}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="URL:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="url" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotoraView.enderecoUrl.dsUrl}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="E-mail:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="email" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotoraView.correioEletronico.dsCorreioEletronico}"/>
+						</div>
+					</div>
+					
+					
+					<br/>
+					<div class="titulo-demonstrativo" >
+						Telefone
+					</div>
+					
+					<c:if test="#{not empty dadosInstituicoesProjetoMinterDinterMBean.iesPromotoraView.telefone}">
+						<div class="form-container">
+							<div class="form-grid-4" align="center" >																
+								<table class="listagem">	
+									
+									<thead>													
+										<tr>											
+											<th>DDD</th>
+											<th>Telefone</th>
+											<th>Ramal</th>											
+										</tr>
+									</thead>
+									
+									<tbody>
+										
+										<tr>											
+											<td><h:outputText value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotoraView.telefone.cdArea}" /></td>
+											<td><h:outputText value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotoraView.telefone.nrTelefone}" /></td>
+											<td><h:outputText value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotoraView.telefone.dsRamal}" /></td>										
+										</tr>
+									
+									</tbody>
+									
+								</table>
+							</div>								
+						</div>
+						<br/>
+					</c:if>
+				
+				</h:panelGroup>
+			</div>
+		</h:form>		
+		
+		<h:form id="formModalIesReceptora">
+			<div id="modalIesReceptora" title="Instituição de Ensino Receptora">
+				<h:panelGroup id="instituicoesReceptora">
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="nmIes" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptoraView.nmPessoa}"/>
+						</div>
+					</div>
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Logradouro:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="logradouro" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptoraView.enderecoFisico.descricao}"/>
+						</div>
+						<div class="form-grid-1" style="width: 5%;">
+							<b><h:outputText value="CEP:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="cep" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptoraView.enderecoFisico.nrCepFormatado}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Complemento:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="complemento" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptoraView.enderecoFisico.dsComplemento}"/>
+							<h:outputText id="complementoVazio" value="-" rendered="#{empty dadosInstituicoesProjetoMinterDinterMBean.iesReceptoraView.enderecoFisico.dsComplemento}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="Município:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="cidade" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptoraView.enderecoFisico.municipio.nmMunicipio}"/>
+						</div>
+						<div class="form-grid-1" style="width: 5%;">
+							<b><h:outputText value="UF:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="uf" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptoraView.enderecoFisico.municipio.uf.sgUf}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="URL:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="url" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptoraView.enderecoUrl.dsUrl}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 20%;">
+							<b><h:outputText value="E-mail:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="email" value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptoraView.correioEletronico.dsCorreioEletronico}"/>
+						</div>
+					</div>
+					
+					
+					<br/>
+					<div class="titulo-demonstrativo" >
+						Telefone
+					</div>
+					
+					<c:if test="#{not empty dadosInstituicoesProjetoMinterDinterMBean.iesReceptoraView.telefone}">
+						<div class="form-container">
+							<div class="form-grid-4" align="center" >																
+								<table class="listagem">	
+									
+									<thead>													
+										<tr>											
+											<th>DDD</th>
+											<th>Telefone</th>
+											<th>Ramal</th>											
+										</tr>
+									</thead>
+									
+									<tbody>
+										
+										<tr>											
+											<td><h:outputText value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptoraView.telefone.cdArea}" /></td>
+											<td><h:outputText value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptoraView.telefone.nrTelefone}" /></td>
+											<td><h:outputText value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptoraView.telefone.dsRamal}" /></td>										
+										</tr>
+									
+									</tbody>
+									
+								</table>
+							</div>								
+						</div>
+						<br/>
+					</c:if>
+				
+				</h:panelGroup>
+			</div>
+		</h:form>
+		
+		<script type="text/javascript">
+			jQuery(getId("modalIesPromotora")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalIesPromotora(){
+				jQuery(getId("modalIesPromotora")).dialog("open");
+			};
+		</script>
+		
+		<script type="text/javascript">
+			jQuery(getId("modalIesReceptora")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalIesReceptora(){
+				jQuery(getId("modalIesReceptora")).dialog("open");
+			};
+		</script>
+	</ui:composition>
+	
+</html>

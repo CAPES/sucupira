@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de Pró-Reitores</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+							
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{relatorioProReitorMBean.checkIes}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Instituição de Ensino:" onclick="check('form:checkIes')"/>
+								<h:inputText id="nomeIes" value="#{relatorioProReitorMBean.nomeIes}" maxlength="255" onclick="check('form:checkIes')"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkProReitor" value="#{relatorioProReitorMBean.checkProReitor}"/>
+			        		</div>
+			        		<div class="form-grid-3">
+								<h:outputLabel value="Pró-Reitor:" onclick="check('form:checkProReitor')"/>
+								<h:inputText id="proreitor" value="#{relatorioProReitorMBean.nomeProReitor}" maxlength="255" onclick="check('form:checkProReitor')"/>
+							</div>
+							<div class="form-grid-3" style="width: 8%;">
+									<br/>	
+										<span>
+											<h:graphicImage value="/images/ico-help.png" title="A consulta de pró reitor pode ser feita por nome ou cpf."/>
+										</span>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<h:outputLabel value="Considerar apenas instituições que possuem programas ativos?"/>								
+							</div>
+							<div class="form-container">
+								<h:selectOneRadio id="ponderavelItem" value="#{relatorioProReitorMBean.considerarSomenteIesComProgramaAtivo}" styleClass="radioright" >
+									 <f:selectItem itemValue="true" itemLabel="Sim&nbsp;&nbsp;&nbsp;"/>
+									 <f:selectItem itemValue="false" itemLabel="Não"/>
+									 <f:ajax execute="@this" />
+								</h:selectOneRadio>
+							</div>
+						</div>
+						
+						<sucupira:exportacaoPDF submit="false"
+							radioValue="#{relatorioProReitorMBean.tipoExibicaoRelatorio}"/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="btnGetarRelatorio" styleClass="btn" style="width: 15%;" value="Gerar Relatório" 
+									action="#{relatorioProReitorMBean.consultar}">
+									<f:param name="RenderOutputType" value="#{relatorioProReitorMBean.tipoExibicaoRelatorio}"/>
+								</h:commandButton>
+								
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{relatorioProReitorMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+						
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

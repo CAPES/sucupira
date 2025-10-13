@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Gestão de destaques</li>
+				<li>Listar/alterar agenda de avaliação de destaques</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div>
+                    <div class="form-grid-2">
+                       <h:messages errorClass="mensagem erro" for="dataInicio"/>
+                    </div>
+                    <div class="form-grid-2">
+                       <h:messages errorClass="mensagem erro" for="dataFim"/>
+                    </div>
+                </div>			
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="listarAgenda" action="#{formularioAgendaAvaliacaoDestaqueMBean.iniciarDados()}">
+							<h:graphicImage value="/images/listagem.png"/>
+								Cadastrar agenda
+						</h:commandLink>
+					</div>
+				</div>
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para consulta
+						</div>
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkEvento" value="#{formularioAgendaAvaliacaoDestaqueMBean.checkEvento}"/>
+							</div>						
+							<div class="form-grid-2">
+								<h:outputLabel value="Evento de indicação de destaques" onclick="check('form:checkEvento')" />
+								<h:selectOneMenu id="comboEventoIndicacao" value="#{formularioAgendaAvaliacaoDestaqueMBean.eventoDestaque.id}" onchange="check('form:checkEvento')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{formularioAgendaAvaliacaoDestaqueMBean.eventosIndicacaoDestaque}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkArea" value="#{formularioAgendaAvaliacaoDestaqueMBean.checkArea}"/>
+							</div>						
+						
+							<div class="form-grid-2">
+								<h:outputLabel value="Área de avaliação" onclick="check('form:checkArea')"/>
+								<h:selectOneMenu id="comboAreaAvaliacao" value="#{formularioAgendaAvaliacaoDestaqueMBean.areaAvaliacaoDestaque.id}" onchange="check('form:checkArea')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{formularioAgendaAvaliacaoDestaqueMBean.areasAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{formularioAgendaAvaliacaoDestaqueMBean.checkPeriodo}"/>
+							</div>						
+						
+							<div class="form-grid-1" onclick="check('form:checkPeriodo')" >
+								<h:outputLabel for="Data inicial" value="Data Inicial" />
+								<rich:calendar converter="dateConverter"  id="dataInicio" datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+								  			value="#{formularioAgendaAvaliacaoDestaqueMBean.inicioAgenda}" enableManualInput="true" 
+									    	maxlength="10" title="Data inicial"
+											oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+							<div class="form-grid-1" onclick="check('form:checkPeriodo')" >
+								<h:outputLabel for="dataFim" value="Data final"/>
+								<rich:calendar converter="dateConverter"  id="dataFim" datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+								     	value="#{formularioAgendaAvaliacaoDestaqueMBean.fimAgenda}" enableManualInput="true" 
+								       	maxlength="10" title="Data final"
+								       	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>	
+						</div>
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnConsultar" style="width: 15%;" value="Consultar"
+									action="#{formularioAgendaAvaliacaoDestaqueMBean.consultar}" />
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar"
+									action="#{formularioAgendaAvaliacaoDestaqueMBean.cancelar()}"
+									immediate="true" style="width: 15%;"
+									onclick="if(!cancelarOperacao()) return false" />
+							</div>
+						</div>					
+					</div>
+				</div>
+				<h:panelGroup id="tableAgendas" layout="block" rendered="#{not empty formularioAgendaAvaliacaoDestaqueMBean.listAgendas}">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							
+							<div class="titulo listagem">
+								Agendas
+							</div>	
+							
+							<div class="area-legendas">
+								<span> <h:outputText value="Legenda:" /> </span> 
+								<span> <h:graphicImage value="/images/lupa.png" />: Visualizar </span> 
+								<span> <h:graphicImage value="/images/alterar.png" />: Alterar </span> 
+								<span> <h:graphicImage value="/images/remover.png" />: Remover</span>
+							</div>
+							<br/>					
+							<table class="listagem tablesorter">
+								<thead>
+									<tr>
+										<td width="35%"><b>Evento de indicação de destaques</b></td>
+										<td width="35%"><b>Área de avaliação</b></td>
+										<td width="20%"><b>Período</b></td>
+										<th class="noSorter" style="width:3%;"></th>
+										<th class="noSorter" style="width:3%;"></th>
+										<th class="noSorter" style="width:3%;"></th>
+												
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat var="a" value="#{formularioAgendaAvaliacaoDestaqueMBean.listAgendas}">
+										<tr>
+											<td><h:outputText value="#{a.evento.descricao}"/></td>
+											<td><h:outputText value="#{a.areaAvaliacao.nome}"/></td>
+											<td><h:outputText value="#{a.periodoFormatado}" /></td>
+											<td width="1%">
+												<h:link outcome="/classificacao_producao/ficha_avaliacao_destaque/viewAgendaAvaliacaoDestaque.xhtml;?popup=true" rel="_blank" 
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													<f:param name="agenda" value="#{a.id}"/>
+												</h:link>
+											</td>
+											<td width="1%">
+												<h:commandLink action="#{formularioAgendaAvaliacaoDestaqueMBean.preAlterar(a)}">
+													<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar" />
+												</h:commandLink> 
+											</td>
+											<h:panelGroup rendered="#{!a.possuiFichasPreenchidas}">
+												<td width="1%">
+													<h:commandLink action="#{formularioAgendaAvaliacaoDestaqueMBean.remover(a)}" onclick="if(!removerInformacao()) return false">
+														<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" />
+													</h:commandLink> 
+												</td>
+											</h:panelGroup>
+											<h:panelGroup rendered="#{a.possuiFichasPreenchidas}">
+												<td width="1%">
+													<h:commandLink disabled="true" action="#{formularioAgendaAvaliacaoDestaqueMBean.remover(a)}" onclick="if(!removerInformacao()) return false">
+														<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover" />
+													</h:commandLink> 
+												</td>
+											</h:panelGroup>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+							<sucupira:paginacao valueMBean="#{formularioAgendaAvaliacaoDestaqueMBean}" reRender="form" />
+						</div>
+					</div>		
+				</h:panelGroup>		
+
+				
+			</h:form>
+		</ui:define>
+</ui:composition>
+</html>

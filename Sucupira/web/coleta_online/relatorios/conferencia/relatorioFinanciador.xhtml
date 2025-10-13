@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			
+			<h2>Relatório de Conferência de Financiadores</h2>
+			
+			<table >
+				<tbody>
+					<tr>
+						<td>
+							<b><h:outputText value="Ano de Referência:"/></b>		
+						</td>
+						<td>
+							<h:outputText value="#{relatorioConferenciaProgramaMBean.ano}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td width="19%">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioFinanciadorConferenciaMBean.programaIes.instituicaoEnsino.nomeSigla}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td>
+							<b><h:outputText value="Programa:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioFinanciadorConferenciaMBean.programaIes.programa.descricao}"/>
+						</td>
+					</tr>
+				</tbody>
+			</table >
+			
+			<br/>
+			
+			<table class="borda">
+				<tbody>
+					
+					<ui:repeat var="programaFinanciador" value="#{relatorioFinanciadorConferenciaMBean.programaFinanciadoresJuridico}">
+						<tr>
+							<td colspan="2" style="background-color: #8B8989;">
+								<b><h:outputText value="#{relatorioFinanciadorConferenciaMBean.mapPessoaJuridica.get(programaFinanciador.financiador.pessoa.id).nmPessoa}"/></b>
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText value="Tipo de Documento:   " /></b>
+								<h:outputText value="#{programaFinanciador.financiador.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}" />
+							</td>
+							<td>
+								<b><h:outputText value="Número do Documento:" /></b>
+								<h:outputText  
+									value="#{programaFinanciador.financiador.pessoa.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}" />
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText  value="Status Jurídico:" /></b>
+								<h:outputText value="#{relatorioFinanciadorConferenciaMBean.mapPessoaJuridica.get(programaFinanciador.financiador.pessoa.id).denominacaoCsStatusJuridico}"/>
+							</td>
+							<td>
+								<b><h:outputText value="País:" /></b>
+								<h:outputText value="#{relatorioFinanciadorConferenciaMBean.mapPessoaJuridica.get(programaFinanciador.financiador.pessoa.id).pais.nmPais}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText  value="Classe CNAE:" /></b>
+								<h:outputText  value="#{relatorioFinanciadorConferenciaMBean.mapPessoaJuridica.get(programaFinanciador.financiador.pessoa.id).cnaeClasse.nmClasseCNAE}"/>
+							</td>
+							<td>
+								<b><h:outputText  value="SubClasse CNAE:" /></b>
+								<h:outputText  value="#{relatorioFinanciadorConferenciaMBean.mapPessoaJuridica.get(programaFinanciador.financiador.pessoa.id).cnaeSubClasse.nmSubClasseCNAE}"/>
+							</td>
+						</tr>
+
+						<tr>
+							<td>
+								<b><h:outputText value="Tipo de Natureza Jurídica:" /></b>
+								<h:outputText value="#{relatorioFinanciadorConferenciaMBean.mapPessoaJuridica.get(programaFinanciador.financiador.pessoa.id).naturezaJuridica.tipoNaturezaJuridica.nmTipoNaturezaJuridica}"/>
+							</td>
+							
+							<td>
+								<b><h:outputText value="Natureza Jurídica:" /></b>
+								<h:outputText  value="#{relatorioFinanciadorConferenciaMBean.mapPessoaJuridica.get(programaFinanciador.financiador.pessoa.id).naturezaJuridica.nmNaturezaJuridica}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="2">
+								<b><h:outputText value="Endereço Eletrônico: "/></b>
+								<h:outputText value="#{relatorioFinanciadorConferenciaMBean.mapUrl.get(programaFinanciador.financiador.pessoa.id)}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="2">
+								<b><h:outputText value="Programa(s) Fomento:" /></b>
+								<h:outputText value="#{programaFinanciador.programasFomentoFormatado}" />
+							</td>
+						</tr>
+					</ui:repeat>
+					
+					
+					<ui:repeat var="programaFinanciador" value="#{relatorioFinanciadorConferenciaMBean.programaFinanciadoresFisico}">
+						<tr>
+							<td colspan="2" style="background-color: #8B8989;">
+								<b><h:outputText value="#{relatorioFinanciadorConferenciaMBean.mapPessoaFisica.get(programaFinanciador.financiador.pessoa.id).nmPessoa}"/></b>
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText value="Tipo de Documento:   " /></b>
+								<h:outputText value="#{programaFinanciador.financiador.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}" />
+							</td>
+							<td>
+								<b><h:outputText value="Número do Documento:" /></b>
+								<h:outputText  
+									value="#{programaFinanciador.financiador.pessoa.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}" />
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText  value="Data de Nascimento:" /></b>
+								<h:outputText value="#{relatorioFinanciadorConferenciaMBean.mapPessoaFisica.get(programaFinanciador.financiador.pessoa.id).dtNascimento}" />
+							</td>
+							<td>
+								<b><h:outputText  value="Sexo:" /></b>
+								<h:outputText value="#{relatorioFinanciadorConferenciaMBean.mapPessoaFisica.get(programaFinanciador.financiador.pessoa.id).descricaoTpGenero}" />
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText value="País:" /></b>
+								<h:outputText value="#{relatorioFinanciadorConferenciaMBean.mapPessoaFisica.get(programaFinanciador.financiador.pessoa.id).pais.nmPais}"/>
+							</td>
+							<td>
+								<b><h:outputText value="E-mail: "/></b>
+								<h:outputText value="#{relatorioFinanciadorConferenciaMBean.mapPessoaFisica.get(programaFinanciador.financiador.pessoa.id).email }" />	
+							</td>
+						</tr>
+
+						<tr>
+							<td colspan="2">
+								<b><h:outputText value="Programa Fomento:" /></b>
+								<h:outputText value="#{programaFinanciador.programasFomentoFormatado}" />
+							</td>
+						</tr>
+					</ui:repeat>
+				</tbody>
+			</table>
+		</ui:define>
+	</ui:composition>
+
+</html>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:composite="http://java.sun.com/jsf/composite">
+  
+<composite:interface>
+  <composite:attribute name="mBean" shortDescription="mBean usado para carregar os dados da tela" />
+  <composite:attribute name="portalPublico" default="false" shortDescription="indica se está sendo mostrado no portal público ou não"/>
+</composite:interface>
+
+<composite:implementation>
+  <c:if test="#{cc.attrs.portalPublico}">
+    <div class="panel panel-primary" id="proposta">
+      <div class="panel-heading">
+        <h:panelGroup id="cabecalhoProposta">
+          <h:commandLink rendered="#{!cc.attrs.mBean.exibirProposta}">
+            <div onclick="animarCortina('proposta')">
+            	<button role="button" data-toggle="collapse" href="#collapseProposta" aria-expanded="false" aria-controls="collapseProposta" 
+            			style=" font-size: initial; background-color: #337ab7; border-style: hidden; padding-left: unset; width: 98px;">
+	              <span class="seta glyphicon glyphicon-chevron-up"/> Proposta
+				</button>
+              <a4j:ajax status="statusProposta" render="resultadoProposta cabecalhoProposta" listener="#{cc.attrs.mBean.carregarProposta}" />
+            </div>
+          </h:commandLink>
+          <h:panelGroup rendered="#{cc.attrs.mBean.exibirProposta}">
+            <div onclick="animarCortina('proposta')">
+	            <button role="button" data-toggle="collapse" href="#collapseProposta" aria-expanded="false" aria-controls="collapseProposta"
+	            		style=" font-size: initial; background-color: #337ab7; border-style: hidden; padding-left: unset; width: 98px;">
+				  <span class="seta glyphicon glyphicon-chevron-down"/> Proposta
+				</button>
+            </div>
+          </h:panelGroup>
+        </h:panelGroup>
+      </div>
+      <div class="collapse" id="collapseProposta">
+        <div class="well">
+          <h:panelGroup id="resultadoProposta">
+            <a4j:status name="statusProposta">
+              <f:facet name="start">
+                <center><div class="loader" /></center>
+              </f:facet>
+              <f:facet name="stop">
+                <ui:repeat var="m" value="#{cc.attrs.mBean.listaMetadadosPrograma}">
+                  <div class="panel panel-primary">
+                    <div class="panel-heading">
+                      <b><h:outputText value="#{m.nmItemPropostaPrograma}" /></b>
+                    </div>
+                    <div class="panel">
+                    <h:panelGroup rendered="#{empty m.itens}">
+                      <ui:repeat var="d" value="#{m.detalhesMetadadoPrograma}">
+                        <div class="row">
+                          <div class="col-xs-12">
+                            <div class="conteudo-container">
+                              <h1>
+                                <h:outputText value="#{d.nmDetalheMetadadoPrograma}" />
+                              </h1>
+                              <div class="conteudo">
+                                <fieldset>
+                                  <ui:repeat var="c" value="#{d.conteudosMetadado}">
+                                    <div class="row">
+                                      <div class="col-md-12">
+                                        <h:outputText style="white-space: pre-wrap;" escape="false"
+                                          value="#{c.vlConteudoMetadado}"/>
+                                      </div>
+                                    </div>
+                                  </ui:repeat>
+                                </fieldset>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </ui:repeat>
+                    </h:panelGroup>
+                    <h:panelGroup rendered="#{not empty m.itens}">
+                    <ui:repeat var="item" value="#{m.itens}">
+                        <div class="row">
+                          <div class="col-xs-12">
+                            <div class="conteudo-container">
+                              <h1>
+                                <h:outputText value="#{item.label}" />
+                              </h1>
+                              <div class="conteudo">
+                                <fieldset>
+                                  <div class="row">
+                                      <div class="col-md-12">
+                                        <h:outputText style="white-space: pre-wrap;" escape="false"
+                                          value="#{item.valor}"/>
+                                      </div>
+                                   </div>
+                                </fieldset>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </ui:repeat>
+                    </h:panelGroup>
+                    </div>
+                  </div>
+                </ui:repeat>
+              </f:facet>
+            </a4j:status>
+          </h:panelGroup>
+        </div>
+      </div>
+    </div>
+  </c:if>
+  
+  <c:if test="#{!cc.attrs.portalPublico}">
+    <div class="form-container">
+      <ui:repeat var="m"
+        value="#{cc.attrs.mBean.listaMetadadosPrograma}">
+        <div class="titulo azul">
+          <h:outputText value="#{m.nmItemPropostaPrograma}" />
+        </div>
+        <div class="form-container">
+          <div class="form-grid-4">
+            <ui:repeat var="d" value="#{m.detalhesMetadadoPrograma}">
+              <div class="titulo cinza">
+                <h:outputText value="#{d.nmDetalheMetadadoPrograma}" />
+              </div>
+              <div>
+                <ui:repeat var="c" value="#{d.conteudosMetadado}">
+                  <h:outputText style="white-space: pre-wrap;" escape="false"
+                  	value="#{c.vlConteudoMetadado}" />
+                </ui:repeat>
+              </div>
+              <br />
+            </ui:repeat>
+          </div>
+        </div>
+      </ui:repeat>
+    </div>
+  </c:if>
+</composite:implementation>
+</html>

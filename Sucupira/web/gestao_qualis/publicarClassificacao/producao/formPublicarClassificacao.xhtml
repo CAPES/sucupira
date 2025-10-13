@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Classificação de Produções</li>
+				<li>Publicar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados da Classificação
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="producao" value="Tipo de Produção:"/>
+								<h:selectOneMenu id="producao" label="producao" value="#{publicarClassificacaoProducaoMBean.tipoProducao.id}" disabled="true">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{tipoProducaoQualisMBean.tiposProducao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="evento" value="Evento de Classificação:"/>
+								<h:selectOneMenu id="evento" label="areaAvaliacao" value="#{publicarClassificacaoProducaoMBean.evento.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{publicarClassificacaoProducaoMBean.eventosClassificacao}"/>
+									<f:ajax event="change" execute="form" render="form" listener="#{publicarClassificacaoProducaoMBean.consultarAreas}"/>
+								</h:selectOneMenu>
+							</div>
+							<div class="form-grid-1" style="width: 5%;">
+								<br/>	
+								<span>
+									<h:graphicImage value="/images/ico-help.png" title="Informe um evento de classificação para exibição das áreas de avaliação."/>
+								</span>
+							</div>
+						</div>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnCancelarAreas" value="Cancelar" action="#{publicarClassificacaoProducaoMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+							</div>									
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" styleClass="grid_16 painel azul" rendered="#{not empty publicarClassificacaoProducaoMBean.areas}">
+					<div class="conteudo-painel">
+						<div class="area-legendas">
+							<span>
+		        				<h:outputText value="Legenda:"/>
+		        			</span>
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar
+							</span>
+						</div>
+						
+						<table class="listagem">
+							<caption>Áreas de Avaliação</caption>
+							<thead>
+								<tr>
+									<th class="noSorter">
+										<h:selectBooleanCheckbox onclick="checkAll(this, 'fase')"/>
+									</th>
+									<th>Nome</th>
+									<th style="width: 1%;"/>
+								</tr>
+							</thead>
+							<tbody>
+								<c:forEach var="a" items="#{publicarClassificacaoProducaoMBean.areas}">
+									<tr>
+										<td style="width: 1%;">
+											<h:selectBooleanCheckbox styleClass="fase" 
+												value="#{publicarClassificacaoProducaoMBean.checkedAreas[a]}" 
+												checked="#{publicarClassificacaoProducaoMBean.checkedAreas[a]}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{a.nome}"/>
+										</td>
+										
+										<td style="width: 1%;">
+											<h:commandLink action="#{publicarClassificacaoProducaoMBean.visualizar(a)}">
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</c:forEach>
+							</tbody>
+						</table>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="publicar" style="width: 15%;"
+									value="Publicar" action="#{publicarClassificacaoProducaoMBean.cadastrar}"/>
+							</div>
+						</div>
+			        </div>
+				</h:panelGroup>
+				<h:panelGroup layout="block" style="text-align: center;" styleClass="grid_16 painel azul" rendered="#{publicarClassificacaoProducaoMBean.exibirMensagem}">
+					<h:outputText style="color: #FF0000;" value="Não existem dados cadastrados para o tipo de produção e evento de classificação informados."/>
+				</h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

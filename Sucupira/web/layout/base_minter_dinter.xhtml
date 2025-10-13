@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Projeto de Cooperação entre Instituições</li>
+				<li>Submissão</li>
+				<li>Cadastro</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<h:panelGroup layout="block" >
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="cortina">
+								<ul class="cortina-menu">
+									<li class="btn">
+										<a href="#">
+											Nº/Ano: <h:outputText value="#{cadastroProjetoMinterDinterMBean.obj.numeroAno}"/> -
+											<h:outputText value="#{cadastroProjetoMinterDinterMBean.obj.tipo.descricao}"/>
+											<span class="icone"></span>
+										</a>
+									</li>
+							
+									<ui:repeat value="#{manutencaoCadastroProjetoMinterDinterMBean.abas}" var="aba">
+										<li class="${manutencaoCadastroProjetoMinterDinterMBean.isAbaAtiva(aba.ordem) ? 'titulo_azul' : 'titulo_cinza_publico'}">
+											<h:commandLink value="#{aba.descricao}" disabled="#{aba.mbean.disabled}" action="#{manutencaoCadastroProjetoMinterDinterMBean.mudarAba(aba.ordem)}"  style="text-decoration-line: inherit;"/>
+										</li>
+									</ui:repeat>
+								</ul>
+								
+								<div class="cortina-conteudo">
+									<ui:insert name="conteudo_projeto">
+										
+									</ui:insert>
+								</div>
+							</div>				
+						</div>
+					</div>
+				</h:panelGroup>
+	
+			</h:form>
+		</ui:define>
+
+</ui:composition>
+
+</html>

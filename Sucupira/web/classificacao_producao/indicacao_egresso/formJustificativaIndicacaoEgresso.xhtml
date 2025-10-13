@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:t="http://myfaces.apache.org/tomahawk">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Indicar egresso de destaque</li>
+				<li>Justificativa</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">	
+				<div id="conteudo">
+					
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">	
+					        <div class="titulo">
+					        	Egresso
+					        </div>
+					        
+					        <div class="form-container">
+					        	<div class="form-grid-1">
+					        		<h:outputLabel value="Nome:"/>
+					        	</div>
+					        	<div class="form-grid-2">
+					        		<h:outputText value="#{justificativaIndicacaoEgressoMBean.egresso.nome}" />
+					        	</div>
+					        </div>
+					        
+					        <div class="form-container">
+					        	<div class="form-grid-1">
+					        		<h:outputLabel value="Nível:"/>
+					        	</div>
+					        	<div class="form-grid-3">
+					        		<h:outputText value="#{justificativaIndicacaoEgressoMBean.egresso.nivel}" />
+					        	</div>
+					        </div>
+					        
+					        <div class="form-container">
+					        	<div class="form-grid-1">
+					        		<h:outputLabel value="Ano da titulação:"/>
+					        	</div>
+					        	<div class="form-grid-3">
+					        		<h:outputText value="#{justificativaIndicacaoEgressoMBean.egresso.anoTitulacao}" />
+					        	</div>
+					        </div>
+					        
+					        <br/>
+						</div>
+					</div>
+								
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="form-container">
+					        	<div class="form-grid-4  obrigatorio">
+					        		<h:outputLabel for="justificativa" value="Justificativa:"/>
+					        		<h:inputTextarea id="justificativa" rows="5" disabled="#{justificativaIndicacaoEgressoMBean.visualizacao}"
+					        		value="#{justificativaIndicacaoEgressoMBean.indicacao.justificativa}"
+					        		onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+									onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+									onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+					        		
+					        		Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty justificativaIndicacaoEgressoMBean.indicacao.justificativa ? '0' : justificativaIndicacaoEgressoMBean.indicacao.justificativa.length()}</span> de 4000
+					        	</div>
+					        </div>
+						
+							<h:panelGroup id="anexoArquivo">
+					        	<h:panelGroup rendered="#{justificativaIndicacaoEgressoMBean.arquivo == null and !justificativaIndicacaoEgressoMBean.visualizacao}">
+							        <div class="form-container">
+										<div class="form-grid-2">
+											<h:outputLabel for="upload" value="Anexo" />																				
+											<t:inputFileUpload styleClass="upload_file" value="#{justificativaIndicacaoEgressoMBean.anexo}" id="upload"/>
+										</div>
+									</div>
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<h:commandButton id="btnanexar" styleClass="btn" style="width: 25%;" value="Anexar" 
+												action="#{justificativaIndicacaoEgressoMBean.anexarDocumento}"/>
+										</div>
+									</div>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{justificativaIndicacaoEgressoMBean.arquivo != null}">
+									<div class="form-container">
+										<div class="form-grid-2">
+											<h:outputText style="font-weight: bold;" value="Arquivo: #{justificativaIndicacaoEgressoMBean.arquivo.nome} " 
+												escape="false" rendered="#{justificativaIndicacaoEgressoMBean.arquivo.id == 0}"/>
+											
+											<h:commandLink style="font-weight: bold;" title="Download" action="#{arquivoMBean.recuperaArquivo(justificativaIndicacaoEgressoMBean.arquivo.id)}"
+												rendered="#{justificativaIndicacaoEgressoMBean.arquivo.id > 0}" >
+												<h:outputText value="#{justificativaIndicacaoEgressoMBean.arquivo.nome}"/>
+											</h:commandLink>
+											
+											<h:commandLink id="removeAnexo" title="Remove anexo" style="margin-left: 5px;" 
+												rendered="#{!justificativaIndicacaoEgressoMBean.visualizacao}" onclick="if(!removerInformacao()) return false">
+												<h:graphicImage value="/images/remover.png" width="13px"/>
+												<f:ajax event="click" listener="#{justificativaIndicacaoEgressoMBean.removeAnexo}" render="anexoArquivo"/>
+											</h:commandLink>
+										</div>
+									</div>
+								</h:panelGroup>
+					        </h:panelGroup>
+					        
+					        <br/>
+					        
+					        <div class="form-container">
+								<div class="form-grid-4" align="center">
+								
+									<h:commandButton id="btnCadastro" styleClass="btn" style="width: 25%;" 
+										value="#{justificativaIndicacaoEgressoMBean.alteracao ? 'Alterar' : 'Cadastrar'}" 
+										action="#{justificativaIndicacaoEgressoMBean.cadastrar}"
+										rendered="#{!justificativaIndicacaoEgressoMBean.visualizacao}">
+										<f:param name="filtroUsado" value="#{justificativaIndicacaoEgressoMBean.filtroUsado}"/>
+									</h:commandButton>
+					
+									
+									<h:commandButton id="btnCancelar" styleClass="btn" style="width: 25%;" value="Cancelar" onclick="if(!cancelarOperacao()) return false"
+										action="#{justificativaIndicacaoEgressoMBean.getListagemIndicacao()}"
+										rendered="#{!justificativaIndicacaoEgressoMBean.visualizacao}"/>
+										
+									<h:commandButton styleClass="btn" id="fechar" value="Fechar"
+										rendered="#{justificativaIndicacaoEgressoMBean.visualizacao}" 
+										onclick="javascript:window.close()" style="width: 15%;"/>	
+								</div>
+							</div>
+							
+						</div>
+					</div>
+		        </div>
+
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

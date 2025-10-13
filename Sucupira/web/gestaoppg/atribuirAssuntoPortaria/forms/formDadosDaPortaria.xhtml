@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:portaria="http://java.sun.com/jsf/composite/portaria">
+
+	<ui:composition template="/gestaoppg/atribuirAssuntoPortaria/forms/baseFormPortaria.xhtml">
+		
+		<ui:define name="navigationTabs">
+			<portaria:navigationTabs nrAbaAtual="1"/>
+		</ui:define>
+	
+		<ui:define name="formContent">
+			
+			<div class="form-container">
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel for="assunto" value="Assunto Normativo:" />
+					<h:selectOneMenu id="assunto" value="#{atribuirAssuntoPortariaMBean.obj.assuntoNormativo.id}">
+						<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+						<f:selectItems value="#{comboBoxMBean.assuntosNormativosAtivos}"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel for="tipoAto" value="Tipo de Ato Normativo:" />
+					<h:selectOneMenu id="tipoAto" value="#{atribuirAssuntoPortariaMBean.obj.tipoAssuntoNormativo.id}">
+						<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+						<f:selectItems value="#{comboBoxMBean.tiposAssuntoNormativoAtivos}"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1 obrigatorio">
+					<h:outputLabel for="portaria" value="Número do Ato Normativo:" />
+					<h:inputText id="portaria" label="Número da Portaria / Despacho" value="#{atribuirAssuntoPortariaMBean.obj.nrPortaria}" maxlength="4" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" />
+				</div>
+				
+				<div class="form-grid-1 " style="width:25%;">
+					<h:outputLabel for="dtPortaria"  value="Data do Ato Normativo:" />
+					<rich:calendar converter="dateConverter"   maxlength="10"
+						inputStyle="width: 80%;"
+						value="#{atribuirAssuntoPortariaMBean.obj.dataPortaria}"
+						popup="true" datePattern="dd/MM/yyyy" id="dtportaria" 
+						enableManualInput="true" title="Data da Portaria / Despacho"
+						oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+				</div>						
+				<div class="form-grid-1 obrigatorio" style="width:25%;">
+					<h:outputLabel for="inicio"  value="Data da Publicação:" />
+					<rich:calendar converter="dateConverter"   maxlength="10"
+						inputStyle="width: 80%;"
+						value="#{atribuirAssuntoPortariaMBean.obj.dataPubicacao}"
+						popup="true" datePattern="dd/MM/yyyy" id="inicio" 
+						enableManualInput="true" title="Data da Publicação"
+						oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-3">
+					<h:outputLabel value="Descrição do Ato Normativo" />
+					<h:inputText value="#{atribuirAssuntoPortariaMBean.obj.descricao}" maxlength="128" />						
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-3">
+					<h:outputLabel for="url" value="Endereço Eletrônico:" />
+					<h:inputText id="url" label="URL da Portaria / Despacho:" maxlength="2000"
+						value="#{atribuirAssuntoPortariaMBean.obj.urlPortaria}" />
+					 <small><b>Exemplo: http://www.url.com.br</b></small>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-3">
+					<h:outputLabel for="observacao" value="Observação:" />
+					<h:inputTextarea
+						value="#{atribuirAssuntoPortariaMBean.obj.observacao}"
+						id="observacao" rows="5" maxlength="4000"
+						onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+						onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+						onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+					Quantidade de caracteres digitados:
+					<span id="qtdJustificativa">${empty atribuirAssuntoPortariaMBean.obj.observacao.length() ? '0' : atribuirAssuntoPortariaMBean.obj.observacao.length()}</span>/4000
+				</div>
+			</div>
+			
+			<br />
+			
+			<div class="titulo">
+				<h:outputText value="Documento      " />
+				<span>
+					<h:graphicImage value="/images/ico-help.png" 
+					title="O limite para upload do documento é 100Mb."/>
+				</span>	
+			</div>
+			
+			<div class="area-legendas">
+				<span>
+      					<h:outputText value="Legenda:"/>
+      				</span>
+      				<span>
+      					<h:graphicImage url="/images/adicionar.png"/>: Adicionar
+      				</span>
+      				<h:panelGroup rendered="#{atribuirAssuntoPortariaMBean.obj.arquivo != null}">
+					<span>
+						<h:graphicImage value="/images/remover.png"/>: Remover
+					</span>
+      				</h:panelGroup>
+			</div>
+			
+	        <div class="form-container">
+				<div class="form-grid-2" style="margin-right: 0px;">
+					<t:inputFileUpload size="46" id="anexo" styleClass="upload_file" value="#{atribuirAssuntoPortariaMBean.anexo}"/>
+				</div>
+				<div class="form-grid-1">
+					<h:commandLink action="#{atribuirAssuntoPortariaMBean.addDocumento}" title="Adicionar Documento"  style="width: 3%;">														
+						<h:graphicImage url="/images/adicionar.png"/>
+					</h:commandLink>
+				</div>
+			</div>	
+			
+			<h:panelGroup rendered="#{atribuirAssuntoPortariaMBean.obj.arquivo != null}">
+				<br/>
+				<table class="listagem">
+					<thead>
+						<tr>
+							<th>Nome</th>
+							<th>Tipo</th>
+							<th>Tamanho <span style="color: red;"> (Máximo:100Mb) </span> </th>
+							<th></th>
+						</tr>
+					</thead>
+					<tr>
+						<td>
+							<h:outputText value="#{atribuirAssuntoPortariaMBean.obj.arquivo.nome}"/>
+						</td>
+						
+						<td>
+							<h:outputText value="#{atribuirAssuntoPortariaMBean.obj.arquivo.contentType}"/>
+						</td>
+						
+						<td>
+							<h:outputText value="#{atribuirAssuntoPortariaMBean.obj.arquivo.size}"/>
+						</td>
+						
+						<td style="text-align: center; width: 1%;">
+							<h:commandLink title="Remover" onclick="return removerInformacao()">
+								<h:graphicImage value="/images/remover.png"/>
+								<f:ajax render="@form" execute="@form" listener="#{atribuirAssuntoPortariaMBean.removerDocumento}"/>
+							</h:commandLink>
+						</td>
+					</tr>
+				</table>
+			</h:panelGroup>
+			
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<portaria:navigationButtons nrAbaAtual="1"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

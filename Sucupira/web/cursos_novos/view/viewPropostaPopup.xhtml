@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<li>Visualização dos Dados da Proposta de Curso Novo</li>
+		
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					#{visualizacaoPropostaCursoNovoMBean.visualizar()}
+					<h:form>
+						<ui:include src="/cursos_novos/view/views/dadosProposta.xhtml"/>
+						<br/>
+						<ui:include src="/cursos_novos/view/views/detalhamentoProposta.xhtml"/>
+						<br/>
+						<ui:include src="/cursos_novos/view/views/dadosHistorico.xhtml"/>
+						<br/>
+						<table class="listagem">
+							<caption>Documentos Anexados à Proposta</caption>
+							<h:panelGroup rendered="#{visualizacaoPropostaCursoNovoMBean.obj.documentos !=null }">
+								<thead>
+									<tr>
+										<td><b>Nome</b></td>
+										<td style="width: 1%;"></td>
+									</tr>
+								</thead>
+								
+								<ui:repeat var="doc" value="#{visualizacaoPropostaCursoNovoMBean.obj.documentos}">
+									<tr>
+										<td>
+											<h:commandLink action="#{arquivoMBean.recuperaArquivo(doc.idDocumento)}" 
+												value="#{arquivoMBean.recuperaInformacoesArquivo(doc.idDocumento).nome}"/>
+										</td>
+									</tr>
+								</ui:repeat>
+							</h:panelGroup>
+							<h:panelGroup rendered="#{empty visualizacaoPropostaCursoNovoMBean.obj.documentos}">
+								<i>Não existem arquivos anexados.</i>
+							</h:panelGroup>
+						</table>
+						
+						<h:panelGroup rendered="#{visualizacaoPropostaCursoNovoMBean.obj.reconsideracao != null}">
+							<br />
+							<table class="listagem">
+								<caption>Documentos Anexados à Solicitação de Reconsideração</caption>
+								<h:panelGroup rendered="#{not empty visualizacaoPropostaCursoNovoMBean.obj.reconsideracao.documentos}">
+										<thead>
+											<tr>
+												<td><b>Nome</b></td>
+												<td style="width: 1%;"></td>
+											</tr>
+										</thead>
+										<ui:repeat var="doc" value="#{visualizacaoPropostaCursoNovoMBean.obj.reconsideracao.documentos}">
+											<tr>
+												<td>
+													<h:commandLink action="#{arquivoMBean.recuperaArquivo(doc.idDocumento)}" 
+														value="#{arquivoMBean.recuperaInformacoesArquivo(doc.idDocumento).nome}"/>
+												</td>
+											</tr>
+										</ui:repeat>
+								</h:panelGroup>
+							</table>
+							<h:panelGroup rendered="#{empty visualizacaoPropostaCursoNovoMBean.obj.reconsideracao.documentos}">
+								<i>Não existem arquivos anexados.</i>
+							</h:panelGroup>
+						</h:panelGroup>
+					</h:form>
+					<br/>
+					
+					<h:form id="formGerarRelatorio" >
+						<div class="titulo">
+						Dados Gerais
+						</div>
+						
+						<h:panelGroup id="panelRelatorio">
+						
+							<h:panelGroup id="linkRelatorio" >
+								<h:panelGroup rendered="#{!visualizacaoPropostaCursoNovoMBean.exibirProcessoRelatorio}" >
+									Para visualizar os dados gerais da proposta, 
+									<h:commandLink value="clique aqui">
+										<f:param name="proposta" value="#{visualizacaoPropostaCursoNovoMBean.obj.id}" />
+										<f:ajax event="click" rendered="panelRelatorio" listener="#{visualizacaoPropostaCursoNovoMBean.gerarRelatorio()}"/>
+									</h:commandLink>
+									 para gerar o relatório.
+								</h:panelGroup>
+							</h:panelGroup>
+							 
+							 <h:panelGroup id="div_to_download" >
+							 	<h:panelGroup rendered="#{visualizacaoPropostaCursoNovoMBean.exibirProcessoRelatorio}" >
+							
+									<h:panelGroup id="div_sem_erro" rendered="#{!visualizacaoPropostaCursoNovoMBean.erroRelatorio}" >
+										<center>
+										<h:commandLink 	action="#{visualizacaoPropostaCursoNovoMBean.realizarDownload}" 
+														value="Clique aqui para realizar o download."
+														rendered="#{visualizacaoPropostaCursoNovoMBean.relatorioPronto}"/>
+										<h:graphicImage value="/images/ajax-loader.gif" rendered="#{!visualizacaoPropostaCursoNovoMBean.relatorioPronto}"/>
+										<br />
+							            <h:outputText 	id="texto"
+														value=" Por favor, aguarde enquanto o relatório está sendo gerado." 
+														rendered="#{!visualizacaoPropostaCursoNovoMBean.relatorioPronto}" />
+										</center>
+														
+									</h:panelGroup>
+									
+									<h:panelGroup id="div_com_erro" rendered="#{visualizacaoPropostaCursoNovoMBean.erroRelatorio}" >
+										<h:outputText 	value="Ocorreu um erro na geração do relatório. O Setor responsável já foi notificado sobre este problema através de um e-mail automático e providenciará em breve sua correção."
+											id="texto_erro" />
+									</h:panelGroup>
+								</h:panelGroup>
+							</h:panelGroup>
+						 </h:panelGroup>
+						 
+						<a4j:region>
+							<a4j:poll id="poll" render="panelRelatorio, poll" enabled="#{!visualizacaoPropostaCursoNovoMBean.erroRelatorio and !visualizacaoPropostaCursoNovoMBean.relatorioPronto}" interval="5000"/>
+						</a4j:region>
+					</h:form>
+				</div>
+			</div>
+			
+		</ui:define>
+	</ui:composition>
+</html>

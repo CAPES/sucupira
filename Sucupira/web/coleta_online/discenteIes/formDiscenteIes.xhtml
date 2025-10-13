@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Mudança de Instituição de Ensino do Discente</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+		<h:form id="form">
+			<div class="form-grid-4">
+				<h:messages for="dataTransferencia" errorClass="mensagem erro"/>
+			</div>
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+				<div class="titulo">
+					Identificação
+				</div>
+					<h:panelGroup rendered="#{manutencaoDiscenteIesMBean.objView.programa.selecionado}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="Instituição de Ensino:" /> </b>
+							</div>								
+							<div class="form-grid-3">	
+								<h:outputText value="#{manutencaoDiscenteIesMBean.objView.associacaoIesDiscenteAtual.instituicaoEnsino.nomeSigla}" />
+							</div>	
+						</div>
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Programa:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{manutencaoDiscenteIesMBean.objView.programa.descricao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Tipo de Documento:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{manutencaoDiscenteIesMBean.objView.pessoa.CPFouPassaporte.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Número do Documento:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{manutencaoDiscenteIesMBean.objView.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{manutencaoDiscenteIesMBean.objView.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Data de Nascimento:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{manutencaoDiscenteIesMBean.objView.pessoa.dtNascimento}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Sexo:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{manutencaoDiscenteIesMBean.objView.pessoa.descricaoTpGenero}"/>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Raça/Cor:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{manutencaoDiscenteIesMBean.objView.pessoa.racaCor.nome}" rendered="#{manutencaoDiscenteIesMBean.objView.pessoa.racaCor != null}"/>
+							<h:outputText value="-" rendered="#{manutencaoDiscenteIesMBean.objView.pessoa.racaCor == null}"/>
+							
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Nacionalidade:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{manutencaoDiscenteIesMBean.objView.pessoa.pais.nmNacionalidade}"/>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Pessoa com deficiência:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="Sim" rendered="#{manutencaoDiscenteIesMBean.objView.pessoa.necessidadeEspecial == true}"/>
+							<h:outputText value="Não" rendered="#{manutencaoDiscenteIesMBean.objView.pessoa.necessidadeEspecial != true}"/>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="E-mail:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{manutencaoDiscenteIesMBean.objView.correioDiscente.dsCorreioEletronico}"/>
+						</div>
+					</div>
+					<h:panelGroup styleClass="form-container" layout="block" rendered="#{manutencaoDiscenteIesMBean.objView.minterDinter.id > 0}">
+						<div class="form-grid-1" style="width:19%;" >
+							<b><h:outputText value="Projeto de Cooperação entre Instituições - Instituição Receptora:" /> </b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{manutencaoDiscenteIesMBean.objView.minterDinter.descricao}" />
+						</div>
+					</h:panelGroup>
+					
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputLabel value="Abreviaturas:" /></b>
+						</div>
+						<div class="form-grid-1">
+							<h:dataTable value="#{manutencaoDiscenteIesMBean.abreviaturas}" var="abreviatura" >
+								<h:column>
+									<h:outputText value="#{abreviatura.nmAbreviadoAbnt}" />
+								</h:column>
+								<h:column>
+									&nbsp;
+								</h:column>
+								<h:column>
+										<h:outputText value="(Principal)" rendered="#{abreviatura.nomeAbntPrincipal}" />
+								</h:column>			
+							</h:dataTable>
+						</div>
+					</div>
+					
+					<br/>
+					
+					<div class="titulo">
+						Dados Institucionais
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Nível:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{manutencaoDiscenteIesMBean.objView.grauAcademico.denominacao}"/>
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{!manutencaoDiscenteIesMBean.objView.grauAcademico.graduacao}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 19%;">
+								<b><h:outputText value="Curso:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{manutencaoDiscenteIesMBean.objView.curso.nome}"/>
+							</div>
+						</div>
+					</h:panelGroup>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Situação:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{manutencaoDiscenteIesMBean.objView.situacaoAtual.discenteSituacao.denominacao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 19%;">
+							<b><h:outputText value="Data de Matrícula:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{manutencaoDiscenteIesMBean.objView.dataMatricula}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</div>
+					</div>
+					<br/>
+					<div class="form-container">
+						<table class="listagem" >
+							<caption>Histórico de Vinculação</caption>
+							<thead>
+								<tr>
+									<th>Instituição de Ensino</th>
+									<th style="text-align:center;">Início</th>
+									<th style="text-align:center;">Fim</th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{manutencaoDiscenteIesMBean.objView.associacoesDiscente}" var="assoc" >
+									<tr>
+										<td>
+											<h:outputText value="#{assoc.instituicaoEnsino.nomeSigla}" />
+										</td>
+										<!--
+										<td style="text-align:center;width: 17%;">
+											<rich:calendar converter="dateConverter"  id="dataInicio" 
+															datePattern="dd/MM/yyyy" inputStyle="width: 80%;"
+									        				value="#{assoc.dhInicio}" 
+									        				enableManualInput="true" title="Início" validator="requiredFieldValidator"
+									        				maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+											
+										</td> 
+										<td style="text-align:center;width: 17%;">
+											<rich:calendar converter="dateConverter"  id="dataFim" 
+															datePattern="dd/MM/yyyy" inputStyle="width: 80%;"
+									        				value="#{assoc.dhFim}" 
+									        				enableManualInput="true" title="Fim" 
+									        				maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+										</td>
+										-->
+										<td style="text-align: center;"> 
+											<h:outputText value="#{assoc.dhInicio}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</td>
+										<td style="text-align:center;">
+											<h:outputText value="#{assoc.dhFim}" rendered="#{assoc.dhFim != null}" >
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+											<h:outputText value="-" rendered="#{assoc.dhFim == null}" />
+										</td>
+										<!-- 
+										<td width="1%"> 
+											<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>											 
+										</td>
+										 -->
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+					</div>
+					<br/>
+					<div class="titulo">
+						Transferência de Discente
+					</div>
+					<div class="form-container">
+						<div class="form-grid-3 obrigatorio">
+							<h:outputLabel value="Instituição de Ensino:" />
+							<h:selectOneMenu value="#{manutencaoDiscenteIesMBean.ies.id}">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+								<f:selectItems value="#{manutencaoDiscenteIesMBean.allIesPrograma}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1 obrigatorio">
+							<h:outputLabel value="Data da Transferência:"/>
+							<rich:calendar converter="dateConverter"  id="dataTransferencia" datePattern="dd/MM/yyyy" inputStyle="width: 56%;" validator="dataValidator"
+							        	value="#{manutencaoDiscenteIesMBean.dataTransferencia}" enableManualInput="true" title="Data de Transferência"
+							        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+						</div>
+					</div>
+					<div class="form-container" >
+						<div class="form-grid-4" style="align: center; text-align: center;">
+							<br/>											
+							<h:commandButton value="Transferir" styleClass="btn" style="width:15%;" id="botaoTransferir" onclick="return mensagemOrientacao();" 
+								action="#{manutencaoDiscenteIesMBean.transferir}"/>
+								
+							<h:commandButton id="btnCancelarOperacao" value="Cancelar" styleClass="btn" onclick="return cancelarOperacao();"
+								action="#{manutencaoDiscenteIesMBean.cancelarOperacao()}"/>																							
+						</div>
+					</div>
+				</div>
+			</div>
+			<script>
+			function mensagemOrientacao(){	
+				return confirm(	"Caro Coordenador(a), caso o (a) discente possua bolsa, esta opera\u00e7\u00e3o implicar\u00e1 no cancelamento da bolsa! "
+								+ "E, tratando-se de bolsista do SCBA, o procedimento impedir\u00e1 o pagamento da bolsa no m\u00eas corrente. "
+								+ "Caso o (a) bolsista tenha direito a receber no m\u00eas corrente, favor efetuar a mudan\u00e7a da situa\u00e7\u00e3o ap\u00f3s o pagamento. "
+								+ "Qualquer d\u00favida favor contatar a Central de Atendimento ao Usu\u00e1rio (CAU) pelo telefone 0800-616161 op\u00e7\u00e3o 7.\n"
+								+ "Deseja confirmar esta opera\u00e7\u00e3o? ");
+			}
+			</script>
+		</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

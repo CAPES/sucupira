@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:a4j="http://richfaces.org/a4j">
+
+<composite:interface>
+  <composite:attribute name="metodoConsultar" default="#{cc.attrs.controlador.controladorFiltrosAvaliacao.consultar}" method-signature="java.lang.String action()" shortDescription="Indica a ação do botão de consultar." />
+  <composite:attribute name="metodoCancelar" default="#{cc.attrs.controlador.controladorFiltrosAvaliacao.cancelar}" method-signature="java.lang.String action()" shortDescription="Indica a ação do botão de cancelar." />
+  <composite:attribute name="controlador" required="true" type="br.gov.capes.sucupira.avaliacao.jsf.ConsultadorFichaAvaliacaoCursosNovosMBean" />
+</composite:interface>
+
+<composite:implementation>
+  <avaliacao:filtrosComponenteAvaliacao controlador="#{cc.attrs.controlador.controladorFiltrosAvaliacao}" metodoConsultar="#{cc.attrs.metodoConsultar}">
+    <div class="form-container">
+      <div class="form-grid-1" style="width: 3%;">
+        <br />
+        <h:selectBooleanCheckbox id="checkPeriodoAPCN" value="#{cc.attrs.controlador.checkPeriodo}" />
+      </div>
+      <div class="form-grid-2">
+        <h:outputLabel value="Período da Avaliação:" onclick="check('form:checkPeriodoAPCN')" />
+        <h:selectOneMenu id="periodoAvaliacaoAPCN" value="#{cc.attrs.controlador.periodo.id}" onchange="check('form:checkPeriodoAPCN')">
+          <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+          <f:selectItems value="#{cc.attrs.controlador.periodosAvaliacao}" />
+          <f:ajax event="change" render="etapas" listener="#{cc.attrs.controlador.getEtapasAvaliacao()}" />
+        </h:selectOneMenu>
+      </div>
+    </div>
+
+    <h:panelGroup id="etapas">
+      <h:panelGroup rendered="#{not empty cc.attrs.controlador.etapas}">
+        <div class="form-container">
+          <div class="form-grid-1" style="width: 3%;">
+            <br />
+            <h:selectBooleanCheckbox id="checkEtapaAPCN" value="#{cc.attrs.controlador.checkEtapa}" />
+          </div>
+          <div class="form-grid-2">
+            <h:outputLabel value="Etapa da Avaliação:" onclick="check('form:checkEtapaAPCN')" />
+            <h:selectOneMenu id="etapaAvaliacaoAPCN" value="#{cc.attrs.controlador.etapa.id}" onchange="check('form:checkEtapaAPCN')">
+              <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+              <f:selectItems value="#{cc.attrs.controlador.etapas}" />
+            </h:selectOneMenu>
+          </div>
+        </div>
+      </h:panelGroup>
+    </h:panelGroup>
+    
+    <composite:insertChildren/>
+  
+  </avaliacao:filtrosComponenteAvaliacao>
+</composite:implementation>
+
+</html>

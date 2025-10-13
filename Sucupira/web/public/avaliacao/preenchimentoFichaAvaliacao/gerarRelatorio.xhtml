@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+	
+	<ui:define name="conteudo_publico">
+		<h:form id="form">
+		  <div class="container">
+	        <div class="row">
+	      	  <div class="col-xs-12">
+	            <div class="conteudo-container">
+	              <div class="conteudo">
+					<div class="row">
+						<div class="col-md-12">
+							<h1>#{solicitacaoPropostaProgramaMBean.titulo}</h1>
+						</div>
+					</div>
+				    <div class="row">
+					  <div class="col-md-12 text-center">
+						<h:panelGroup id="div_to_download" >
+							<h:panelGroup id="link" rendered="#{preenchimentoFichaAvaliacaoMBean.relatorioPronto}">
+								<h:commandLink action="#{preenchimentoFichaAvaliacaoMBean.realizarDownload}" 
+									onclick="$( getId('dialog-modal')).dialog( 'close' )" 
+									value="Clique aqui para realizar o download."/>
+			                </h:panelGroup>
+				            <h:outputText value="Por favor, aguarde enquanto o relatório está sendo gerado. " 
+								rendered="#{!preenchimentoFichaAvaliacaoMBean.relatorioPronto}" id="texto"/>
+							
+							<h:graphicImage value="/images/ajax-loader.gif" alt="carregando" rendered="#{!preenchimentoFichaAvaliacaoMBean.relatorioPronto}"/>	
+						</h:panelGroup>
+	        		  </div>
+	        	    </div>
+	        	  </div>
+	        	</div>
+	       	  </div>
+			</div>
+		  </div>
+		  <a4j:region>
+			<a4j:poll id="poll" render="div_to_download, poll" enabled="#{!preenchimentoFichaAvaliacaoMBean.relatorioPronto}" interval="5000"/>
+		  </a4j:region>					
+	  </h:form>
+	</ui:define>
+</ui:composition>
+</html>

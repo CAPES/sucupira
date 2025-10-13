@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+<ui:composition template="/layout/base_relatorio.xhtml">
+
+  <ui:param name="tipoRelatorio" value="landscape" />
+  
+  <ui:define name="conteudo_relatorio">
+    <h2>Relatório de Propostas Enviadas</h2>
+    <div class="form-container">
+      <div class="form-grid-4" align="center">
+        <b><h:outputText value="Total de propostas: #{relatorioPropostasEnviadasMBean.qteTotalPropostas}" /></b>
+      </div>
+    </div>
+    <c:forEach items="#{relatorioPropostasEnviadasMBean.mapaPropostas}" var="mapa">
+      <c:set var="ies" value="#{mapa.key}" />
+      
+      <table>
+        <tr>
+          <td colspan="5">
+            <div class="titulo cinza">
+              <b><h:outputText value="#{ies.nomeSigla}" /></b>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <table>
+        <thead>
+          <tr>
+            <th width="10%">Número/Ano</th>
+            <th width="25%">Programa</th>
+            <th width="40%">Cursos</th>
+            <th width="10%">Data da Solicitação</th>
+            <th width="15%">Data de Homologação pela Pró-Reitoria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <c:forEach items="#{mapa.value}" var="proposta">
+            <tr>
+              <td><h:outputText value="#{proposta.numeroAno}" /></td>
+              <td><h:outputText value="#{proposta.descricaoPrograma}" /></td>
+              <td>
+                <table>
+                  <c:forEach items="#{proposta.propostasCurso}" var="curso">
+                    <tr>
+                      <td style="border: none"><h:outputText value="#{curso.descricaoCurso}" /></td>
+                    </tr>
+                  </c:forEach>
+                </table>
+              </td>
+              <td><h:outputText value="#{proposta.dataCadastro}" /></td>
+              <td>
+                <h:outputText value="#{proposta.situacaoAnterior.dataCadastro}" rendered="#{not empty proposta.situacaoAnterior.dataCadastro}" />
+                <h:outputText value="-" rendered="#{empty proposta.situacaoAnterior.dataCadastro}" />
+              </td>
+            </tr>
+          </c:forEach>
+        </tbody>
+      </table>
+      <br />
+    </c:forEach>
+  </ui:define>
+</ui:composition>
+</html>

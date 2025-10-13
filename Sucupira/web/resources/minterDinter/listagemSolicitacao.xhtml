@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<composite:interface>
+	<composite:attribute name="controlador" required="true" type="br.gov.capes.sucupira.minter_dinter.solicitacao.jsf.ConsultadorSolicitacaoProgramaMinterDinterMBean" 
+		shortDescription="Managed Bean responsavel por controlar o componente"/>
+	<composite:attribute name="listaSolicitacao" default="#{cc.attrs.controlador.solicitacoes}"/>
+	<composite:attribute name="carregaDadosPaginacao" default="#{cc.attrs.controlador.carregarDadosListagem}" method-signature="void action()"/>
+	<composite:attribute name="paginacao" default="#{cc.attrs.controlador.controladorPaginacao}"/>
+</composite:interface>
+<composite:implementation>
+	<h:panelGroup rendered="#{not empty cc.attrs.listaSolicitacao}">
+		<h:panelGroup id="resultado">
+		
+			<div class="area-legendas redirectResult">
+      				<span>
+      					<h:outputText value="Legenda:"/>
+      				</span>
+				<span>
+					<h:graphicImage value="/images/lupa.png"/>: Visualizar
+				</span>
+			</div>
+			
+			<br/>
+			<h:dataTable styleClass="listagem" value="#{cc.attrs.listaSolicitacao}" var="solicitacao">
+				<h:column>
+					<f:facet name="header">
+						<h:outputLabel value="Número/Ano" />
+					</f:facet>
+					
+					<h:outputText value="#{solicitacao.solicitacao.numeroAno}" />
+				</h:column>
+				
+				<h:column>
+					<f:facet name="header">
+						<h:outputLabel value="Instituição de Ensino" />
+					</f:facet>
+					
+					<h:outputText value="#{solicitacao.solicitacao.programaInstituicaoEnsino.instituicaoEnsino.nomeSigla}" />
+				</h:column>
+				
+				<h:column>
+					<f:facet name="header">
+						<h:outputLabel value="Área de Avaliação" />
+					</f:facet>
+					
+					<h:outputText value="#{solicitacao.solicitacao.programaInstituicaoEnsino.programa.areaConhecimento.areaAvaliacao.nome}" />
+				</h:column>
+				
+				<h:column>
+					<f:facet name="header">
+						<h:outputLabel value="Programa" />
+					</f:facet>
+					
+					<h:outputText value="#{solicitacao.solicitacao.programaInstituicaoEnsino.programa.descricao}" />
+				</h:column>
+				
+				<h:column>
+					<f:facet name="header">
+						<h:outputLabel value="Data da Solicitação" />
+					</f:facet>
+					
+					<h:outputText value="#{solicitacao.solicitacao.dataSolicitacao}" >
+						<f:convertDateTime pattern="dd/MM/yyyy"/>
+					</h:outputText>
+				</h:column>
+				
+				<h:column>
+					<f:facet name="header">
+						<h:outputLabel value="Situação" />
+					</f:facet>
+					
+					<h:outputText value="#{solicitacao.solicitacao.situacao.descricaoStatus}" />
+				</h:column>
+				
+				<h:column>
+					<f:facet name="header">
+						<h:outputLabel value="Tipo de Projeto" />
+					</f:facet>
+					
+					<h:outputText value="#{solicitacao.tipo.denominacao}" />
+				</h:column>
+				
+				<h:column>
+					<h:link outcome="#{visualizacaoSolicitacaoProgramaMinterDinterMBean.iniciaVisualizacao()}" target="_blank" 
+						onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+						<h:graphicImage value="/images/lupa.png" title="Visualizar"/>
+						<f:param name="idSolicitacao" value="#{solicitacao.id}"/>
+						<f:param name="popup" value="true"/>
+					</h:link>
+				</h:column>
+				
+			</h:dataTable>
+			<sucupira:paginacaoListagem valueMBean="#{cc.attrs.paginacao}" reRender="resultado" 
+				metodoCarregamentoDados="#{cc.attrs.carregaDadosPaginacao}"/>
+		</h:panelGroup>
+	</h:panelGroup>
+</composite:implementation>
+</html>

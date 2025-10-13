@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+      xmlns:componenteFormulario="http://java.sun.com/jsf/composite/componenteFormulario">
+
+<ui:composition template="/layout/base_interna.xhtml">
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo>
+            <li>Projetos de Cooperação entre Instituições</li>
+            <li>Cadastrar</li>
+        </sucupira:linkModulo>
+    </ui:define>
+
+    <ui:define name="conteudo">
+        <h:form id="form" enctype="multipart/form-data">
+            <div class="grid_16 painel">
+                <div class="area-legendas destaque">
+                    <h:commandLink id="btnListar" action="/gestaoppg/minter_dinter/listaMinterDinter" immediate="true">
+                        <h:graphicImage value="/images/listagem.png"/>
+                        Listar Projetos de Cooperação entre Instituições
+                    </h:commandLink>
+                </div>
+            </div>
+
+            <div class="grid_16 painel azul">
+                <div class="conteudo-painel">
+                    <div class="titulo">
+                        Dados do Projeto
+                    </div>
+
+                    <componenteVisualizacao:labelValor labelCampo="Tipo do Projeto:" valorCampo="#{programaMinterDinterMBean.obj.tipoPrograma.descricao}" />
+
+                    <componenteVisualizacao:labelValor labelCampo="Instituição de Ensino Promotora:" valorCampo="#{programaMinterDinterMBean.obj.programaIes.instituicaoEnsino.nomeSigla}" />
+
+                    <componenteVisualizacao:labelValor labelCampo="Programa:" valorCampo="#{programaMinterDinterMBean.obj.programaIes.programa.descricao}" />
+
+                    <h:panelGroup layout="block" rendered="#{programaMinterDinterMBean.obj.codigoProposta == null}">
+                        <div class="form-container">
+                            <div class="form-grid-1 obrigatorio">
+                                <h:outputLabel for="numero" value="Número do Projeto"/>
+                                <h:inputText id="numero" value="#{programaMinterDinterMBean.obj.codigoProposta}" maxlength="15" />
+                            </div>
+                        </div>
+                    </h:panelGroup>
+
+                    <componenteVisualizacao:labelValor labelCampo="Número do Projeto:" valorCampo="#{programaMinterDinterMBean.obj.codigoProposta}" 
+                    	rendered="#{programaMinterDinterMBean.obj.codigoProposta != null}"/>
+
+                    <div class="form-container">
+                        <div class="form-grid-1 obrigatorio"> 
+                            <b><h:outputLabel for="inicio" value="Início da Vigência"/></b> 
+                            <rich:calendar converter="dateConverter"  id="inicio" datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+                                value="#{programaMinterDinterMBean.obj.inicio}" enableManualInput="true" title="Início da Vigência"
+                                oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+                            
+
+                        </div>
+
+                        <div class="form-grid-1">
+                            <b><h:outputLabel for="fim" value="Fim da Vigência"/></b>
+                            <rich:calendar converter="dateConverter"  id="fim" datePattern="dd/MM/yyyy" inputStyle="width: 40%;"
+                                value="#{programaMinterDinterMBean.obj.fim}" enableManualInput="true" title="Fim da Vigência"
+                                oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+                        </div>
+                    </div>
+
+                    <br />
+                    <h:panelGroup id="painalDetalhamento">
+                        <componenteVisualizacao:tituloPadrao valorCampo="Detalhamento do Projeto" />
+
+
+                        <componenteVisualizacao:labelValor labelCampo="Número de vagas previsto:" valorCampo="#{programaMinterDinterMBean.obj.detalhamento.numeroVagasPrevisto}" rendered="#{not (programaMinterDinterMBean.obj.id eq 0)}"/>
+
+                        <componenteFormulario:inputText idInput="nrVagas" labelInput="Número de vagas previsto" rendered="#{programaMinterDinterMBean.obj.id eq 0}"
+                                                        valorInput="#{programaMinterDinterMBean.obj.detalhamento.numeroVagasPrevisto}" altInput="99999" tamanhoFormGrid="form-grid-1"/>
+
+                        <componenteVisualizacao:labelValorData labelCampo="Data de Fim Previsto:" rendered="#{not (programaMinterDinterMBean.obj.id eq 0)}"
+                                                               valorCampo="#{programaMinterDinterMBean.obj.detalhamento.fimPrevisto}"/>
+
+
+                        <h:panelGroup layout="block" rendered="#{programaMinterDinterMBean.obj.id eq 0}">
+                            <componenteFormulario:campoData labelCampo="Data de Início Previsto" idCampo="inicioPrevisto"
+                                                            valorCampo="#{programaMinterDinterMBean.obj.detalhamento.inicioPrevisto}" disabledValidator="true" >
+
+                            <componenteFormulario:campoData labelCampo="Data de Fim Previsto" idCampo="fimPrevisto"
+                                                                valorCampo="#{programaMinterDinterMBean.obj.detalhamento.fimPrevisto}" disabledValidator="true"/>
+                            </componenteFormulario:campoData>
+                        </h:panelGroup>
+
+                        <h:panelGroup layout="block" rendered="#{not (programaMinterDinterMBean.obj.id eq 0)}">
+
+                        </h:panelGroup>
+
+
+
+
+                        <div class="form-container">
+
+                            <h:panelGroup rendered="#{not (programaMinterDinterMBean.obj.id eq 0)}">
+                                <div class="form-grid-2">
+                                    <b><h:outputLabel value="Local de Execução do Projeto"/></b>
+                                    <h:outputLabel value="#{programaMinterDinterMBean.obj.detalhamento.municipio.nmMunicipio}"/>
+                                </div>
+                            </h:panelGroup>
+
+                            <h:panelGroup rendered="#{programaMinterDinterMBean.obj.id eq 0}">
+                                <div class="form-grid-2 obrigatorio">
+                                    <h:outputLabel value="Local de Execução do Projeto"/>
+                                    <sucupira:autocomplete value="#{programaMinterDinterMBean.obj.detalhamento.municipio.nmMunicipio}"
+                                                           valueId="#{programaMinterDinterMBean.obj.detalhamento.municipio.id}" id="localPrevisto"
+                                                           completionItemsMethod="#{programaMinterDinterMBean.locaisPrevistos}"
+                                                           reRender=":form:dadosLocalPrevisto" listener="#{programaMinterDinterMBean.carregaDadosLocalPrevisto}"/>
+                                </div>
+                            </h:panelGroup>
+
+
+                            <h:panelGroup id="dadosLocalPrevisto">
+                                <div class="form-grid-1" style="width: 15%;">
+                                    <b><h:outputLabel value="Estado"/></b>
+                                    <h:outputLabel value="#{programaMinterDinterMBean.obj.detalhamento.municipio.uf.nmUf}"/>
+                                    <h:outputLabel rendered="#{empty programaMinterDinterMBean.obj.detalhamento.municipio.uf}" value="--"/>
+                                </div>
+                                <div class="form-grid-1" style="width: 15%;">
+                                    <b><h:outputLabel value="País"/></b>
+                                    <h:outputLabel value="#{programaMinterDinterMBean.obj.detalhamento.municipio.uf.pais.nmPais}"/>
+                                    <h:outputLabel rendered="#{empty programaMinterDinterMBean.obj.detalhamento.municipio.uf}" value="--"/>
+                                </div>
+                            </h:panelGroup>
+                        </div>
+                    </h:panelGroup>
+
+                    <br />
+                    <h:panelGroup id="painelCoordenador">
+                        <componenteVisualizacao:tituloPadrao valorCampo="Coordenador do projeto na instituição promotora" />
+
+                        <h:panelGroup rendered="#{programaMinterDinterMBean.obj.id eq 0}">
+                            <div class="form-container">
+                                <div class="form-grid-2 obrigatorio">
+                                    <h:outputLabel for="autoCompleteDocente" value="Nome:"/>
+                                    <sucupira:autocomplete value="#{programaMinterDinterMBean.coordenadorPromotor.coordenador.nmPessoa}"
+                                                           valueId="#{programaMinterDinterMBean.coordenadorPromotor.coordenador.id}"
+                                                           completionItemsMethod="#{programaMinterDinterMBean.autoCompleteDocentes}"
+                                                           id="autoCompleteDocente"
+                                                           reRender=":form:dadosCoordenador"
+                                                           listener="#{programaMinterDinterMBean.selecionarCoordenador}">
+                                    </sucupira:autocomplete>
+                                </div>
+                                <br/>
+                                <div class="form-grid-1">
+                                        <span >
+                                            <h:graphicImage value="/images/ico-help.png" title="Apenas o coordenador do programa ou um docente permanente poderá ser coordenador de projeto de Cooperação entre Instituições/TFS"/>
+                                        </span>
+                                </div>
+                            </div>
+                        </h:panelGroup>
+
+                        <h:panelGroup id="dadosCoordenador">
+
+                            <h:panelGroup rendered="#{programaMinterDinterMBean.coordenadorPromotor.coordenador.id != 0}">
+                                <componenteVisualizacao:labelValor labelCampo="Nome:"
+                                                                   valorCampo="#{programaMinterDinterMBean.coordenadorPromotor.coordenador.nmPessoa}"/>
+
+                                <componenteVisualizacao:labelValor labelCampo="CPF:"
+                                                                   valorCampo="#{programaMinterDinterMBean.coordenadorPromotor.coordenador.identificadorRegistrado.numeroIdentificadorRegistrado}"/>
+
+                                <componenteVisualizacao:labelValorData labelCampo="Data de Nascimento:"
+                                                                       valorCampo="#{programaMinterDinterMBean.coordenadorPromotor.coordenador.dtNascimento}"/>
+
+                                <componenteVisualizacao:labelValor labelCampo="Sexo:"
+                                                                   valorCampo="#{programaMinterDinterMBean.coordenadorPromotor.coordenador.descricaoTpGenero}"/>
+
+                                <componenteVisualizacao:labelValor labelCampo="Nacionalidade:"
+                                                                   valorCampo="#{programaMinterDinterMBean.coordenadorPromotor.coordenador.pais.nmPais}" />
+
+                                <componenteVisualizacao:labelValor labelCampo="E-mail Institucional:"
+                                                                   valorCampo="#{programaMinterDinterMBean.coordenadorPromotor.coordenador.correioEletronico.dsCorreioEletronico}"/>
+                            </h:panelGroup>
+
+                        </h:panelGroup>
+                    </h:panelGroup>
+
+                    <h:panelGroup id="receptora">
+                        <br />
+                        <componenteVisualizacao:tituloPadrao valorCampo="Coordenador do projeto na instituição receptora" />
+
+                        <h:panelGroup id="listaInstituicoes">
+                            <h:panelGroup rendered="#{not empty programaMinterDinterMBean.obj.instituicoes}">
+                                <h:dataTable styleClass="listagem" columnClasses="coluna_primaria,coluna_secundaria,coluna_icone"
+                                             value="#{programaMinterDinterMBean.obj.instituicoes}" var="inst">
+
+                                    <h:column>
+                                        <f:facet name="header">
+                                            <h:outputText value="Instituição" />
+                                        </f:facet>
+                                        <h:outputText value="#{inst.instituicao.nmPessoa}" />
+                                    </h:column>
+
+                                    <h:column>
+                                        <f:facet name="header">
+                                            <h:outputText value="Coordenador" />
+                                        </f:facet>
+
+                                        <h:outputText value="#{inst.coordenadorAtual.coordenador.nmPessoa}" rendered="#{not empty inst.coordenadorAtual}"/>
+                                    </h:column>
+
+                                    <h:column rendered="#{programaMinterDinterMBean.obj.id eq 0}">
+                                        <h:commandLink actionListener="#{programaMinterDinterMBean.iniciaAlteracaoIesReceptora}" >
+                                            <h:graphicImage value="/images/alterar.png" alt="Alterar Instituição receptora" title="Alterar instituição receptora."/>
+                                            <f:param name="id_ies_receptora" value="#{inst.instituicao.id}" />
+                                        </h:commandLink>
+                                    </h:column>
+
+                                </h:dataTable>
+                            </h:panelGroup>
+                        </h:panelGroup>
+
+                        <br />
+
+                        <h:panelGroup rendered="#{programaMinterDinterMBean.minterDinterInstituicao == null and (programaMinterDinterMBean.obj.id eq 0)}">
+                            <div class="area-legendas destaque">
+                                <a4j:commandLink id="btnAddNovoItem" render="receptora" actionListener="#{programaMinterDinterMBean.iniciaAddIesReceptora}" >
+                                    <h:graphicImage value="/images/adicionar.png" alt="Adicionar novo instituição receptora ao projeto."
+                                                    title="Adicionar novo instituição receptora ao projeto."/>
+                                    Adicionar novo instituição receptora ao projeto.
+                                </a4j:commandLink>
+                            </div>
+                        </h:panelGroup>
+
+                        <h:panelGroup id="formDadosReceptora" rendered="#{programaMinterDinterMBean.minterDinterInstituicao != null and (programaMinterDinterMBean.obj.id eq 0)}" >
+
+                            <componenteVisualizacao:tituloDemonstrativo valorTitulo="Instituição de Ensino Receptora" rendered="#{!programaMinterDinterMBean.obj.tipoPrograma.turmaForaSede}" />
+                            <componenteVisualizacao:tituloDemonstrativo valorTitulo="Instituição Receptora" rendered="#{programaMinterDinterMBean.obj.tipoPrograma.turmaForaSede}" />
+                            <div class="form-container">
+                                <div class="form-grid-3 obrigatorio">
+
+                                    <sucupira:autocomplete value="#{programaMinterDinterMBean.minterDinterInstituicao.instituicao.nmPessoa}"
+                                                           valueId="#{programaMinterDinterMBean.minterDinterInstituicao.instituicao.id}"
+                                                           completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteAllInstituicoes}"
+                                                           id="autoCompleteInstituicaoEnsinoReceptora"
+                                                           reRender=":form:coordenadorReceptora"
+                                                           disabled="#{programaMinterDinterMBean.minterDinterInstituicao.id != 0}"
+                                                           rendered="#{!programaMinterDinterMBean.obj.tipoPrograma.turmaForaSede}" />
+
+                                    <sucupira:autocomplete value="#{programaMinterDinterMBean.minterDinterInstituicao.instituicao.nmPessoa}"
+                                                           valueId="#{programaMinterDinterMBean.minterDinterInstituicao.instituicao.id}"
+                                                           completionItemsMethod="#{autocompleteMBean.pessoasJuridicas}"
+                                                           id="autoCompleteInstituicaoReceptora"
+                                                           reRender=":form:coordenadorReceptora"
+                                                           disabled="#{programaMinterDinterMBean.minterDinterInstituicao.id != 0}"
+                                                           rendered="#{programaMinterDinterMBean.obj.tipoPrograma.turmaForaSede}" />
+                                </div>
+                            </div>
+                            <h:panelGroup id="coordenadorReceptora">
+                                <br/>
+                                <componenteVisualizacao:tituloDemonstrativo valorTitulo="Coordenador do Projeto na Instituição Receptora" />
+                                <sucupira:componenteCadastroPessoas id="coordenadorReceptoraComponente" disabledValidator="true"
+                                                                    mBean="#{programaMinterDinterMBean.componenteCadastroPessoa}"
+                                                                    atualizarValoresPessoa="#{programaMinterDinterMBean.atualizarValoresPessoa}" />
+                            </h:panelGroup>
+
+                            <div class="form-grid-4" align="center">
+                                <br/>
+                                <h:commandButton id="btAdicionarInstituicao" actionListener="#{programaMinterDinterMBean.alteraIesReceptora}" value="Adicionar Instituição" />
+                                <h:commandButton id="btCancelarInstituicao" actionListener="#{programaMinterDinterMBean.finalizaOperacaoIesReceptora}" value="Cancelar"
+                                                 immediate="true"/>
+                            </div>
+                        </h:panelGroup>
+
+                    </h:panelGroup>
+
+                    <br/>
+
+
+
+                    <h:panelGroup id="painelAcoes">
+                        <br />
+                        <componenteVisualizacao:tituloPadrao valorCampo="Ações Desenvolvidas no Projeto" />
+
+                        <componenteFormulario:textArea labelCampo="Plano Acadêmico" idCampo="planoAcademico" disabledCampo="#{not (programaMinterDinterMBean.obj.id eq 0)}"
+                                                       valorCampo="#{programaMinterDinterMBean.obj.detalhamento.planoAcademico}" maxLengthCampo="32000" obrigatorio="false"/>
+
+                        <componenteFormulario:textArea labelCampo="Infraestrutura Disponível na Instituição Receptora" idCampo="infraestruturaReceptora" disabledCampo="#{not (programaMinterDinterMBean.obj.id eq 0)}"
+                                                       valorCampo="#{programaMinterDinterMBean.obj.detalhamento.infraestrutura}" maxLengthCampo="32000" obrigatorio="false"/>
+
+                        <componenteFormulario:textArea labelCampo="Cronograma de Atividades" idCampo="cronogramaAtividades" disabledCampo="#{not (programaMinterDinterMBean.obj.id eq 0)}"
+                                                       valorCampo="#{programaMinterDinterMBean.obj.detalhamento.cronograma}" maxLengthCampo="32000" obrigatorio="false"/>
+
+                        <componenteFormulario:textArea labelCampo="Observações" idCampo="observacoes" obrigatorio="false" disabledCampo="#{not (programaMinterDinterMBean.obj.id eq 0)}"
+                                                       valorCampo="#{programaMinterDinterMBean.obj.observacao}" maxLengthCampo="32000"/>
+
+						<br />
+						
+						<c:if test="#{programaMinterDinterMBean.isMostrarCampoObsDav()}">
+							<componenteVisualizacao:tituloPadrao valorCampo="Observações da DAV" />
+                    		<componenteFormulario:textArea labelCampo="" idCampo="observacoesDav" obrigatorio="false" valorCampo="#{programaMinterDinterMBean.obj.observacaoDav}" maxLengthCampo="32000"/>
+                    	</c:if>
+                    	
+                    </h:panelGroup>
+
+
+                    <br/>
+
+
+                    <componenteVisualizacao:tituloPadrao valorCampo="Documentos" />
+
+                    <componenteFormulario:uploadMultiploArquivo idCampo="anexos" labelCampo="Documento:" mBeanAnexo="#{programaMinterDinterMBean}" obrigatorio="false"/>
+		
+                                                     
+                    <div class="form-container">
+                        <div class="form-grid-4" align="center">
+                            <h:commandButton styleClass="btn" id="btnCancelar" style="width: 15%;" value="Cancelar"
+                                             action="/gestaoppg/minter_dinter/listaMinterDinter" immediate="true"
+                                             onclick="if(!cancelarOperacao()) return false"/>
+
+                            <h:commandButton styleClass="btn" id="alterar" style="width: 15%;"
+                                             value="Alterar" action="#{programaMinterDinterMBean.alterar}"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>

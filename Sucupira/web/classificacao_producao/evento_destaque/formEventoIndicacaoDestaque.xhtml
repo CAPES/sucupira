@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+	
+		<ui:define name="topo">
+			<style>
+				.rf-dg, .rf-dg-c{
+		            border:none;
+		        }
+			</style>
+		</ui:define>
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Gestão de destaques</li>
+				<li>Listar/alterar evento de indicação de destaques</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">	
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="listagemEvento" action="/classificacao_producao/evento_destaque/listEventoIndicacaoDestaque.xhtml" 
+							immediate="true">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar/alterar evento de indicação de destaques
+						</h:commandLink>
+					</div>
+				</div>				
+				<div id="conteudo">
+					
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">	
+							<div class="titulo">
+								Dados do evento
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-3 obrigatorio">
+									<h:outputLabel for="nomeEvento" value="Nome do evento:" />
+									<h:inputText id="nomeEvento" value="#{formularioEventoIndicacaoDestaqueMBean.obj.nome}"
+										label="Nome do evento" title="Nome do evento" validator="requiredFieldValidator">
+									</h:inputText>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4">
+									<h:outputLabel for="descricaoEvento" value="Descrição do evento:" />
+									<h:inputTextarea id="descricaoEvento" value="#{formularioEventoIndicacaoDestaqueMBean.obj.descricao}"
+										rows="5" label="Descrição do Evento" title="Descrição do Evento" 
+										onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+										onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+										onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty formularioEventoIndicacaoDestaqueMBean.obj.descricao.length() ? '0' : formularioEventoIndicacaoDestaqueMBean.obj.descricao.length()}</span>/4000
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio">
+									<h:outputLabel value="Tipo de evento:" />
+									<h:selectOneMenu value="#{formularioEventoIndicacaoDestaqueMBean.obj.tipoEventoDestaqueId}" 
+										label="Tipo de Evento" title="Tipo de evento" validator="requiredFieldValidator">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{formularioEventoIndicacaoDestaqueMBean.tiposEvento}"/>
+										<f:ajax event="change" execute="@this" render="conjuntoTipoEvento anosBase" listener="#{formularioEventoIndicacaoDestaqueMBean.alteraTipoEvento}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<h:panelGroup id="conjuntoTipoEvento">
+								<h:panelGroup rendered="#{formularioEventoIndicacaoDestaqueMBean.obj.tipoEventoDestaqueId != 0}">
+									<h:message for="dataInicio" errorClass="mensagem erro" infoClass="mensagem sucesso"
+		 				 				warnClass="mensagem aviso"/>
+		 				 			<h:message for="dataFim" errorClass="mensagem erro" infoClass="mensagem sucesso"
+		 				 				warnClass="mensagem aviso"/>
+									<div class="form-container" style="padding-top: 2%; padding-bottom: 2%;">
+										<div class="form-grid-2 obrigatorio">
+											<h:outputLabel value="#{formularioEventoIndicacaoDestaqueMBean.labelPeriodo}" />
+										</div>
+										<div class="form-grid-1">
+											De
+											<rich:calendar converter="dateConverter"  id="dataInicio" datePattern="dd/MM/yyyy" inputStyle="width: 50%;"
+									        	value="#{formularioEventoIndicacaoDestaqueMBean.obj.dataInicioIndicacao}" enableManualInput="true" 
+									        	maxlength="10" validator="requiredFieldValidator" title="Data de Início do Evento"
+									        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+										</div>
+										<div class="form-grid-1">
+											a
+											<rich:calendar converter="dateConverter"  id="dataFim" datePattern="dd/MM/yyyy" inputStyle="width: 50%;"
+									        	value="#{formularioEventoIndicacaoDestaqueMBean.obj.dataFimIndicacao}" enableManualInput="true" 
+									        	maxlength="10" validator="requiredFieldValidator" title="Data de Fim do Evento"
+									        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+										</div>
+									</div>
+									
+									<rich:dataGrid var="entry" value="#{formularioEventoIndicacaoDestaqueMBean.conjuntoSubtipos.entrySet().toArray()}" columns="1" style="width: 100%;">
+										
+										<button type="button" class="accordion" onclick="toggleAccordion(this);">#{entry.key.nome}</button>
+										<div class="accordionPanel">
+											<h:panelGrid columns="2">
+												<h:selectBooleanCheckbox value="#{formularioEventoIndicacaoDestaqueMBean.tipoSelecionados[entry.key.id]}" >
+													<f:ajax event="change" execute="@this" render="subtipos" 
+														listener="#{formularioEventoIndicacaoDestaqueMBean.selecionaTodos(entry.key.id)}" />
+												</h:selectBooleanCheckbox>
+												<h:outputLabel value="Selecionar todos"/>
+											</h:panelGrid>
+											
+											<h:panelGroup id="subtipos">
+						                    	<rich:dataGrid var="subtipo" value="#{entry.value}" columns="3" style="width: 100%; border: none;">
+						                    		<h:panelGrid columns="2">
+							                    		<h:selectBooleanCheckbox value="#{formularioEventoIndicacaoDestaqueMBean.subtiposSelecionados[subtipo.id]}" />
+														<h:outputLabel value="#{subtipo.nome}"/>
+													</h:panelGrid>
+						                    	</rich:dataGrid>
+											</h:panelGroup>
+										</div> 
+									</rich:dataGrid>
+																		
+								</h:panelGroup>
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-3">
+									<h:outputLabel value="A indicação dos destaques do evento será utilizada na avaliação de programa?" />
+								</div>
+								<div class="form-grid-1">
+									<h:selectOneRadio value="#{formularioEventoIndicacaoDestaqueMBean.associadoAvaliacaoPrograma}" layout="lineDirection"
+											valueChangeListener="#{formularioEventoIndicacaoDestaqueMBean.alternaAssociacaoAvaliacaoPrograma}">
+										<f:selectItems value="#{comboBoxMBean.simNao}"/>
+										<f:ajax event="change" execute="@this" render="periodoAvaliacao anosBase"/>
+									</h:selectOneRadio>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2">
+									<h:outputLabel value="Período de avaliação:" />
+									<h:selectOneMenu id="periodoAvaliacao" value="#{formularioEventoIndicacaoDestaqueMBean.obj.periodoAvaliacaoId}" 
+											label="Período de Avaliação" title="Período de Avaliação" disabled="#{!formularioEventoIndicacaoDestaqueMBean.associadoAvaliacaoPrograma}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{formularioEventoIndicacaoDestaqueMBean.periodosAvaliacao}"/>
+										<f:ajax event="change" execute="@this" render="anosBase" listener="#{formularioEventoIndicacaoDestaqueMBean.populaAnosBase}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<h:panelGroup id="anosBase">
+								<br/>
+								<div class="titulo">
+									Anos-base
+								</div>
+								<h:panelGroup rendered="#{!formularioEventoIndicacaoDestaqueMBean.exibeAnosBasePeriodo}">
+									<h:panelGroup rendered="#{!formularioEventoIndicacaoDestaqueMBean.associadoAvaliacaoPrograma}">
+										<div class="form-container">
+											<div class="form-grid-1 obrigatorio">
+												<h:outputLabel for="anoBase" value="Ano-base:" />
+												<h:selectManyListbox id="anos" value="#{formularioEventoIndicacaoDestaqueMBean.anosSelecionados}"
+														 size="6" style="background-color: #FAFAFA" >
+													<f:selectItems value="#{formularioEventoIndicacaoDestaqueMBean.anosCombo}"/>
+												</h:selectManyListbox>
+											</div>
+											
+										</div>
+									</h:panelGroup>
+									<h:panelGroup rendered="#{formularioEventoIndicacaoDestaqueMBean.associadoAvaliacaoPrograma}">
+										<div class="form-container">
+											<ui:repeat var="anoBase" value="#{formularioEventoIndicacaoDestaqueMBean.obj.anosBase}">
+												<div class="form-grid-1" style="width: 10%;">
+													<table border="0">
+														<tbody>
+															<tr>
+																<td> <h:outputLabel value="#{anoBase.anoBase}" style="font-weight: bold;"/> </td>
+																<td>  
+																	<a4j:commandLink actionListener="#{formularioEventoIndicacaoDestaqueMBean.removeAnoBase(anoBase.anoBase)}" immediate="true" 
+																			render="anosBase">
+																		<h:graphicImage value="/images/remover.png"/> 
+																	</a4j:commandLink>
+																</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+											</ui:repeat>
+										</div>
+									</h:panelGroup>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{formularioEventoIndicacaoDestaqueMBean.exibeAnosBasePeriodo}">
+								
+									<div class="area-legendas destaque">
+										<h:commandLink id="addPeriodo">
+											<h:graphicImage value="/images/adicionar.png"/>
+											Adicionar Período
+											<f:ajax render="form:anoBasePeriodo" listener="#{formularioEventoIndicacaoDestaqueMBean.adicionaPeriodo}"/>
+										</h:commandLink>
+									</div>
+								
+									<h:panelGroup id="anoBasePeriodo">									
+										<rich:dataGrid var="entry" value="#{formularioEventoIndicacaoDestaqueMBean.anoBasePeriodo.entrySet().toArray()}" 
+											columns="#{formularioEventoIndicacaoDestaqueMBean.anoBasePeriodo.size() > 3 ? 4 : formularioEventoIndicacaoDestaqueMBean.anoBasePeriodo.size()}" 
+											style="width: 100%;">
+											<h:panelGrid columns="1">
+												
+												<h:column>
+													<div class="form-container">
+														<div class="form-grid-3">
+															<h:outputLabel for="anoBase" value="Ano-Base:" />
+															<h:inputText id="anoBase" value="#{formularioEventoIndicacaoDestaqueMBean.anoBasePeriodo[entry.key]}" label="Ano-Base" title="Ano-Base" 
+																maxlength="4" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)">
+															</h:inputText>
+														</div>
+														<div class="form-grid-1" >
+															<br/>
+															<h:commandLink id="adicionaAnoPeriodo" style="float: right; height: 24px;" title="Ano-Base">
+																<h:graphicImage value="/images/adicionar.png"/>
+																<f:ajax listener="#{formularioEventoIndicacaoDestaqueMBean.adicionaAnoBasePeriodo(entry.key)}" execute="anoBase" 
+																	render=":form:anoBasePeriodo" />
+															</h:commandLink>
+														</div>
+													</div>
+												</h:column>
+												
+												<ui:repeat var="entryAno" value="#{formularioEventoIndicacaoDestaqueMBean.anosBasePeriodo[entry.key]}" style="width: 100%;">
+													<div class="form-container">
+														<div class="form-grid-3">
+															<h:outputLabel value="#{entryAno}" style="font-weight: bold;"/>
+														</div>
+														<div class="form-grid-1">
+															<h:commandLink id="removeAnoPeriodo" title="Ano-Base">
+																<h:graphicImage value="/images/remover.png"/> 
+																<f:ajax listener="#{formularioEventoIndicacaoDestaqueMBean.removeAnoBasePeriodo(entry.key,entryAno)}" 
+																	render=":form:anoBasePeriodo"/>
+															</h:commandLink>
+														</div>
+													</div>
+												</ui:repeat>
+												
+												<div class="form-container">
+													<div class="form-grid-4">
+														<h:commandButton styleClass="btn" value="Remover Período" style="height: 36px;">
+															<f:ajax render=":form:anoBasePeriodo" listener="#{formularioEventoIndicacaoDestaqueMBean.removePeriodo(entry.key)}"/>
+														</h:commandButton>
+													</div>
+												</div>
+												
+											</h:panelGrid>
+										</rich:dataGrid>
+									</h:panelGroup>
+								</h:panelGroup>
+							</h:panelGroup>
+								
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+								
+									<h:commandButton id="btn1" styleClass="btn" style="width: 15%;" value="#{formularioEventoIndicacaoDestaqueMBean.cadastro ? 'Cadastrar' : 'Alterar'}" 
+										action="#{formularioEventoIndicacaoDestaqueMBean.cadastra}"/>
+									
+									<h:commandButton id="btn2" styleClass="btn" style="width: 15%;" value="Cancelar" onclick="if(!cancelarOperacao()) return false"
+										action="#{formularioEventoIndicacaoDestaqueMBean.cancela}" immediate="true"/>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

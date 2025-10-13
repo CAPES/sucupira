@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:c="http://java.sun.com/jsp/jstl/core"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Coordenação de Área</li>
+				<li>Visualizar</li>
+			</sucupira:linkModulo>		
+		</ui:define>
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Área de Avaliação
+					</div>
+					<div class="form-container">
+						<div class="form-grid-2" style="width: 16%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-2" >
+							<h:outputText id="nomeArea" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.nome}"/>
+						</div>
+					</div>
+
+					<div class="form-container">
+						<div class="form-grid-2" style="width: 16%;">
+							<b><h:outputText value="E-mail:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText id="emailArea" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.email}"/>
+						</div>
+					</div>
+					<br/>
+					<div class="titulo">
+						Dados do Coordenador de Área de Avaliação
+					</div>
+					<h:panelGroup rendered="#{empty manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenador}">
+						<div class="form-container" >
+							<div class="form-container" >
+								<i><h:outputLabel value="Não existe coordenador associado à essa área de avaliação." /></i>
+								<br/>
+							</div>
+						</div>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{not empty manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenador}">
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Nome:"/></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText id="nomeProg" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenador.nmPessoa}"/>
+							</div>
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Tipo de Documento:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="cpfPassaporteTipo" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenador.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador }"/>
+							</div>
+						</div>						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Número do Documento:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="cpfPassaporte" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenador.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}"/>
+							</div>
+						</div>						
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Nacionalidade:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="nacionalidade" 
+									value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenador.pais.nmPais}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Sexo:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="genero" 
+									value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenador.descricaoTpGenero}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Data de Nascimento:" /></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="dtNascimento" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenador.dtNascimento}" >
+									<f:convertDateTime pattern="dd/MM/yyyy"  />
+								</h:outputText>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputLabel value="Bolsa de Produtividade e Pesquisa:" /></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.sicaBolsaPessoaCoordenador.sicaBolsa.categoria}" 
+									rendered="#{not empty manutencaoCoordenadoresAreaAvaliacaoMBean.sicaBolsaPessoaCoordenador.sicaBolsa.categoria}"/>
+								<h:outputText value="-" rendered="#{empty manutencaoCoordenadoresAreaAvaliacaoMBean.sicaBolsaPessoaCoordenador.sicaBolsa.categoria}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="E-mail:" /></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenador.correioEletronico.dsCorreioEletronico}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Titulação:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<c:if test="#{not empty manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoCoordenador.grauAcademico.denominacao}">
+									<h:outputText id="titulacaoCoord" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoCoordenador.grauAcademico.denominacao}" />
+								</c:if>
+								<c:if test="#{empty manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoCoordenador.grauAcademico.denominacao}">
+									<i><h:outputText id="titulacaoCoord2" value="Não informado" /></i>
+								</c:if>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Área de Conhecimento:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<c:if test="#{not empty manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoCoordenador.grauAcademico.denominacao}">
+									<h:outputText id="areaCoord" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoCoordenador.areaConhecimento.nome}" />
+								</c:if>
+								<c:if test="#{empty manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoCoordenador.grauAcademico.denominacao}">
+									<i><h:outputText id="areaCoord2" value="Não informado" /></i>								
+								</c:if>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Instituição de Ensino:"/></b>
+							</div>
+							<h:panelGroup rendered="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenadorArea != null}">
+								<div class="form-grid-2" >
+									<h:outputText value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenadorArea.relacionamentoPessoa.superPapel.pessoa.nomeSigla}"/>
+								</div>
+							</h:panelGroup>
+							<h:panelGroup rendered="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenadorArea == null}">
+								<div class="form-grid-2" >
+										<h:outputText value=" - "/>
+									</div>
+							</h:panelGroup>
+						</div>
+						<br/>
+					</h:panelGroup>
+					<div class="titulo">
+						Dados do Coordenador de Área de Avaliação Adjunto de Programas Acadêmicos
+					</div>
+					<h:panelGroup rendered="#{empty manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjunto}">
+						<div class="form-container" >
+							<div class="form-container" >
+								<i><h:outputLabel value="Não existe coordenador adjunto de programas acadêmicos associado à essa área de avaliação." /></i>
+								<br/>
+							</div>
+						</div>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{not empty manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjunto}">
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Nome:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="nomeAdj" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjunto.nmPessoa}"/>
+							</div>
+						</div>
+						
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Tipo de Documento:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="cpfPassaporteAdjTipo" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjunto.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Número do Documento:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="cpfPassaporteAdj" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjunto.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}"/>
+							</div>
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Nacionalidade:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="nacionalidadeAdj" 
+									value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjunto.pais.nmPais}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Sexo:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="generoAdj" 
+									value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjunto.descricaoTpGenero}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Data de Nascimento:" /></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="dtNascimentoAdj" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjunto.dtNascimento}" >
+									<f:convertDateTime pattern="dd/MM/yyyy"  />
+								</h:outputText>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputLabel value="Bolsa de Produtividade e Pesquisa:" /></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.sicaBolsaPessoaAdjunto.sicaBolsa.categoria}" 
+									rendered="#{not empty manutencaoCoordenadoresAreaAvaliacaoMBean.sicaBolsaPessoaAdjunto.sicaBolsa.categoria}"/>
+								<h:outputText value="-" rendered="#{empty manutencaoCoordenadoresAreaAvaliacaoMBean.sicaBolsaPessoaAdjunto.sicaBolsa.categoria}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="E-mail:" /></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjunto.correioEletronico.dsCorreioEletronico}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Titulação:"/></b>
+							</div>
+							<div class="form-grid-2"  >
+								<c:if test="#{not empty manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoAdjunto.grauAcademico.denominacao}">
+									<h:outputText id="titulacaoAdj" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoAdjunto.grauAcademico.denominacao}" />
+								</c:if>
+								<c:if test="#{empty manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoAdjunto.grauAcademico.denominacao}">
+									<i><h:outputText id="titulacaoAdj2" value="Não informado" /></i>
+								</c:if>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Área de Conhecimento:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<c:if test="#{not empty manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoAdjunto.areaConhecimento.nome}">
+									<h:outputText id="areaAdj" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoAdjunto.areaConhecimento.nome}" />
+								</c:if>
+								<c:if test="#{empty manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoAdjunto.areaConhecimento.nome}">
+									<i><h:outputText id="areaAdj2" value="Não informado" /></i>
+								</c:if>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Instituição de Ensino:"/></b>
+							</div>
+							<h:panelGroup rendered="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenadorAdjunto != null}">
+								<div class="form-grid-2" >
+									<h:outputText value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenadorAdjunto.relacionamentoPessoa.superPapel.pessoa.nomeSigla}"/>
+								</div>
+							</h:panelGroup>
+							<h:panelGroup rendered="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenadorAdjunto == null}">
+								<div class="form-grid-4" >
+										<h:outputText  value=" - "/>
+									</div>
+							</h:panelGroup>
+						</div>
+						<br/>
+					</h:panelGroup>
+					<div class="titulo">
+						Dados do Coordenador de Área de Avaliação Adjunto de Programas Profissionais
+					</div>
+					<h:panelGroup rendered="#{empty manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjuntoProfissional}">
+						<div class="form-container" >
+							<div class="form-container" >
+								<i><h:outputLabel value="Não existe coordenador adjunto de programas profissionais associado à essa área de avaliação." /></i>
+								<br/>
+							</div>
+						</div>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{not empty manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjuntoProfissional}">
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Nome:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="nomeAdjProf" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjuntoProfissional.nmPessoa}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Tipo de documento:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="cpfPassaporteAdjProfTipo" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjuntoProfissional.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Número do Documento:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="cpfPassaporteAdjProf" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjuntoProfissional.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Nacionalidade:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="nacionalidadeAdjProf" 
+									value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjuntoProfissional.pais.nmPais}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Sexo:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="generoAdjProf" 
+									value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjuntoProfissional.descricaoTpGenero}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Data de Nascimento:" /></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText id="dtNascimentoAdjProf" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjuntoProfissional.dtNascimento}" >
+									<f:convertDateTime pattern="dd/MM/yyyy"  />
+								</h:outputText>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputLabel value="Bolsa de Produtividade e Pesquisa:" /></b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.sicaBolsaPessoaAdjuntoProfissional.sicaBolsa.categoria}" 
+									rendered="#{not empty manutencaoCoordenadoresAreaAvaliacaoMBean.sicaBolsaPessoaAdjuntoProfissional.sicaBolsa.categoria}"/>
+								<h:outputText value="-" rendered="#{empty manutencaoCoordenadoresAreaAvaliacaoMBean.sicaBolsaPessoaAdjuntoProfissional.sicaBolsa.categoria}" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="E-mail:" /></b>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputText value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.adjuntoProfissional.correioEletronico.dsCorreioEletronico}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Titulação:"/></b>
+							</div>		
+							<div class="form-grid-2"  >
+								<c:if test="#{not empty manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoAdjuntoProfissional.grauAcademico.denominacao}">
+									<h:outputText id="titulacaoAdjProf" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoAdjuntoProfissional.grauAcademico.denominacao}" />
+								</c:if>
+								<c:if test="#{empty manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoAdjuntoProfissional.grauAcademico.denominacao}">
+									<i><h:outputText id="titulacaoAdjProf2" value="Não informado" /></i>
+								</c:if>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-2" style="width: 16%;">
+								<b><h:outputText value="Área de Conhecimento:"/></b>
+							</div>
+							<div class="form-grid-2" >
+								<c:if test="#{not empty manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoAdjuntoProfissional.areaConhecimento.nome}">
+									<h:outputText id="areaAdjProf" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoAdjuntoProfissional.areaConhecimento.nome}" />
+								</c:if>
+								<c:if test="#{empty manutencaoCoordenadoresAreaAvaliacaoMBean.titulacaoAdjuntoProfissional.areaConhecimento.nome}">
+									<i><h:outputText id="areaAdjProf2" value="Não informado" /></i>
+								</c:if>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Instituição de Ensino:"/></b>
+							</div>
+							<h:panelGroup rendered="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenadorAdjuntoProfissional != null}">
+								<div class="form-grid-2" >
+									<h:outputText value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenadorAdjuntoProfissional.relacionamentoPessoa.superPapel.pessoa.nomeSigla}"/>
+								</div>
+							</h:panelGroup>
+							<h:panelGroup rendered="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaAvaliacaoVisualizada.coordenadorAdjuntoProfissional == null}">
+								<div class="form-grid-4" >
+										<h:outputText value=" - "/>
+									</div>
+							</h:panelGroup>
+						</div>
+						<br/>
+					</h:panelGroup>
+		        </div>
+		        
+		        <div class="form-container">
+					<div class="form-grid-4" align="center">
+						<h:commandButton styleClass="btn" id="voltar" value="Voltar" 
+							onclick="javascript:history.go(-1)" style="width: 15%;"/>										
+					</div>
+				</div>
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:rich="http://richfaces.org/rich">
+
+	<composite:interface>
+		<composite:attribute name="programa" required="true" type="br.gov.capes.sucupira.gestaoppg.dominio.Programa" 
+		shortDescription="Programa da migração, podendo ser origem ou destino" />
+		<composite:attribute name="entidade" required="true" type="br.gov.capes.arq.dominio.PersistDB" shortDescription="Entidade que deve ser verificada"/>
+	</composite:interface>
+	<composite:implementation>
+		<h:panelGroup rendered="#{dadosMigracaoProgramaHelper.isEntidadeMigracao(cc.attrs.entidade, cc.attrs.programa)}">
+			<br />
+		
+			<h:dataTable styleClass="listagem" value="#{dadosMigracaoProgramaHelper.getMigracaoByEntidadePrograma(cc.attrs.entidade, cc.attrs.programa)}" var="migracao">
+										
+				<f:facet name="caption">
+					<h:outputText value="Migração de Programa" />
+				</f:facet>
+				
+				<h:column>
+					<f:facet name="header">
+						Instituição de Origem
+					</f:facet>
+					<h:outputText value="#{migracao.iesOrigem.nomeSigla}" />
+				</h:column>
+			
+				<h:column>
+					<f:facet name="header">
+						Programa de Origem
+					</f:facet>
+					<h:outputText value="#{migracao.programaOrigem.descricao}" />
+				</h:column>
+				
+				<h:column>
+					<f:facet name="header">
+						Instituição de Destino
+					</f:facet>
+					<h:outputText value="#{migracao.iesDestino.nomeSigla}" />
+				</h:column>
+				
+				<h:column>
+					<f:facet name="header">
+						Programa de Destino
+					</f:facet>
+					<h:outputText value="#{migracao.programaDestino.descricao}" />
+				</h:column>
+				
+				<h:column>
+					<f:facet name="header">
+						Tipo de Migração
+					</f:facet>
+					<h:outputText value="#{migracao.tipo.titulo}" />
+				</h:column>
+				
+				<h:column>
+					<f:facet name="header">
+						Data da Migração
+					</f:facet>
+					<h:outputText value="#{migracao.dataMigracao}" >
+						<f:convertDateTime pattern="dd/MM/yyyy"/>
+					</h:outputText>
+				</h:column>
+				
+			</h:dataTable>
+			
+			<br />
+		</h:panelGroup>
+		
+	</composite:implementation>
+</html>

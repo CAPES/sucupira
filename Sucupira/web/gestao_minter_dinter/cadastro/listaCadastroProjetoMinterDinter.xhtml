@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Projeto de Cooperação entre Instituições</li>
+				<li>Submissão</li>
+				<li>Consultar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				<!-- <div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnCadastro" action="#{cadastroProjetoMinterDinterMBean.preCadastrar}">
+							<h:graphicImage value="/images/adicionar.png"/> Cadastrar Projeto Minter/Dinter
+						</h:commandLink>
+					</div>
+				</div> -->
+				
+				<h:panelGroup layout="block" >
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="titulo">
+								Dados para Consulta
+							</div>
+						
+							<div class="form-container">
+					        	<div class="form-container">
+					        		<div class="form-grid-1" style="width: 3%;">
+										<br/>
+										<h:selectBooleanCheckbox id="checkNumeroAno" value="#{cadastroProjetoMinterDinterMBean.checkNumeroAno}"/>
+									</div>
+									<div class="form-grid-1">
+										<h:outputLabel value="Número/Ano:" onclick="check('form:checkNumeroAno')"/>
+										<h:inputText id="numero" value="#{cadastroProjetoMinterDinterMBean.numConsulta}" size="6" maxlength="6"
+											alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" />/
+										<h:inputText id="ano" value="#{cadastroProjetoMinterDinterMBean.anoConsulta}" size="4" maxlength="4"
+											alt="ano" style="width: 20%;" onclick="check('form:checkNumeroAno')" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" />
+									</div>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{cadastroProjetoMinterDinterMBean.checkPrograma}" disabled="#{cadastroProjetoMinterDinterMBean.allProgramasByCoordenador.size() == 1}"/>
+								</div>
+								<div class="form-grid-3">
+								<h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+									<h:selectOneMenu id="programa" onclick="check('form:checkPrograma')" value="#{cadastroProjetoMinterDinterMBean.programaConsulta.id}" disabled="#{cadastroProjetoMinterDinterMBean.allProgramasByCoordenador.size() == 1}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{cadastroProjetoMinterDinterMBean.allProgramasByCoordenador}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkIes" value="#{cadastroProjetoMinterDinterMBean.checkIesReceptora}"/>
+								</div>
+			
+								<div class="form-grid-3">
+									<h:outputLabel value="Instituição de Ensino Receptora:" onclick="check('form:checkIes')"/>
+								
+									<sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocomplete}"
+										value="#{cadastroProjetoMinterDinterMBean.iesReceptoraConsulta.nmPessoa}" 
+										valueId="#{cadastroProjetoMinterDinterMBean.iesReceptoraConsulta.id}" 
+				 						onclick="check('form:checkIes')"/>
+								
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkTipo" value="#{cadastroProjetoMinterDinterMBean.checkTipo}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Tipo do Projeto:" onclick="check('form:checkTipo')"/>
+									<h:selectOneMenu id="tipo" onclick="check('form:checkTipo')"
+										value="#{cadastroProjetoMinterDinterMBean.tipoConsulta.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{cadastroProjetoMinterDinterMBean.allTiposMinterDinter}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkSituacao" value="#{cadastroProjetoMinterDinterMBean.checkSituacao}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Situação:" onclick="check('form:checkSituacao')"/>
+									<h:selectOneMenu id="situacao" onclick="check('form:checkSituacao')" value="#{cadastroProjetoMinterDinterMBean.situacao.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems var="s" itemLabel="#{s.nome}" itemValue="#{s.id}" value="#{cadastroProjetoMinterDinterMBean.situacoes}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+										action="#{cadastroProjetoMinterDinterMBean.consultar}" style="width: 15%;"/>
+										
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{cadastroProjetoMinterDinterMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+							
+						</div>
+					</div>
+					
+				</h:panelGroup>
+				
+				<h:panelGroup id="propostas" layout="block" rendered="#{not empty cadastroProjetoMinterDinterMBean.projetos or not empty cadastroProjetoMinterDinterMBean.programasPromotor}">
+					<div class="grid_16 painel azul">
+			        	<div class="conteudo-painel">
+			        		<div class="area-legendas">
+			        			<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png" />
+									 :
+									<h:outputText value="Visualizar"/>
+								</span>
+								<span>
+									<h:graphicImage value="/images/relatorio.png"/>
+									:
+									<h:outputText value="Gerar Relatório"/>
+								</span>
+								<span>
+									<h:graphicImage value="/images/selecionar.png" />
+									 :
+									<h:outputText value="Continuar Cadastro"/>
+								</span>
+								<span>
+									<h:graphicImage value="/images/remover.png" />
+									 :
+									<h:outputText value="Remover"/>
+								</span>
+								<span>
+									<h:graphicImage value="/images/icones/comprovante.png" />
+									 :
+									<h:outputText value="Gerar Recibo Comprobatório"/>
+								</span>
+							</div>
+							
+							<div class="form-container">
+								<table class="listagem tablesorter">
+									<caption>Projetos</caption>
+								</table>
+								<div class="form-container">
+								</div>
+								<table class="listagem tablesorter">
+									<thead>
+										<tr>
+											<th class="noSorter">Número/Ano</th>
+											<th>IES Receptora</th>
+											<th>Programa</th>
+											<th>Tipo</th>
+											<th>Situação</th>
+											<th>Período de Vigência</th>
+											<th class="noSorter" width="1%"></th>
+											<th class="noSorter" width="1%"></th>
+											<th class="noSorter" width="1%"></th>
+											<th class="noSorter" width="1%"></th>
+											<th class="noSorter" width="1%"></th>
+										</tr>
+									</thead>
+									<ui:repeat var="p" value="#{cadastroProjetoMinterDinterMBean.projetos}">
+										
+										<tr>
+											<td>
+												<h:outputText value="#{p.numeroAno}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.iesReceptora.nmPessoa}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.programa.nome}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.tipo.denominacao}"/>
+											</td>
+											<td>
+                                               <h:outputText value="#{p.situacao.tipo.nome == 'Validado Tecnicamente' 
+                                                  or p.situacao.tipo.nome == 'Pendente Análise de Mérito' 
+                                                  or p.situacao.tipo.nome == 'Analisada pela Área de Avaliação' ? 
+                                                 'Homologada pela Pró-Reitoria' : p.situacao.tipo.nome}"/>
+                                            </td>
+											
+											<td>
+												<h:outputText value=" - "/>
+											</td>
+											
+											<td class="noSorter">
+												<h:commandLink action="#{consultadorPropostaMinterDinterMBean.visualizar(p)}">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:commandLink>
+											</td>
+											
+											<td class="noSorter">
+												<h:commandLink action="#{consultadorPropostaMinterDinterMBean.gerarRelatorio(p,false)}"  target="_blank" >
+													<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório" />
+													<f:param name="RenderOutputType" value="html"/>
+												</h:commandLink>
+											</td>
+											
+											<td class="noSorter">
+												<h:commandLink action="#{cadastroProjetoMinterDinterMBean.selecionarProjeto(p)}">
+													<h:graphicImage value="/images/selecionar.png" alt="Continuar Cadastro" title="Continuar Cadastro" rendered="#{cadastroProjetoMinterDinterMBean.isPodeEditar(p)  and portalColetaOnlineMBean.isProgramaAtivo()}"/>
+												</h:commandLink>
+												<h:graphicImage value="/images/selecionar_off.png" alt="Continuar Cadastro" title="Continuar Cadastro" rendered="#{!cadastroProjetoMinterDinterMBean.isPodeEditar(p) or !portalColetaOnlineMBean.isProgramaAtivo()}"/>
+											</td>
+											
+											<td class="noSorter">
+												<h:commandLink action="#{cadastroProjetoMinterDinterMBean.gerarReciboComprobatorio(p)}">
+													<h:graphicImage value="/images/icones/comprovante.png" title="Gerar Recibo Comprobatório" rendered="#{cadastroProjetoMinterDinterMBean.isPermiteGerarRecibo(p) and portalColetaOnlineMBean.isProgramaAtivo()}"/>
+												</h:commandLink>
+												
+												<h:graphicImage value="/images/icones/comprovante_off.png" title="Gerar Recibo Comprobatório" rendered="#{!cadastroProjetoMinterDinterMBean.isPermiteGerarRecibo(p) or !portalColetaOnlineMBean.isProgramaAtivo()}"/>
+											</td>
+											
+											<td class="noSorter">
+												<h:commandLink action="#{cadastroProjetoMinterDinterMBean.remover(p)}"  onclick="if(!removerInformacao()) return false">
+													<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" rendered="#{cadastroProjetoMinterDinterMBean.isPodeRemover(p) and portalColetaOnlineMBean.isProgramaAtivo()}" />
+												</h:commandLink>
+												<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover" rendered="#{!cadastroProjetoMinterDinterMBean.isPodeRemover(p) or !portalColetaOnlineMBean.isProgramaAtivo()}"/>
+											</td>
+										</tr>
+									</ui:repeat>
+									<ui:repeat var="p" value="#{cadastroProjetoMinterDinterMBean.programasPromotor}">
+										
+										<tr>
+											<td>
+												<h:outputText value="#{p.codigoProposta}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.descricaoIesReceptora}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.programaIes.programa.nome}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.tipoPrograma.descricao}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="Projeto Recomendado"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.inicio}">
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText> 
+												<h:outputLabel value=" a " rendered="#{p.inicio != null and p.fim != null}"/>
+												<h:outputText value="#{p.fim}">
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText>
+												<h:outputLabel value=" - " rendered="#{p.inicio == null and p.fim == null}"/>
+											</td>
+											
+											<td class="noSorter">
+												<h:graphicImage value="/images/lupa_off.png" alt="Visualizar" title="Visualizar"/>
+											</td>
+											
+											<td class="noSorter">
+												<h:graphicImage value="/images/relatorio_off.png" alt="Gerar Relatório" title="Gerar Relatório" />
+											</td>
+											
+											<td class="noSorter">
+												<h:graphicImage value="/images/selecionar_off.png" alt="Continuar Cadastro" title="Continuar Cadastro"/>
+											</td>
+											
+											<td class="noSorter">
+												<h:graphicImage value="/images/icones/comprovante_off.png" alt="Gerar Recibo Comprobatório" title="Gerar Recibo Comprobatório"/>
+											</td>
+											
+											<td class="noSorter">
+												<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover"/>
+											</td>
+										</tr>
+									</ui:repeat>
+								</table>
+								
+					        </div>
+				        </div>
+					</div>
+				</h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

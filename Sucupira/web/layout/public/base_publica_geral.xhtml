@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+	
+  <ui:composition template="/layout/base_geral.xhtml">
+	
+    <ui:define name="header">
+    	<ui:include src="/partials/_head.xhtml" />
+    </ui:define>
+	  
+    <ui:define name="pos_barra_topo">
+    	<h:panelGroup rendered="#{idiomaMBean.habilitaInternacionalizacao}">
+	    	<div class="row">
+	    		<div class="col-xs-1 col-xs-offset-11">
+	    			<div id="alterarCor" style="background-color: white; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; height: 25px; width: 80px; float: right; padding-left: 15px; position:absolute; z-index:100;">
+		    			<h:form>
+		    				<h:commandLink action="#{idiomaMBean.alterarIdioma('pt_BR')}" style="#{idiomaMBean.getStyle('pt_BR')}">
+			    				<img value="br" src="#{request.contextPath}/images/flags/brasil.png" onchange="onsubmit()" float="right" style="width: 20px; margin-right: 5px;"/>
+			    			</h:commandLink>
+			    			<h:commandLink action="#{idiomaMBean.alterarIdioma('en')}" style="#{idiomaMBean.getStyle('en')}">
+			    				<img value="us" src="#{request.contextPath}/images/flags/usa.png" onchange="onsubmit()" float="right" style="width: 20px; height:14px"/>
+		    				</h:commandLink>
+						</h:form>
+	    			</div>
+				</div>
+	    	</div>
+    	</h:panelGroup>
+		
+		<div class="container-fluid" id="cabecalho">
+        <div class="row">
+          <div class="col-sm-8 col-md-8 col-lg-9">
+          <h1 class="logo logo-img">
+        <h:outputLink value="#{loginMBean.urlLinkLogoSucupira}" target="_blank">
+            Plataforma Sucupira
+        </h:outputLink>
+         </h1>
+          </div>
+          <div class="col-sm-4 col-md-4 col-lg-3">
+            <c:if test="#{empty param.popup}">
+  		    <a accesskey="1" href="#{request.contextPath}/portais/menu_portal.jsf" class="btn btn-primary btn-block btn-suc-enter" data-toggle="tooltip" data-placement="bottom" 
+              title="A área restrita da Plataforma Sucupira é acessível apenas aos Pró-reitores, Coordenadores de programas, Coordenadores de área e Gestores DAV/CAPES. 
+              O acesso restrito à Plataforma está vinculado a um CPF previamente cadastrado.">
+  		  	  <i class="capes-glyph-tela-sucupira"/> <p style="margin-top: 10px;"><h:outputText value="#{msg['label.acesso.restrito']}" /></p></a>
+            </c:if>
+            </div>
+        </div>
+      </div>
+      
+    	<c:if test="#{loginMBean.manutencaoSistemaAtiva}">
+  		  <div id="msgDuranteManutencao">
+  		    <script type="text/javascript">
+    		  jQuery(document).ready(function() {
+    	        new messages.Message('<h3>Manutenção</h3><p>#{loginMBean.mensagemDuranteManutencao}</p>', 'message-danger', { posX: 'center', posY: 'top', static: true, effect: true });
+    		  });
+    		</script>
+    	  </div>
+  	    </c:if>
+    	<c:if test="#{loginMBean.periodoManutencaoCadastrado}">
+    	  <div id="msgAntesManutencao">
+    		<script type="text/javascript">
+    		  jQuery(document).ready(function() {
+    			new messages.Message('<h3>Manutenção</h3><p>#{loginMBean.mensagemAntesManutencao}</p>', 'message-danger', { posX: 'center', posY: 'top', static: true, effect: true });
+    		   });
+    		</script>
+  	      </div>
+  	    </c:if>
+    	<c:if test="#{loginMBean.manutencaoFalhaComunicacaoOutrosSistemas}">
+    	  <div id="msgFalhasOutrosSistemas">
+    		<script type="text/javascript">
+    		  jQuery(document).ready(function() {
+    			new messages.Message('<p>#{loginMBean.mensagemFalhaOutrosSistemas}</p>', 'message-danger', { posX: 'center', posY: 'top', static: true, effect: true });
+    		  });
+    		</script>
+  		  </div>
+  	    </c:if>
+      <ui:insert name="menu_navegacao"/>
+    </ui:define>
+	  
+    <ui:define name="conteudo_geral">
+      <div class="container">
+  	    <div class="row">
+  	      <div class="mensagem">
+  	        <h:messages errorClass="alert alert-danger" infoClass="alert alert-success" warnClass="alert alert-warning" id="mensagensGeraisDoSistema" />
+  		  </div>
+  	    </div>
+  	  </div>
+  			
+  	  <ui:insert name="conteudo_publico"/>
+  	  <ui:insert name="conteudo-modal"/>
+  	  <ui:insert name="conteudo-relatorio"/>
+    </ui:define>
+	  
+    <ui:define name="rodape_capes">
+	  <ui:include src="/partials/_footer.xhtml" />
+	  <ui:include src="/partials/_javascript.xhtml" />
+    </ui:define>
+  </ui:composition>
+</html>

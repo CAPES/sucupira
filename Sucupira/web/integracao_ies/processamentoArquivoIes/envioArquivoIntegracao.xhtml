@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	<ui:composition template="/layout/base_interna.xhtml">	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Importação de Arquivo</li>
+				<li>Dados Institucionais</li>
+			</sucupira:linkModulo>			
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnCadastro" action="#{envioArquivoIntegracaoMBean.listar}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Arquivos de Importação
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">				
+						<div class="titulo">
+							Arquivo de Dados Institucionais
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Calendário:"/>
+								<h:selectOneMenu id="calendario" value="#{envioArquivoIntegracaoMBean.obj.calendario.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{envioArquivoIntegracaoMBean.calendarios}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel value="Arquivo de Importação:"/>
+								<t:inputFileUpload value="#{envioArquivoIntegracaoMBean.uploadedFile}" id="arquivo"/>
+							</div>
+						</div>
+						
+						<div class="form-grid-4" align="center">
+							<h:commandButton id="btnEnviarArquivo" action="#{envioArquivoIntegracaoMBean.enviarArquivo}" styleClass="btn" value="Enviar"/>
+							<h:commandButton id="btnCancelar" action="#{envioArquivoIntegracaoMBean.cancelar}" styleClass="btn" value="Cancelar"/>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

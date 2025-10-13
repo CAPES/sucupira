@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			
+			<h2>Relatório de Conferência de Projetos de Pesquisa</h2>	
+			
+			<table>
+				<tbody>
+					<tr>
+						<td>
+							<b><h:outputText value="Ano de Referência:"/></b>		
+						</td>
+						<td>
+							<h:outputText value="#{relatorioConferenciaProgramaMBean.ano}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td width="19%">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioProjetoPesquisaConferenciaMBean.programaIes.instituicaoEnsino.nomeSigla}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td>
+							<b><h:outputText value="Programa:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioProjetoPesquisaConferenciaMBean.programaIes.programa.descricao}"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			
+			<br/>
+			
+			<table class="borda" style="table-layout: fixed;">
+				<tbody>
+					<ui:repeat var="projeto" value="#{relatorioProjetoPesquisaConferenciaMBean.projetosPesquisa}">
+						<tr>
+							<td colspan="2" style="background-color: #8B8989;">
+								<b><h:outputText value="Projeto de Pesquisa"/></b>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="2">
+								<b><h:outputText value="Nome:   "/></b>
+								<h:outputText value="#{projeto.nome}"/>
+							</td>
+						</tr>
+				
+						<tr>
+							<td>
+								<b><h:outputText value="Área de Concentração:   "/></b>
+								<h:outputText value="#{projeto.nomeAreaConcentracao}"/>
+							</td>
+							<td>
+								<b><h:outputText value="Linha de Pesquisa:   "/></b>
+								<h:outputText value="#{projeto.nomeLinhaPesquisa}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText value="Natureza do Projeto:   "/></b>
+								<h:outputText value="#{projeto.natureza.nome}"/>
+							</td>
+							
+							<td>
+								<b><h:outputText value="Situação do Projeto:   "/></b>
+								<h:outputText value="#{projeto.situacaoAno.situacao.nome}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText value="Data de Início:   "/></b>
+								<h:outputText value="#{projeto.dataInicio}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+							</td>
+							<td>
+								<b><h:outputText value="Data da Situação:   "/></b>
+								<h:outputText value="#{projeto.situacaoAno.dataSituacao}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="2">
+								<p align="justify">
+									<b><h:outputText value="Descrição:   "/></b>
+									<h:outputText value="#{projeto.descricao}"/>
+								</p>
+							</td>
+						</tr>
+
+						<tr>
+							<td colspan="2" style="padding-left: 5px; padding-right: 5px;">
+								<h1>Equipe</h1>
+								<table style="table-layout: fixed;">
+									<thead>
+										<tr>
+											<th>Nome</th>
+											<th>Categoria</th>
+											<th>Início do Vínculo</th>
+											<th>Fim do Vínculo</th>
+										</tr>
+									</thead>
+									<ui:repeat var="membro" value="#{projeto.membros}">
+										<tr>
+											<td>
+												<h:outputText value="#{membro.pessoa.nmPessoa}"/>
+												<b><h:outputText value="(Responsável)" rendered="#{membro.responsavelProjeto}"/></b>
+											</td>
+											<td>
+												<h:outputText value="#{membro.descricaoCategoria}"/>
+											</td>
+											<td>
+												<h:outputText value="#{membro.dataInicio}" rendered="#{not empty membro.dataInicio}">
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText>
+												<h:outputText value="-" rendered="#{empty membro.dataInicio}"/>
+											</td>
+											<td>
+												<h:outputText value="#{membro.dataFim}" rendered="#{not empty membro.dataFim}">
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText>
+												<h:outputText value="-" rendered="#{empty membro.dataFim}"/>
+											</td>
+										</tr>
+									</ui:repeat>
+								</table>
+								&nbsp;
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="2" style="padding-left: 5px; padding-right: 5px;">
+								<h1>Financiadores</h1>
+								
+								<h:panelGroup rendered="#{empty projeto.financiadores}">
+									<div class="form-container" >
+										<div class="form-container" >
+											<i><h:outputLabel value="Não existem financiadores associadas ao projeto de pesquisa." /></i>
+										</div>
+									</div>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{not empty projeto.financiadores}">
+									<table style="table-layout: fixed;">
+										<thead>
+											<tr>
+												<th>Nome</th>
+												<th>Natureza do Financiamento</th>
+												<th>Início</th>
+												<th>Fim</th>
+											</tr>
+										</thead>
+										
+										<ui:repeat var="f" value="#{projeto.financiadores}">
+											<tr>
+												<td>
+													<h:outputText value="#{f.programaFinanciador.financiador.pessoa.nmPessoa}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{f.natureza.denominacao}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{f.dataInicio}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</td>
+												
+												<td>
+													<h:outputText value="#{f.dataFim}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+												</td>
+											</tr>
+										</ui:repeat>
+									</table>
+								</h:panelGroup>
+								&nbsp;
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="2" style="padding-left: 5px; padding-right: 5px;">
+								<h1>Produções Intelectuais Associadas</h1>
+								<h:panelGroup rendered="#{empty projeto.producoesAssociadas}">
+									<div class="form-container" >
+										<div class="form-container" >
+											<i><h:outputLabel value="Não existem produções intelectuais associadas ao projeto de pesquisa." /></i>
+										</div>
+									</div>
+								</h:panelGroup>
+							
+								<h:panelGroup rendered="#{not empty projeto.producoesAssociadas}">
+									<table style="table-layout: fixed;">
+										<thead>
+											<tr>
+												<th>Título</th>
+												<th>Tipo da Produção</th>
+												<th>Subtipo da Produção</th>
+												<th>Ano da Publicação</th>
+											</tr>
+										</thead>
+										<ui:repeat value="#{projeto.producoesAssociadas}" var="pr">
+											<tr>
+												<td>
+													<h:outputText value="#{pr.nome}"/>
+												</td>
+												<td>
+													<h:outputText value="#{pr.tipo.nome}"/>
+												</td>
+												<td>
+													<h:outputText value="#{pr.subtipo.nome}"/>
+												</td>
+												<td>
+													<h:outputText value="#{pr.dataProducao}">
+														<f:convertDateTime pattern="yyyy"/>
+													</h:outputText>
+												</td>
+											</tr>
+										</ui:repeat>
+									</table>
+								</h:panelGroup>
+							</td>
+						</tr>
+					</ui:repeat>
+				</tbody>
+			</table>	
+		</ui:define>
+	</ui:composition>
+
+</html>

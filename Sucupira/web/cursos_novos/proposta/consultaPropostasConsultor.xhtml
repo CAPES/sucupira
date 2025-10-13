@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Propostas Pendente Avaliação</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+					
+						<div class="form-container">
+							
+							<div class="form-container">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br/>
+										<h:selectBooleanCheckbox id="checkNumeroAno" value="#{consultadorPropostaConsultorMBean.checkNumeroAno}"/>
+									</div>
+									<div class="form-grid-1">
+										<h:outputLabel value="Número/Ano:" onclick="check('form:checkNumeroAno')"/>
+										<h:inputText id="numero" value="#{consultadorPropostaConsultorMBean.numero}" size="6" maxlength="6"
+											alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')"/>/
+										<h:inputText id="ano" value="#{consultadorPropostaConsultorMBean.ano}" size="4" maxlength="4"
+											alt="ano" style="width: 20%;" onclick="check('form:checkNumeroAno')"/>
+									</div>
+								</div>
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkIes" value="#{consultadorPropostaConsultorMBean.checkIes}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')"/>
+									<sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+										value="#{consultadorPropostaConsultorMBean.ies.nmPessoa}" 
+										valueId="#{consultadorPropostaConsultorMBean.ies.id}" 
+				 						onclick="check('form:checkIes')"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{consultadorPropostaConsultorMBean.checkPrograma}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+									<h:inputText id="programa" style="width: 100%; max-width: 100%;" onclick="check('form:checkPrograma')" 
+										value="#{consultadorPropostaConsultorMBean.programa.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkModalidade" value="#{consultadorPropostaConsultorMBean.checkModalidade}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Modalidade:" onclick="check('form:checkModalidade')"/>
+									<h:selectOneMenu id="modalidade" onclick="check('form:checkModalidade')"
+										value="#{consultadorPropostaConsultorMBean.modalidade.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{consultadorPropostaConsultorMBean.modalidades}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPeriodo" value="#{consultadorPropostaConsultorMBean.checkPeriodo}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Período da Avaliação:" onclick="check('form:checkPeriodo')"/>
+									<h:selectOneMenu id="periodoAvaliacao"  value="#{consultadorPropostaConsultorMBean.periodo.id}" onchange="check('form:checkPeriodo')">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{consultadorPropostaConsultorMBean.periodosAvaliacao}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkEtapa" value="#{consultadorPropostaConsultorMBean.checkEtapa}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Etapa da Avaliação:" onclick="check('form:checkEtapa')"/>
+									<h:selectOneMenu id="etapaAvaliacao" value="#{consultadorPropostaConsultorMBean.etapa.id}" onchange="check('form:checkEtapa')">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{consultadorPropostaConsultorMBean.etapasAvaliacao}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+										action="#{consultadorPropostaConsultorMBean.consultarPropostas}" style="width: 15%;"/>																			
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{consultadorPropostaConsultorMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+				        </div>
+					</div>
+					
+					<h:panelGroup layout="block" id="areas" rendered="#{not empty consultadorPropostaConsultorMBean.propostas}">
+						<div class="conteudo-painel">
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/selecionar.png"/>: Selecionar
+								</span>
+							</div>
+							
+							<table class="listagem tablesorter">
+								<thead>
+									<tr>
+										<th class="noSorter">Número/Ano</th>
+										<th>Programa</th>
+										<th>Instituição</th>
+										<th>Área de Avaliação</th>
+										<th>Modalidade</th>
+										<th>Situação</th>
+										<th class="noSorter"></th>
+									</tr>
+								</thead>
+									
+									
+								<ui:repeat items="#{consultadorPropostaConsultorMBean.propostas}" var="p">
+									<tr>
+										<td>
+											<h:outputText value="#{p.numeroAno}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.descricaoPrograma}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.intituicaoEnsino.instituicao.nomeSigla}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.areaAvaliacao.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.modalidade.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.situacao.tipo.nome}"/>
+										</td>
+										
+										<td class="noSorter">
+											<h:commandLink action="#{consultadorPropostaMBean.visualizar(p)}">
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</ui:repeat>
+							</table>
+						</div>
+					</h:panelGroup>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

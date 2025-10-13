@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="#{disciplinaMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<div class="conteudo-painel">
+				#{disciplinaMBean.visualizar()}
+				
+				<div class="titulo">
+					Dados Básicos
+				</div>
+					
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 14%;">
+						<b><h:outputText value="Programa:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText id="programa" value="#{disciplinaMBean.objView.programa.descricao}"/>
+					</div>
+				</div>
+	
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 14%;">
+						<b><h:outputText value="Nome:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText id="nome" value="#{disciplinaMBean.objView.nome}"/>
+					</div>
+				</div>
+					
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 14%;">
+						<b><h:outputText value="Sigla:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText id="sigla" value="#{disciplinaMBean.objView.sigla}"/>
+					</div>
+				</div>
+					
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 14%;">
+						<b><h:outputText value="Número:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText id="numero" value="#{disciplinaMBean.objView.numero}"/>
+					</div>
+				</div>
+					
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 14%;">
+						<b><h:outputText value="Créditos:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText id="creditos" value="#{disciplinaMBean.objView.creditos}"/>
+					</div>
+				</div>
+					
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 14%;">
+						<b><h:outputText value="Período de Vigência:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="#{disciplinaMBean.objView.dataInclusao}">							
+							<f:convertDateTime pattern="dd/MM/yyyy" />								
+						</h:outputText>
+						à
+						<h:outputText value="#{disciplinaMBean.objView.dataExclusao}">
+							<f:convertDateTime pattern="dd/MM/yyyy" />
+						</h:outputText>
+						<h:outputText value=" -" rendered="#{empty disciplinaMBean.objView.dataExclusao}" />
+					</div>								
+				</div>
+					
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 14%;">
+						<b><h:outputText value="Disciplina obrigatória:" /></b>
+					</div>
+					<div class="form-grid-1">
+						<h:outputText value="Sim"
+							rendered="#{disciplinaMBean.objView.obrigatoria}" />
+						<h:outputText value="Não"
+							rendered="#{!disciplinaMBean.objView.obrigatoria}" />						
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 14%;">
+						<b><h:outputText value="Ementa:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText id="ementa" value="#{disciplinaMBean.objView.ementa}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 14%;">
+						<b><h:outputText value="Bibliografia:"/></b>
+					</div>
+					<div class="form-grid-3">
+						<h:outputText id="bibliografia" value="#{disciplinaMBean.objView.bibliografia}"/>
+					</div>
+				</div>
+					
+				<br/>
+				<div class="titulo">
+					Curso(s)
+				</div>
+					
+				<div class="form-container" align="center">
+					<rich:dataTable id="historico" style="width: 60%;" styleClass="listagem" value="#{disciplinaMBean.objView.disciplinasCurso}" var="d">
+       						
+       						<rich:column style="text-align: left;">
+							<f:facet name="header">
+								<div style="text-align: left;">
+									<h:outputText value="Curso"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{d.curso.nome}" />
+						</rich:column>
+		        		
+		        		<rich:column style="text-align: left;">
+							<f:facet name="header">
+								<div style="text-align: left;">
+									<h:outputText value="Nível"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{d.curso.grauAcademico.denominacao}"/>
+						</rich:column>
+						
+						<rich:column style="text-align: left;">
+							<f:facet name="header">
+								<div style="text-align: left;">
+									<h:outputText value="Carga Horária"/>
+								</div>
+							</f:facet>
+							<h:outputText value="#{disciplinaMBean.getCalculoCH(d.curso.equivalenciaCreditoCargaHoraria,disciplinaMBean.objView.creditos)}"/>
+							<h:outputText value="#{disciplinaMBean.getDescricaoHora(d.curso.equivalenciaCreditoCargaHoraria,disciplinaMBean.objView.creditos)}" />
+						</rich:column>
+		        	</rich:dataTable>
+				</div>
+					
+				<br/>
+				<div class="titulo">
+					Área(s) de Concentração obrigatória(s) à Disciplina
+				</div>
+				
+				<h:panelGroup layout="block" styleClass="form-container" rendered="#{empty disciplinaMBean.objView.descricaoAreasConcentracao}">
+					<i> <h:outputText value="Não existem áreas de concentração obrigatórias à disciplina."/> </i>
+				</h:panelGroup>
+
+				<h:panelGroup layout="block" rendered="#{not empty disciplinaMBean.objView.descricaoAreasConcentracao}">
+					<div class="form-container" align="center">
+						<rich:dataTable id="area_disciplina" style="width: 60%;" styleClass="listagem" value="#{disciplinaMBean.objView.disciplinaAreaConcentracao}" var="d">
+	   						<rich:column style="text-align: center;">
+								<h:outputText value="#{d.areaConcentracaoPrograma.nome}" />
+							</rich:column>
+			        	</rich:dataTable>
+					</div>
+				</h:panelGroup>
+				
+				<br/>
+				<div class="titulo">
+					Turma(s)
+				</div>
+				
+				<h:panelGroup layout="block" styleClass="form-container" rendered="#{empty disciplinaMBean.objView.turmas}">
+					<i> <h:outputText value="Não existem turmas associadas à disciplina." /> </i>
+				</h:panelGroup>
+				
+				<h:panelGroup layout="block" styleClass="form-container" rendered="#{not empty disciplinaMBean.objView.turmas}">
+					<table class="listagem">
+						<thead>
+							<tr>
+								<h:panelGroup rendered="#{disciplinaMBean.objView.programa.rede}">
+									<th>
+										<h:outputText value="Instituição de Ensino" />
+									</th>
+								</h:panelGroup>
+								<th>
+									<h:outputText value="Período/Ano"/>
+								</th>
+								<th>
+									<h:outputText value="Nome"/>
+								</th>
+								<th>
+									<h:outputText value="Docentes"/>
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<ui:repeat value="#{disciplinaMBean.objView.turmas}" var="t">
+								<tr>
+									<h:panelGroup rendered="#{disciplinaMBean.objView.programa.rede}">
+										<td>
+											<h:outputText value="#{t.programaInstituicaoEnsino.instituicaoEnsino.sgInstituicaoEnsino}"/>
+										</td>
+									</h:panelGroup>
+									<td>
+										<h:outputText value="#{t.periodoAno}"/>
+									</td>
+									<td>
+										<h:outputText value="#{t.nome}"/>
+									</td>
+									<td>
+										<ui:repeat value="#{t.docentesTurma}" var="d">
+											<h:outputText value="#{d.pessoa.nmPessoa}"/>
+											<h:outputText value=" ("/>
+											<h:outputText value="#{d.descricaoCategoria}"/>
+											<h:outputText value=")"/>
+											<br/>
+										</ui:repeat>
+									</td>
+								</tr>
+							</ui:repeat>
+						</tbody>
+					</table>
+				</h:panelGroup>
+				
+				<migracaoPrograma:viewMigracaoEntidade entidade="#{disciplinaMBean.objView}" programa="#{disciplinaMBean.objView.programa}" />
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

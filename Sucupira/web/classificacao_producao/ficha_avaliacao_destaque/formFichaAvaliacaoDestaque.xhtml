@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Ficha de avaliação de destaques</li>
+				<li>Cadastrar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="listarFichas" action="#{fichaAvaliacaoDestaqueMBean.listar}">
+							<h:graphicImage value="/images/listagem.png"/>
+								Listar fichas de avaliação de destaques
+						</h:commandLink>
+					</div>
+				</div>
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="form-container">
+							<div class="titulo_azul" style="width:22%; height: 35px;">
+								(1) Ficha de avaliação
+							</div>
+							<div class="titulo_cinza" style="width:22%; height: 35px;">
+								(2) Quesitos
+							</div>
+							<div class="titulo_cinza" style="width:30%; height: 35px;">
+								(3) Pareceres para a(o) produção/egresso/trabalho de conclusão			
+							</div>
+							<div class="titulo_cinza" style="width:22%; height: 35px;">
+								(4) Resumo			
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel value="Título da ficha"/>
+								<h:inputText id="nomeDenominacao" value="#{fichaAvaliacaoDestaqueMBean.obj.nome}" maxlength="255"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<h:panelGroup id="eventoIndicacao">
+								<div class="form-grid-2 obrigatorio">
+									<h:outputLabel value="Evento de indicação de destaques"/>
+									<h:selectOneMenu id="comboEventoIndicacao" value="#{fichaAvaliacaoDestaqueMBean.evento.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{fichaAvaliacaoDestaqueMBean.eventosIndicacaoSemFicha}"/>
+										<f:ajax event="change" execute="@this" render="visualizarEvento"/>
+									</h:selectOneMenu>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup class="form-container" id="visualizarEvento" >
+								<h:panelGroup rendered="#{fichaAvaliacaoDestaqueMBean.evento.id > 0}">
+									<div class="form-grid-2 obrigatorio">
+										<h:link outcome="/classificacao_producao/evento_destaque/viewEventoIndicacaoDestaque.xhtml?popup=true" rel="_blank" 
+											onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage style="padding-top: 5%;" value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+											<f:param name="evento" value="#{fichaAvaliacaoDestaqueMBean.evento.id}"/>
+										</h:link>
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+						</div>
+						
+						<div class="form-container">
+						
+							<div class="form-container">
+								<div class="form-grid-1">
+									<h:outputLabel for="anexo" value="Anexar documento:" />
+								</div>
+								<div class="form-grid-1" style="margin-left: -12%; margin-top: 0.7%;">	
+									<span>
+										<h:graphicImage value="/images/ico-help.png" title="Poderá ser anexado arquivo até 10MB e com extensão doc, docx, odt ou pdf"/>
+									</span>																			
+									
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-2">
+									<t:inputFileUpload size="46" id="anexo" styleClass="upload_file" value="#{fichaAvaliacaoDestaqueMBean.anexo}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:commandLink action="#{fichaAvaliacaoDestaqueMBean.adicionarAnexo}" title="Anexar Documento"  style="width: 3%;">														
+										<h:graphicImage url="/images/adicionar.png"/>
+									</h:commandLink>
+								</div>
+							</div>
+						
+						</div>	
+						
+						<h:panelGroup rendered="#{fichaAvaliacaoDestaqueMBean.obj.arquivo != null}">
+							<div class="form-container">
+								<div class="form-grid-2" style="margin-right: 0px;">
+									<b><h:outputText value="#{fichaAvaliacaoDestaqueMBean.obj.arquivo.nome}"/></b>
+									
+									<h:commandLink title="Remover" onclick="return removerInformacao()">
+										<h:graphicImage style="margin-left: 10px; width: 4%;" value="/images/remover.png"/>
+										<f:ajax render="@form" execute="@form" listener="#{fichaAvaliacaoDestaqueMBean.removerDocumento}"/>
+									</h:commandLink>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="permiteInclusaoQuesito" value="Permitir inclusão de novos quesitos pelo coordenador de área?"/>
+							</div>
+							<div class="form-grid-1" style="margin-left: -10%;">
+								<h:selectOneRadio id="permiteInclusaoQuesito" value="#{fichaAvaliacaoDestaqueMBean.obj.permiteInclusaoQuesito}">
+							        <f:selectItem itemValue="true" itemLabel="Sim" />
+							        <f:selectItem itemValue="false" itemLabel="Não" />
+							    </h:selectOneRadio>
+							</div>	
+						</div>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{fichaAvaliacaoDestaqueMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+							
+								<h:commandButton styleClass="btn" id="btnAvancar" style="width: 15%;"
+									value="Avançar >>" action="#{fichaAvaliacaoDestaqueMBean.avancarParaQuesitos}"/>
+							</div>									
+						</div>
+					</div>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

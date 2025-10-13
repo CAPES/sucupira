@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Discentes</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+				        
+		<ui:define name="conteudo_portal">
+			
+			<h:form id="form">	
+			
+				<div class="form-grid-2">
+				   <h:messages for="dataInicioMatricula" errorClass="mensagem erro"/>
+				</div>
+				<div class="form-grid-2">
+				   <h:messages for="dataFimMatricula" errorClass="mensagem erro"/>
+				</div>
+
+				<div class="grid_16 painel">
+				<c:if test="#{manutencaoDiscenteMBean.perfilProReitor}">       
+				</c:if>
+					<div class="area-legendas destaque">
+						<h:commandLink action="#{manutencaoDiscenteMBean.preCadastrar()}" rendered="#{!manutencaoDiscenteMBean.desabilitaAlteracoes}">
+							<h:graphicImage value="/images/adicionar.png"/>
+							Cadastrar Discente
+						</h:commandLink>
+							<h:outputText value="Este programa encontra-se desativado e não permite alteração" 
+													rendered="#{manutencaoDiscenteMBean.desabilitaAlteracoes}"/>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-1" style="width: 5%;" >
+								<h:outputLabel value="Ano:" />
+								<h:inputText id="ano" maxlength="4" label="Ano" value="#{manutencaoDiscenteMBean.ano}" title="Ano"
+									onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+							</div>
+						</div>
+						
+						<h:panelGroup rendered="#{manutencaoDiscenteMBean.programaEmRede and manutencaoDiscenteMBean.iesPrincipal}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkInstituicao" value="#{manutencaoDiscenteMBean.checkInstituicao}" >
+										<f:ajax execute="@this"/>
+									</h:selectBooleanCheckbox>
+								</div>								
+	
+								<div class="form-grid-3">	
+									<h:outputLabel for="ies" value="Instituição de Ensino Superior" />																				
+									<h:selectOneMenu id="ies" title="Instituição de Ensino Superior"
+																value="#{manutencaoDiscenteMBean.ies.id}"
+																onclick="check('form:checkInstituicao')"
+																disabled="#{!manutencaoDiscenteMBean.programaEmRede}">
+										<f:validator disabled="#{!manutencaoDiscenteMBean.checkInstituicao}" validatorId="searchFieldValidator"/>
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{manutencaoDiscenteMBean.comboIes}" id="selectIES"/>
+									</h:selectOneMenu>									
+								</div>	
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkDiscente" value="#{manutencaoDiscenteMBean.checkNomeDiscente}"/>
+							</div>
+							<div class="form-grid-3" style="width: 71.83%;">
+								<h:outputLabel value="Discente:" onclick="check('form:checkDiscente')"/>
+								<h:inputText id="nome" title="Discente" onclick="check('form:checkDiscente')" 
+									value="#{manutencaoDiscenteMBean.nomeDiscente}">
+								</h:inputText>
+							</div>
+						</div>
+						
+				        <h:panelGroup layout="block" rendered="#{not empty manutencaoDiscenteMBean.comboMinterDinter}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkMinterDinter" value="#{manutencaoDiscenteMBean.checkMinterDinter}">
+										<f:ajax execute="@this"/>
+									</h:selectBooleanCheckbox>
+								</div>
+								<div class="form-grid-1" style="width: 80%;" >
+									<h:outputLabel for="minterdinter" value="Projeto de Cooperação entre Instituições - Instituição Receptora"/>
+									<h:selectOneMenu id="minterdinter" value="#{manutencaoDiscenteMBean.programaMinterDinter.id}" 
+										onclick="check('form:checkMinterDinter')" title="Projeto de Cooperação entre Instituições - Instituição Receptora">
+										<f:validator disabled="#{!manutencaoDiscenteMBean.checkMinterDinter}" validatorId="searchFieldValidator"/>
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems value="#{manutencaoDiscenteMBean.comboMinterDinter}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkNivel" value="#{manutencaoDiscenteMBean.checkNivel}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Nível:" for="nivel" onclick="check('form:checkNivel')"/>
+								<h:selectOneMenu id="nivel" onchange="check('form:checkNivel')" title="Nível"
+									value="#{manutencaoDiscenteMBean.nivel.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{comboBoxMBean.getGrausDiscente(manutencaoDiscenteMBean.programaAtual.id)}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkSituacao" value="#{manutencaoDiscenteMBean.checkSituacao}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Situação:" for="situacao" onclick="check('form:checkSituacao')"/>
+								<h:selectOneMenu id="situacao" onchange="check('form:checkSituacao')" title="Situação"
+									value="#{manutencaoDiscenteMBean.situacao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{manutencaoDiscenteMBean.comboSituacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+							
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkDataMatricula" value="#{manutencaoDiscenteMBean.checkDataMatricula}"/>
+							</div>
+							<div class="form-grid-2" style="margin-right: -25%;" onclick="check('form:checkDataMatricula')">
+								<h:outputLabel value="Data de Matrícula:" />
+								<rich:calendar converter="dateConverter" id="dataInicioMatricula" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{manutencaoDiscenteMBean.dataInicioMatricula}"
+						        	enableManualInput="true" title="Data Inicial Matrícula"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');">
+					        	</rich:calendar> a
+						   		
+						   		<rich:calendar converter="dateConverter" id="dataFimMatricula" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{manutencaoDiscenteMBean.dataFimMatricula}"
+						        	enableManualInput="true" title="Data Final Matrícula"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');">
+					        	</rich:calendar>
+							</div>
+							<div class="form-grid-1">
+								<br/>	
+								<span >
+									<h:graphicImage value="/images/ico-help.png" title="Ao utilizar este filtro o campo de ano será desconsiderado."/>
+								</span>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{manutencaoDiscenteMBean.consultar}" style="width: 15%;" />	
+									 &nbsp;																		
+								<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar" 
+									action="#{manutencaoDiscenteMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" rendered="#{not empty manutencaoDiscenteMBean.mapDiscentes}">
+				
+		        	<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel">
+		        			<div class="area-legendas">
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<h:panelGroup rendered="#{manutencaoDiscenteMBean.getAutorizadoTransferencia()}">
+									<h:panelGroup rendered="#{manutencaoDiscenteMBean.iesPrincipal and manutencaoDiscenteMBean.programaEmRede}">
+										<span>
+											<h:graphicImage value="/images/transf_discente.png"/>: Transferir entre IES
+										</span>
+									</h:panelGroup>
+								</h:panelGroup>
+								<migracaoPrograma:badgeProgramaMigracao programa="#{manutencaoDiscenteMBean.programaAtual}"/>
+								
+								<span>
+									<h:graphicImage value="/images/money.png"/>: Associar Bolsa
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/gerenciar_referencias.png" />: Gerenciar Referências
+								</span>
+							       <c:if test="#{!manutencaoDiscenteMBean.desabilitaAlteracoes}">
+    								<span>													
+    									<h:graphicImage value="/images/remover.png" /> : Remover													
+    								</span>
+                                </c:if>
+                                <c:if test="#{manutencaoDiscenteMBean.desabilitaAlteracoes}">
+                                  <span>                     
+                                    <h:graphicImage value="/images/remover_off.png" /> : Remover                          
+                                  </span>
+                                </c:if>
+							</div>
+		        			&nbsp;
+		        			<div class="form-container">
+		        				<h:panelGroup id="listagemDiscente">
+			        				<table class="listagem" >
+										<caption>Discentes</caption>
+										<thead>
+											<tr>
+												<th>Discente</th>
+												<th>Orientador</th>
+												<th>Nível</th>
+												<th>Situação</th>
+												<th width="1%"/>
+												<th width="1%"/>
+												<th width="1%"/>
+												<th width="1%"/>
+											</tr>
+										</thead>
+										<tbody>
+					        				<ui:repeat var="idIesTable" value="#{manutencaoDiscenteMBean.mapDiscentes.keySet().toArray()}">
+												<ui:repeat var="d" value="#{manutencaoDiscenteMBean.mapDiscentes.get(idIesTable)}" varStatus="status">
+													<h:panelGroup rendered="#{status.index == 0 and manutencaoDiscenteMBean.programaEmRede}">
+														<tr>
+															<td colspan="10">
+																<b><h:outputText value="#{d.associacaoIesDiscenteAtual.instituicaoEnsino.nmPessoa}"/></b>
+															</td>
+														</tr>
+													</h:panelGroup>
+													
+													<tr>
+														<td>
+															<h:outputText value="#{d.nome}"/>
+															<migracaoPrograma:badgeEntidadeMigracao entidade="#{d}" programa="#{manutencaoDiscenteMBean.programaAtual}" />
+														</td>													
+														<td>	
+															<h:outputText value="#{d.orientador.pessoaOrientador.nmPessoa}" rendered="#{not empty d.orientador}"/>
+															<i><h:outputText value="Sem orientador principal" rendered="#{d.orientador.id == 0}"/></i>												
+														</td>																										
+														<td>
+															<h:outputText value="#{d.grauAcademico.denominacao}"/>
+														</td>
+														<td>
+															<h:outputText value="#{d.situacao.denominacao}"/>
+														</td>
+														
+														<td width="1%">
+															<h:link outcome="/coleta_online/discente/viewDiscente?popup=true&amp;idDiscente=#{d.id}&amp;ano=#{manutencaoDiscenteMBean.ano}" rel="_blank"
+																onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+															</h:link>
+														</td>
+														<h:panelGroup rendered="#{manutencaoDiscenteMBean.getAutorizadoTransferencia() and  !manutencaoDiscenteMBean.desabilitaAlteracoes}">
+															<h:panelGroup rendered="#{manutencaoDiscenteMBean.iesPrincipal and manutencaoDiscenteMBean.programaEmRede}">
+															<td width="1%">
+																<h:link outcome="/coleta_online/discenteIes/formDiscenteIes?idDiscente=#{d.id}" rel="_blank">
+									
+																	<h:graphicImage value="/images/transf_discente.png" alt=" Transferir entre IES" title=" Transferir entre IES"/>
+																</h:link> 
+															</td>
+															</h:panelGroup>
+														</h:panelGroup>
+														
+														<td width="1%">
+															<h:commandLink action="#{bolsaDeclaratoriaMBean.preAssociar}" rendered="#{!d.grauAcademico.graduacao and not manutencaoDiscenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) and !manutencaoDiscenteMBean.desabilitaAlteracoes}">
+																<f:param name="id_discente" value="#{d.id}"/>
+																<h:graphicImage value="/images/money.png" alt="Associar Bolsa" title="Associar Bolsa"/>
+															</h:commandLink>
+															
+															<h:graphicImage value="/images/money_off.png" alt="Associar Bolsa" title="Associar Bolsa"
+																rendered="#{d.grauAcademico.graduacao or manutencaoDiscenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) or manutencaoDiscenteMBean.desabilitaAlteracoes}"/>
+														</td>
+														
+														<td width="1%">
+<!-- 															<h:link outcome="/coleta_online/discente/formManutencaoDiscente"> -->
+															<h:commandLink action="#{manutencaoDiscenteMBean.preAlterar()}" rendered="#{!manutencaoDiscenteMBean.desabilitaAlteracoes}">
+																<f:param name="id_discente" value="#{d.id}"/>
+																<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+															</h:commandLink>
+															<h:graphicImage url="/images/alterar_off.png" rendered="#{manutencaoDiscenteMBean.desabilitaAlteracoes}"/>
+														</td>
+														
+														<td width="1%">
+															<h:commandLink action="#{gerenciarReferenciasDiscenteMBean.preGerenciarReferencias}" title="Gerenciar Referências" rendered="#{not gerenciarReferenciasDiscenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) and !manutencaoDiscenteMBean.desabilitaAlteracoes}" >
+																<h:graphicImage value="/images/gerenciar_referencias.png" />
+																<f:param name="id_discente" value="#{d.id}" />															
+															</h:commandLink>
+															<h:graphicImage value="/images/gerenciar_referencias_off.png" rendered="#{manutencaoDiscenteMBean.desabilitaAlteracoes and not manutencaoDiscenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d)}" />																																										
+														</td>
+														<td width="1%">
+															<h:commandLink action="#{manutencaoDiscenteMBean.remover}" onclick="return removerInformacao();" rendered="#{not manutencaoDiscenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d) and !manutencaoDiscenteMBean.desabilitaAlteracoes}" >
+																<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>											 
+																<f:param name="id_discente" value="#{d.id}"/>
+															</h:commandLink>
+															<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover" rendered="#{manutencaoDiscenteMBean.desabilitaAlteracoes and not manutencaoDiscenteMBean.isDesabilitarAlteracaoDadosOutrasIes(d)}"/>
+														</td>
+													</tr>
+												</ui:repeat>
+											</ui:repeat>
+										</tbody>	
+									</table>
+		        				</h:panelGroup>
+		        				
+					        	<sucupira:paginacaoListagem valueMBean="#{manutencaoDiscenteMBean.componentePaginacao}" reRender=":form:listagemDiscente"
+					        		metodoCarregamentoDados="#{manutencaoDiscenteMBean.carregarDadosListagem}"/>
+					        </div>
+			        	</div>
+			        </div>
+		        </h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

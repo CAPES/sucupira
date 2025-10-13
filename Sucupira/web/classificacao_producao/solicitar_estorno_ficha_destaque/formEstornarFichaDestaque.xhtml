@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo>
+            <li>Solicitar estorno de ficha de avaliação de destaques</li>
+        </sucupira:linkModulo>
+    </ui:define>
+    <ui:define name="conteudo">
+        <h:form id="form">
+            <div class="grid_16 painel azul">
+                <div class="conteudo-painel">
+                    <div class="titulo">
+                        <h:outputLabel value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.tituloTipoDestaque}"/>
+                    </div>
+
+                    <h:panelGroup id="form_informacoes">
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 10%;">
+                                <b><h:outputLabel value="Nome/Título:"/></b>
+                            </div>
+                            <div class="form-grid-2">
+                                <h:outputLabel
+                                        value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.indicacaoEgresso.addDiscente.nome}"/>
+                                <h:outputLabel
+                                        value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.indicacaoProducao.addProducao.nome}"/>
+                            </div>
+                            <div class="form-grid-1">
+                                <h:link outcome="/classificacao_producao/indicacao_egresso/viewEgressoIndicacao.xhtml"
+                                        rel="_blank"
+                                        rendered="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.indicacaoEgresso}"
+                                        onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                                    <h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+                                    <f:param name="idIndicacao"
+                                             value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.indicacaoEgresso.id}"/>
+                                </h:link>
+                                <h:link outcome="/coleta_online/envioColeta/detalhesDados/viewTrabalhoConclusao"
+                                        rel="_blank"
+                                        rendered="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.indicacaoTrabalhoConclusao}"
+                                        onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                                    <h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+                                    <f:param name="idIndicacao"
+                                             value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.indicacaoProducao.id}"/>
+                                    <f:param name="popup" value="#{true}"/>
+                                </h:link>
+                                <h:link outcome="/coleta_online/envioColeta/detalhesDados/viewProducao" rel="_blank"
+                                        rendered="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.indicacaoProducao}"
+                                        onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                                    <h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+                                    <f:param name="idIndicacao"
+                                             value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.indicacaoProducao.id}"/>
+                                    <f:param name="popup" value="#{true}"/>
+                                </h:link>
+                            </div>
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 10%;">
+                                <b><h:outputLabel value="IES:"/></b>
+                            </div>
+                            <div class="form-grid-3">
+                                <h:outputLabel
+                                        value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.indicacaoEgresso.addDiscente.addProgramaIes.siglaIes}"/>
+                                <h:outputLabel
+                                        value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.indicacaoProducao.addProducao.addProgramaIes.siglaIes}"/>
+                            </div>
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 10%;">
+                                <b><h:outputLabel value="Programa:"/></b>
+                            </div>
+                            <div class="form-grid-3">
+                                <h:outputLabel
+                                        value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.indicacaoEgresso.addDiscente.addPrograma.nomeCodigoPrograma}"/>
+                                <h:outputLabel
+                                        value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.indicacaoProducao.addProducao.addPrograma.nomeCodigoPrograma}"/>
+                            </div>
+                        </div>
+                    </h:panelGroup>
+
+                    <br/>
+
+                    <div class="titulo">
+                        Dados do preenchimento
+                    </div>
+
+                    <c:forEach var="q" items="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.quesitos}"
+                               varStatus="status">
+
+                        <rich:collapsiblePanel switchType="client" header="#{q.quesitoArea.nome}" expanded="false">
+
+                            <table class="listagem">
+                                <thead>
+                                <tr>
+                                    <td style="width: 90%;"><b>Item</b></td>
+                                    <td><b>Parecer</b></td>
+                                </tr>
+                                </thead>
+                                <c:forEach var="i" items="#{q.itens}" varStatus="status">
+                                    <tr>
+                                        <td>
+                                            <h:outputText value="#{i.itemArea.titulo}"/>
+                                        </td>
+                                        <td>
+                                            <h:outputText value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.getParecerLabel(q.quesitoArea.pareceres, i.parecerArea.id)}" />
+                                        </td>
+                                    </tr>
+                                </c:forEach>
+                            </table>
+
+                            <h:panelGroup rendered="#{q.quesitoArea.exibeParecer}">
+                                <div class="form-container">
+                                    <div class="form-grid-1" style="width: 15%;">
+                                        <b><h:outputLabel value="Parecer para o quesito:"/></b>
+                                    </div>
+                                    <div class="form-grid-3" style="width: 20%;">
+                                        <h:outputText value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.getParecerLabel(q.quesitoArea.pareceres, q.parecerArea.id)}" />
+                                    </div>
+                                </div>
+                            </h:panelGroup>
+
+                            <h:panelGroup rendered="#{q.quesitoArea.exibeJustificativa}">
+                                <div class="form-container">
+                                    <div class="form-grid-4">
+                                        <h:outputLabel value="Justificativa/observações:"/>
+                                        <h:inputTextarea rows="5"
+                                                         readonly="true"
+                                                         value="#{q.justificativa}"
+                                                         onkeydown="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+                                                         onkeyup="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+                                                         onblur="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"/>
+
+                                        Quantidade de caracteres digitados:
+                                        <span id="${status.index}">${empty q.justificativa ? '0' : q.justificativa.length()}</span> de 4000
+                                    </div>
+                                </div>
+                            </h:panelGroup>
+                            <h:panelGroup>
+                                <div class="titulo">
+                                    Homologação
+                                </div>
+                                <div class="form-container">
+                                    <div class="form-grid-4">
+                                        <h:outputLabel value="Justificativa/observações:"/>
+                                        <h:inputTextarea rows="5"
+                                                         readonly="true"
+                                                         value="#{q.justificativaHomologacao}"
+                                                         onkeydown="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+                                                         onkeyup="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+                                                         onblur="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"/>
+
+                                        Quantidade de caracteres digitados:
+                                        <span id="${status.index}">${empty q.justificativaHomologacao ? '0' : q.justificativaHomologacao.length()}</span> de 4000
+                                    </div>
+                                </div>
+                            </h:panelGroup>
+
+
+                        </rich:collapsiblePanel>
+
+                    </c:forEach>
+
+                    <rich:collapsiblePanel switchType="client"
+                                           header="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.tituloParecerFicha}"
+                                           expanded="false">
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 15%;">
+                                <b><h:outputLabel value="Parecer:"/></b>
+                            </div>
+                            <div class="form-grid-3" style="width: 20%;">
+                                <h:outputText value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.getParecerLabel(solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.fichaArea.pareceres, solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.parecer.id)}" />
+                            </div>
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-4">
+                                <h:outputLabel value="Justificativa/observações:"/>
+                                <h:inputTextarea rows="5"
+                                                 readonly="true"
+                                                 value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.justificativa}"
+                                                 onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativaFicha');"
+                                                 onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativaFicha');"
+                                                 onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativaFicha');"/>
+
+                                Quantidade de caracteres digitados:
+                                <span id="qtdJustificativaFicha">${empty solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.justificativa ? '0' : solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.justificativa.length()}</span> de 4000
+                            </div>
+                        </div>
+
+                    </rich:collapsiblePanel>
+                    <h:panelGroup rendered="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.coordenadorArea }">
+                        <div class="titulo">
+                            Homologação
+                        </div>
+                        <div class="form-container">
+                            <div class="form-grid-4">
+                                <h:outputLabel value="Justificativa/observações:"/>
+                                <h:inputTextarea rows="5"
+                                                 readonly="true"
+                                                 value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.justificativaHomologacao}"
+                                                 onkeydown="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+                                                 onkeyup="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"
+                                                 onblur="limitarCampo(this, 4000);contarCaracteres(this, ${status.index});"/>
+
+                                Quantidade de caracteres digitados:
+                                <span id="${status.index}">${empty solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.justificativaHomologacao ? '0' : solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.fichaDestaquePreenchida.justificativaHomologacao.length()}</span> de 4000
+                            </div>
+                        </div>
+                    </h:panelGroup>
+                    <h:panelGroup rendered="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.coordenadorArea }">
+                        <div class="titulo">
+                            Solicitação de Estorno
+                        </div>
+                        <div class="form-container">
+                            <div class="form-grid-4 obrigatorio">
+                                <h:outputLabel value="Motivo da solicitação de estorno"/>
+                                <h:inputTextarea rows="5"
+                                                 value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.motivoSolicitacao}"
+                                                 onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+                                                 onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+                                                 onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+
+                                Quantidade de caracteres digitados:
+                                <span id="qtdJustificativa">${empty solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.motivoSolicitacao.length() ? '0' : solicitarEstornoFichaAvaliacaoDestaqueMBean.obj.motivoSolicitacao.length()}</span> de 4000
+                            </div>
+                            <div class="form-grid-4">
+                                <sucupira:confirmacaoCPFSenha/>
+                            </div>
+                        </div>
+                    </h:panelGroup>
+
+                    <br/>
+
+                    <div class="form-container">
+                        <div class="form-grid-6" align="center">
+
+                            <h:commandButton styleClass="btn" id="btnEstornar" style="width: 15%;"
+                                             rendered="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.coordenadorArea}"
+                                             value="Solicitar estorno"
+                                             action="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.solicitarEstornoFicha}">
+                                <f:param name="filtroIdEvento" value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.filtroIdEvento}"/>
+                                <f:param name="filtroIdArea" value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.filtroIdArea}"/>
+                                <f:param name="filtroIdSituacao" value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.filtroIdSituacao}"/>
+                                <f:param name="filtroIdPessoaConsultor" value="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.filtroIdPessoaConsultor}"/>
+                            </h:commandButton>
+
+                            <h:commandButton styleClass="btn" id="cancelar" value="Cancelar"
+                                             action="#{solicitarEstornoFichaAvaliacaoDestaqueMBean.cancelar}"
+                                             immediate="true" style="width: 15%;"
+                                             onclick="if(!cancelarOperacao()) return false"/>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </h:form>
+    </ui:define>
+
+</ui:composition>
+</html>

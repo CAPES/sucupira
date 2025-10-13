@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/public/base_publica_minter_dinter.xhtml">
+		<ui:define name="pagina_atual">
+			<li>Disciplinas</li>
+		</ui:define>
+	
+		<ui:define name="conteudo_projeto">
+			<h3>
+				Disciplinas
+				<span class="glyphicon glyphicon-question-sign" title="Informações declaradas no Módulo Coleta da Plataforma Sucupira."/>
+			</h3>
+			<h:panelGroup rendered="#{not empty disciplinasProjetoMinterDinterMBean.disciplinas}">
+				<div class="row">
+					<div class="col-md-12 table-responsive">
+						<div class="resultados">
+							<table class="table table-striped table-bordered table-condensed">															
+								<thead>													
+									<tr>
+										<th></th>
+										<th>Disciplina</th>
+										<th>Créditos</th>		
+										<th>Local da Oferta</th>	
+										<th>Obrigatória</th>
+										<th colspan="2"></th>
+									</tr>
+								</thead>															
+								<tbody>
+									<c:forEach items="#{disciplinasProjetoMinterDinterMBean.disciplinas}" varStatus="d" var="disciplina">
+										<tr>
+											<td style="text-align: center; width: 1%;">
+												<h:selectBooleanCheckbox value="#{disciplina.selecionado}" disabled="#{disciplinasProjetoMinterDinterMBean.idsDisciplinasNaoRemoviveis.contains(disciplina.id)}"/>  
+											</td>							
+											<td><h:outputText value="#{disciplina.nome}" /></td>
+											<td><h:outputText value="#{disciplina.creditos}" /></td>
+											<td>
+												<h:selectOneMenu value="#{disciplina.localPromotora}" styleClass="form-control" disabled="#{disciplinasProjetoMinterDinterMBean.projeto.internacional}">
+													<f:selectItem itemLabel="IES Promotora" itemValue="true"/>
+													<f:selectItem itemLabel="IES Receptora" itemValue="false"/>
+												</h:selectOneMenu>
+											</td>
+											<td>
+												<h:selectOneRadio value="#{disciplina.obrigatoria}" styleClass="toggle-radio-buttons sm">
+													<f:selectItem itemLabel="SIM" itemValue="true"/>
+													<f:selectItem itemLabel="NÃO" itemValue="false"/>
+												</h:selectOneRadio>
+											</td>
+											<td style="width: 1%;">
+												<div ui-popup="ui-popup" target="#modalDisciplina">
+												  <h:commandLink >
+													<span class="icone glyphicon glyphicon-search" title="Visualizar"/>
+													<a4j:ajax render="disciplinas" listener="#{disciplinasProjetoMinterDinterMBean.visualizar(disciplina)}"/>
+												  </h:commandLink>
+												</div>
+											</td>
+											<td style="width: 1%;">
+												<h:commandLink action="#{disciplinasProjetoMinterDinterMBean.preAlterar(disciplina)}">
+													<span class="glyphicon glyphicon-pencil" title="Alterar"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</c:forEach>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{empty disciplinasProjetoMinterDinterMBean.disciplinas}">
+				<i>Não foram encontradas disciplinas coletadas para o programa.</i>
+			</h:panelGroup>
+			<br/>
+			
+			<div class="row">
+				<div class="col-md-12 text-center">
+					<div class="btn-group">
+						<h:commandButton styleClass="btn btn-primary" value="&lt;&lt; Voltar" action="#{disciplinasProjetoMinterDinterMBean.voltar}"/>
+						
+						<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{projetoMinterDinterPublicoMBean.voltarListagem}"
+							onclick="if(!cancelarOperacao()) return false"/>
+							
+						<h:commandButton styleClass="btn btn-primary" value="Salvar e Avançar >>" action="#{disciplinasProjetoMinterDinterMBean.proximo}"/>
+					</div>
+				</div>
+			</div>
+		</ui:define>
+		
+		<ui:define name="conteudo-modal">
+			<div class="group-bg-overlay"></div>
+		    
+		    <div class="group-views">
+		    	
+		    	<div id="modalDisciplina" class="content-info">
+			
+		    	  <div class="content-box">
+			        <div class="box-header">
+			          <h3>Disciplina</h3>
+			        </div>
+			        <div class="box-body">
+			        	<h:panelGroup id="disciplinas">
+							<div class="row">
+								<div class="col-md-1">
+									<h:outputLabel value="Programa:"/>
+								</div>
+								<div class="col-md-8">
+									<h:outputText id="programa" value="#{disciplinasProjetoMinterDinterMBean.projeto.programa.descricao}"/>
+								</div>
+							</div>
+			
+							<div class="row">
+								<div class="col-md-1">
+									<h:outputLabel value="Nome:"/>
+								</div>
+								<div class="col-md-8">
+									<h:outputText id="nome" value="#{disciplinasProjetoMinterDinterMBean.objView.nome}"/>
+								</div>
+							</div>
+							
+							<div class="row">
+								<div class="col-md-1">
+									<h:outputLabel value="Sigla:"/>
+								</div>
+								<div class="col-md-1">
+									<h:outputText id="sigla" value="#{disciplinasProjetoMinterDinterMBean.objView.sigla}"/>
+								</div>
+
+								<div class="col-md-1">
+									<h:outputLabel value="Número:"/>
+								</div>
+								<div class="col-md-1">
+									<h:outputText id="numero" value="#{disciplinasProjetoMinterDinterMBean.objView.numero}"/>
+								</div>
+
+								<div class="col-md-1">
+									<h:outputLabel value="Créditos:"/>
+								</div>
+								<div class="col-md-1">
+									<h:outputText id="creditos" value="#{disciplinasProjetoMinterDinterMBean.objView.creditos}"/>
+								</div>
+							</div>
+							
+							<div class="row">
+								<div class="col-md-1">
+									<b><h:outputText value="Ementa:"/></b>
+								</div>
+								<div class="col-md-10">
+									<h:outputText id="ementa" value="#{disciplinasProjetoMinterDinterMBean.objView.ementa}"/>
+								</div>
+							</div>
+							
+							<div class="row">
+								<div class="col-md-1" style="padding-right: 0;">
+									<b><h:outputText value="Bibliografia:"/></b>
+								</div>
+								<div class="col-md-10">
+									<h:outputText id="bibliografia" value="#{disciplinasProjetoMinterDinterMBean.objView.bibliografia}"/>
+								</div>
+							</div>
+							
+							<br/>
+							
+							<h3>
+								Dados dos Cursos
+							</h3>
+							
+							<div class="row">
+								<div class="col-md-8 table-responsive">
+									<rich:dataTable id="historico" styleClass="table table-bordered table-condensed"
+						        		value="#{disciplinasProjetoMinterDinterMBean.objView.disciplinaCurso}" var="d">
+				       						
+			       						<rich:column style="text-align: left;">
+											<f:facet name="header">
+												<div style="text-align: left;">
+													<h:outputText value="Curso"/>
+												</div>
+											</f:facet>
+											<h:outputText value="#{d.nomeCurso}" />
+										</rich:column>
+						        		
+						        		<rich:column style="text-align: left;">
+											<f:facet name="header">
+												<div style="text-align: left;">
+													<h:outputText value="Nível"/>
+												</div>
+											</f:facet>
+											<h:outputText value="#{d.grauAcademico.denominacao}"/>
+										</rich:column>
+										
+						        	</rich:dataTable>
+						        </div>
+							</div>
+							
+							<br/>
+							
+							<h3>
+								Disciplina(s) obrigatória(s) (à)s Áreas de Concentração
+							</h3>
+							<h:panelGroup rendered="#{empty disciplinasProjetoMinterDinterMBean.objView.disciplinaAreas}" layout="block">
+								<div class="row">
+									<i> <h:outputText value="Não existem áreas de concentração obrigatórias à disciplina."/> </i>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{not empty disciplinasProjetoMinterDinterMBean.objView.disciplinaAreas}" layout="block">
+								<br/>
+								<div class="row">
+								  <div class="col-md-8 table-responsive">
+									<rich:dataTable id="area" styleClass="table table-bordered table-condensed"
+						        		value="#{disciplinasProjetoMinterDinterMBean.objView.disciplinaAreas}" var="d">
+				       						
+				       					<rich:column style="text-align: left;">
+											<f:facet name="header">
+												<div style="text-align: left;">
+													<h:outputText value="Área de Concentração"/>
+												</div>
+											</f:facet>
+											<h:outputText value="#{d.areaConcentracao.nome}" />
+										</rich:column>
+						        	</rich:dataTable>
+						          </div>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+			        </div>
+			      </div>
+			    </div>
+			    
+			    <div class="close"><a href="#">X</a></div>
+			</div>
+		</ui:define>
+		
+	</ui:composition>
+</html>

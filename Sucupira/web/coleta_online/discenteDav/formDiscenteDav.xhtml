@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:componenteFormulario="http://java.sun.com/jsf/composite/componenteFormulario">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Discentes</li>
+				<li>#{discenteDavMBean.descricaoOperacao}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="form-grid-4">
+					<h:messages for="dataMatricula" errorClass="mensagem erro"/>
+				</div>
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<h:panelGroup id="panel_identificacao">
+							<div class="titulo">
+								Identificação
+							</div>
+							
+							<sucupira:componenteCadastroPessoas id="cadastro"
+								mBean="#{discenteDavMBean.componenteCadastroPessoa}" 
+								atualizarValoresPessoa="#{discenteDavMBean.atualizarValoresPessoa}"
+								showORCid="true" />
+								<br/>
+						</h:panelGroup>
+							
+						<div class="titulo">
+							Dados Institucionais
+						</div>
+						
+						<h:panelGroup layout="block" id="dados_institucionais" >
+						
+							<a4j:region>
+								
+								<div class="form-container obrigatorio">
+									<div class="form-grid-3" style="width:60%;" >
+										<h:outputLabel value="Instituição de Ensino Superior:" />
+										<sucupira:autocomplete 
+											value="#{discenteDavMBean.obj.associacaoIesDiscenteAtual.instituicaoEnsino.nmPessoa}" 
+											valueId="#{discenteDavMBean.obj.associacaoIesDiscenteAtual.instituicaoEnsino.id}" 
+											reRender=":form:dados_institucionais" id="inst"
+											completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+											listener="#{discenteDavMBean.atualizarProgramasCadastro}"/>
+									</div>
+								</div>
+								
+								<h:panelGroup layout="block" styleClass="form-container" id="programa">
+									<div class="form-container obrigatorio">
+										<div class="form-grid-3" >
+											<h:outputLabel value="Programa:"/>
+											<h:selectOneMenu id="programadis" value="#{discenteDavMBean.obj.programa.id}" 
+												disabled="#{discenteDavMBean.obj.associacaoIesDiscenteAtual.instituicaoEnsino.id == 0}">
+												<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+												<f:selectItems value="#{discenteDavMBean.programasCadastro}"/>
+												<f:ajax event="change" execute="@this" render=":form:panelCurso" listener="#{discenteDavMBean.selecionaPrograma}"/>
+											</h:selectOneMenu>
+										</div>
+									</div>
+								</h:panelGroup>
+								
+								<h:panelGroup id="panelCurso" >
+									<div class="form-container">
+										<div class="form-grid-1 obrigatorio">
+											<h:outputLabel for="nivel" value="Nível"/>
+											<h:selectOneMenu id="nivel" value="#{discenteDavMBean.obj.grauAcademico.id}" disabled="#{discenteDavMBean.obj.programa.id == 0}">
+												
+												<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+												<f:selectItems value="#{discenteDavMBean.comboNivelCadastro}" id="selectItemsNiveis"/>
+												
+												<f:ajax listener="#{discenteDavMBean.carregaCurso}" execute="@this" 
+													event="change" render=":form:panelCurso"/>
+											</h:selectOneMenu>
+										</div>
+								
+										<h:panelGroup rendered="#{!discenteDavMBean.obj.grauAcademico.graduacao}">
+											<h:panelGroup layout="block" styleClass="form-grid-2 obrigatorio" style="width:46.8%">
+												<h:outputLabel value="Curso"/>
+												<h:inputText id="nomeCurso" value="#{discenteDavMBean.obj.curso.nome}" disabled="true"/>
+											</h:panelGroup>
+										</h:panelGroup>
+									</div>
+								</h:panelGroup>
+								
+								<h:panelGroup layout="block" styleClass="form-container" id="panelSituacao">
+									<div class="form-grid-2 obrigatorio">
+										<h:outputLabel for="situacao" value="Situação"/>
+										<h:selectOneMenu id="comboSitucao" value="#{discenteDavMBean.obj.situacao.id}" disabled="true">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{discenteDavMBean.comboSituacaoCadastro}"/>
+										</h:selectOneMenu>
+									</div>
+									
+									<h:panelGroup layout="block" styleClass="form-grid-1 obrigatorio" id="panelDataSituacao">
+										<h:outputLabel for="dataMatricula" value="Data da Matrícula"/> 
+										<rich:calendar converter="dateConverter"  id="dataMatricula" datePattern="dd/MM/yyyy" inputStyle="width: 56%;"
+								        	value="#{discenteDavMBean.obj.dataMatricula}" enableManualInput="true" maxlength="10" validator="dataValidator" 
+								        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+									</h:panelGroup>
+								</h:panelGroup>
+							
+							</a4j:region>
+							
+						</h:panelGroup>
+						
+						<br/>
+						<div class="titulo">
+							Documentos
+						</div>
+						
+						<div class="obrigatorio">
+							<componenteFormulario:uploadMultiploArquivo labelCampo="Arquivos" idCampo="arquivo" mBeanAnexo="#{discenteDavMBean}" />
+						</div>
+						<br/>
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+							<h:link id="listaLink" outcome="/coleta_online/index" style="display:block" />
+								<h:commandButton styleClass="btn" id="Cadastrar" 
+									value="Cadastrar" action="#{discenteDavMBean.cadastrar}" />
+								
+								<h:commandButton styleClass="btn" id="btncancelar" value="Cancelar" type="button" onclick="pageRedirect()"/>
+							</div>
+						</div>
+						<script>
+							function pageRedirect() {
+								if(!cancelarOperacao()) return false;
+								document.getElementById("form:listaLink").click(); 
+						    }  
+						</script>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

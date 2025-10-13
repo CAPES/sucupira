@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Ficha de Avaliação</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<div class="form-container">
+							<div class="titulo_cinza" style="width:32%">
+								(1)Ficha de Avaliação
+							</div>
+							<div class="titulo_cinza" style="width:34%">
+								(2)Quesito
+							</div>
+							<div class="titulo_azul" style="width:32%;">
+								(3)Resumo			
+							</div>
+						</div>
+						
+						<div class="titulo">
+							Dados da Ficha de Avaliação
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Denominação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{fichaAvaliacaoMBean.obj.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Tipo da Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{fichaAvaliacaoMBean.obj.etapa.tipoAvaliacao.nmTipoAvaliacao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Período de Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{fichaAvaliacaoMBean.obj.etapa.periodoAvaliacao.nmPeriodoAvaliacao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Etapa da Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{fichaAvaliacaoMBean.obj.etapa.nmEtapaAvaliacao}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Modalidade do Programa:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{fichaAvaliacaoMBean.obj.modalidade.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Grupo de Conceito:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{fichaAvaliacaoMBean.obj.grupoConceito.nome}"/>
+							</div>
+						</div>
+						
+						<br/>
+						
+						<div class="titulo">
+							<h:outputText value="QUESITOS"/>
+						</div>
+						
+						<table width="100%">
+							<c:forEach var="q" items="#{fichaAvaliacaoMBean.obj.quesitos}">
+								<tr>
+									<td colspan="2">
+										<div class="titulo-demonstrativo">
+											<h:outputText value="#{q.nome}"/>
+										</div>
+									</td>
+								</tr>
+								
+								<tr>
+									<td>
+										<div class="form-container">
+											<div class="form-grid-1" style="width: 9%;">
+												<b><h:outputText value="Ponderável?"/></b>
+											</div>
+											<div class="form-grid-1">
+												<h:outputText value="SIM" rendered="#{q.ponderavel}"/>
+												<h:outputText value="NÃO" rendered="#{!q.ponderavel}"/>
+											</div>
+										</div>
+										
+										<h:panelGroup layout="block" styleClass="form-container" rendered="#{q.ponderavel}">
+											<div class="form-grid-1" style="width: 9%;">
+												<b><h:outputText value="Peso Mínimo:"/></b>
+											</div>
+											<div class="form-grid-1" style="width: 3%;">
+												<h:outputText value="#{q.pesoMinimo}"/>
+											</div>
+											
+											<div class="form-grid-1" style="width: 9%;">
+												<b><h:outputText value="Peso Máximo:"/></b>
+											</div>
+											<div class="form-grid-1">
+												<h:outputText value="#{q.pesoMaximo}"/>
+											</div>
+										</h:panelGroup>
+										
+										<div class="form-container">
+											<div class="form-grid-1" style="width: 9%;">
+												<b><h:outputText value="Excelência?"/></b>
+											</div>
+											<div class="form-grid-1">
+												<h:outputText value="SIM" rendered="#{q.excelencia}"/>
+												<h:outputText value="NÃO" rendered="#{!q.excelencia}"/>
+											</div>
+										</div>
+									</td>
+								</tr>
+								
+								<tr>
+									<td colspan="2">
+										<div class="form-container">
+											<div class="form-grid-4">
+												<div class="titulo_cinza" style="width:100%">
+													<h:outputText value="ITENS"/>
+												</div>
+												
+												<table class="listagem">
+													<thead>
+														<tr>
+															<td><b>Denominação</b></td>
+															<td><b>Ponderável</b></td>
+															<td><b>Pesos</b></td>
+														</tr>
+													</thead>
+													<c:forEach var="i" items="#{q.itens}">
+														<tr>
+															<td>
+																<h:outputText value="#{i.nome}"/>
+															</td>
+															
+															<td>
+																<h:outputText value="SIM" rendered="#{i.ponderavel}"/>
+																<h:outputText value="NÃO" rendered="#{!i.ponderavel}"/>
+															</td>
+															
+															<td>
+																<h:outputText value="#{i.descricaoPesos}"/>
+															</td>
+														</tr>
+													</c:forEach>
+												</table>
+											</div>
+										</div>
+										
+										<br/>
+									</td>
+								</tr>
+							</c:forEach>
+						</table>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="voltar" style="width: 15%;" 
+									value="&lt;&lt; Voltar" action="#{fichaAvaliacaoMBean.voltarItensQuesitos}"/>
+								
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{fichaAvaliacaoMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+									
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;"
+									value="#{fichaAvaliacaoMBean.descricaoOperacao}" action="#{fichaAvaliacaoMBean.cadastrar}"/>
+							</div>									
+						</div>
+					</div>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

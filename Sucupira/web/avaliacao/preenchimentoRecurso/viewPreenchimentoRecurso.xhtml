@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:t="http://myfaces.apache.org/tomahawk">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li><h:outputText value="Solicitar Recurso"/></li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							<h:outputText value="Anexar Documento"/><!-- #{consultadorFichaAvaliacaoMBean.obj.ficha.nome} -->
+						</div>
+						<div class="form-container">
+						<div class="form-grid-4">
+						<table class="listagem">
+							<thead class="header">
+								<tr>
+									<th class="header">Período de Avaliação</th>
+									<th class="header">Programa</th>
+									<th class="header">Instituição de Ensino</th>
+									<th class="header">Área de Avaliação</th>
+									<th class="header">Modalidade</th>
+								</tr>
+							</thead>
+							<tr>
+								<td>
+									<h:outputText value="#{consultadorRecursoInstanciaSuperiorMBean.fichaSelecionada.preenchimentoFicha.fichaAvaliacao.etapa.periodoAvaliacao.nmPeriodoAvaliacao}" />
+								</td>
+								
+								<td>
+									<h:outputText value="#{consultadorRecursoInstanciaSuperiorMBean.fichaSelecionada.nomePrograma}"/>
+								</td>
+								<td>
+									<h:outputText value="#{consultadorRecursoInstanciaSuperiorMBean.fichaSelecionada.instituicaoEnsino}"/>
+								</td>
+							
+								<td>
+									<h:outputText value="#{consultadorRecursoInstanciaSuperiorMBean.fichaSelecionada.areaAvaliacao}"/>
+								</td>
+								
+								<td>
+									<h:outputText value="#{consultadorRecursoInstanciaSuperiorMBean.fichaSelecionada.modalidade}"/>
+								</td>
+							</tr>
+						</table>		
+						</div>		
+						</div>						
+					
+					<h:panelGroup layout="block" ><!-- rendered="#{consultadorFichaAvaliacaoMBean.reconsideracao}" -->
+							<div class="form-container">
+								<div class="form-grid-4">
+									<h:outputLabel for="justificativa" value="Justificativa:"/>
+									<h:inputTextarea id="justificativa" rows="5" maxlength="32000"  
+										value="#{consultadorRecursoInstanciaSuperiorMBean.justificativa}"
+										onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+										onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+										onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty consultadorRecursoInstanciaSuperiorMBean.justificativa.length() ? '0' : consultadorRecursoInstanciaSuperiorMBean.justificativa.length()}</span>/40000
+								</div>
+							</div>
+							
+							
+							<div class="form-container">
+								<div class="form-grid-3 obrigatorio" style="margin-right: 0px;">
+									<h:outputLabel value="Documento:"/>
+									
+									<t:inputFileUpload styleClass="upload_file" value="#{consultadorRecursoInstanciaSuperiorMBean.anexoDocumento}" />
+								</div>
+								
+								<div class="form-grid-1" style="margin-left: 0px; margin-bottom: 0px; margin-right: 0px; width: 15%;">
+									<br/>
+									<h:commandButton value="Anexar" action="#{consultadorRecursoInstanciaSuperiorMBean.anexarDocumento}"/>
+								</div>
+							</div>
+							
+							<br />
+							
+							<h:panelGroup id="documentos">
+								<h:panelGroup rendered="#{consultadorRecursoInstanciaSuperiorMBean.existeDocumento}">
+								<center>
+									<div class="conteudo-painel" style="width: 97% ; text-align: center;" >
+										<div class="form-container">
+										
+										<div class="titulo">
+											Documento Adicionado
+										</div>
+										
+										<div class="area-legendas" >
+											<span>
+												<h:graphicImage value="/images/remover.png" />: Remover Documento
+												<h:graphicImage value="/images/download.png" rendered="#{d.id > 0}" />: Download
+											</span>
+										</div>
+										
+										<table class="listagem publico">
+											<!--  c:forEach var="d" items="#{consultadorRecursoInstanciaSuperiorMBean.documentos}" -->
+												<tr>
+													<td>
+														<h:outputText value="#{consultadorRecursoInstanciaSuperiorMBean.documento.nome}" escape="false"/>
+													</td>
+													<h:panelGroup rendered="#{consultadorRecursoInstanciaSuperiorMBean.documento.id > 0}" >
+													<td style="text-align: center; width: 1%;" >
+														<h:commandLink style="font-weight: bold;" title="Download" action="#{arquivoMBean.recuperaArquivo(consultadorRecursoInstanciaSuperiorMBean.documento.id)}">
+															<h:graphicImage value="/images/download_16.png" />
+														</h:commandLink>
+													</td>
+													</h:panelGroup>
+													<td style="text-align: center; width: 1%;">
+														<h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+															<h:graphicImage value="/images/remover.png"/>
+															<f:ajax render="documentos" listener="#{consultadorRecursoInstanciaSuperiorMBean.removerDocumento(consultadorRecursoInstanciaSuperiorMBean.documento)}"/>
+														</h:commandLink>
+													</td>
+												</tr>
+											<!-- /c:forEach -->
+										</table>
+										
+										</div>
+									</div>
+								</center>
+									
+								</h:panelGroup>
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									 <h:panelGroup >
+										 <h:commandButton styleClass="btn" id="solicitarRecurso" value="Enviar" 
+											action="#{consultadorRecursoInstanciaSuperiorMBean.solicitarRecurso}" style="width: 15%;"/>
+									 </h:panelGroup>
+									<h:commandButton id="cancelarReconsideracao" styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{consultadorRecursoInstanciaSuperiorMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+						</h:panelGroup>
+					
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

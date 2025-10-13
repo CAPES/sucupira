@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Consultas</li>
+				<li>Eventos por Fase</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="tipo" value="Tipo de Produção:"/>							
+								<h:selectOneMenu id="tipo" label="tipo" value="#{relatorioFaseEventoAreaMBean.tipoProducao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioFaseEventoAreaMBean.tiposProducao}"/>
+									<f:ajax event="change" render="eventos" listener="#{relatorioFaseEventoAreaMBean.selecionaTipoProducao}" execute="@this"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" id="eventos" styleClass="form-container">							
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="evento" value="Evento de Classificação:"/>
+								<h:selectOneMenu id="evento" label="areaAvaliacao" value="#{relatorioFaseEventoAreaMBean.evento.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioFaseEventoAreaMBean.eventosClassificacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" style="text-align: center;">
+								<h:commandButton styleClass="btn" id="consultar" style="width: 15%;"
+									value="Consultar" action="#{relatorioFaseEventoAreaMBean.consultar}"/>
+							
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" immediate="true" style="width: 15%;"
+									action="#{relatorioFaseEventoAreaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" styleClass="grid_16 painel azul" rendered="#{not empty relatorioFaseEventoAreaMBean.fases}">
+					<div class="conteudo-painel">
+						<table class="listagem tablesorter">
+							<caption>Áreas de Avaliação por Fase</caption>
+							<thead>
+								<tr>
+									<th>Tipo de Produção</th>
+									<th>Área de Avaliação</th>
+									<th style="text-align: center;">Aberto</th>
+									<th style="text-align: center;">Liberado (Coordenador)</th>
+									<th style="text-align: center;">Liberado (Consultor)</th>
+									<th style="text-align: center;">Em Classificação</th>
+									<th style="text-align: center;">Chancelado</th>
+									<th style="text-align: center;">Publicado</th>
+									<th style="text-align: center;">Arquivado</th>
+								</tr>
+							</thead>
+							<tbody>
+								<c:forEach var="f" items="#{relatorioFaseEventoAreaMBean.fases}">
+									<tr>
+										<td>
+											<h:outputText value="#{f.fase.evento.tipoProducao.nome}"/>
+										</td>
+										
+										<td style="width: 31%">
+											<h:outputText value="#{f.fase.area.nome}"/>
+										</td>
+										
+										<td style="text-align: center;">
+											<h:graphicImage value="/images/ok.png" rendered="#{f.aberto}"/>
+										</td>
+										
+										<td style="text-align: center;">
+											<h:graphicImage value="/images/ok.png" rendered="#{f.liberadoCoordenador}"/>
+										</td>
+										
+										<td style="text-align: center;">
+											<h:graphicImage value="/images/ok.png" rendered="#{f.liberadoConsultor}"/>
+										</td>
+										
+										<td style="text-align: center;">
+											<h:graphicImage value="/images/ok.png" rendered="#{f.classificacao}"/>
+										</td>
+										
+										<td style="text-align: center;">
+											<h:graphicImage value="/images/ok.png" rendered="#{f.chancelado}"/>
+										</td>
+										
+										<td style="text-align: center;">
+											<h:graphicImage value="/images/ok.png" rendered="#{f.publicado}"/>
+										</td>
+										
+										<td style="text-align: center;">
+											<h:graphicImage value="/images/ok.png" rendered="#{f.arquivado}"/>
+										</td>
+									</tr>
+								</c:forEach>
+							</tbody>
+						</table>
+			        </div>
+				</h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

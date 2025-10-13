@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Edição de Perfil</li>
+			</sucupira:linkModulo>
+		</ui:define>
+				
+		<ui:define name="conteudo">
+			<h:form id="formEnvio" enctype="multipart/form-data">
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">	
+						
+							<div class="titulo">
+								Dados Atuais do Perfil
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2">	
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 30%;">
+											<h:outputLabel value="Tipo de Documento: " />
+										</div>
+										<div class="form-grid-1">	
+											<b><h:outputLabel value="#{perfilMBean.mostrarTipoDocumento()}" /></b>
+										</div>
+									</div>
+									
+									<div class="form-container">	
+										<div class="form-grid-1" style="width: 30%;">
+											<h:outputLabel value="Número do Documento: " />
+										</div>
+										<div class="form-grid-1" >		
+											<b><h:outputLabel value="#{perfilMBean.mostrarNumeroDocumento()}" /></b>
+										</div>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 30%;">	
+											<h:outputLabel value="Nome: " />
+										</div>
+										<div class="form-grid-1" style="width: 60%;">		
+											<b><h:outputLabel value="#{perfilMBean.obj.nmPessoa}" /></b>
+										</div>
+									</div>
+										
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 30%;">	
+											<h:outputLabel value="Data de Nascimento: " />
+										</div>
+										<div class="form-grid-1">	
+											<b>
+												<h:outputText value="#{perfilMBean.obj.dtNascimento}" >
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText>
+											</b>
+										</div>
+									</div>
+											
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 30%;">	
+											<h:outputLabel value="Sexo: " />
+										</div>
+										<div class="form-grid-1">	
+											<b><h:outputLabel value="#{perfilMBean.obj.getDescricaoTpGenero()}" /></b>
+										</div>
+									</div>
+										
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 30%;">
+											<h:outputLabel value="Nome da Mãe: "/>
+										</div>
+										<div class="form-grid-1"  style="width: 60%;">	
+											<b><h:outputLabel value="#{perfilMBean.obj.nmMae}" /></b>
+										</div> 
+									</div>
+		
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 30%;">
+											<h:outputLabel value="Nacionalidade: " />
+										</div>	
+										<div class="form-grid-1" style="width: 60%;">	
+											<b><h:outputLabel value="#{perfilMBean.obj.pais.nmPais}" /></b>
+										</div>
+									</div>
+									
+										
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 30%;">
+											<h:outputLabel value="Instituição de Ensino: " />
+										</div>
+										<div class="form-grid-1" style="width: 60%;">
+											<c:if test="#{perfilMBean.mostrarNomeIes() == null}">
+												<b><i><h:outputLabel value="Não Informado"/></i></b>
+											</c:if>
+											<c:if test="#{perfilMBean.mostrarNomeIes() != null}">
+												<b><h:outputLabel value="#{perfilMBean.mostrarNomeIes()}" /></b>
+											</c:if>
+										</div>
+									</div>
+									
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 30%;">	
+											<h:outputLabel value="Titulação: " />
+										</div>
+										<div class="form-grid-1" style="width: 60%;">
+											<c:if test="#{perfilMBean.mostrarTitulacao() == null}">	
+												<b><i><h:outputLabel value="Não Informado"/></i></b>
+											</c:if>
+											<c:if test="#{perfilMBean.mostrarTitulacao() != null}">	
+												<b><h:outputLabel value="#{perfilMBean.mostrarTitulacao()}" /></b>
+											</c:if>
+										</div>
+									</div>
+								</div>		
+									
+								<div class="form-grid-1" style="width: 48%;">
+									<c:if test="#{perfilMBean.fotoRemovida}">
+										<h:graphicImage value="Sem Foto Definida" url="/images/default-avatar.png"/>
+									</c:if>
+									<c:if test="#{!perfilMBean.fotoRemovida}">
+										<c:if test="#{perfilMBean.arquivo == null}">
+											<div class="form-container" align="center" style="width: 63%;" >
+												<h:graphicImage value="Sem Foto Definida" url="/images/default-avatar.png" rendered="#{empty perfilMBean.obj.perfilPessoaFisica}"/>
+			                                	<a4j:mediaOutput element="img" cacheable="false" session="true" id="img" createContent="#{arquivoMBean.recuperaFotoArquivo(perfilMBean.obj.perfilPessoaFisica.idArquivo)}"
+					           									mimeType="image/jpeg" alt="Foto do Usuário" style="height: 200px; width:200px;" rendered="#{not empty perfilMBean.obj.perfilPessoaFisica}"/>
+											</div>
+										</c:if>
+										<c:if test="#{perfilMBean.arquivo != null}">
+											<div class="form-container" align="center" style="width: 63%;" >
+												<a4j:mediaOutput element="img" cacheable="false" session="true" id="img" createContent="#{perfilMBean.paint()}"
+		           										mimeType="image/jpeg" alt="Foto do Usuário" style="height: 200px; width:200px;" />
+											</div>
+										</c:if>
+									</c:if>
+									
+									<div class="form-grid-1" style="width: 10%;" >
+										<h:outputLabel for="arquivo" value="Arquivo:" />
+									</div>
+									<div class="form-grid-1" style="width: 70%;">
+										<t:inputFileUpload value="#{perfilMBean.uploadedFile}" id="arquivo" />
+									</div>
+									<div class="form-grid-2" style="width: 65%;">
+										<div class="form-grid-1" align="right" style="width: 45%;">
+											<h:commandButton id="atualizarFoto" value="Atualizar Foto" action="#{perfilMBean.atualizarFotoPerfil}"/>
+										</div>
+										<div class="form-grid-1" align="right" style="width: 45%;">
+											<h:commandButton id="removerFoto" value="Remover Foto" action="#{perfilMBean.removerFotoPerfil}" onclick="if(!removerInformacao()) return false"/>
+										</div>
+									</div>
+								</div>
+							</div>				
+							
+							<br/>
+							
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/adicionar.png"/>: Adicionar
+								</span>								
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover
+								</span>								
+							</div>
+							
+							<br/>
+							
+							<div class="titulo-demonstrativo">
+								Abreviatura
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio">
+									<h:outputLabel value="Abreviatura" />
+									<h:inputText id="abreviatura"  label="Abrevitura" maxlength="255" value="#{perfilMBean.abreviaturaAdicionada.nmAbreviadoAbnt}"/>
+								</div>
+								
+								<div class="form-grid-1">
+									<br/>
+									<h:commandLink id="linkAddAbreviatura" action="#{perfilMBean.adicionarAbreviatura()}" title="Adicionar"  style="width: 3%;">														
+										<h:graphicImage url="/images/adicionar.png"/>
+									</h:commandLink>										
+								</div>
+							</div>
+							
+							<br/>
+
+
+							<c:if test="#{not empty perfilMBean.abreviaturas}">
+								<div class="form-container" style="width: 50%;">
+									<h:panelGroup layout="block" styleClass="form-grid-4" id="panelAbreviaturas">
+										<table class="listagem">
+											<caption>Abreviaturas</caption>
+											<thead>
+												<tr>
+													<th>Principal</th>
+													<th>Abreviatura</th>
+													<th width="1%"/>
+												</tr>
+											</thead>
+											
+											<c:forEach items="#{perfilMBean.abreviaturas}" var="abreviatura" varStatus="cont">
+												<tr>
+													<td style="text-align: center; width: 1%;" >
+														<h:selectBooleanCheckbox value="#{perfilMBean.abreviaturasPrincipal[cont.index]}" 
+																onclick="checkOnlyOne(this, 'checkOnlyOneAbreviatura');" styleClass="checkOnlyOneAbreviatura"/>  
+													</td>
+													<td>
+														#{abreviatura.nmAbreviadoAbnt}
+													</td>
+													<td>
+														<h:commandLink immediate="true" action="#{perfilMBean.removerAbreviatura()}"  title="Remover" 
+															onclick="if(!removerInformacao()) return false">
+															<h:graphicImage url="/images/remover.png"/>
+															<f:setPropertyActionListener target="#{perfilMBean.abreviaturaRemovida}" value="#{abreviatura}" />
+														</h:commandLink>
+													</td>
+												</tr>
+											</c:forEach>
+										</table>
+									</h:panelGroup>
+								</div>
+							</c:if>
+							<br/>
+						
+							<div class="titulo-demonstrativo">
+								E-mail
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio">
+									<h:outputLabel for="email" value="E-mail" />
+									<h:inputText  label="E-mail" maxlength="100" value="#{perfilMBean.emailAdicionado.dsCorreioEletronico}" id="email"/>
+									<small><b>Exemplo: nome@capes.gov.br</b></small>
+								</div>
+								
+								<div class="form-grid-1">
+									<br/>																
+									<h:commandLink id="linkAddEmail" action="#{perfilMBean.adicionarEmail()}" title="Adicionar"  style="width: 3%;">														
+										<h:graphicImage url="/images/adicionar.png"/>
+									</h:commandLink>										
+								</div>
+							</div>
+							
+							<br/>
+							
+							<c:if test="#{not empty perfilMBean.correiosEletronicos}">
+								<div class="form-container" style="width: 50%;">
+									<h:panelGroup layout="block" styleClass="form-grid-4" id="panelEmails">
+										<table class="listagem">
+											<caption>E-mails</caption>
+											<thead>
+												<tr>
+													<th>Principal</th>
+													<th>E-mail</th>
+													<th width="1%"/>
+												</tr>
+											</thead>
+											
+											<c:forEach items="#{perfilMBean.correiosEletronicos}" var="correioEletronico" varStatus="cont">
+												<tr>
+													<td style="text-align: center; width: 1%;" >
+														<h:selectBooleanCheckbox value="#{perfilMBean.emailsPrincipal[cont.index]}" 
+																onclick="checkOnlyOne(this, 'checkOnlyOneEmail');" styleClass="checkOnlyOneEmail"/>  
+													</td>
+													<td>
+														#{correioEletronico.dsCorreioEletronico}
+													</td>
+													<td>
+														<h:commandLink immediate="true" action="#{perfilMBean.removerEmail()}"  title="Remover" 
+															onclick="if(!removerInformacao()) return false">
+															<h:graphicImage url="/images/remover.png"/>
+															<f:setPropertyActionListener target="#{perfilMBean.emailRemovido}" value="#{correioEletronico}" />
+														</h:commandLink>
+													</td>
+												</tr>
+											</c:forEach>
+										</table>
+									</h:panelGroup>
+								</div>
+							</c:if>
+							
+							<br/>
+							
+							<div class="titulo-demonstrativo">
+								Homepage
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2">
+									<h:outputLabel for="homepage" value="Homepage" />
+									<h:inputText label="Homepage" maxlength="255" value="#{perfilMBean.homePageAdicionada.dsUrl}" id="homepage"/>
+									<small><b>Exemplo: http://www.url.com.br</b></small>
+								</div>
+								
+								<div class="form-grid-1">
+									<br/>
+									<h:commandLink id="linkAddHomePage" action="#{perfilMBean.adicionarEnderecoURL()}" title="Adicionar"  style="width: 3%;">														
+										<h:graphicImage url="/images/adicionar.png"/>
+									</h:commandLink>										
+								</div>
+							</div>
+							
+							<br/>
+							<c:if test="#{not empty perfilMBean.enderecosURLs}">
+								<div class="form-container" style="width: 50%;">
+									<h:panelGroup layout="block" styleClass="form-grid-4" id="panelHomepages">
+										<table class="listagem">
+											<caption>Homepages</caption>
+											<thead>
+												<tr>
+													<th>Principal</th>
+													<th>Homepage</th>
+													<th width="1%"/>
+												</tr>
+											</thead>
+											
+											<c:forEach items="#{perfilMBean.enderecosURLs}" var="homepage" varStatus="cont">
+												<tr>
+													<td style="text-align: center; width: 1%;" >
+														<h:selectBooleanCheckbox value="#{perfilMBean.homePagesPrincipal[cont.index]}" 
+																onclick="checkOnlyOne(this, 'checkOnlyOneHomepage');" styleClass="checkOnlyOneHomepage"/>  
+													</td>
+													<td>
+														#{homepage.dsUrl}
+													</td>
+													<td>
+														<h:commandLink immediate="true" action="#{perfilMBean.removerEnderecoURL()}"  title="Remover" 
+															onclick="if(!removerInformacao()) return false">
+															<h:graphicImage url="/images/remover.png"/>
+															<f:setPropertyActionListener target="#{perfilMBean.homePageRemovida}" value="#{homepage}" />
+														</h:commandLink>
+													</td>
+												</tr>
+											</c:forEach>
+										</table>
+									</h:panelGroup>
+								</div>
+							</c:if>
+								
+							<div class="form-container">
+								<div class="form-grid-4" align="center">																				
+									<h:commandButton id="btnAlterar" styleClass="btn" value="Alterar" style="width: 15%;" action="#{perfilMBean.alterar()}"/>
+									<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" action="#{perfilMBean.cancelar}" immediate="true" style="width: 15%;" onclick="return cancelarOperacao()"/>									
+								</div>									
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

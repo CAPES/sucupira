@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Liberar Acesso Coordenador de Área</li>
+				<li>Qualis Periódico</li>
+				<li>Liberar Acessos Geral</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+					
+						<div class="form-container">
+			        		<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="evento" value="Evento de Classificação:"/>
+								<h:selectOneMenu id="evento" label="evento" value="#{acessoVeiculoPublicacaoMBean.evento.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{acessoVeiculoPublicacaoMBean.eventos}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar" style="width: 15%;"
+									value="Consultar" action="#{acessoVeiculoPublicacaoMBean.consultarFases}"/>
+										
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" style="width: 15%;" immediate="true"
+									action="#{acessoVeiculoPublicacaoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>		
+						</div>
+					</div>
+				</div>
+				
+				<a4j:region>
+					<a4j:poll id="poll" render="grid, poll, legenda" enabled="#{acessoVeiculoPublicacaoMBean.ativo}" interval="5000"/>
+				</a4j:region>
+				
+				<h:panelGroup id="panelAreas" layout="block" styleClass="grid_16 painel azul" rendered="#{not empty acessoVeiculoPublicacaoMBean.fases}">
+					<div class="conteudo-painel">
+						<h:panelGroup id="legenda">
+							<h:panelGroup styleClass="area-legendas destaque" rendered="#{acessoVeiculoPublicacaoMBean.ativo}">
+								<div class="mensagem aviso">
+									#{acessoVeiculoPublicacaoMBean.mensagemAviso}
+								</div>
+								<h:graphicImage value="/images/ajax-loader.gif"/> #{acessoVeiculoPublicacaoMBean.mensagemExportando}
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<h:panelGroup id="grid">
+							<h:panelGroup styleClass="area-legendas destaque" rendered="#{acessoVeiculoPublicacaoMBean.relatorioPronto}">
+								<h:commandLink value="#{acessoVeiculoPublicacaoMBean.arquivoDownload}" action="#{acessoVeiculoPublicacaoMBean.realizarDownload}"/>
+							</h:panelGroup>
+						</h:panelGroup>
+					
+						<div class="area-legendas">
+							<span>
+		        				<h:outputText value="Legenda:"/>
+		        			</span><span>
+								<h:graphicImage value="/images/relatorio.png"/>: Relatório de veículos de publicação
+							</span>
+						</div>
+						
+						<table class="listagem">
+							<caption>Áreas de Avaliação</caption>
+							<thead>
+								<tr>
+									<th width="1%">
+										<h:selectBooleanCheckbox onclick="checkAll(this, 'fase')"/>
+									</th>
+									<th>Nome</th>
+									<th>Evento</th>
+									<th>Coordenador</th>
+									<th>Situação</th>
+									<th width="1%"></th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat var="f" value="#{acessoVeiculoPublicacaoMBean.fases}">
+									<tr>
+										<td>
+											<h:selectBooleanCheckbox styleClass="fase" value="#{acessoVeiculoPublicacaoMBean.checkedFases[f]}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.area.nome}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.evento.nome}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.area.coordenador.nmPessoa}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.situacao.tipo.nome}"/>
+										</td>
+										
+										<td width="1%">
+											<h:commandLink action="#{acessoVeiculoPublicacaoMBean.exportarArquivoGeral(f)}">
+												<h:graphicImage value="/images/relatorio.png" alt="Relatório de veículos de publicação" title="Relatório de veículos de publicação"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="liberar" style="width: 15%;"
+									value="Liberar Acesso" action="#{acessoVeiculoPublicacaoMBean.cadastrarAcessoGeral}" 
+										onclick="if(!(confirm('Deseja realmente liberar o acesso destes Áreas de Avaliação?'))) return false"/>
+							</div>									
+						</div>
+			        </div>
+				</h:panelGroup>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

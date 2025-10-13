@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:rich="http://richfaces.org/rich">
+
+<composite:interface>
+	
+	<composite:attribute name="idCampo" required="true" default="idCombo" shortDescription="Identificador do campo"/>
+	<composite:attribute name="valorCampo" required="true" shortDescription="Valor do campo" type="java.util.Date"/>
+	<composite:attribute name="labelCampo" required="true" shortDescription="Label exibido no campo"/>
+	<composite:attribute name="disabledCampo" default="false" shortDescription="Indica se o campo será desabilitado."/>
+	
+	<composite:attribute name="obrigatorio" default="true" shortDescription="Indica se o campo será obrigatório."/>
+	
+	<composite:attribute name="disabledValidator" default="false" shortDescription="Identifica se será usado validator no campo."/>
+	
+</composite:interface>
+<composite:implementation>
+	<div class="form-container">
+		<div class="form-grid-1 #{cc.attrs.obrigatorio ? 'obrigatorio' : ''}">
+			<h:outputLabel for="#{cc.attrs.idCampo}" value="#{cc.attrs.labelCampo}" />																				
+			<rich:calendar maxlength="10" id="#{cc.attrs.idCampo}" datePattern="dd/MM/yyyy" inputStyle="width: 50%;"
+	        	value="#{cc.attrs.valorCampo}" enableManualInput="true" disabled="#{cc.attrs.disabledCampo}"
+	        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" >
+	        	<f:converter converterId="dateConverter"/>
+	        	<f:validator validatorId="requiredFieldValidator" disabled="#{cc.attrs.disabledValidator}"/>
+	        	<f:attribute name="title" value="#{cc.attrs.labelCampo}"/>
+	        </rich:calendar>
+		</div>	
+		<composite:insertChildren/>
+	</div>
+</composite:implementation>
+</html>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Relatório Geral de Financiadores</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+
+		<h:form id="form">
+
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">Dados para Consulta</div>
+
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkTipoPessoa"
+								value="#{relatorioFinanciadorMBean.checkTipoPessoa}">
+								<a4j:ajax event="change" render=":form:checkTipoPessoa" />
+							</h:selectBooleanCheckbox>
+						</div>
+						<div class="form-grid-3" style="width: 30%;"
+							onclick="check('form:checkTipoPessoa')">
+							<h:outputLabel value="Tipo de Financiador:" />
+							<h:selectOneMenu id="tipoPessoa"
+								value="#{relatorioFinanciadorMBean.tipoPessoa}">
+								<f:selectItems value="#{relatorioFinanciadorMBean.tpPessoa}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkNomeReal"
+								value="#{relatorioFinanciadorMBean.checkNome_real}">
+								<a4j:ajax event="change" render=":form:checkNomeReal" />
+							</h:selectBooleanCheckbox>
+						</div>
+
+						<div class="form-grid-3" style="width: 60%;"
+							onclick="check('form:checkNomeReal')">
+							<h:outputLabel value="Financiador:" />
+							<h:inputText id="NomeReal"
+								value="#{relatorioFinanciadorMBean.nome_real}" />
+						</div>
+
+						<div class="form-grid-3" style="width: 8%;">
+							<br /> <span> <h:graphicImage
+									value="/images/ico-help.png"
+									title="Informe parte do Nome, Identificador ou Nome Fantasia do Financiador." />
+							</span>
+						</div>
+					</div>
+
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkStatus"
+								value="#{relatorioFinanciadorMBean.checkStatus}">
+								<a4j:ajax event="change" render=":form:checkStatus" />
+							</h:selectBooleanCheckbox>
+						</div>
+						<div class="form-grid-3" style="width: 30%;"
+							onclick="check('form:checkStatus')">
+							<h:outputLabel value="Status Jurídico:" />
+							<h:selectOneMenu id="statusJuridico"
+								value="#{relatorioFinanciadorMBean.status}">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="" />
+								<f:selectItems
+									value="#{relatorioFinanciadorMBean.tipoStatusJuridico}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<h:selectBooleanCheckbox id="checkFinanciadorNacional"
+								value="#{relatorioFinanciadorMBean.checkSomenteFinanciadoresNacionais}" />
+						</div>
+						<div class="form-grid-1" style="width: 26%;">
+							<h:outputLabel for="financiadoresNacionais"
+								value="Somente Financiadores Nacionais" />
+						</div>
+					</div>
+
+					<sucupira:exportacaoPDF submit="false"
+						radioValue="#{relatorioFinanciadorMBean.tipoExibicaoRelatorio}" />
+
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="consultar"
+								value="Gerar Relatório"
+								action="#{relatorioFinanciadorMBean.gerarRelatorio}"
+								style="width: 15%;" />
+							&nbsp;
+							<h:commandButton styleClass="btn" id="cancelar"
+								style="width: 15%;" value="Cancelar"
+								action="#{relatorioFinanciadorMBean.cancelar}"
+								onclick="if(!cancelarOperacao()) return false" />
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

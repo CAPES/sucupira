@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:mensagem="http://java.sun.com/jsf/composite/mensagem"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+  <ui:define name="caminhoPagina">
+    <sucupira:linkModulo>
+      <li>Mensagens</li>
+      <li>Mensagem Interna</li>
+      <li>
+        <h:outputText value="Cadastrar" rendered="#{mensagemTipoPapelMBean.operacaoCadastrar}"/>
+        <h:outputText value="Alterar" rendered="#{!mensagemTipoPapelMBean.operacaoCadastrar}"/>
+      </li>
+    </sucupira:linkModulo>
+  </ui:define>
+  
+  <ui:define name="conteudo">
+    <h:form id="form">
+      #{mensagemTipoPapelMBean.iniciarCadastro()}
+      <div class="grid_16 painel">
+        <div class="area-legendas destaque">
+		  <h:link id="btnListar" outcome="/mensagem/listagemMensagemTipoPapel">
+            <h:graphicImage value="/images/listagem.png" />
+              Listar Mensagens Internas
+          </h:link>	
+        </div>
+      </div>
+      
+      <div class="grid_16 painel azul">
+        <div class="conteudo-painel">
+          <div class="titulo">Mensagem Interna</div>
+          
+          <mensagem:formComponenteMensagem mBean="#{mensagemTipoPapelMBean}" operacaoCadastrar="#{mensagemTipoPapelMBean.operacaoCadastrar}" id="formComponenteMensagem" mensagem="#{mensagemTipoPapelMBean.mensagem}">
+            <h:panelGroup id="formTipoPapel">
+              <div class="form-grid-4">
+                <div class="form-grid-1" style="width: 3%">
+                  <h:selectBooleanCheckbox onclick="checkAll(this, 'tipoPapel')"/>
+                </div>
+                <div class="form-grid-1" style="width: 15%">
+                  <b><h:outputLabel value="Selecionar todos" /></b>
+                </div>
+              </div>
+              <ul style="list-style: none">
+                <ui:repeat var="tP" value="#{mensagemTipoPapelMBean.listaTipoPapel}" varStatus="status">
+	                  <li>
+	                    <div class="form-grid-1" style="width: 2%">
+	                      <h:selectBooleanCheckbox value="#{mensagemTipoPapelMBean.tiposPapeisSelecionados[tP]}" styleClass="tipoPapel">
+	                        <f:ajax execute="@this"/>
+	                      </h:selectBooleanCheckbox>
+	                    </div>
+	                    <div class="form-grid-1" style="width: 19%">
+	                      <h:outputLabel value="#{tP.descricao}" rendered="#{!mensagemTipoPapelMBean.isPermiteRestricao(tP)}"/>
+	                	  <a4j:commandLink tittle="Selecionar Instituições" rendered="#{tP.proReitor}"
+	                	      oncomplete="openModalIesProReitor();" title="Selecionar Instituições"
+                              action="#{mensagemTipoPapelMBean.selecionaIesProReitorModal}" style="text-decoration: none;">
+                              <b><h:outputText value="#{tP.descricao}" /></b>
+                              <h:graphicImage url="/images/adicionar.png" style="padding-left: 3px; width: 14px; height: 14px; margin-top: -4px;"/>
+                              
+                          </a4j:commandLink>
+                          <a4j:commandLink tittle="Selecionar Áreas" rendered="#{tP.coordenadorArea}" 
+	                	      oncomplete="openModalAreaCoordenador();" title="Selecionar Áreas"
+                              action="#{mensagemTipoPapelMBean.selecionaAreasCoordenadorModal}" style="text-decoration: none;">
+                              <b><h:outputText value="#{tP.descricao}" /></b>
+                              <h:graphicImage url="/images/adicionar.png" style="padding-left: 3px; width: 14px; height: 14px; margin-top: -4px;"/>
+                          </a4j:commandLink>
+                          <a4j:commandLink tittle="Selecionar Programas" rendered="#{tP.coordenadorPrograma}" 
+	                	      oncomplete="openModalProgramasCoordenador();" title="Selecionar Programas"
+                              action="#{mensagemTipoPapelMBean.selecionaProgramasCoordenadorModal}" style="text-decoration: none;">
+                              <b><h:outputText value="#{tP.descricao}" /></b>
+                              <h:graphicImage url="/images/adicionar.png" style="padding-left: 3px; width: 14px; height: 14px; margin-top: -4px;"/>
+                          </a4j:commandLink>
+	                    </div>
+	                  </li>
+	                <h:panelGroup rendered="#{(status.index+1) % 4 == 0}">
+	                  <li class="clearfix"></li>
+	                </h:panelGroup>
+                </ui:repeat>
+              </ul>
+            </h:panelGroup>
+          </mensagem:formComponenteMensagem>
+        </div>
+      </div>
+      
+    </h:form>   
+    
+    <div id="modalIesProReitor" title="Instituições de Ensino" >
+		<h:form id="item" >
+			<h:panelGroup id="instituicoes">
+				<div class="form-grid-2">
+					<h:messages for="instituicoes" errorClass="mensagem erro" infoClass="mensagem sucesso" warnClass="mensagem aviso"/>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-3" style="width:85%;">
+						<h:outputLabel value="Instituição de Ensino:" />
+						<sucupira:autocomplete id="iesProReitor"
+							completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+							value="#{mensagemTipoPapelMBean.iesProReitorAdicionar.nmPessoa}" 
+							valueId="#{mensagemTipoPapelMBean.iesProReitorAdicionar.id}" />
+					</div>
+					<div class="form-grid-1" style="width:5%;">		
+						<h:commandLink id="addIes" title="Adicionar Instituição">
+								<h:graphicImage url="/images/adicionar.png" style="padding-left: 18px; padding-top: 19px;"/>
+							<f:ajax render=":form instituicoes" execute="@form" listener="#{mensagemTipoPapelMBean.adicionarIesProReitor}" />
+						</h:commandLink>
+					</div>
+					
+					<div class="form-grid-3" style="width:85%;">
+						<h:outputLabel value="Informe as siglas das instituições separadas por ponto e vírgula:" />
+						<h:inputTextarea value="#{mensagemTipoPapelMBean.listaSiglasIes}" style="width:100%;" rows="5" />
+						<br/>
+						
+						<i><h:outputLabel value="Para informar uma lista de siglas de instituições, utilize as siglas organizadas pelo separador ';'."/></i>
+						
+						<i><h:outputLabel value="Ex: UNB;UFRN;UFLA"/></i>					
+					
+					</div>
+				</div>
+				<h:panelGroup rendered="#{empty mensagemTipoPapelMBean.instituicoesProReitor}">
+					<br/>
+					<i><h:outputLabel value="Se for selecionada a opção de Pró-Reitor e nenhuma instituição for adicionada, a mensagem será enviada para os pró-reitores de todas instituições"/></i>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{not empty mensagemTipoPapelMBean.instituicoesProReitor}">
+					<div class="form-container">
+						<table class="listagem">									
+							<thead>													
+								<tr>											
+									<th>Nome</th>								
+									<th width="1%"/>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{mensagemTipoPapelMBean.instituicoesProReitor}" varStatus="i" var="ies">
+									<tr>											
+										<td>
+											<h:outputLabel value="#{ies.nomeSigla}" style="width: 90%"/>
+										</td>
+										<td>
+											<h:commandLink title="Remover">
+												<f:ajax render="@form" execute="@form" listener="#{mensagemTipoPapelMBean.removerIesProReitor}" />
+												<h:graphicImage url="/images/remover.png"/>
+												<f:param name="index" value="#{i.index}"/>
+											</h:commandLink>
+										</td>											
+									</tr>
+								</ui:repeat>
+							</tbody>												
+						</table>	
+						<br/>
+						<h:commandButton styleClass="btn" id="btnRemoverAllIes" style="width: 22%; !important" value="Remover Todas">
+							<f:ajax render=":form instituicoes" execute="@form" listener="#{mensagemTipoPapelMBean.removerAllIesProReitor}" />
+						</h:commandButton>
+					</div>
+				</h:panelGroup>
+				<br/><br/><br/>
+				<div class="form-container">
+					<div class="form-grid-4" align="center">
+						<h:commandButton styleClass="btn" id="btnFecharIes" style="width: 15%;" value="Fechar" onclick="closeModalIesProReitor();"/>
+						
+					</div>
+				</div>
+				
+			</h:panelGroup>
+		</h:form>
+	</div>
+	
+	<div id="modalAreaCoordenador" title="Áreas de Avaliação" >
+		<h:form id="formAreaCoord" >
+			<h:panelGroup id="areas">
+				<div class="form-grid-2">
+					<h:messages for="areas" errorClass="mensagem erro" infoClass="mensagem sucesso" warnClass="mensagem aviso"/>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-3" style="width:85%;">
+						<h:outputLabel value="Área de Avaliação:" />
+						
+						<h:selectOneMenu value="#{mensagemTipoPapelMBean.areaCoordenadorAdicionar.id}">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+							<f:selectItems value="#{areaAvaliacaoMBean.areasAvaliacao}" />
+						</h:selectOneMenu>
+					</div>
+					<div class="form-grid-1" style="width:5%;">		
+						<h:commandLink id="addAreaCoord" title="Adicionar Área">
+							<h:graphicImage url="/images/adicionar.png" style="padding-left: 18px; padding-top: 19px;"/>
+							<f:ajax render=":form areas" execute="@form" listener="#{mensagemTipoPapelMBean.adicionarAreaCoordenador}" />
+						</h:commandLink>
+					</div>
+					
+				</div>
+				
+				<h:panelGroup rendered="#{empty mensagemTipoPapelMBean.areasCoordenador}">
+					<br/>
+					<i><h:outputLabel value="Se for selecionada a opção de Coordenador de Área e nenhuma área for adicionada, a mensagem será enviada para os coordenadores de todas as áreas"/></i>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{not empty mensagemTipoPapelMBean.areasCoordenador}">
+					<div class="form-container">
+						<table class="listagem">									
+							<thead>													
+								<tr>											
+									<th>Nome</th>								
+									<th width="1%"/>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{mensagemTipoPapelMBean.areasCoordenador}" varStatus="i" var="area">
+									<tr>											
+										<td>
+											<h:outputLabel value="#{area.nome}" style="width: 90%"/>
+										</td>
+										<td>
+											<h:commandLink title="Remover">
+												<f:ajax render="@form" execute="@form" listener="#{mensagemTipoPapelMBean.removerAreaCoordenador}" />
+												<h:graphicImage url="/images/remover.png"/>
+												<f:param name="index" value="#{i.index}"/>
+											</h:commandLink>
+										</td>											
+									</tr>
+								</ui:repeat>
+							</tbody>												
+						</table>	
+						<br/>
+						<h:commandButton styleClass="btn" id="btnRemoverAllAreas" style="width: 22%; !important" value="Remover Todas">
+							<f:ajax render=":form areas" execute="@form" listener="#{mensagemTipoPapelMBean.removerAllAreaCoordenador}" />
+						</h:commandButton>
+					</div>
+				</h:panelGroup>
+				<br/><br/><br/>
+				<div class="form-container">
+					<div class="form-grid-4" align="center">
+						<h:commandButton styleClass="btn" id="btnFecharArea" style="width: 15%;" value="Fechar" onclick="closeModalAreaCoordenador();"/>
+						
+					</div>
+				</div>
+				
+			</h:panelGroup>
+		</h:form>
+	</div>
+	
+	<div id="modalProgramaCoordenador" title="Programa" >
+		<h:form id="itemProgramas" >
+			<h:panelGroup id="programas">
+				<div class="form-grid-2">
+					<h:messages for="programas" errorClass="mensagem erro" infoClass="mensagem sucesso" warnClass="mensagem aviso"/>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-3" style="width:85%;">
+						<h:outputLabel value="Programa:" />
+						<sucupira:autocomplete id="progPpg"
+							value="#{mensagemTipoPapelMBean.nomeProgramaCoordenadorAdicionar}" 
+							valueId="#{mensagemTipoPapelMBean.idProgramaCoordenadorAdicionar}" 
+							completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}"/>
+					</div>
+					<div class="form-grid-1" style="width:5%;">		
+						<h:commandLink id="addProg" title="Adicionar Programa">
+							<h:graphicImage url="/images/adicionar.png" style="padding-left: 18px; padding-top: 19px;"/>
+							<f:ajax render=":form programas" execute="@form" listener="#{mensagemTipoPapelMBean.adicionarProgramaCoordenador}" />
+						</h:commandLink>
+					</div>
+					<div class="form-grid-3" style="width:85%;">
+						<h:outputLabel value="Informe os códigos dos programas separados por ponto e vírgula:" />
+						<h:inputTextarea value="#{mensagemTipoPapelMBean.listCodigoPpg}" style="width:100%;" rows="5" />
+						<br/>
+						
+						<i><h:outputLabel value="Para informar uma lista de programas, utilize os códigos dos programas organizados pelo separador ';'."/></i>
+						
+						<i><h:outputLabel value="Ex: 99999999999P0;99999999999P1;99999999999P8;99999999999P6"/></i>					
+					
+					</div>
+				</div>
+				<h:panelGroup rendered="#{empty mensagemTipoPapelMBean.programasCoordenador}">
+					<br/>
+					<i><h:outputLabel value="Se for selecionada a opção de Coordenador de PPG e nenhum programa for adicionado, a mensagem será enviada para os coordenadores de todos programas"/></i>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{not empty mensagemTipoPapelMBean.programasCoordenador}">
+					<div class="form-container">
+						<table class="listagem">									
+							<thead>													
+								<tr>											
+									<th>Nome</th>								
+									<th width="1%"/>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat value="#{mensagemTipoPapelMBean.programasCoordenador.keySet().toArray()}" varStatus="i" var="idProg">
+									<tr>											
+										<td>
+											<h:outputText value="#{mensagemTipoPapelMBean.programasCoordenador.get(idProg)}" style="width: 90%"/>
+										</td>
+										<td>
+											<h:commandLink title="Remover">
+												<f:ajax render="@form" execute="@form" listener="#{mensagemTipoPapelMBean.removerProgramaCoordenador}" />
+												<h:graphicImage url="/images/remover.png"/>
+												<f:param name="id" value="#{idProg}"/>
+											</h:commandLink>	
+										</td>											
+									</tr>
+								</ui:repeat>
+							</tbody>												
+						</table>	
+						<br/>
+						<h:commandButton styleClass="btn" id="btnRemoverAllProgCoordenador" style="width: 22%; !important" value="Remover Todas">
+							<f:ajax render=":form programas" execute="@form" listener="#{mensagemTipoPapelMBean.removerAllProgramasCoordenador}" />
+						</h:commandButton>
+					</div>
+				</h:panelGroup>
+				<br/><br/><br/>
+				<div class="form-container">
+					<div class="form-grid-4" align="center">
+						<h:commandButton styleClass="btn" id="btnFecharProgCoordenador" style="width: 15%;" value="Fechar" onclick="closeModalProgramasCoordenador();"/>
+					</div>
+				</div>
+				
+			</h:panelGroup>
+		</h:form>
+	</div>
+	
+	<div id="modalAdicionarLink" title="Adicionar Link" >
+		<h:form id="formAddLink" >
+			<h:panelGroup id="addLink">
+				<div class="form-grid-2">
+					<h:messages for="addLink" errorClass="mensagem erro" infoClass="mensagem sucesso" warnClass="mensagem aviso"/>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-3 obrigatorio" style="width:100%;">
+						<h:outputLabel value="Endereço do Link" />
+						<h:inputText id="enderecoLink" value="#{mensagemTipoPapelMBean.addLinkEndereco}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-3" style="width:100%;">
+						<h:outputLabel value="Descrição" />
+						<h:inputText id="descricaoLink" value="#{mensagemTipoPapelMBean.addLinkDescricao}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-4" align="center">
+						<h:commandButton styleClass="btn" id="btnAddLink" style="width: 15%; background: none; background-color: #028cd0; text-shadow: none; color: white;" 
+							value="Adicionar">
+							<a4j:ajax render="@form" execute="@form" listener="#{mensagemTipoPapelMBean.adicionarLinkDescricao}"/>
+						</h:commandButton>
+						&nbsp;&nbsp;
+						<h:commandButton styleClass="btn" id="btnFecharAddLink" style="width: 15%;" value="Fechar" onclick="closeModalAddLink();"/>
+					</div>
+				</div>
+				
+			</h:panelGroup>
+		</h:form>
+	</div>
+	
+	<script type="text/javascript">
+	
+		$("#modalAdicionarLink").dialog({
+			width: 600,
+			height: 260,
+			resizable: false,
+	    	modal: true,
+	        autoOpen: false
+	    });
+		
+		$('#modalAdicionarLink').on('dialogclose', function(event) {
+			closeModalAddLink();
+		});
+	
+		$("#modalIesProReitor").dialog({
+			width: 600,
+			height: 500,
+			resizable: false,
+	    	modal: true,
+	        autoOpen: false
+	    });
+
+		$("#modalIesProReitor").dialog({
+		  beforeClose: function( event, ui ) {
+			  	document.getElementById("item:btnFecharIes").click(); 
+			  }
+		});
+		
+		function openModalIesProReitor(){
+			$("#modalIesProReitor").dialog("open");
+			var body = document.body,
+		    html = document.documentElement;
+
+			var height = Math.max( body.scrollHeight, body.offsetHeight, 
+			                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+			$(".ui-widget-overlay").css("height",height);
+		};
+		
+		function closeModalIesProReitor(){
+			$("#modalIesProReitor").dialog("close");
+		};
+		
+		$("#modalAreaCoordenador").dialog({
+			width: 600,
+			height: 500,
+			resizable: false,
+	    	modal: true,
+	        autoOpen: false
+	    });
+		
+		function openModalAreaCoordenador(){
+			$("#modalAreaCoordenador").dialog("open");
+			var body = document.body,
+		    html = document.documentElement;
+
+			var height = Math.max( body.scrollHeight, body.offsetHeight, 
+			                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+			$(".ui-widget-overlay").css("height",height);
+		};
+		
+		function closeModalAreaCoordenador(){
+			$("#modalAreaCoordenador").dialog("close");
+		};
+		
+		$("#modalProgramaCoordenador").dialog({
+			width: 600,
+			height: 500,
+			resizable: false,
+	    	modal: true,
+	        autoOpen: false
+	    });
+
+		$("#modalProgramaCoordenador").dialog({
+		  beforeClose: function( event, ui ) {
+			  	document.getElementById("itemProgramas:btnFecharProgCoordenador").click(); 
+			  }
+		});
+		
+		function openModalProgramasCoordenador(){
+			$("#modalProgramaCoordenador").dialog("open");
+			var body = document.body,
+		    html = document.documentElement;
+
+			var height = Math.max( body.scrollHeight, body.offsetHeight, 
+			                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+			$(".ui-widget-overlay").css("height",height);
+		};
+		
+		function closeModalProgramasCoordenador(){
+			$("#modalProgramaCoordenador").dialog("close");
+		};
+		
+		function openModalAddLink(){
+			$("#modalAdicionarLink").dialog("open");
+			var body = document.body,
+		    html = document.documentElement;
+
+			var height = Math.max( body.scrollHeight, body.offsetHeight, 
+			                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+			$(".ui-widget-overlay").css("height",height);
+		};
+		
+		function closeModalAddLink(){
+			$("#modalAdicionarLink").dialog("close");
+			location.reload();
+		};
+	</script>
+  </ui:define>
+  
+</ui:composition>
+</html>

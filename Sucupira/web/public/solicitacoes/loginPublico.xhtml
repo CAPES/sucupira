@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+	<ui:define name="menu_navegacao">
+		<sucupira:migalhaPublico>
+			<h:panelGroup rendered="#{solicitacoesMBean.propostaAPCN}">
+				<li>Proposta de Cursos Novos</li>
+		  		<li>Minhas Propostas</li>
+			</h:panelGroup>
+			<h:panelGroup rendered="#{solicitacoesMBean.projetoMinterDinter}">
+				<li>Projetos de Cooperação entre Instituições</li>
+		  		<li><b>Meus Projetos</b></li>
+			</h:panelGroup>
+		</sucupira:migalhaPublico>
+	</ui:define>
+
+	<ui:define name="conteudo_publico">
+		<div class="container"> 
+	        <div class="row">
+	      	  <div class="col-xs-12">
+	            <div class="conteudo-container">
+	    		  <h1>Acesso</h1>
+	    		  <div class="conteudo">
+	    		    <div class="row">
+	    		      <div class="col-md-4 col-md-offset-4">
+						  <h:form id="form">
+						  	
+							<div class="row">
+		                      <div class="col-md-12">
+		                        <div class="form-group">
+		                          <label class="text-hide">CPF</label>
+		                          <div class="input-group">
+		                            <div class="input-group-addon"><span class="glyphicon glyphicon-user"></span></div>
+		                            <h:inputText id="login" placeholder="CPF" class="form-control" value="#{solicitacoesMBean.login}" 
+		                            	autocomplete="off" onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+		                          </div>
+		                        </div>
+		                      </div>
+		                    </div>
+		                    <div class="row">
+		                      <div class="col-md-12">
+		                        <div class="form-group">
+		                          <label class="text-hide">Senha</label>
+		                          <div class="input-group">
+		                            <div class="input-group-addon"><span class="glyphicon glyphicon-lock"></span></div>
+		                            <h:inputSecret placeholder="Senha" class="form-control" id="senha" value="#{solicitacoesMBean.senha}" autocomplete="off"/>
+		                          </div>
+		                        </div>
+		                      </div>
+		                    </div>
+		                    <h:panelGroup rendered="#{loginMBean.validacaoCaptcha}" id="div_img" styleClass="form-group">
+			                	<div class="row">
+		                      <div class="col-md-12 text-center">
+			                      	<h:graphicImage id="capimg" url="/Captcha.jpg"/>
+			                      	<a4j:commandLink onclick="jQuery(getId('form:capimg')).attr('src','/sucupira/Captcha.jpg?rand='+Math.random())" style="text-decoration: none;">
+										<span class="glyphicon glyphicon-refresh" title="Carregar nova imagem"/>
+									</a4j:commandLink>
+		                      </div>
+		                   		 </div>
+							</h:panelGroup>
+			                <h:panelGroup rendered="#{loginMBean.validacaoCaptcha}">
+			                    <div class="row">
+			                      <div class="col-md-12">
+										
+									<label for="inputcodigo"><h:outputLabel for="inputcodigo" value="Código"/></label>
+									<h:inputText value="#{loginMBean.codigo}" id="inputcodigo" styleClass="form-control" maxlength="100"/>
+										
+			                      </div>
+			                    </div>
+							</h:panelGroup>
+							<br />
+		                    <div class="row">
+		                      <div class="col-md-6">
+		                      	<h:outputLink  target="_blank" value="#{solicitacoesMBean.alterarSenha}">
+									<h:outputText value="Esqueceu a senha? Clique aqui para recuperá-la." />
+								</h:outputLink>
+							  </div>
+		                      <div class="col-md-6">
+		                      	<h:commandButton styleClass="btn btn-block btn-primary" value="Login" action="#{solicitacoesMBean.logon}">
+									<f:param name="public" value="#{true}"/>
+								</h:commandButton>
+		                      </div>
+		                    </div>
+						  
+						  </h:form>
+	    		      </div>
+					</div>
+				  </div>
+				</div>
+			  </div>
+			</div>
+		</div>
+	</ui:define>
+</ui:composition>
+
+</html>

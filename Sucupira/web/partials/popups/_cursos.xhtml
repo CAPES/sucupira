@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+	<ui:composition id="cursos"> 
+			<h:form id="formCursos">
+			  <div class="content-box">
+		        <div class="box-header">
+		          <h2><h:outputText value="#{msg['texto.cursos.avaliados.e.reconhecidos']}" /></h2>
+		        </div>
+		        <div class="box-body">
+		          <div class="text">
+		            <p><h:outputText value="#{msg['texto.cursos.mestrado.profissional']}" /></p>
+		            <p><div style="font-weight: bold;"><h:outputText value="#{msg['texto.atencao']}" /></div> <h:outputText value="#{msg['texto.somente.cursos']}" /></p>
+		            <p><h:outputText value="#{msg['texto.consulta.aos.cursos']}" /></p>
+		            <ul>
+		              <li><h:outputText value="#{msg['texto.dados.basicos']}" /></li>
+		              <li><h:outputText value="#{msg['texto.area.avaliacao']}" /></li>
+		              <li><h:outputText value="#{msg['texto.especificacao.cursos']}" /></li>
+		              <li><h:outputText value="#{msg['texto.portarias']}" /></li>
+		            </ul>
+		          </div>
+		          <div class="links">
+		          	<ul>
+		          		<li><a href="#{manualMBean.linkCursosAvaliados}" target="_blank"><h:outputText value="#{msg['texto.dados.quantitativos']}"/></a></li>
+		          	</ul>
+		          	
+<!-- 		            <ul> -->
+<!-- 		              <li><h:link value="#{msg['label.por.area.avaliacao']}" outcome="#{dadosQuantitativosProgramaPublicoMBean.listarAreaAvaliacao()}"/></li> -->
+<!-- 		              <li><h:link value="#{msg['label.por.nota']}" outcome="#{dadosQuantitativosProgramaPublicoMBean.listarConceito()}"/></li> -->
+<!-- 		              <li><h:link value="#{msg['label.por.regiao']}" outcome="#{dadosQuantitativosProgramaPublicoMBean.listarRegiao()}"/></li> -->
+<!-- 		              <li><h:link value="#{msg['label.busca.avancada']}" outcome="#{dadosQuantitativosProgramaPublicoMBean.entrarBuscaAvancada()}"/></li> -->
+<!-- 		            </ul> -->
+		          </div>
+		          <h:panelGroup rendered="#{not empty manualMBean.manuaisCursosAvaliados}">
+			          <div class="links">
+			            <div style="font-weight: bold;padding:5px;"><h:outputText value="#{msg['texto.apoio.maiuscula']}" /></div>
+				            <ul>
+								<c:forEach items="#{manualMBean.manuaisCursosAvaliados}" var="manual"> 
+									<li><h:commandLink value="#{manual.descricao}" action="#{manualMBean.abrirManualPorId(manual.idArquivo)}" /></li>
+								</c:forEach>
+				            </ul>
+			          </div>
+		          </h:panelGroup>
+		        </div>
+		      </div>
+		    </h:form>
+  </ui:composition>
+</html>

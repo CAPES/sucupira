@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<body>
+	<div class="form-container">
+		<div class="form-grid-2 obrigatorio" style="width: 31%;">	
+			<h:panelGroup rendered="#{!manutencaoCadastroFinanciadoresMBean.financiadorEstrangeiro}" id="divCpf">
+				<h:outputLabel for="cpf" value="CPF: "/>						
+				<h:inputText alt="cpf" id="cpf" value="#{manutencaoCadastroFinanciadoresMBean.identificadorRegistrado.numeroIdentificadorRegistrado}" maxlength="11"
+						disabled="#{manutencaoCadastroFinanciadoresMBean.alteracao}">
+					<f:converter converterId="cpfConverter" />
+					<a4j:ajax event="blur" status="status_identificador_cpf" listener="#{manutencaoCadastroFinanciadoresMBean.atualizarDadosPessoaFisica}" 
+						render="formConsulta:nome,
+								formConsulta:nascimento,
+								formConsulta:sexo, 
+								formConsulta:tipoAgenciaFinan,
+								formConsulta:pais, 
+								formConsulta:email, 
+								formConsulta:url,
+								formConsulta:mensagemm" />
+				</h:inputText>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{manutencaoCadastroFinanciadoresMBean.financiadorEstrangeiro}" id="divPassaporte">
+				<h:outputLabel for="passaporte" value="Passaporte: "/>
+				<h:inputText id="passaporte" value="#{manutencaoCadastroFinanciadoresMBean.identificadorRegistrado.numeroIdentificadorRegistrado}" maxlength="20"
+					disabled="#{manutencaoCadastroFinanciadoresMBean.alteracao}" >
+					<a4j:ajax status="status_identificador_cpf" event="blur" listener="#{manutencaoCadastroFinanciadoresMBean.atualizarDadosPessoaFisica}" 
+						render="formConsulta:nome,
+								formConsulta:nascimento,
+								formConsulta:sexo, 
+								formConsulta:tipoAgenciaFinan,
+								formConsulta:pais,
+								formConsulta:email, 
+								formConsulta:url" />
+				</h:inputText> 
+			</h:panelGroup>
+		</div>
+		
+		<div class="form-grid-1" style="width: 31%;">
+			<br/>
+			<a4j:status name="status_identificador_cpf">
+				<f:facet name="start">
+					<h:graphicImage url="/images/ajax-loader.gif" />
+				</f:facet>
+			</a4j:status>
+		</div>
+	</div>
+	
+	<div class="form-container">								
+		<div class="form-grid-1 obrigatorio" style="width: 80%;">									
+			<h:outputLabel for="nome" value="Nome: "/>						
+			<h:inputText value="#{manutencaoCadastroFinanciadoresMBean.pessoaFisica.nmPessoa}" maxlength="255"
+				id="nome" disabled="#{manutencaoCadastroFinanciadoresMBean.alteracao or manutencaoCadastroFinanciadoresMBean.disableDados}"/>
+		</div>
+	</div>
+	
+	<div class="form-container obrigatorio">
+		<div class="form-grid-1">
+			<h:outputLabel for="nascimento" value="Data de Nascimento"/>
+			<rich:calendar converter="dateConverter" id="nascimento" disabled="#{manutencaoCadastroFinanciadoresMBean.alteracao or manutencaoCadastroFinanciadoresMBean.disableDados}"
+				datePattern="dd/MM/yyyy" inputStyle="width: 70%;" 
+				value="#{manutencaoCadastroFinanciadoresMBean.pessoaFisica.dtNascimento}" enableManualInput="true" 
+				title="Data de Nascimento" maxlength="10"
+				oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+		</div>
+		
+		<div class="form-grid-1">
+			<h:outputLabel value="Sexo"/>	
+			<h:selectOneMenu id="sexo" value="#{manutencaoCadastroFinanciadoresMBean.pessoaFisica.tpGenero}" disabled="#{manutencaoCadastroFinanciadoresMBean.alteracao or manutencaoCadastroFinanciadoresMBean.disableDados}">
+				<f:selectItem itemLabel="--SELECIONE--" itemValue="" />
+				<f:selectItems value="#{pessoaMBean.sexo}" />
+			</h:selectOneMenu>
+		</div>
+	</div>
+	
+	<rich:calendar style="display:none;"/>
+	
+	<div class="form-container">	
+		<div class="form-grid-1 obrigatorio" style="width: 50%">									
+			<h:outputLabel for="pais" value="País: "/>						
+			<h:selectOneMenu id="pais" value="#{manutencaoCadastroFinanciadoresMBean.pessoaFisica.pais.id}" 
+				disabled="#{!manutencaoCadastroFinanciadoresMBean.financiadorEstrangeiro or manutencaoCadastroFinanciadoresMBean.alteracao}"  >
+				<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+				<f:selectItems value="#{manutencaoCadastroFinanciadoresMBean.allComboPais}"/>
+			</h:selectOneMenu>
+		</div>
+	</div>
+	
+	<div class="form-container">	
+		<div class="form-grid-1 obrigatorio" style="width: 45%;">									
+			<h:outputLabel for="email" value="E-mail: "/>						
+			<h:inputText value="#{manutencaoCadastroFinanciadoresMBean.correioEletronico.dsCorreioEletronico}" id="email" maxlength="100"/>
+		</div>
+	</div>
+</body>
+</html>

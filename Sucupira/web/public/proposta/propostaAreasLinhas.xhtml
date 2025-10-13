@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+<ui:composition template="/layout/public/base_proposta.xhtml">
+	<ui:define name="pagina_atual">
+		<li><h:outputText value="#{propostaCaracterizacaoMBean.titulo}"/></li>
+	</ui:define>
+
+	<ui:define name="conteudo_proposta">
+		<h3>Áreas de Concentração</h3>
+		
+		<div class="row">
+		    <div class="col-md-12">
+			  <div class="form-group required">
+				<label class="control-label"><h:outputLabel value="Nome:"/></label>
+				<div class="input-group padrao">
+					<h:inputText value="#{propostaAreasLinhasMBean.area.nome}" maxlength="255" styleClass="form-control" />
+				</div>
+			  </div>
+			</div>
+		</div>
+		
+		<div class="row">
+		    <div class="col-md-12">
+			  <div class="form-group required">
+				<label class="control-label"><h:outputLabel value="Descrição:"/></label>
+				<div class="input-group padrao">
+					<h:inputTextarea id="descricaoArea" rows="5" styleClass="form-control" style="resize: none;"
+						value="#{propostaAreasLinhasMBean.area.descricao}"
+						onkeydown="limitarCampo(this, 4000);contarCaracteres(this,'qtdDescricaoArea');" 
+						onkeyup="limitarCampo(this, 4000);contarCaracteres(this,'qtdDescricaoArea');"
+						onblur="limitarCampo(this, 4000);contarCaracteres(this,'qtdDescricaoArea');"/>
+				</div>
+				Quantidade de caracteres digitados:
+				<span id="qtdDescricaoArea">${empty propostaAreasLinhasMBean.area.descricao.length() ? '0' : propostaAreasLinhasMBean.area.descricao.length()}</span>/4000
+			  </div>
+			</div>
+		</div>
+		
+		<div class="row">
+          <div class="col-md-12 controles text-center">
+            <div class="btn-group">
+				<h:commandButton styleClass="btn btn-primary" 
+					value="#{propostaAreasLinhasMBean.descricaoBotaoArea}" 
+					action="#{propostaAreasLinhasMBean.adicionarArea}"/>
+					
+				<h:commandButton styleClass="btn btn-default" value="Cancelar" 
+					onclick="if(!cancelarOperacao()) return false" action="#{propostaAreasLinhasMBean.cancelarAtualizarArea}" 
+					rendered="#{propostaAreasLinhasMBean.alterarArea}"/>
+			</div>
+		  </div>
+		</div>
+		
+		<br/>
+		
+		<h:panelGroup id="areas" rendered="#{not empty propostaAreasLinhasMBean.areas}">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="panel panel-primary">
+						<div class="panel-heading">
+							<h2 class="panel-title">Áreas de Concentração Inseridas</h2>
+						</div>
+					  	  <table class="table table-bordered">
+							<thead>
+								<tr>
+									<th>Nome</th>
+									<th colspan="2"></th>
+								</tr>
+							</thead>
+							<tbody>
+							<a4j:repeat var="area" value="#{propostaAreasLinhasMBean.areas}">
+								<tr>
+									<td>
+										<h:outputText value="#{area.nome}"/>
+									</td>
+									
+									<td style="width: 1%;">
+										<h:commandLink>
+											<span class="glyphicon glyphicon-pencil" title="Alterar"/>
+											<f:ajax listener="#{propostaAreasLinhasMBean.atualizarArea(area)}" execute="@this" render="@form"/>
+										</h:commandLink>
+									</td>
+									
+									<td style="width: 1%;">
+										<h:commandLink action="#{propostaAreasLinhasMBean.removerArea(area)}" onclick="if(!removerInformacao()) return false">
+											<span class="glyphicon glyphicon-remove" title="Remover"/>
+										</h:commandLink>
+									</td>
+								</tr>
+							</a4j:repeat>
+							</tbody>
+						  </table>
+					</div>
+				</div>
+			</div>
+		</h:panelGroup>
+		
+		<br/>
+		
+		<h:panelGroup layout="block" id="linhas">
+			<h3>Linhas de Pesquisa</h3>
+			
+			<div class="row">
+				<div class="col-md-12">
+					<div class="mensagem">
+						<h:messages id="msgErros" for="addLinha" errorClass="alert alert-danger"/>
+					</div>
+				</div>
+			</div>
+			
+			<h:panelGroup id="dadosFormulario">
+
+				<div class="row">
+				    <div class="col-md-12">
+					  <div class="form-group required">
+						<label class="control-label"><h:outputLabel value="Nome:"/></label>
+						<div class="input-group padrao">
+							<h:inputText value="#{propostaAreasLinhasMBean.linha.nome}" maxlength="255" styleClass="form-control"/>
+						</div>
+					  </div>
+					</div>
+				</div>
+				
+				<div class="row">
+				    <div class="col-md-12">
+					  <div class="form-group required">
+						<label class="control-label"><h:outputLabel value="Área de Concentração:"/></label>
+						<div class="input-group padrao">
+							<h:selectOneMenu id="idArea" value="#{propostaAreasLinhasMBean.linha.areaConcentracao.id}"  styleClass="form-control">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue=""/>
+								<f:selectItems value="#{propostaAreasLinhasMBean.areasConcentracao}"/>
+							</h:selectOneMenu>
+						</div>
+					  </div>
+					</div>
+				</div>
+				
+				<div class="row">
+				    <div class="col-md-12">
+					  <div class="form-group required">
+						<label class="control-label"><h:outputLabel value="Descrição:"/></label>
+						<div class="input-group padrao">
+							<h:inputTextarea id="descricaoLinha" rows="5" maxlength="4000"  
+								value="#{propostaAreasLinhasMBean.linha.descricao}" styleClass="form-control" style="resize: none;"
+								onkeydown="limitarCampo(this, 4000);contarCaracteres(this,'qtdDescricaoLinha');" 
+								onkeyup="limitarCampo(this, 4000);contarCaracteres(this,'qtdDescricaoLinha');"
+								onblur="limitarCampo(this, 4000);contarCaracteres(this,'qtdDescricaoLinha');"/>
+						</div>
+						Quantidade de caracteres digitados:
+						<span id="qtdDescricaoLinha">${empty propostaAreasLinhasMBean.linha.descricao.length() ? '0' : propostaAreasLinhasMBean.linha.descricao.length()}</span>/4000
+					  </div>
+					</div>
+				</div>
+			
+			</h:panelGroup>
+			
+			<div class="row">
+	          <div class="col-md-12 controles text-center">
+	            <div class="btn-group">
+					
+					<h:commandButton action="#{propostaAreasLinhasMBean.adicionarLinha}" id="addLinha" styleClass="btn btn-primary"
+						value="#{propostaAreasLinhasMBean.descricaoBotaoLinha}"/>
+						
+					<h:commandButton styleClass="btn btn-default" value="Cancelar" onclick="if(!cancelarOperacao()) return false" 
+						action="#{propostaAreasLinhasMBean.cancelarAtualizarLinha}" rendered="#{propostaAreasLinhasMBean.alterarLinha}"/>
+				</div>
+			  </div>
+			</div>
+			
+			<br/>
+		
+			<h:panelGroup id="linhasAdicionadas" rendered="#{not empty propostaAreasLinhasMBean.linhas}">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="panel panel-primary">
+							<div class="panel-heading">
+								<h2 class="panel-title">Linhas de Pesquisa Inseridas</h2>
+							</div>
+							<table class="table table-bordered">
+								<thead>
+									<tr>
+										<th>Nome</th>
+										<th>Área de Concentração</th>
+										<th colspan="2"></th>
+									</tr>
+								</thead>
+								<tbody>
+									<a4j:repeat var="linha" value="#{propostaAreasLinhasMBean.linhas}">
+										<tr>
+											<td>
+												<h:outputText value="#{linha.nome}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{linha.areaConcentracao.nome}"/>
+											</td>
+											
+											<td style="width: 1%;">
+												<h:commandLink>
+													<span class="glyphicon glyphicon-pencil" title="Alterar"/>
+													<f:ajax listener="#{propostaAreasLinhasMBean.atualizarLinha(linha)}" event="click" execute="@this" render=":formBaseProposta:linhas"/>
+												</h:commandLink>
+											</td>
+											
+											<td style="width: 1%;">
+												<h:commandLink action="#{propostaAreasLinhasMBean.removerLinha(linha)}" onclick="if(!removerInformacao()) return false">
+													<span class="glyphicon glyphicon-remove" title="Remover"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</a4j:repeat>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</h:panelGroup>
+		</h:panelGroup>
+		
+		<hr/>
+		
+		<div class="row">
+          <div class="col-md-12 controles text-center">
+            <div class="btn-group">
+				<h:commandButton styleClass="btn btn-primary" value="&lt;&lt; Voltar" action="#{propostaAreasLinhasMBean.voltar}"/>
+				
+				<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{solicitacaoPropostaProgramaMBean.minhasPropostas}"
+					onclick="if(!cancelarOperacao()) return false"/>
+					
+				<h:commandButton styleClass="btn btn-primary" value="Avançar >>" action="#{propostaAreasLinhasMBean.proximo}"/>
+			</div>
+		  </div>
+		</div>
+	</ui:define>
+</ui:composition>
+
+</html>

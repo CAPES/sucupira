@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition>
+	<h:panelGroup rendered="#{consultadorCtcMBean.homologar}" id="homologarCtc">
+		<br/>
+		<div class="titulo">
+			Análise de Mérito do CTC
+		</div>
+		
+		<div class="conteudo-painel">
+		
+			<a4j:poll id="pollSalvamento" enabled="#{homologarPreenchimentoFichaMBean.executaSalvamentoAutomatico}" status="salvamento" 
+						actionListener="#{homologarPreenchimentoFichaMBean.salvamentoAutomatico}" interval="#{homologarPreenchimentoFichaMBean.intervaloSalvamentoAutomatico}" 
+						ontimer="$('#msgSalvamento').show();" oncomplete="$('#msgSalvamento').delay(3000).hide(500); " render="msgPoll" execute="@form" />
+						
+			<a4j:status name="salvamento">
+				<f:facet name="start">
+					<div class="area-legendas">
+						<span>
+							<h:outputText value="Salvando " />
+							<h:graphicImage value="/images/loading.gif" />
+						</span>
+					</div>
+				</f:facet>
+				<f:facet name="stop">
+					<div id="msgSalvamento">
+						<h:messages id="msgPoll" errorClass="mensagem erro" infoClass="mensagem sucesso" for="pollSalvamento" />
+					</div>
+				</f:facet>
+			</a4j:status>
+			
+			<div class="titulo">Parecer do Primeiro Relator</div>
+			
+			<div class="form-container">
+      
+				<h:panelGroup rendered="#{homologarPreenchimentoFichaMBean.avaliacaoCursosNovos}">
+				
+					<h:panelGroup layout="block" styleClass="form-container" id="notasMestradoCtcParecer1APCN" rendered="#{homologarPreenchimentoFichaMBean.obj.possuiMestrado}">
+						
+						<h4 class="titulo-demonstrativo">Mestrado</h4>
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Conceito"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.primeiroParecer.aprovacaoMestrado}" id="primeiroParecerAprovacaoMestrado">
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.conceitosAprovacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" styleClass="form-container" id="notasDoutoradoCtcParecer1APCN" rendered="#{homologarPreenchimentoFichaMBean.obj.possuiDoutorado}">
+						<h4 class="titulo-demonstrativo">Doutorado</h4>
+                        <div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Conceito"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.primeiroParecer.aprovacaoDoutorado}" id="primeiroParecerAprovacaoDoutorado">
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.conceitosAprovacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+			
+				<h:panelGroup rendered="#{homologarPreenchimentoFichaMBean.avaliacaoMinterDinter}">
+				
+					<h:panelGroup layout="block" styleClass="form-container" id="notasMestradoCtcParecer1" rendered="#{homologarPreenchimentoFichaMBean.obj.possuiMestrado}">
+						
+						<h4 class="titulo-demonstrativo">Mestrado</h4>
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Nota"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.primeiroParecer.notaMestrado}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.notasAvaliacao}"/>
+									<f:ajax event="change" render="notasMestradoCtcParecer1 notasMestradoCtc" execute="@form" listener="#{homologarPreenchimentoFichaMBean.atualizarComboSimNaoPrimeiroParecer}"/>
+								</h:selectOneMenu>
+							</div>
+							
+							<div class="form-grid-1">
+								<h:outputLabel value="Aprovar?"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.primeiroParecer.aprovacaoMestrado}" disabled="true">
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.simNao}"/>
+									<f:ajax event="change" execute="@form"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" styleClass="form-container" id="notasDoutoradoCtcParecer1" rendered="#{homologarPreenchimentoFichaMBean.obj.possuiDoutorado}">
+						<h4 class="titulo-demonstrativo">Doutorado</h4>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Nota"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.primeiroParecer.notaDoutorado}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.notasAvaliacao}"/>
+									<f:ajax event="change" render="notasDoutoradoCtcParecer1 notasDoutoradoCtc" execute="@form" listener="#{homologarPreenchimentoFichaMBean.atualizarComboSimNaoPrimeiroParecer}"/>
+								</h:selectOneMenu>
+							</div>
+							
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Aprovar?"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.primeiroParecer.aprovacaoDoutorado}" disabled="true">
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.simNao}"/>
+									<f:ajax event="change" execute="@form"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{homologarPreenchimentoFichaMBean.avaliacaoPrograma}">
+					
+					<div class="form-grid-1 obrigatorio">
+						<h:outputLabel value="Nota"/>
+						<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.primeiroParecer.notaMestrado}">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+							<f:selectItems value="#{homologarPreenchimentoFichaMBean.notasAvaliacao}"/>
+							<f:ajax event="change" listener="#{homologarPreenchimentoFichaMBean.atualizarComboSimNaoPrimeiroParecer}"/>
+						</h:selectOneMenu>
+					</div>
+				
+				</h:panelGroup>
+				
+				<div class="form-container">
+					<div class="form-grid-4 obrigatorio">
+						<h:outputLabel for="justificativaParecer1" value="Justificativa:"/>
+						<h:inputTextarea id="justificativaParecer1" rows="15" maxlength="32000"  
+							value="#{homologarPreenchimentoFichaMBean.primeiroParecer.texto}"
+							onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa1');"
+							onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa1');"
+							onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa1');"/>
+						Quantidade de caracteres digitados:
+						<span id="qtdJustificativa1">${empty homologarPreenchimentoFichaMBean.primeiroParecer.texto.length() ? '0' : homologarPreenchimentoFichaMBean.primeiroParecer.texto.length()}</span>/32000
+					</div>
+				</div>
+			</div>
+			<br />
+		</div>
+		
+		<br />
+		
+		<div class="conteudo-painel">
+			<div class="titulo">Parecer do Segundo Relator</div>
+			<div class="form-container">
+      
+				<h:panelGroup rendered="#{homologarPreenchimentoFichaMBean.avaliacaoCursosNovos}">
+				
+					<h:panelGroup layout="block" styleClass="form-container" id="notasMestradoCtcParecer2APCN" rendered="#{homologarPreenchimentoFichaMBean.obj.possuiMestrado}">
+						
+						<h4 class="titulo-demonstrativo">Mestrado</h4>
+            
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Conceito"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.segundoParecer.aprovacaoMestrado}" id="segundoParecerAprovacaoMestrado">
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.conceitosAprovacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" styleClass="form-container" id="notasDoutoradoCtcParecer2APCN" rendered="#{homologarPreenchimentoFichaMBean.obj.possuiDoutorado}">
+						<h4 class="titulo-demonstrativo">Doutorado</h4>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Conceito"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.segundoParecer.aprovacaoDoutorado}" id="segundoParecerAprovacaoDoutorado">
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.conceitosAprovacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+      
+				<h:panelGroup rendered="#{homologarPreenchimentoFichaMBean.avaliacaoMinterDinter}">
+				
+					<h:panelGroup layout="block" styleClass="form-container" id="notasMestradoCtcParecer2" rendered="#{homologarPreenchimentoFichaMBean.obj.possuiMestrado}">
+						
+						<h4 class="titulo-demonstrativo">Mestrado</h4>
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Nota"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.segundoParecer.notaMestrado}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.notasAvaliacao}"/>
+									<f:ajax event="change" render="notasMestradoCtcParecer2 notasMestradoCtc" execute="@form" listener="#{homologarPreenchimentoFichaMBean.atualizarComboSimNaoSegundoParecer}"/>
+								</h:selectOneMenu>
+							</div>
+							
+							<div class="form-grid-1">
+								<h:outputLabel value="Aprovar?"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.segundoParecer.aprovacaoMestrado}" disabled="true">
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.simNao}"/>
+									<f:ajax event="change" execute="@form"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" styleClass="form-container" id="notasDoutoradoCtcParecer2" rendered="#{homologarPreenchimentoFichaMBean.obj.possuiDoutorado}">
+						<h4 class="titulo-demonstrativo">Doutorado</h4>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Nota"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.segundoParecer.notaDoutorado}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.notasAvaliacao}"/>
+									<f:ajax event="change" render="notasDoutoradoCtcParecer2 notasDoutoradoCtc" execute="@form" listener="#{homologarPreenchimentoFichaMBean.atualizarComboSimNaoSegundoParecer}"/>
+								</h:selectOneMenu>
+							</div>
+							
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Aprovar?"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.segundoParecer.aprovacaoDoutorado}" disabled="true">
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.simNao}"/>
+									<f:ajax event="change" execute="@form"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{homologarPreenchimentoFichaMBean.avaliacaoPrograma}">
+					
+					<div class="form-grid-1 obrigatorio">
+						<h:outputLabel value="Nota"/>
+						<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.segundoParecer.notaMestrado}">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+							<f:selectItems value="#{homologarPreenchimentoFichaMBean.notasAvaliacao}"/>
+							<f:ajax event="change" listener="#{homologarPreenchimentoFichaMBean.atualizarComboSimNaoSegundoParecer}"/>
+						</h:selectOneMenu>
+					</div>
+				
+				</h:panelGroup>
+				
+				<div class="form-container">
+					<div class="form-grid-4 obrigatorio">
+						<h:outputLabel for="justificativaParecer2" value="Justificativa:"/>
+						<h:inputTextarea id="justificativaParecer2" rows="15" maxlength="32000"  
+							value="#{homologarPreenchimentoFichaMBean.segundoParecer.texto}"
+							onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa2');"
+							onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa2');"
+							onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa2');"/>
+						Quantidade de caracteres digitados:
+						<span id="qtdJustificativa2">${empty homologarPreenchimentoFichaMBean.segundoParecer.texto.length() ? '0' : homologarPreenchimentoFichaMBean.segundoParecer.texto.length()}</span>/32000
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<br />
+		
+		<div class="conteudo-painel">
+			<div class="titulo">Parecer Final</div>
+			<div class="form-container">
+      
+				<h:panelGroup rendered="#{homologarPreenchimentoFichaMBean.avaliacaoCursosNovos}">
+					<h:panelGroup layout="block" styleClass="form-container" id="notasMestradoCtcAPCN" rendered="#{homologarPreenchimentoFichaMBean.obj.possuiMestrado}">
+						
+						<h4 class="titulo-demonstrativo">Mestrado</h4>
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Conceito"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.finalParecer.aprovacaoMestrado}" id="finalParecerAprovacaoMestrado">
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.conceitosAprovacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" styleClass="form-container" id="notasDoutoradoCtcAPCN" rendered="#{homologarPreenchimentoFichaMBean.obj.possuiDoutorado}">
+						<h4 class="titulo-demonstrativo">Doutorado</h4>
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Conceito"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.finalParecer.aprovacaoDoutorado}" id="finalParecerAprovacaoDoutorado">
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.conceitosAprovacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+			
+				<h:panelGroup rendered="#{homologarPreenchimentoFichaMBean.avaliacaoMinterDinter}">
+					<h:panelGroup layout="block" styleClass="form-container" id="notasMestradoCtc" rendered="#{homologarPreenchimentoFichaMBean.obj.possuiMestrado}">
+						
+						<h4 class="titulo-demonstrativo">Mestrado</h4>
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Nota"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.finalParecer.notaMestrado}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.notasAvaliacao}"/>
+									<f:ajax event="change" render="notasMestradoCtc" execute="@form" listener="#{homologarPreenchimentoFichaMBean.atualizarComboSimNao}"/>
+								</h:selectOneMenu>
+							</div>
+							
+							<div class="form-grid-1">
+								<h:outputLabel value="Aprovar?"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.finalParecer.aprovacaoMestrado}" disabled="true">
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.simNao}"/>
+									<f:ajax event="change" execute="@form"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" styleClass="form-container" id="notasDoutoradoCtc" rendered="#{homologarPreenchimentoFichaMBean.obj.possuiDoutorado}">
+						<h4 class="titulo-demonstrativo">Doutorado</h4>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Nota"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.finalParecer.notaDoutorado}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.notasAvaliacao}"/>
+									<f:ajax event="change" render="notasDoutoradoCtc" execute="@form" listener="#{homologarPreenchimentoFichaMBean.atualizarComboSimNao}"/>
+								</h:selectOneMenu>
+							</div>
+							
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Aprovar?"/>
+								<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.finalParecer.aprovacaoDoutorado}" disabled="true">
+									<f:selectItems value="#{homologarPreenchimentoFichaMBean.simNao}"/>
+									<f:ajax event="change" execute="@form"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{homologarPreenchimentoFichaMBean.avaliacaoPrograma}">
+					
+					<div class="form-grid-1 obrigatorio">
+						<h:outputLabel value="Nota"/>
+						<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.finalParecer.notaMestrado}">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+							<f:selectItems value="#{homologarPreenchimentoFichaMBean.notasAvaliacao}"/>
+							<f:ajax event="change" listener="#{homologarPreenchimentoFichaMBean.atualizarComboSimNao}"/>
+						</h:selectOneMenu>
+					</div>
+				
+				</h:panelGroup>
+				
+				<div class="form-container">
+					<h:panelGroup styleClass="form-grid-4 obrigatorio">
+						<h:outputLabel value="Data da Homologação"/>
+						<rich:calendar converter="dateConverter" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							value="#{homologarPreenchimentoFichaMBean.dataHomologacao}" oninputkeypress="return formatarMascara(this,event,'##/##/####');"
+							enableManualInput="true" maxlength="10" disabled="true" buttonDisabledIcon="true"/>
+					</h:panelGroup>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-4 obrigatorio">
+						<h:outputLabel for="justificativa" value="Justificativa:"/>
+						<h:inputTextarea id="justificativa" rows="15" maxlength="32000"  
+							value="#{homologarPreenchimentoFichaMBean.finalParecer.texto}"
+							onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+							onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+							onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"/>
+						Quantidade de caracteres digitados:
+						<span id="qtdJustificativa">${empty homologarPreenchimentoFichaMBean.finalParecer.texto.length() ? '0' : homologarPreenchimentoFichaMBean.finalParecer.texto.length()}</span>/32000
+					</div>
+				</div>
+				
+				<h:panelGroup rendered="#{!homologarPreenchimentoFichaMBean.avaliacaoPrograma}">
+					<div class="form-container">
+						<div class="form-grid-1">
+							<h:outputLabel value="Recomendação"/>
+							<h:selectOneMenu value="#{homologarPreenchimentoFichaMBean.recomendacao}">
+								<f:selectItems value="#{homologarPreenchimentoFichaMBean.recomendacoes}"/>
+								<f:ajax execute="@this" event="change" render="areas botoesAvCursos botoesAvProgramas" listener="#{homologarPreenchimentoFichaMBean.selecionaRestricao}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+				</h:panelGroup>
+			</div>
+			<br />
+		</div>
+		
+		
+		<h:panelGroup id="areas" layout="block">
+			<h:panelGroup styleClass="block" rendered="#{homologarPreenchimentoFichaMBean.mudancaArea}">
+			
+				<sucupira:treeAreaConhecimento id="arvore" renderSelection=":form:areaAvaliacaoAtual" 
+					label="Nova Área de Conhecimento" afterSelection="#{homologarPreenchimentoFichaMBean.recuperaAreaAvaliacao}" />
+				
+				<div class="form-container">
+					<div class="form-grid-2">
+						<h:outputLabel for="areaAvaliacaoAtual" value="Nova Área de Avaliação"/>
+						<h:inputText disabled="true" id="areaAvaliacaoAtual" value="#{homologarPreenchimentoFichaMBean.area.areaAvaliacao.nome}" />
+					</div>
+				</div>
+			</h:panelGroup>
+		</h:panelGroup>
+		
+		<h:panelGroup id="botoesAvCursos" styleClass="form-container" rendered="#{homologarPreenchimentoFichaMBean.avaliacaoCursosNovos}">
+			<div class="form-grid-4" align="center">
+				<h:commandButton styleClass="btn" id="salvarDoutorado" value="Salvar" 
+					action="#{homologarPreenchimentoFichaMBean.salvar(false,true)}" style="width: 15%;" 
+						rendered="#{homologarPreenchimentoFichaMBean.viewSalvar and homologarPreenchimentoFichaMBean.obj.possuiDoutorado}"
+						onclick="javascript: return alertaParecer(false)"/>
+
+				<h:commandButton styleClass="btn" id="salvarMestrado" value="Salvar" 
+					action="#{homologarPreenchimentoFichaMBean.salvar(false,true)}" style="width: 15%;" 
+						rendered="#{homologarPreenchimentoFichaMBean.viewSalvar and homologarPreenchimentoFichaMBean.obj.possuiMestrado}"
+						onclick="javascript: return alertaParecer(true)"/>
+												
+				<h:commandButton styleClass="btn" id="salvarFinalizarDoutorado" value="Salvar e Finalizar" 
+					action="#{homologarPreenchimentoFichaMBean.salvar(false,false)}" style="width: 15%;" 
+						rendered="#{homologarPreenchimentoFichaMBean.viewSalvar and homologarPreenchimentoFichaMBean.obj.possuiDoutorado}"
+						onclick="javascript: return alertaParecer(false)"/>
+
+				<h:commandButton styleClass="btn" id="salvarFinalizarMestrado" value="Salvar e Finalizar" 
+					action="#{homologarPreenchimentoFichaMBean.salvar(false,false)}" style="width: 15%;" 
+						rendered="#{homologarPreenchimentoFichaMBean.viewSalvar and homologarPreenchimentoFichaMBean.obj.possuiMestrado}"
+						onclick="javascript: return alertaParecer(true)"/>												
+
+				<h:commandButton styleClass="btn" id="homologarDoutorado" value="Homologar" 
+					action="#{homologarPreenchimentoFichaMBean.validarHomologacao}" style="width: 15%;" 
+						rendered="#{homologarPreenchimentoFichaMBean.obj.possuiDoutorado}"
+						onclick="javascript: return alertaParecer(false)"/>
+
+				<h:commandButton styleClass="btn" id="homologarMestrado" value="Homologar" 
+					action="#{homologarPreenchimentoFichaMBean.validarHomologacao}" style="width: 15%;" 
+						rendered="#{homologarPreenchimentoFichaMBean.obj.possuiMestrado}"
+						onclick="javascript: return alertaParecer(true)"/>
+					
+				<h:commandButton id="cancelarCursosNovos" styleClass="btn" style="width: 15%;" value="Cancelar" 
+					action="#{consultadorCtcMBean.consultar}" onclick="if(!cancelarOperacao()) return false"/>
+			</div>
+		</h:panelGroup>
+		<h:panelGroup id="botoesAvProgramas" styleClass="form-container" rendered="#{homologarPreenchimentoFichaMBean.avaliacaoPrograma}">
+			<div class="form-grid-4" align="center">
+				<h:commandButton styleClass="btn" id="salvar" value="Salvar" 
+					action="#{homologarPreenchimentoFichaMBean.salvar(false,true)}" style="width: 15%;" 
+						rendered="#{homologarPreenchimentoFichaMBean.viewSalvar}"/>
+						
+				<h:commandButton styleClass="btn" id="salvarFinalizar" value="Salvar e Finalizar" 
+					action="#{homologarPreenchimentoFichaMBean.salvar(false,false)}" style="width: 15%;" 
+						rendered="#{homologarPreenchimentoFichaMBean.viewSalvar}"/>
+					
+				<h:commandButton styleClass="btn" id="homologar" value="Homologar" 
+					action="#{homologarPreenchimentoFichaMBean.validarHomologacao}" style="width: 15%;"/>
+					
+				<h:commandButton id="cancelarAvProgramas" styleClass="btn" style="width: 15%;" value="Cancelar" 
+					action="#{consultadorCtcMBean.consultar}" onclick="if(!cancelarOperacao()) return false"/>
+			</div>
+		</h:panelGroup>
+	</h:panelGroup>
+</ui:composition>
+</html>

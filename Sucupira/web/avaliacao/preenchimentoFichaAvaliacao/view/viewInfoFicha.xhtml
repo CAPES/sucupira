@@ -1,0 +1,1505 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition>
+	<rich:collapsiblePanel header="QUESITOS" switchType="client" expanded="false">
+		<ui:repeat value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQuesitos}" var="preenchimentoQuesito">
+			<div class="titulo-demonstrativo">
+				<h:outputText value="#{preenchimentoQuesito.quesito.quesito.nome}"/>
+			</div>
+			<div class="form-container">
+				<table class="listagem">
+					<thead class="header">
+						<tr>
+							<td><b>Itens de Avaliação</b></td>
+							<td style="text-align: center"><b>Peso</b></td>
+							<td style="text-align: center"><b>Avaliação</b></td>
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+								<td style="text-align: center"><b>Avaliação após diligência</b></td>
+							</h:panelGroup>
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+								<td style="text-align: center"><b>Reconsideração</b></td>
+							</h:panelGroup>
+						</tr>
+					</thead>
+					<ui:repeat value="#{preenchimentoQuesito.preenchimentoItens}" var="item">
+						<tr>
+							<td>
+								<h:outputText value="#{item.itemQuesito.itemQuesito.nome}"/>
+							</td>
+							
+							<td style="text-align: center; width: 4%">
+								<h:outputText value="#{item.itemQuesito.peso}" rendered="#{item.itemQuesito.peso > 0}"/>
+								<h:outputText value=" - " rendered="#{item.itemQuesito.peso == 0}"/>
+							</td>
+							
+							<td style="text-align: center; width: 10%">
+								<h:outputText value="#{item.avaliacao.nome}"/>
+							</td>
+							
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+								<td style="text-align: center; width: 10%">
+									<h:outputText value="#{item.avaliacaoAposDiligencia.nome}"/>
+								</td>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+								<td style="text-align: center; width: 10%">
+									<h:outputText rendered="#{item.avaliacaoReconsideracao.nome!=null}" value="#{item.avaliacaoReconsideracao.nome}"/>
+									<h:outputText rendered="#{item.avaliacaoReconsideracao.nome==null}" value="-"/>
+								</td>
+							</h:panelGroup>
+						</tr>
+					</ui:repeat>
+				</table>
+			</div>
+			
+			<br />
+			
+			<table class="listagem">
+				<thead class="header">
+					<tr>
+						<td></td>
+						<td style="text-align: center"><b>Avaliação</b></td>
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+							<td style="text-align: center"><b>Avaliação Após Diligência</b></td>
+						</h:panelGroup>
+					
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+							<td style="text-align: center"><b>Reconsideração</b></td>
+						</h:panelGroup>
+					</tr>
+				</thead>
+				
+				<tr>
+					<td>
+						<b><h:outputText value="Conceito da Comissão"/></b>
+					</td>
+					
+					<td style="text-align: center; width: 10%">
+						<center><h:outputText rendered="#{preenchimentoQuesito.conceitoComissao.nome!=null}" value="#{preenchimentoQuesito.conceitoComissao.nome}"/></center>
+						<center><h:outputText rendered="#{preenchimentoQuesito.conceitoComissao.nome==null}" value="-"/></center>						
+					</td>
+					
+					<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+						<td style="text-align: center; width: 10%">
+							<h:outputText value="#{preenchimentoQuesito.conceitoComissaoAposDiligencia.nome}"/>
+						</td>
+					</h:panelGroup>
+							
+					<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+						<td style="text-align: center; width: 10%">
+							<center><h:outputText rendered="#{preenchimentoQuesito.conceitoReconsideracao.nome!=null}" value="#{preenchimentoQuesito.conceitoReconsideracao.nome}"/></center>
+							<center><h:outputText rendered="#{preenchimentoQuesito.conceitoReconsideracao.nome==null}" value="-"/></center>
+						</td>
+					</h:panelGroup>
+				</tr>
+			</table>
+			
+			<br />
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 20%;">
+					<b><h:outputText value="Apreciação da Avaliação:"/></b>
+				</div>
+				<div class="form-grid-4 break-word" style="text-align: justify;">
+					<h:outputText value="#{preenchimentoQuesito.apreciacao}"/>
+				</div>
+			</div>
+			
+			<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 30%;">
+						<b><h:outputText value="Apreciação da Avaliação Após Diligência:"/></b>
+					</div>
+					<div class="form-grid-4 break-word" style="text-align: justify;">
+						<h:outputText value="#{preenchimentoQuesito.apreciacaoAposDiligencia}"/>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 20%;">
+						<b><h:outputText value="Apreciação da Reconsideração:"/></b>
+					</div>
+					<div class="form-grid-4 break-word" style="text-align: justify;">
+						<h:outputText value="#{preenchimentoQuesito.apreciacaoReconsideracao}"/>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<br/>
+		</ui:repeat>
+	</rich:collapsiblePanel>
+	
+	<rich:collapsiblePanel rendered="#{visualizacaoAvaliacaoMBean.obj.avaliacaoPrograma}" 
+		header="QUALIDADE DE DADOS DO COLETA" switchType="client" expanded="false">
+		
+		<div class="form-container">
+			<table class="listagem">
+				<thead class="header">
+					<tr>
+						<td><b>Quesitos de Avaliação</b></td>
+						<td style="text-align: center"><b>Peso</b></td>
+						<td style="text-align: center"><b>Avaliação</b></td>
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao  &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+							<td><b>Reconsideração</b></td>
+						</h:panelGroup>
+					</tr>
+				</thead>
+				<ui:repeat value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQualidade}" var="preenchimentoQualidade">
+					<tr>
+						<td>
+							<h:outputText value="#{preenchimentoQualidade.quesitoFicha.nome}"/>
+						</td>
+						
+						<td style="text-align: center; width: 4%">
+							<h:outputText value="#{preenchimentoQualidade.quesito.peso}" rendered="#{preenchimentoQualidade.quesito.peso > 0}"/>
+							<h:outputText value=" - " rendered="#{preenchimentoQualidade.quesito.peso == 0}"/>
+						</td>
+						
+						<td style="text-align: center; width: 10%">
+							<h:outputText value="#{preenchimentoQualidade.conceitoComissao.nome}"/>
+						</td>
+						
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao  &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+							<td style="text-align: center; width: 10%;">
+								<h:outputText value="#{preenchimentoQualidade.conceitoReconsideracao.nome}"/>
+							</td>
+						</h:panelGroup>
+					</tr>
+				</ui:repeat>
+			</table>
+		</div>
+		
+		<br />
+			
+		<table class="listagem">
+			<thead class="header">
+				<tr>
+					<td></td>
+					<td style="text-align: center"><b>Avaliação</b></td>
+					<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao  &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+						<td style="text-align: center"><b>Reconsideração</b></td>
+					</h:panelGroup>
+				</tr>
+			</thead>
+			
+			<tr>
+				<td>
+					<b><h:outputText value="Conceito da Comissão"/></b>
+				</td>
+				
+				<td style="text-align: center; width: 10%">
+					<center><h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.conceitoQualidade.nome}"/></center>
+				</td>
+				<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao  &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+					<td style="text-align: center; width: 10%">
+						<center><h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.conceitoQualidade.nome}"/></center>
+					</td>
+				</h:panelGroup>
+			</tr>
+		</table>
+		
+		<br />
+		
+		<div class="form-container">
+			<div class="form-grid-1">
+				<b><h:outputText value="Apreciação da Avaliação:"/></b>
+			</div>
+			<div class="form-grid-4 break-word" style="text-align: justify;">
+				<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.qualidadeDados}"/>
+			</div>
+		</div>
+		
+		<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao  &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b><h:outputLabel value="Apreciação da Reconsideração:"/></b>
+				</div>
+				<div class="form-grid-4 break-word" style="text-align: justify;">
+					<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.qualidadeDados}" />
+				</div>
+			</div>
+		</h:panelGroup>
+		
+	</rich:collapsiblePanel>
+	
+	<rich:collapsiblePanel header="NOTA FINAL" switchType="client" expanded="false">
+		<div class="form-container">
+			<table class="listagem">
+				<thead class="header">
+					<tr>
+						<td><b>Quesitos de Avaliação</b></td>
+						<td style="text-align: center"><b>Peso</b></td>
+						<td style="text-align: center"><b>Avaliação</b></td>
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+							<td style="text-align: center"><b>Avaliação Após Diligência</b></td>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+							<td style="text-align: center"><b>Reconsideração</b></td>
+						</h:panelGroup>
+					</tr>
+				</thead>
+				<ui:repeat value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQuesitos}" var="preenchimentoQuesito">
+					<tr>
+						<td>
+							<h:outputText value="#{preenchimentoQuesito.quesito.quesito.nome}"/>
+						</td>
+						
+						<td style="text-align: center; width: 4%">
+							<h:outputText value="#{preenchimentoQuesito.quesito.peso}" rendered="#{preenchimentoQuesito.quesito.peso > 0}"/>
+							<h:outputText value=" - " rendered="#{preenchimentoQuesito.quesito.peso == 0}"/>
+						</td>
+						
+						<td style="text-align: center; width: 10%">
+							<h:outputText value="#{preenchimentoQuesito.conceitoComissao.nome}"/>
+						</td>
+						
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+							<td style="text-align: center; width: 10%">
+								<h:outputText value="#{preenchimentoQuesito.conceitoComissaoAposDiligencia.nome}"/>
+							</td>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+							<td style="text-align: center; width: 10%">
+								<h:outputText rendered="#{preenchimentoQuesito.conceitoReconsideracao.nome!=null}" value="#{preenchimentoQuesito.conceitoReconsideracao.nome}"/>
+								<h:outputText rendered="#{preenchimentoQuesito.conceitoReconsideracao.nome==null}" value="-"/>
+							</td>
+						</h:panelGroup>
+					</tr>
+				</ui:repeat>
+			</table>
+		</div>
+		
+		<h:panelGroup rendered="#{!visualizacaoAvaliacaoMBean.avaliacaoPrograma}">
+			
+			<h:panelGroup layout="block" styleClass="form-container" id="notas" rendered="#{visualizacaoAvaliacaoMBean.obj.possuiMestrado}">
+				<h:panelGroup rendered="#{!visualizacaoAvaliacaoMBean.avaliacaoMinterDinter}">
+					<h4 class="titulo-demonstrativo">Mestrado</h4>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.avaliacaoMinterDinter}">
+					<h4 class="titulo-demonstrativo">#{visualizacaoAvaliacaoMBean.obj.proposta.tipo.denominacao}</h4>
+				</h:panelGroup>
+				
+				
+				<div class="form-container">
+					<table class="listagem">
+						<thead class="header">
+							<tr>
+								<td></td>
+								<td style="text-align: center"><b>Avaliação</b></td>
+								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+									<td style="text-align: center"><b>Avaliação Após Diligência</b></td>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+									<td style="text-align: center"><b>Reconsideração</b></td>
+								</h:panelGroup>
+							</tr>
+						</thead>
+						<h:panelGroup rendered="#{!visualizacaoAvaliacaoMBean.avaliacaoMinterDinter}" >
+                            <h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.mostraNotaProReitor}">
+							<tr>
+								<td>
+									<b><h:outputText value="Nota"/></b>
+								</td>
+								<td style="text-align: center; width: 10%">
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.nota!=0}" value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.nota}" /></center>
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.nota==0}" value="-" /></center>
+								</td>
+								
+								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+									<td style="text-align: center"><b>-</b></td>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+									<td style="text-align: center; width: 10%">
+										<center>
+											<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestrado}" 
+												rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestrado != 0}" />
+											<h:outputText value="-" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestrado == 0}" />
+										</center>
+									</td>
+								</h:panelGroup>
+							</tr>
+                            </h:panelGroup>
+						</h:panelGroup>
+						<tr>
+							<td>
+								<b><h:outputText value="Conceito"/></b>
+							</td>
+							
+							<td style="text-align: center; width: 10%">
+								<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaB==1}" value="Aprovado" /></center>
+								<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaB==0}" value="Não Aprovado" /></center>
+								<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaB==2}" value="Sem Informação" /></center>
+							</td>
+							
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+								<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaAposDiligenciaB==1}" value="Aprovado" /></center>
+								<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaAposDiligenciaB==0}" value="Não Aprovado" /></center>
+								<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaAposDiligenciaB==2}" value="Sem Informação" /></center>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+								<td style="text-align: center; width: 10%">							
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaMestradoB==1}" value="Aprovado" /></center>
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaMestradoB==0}" value="Não Aprovado" /></center>
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaMestradoB==2}" value="Sem Informação" /></center>									
+								</td>
+							</h:panelGroup>
+						</tr>
+					</table>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup layout="block" styleClass="form-container" id="notasDoutorado" rendered="#{visualizacaoAvaliacaoMBean.obj.possuiDoutorado}">
+				<h:panelGroup rendered="#{!visualizacaoAvaliacaoMBean.avaliacaoMinterDinter}">
+					<h4 class="titulo-demonstrativo">Doutorado</h4>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.avaliacaoMinterDinter}">
+					<h4 class="titulo-demonstrativo">#{visualizacaoAvaliacaoMBean.obj.proposta.tipo.denominacao}</h4>
+				</h:panelGroup>
+				
+				<div class="form-container">
+					<table class="listagem">
+						<thead class="header">
+							<tr>
+								<td></td>
+								<td style="text-align: center"><b>Avaliação</b></td>
+								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+									<td style="text-align: center"><b>Avaliação Após Diligência</b></td>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+									<td style="text-align: center"><b>Reconsideração</b></td>
+								</h:panelGroup>
+							</tr>
+						</thead>
+						<h:panelGroup rendered="#{!visualizacaoAvaliacaoMBean.avaliacaoMinterDinter}" >
+                            <h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.mostraNotaProReitor}">
+							<tr>
+								<td>
+									<b><h:outputText value="Nota"/></b>
+								</td>
+								<td style="text-align: center; width: 10%">
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.notaDoutorado!=0}" value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.notaDoutorado}" /></center>
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.notaDoutorado==0}" value="-" /></center>
+								</td>
+								
+								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+									<td style="text-align: center"><b>-</b></td>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+									<td style="text-align: center; width: 10%">
+										<center>
+											<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaDoutorado != 0}" 
+												value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaDoutorado}" />
+											<h:outputText value="-" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaDoutorado == 0}" />
+										</center>
+									</td>
+								</h:panelGroup>
+							</tr>
+                            </h:panelGroup>
+						</h:panelGroup>
+						<tr>
+							<td>
+								<b><h:outputText value="Conceito"/></b>
+							</td>
+							
+							<td style="text-align: center; width: 10%">
+								<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoB==1}" value="Aprovado" /></center>
+								<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoB==0}" value="Não Aprovado" /></center>
+								<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoB==2}" value="Sem Informação" /></center>
+							</td>
+							
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+								<td style="text-align: center; width: 10%">
+								<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoAposDiligenciaB==1}" value="Aprovado" /></center>
+								<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoAposDiligenciaB==0}" value="Não Aprovado" /></center>
+								<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoAposDiligenciaB==2}" value="Sem Informação" /></center>								
+								</td>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+								<td style="text-align: center; width: 10%">
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaDoutoradoB==1}" value="Aprovado" /></center>
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaDoutoradoB==0}" value="Não Aprovado" /></center>
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaDoutoradoB==2}" value="Sem Informação" /></center>								
+								</td>
+							</h:panelGroup>
+						</tr>
+					</table>
+				</div>
+			</h:panelGroup>
+			
+		</h:panelGroup>
+		
+		<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.avaliacaoPrograma}">
+			<div class="form-container">
+				<table class="listagem">
+					<thead class="header">
+						<tr>
+							<td></td>
+							<td style="text-align: center"><b>Avaliação</b></td>
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+								<td style="text-align: center"><b>Reconsideração</b></td>
+							</h:panelGroup>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>
+								<b><h:outputText value="Nota"/></b>
+							</td>
+							<td style="text-align: center; width: 10%">
+								<center><h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.nota}" /></center>
+							</td>
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+								<td style="text-align: center; width: 10%">
+									<center>
+										<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestrado != 0}" 
+											value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestrado}" />
+										<h:outputText value="-" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestrado == 0}" />
+									</center>
+								</td>
+							</h:panelGroup>
+						</tr>
+<!-- 						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.exibiDesmembramentoCurso or visualizacaoAvaliacaoMBean.exibiDesmembramentoCursoReconsideracao}"> -->
+<!-- 							<tr> -->
+<!-- 								<td><b><h:outputText value="Descredenciar curso de doutorado?" /></b></td> -->
+<!-- 								<td style="text-align: center; width: 10%"> -->
+<!-- 									<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.exibiDesmembramentoCurso}"> -->
+<!-- 										<h:outputText value="SIM" rendered="#{visualizacaoAvaliacaoMBean.fichaPrograma.desmembramentoCurso}" /> -->
+<!-- 										<h:outputText value="NÃO" rendered="#{!visualizacaoAvaliacaoMBean.fichaPrograma.desmembramentoCurso}" /> -->
+<!-- 									</h:panelGroup> -->
+<!-- 									<h:outputText value="-" rendered="#{!visualizacaoAvaliacaoMBean.exibiDesmembramentoCurso}"/> -->
+<!-- 								</td> -->
+								
+<!-- 								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}"> -->
+<!-- 									<td style="text-align: center; width: 10%"> -->
+<!-- 										<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.exibiDesmembramentoCursoReconsideracao}"> -->
+<!-- 											<h:outputText value="SIM" rendered="#{visualizacaoAvaliacaoMBean.fichaPrograma.desmembramentoCursoReconsideracao}" /> -->
+<!-- 											<h:outputText value="NÃO" rendered="#{!visualizacaoAvaliacaoMBean.fichaPrograma.desmembramentoCursoReconsideracao}" /> -->
+<!-- 										</h:panelGroup> -->
+<!-- 										<h:outputText value="-" rendered="#{!visualizacaoAvaliacaoMBean.exibiDesmembramentoCursoReconsideracao}" /> -->
+<!-- 									</td> -->
+<!-- 								</h:panelGroup> -->
+<!-- 							</tr> -->
+<!-- 						</h:panelGroup> -->
+					</tbody>
+				</table>
+			</div>
+		</h:panelGroup>
+		
+		<div class="form-container">
+			<div class="form-grid-1">
+				<b><h:outputText value="Justificativa da Avaliação:"/></b>
+			</div>
+			<div class="form-grid-4 break-word" style="text-align: justify;">
+				<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.conceitoNota}"/>
+			</div>
+		</div>
+		
+		<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeDiligencia}">
+			<br></br>
+			<div class="form-grid-1">
+				<b><h:outputText value="Justificativa da Avaliação Após Diligência:"/></b>
+			</div>
+			<div class="form-grid-4 break-word" style="text-align: justify;">
+				<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.conceitoNotaAposDiligencia}"/>
+			</div>
+		</h:panelGroup>
+		
+		<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+			<div class="form-container">
+				<div class="form-grid-1">
+					<b><h:outputText value="Justificativa da Reconsideração:"/></b>
+				</div>
+				<div class="form-grid-4 break-word" style="text-align: justify;">
+					<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.justificativa}"/>
+				</div>
+			</div>
+		</h:panelGroup>
+	</rich:collapsiblePanel>
+	
+	<h:panelGroup rendered="#{not empty visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQuesitosExcelencia}">
+		<rich:collapsiblePanel header="QUESITOS DE EXCELÊNCIA" switchType="client" expanded="false">
+			
+			<ui:repeat value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQuesitosExcelencia}" var="preenchimentoQuesitoExcelencia">
+				<div class="titulo-demonstrativo">
+					<h:outputText value="#{preenchimentoQuesitoExcelencia.quesito.quesito.nome}"/>
+				</div>
+				
+				<table class="listagem">
+					<thead class="header">
+						<tr>
+							<td><b>Itens de Avaliação</b></td>
+							<td style="text-align: center"><b>Peso</b></td>
+							<td style="text-align: center"><b>Avaliação</b></td>
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao}">
+								<td style="text-align: center"><b>Reconsideração</b></td>
+							</h:panelGroup>
+						</tr>
+					</thead>
+					<ui:repeat value="#{preenchimentoQuesitoExcelencia.preenchimentoItens}" var="item">
+						<tr>
+							<td>
+								<h:outputText value="#{item.itemQuesito.itemQuesito.nome}"/>
+							</td>
+							
+							<td style="text-align: center; width: 4%">
+								<h:outputText value="#{item.itemQuesito.peso}" rendered="#{item.itemQuesito.peso > 0}"/>
+								<h:outputText value=" - " rendered="#{item.itemQuesito.peso == 0}"/>
+							</td>
+							
+							<td style="text-align: center; width: 10%">
+								<h:outputText value="#{item.avaliacao.nome}"/>
+							</td>
+							
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao}">
+								<td style="text-align: center; width: 10%">
+									<h:outputText value="#{item.avaliacaoReconsideracao.nome}"/>
+								</td>
+							</h:panelGroup>
+						</tr>
+					</ui:repeat>
+				</table>
+				
+				<br />
+				
+				<table class="listagem">
+					<thead class="header">
+						<tr>
+							<td></td>
+							<td style="text-align: center"><b>Avaliação</b></td>
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao}">
+								<td style="text-align: center"><b>Reconsideração</b></td>
+							</h:panelGroup>
+						</tr>
+					</thead>
+					
+					<tr>
+						<td>
+							<b><h:outputText value="Conceito da Comissão"/></b>
+						</td>
+						
+						<td style="text-align: center; width: 10%">
+							<center><h:outputText value="#{preenchimentoQuesitoExcelencia.conceitoComissao.nome}"/></center>
+						</td>
+						
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao}">
+							<td style="text-align: center; width: 10%">
+								<center><h:outputText value="#{preenchimentoQuesitoExcelencia.conceitoReconsideracao.nome}"/></center>
+							</td>
+						</h:panelGroup>
+					</tr>
+				</table>
+				
+				<br />
+				
+				<div class="form-container">
+					<div class="form-grid-1">
+						<b><h:outputText value="Apreciação da Avaliação:"/></b>
+					</div>
+					<div class="form-grid-4 break-word" style="text-align: justify;">
+						<h:outputText value="#{preenchimentoQuesitoExcelencia.apreciacao}"/>
+					</div>
+				</div>
+				
+				<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao}">
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b><h:outputText value="Apreciação da Reconsideração:"/></b>
+						</div>
+						<div class="form-grid-4 break-word" style="text-align: justify;">
+							<h:outputText value="#{preenchimentoQuesitoExcelencia.apreciacaoReconsideracao}"/>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+			</ui:repeat>
+			
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+  
+    <rich:collapsiblePanel  header="COMPLEMENTOS" switchType="client" expanded="false">
+      <ui:repeat var="c" value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.conteudoMetadados}">
+        <div class="form-container">
+          <div class="form-grid-4">
+            <b><h:outputText value="#{c.detalhe.nmDetalheMetadadoPrograma}"/></b>
+          </div>
+          <h:panelGroup rendered="#{c.detalhe.inHabilitaConteudo}">
+            <h:panelGroup rendered="#{not empty c.detalhe.descricao}">
+              <h:panelGroup rendered="#{not empty c.conteudo}">
+                <div class="form-grid-4">
+                  <h:outputText value="Sim" />
+                </div>
+                <div class="form-grid-4">
+                  <b><h:outputText value="#{c.detalhe.descricao}"/></b>
+                </div>
+                <div class="form-grid-4 break-word" style="text-align: justify;">
+                  <h:outputText value="#{c.conteudo}"/>
+                </div>
+              </h:panelGroup>
+              <h:panelGroup rendered="#{empty c.conteudo}">
+                <div class="form-grid-4">
+                  <h:outputText value="Não" />
+                </div>
+              </h:panelGroup>
+          </h:panelGroup>
+          <h:panelGroup rendered="#{empty c.detalhe.descricao}">
+            <div class="form-grid-4">
+              <h:outputText value="#{c.conteudo}"/>
+            </div>
+          </h:panelGroup>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{!c.detalhe.inHabilitaConteudo}">
+          <div class="form-grid-4 break-word" style="text-align: justify;">
+            <h:outputText value="#{c.conteudo}"/>
+          </div>
+        </h:panelGroup>
+      </div>
+    </ui:repeat>
+  </rich:collapsiblePanel>
+	
+	<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.exibeParecerCTC}">
+		<rich:collapsiblePanel header="NOTA/PARECER CTC" switchType="client" expanded="false">
+			
+			<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator != null}">
+				<div class="conteudo-painel">
+					<div class="titulo">Parecer do Primeiro Relator</div>
+					<div class="form-container">
+						<h:panelGroup rendered="#{!visualizacaoAvaliacaoMBean.avaliacaoPrograma}">
+							<h:panelGroup layout="block" styleClass="form-container" rendered="#{visualizacaoAvaliacaoMBean.obj.possuiMestrado}">
+								<h4 class="titulo-demonstrativo">Mestrado</h4>
+						
+								<div class="form-container">
+									<table class="listagem">
+										<thead class="header">
+											<tr>
+												<td></td>
+												<td style="text-align: center"><b>Avaliação</b></td>
+												<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+													<td style="text-align: center"><b>Reconsideração</b></td>
+												</h:panelGroup>
+											</tr>
+										</thead>
+										<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.habilitaNotaCTC}">
+    										<tr>
+    											<td>
+    												<b><h:outputText value="Nota"/></b>
+    											</td>
+    											<td style="text-align: center; width: 10%">
+    												<center><h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.notaMestrado}" /></center>
+    											</td>
+    											<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+    												<td style="text-align: center; width: 10%">
+    													<center>
+    														<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator != null
+                                                                and visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.notaMestrado != 0 }" 
+    															value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.notaMestrado}" />
+    														<h:outputText value="-" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator == null
+                                                                or visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.notaMestrado == 0}" />
+    													</center>
+    												</td>
+    											</h:panelGroup>
+    										</tr>
+                                        </h:panelGroup>
+										<tr>
+											<td>
+												<b><h:outputText value="Conceito"/></b>
+											</td>
+											
+											<td style="text-align: center; width: 10%">
+												<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.aprovacaoMestrado}" value="Aprovado" /></center>
+												<center><h:outputText rendered="#{!visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.aprovacaoMestrado}" value="Não Aprovado" /></center>
+											</td>
+											
+											<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+												<td style="text-align: center; width: 10%">
+													<center>
+														<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.aprovacaoMestrado==null}" value="Sem Informação" />
+														<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.aprovacaoMestrado!=null &amp;&amp; visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.aprovacaoMestrado}" value="Aprovado" />
+														<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.aprovacaoMestrado!=null &amp;&amp; !visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.aprovacaoMestrado}" value="Não Aprovado" />														
+													</center>
+												</td>
+											</h:panelGroup>
+										</tr>
+									</table>
+								</div>
+							</h:panelGroup>
+						
+							<h:panelGroup layout="block" styleClass="form-container" rendered="#{visualizacaoAvaliacaoMBean.obj.possuiDoutorado}">
+								<h4 class="titulo-demonstrativo">Doutorado</h4>
+							
+								<div class="form-container">
+									<table class="listagem">
+										<thead class="header">
+											<tr>
+												<td></td>
+												<td style="text-align: center"><b>Avaliação</b></td>
+												<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+													<td style="text-align: center"><b>Reconsideração</b></td>
+												</h:panelGroup>
+											</tr>
+										</thead>
+										<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.habilitaNotaCTC}">
+    										<tr>
+    											<td>
+    												<b><h:outputText value="Nota"/></b>
+    											</td>
+    											<td style="text-align: center; width: 10%">
+    												<center>
+    													<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.notaDoutorado}" />
+    												</center>
+    											</td>
+    											
+    											<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+    												<td style="text-align: center; width: 10%">
+    													<center>
+    														<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator != null
+                                                                and visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.notaDoutorado != 0}" 
+    															value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.notaDoutorado}" />
+    														<h:outputText value="-" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator == null
+                                                                or visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.notaDoutorado == 0}" />
+    													</center>
+    												</td>
+    											</h:panelGroup>
+    										</tr>
+                                        </h:panelGroup>
+										<tr>
+											<td>
+												<b><h:outputText value="Conceito"/></b>
+											</td>											
+											<td style="text-align: center; width: 10%">
+												<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.aprovacaoDoutorado}" value="Aprovado" /></center>
+												<center><h:outputText rendered="#{!visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.aprovacaoDoutorado}" value="Não Aprovado" /></center>
+											</td>
+											
+											<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+												<td style="text-align: center; width: 10%">
+													<center>
+													    <h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.aprovacaoDoutorado==null}" value="Sem Informação" />
+														<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.aprovacaoDoutorado!=null &amp;&amp; visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.aprovacaoDoutorado}" value="Aprovado" />
+														<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.aprovacaoDoutorado!=null &amp;&amp; !visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.aprovacaoDoutorado}" value="Não Aprovado" />
+													</center>
+												</td>
+											</h:panelGroup>
+										</tr>
+									</table>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.avaliacaoPrograma}">
+							<div class="form-container">
+								<table class="listagem">
+									<thead class="header">
+										<tr>
+											<td></td>
+											<td style="text-align: center"><b>Avaliação</b></td>
+											<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+												<td style="text-align: center"><b>Reconsideração</b></td>
+											</h:panelGroup>
+										</tr>
+									</thead>
+									<tr>
+										<td>
+											<b><h:outputText value="Nota"/></b>
+										</td>
+										<td style="text-align: center; width: 10%">
+											<center><h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.notaMestrado}" /></center>
+										</td>
+										<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+											<td style="text-align: center; width: 10%">
+												<center>
+													<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.notaMestrado != 0}"
+														 value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.notaMestrado}" />
+													<h:outputText value="-" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.notaMestrado == 0}" />
+												</center>
+											</td>
+										</h:panelGroup>
+									</tr>
+									
+								</table>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Justificativa da Avaliação:"/></b>
+							</div>
+							<div class="form-grid-4 break-word" style="text-align: justify;">
+								<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.texto}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+							<div class="form-container">
+								<div class="form-grid-1">
+									<b><h:outputText value="Justificativa da Reconsideração:"/></b>
+								</div>
+								<div class="form-grid-4 break-word" style="text-align: justify;">
+									<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.texto}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+					</div>
+				</div>
+			<br />
+			</h:panelGroup>
+		
+		
+			<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator != null}">
+			
+				<div class="conteudo-painel">
+					<div class="titulo">Parecer do Segundo Relator</div>
+					
+					<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.avaliacaoCursosNovos}">
+						<h:panelGroup layout="block" styleClass="form-container" rendered="#{visualizacaoAvaliacaoMBean.obj.possuiMestrado}">
+							<h4 class="titulo-demonstrativo">Mestrado</h4>
+						
+							<div class="form-container">
+								<table class="listagem">
+									<thead class="header">
+										<tr>
+											<td></td>
+											<td style="text-align: center"><b>Avaliação</b></td>
+											<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+												<td style="text-align: center"><b>Reconsideração</b></td>
+											</h:panelGroup>
+										</tr>
+									</thead>
+									<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.habilitaNotaCTC}">
+    									<tr>
+    										<td>
+    											<b><h:outputText value="Nota"/></b>
+    										</td>
+    										<td style="text-align: center; width: 10%">
+    											<center><h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.notaMestrado}" /></center>
+    										</td>
+    										
+    										<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+    											<td style="text-align: center; width: 10%">
+    												<center>
+    													<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.notaMestrado}" 
+    														rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator != null
+                                                              and visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.notaMestrado != 0}" />
+    													<h:outputText value="-" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator == null
+                                                              or visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.notaMestrado == 0}" />
+    												</center>
+    											</td>
+    										</h:panelGroup>
+    									</tr>
+                                    </h:panelGroup>
+									<tr>
+										<td>
+											<b><h:outputText value="Conceito"/></b>
+										</td>
+										
+										<td style="text-align: center; width: 10%">
+											<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.aprovacaoMestrado}" value="Aprovado" /></center>
+											<center><h:outputText rendered="#{!visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.aprovacaoMestrado}" value="Não Aprovado" /></center>
+										</td>
+										
+										<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+											<td style="text-align: center; width: 10%">
+												<center>
+												    <h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.aprovacaoMestrado==null}" value="Sem Informação" />
+													<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.aprovacaoMestrado!=null &amp;&amp; visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.aprovacaoMestrado}" value="Aprovado" />
+													<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.aprovacaoMestrado!=null &amp;&amp; !visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.aprovacaoMestrado}" value="Não Aprovado" />													
+												</center>
+											</td>
+										</h:panelGroup>
+									</tr>
+								</table>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" styleClass="form-container" rendered="#{visualizacaoAvaliacaoMBean.obj.possuiDoutorado}">
+							<h4 class="titulo-demonstrativo">Doutorado</h4>
+						
+							<div class="form-container">
+								<table class="listagem">
+									<thead class="header">
+										<tr>
+											<td></td>
+											<td style="text-align: center"><b>Avaliação</b></td>
+											<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+												<td style="text-align: center"><b>Reconsideração</b></td>
+											</h:panelGroup>
+										</tr>
+									</thead>
+									<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.habilitaNotaCTC}">
+    									<tr>
+    										<td>
+    											<b><h:outputText value="Nota"/></b>
+    										</td>
+    										<td style="text-align: center; width: 10%">
+    											<center><h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.notaDoutorado}" /></center>
+    										</td>
+    										
+    										<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+    											<td style="text-align: center; width: 10%">
+    												<center>
+    													<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.notaDoutorado}" 
+    														rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator != null
+                                                            and visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.notaDoutorado != 0}" />
+    													<h:outputText value="-" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator == null
+                                                            or visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.notaDoutorado == 0}" />
+    												</center>
+    											</td>
+    										</h:panelGroup>
+    									</tr>
+                                    </h:panelGroup>
+									<tr>
+										<td>
+											<b><h:outputText value="Conceito"/></b>
+										</td>
+										
+										<td style="text-align: center; width: 10%">
+											<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.aprovacaoDoutorado}" value="Aprovado" /></center>
+											<center><h:outputText rendered="#{!visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.aprovacaoDoutorado}" value="Não Aprovado" /></center>
+										</td>
+										<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+											<td style="text-align: center; width: 10%">
+												<center>
+												    <h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.aprovacaoDoutorado==null}" value="Sem Informação" />
+													<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.aprovacaoDoutorado!=null &amp;&amp; visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.aprovacaoDoutorado}" value="Aprovado" />
+													<h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.aprovacaoDoutorado!=null &amp;&amp; !visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.aprovacaoDoutorado}" value="Não Aprovado" />
+												</center>
+											</td>
+										</h:panelGroup>
+									</tr>
+								</table>
+							</div>
+						</h:panelGroup>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.avaliacaoPrograma}">
+						
+						<div class="form-container">
+							<table class="listagem">
+								<thead class="header">
+									<tr>
+										<td></td>
+										<td style="text-align: center"><b>Avaliação</b></td>
+										<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+											<td style="text-align: center"><b>Reconsideração</b></td>
+										</h:panelGroup>
+									</tr>
+								</thead>
+								<tr>
+									<td>
+										<b><h:outputText value="Nota"/></b>
+									</td>
+									<td style="text-align: center; width: 10%">
+										<center><h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.notaMestrado}" /></center>
+									</td>
+									
+									<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+										<td style="text-align: center; width: 10%">
+											<center>
+												<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.notaMestrado}" 
+													rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.notaMestrado != 0}" />
+												<h:outputText value="-" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.notaMestrado == 0}" />
+											</center>
+										</td>
+									</h:panelGroup>
+								</tr>
+							</table>
+						</div>
+					
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b><h:outputText value="Justificativa da Avaliação:"/></b>
+						</div>
+						<div class="form-grid-4 break-word" style="text-align: justify;">
+							<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.texto}"/>
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Justificativa da Reconsideração:"/></b>
+							</div>
+							<div class="form-grid-4 break-word" style="text-align: justify;">
+								<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.texto}"/>
+							</div>
+						</div>
+					</h:panelGroup>
+				</div>
+			
+				<br />
+			</h:panelGroup>
+
+			
+			<div class="titulo">Parecer Final</div>
+			<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.avaliacaoCursosNovos}">
+				<h:panelGroup layout="block" styleClass="form-container" rendered="#{visualizacaoAvaliacaoMBean.obj.possuiMestrado}">
+					<h4 class="titulo-demonstrativo">Mestrado</h4>
+					
+					<div class="form-container">
+						<table class="listagem">
+							<thead class="header">
+								<tr>
+									<td></td>
+									<td style="text-align: center"><b>Avaliação</b></td>
+									<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+										<td style="text-align: center"><b>Reconsideração</b></td>
+									</h:panelGroup>
+								</tr>
+							</thead>
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.habilitaNotaCTC}">
+    							<tr>
+    								<td>
+    									<b><h:outputText value="Nota"/></b>
+    								</td>
+    								<td style="text-align: center; width: 10%">
+    									<center><h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.notaCtc}" /></center>
+    								</td>
+    								
+    								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao}">
+    									<td style="text-align: center; width: 10%">
+    										<center>
+    											<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestradoCtc}" 
+    												rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestradoCtc != 0}" />
+    											<h:outputText value="-" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestradoCtc == 0}" />
+    										</center>
+    									</td>
+    								</h:panelGroup>
+    							</tr>
+                            </h:panelGroup>
+							<tr>
+								<td>
+									<b><h:outputText value="Conceito"/></b>
+								</td>
+								
+								<td style="text-align: center; width: 10%">
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaCtc}" value="Aprovado" /></center>
+									<center><h:outputText rendered="#{!visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaCtc}" value="Não Aprovado" /></center>
+								</td>
+								
+								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+									<td style="text-align: center; width: 10%">						
+										<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaMestradoCtcB==1}" value="Aprovado" /></center>
+										<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaMestradoCtcB==0}" value="Não Aprovado" /></center>
+										<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaMestradoCtcB==2}" value="Sem Informação" /></center>
+									</td>
+								</h:panelGroup>
+							</tr>
+						</table>
+					</div>
+					
+				</h:panelGroup>
+				
+				<h:panelGroup layout="block" styleClass="form-container" rendered="#{visualizacaoAvaliacaoMBean.obj.possuiDoutorado}">
+					<h4 class="titulo-demonstrativo">Doutorado</h4>
+					
+					<div class="form-container">
+						<table class="listagem">
+							<thead class="header">
+								<tr>
+									<td></td>
+									<td style="text-align: center"><b>Avaliação</b></td>
+									<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+										<td style="text-align: center"><b>Reconsideração</b></td>
+									</h:panelGroup>
+								</tr>
+							</thead>
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.habilitaNotaCTC}">
+    							<tr>
+    								<td>
+    									<b><h:outputText value="Nota"/></b>
+    								</td>
+    								<td style="text-align: center; width: 10%">
+    									<center><h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.notaDoutoradoCtc}" /></center>
+    								</td>
+    								
+    								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+    									<td style="text-align: center; width: 10%">
+    										<center>
+    											<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaDoutoradoCtc}" 
+    												rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaDoutoradoCtc != 0}" />
+    											<h:outputText value="-" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaDoutoradoCtc == 0}" />
+    										</center>
+    									</td>
+    								</h:panelGroup>
+    							</tr>
+                            </h:panelGroup>
+							<tr>
+								<td>
+									<b><h:outputText value="Conceito"/></b>
+								</td>
+								
+								<td style="text-align: center; width: 10%">
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoCtc}" value="Aprovado" /></center>
+									<center><h:outputText rendered="#{!visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoCtc}" value="Não Aprovado" /></center>
+								</td>
+								
+								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+									<td style="text-align: center; width: 10%">
+										<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaDoutoradoCtcB==1}" value="Aprovado" /></center>
+										<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaDoutoradoCtcB==0}" value="Não Aprovado" /></center>
+										<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaDoutoradoCtcB==2}" value="Sem Informação" /></center>
+										
+																			
+									</td>
+								</h:panelGroup>
+							</tr>
+						</table>
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.avaliacaoPrograma}">
+			
+				<div class="form-container">
+					<table class="listagem">
+						<thead class="header">
+							<tr>
+								<td></td>
+								<td style="text-align: center"><b>Avaliação</b></td>
+								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+									<td style="text-align: center"><b>Reconsideração</b></td>
+								</h:panelGroup>
+							</tr>
+						</thead>
+						<tr>
+							<td>
+								<b><h:outputText value="Nota"/></b>
+							</td>
+							<td style="text-align: center; width: 10%">
+								<center><h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.notaCtc}" /></center>
+							</td>
+							
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+								<td style="text-align: center; width: 10%">
+									<center>
+										<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestradoCtc}" 
+											rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestradoCtc != 0}"/>
+										<h:outputText value="-" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestradoCtc == 0}" />
+									</center>
+								</td>
+							</h:panelGroup>
+						</tr>
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.exibiDesmembramentoCursoCTC or visualizacaoAvaliacaoMBean.exibiDesmembramentoCursoReconsideracaoCTC}">
+							<tr>
+								<td><b><h:outputText value="Descredenciar curso de doutorado?" /></b></td>
+								<td style="text-align: center; width: 10%">
+									<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.exibiDesmembramentoCursoCTC}">
+										<h:outputText value="SIM" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.notaCtc &lt;= 3}" />
+										<h:outputText value="NÃO" rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.notaCtc &gt; 3}" />
+									</h:panelGroup>
+									<h:outputText value="-" rendered="#{!visualizacaoAvaliacaoMBean.exibiDesmembramentoCursoCTC}" />
+								</td>
+								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+									<td style="text-align: center; width: 10%">
+										<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.exibiDesmembramentoCursoReconsideracaoCTC}">
+											<h:outputText value="SIM" rendered="#{visualizacaoAvaliacaoMBean.fichaPrograma.desmembramentoCursoReconsideracaoCtc}" />
+											<h:outputText value="NÃO" rendered="#{!visualizacaoAvaliacaoMBean.fichaPrograma.desmembramentoCursoReconsideracaoCtc}" />
+										</h:panelGroup>
+										<h:outputText value="-" rendered="#{!visualizacaoAvaliacaoMBean.exibiDesmembramentoCursoReconsideracaoCTC}" />
+									</td>
+								</h:panelGroup>
+							</tr>
+						</h:panelGroup>
+					</table>
+				</div>
+
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.avaliacaoMinterDinter and visualizacaoAvaliacaoMBean.existeReconsideracao}">
+			
+				<div class="form-container">
+					<table class="listagem">
+						<thead class="header">
+							<tr>
+								<td></td>
+								<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+									<td style="text-align: center"><b>Reconsideração</b></td>
+								</h:panelGroup>
+							</tr>
+						</thead>
+						<tr>
+							<td>
+								<b><h:outputText value="Conceito"/></b>
+							</td>
+							
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.obj.possuiMestrado}">
+								<td style="text-align: center; width: 10%">						
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaMestradoCtcB==1}" value="Aprovado" /></center>
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaMestradoCtcB==0}" value="Não Aprovado" /></center>
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaMestradoCtcB==2}" value="Sem Informação" /></center>
+								</td>
+							</h:panelGroup>
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.obj.possuiDoutorado}">
+								<td style="text-align: center; width: 10%">						
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaDoutoradoCtcB==1}" value="Aprovado" /></center>
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaDoutoradoCtcB==0}" value="Não Aprovado" /></center>
+									<center><h:outputText rendered="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.aprovadaDoutoradoCtcB==2}" value="Sem Informação" /></center>
+								</td>
+							</h:panelGroup>
+						</tr>
+					</table>
+				</div>
+
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{!visualizacaoAvaliacaoMBean.avaliacaoMinterDinter}">
+				<div class="form-container">
+					<div class="form-grid-1">
+						<b><h:outputText value="Justificativa da Avaliação:"/></b>
+					</div>
+					<div class="form-grid-4 break-word" style="text-align: justify;">
+						<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.justificativaCtc}"/>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracaoCTC &amp;&amp; visualizacaoAvaliacaoMBean.permiteProReitorVerReconsideracao}">
+				<div class="form-container">
+					<div class="form-grid-1">
+						<b><h:outputText value="Justificativa da Reconsideração:"/></b>
+					</div>
+					<div class="form-grid-4 break-word" style="text-align: justify;">
+						<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.justificativaCtc}"/>
+					</div>
+				</div>
+			</h:panelGroup>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+	<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.exibirHistoricoFicha}">
+		<rich:collapsiblePanel header="HISTÓRICO" switchType="client" expanded="false">
+			<div class="form-container">
+				<table class="listagem">
+					<thead class="header">
+						<tr>
+							<th>Usuário</th>
+							<th>Data - Hora</th>
+							<th>Situação</th>
+							<th>Host de acesso</th>
+						</tr>
+					</thead>
+					<ui:repeat value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.historico}" var="h">
+						<tr>
+							<td>
+								<h:outputText value="#{h.consultor.subPapel.pessoa.nmPessoa}"/>
+							</td>
+							<td>
+								<h:outputText value="#{h.dataSituacao}">
+									<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss"/>
+								</h:outputText>
+							</td>
+							<td>
+								<h:outputText value="#{h.tipo.descricao}"/>
+							</td>
+							<td>
+								<h:outputText value="#{h.ip}" rendered="#{h.ip != null}"/>
+								<h:outputText value="-" rendered="#{h.ip == null}"/>
+							</td>
+						</tr>
+					</ui:repeat>
+				</table>
+			</div>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+	<h:panelGroup rendered="#{not empty visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.diligenciasAvaliacao}">
+		<rich:collapsiblePanel header="DILIGÊNCIA(S) DA AVALIAÇÃO" switchType="client" expanded="false">
+			<div class="form-container">
+				<table class="listagem">
+						<thead>
+							<tr>
+								<th class="noSorter">Número/Ano Diligência</th>
+								<th>Tipo de Etapa</th>
+								<th>Fase da Etapa</th>
+								<th>Status da Diligência</th>
+								<th>Data de Cadastro</th>
+								<th>Tipo de Diligência</th>
+								<th class="noSorter"></th>
+							</tr>
+						</thead>
+						
+						<ui:repeat var="d" value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.diligenciasAvaliacao}">
+						
+							<tr>
+								<td>
+									<h:outputText value="#{d.diligencia.numeroAno}"/>
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.tipoEtapa.nmTipoEtapa}"/> 
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.subtipoEtapa.nmSubtipoEtapa}"/> 
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.nomeStatus}"/>
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.dataCadastro}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+								</td>
+								<td>
+									<h:outputText value="#{d.tiposSubDiligencia}" />
+								</td>
+								<td class="noSorter">
+									<h:link target="_blank" outcome="/avaliacao/diligencia/view/viewDiligenciaPopup?popup=true"
+										onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false" >
+										<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										<f:param name="diligencia" value="#{d.id}"/>
+										<f:param name="tipoDiligencia" value="#{d.tipoDiligencia}"/>
+									</h:link>
+								</td>
+								
+							</tr>
+						
+						</ui:repeat>
+					</table>
+			</div>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+	<h:panelGroup rendered="#{not empty visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.diligenciasCTC}">
+		<rich:collapsiblePanel header="DILIGÊNCIA(S) CTC" switchType="client" expanded="false">
+			<div class="form-container">
+				<table class="listagem">
+						<thead>
+							<tr>
+								<th class="noSorter">Número/Ano Diligência</th>
+								<th>Tipo de Etapa</th>
+								<th>Subtipo de Etapa</th>
+								<th>Status da Diligência</th>
+								<th>Data de Cadastro</th>
+								<th>Tipo de Diligência</th>
+								<th class="noSorter"></th>
+							</tr>
+						</thead>
+						
+						<ui:repeat var="d" value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.diligenciasCTC}">
+						
+							<tr>
+								<td>
+									<h:outputText value="#{d.diligencia.numeroAno}"/>
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.tipoEtapa.nmTipoEtapa}"/>
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.subtipoEtapa.nmSubtipoEtapa}"/>
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.nomeStatus}"/>
+								</td>
+								<td>
+									<h:outputText value="#{d.diligencia.dataCadastro}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+								</td>
+								<td>
+									<h:outputText value="#{d.tiposSubDiligencia}" />
+								</td>
+								<td class="noSorter">
+									<h:link target="_blank" outcome="/avaliacao/diligencia/view/viewDiligenciaPopup?popup=true" 
+										onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+										<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										<f:param name="diligencia" value="#{d.id}"/>
+										<f:param name="tipoDiligencia" value="#{d.tipoDiligencia}"/>
+									</h:link>
+								</td>
+								
+							</tr>
+						
+						</ui:repeat>
+					</table>
+			</div>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+	<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.avaliacaoPrograma and visualizacaoAvaliacaoMBean.relatorioArea != null }">
+		<rich:collapsiblePanel header="RELATÓRIO DE AVALIAÇÃO DA ÁREA" switchType="client" expanded="false">
+			<div class="form-grid-4">
+				<h:commandLink value="#{visualizacaoAvaliacaoMBean.relatorioArea.arquivo.nome}" 
+					actionListener="#{arquivoMBean.recuperaArquivo(visualizacaoAvaliacaoMBean.relatorioArea.idDocumento)}" />
+			</div>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+	<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.avaliacaoPrograma and not empty visualizacaoAvaliacaoMBean.relatorioAreaReconsideracao}">
+		<rich:collapsiblePanel header="RELATÓRIO DE RECONSIDERAÇÃO DA ÁREA" switchType="client" expanded="false">
+			<div class="form-grid-4">
+				<h:commandLink value="#{visualizacaoAvaliacaoMBean.relatorioAreaReconsideracao.arquivo.nome}" 
+					actionListener="#{arquivoMBean.recuperaArquivo(visualizacaoAvaliacaoMBean.relatorioAreaReconsideracao.idDocumento)}" />
+			</div>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+	<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.existeReconsideracao}">
+		<rich:collapsiblePanel header="RECONSIDERAÇÃO" switchType="client" expanded="false">
+		
+			<div class="form-container">
+				<div class="titulo-demonstrativo">
+					<h:outputLabel value="Solicitação"/>
+				</div>
+				<div class="form-grid-4 break-word" style="text-align: justify;">
+					<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecer}"/>
+				</div>
+			</div>
+		
+			<br />
+		
+			<div class="form-container">
+				<div class="titulo-demonstrativo">
+					<h:outputLabel value="Parecer da Pró-reitoria"/>
+				</div>
+				<div class="form-grid-4 break-word" style="text-align: justify;">
+					<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerProReitor}"/>
+				</div>
+			</div>
+			
+			<br />
+			
+			<div class="form-container">
+			
+				<div class="titulo-demonstrativo">
+					<h:outputLabel value="Documentos Anexados a Reconsideração"/>
+				</div>
+				<h:panelGroup rendered="#{not empty visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.documentos}">
+					<table class="listagem">
+						<ui:repeat var="d" value="#{visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.documentos}">
+							<tr>
+								<td>
+									<h:commandLink action="#{arquivoMBean.recuperaArquivo(d.idDocumento)}" value="#{arquivoMBean.recuperaInformacoesArquivo(d.idDocumento).nome}"/>
+								</td>
+							</tr>
+						</ui:repeat>
+					</table>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{empty visualizacaoAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.documentos}">
+					<div class="form-grid-4 break-word" style="text-align: justify;">
+						<i><h:outputText value="Não foram anexados documentos a solicitação de reconsideração." /></i>
+					</div>
+				</h:panelGroup>
+			</div>
+		</rich:collapsiblePanel>
+	</h:panelGroup>
+	
+</ui:composition>
+</html>

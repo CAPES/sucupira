@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Item de Formulário</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.listaValorItemFormulario.gerenciar')}">
+					<div class="grid_16 painel">
+						<div class="area-legendas destaque">
+							<h:commandLink id="cadastro" action="#{listaValorItemMBean.preCadastrar()}">
+								<h:graphicImage value="/images/adicionar.png"/> 
+								Cadastrar Item de Formulário
+							</h:commandLink>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+		        <h:panelGroup layout="block" rendered="#{not empty listaValorItemMBean.listaValoresItem}" id="listagemItens">
+		        	<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel">
+		        			<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+						        	<h:graphicImage value="/images/ico-ativo.png"/>: Ativo
+						        </span>
+						        <span>
+						        	<h:graphicImage value="/images/ico-inativo.png"/>: Inativo
+						        </span>
+							</div>
+		        			
+		        			<br/>
+		        			
+		        			<div class="titulo listagem">
+								Itens de Formulário
+							</div>
+							
+		        			<div class="form-container">
+			        			<rich:dataTable id="regimesLetivos" style="width: 100%;" styleClass="listagem tablesorter"
+			        				value="#{listaValorItemMBean.model}" var="i">
+			        													
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Item de Formulário"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{i.nome}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+								        <f:facet name="header">
+									        <div align="left">
+									        	<h:outputText value="Situação"/>
+									        </div>
+								        </f:facet>
+								        <h:outputText value="Ativo" rendered="#{i.dataFim == null}"/>
+								        <h:outputText value="Inativo" rendered="#{i.dataFim != null}"/>
+							        </rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:link outcome="/coleta_online/listaValorItem/viewListaValorItem?popup=true&amp;idListaValorItem=#{i.id}" 
+											rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=600,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:link>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.listaValorItemFormulario.gerenciar')}">
+											<h:commandLink action="#{listaValorItemMBean.preAlterar()}" >
+												<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+											</h:commandLink>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{!segurancaMBean.isAutorizado('coletaOnline.listaValorItemFormulario.gerenciar') and segurancaMBean.isAutorizado('coletaOnline_ListaValorItemFormulario_ListarVisualizar')}">
+											<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+										</h:panelGroup>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('coletaOnline.listaValorItemFormulario.gerenciar')}">
+											<h:commandLink action="#{listaValorItemMBean.ativarDesativar()}" 
+												rendered="#{i.dataFim != null}" onclick="if(!ativarInformacao()) return false">
+												<h:graphicImage value="/images/ico-inativo.png" alt="Ativar" title="Ativar"/>
+											</h:commandLink>
+										
+											<h:commandLink action="#{listaValorItemMBean.ativarDesativar()}" 
+												rendered="#{i.dataFim == null}" onclick="if(!desativarInformacao()) return false" >
+												<h:graphicImage value="/images/ico-ativo.png" alt="Desativar" title="Desativar"/>
+											</h:commandLink>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{!segurancaMBean.isAutorizado('coletaOnline.listaValorItemFormulario.gerenciar') and segurancaMBean.isAutorizado('coletaOnline_ListaValorItemFormulario_ListarVisualizar')}">
+											<h:graphicImage value="/images/ico-inativo.png" rendered="#{i.dataFim != null}" alt="Ativar" title="Ativar"/>
+											<h:graphicImage value="/images/ico-ativo.png" rendered="#{i.dataFim == null}" alt="Desativar" title="Desativar"/>
+										</h:panelGroup>
+									</rich:column>
+					        	</rich:dataTable>
+					        	<sucupira:paginacao  valueMBean="#{listaValorItemMBean}" reRender="listagemItens" />
+					        	<div class="form-grid-4" align="center">
+					        		<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" action="#{listaValorItemMBean.cancelar()}" 
+										immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" />					        	
+					        	</div>
+					        </div>
+			        	</div>
+			        </div>
+		        </h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

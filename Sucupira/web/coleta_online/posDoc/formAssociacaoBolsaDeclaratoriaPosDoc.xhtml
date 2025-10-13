@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:ui="http://java.sun.com/jsf/facelets"
+			xmlns:h="http://java.sun.com/jsf/html"
+			xmlns:f="http://java.sun.com/jsf/core"
+			xmlns:rich="http://richfaces.org/rich"
+			xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_coleta.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Pós-Doc</li>
+			<li>Bolsa Declaratória</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo_portal">
+		<h:form id="form">
+			<div class="grid_16 painel">
+				<div class="area-legendas destaque">
+					<h:link styleClass="coleta" outcome="/coleta_online/posDoc/listagemManutencaoPosDoc">
+						<h:graphicImage value="/images/listagem.png"/>
+						Listar Pós-Doc
+					</h:link>
+				</div>
+			</div>
+
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">Identificação</div>
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b>Instituição de Ensino:</b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{associacaoBolsaDeclaratoriaPosDocMBean.obj.programaInstituicaoEnsino.instituicaoEnsino.nmPessoa}" />
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b>Programa:</b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{associacaoBolsaDeclaratoriaPosDocMBean.obj.programa.nome}" />
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b>Tipo de Documento:</b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{associacaoBolsaDeclaratoriaPosDocMBean.obj.pessoa.CPFouPassaporte.tipoIdentificadorRegistrado.dsTipoIdentificador}" />
+						</div>
+						<div class="form-grid-1">
+							<b>Número do Documento:</b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{associacaoBolsaDeclaratoriaPosDocMBean.obj.pessoa.CPFouPassaporte.numeroIdentificadorRegistradoFormatado}" />
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b>Nome:</b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{associacaoBolsaDeclaratoriaPosDocMBean.obj.pessoa.nmPessoa}" />
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b>Data de Nascimento:</b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{associacaoBolsaDeclaratoriaPosDocMBean.obj.pessoa.dtNascimento}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</div>
+						<div class="form-grid-1">
+							<b>Sexo:</b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{associacaoBolsaDeclaratoriaPosDocMBean.obj.pessoaFisica.descricaoTpGenero}" />
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b>Nacionalidade:</b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{associacaoBolsaDeclaratoriaPosDocMBean.obj.pessoa.pais.nmNacionalidade}" />
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1">
+							<b>E-mail:</b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{associacaoBolsaDeclaratoriaPosDocMBean.obj.pessoa.correioEletronico.dsCorreioEletronico}" />
+						</div>
+					</div>
+
+					<br/>
+					<h:panelGroup id="formBolsa">
+						<div class="titulo">
+							Bolsa Declaratória
+							<span><h:graphicImage value="/images/ico-help.png" title="N�o devem ser declaradas bolsas fomentadas pela Capes e pelo CNPq."/></span>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio" style="width: 90%">
+								<h:outputLabel value="Financiador (Documento)"/>
+								<h:selectOneMenu id="nomeFin" value="#{associacaoBolsaDeclaratoriaPosDocMBean.bolsaPosDoc.relacionamento.superPapel.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{associacaoBolsaDeclaratoriaPosDocMBean.financiadores}" />
+								</h:selectOneMenu>
+							</div>
+							<div class="form-grid-1" style="width: 1%">
+								<br/>
+								<span>
+									<h:graphicImage title="Caso o financiador desejado não esteja aparecendo na lista apresentada,
+										será necessário vincular o programa de fomento no item &#34;Financiador&#34; do #{associacaoBolsaDeclaratoriaPosDocMBean.moduloObjAtual.nome}."
+										value="/images/ico-help.png"/>
+								</span>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel for="inicioBolsa" value="Início da Bolsa"/>
+								<rich:calendar converter="dateConverter" id="inicioBolsa" datePattern="dd/MM/yyyy" inputStyle="width: 40%;" value="#{associacaoBolsaDeclaratoriaPosDocMBean.bolsaPosDoc.inicioBolsa}"
+									enableManualInput="true" title="Início da Bolsa" maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel for="fimBolsa" value="Fim da Bolsa"/>
+								<rich:calendar converter="dateConverter" id="fimBolsa" datePattern="dd/MM/yyyy" inputStyle="width: 40%;" value="#{associacaoBolsaDeclaratoriaPosDocMBean.bolsaPosDoc.fimBolsa}"
+								enableManualInput="true" title="Fim da Bolsa" maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" style="width: 15%;" id="add_coord" value="Inserir Bolsa" rendered="#{associacaoBolsaDeclaratoriaPosDocMBean.bolsaPosDoc.indexColecao == 0}"
+									action="#{associacaoBolsaDeclaratoriaPosDocMBean.adicionarBolsa}" />
+								<h:commandButton styleClass="btn" style="width: 15%;" id="altera_coord" value="Alterar Bolsa" rendered="#{associacaoBolsaDeclaratoriaPosDocMBean.bolsaPosDoc.indexColecao > 0}"
+									action="#{associacaoBolsaDeclaratoriaPosDocMBean.alterarBolsa}" />
+								&nbsp;
+								<h:commandButton styleClass="btn" style="width: 15%;" id="cancelar" value="Limpar Dados" >
+									<f:ajax listener="#{associacaoBolsaDeclaratoriaPosDocMBean.resetDadosBolsa}" render="formBolsa"/>
+								</h:commandButton>
+							</div>
+						</div>
+					</h:panelGroup>
+
+					<br/>
+					<h:panelGroup id="bolsas">
+						<div class="titulo">Bolsas Declaratórias</div>
+						<h:panelGroup rendered="#{empty associacaoBolsaDeclaratoriaPosDocMBean.controladorOrdemBolsa.itens.toArray()}">
+							<div class="form-container">
+								<i>Não existem bolsas declaratórias associadas ao Pós-Doc.</i>
+							</div>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{not empty associacaoBolsaDeclaratoriaPosDocMBean.controladorOrdemBolsa.itens.toArray()}">
+							<div class="area-legendas">
+								<span><h:graphicImage value="/images/alterar.png"/>: Alterar</span>
+								<span><h:graphicImage value="/images/remover.png"/>: Remover</span>
+							</div>
+
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>Financiador (Documento)</th>
+										<th>Período</th>
+										<th>Situação</th>
+										<th width="1%"></th>
+										<th width="1%"></th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat value="#{associacaoBolsaDeclaratoriaPosDocMBean.controladorOrdemBolsa.itens.toArray()}" var="bolsa">
+										<tr>
+											<td><h:outputText value="#{bolsa.objeto.relacionamento.superPapel.pessoa.nmPessoa}"/></td>
+											<td>
+												<h:outputText value="#{bolsa.objeto.inicioBolsa}">
+													<f:convertDateTime pattern="dd/MM/yyyy" />
+												</h:outputText> a
+												<h:outputText value="#{bolsa.objeto.fimBolsa}">
+													<f:convertDateTime pattern="dd/MM/yyyy" />
+												</h:outputText>
+											</td>
+											<td><h:outputText value="#{bolsa.objeto.dsSituacao}"/></td>
+											<td>
+												<h:commandLink action="#{associacaoBolsaDeclaratoriaPosDocMBean.preAlterarBolsa}">
+													<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar Bolsa Declaratória" />
+													<f:param name="nrOrdem" value="#{bolsa.nrOrdem}" />
+												</h:commandLink>
+											</td>
+											<td>
+												<h:commandLink action="#{associacaoBolsaDeclaratoriaPosDocMBean.removerBolsa}" onclick="return removerInformacao();">
+													<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover Bolsa Declaratória" />
+													<f:param name="nrOrdem" value="#{bolsa.nrOrdem}" />
+												</h:commandLink>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+					</h:panelGroup>
+
+					<br/>
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton action="#{associacaoBolsaDeclaratoriaPosDocMBean.cadastrarBolsas}" styleClass="btn" value="Cadastrar" />
+							<h:commandButton action="/coleta_online/posDoc/listagemManutencaoPosDoc" styleClass="btn" value="Cancelar" />
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

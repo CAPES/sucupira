@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+	
+	<ui:composition>
+		<table>
+			<tr>
+				<td colspan="5">
+					<div class="titulo cinza" style="text-transform: uppercase;">
+						<b><h:outputText value="Produções Intelectuais"/></b>
+					</div>
+				</td>
+			</tr>
+		</table>
+		
+		<table>
+			<c:forEach items="#{relatorioGeralPropostaMBean.obj.producoes}" var="producao">
+				<tr>
+					<td colspan="5" style="border-bottom: 1px solid #CCC; font-weight: bold; text-transform: uppercase;">
+						<h:outputText value="#{producao.nome}"/>
+					</td>
+				</tr>
+				
+				<tr>
+					<td style="width: 23%"><b><h:outputText value="Autor:"/></b></td>
+					<td colspan="4"><h:outputText value="#{producao.docente.pessoa.nome}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Tipo:"/></b></td>
+					<td colspan="4"><h:outputText value="#{producao.tipo.nome}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Subtipo:"/></b></td>
+					<td colspan="4"><h:outputText value="#{producao.subtipo.nome}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Data da produção:"/></b></td>
+					<td colspan="4">
+						<h:outputText value="#{producao.data}">
+							<f:convertDateTime pattern="dd/MM/yyyy"/>
+						</h:outputText>
+					</td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Destaque:"/></b></td>
+					<td colspan="4">
+						<h:outputText value="SIM" rendered="#{producao.destaque}"/>
+						<h:outputText value="NÃO" rendered="#{!producao.destaque}"/>
+					</td>
+				</tr>
+				
+				<tr><td colspan="5">&nbsp;</td></tr>
+			</c:forEach>
+		</table>
+	</ui:composition>
+</html>

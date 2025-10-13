@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+				<h2>Relatório de Consolidação de Docente</h2>
+				
+				<table>
+					<tr>
+						<td style="width: 18%;"><b><h:outputText value="Instituição de Ensino:"/></b></td>
+						<td colspan="2"><h:outputText value="#{relConsolidacaoDocenteMBean.programaIesAtual.instituicaoEnsino.nomeSigla}" /></td>
+					</tr>
+					
+					<tr>
+						<td><b><h:outputText value="Programa:"/></b></td>
+						<td colspan="2"><h:outputText value="#{relConsolidacaoDocenteMBean.programaIesAtual.programa.nome}" /> (<h:outputText value="#{relConsolidacaoDocenteMBean.programaIesAtual.programa.codigo}"/>)</td>
+					</tr>
+					
+					<tr>
+						<td><b><h:outputText value="Ano de Referência:"/></b></td>
+						<td colspan="2"><h:outputText value="#{relConsolidacaoDocenteMBean.anoReferencia}" /></td>
+					</tr>
+				</table>
+				
+				<br/>
+				<div class="form-container">
+					
+					<ui:repeat var="ies" value="#{relConsolidacaoDocenteMBean.resultadoConsulta.keySet().toArray()}">
+					
+						<table>
+							<tr>
+								<td colspan="3">
+									<div class="titulo cinza">
+										<b><h:outputText value="#{relConsolidacaoDocenteMBean.mapIdNomeIes.get(ies)}"/></b>
+									</div>
+								</td>
+							</tr>
+						</table>
+						
+						<ui:repeat var="item" value="#{relConsolidacaoDocenteMBean.resultadoConsulta.get(ies)}" varStatus="status">
+							<table>
+								<tr>
+									<td colspan="3">
+										<div class="titulo cinza">
+											<b>Docente:</b> <h:outputText value=" #{item.docente.nome}" />
+										</div>
+									</td>
+								</tr>
+							</table>
+							<div class="form-container">
+								<c:set value="#{relConsolidacaoDocenteMBean.mapDocenteQuantitativo[item.docente.id]}" var="quantitativoDocente" /> 
+								<table>
+									<tbody>
+										<tr>
+											<td class="caption" colspan="4">Atuação Acadêmica</td>
+										</tr>
+										<tr>
+											<td>
+												<b><h:outputText value="Orientação Mestrado Acadêmico: "/></b>
+												<h:outputText value="#{quantitativoDocente.qtOrientandoMestrado}" rendered="#{quantitativoDocente != null}" />
+												<h:outputText value="0" rendered="#{quantitativoDocente == null}" />
+											</td>
+											<td>
+												<b><h:outputText value="Orientação Mestrado Profissional: "/></b>
+												<h:outputText value="#{quantitativoDocente.qtOrientandoMestradoProf}" rendered="#{quantitativoDocente != null}" />
+												<h:outputText value="0" rendered="#{quantitativoDocente == null}" />
+											</td>
+											<td>
+												<b><h:outputText value="Orientação Doutorado: "/></b>
+												<h:outputText value="#{quantitativoDocente.qtOrientandoDoutorado}" rendered="#{quantitativoDocente != null}" />
+												<h:outputText value="0" rendered="#{quantitativoDocente == null}" />
+											</td>
+											<td>
+												<b><h:outputText value="Orientação Doutorado Profissional: "/></b>
+												<h:outputText value="#{quantitativoDocente.qtOrientandoDoutoradoProf}" rendered="#{quantitativoDocente != null}" />
+												<h:outputText value="0" rendered="#{quantitativoDocente == null}" />
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<b><h:outputText value="Produções Bibliográficas: "/></b>
+
+												<c:set value="#{relConsolidacaoDocenteMBean.quantidadeProducoesBibliografica[item.docente.relacionamentoPessoa.id]}" var="qtdProducaoBibli" />
+												
+												<h:outputText value="#{qtdProducaoBibli}" rendered="#{qtdProducaoBibli != null}" />
+												<h:outputText value="0" rendered="#{qtdProducaoBibli == null}" />
+											</td>
+											<td>
+												<b><h:outputText value="Produções Técnicas: "/></b>
+												
+												<c:set value="#{relConsolidacaoDocenteMBean.quantidadeProducoesTecnica[item.docente.relacionamentoPessoa.id]}" var="qtdProdTec" />
+												
+												<h:outputText value="#{qtdProdTec}" rendered="#{qtdProdTec != null}" />
+												<h:outputText value="0" rendered="#{qtdProdTec == null}" />
+											</td>
+											<td>
+												<b><h:outputText value="Produções Artísticas: " /> </b>
+												 
+												<c:set value="#{relConsolidacaoDocenteMBean.quantidadeProducoesArtistica[item.docente.relacionamentoPessoa.id]}" var="qtdProdArt" />
+												
+												<h:outputText value="#{qtdProdArt}" rendered="#{qtdProdArt != null}" />
+												<h:outputText value="0" rendered="#{qtdProdArt == null}" />
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<b><h:outputText value="Turmas Ministradas: "/></b>
+												<c:set value="#{relConsolidacaoDocenteMBean.quantidadeTurmas[item.docente.relacionamentoPessoa.id]}" var="qtdTurmas" /> 
+												<h:outputText value="#{qtdTurmas}" rendered="#{qtdTurmas != null}" />
+												<h:outputText value="0" rendered="#{qtdTurmas == null}" />
+											</td>
+											<td>
+												<b><h:outputText value="Projetos de Pesquisa: " /> </b>
+												
+												<c:set value="#{relConsolidacaoDocenteMBean.quantidadeProjetosPesquisa[item.docente.id]}" var="qtdProjetos" />
+												 
+												<h:outputText value="#{qtdProjetos}" rendered="#{qtdProjetos != null}" />
+												<h:outputText value="0" rendered="#{qtdProjetos == null}" />
+											</td>
+										</tr>
+										<tr><td>&nbsp;</td></tr>
+									</tbody>
+								</table>
+								<br/>
+							</div>
+						</ui:repeat>
+					</ui:repeat>
+				</div>
+		</ui:define>
+	</ui:composition>
+
+</html>

@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:c="http://java.sun.com/jsp/jstl/core">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+		
+		<ui:define name="topo">
+			<script src="https://unpkg.com/@yaireo/tagify"></script>
+			<script src="https://unpkg.com/@yaireo/tagify/dist/tagify.polyfills.min.js"></script>
+			<link href="https://unpkg.com/@yaireo/tagify/dist/tagify.css" rel="stylesheet" type="text/css" />
+			<style>
+				.tooltip {
+				    position: relative;
+				    display: inline-block;
+				    border:2px dashed red;  
+  					padding:0.03em 0.25em;
+				    background-color: rgba(255, 0, 0, 0.2);
+				}
+				
+				.tooltip .tooltiptext {
+				    visibility: hidden;
+				    width: 200px;
+				    background-color: #555;
+				    color: #fff;
+				    text-align: center;
+				    border-radius: 6px;
+				    padding: 5px 0;
+				    position: absolute;
+				    z-index: 1;
+				    bottom: 125%;
+				    left: 50%;
+				    margin-left: -100px;
+				    opacity: 0;
+				    transition: opacity 0.3s;
+				}
+				
+				.tooltip .tooltiptext::after {
+				    content: "";
+				    position: absolute;
+				    top: 100%;
+				    left: 50%;
+				    margin-left: -5px;
+				    border-width: 5px;
+				    border-style: solid;
+				    border-color: #555 transparent transparent transparent;
+				}
+				
+				.tooltip:hover .tooltiptext {
+				    visibility: visible;
+				    opacity: 1;
+				}		
+			</style>
+		</ui:define>
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Modelos de treinamento</li>
+			</sucupira:linkModulo>		
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<div class="titulo">
+							Dados Gerais
+						</div>
+						
+						<div class="area-legendas" style="text-align: left;">
+							<h4>Importante:</h4>
+							<ul>
+								<li>As informações abaixo criarão um modelo para identificar a presença dos termos listados nas ficha de avaliação;</li>
+								<li>Caso não deseje criar seu próprio modelo, as ficha de avaliação serão analisadas baseado no modelo padrão contido no DAVi-Analisador;</li>
+								<li>O algoritmo utilizado na análise necessida de um grande volume de expressões para uma melhor acurácia. Portanto, quanto mais sentenças forem adicionadas ao modelo melhor será o resultado;</li>
+								<li>Este modelo pode ser incrementado e alterado sem limites. As próximas análises utilizarão a versão mais recente cadastrada aqui;</li>
+								<li>A ordem das sentenças e termos de busca não são relevantes para o processo de treinamento;</li>
+								<li>Termos repetidos dentro da mesma categoria são removidos automaticamente;</li>
+							</ul>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2">	
+								<h:outputLabel for="nome" value="Modelo de treinamento:"/>
+								<h:selectOneMenu value="#{modeloAnaliseFichaMBean.modeloTipoId}">
+									<f:selectItem itemValue="0" itemLabel="Selecione o modelo" itemDisabled="true"/>
+									<f:selectItems value="#{modeloAnaliseFichaMBean.modelosTipo}" var="m" itemLabel="#{m.tipoAnalise.nome} - #{m.modeloAnalise.nome}" itemValue="#{m.id}"/>
+									<a4j:ajax event="change" listener="#{modeloAnaliseFichaMBean.atualizaModeloSelecionado}" render="modeloPanel" status="status"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<br />
+						
+						<div class="titulo">
+							Modelo <h:graphicImage value="/images/ico-help.png" title="As sentenças abaixo compõe o modelo de treinamento utilizado para análise das fichas de avaliação." />
+						</div>
+						
+						<div class="area-legendas" style="text-align: left;">
+							<h4>Instruções de uso:</h4>
+							<ul>
+								<li>Adicionar sentenças ao modelo: Preencha o campo 'Sentença' e clicando no símbolo <h:graphicImage value="/images/adicionar.png" title="Adicionar"/> 'Adicionar';</li>
+								<li>Alterar sentenças do modelo: Clique no símbolo <h:graphicImage value="/images/alterar.png" title="Alterar"/> 'Alterar' correspondente a sentença que deseja alterar, 
+									preenchendo o campo 'Sentença' com o valor seleciona. A partir desse ponto segui o mesmo procedimento que a opção 'Adicionar sentença ao modelo';</li>
+								<li>Excluir sentença do modelo: Clique no símbolo <h:graphicImage value="/images/remover.png" title="Remover"/> 'Remover' correspondente a sentença que deseja alterar,
+									e confirme a operação na caixa de diálogo exibida;</li>
+								<li>Adicionar termo de busca: No campo correspondente a categoria, digite os termos desejados separando-os com vírgula para adicionar a lista;</li>
+								<li>Remover termo de busca: No campo correspondente a categoria, clique no simbolo 'X' ao lado do termo para remove-lo;</li>
+							</ul>
+						</div>
+						
+						<br />
+						
+						<h:panelGroup id="modeloPanel">
+							<h:dataTable styleClass="listagem" columnClasses="coluna_icone,coluna_primaria,coluna_icone,coluna_icone" 
+								value="#{modeloAnaliseFichaMBean.modeloList}" var="modelo" rendered="#{not empty modeloAnaliseFichaMBean.modeloList}">
+								
+								<h:column>
+									<f:facet name="header">
+										#
+									</f:facet>
+									<h:outputText value="#{modeloAnaliseFichaMBean.modeloList.rowIndex + 1}"/>
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										Sentença
+									</f:facet>
+									<h:outputText value="#{modelo.sentencaView}" escape="false"/>
+								</h:column>
+								<!-- 
+									<h:column>
+										<h:commandLink action="#{modeloAnaliseFichaMBean.alteraFrase()}">
+											<h:graphicImage value="/images/alterar.png" title="Alterar"/>
+											<f:param name="index" value="#{modeloAnaliseFichaMBean.modeloList.rowIndex}" />
+										</h:commandLink>
+									</h:column>
+									
+									<h:column>
+										<h:commandLink action="#{modeloAnaliseFichaMBean.removeFrase()}" onclick="if(!removerInformacao()) return false;">
+											<h:graphicImage value="/images/remover.png" title="Remover"/>
+											<f:param name="index" value="#{modeloAnaliseFichaMBean.modeloList.rowIndex}" />
+										</h:commandLink>
+									</h:column>
+								 -->
+							</h:dataTable>
+							
+							<div class="form-container">
+								<div class="form-grid-4">	
+									<h:outputLabel for="addModelo" value="Sentença:"/>
+									<h:inputTextarea id="addModelo" rows="5" value="#{modeloAnaliseFichaMBean.frase}"/>
+								</div>
+							</div>
+							
+							<br />
+							<h:panelGroup rendered="#{not empty modeloAnaliseFichaMBean.categorias}">
+								<div class="titulo-demonstrativo">
+									Termos de Busca 
+									<h:graphicImage value="/images/ico-help.png" 
+										title="Nos campos abaixo adicione os termos contidos nas sentenças que devem ser identificados na análise das fichas de avaliação. Os termos são separados por vírgula." />
+								</div>
+								
+								<c:forEach items="#{modeloAnaliseFichaMBean.categorias}" var="c">
+									<div class="form-container">
+										<div class="form-grid-4">	
+											<h:outputLabel for="#{c}" value="#{c}"/>
+											<h:inputText id="#{c}" value="#{modeloAnaliseFichaMBean.categoria[c]}"/>
+										</div>
+									</div>
+									<h:outputScript>
+								        var inputBabWord = document.getElementById('form:#{c}'),
+									    tagifyBadWord = new Tagify(inputBabWord,{
+									    	editTags: 0,
+									    	callbacks: {
+									    	    "add": (e) => adicionaTag('#{c}',e.detail.data.value),
+									    	    "remove": (e) => removeTag('#{c}',e.detail.data.value)
+									    	  }
+									    })
+								    </h:outputScript>
+								</c:forEach>
+							</h:panelGroup>
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" style="width: 15%; height: 10%;" 
+										action="#{modeloAnaliseFichaMBean.adicionaFrase()}" value="Adicionar" />
+									<h:commandButton styleClass="btn" style="width: 15%; height: 10%;" onclick="if(!cancelarOperacao()) return false"
+										action="#{modeloAnaliseFichaMBean.cancelaFrase()}"  value="Cancelar"/>
+								</div>
+							</div>
+							<br />
+							<!-- 
+							<hr />
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;" value="Salvar"
+										action="#{modeloAnaliseFichaMBean.cadastrar}" />
+	
+									<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{modeloAnaliseFichaMBean.cancelar()}"
+										immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+	
+								</div>
+							</div>
+							 -->
+						</h:panelGroup>
+						
+					</div>
+				</div>
+				<a4j:jsFunction name="adicionaTag" actionListener="#{modeloAnaliseFichaMBean.addTag}">
+					<a4j:param name="categoria"></a4j:param>
+					<a4j:param name="palavra"></a4j:param>
+				</a4j:jsFunction>
+				<a4j:jsFunction name="removeTag" actionListener="#{modeloAnaliseFichaMBean.deleteTag}">
+					<a4j:param name="categoria"></a4j:param>
+					<a4j:param name="palavra"></a4j:param>
+				</a4j:jsFunction>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_coleta.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Docente</li>
+			<li>Afastamento Docente</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo_portal">
+		<h:form id="form">
+		    <div class="form-grid-4">
+				<h:messages for="dtInicio" errorClass="mensagem erro"/>
+			</div>
+			<div class="form-grid-4">
+				<h:messages for="dtFim" errorClass="mensagem erro"/>
+			</div>
+			
+				<div class="grid_16 painel azul">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{manutencaoDocenteMBean.entrarListagem}"  >
+							<h:graphicImage value="/images/listagem.png" />
+							Listar Docentes
+						</h:commandLink>	
+					</div>
+				</div>
+				
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div  class="titulo_cinza" style="width: 32%; ">
+							<h:commandLink id="aba1" value="Dados Básicos(1)" style="text-decoration:none;" action="#{docenteAfastamentoMBean.entrarAlteracaoDadosPessoais}" /> 
+						</div>&nbsp;
+						<div  class="titulo_cinza" style="width: 32%; ">
+							<h:commandLink id="aba2" style="text-decoration:none;" action="#{docenteAfastamentoMBean.entrarCadastroQuantitativoDocente}"
+						 		value="Atuação Acadêmica(2)" /> 
+					 	</div>
+						<div  class="titulo_azul" style="width: 33%; ">
+							Afastamento Docente(3)
+						</div>
+					
+						<div style="float:left;"></div>
+						
+						<h:panelGroup id="campos_afastamento">
+							<div class="form-grid-2">
+								<h:messages for="add_afastamento" errorClass="mensagem erro"/>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio" style="width: 60%;">
+									<h:outputLabel value="Motivo do Afastamento:" />
+									<h:selectOneMenu id="combomotivo" value="#{docenteAfastamentoMBean.obj.motivoAfastamento.id}" >
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems value="#{docenteAfastamentoMBean.comboMotivoAfastamento}" />
+										<f:ajax render="comboIesAfastamento" listener="#{docenteAfastamentoMBean.alterarVisualizacaoIes}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							<h:panelGroup id="comboIesAfastamento">
+								<h:panelGroup rendered="#{docenteAfastamentoMBean.exibirComboIes}">
+									<div class="form-container">
+										<div class="form-grid-1 obrigatorio" style="width: 54%;">
+											<h:outputLabel value="Instituição de Ensino Superior do Afastamento:"/>
+											<sucupira:autocomplete
+												value="#{docenteAfastamentoMBean.obj.iesAfastamento.nmPessoa}"
+												valueId="#{docenteAfastamentoMBean.obj.iesAfastamento.id}"
+												completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteAllInstituicoes}"
+												reRender=":form:campos_afastamento">											
+											</sucupira:autocomplete>
+										</div>
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio" style="width: 25%;">
+									<h:outputLabel value="Início do Afastamento:" />
+									<rich:calendar converter="dateConverter"  enableManualInput="true" maxlength="10"
+										inputStyle="width:80%;"
+										value="#{docenteAfastamentoMBean.obj.dataInicioAfastamento}"
+										popup="true" datePattern="dd/MM/yyyy" id="dtInicio" title="Data de Início do Afastamento"
+										oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+								<div class="form-grid-1" style="width: 25%;">
+									<h:outputLabel value="Fim do Afastamento:" />
+									<rich:calendar converter="dateConverter"  enableManualInput="true" maxlength="10"
+										inputStyle="width:80%;"
+										value="#{docenteAfastamentoMBean.obj.dataFimAfastamento}"
+										popup="true" datePattern="dd/MM/yyyy" id="dtFim" title="Data de Fim do Afastamento"
+										oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+							</div>
+							&nbsp;
+							<div>
+								<div class="form-grid-1 obrigatorio" style="width: 99%; text-align: center;">
+									<h:commandButton styleClass="btn" id="add_afastamento"
+										value="#{docenteAfastamentoMBean.alterar ? 'Alterar Afastamento' : 'Cadastrar Afastamento'}" >
+										
+										<a4j:ajax listener="#{docenteAfastamentoMBean.cadastrar}" execute=":form:campos_afastamento" render="@form"/>								
+									</h:commandButton>
+								</div>
+							</div>
+							&nbsp;
+						</h:panelGroup>
+						
+						<h:panelGroup id="lista_afastamentos">
+						
+							<c:if test="#{not empty docenteAfastamentoMBean.afastamentosDocente}">
+								
+								<div class="area-legendas">
+									<span>
+		        						<h:outputText value="Legenda:"/>
+		        					</span>	
+									<span>
+										<h:graphicImage value="/images/alterar.png" /> : Alterar
+										<h:graphicImage value="/images/remover.png" /> : Remover
+									</span>
+								</div>
+								
+								<table class="listagem" >
+									<caption>Afastamentos Cadastrados</caption>
+									<thead>
+										<tr>
+											<th>Motivo do Afastamento</th>
+											<th>Data de Início</th>
+											<th>Data de Fim</th>
+											<th>Instituição de Ensino Superior do Afastamento</th>
+											<th/>
+											<th/>
+										</tr>
+									</thead>
+									<tbody>
+										<c:forEach items="#{docenteAfastamentoMBean.afastamentosDocente}" var="item" >
+											<tr>
+												<td>
+													<h:outputText value="#{item.motivoAfastamento.denominacao}" >
+														<f:convertDateTime pattern="dd/MM/yyyy" />
+													</h:outputText>
+												 </td>
+												<td>
+													<h:outputText value="#{item.dataInicioAfastamento}" >
+														<f:convertDateTime pattern="dd/MM/yyyy" />
+													</h:outputText> 
+												</td>
+												<td>
+													<h:outputText value="#{item.dataFimAfastamento}" >
+														<f:convertDateTime pattern="dd/MM/yyyy" />
+													</h:outputText> 
+												</td>
+												<td>
+													<h:outputText value="#{not empty item.iesAfastamento.nmPessoa ? item.iesAfastamento.nmPessoa : ' - '}" />													
+												</td>
+												<td width="1%">
+													<h:commandLink>
+														<h:graphicImage value="/images/alterar.png" />
+														<f:ajax listener="#{docenteAfastamentoMBean.preAlterarAfastamento(item.id)}" render=":form:campos_afastamento"/>
+													</h:commandLink>
+												</td>
+												<td width="1%">
+													<h:commandLink onclick="return removerInformacao();" >
+														<h:graphicImage value="/images/remover.png" />
+														<f:ajax listener="#{docenteAfastamentoMBean.removerAfastamento(item.id)}" render=":form:campos_afastamento :form:lista_afastamentos"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</c:forEach>
+									</tbody>
+								</table>
+								&nbsp;
+							</c:if>
+						
+						</h:panelGroup>
+						<div class="form-container" style="text-align: center;">
+							<div class="btn-group">
+								<h:commandButton action="#{docenteAfastamentoMBean.entrarCadastroQuantitativoDocente}"
+						 			value="&#60;&#60; Voltar" styleClass="btn" /> 
+								<h:commandButton value="Cancelar" styleClass="btn" onclick="return cancelarOperacao();" 
+									action="#{manutencaoDocenteMBean.voltarListagem}"/>
+								&nbsp;
+								<h:commandButton
+									action="#{docenteAfastamentoMBean.concluirCadastro}"
+									id="btnConcluir" value="Concluir" styleClass="btn" />
+							</div>
+						</div>
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition>
+		<div class="form-container">
+			<br/>
+			<table class="listagem">
+				<thead class="header">
+					<tr>
+						<td><b>Quesitos de Avaliação</b></td>
+						<td><b>Peso</b></td>
+						<td><b>Avaliação</b></td>
+						<h:panelGroup rendered="#{preenchimentoFichaAvaliacaoMBean.existeDiligenciaFicha}">
+							<td><b>Avaliação após diligência</b></td>
+						</h:panelGroup>
+					</tr>
+				</thead>
+				<a4j:repeat var="q" value="#{preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQuesitos}">
+					<tr>
+						<td>
+							<h:outputText value="#{q.quesito.quesito.nome}"/>
+						</td>
+						
+						<td style="text-align: center; width: 5%">
+							<h:outputText value="#{q.quesito.peso}" rendered="#{q.quesito.peso > 0}"/>
+							<b><h:outputText value=" - " rendered="#{q.quesito.peso == 0}"/></b>
+						</td>
+						
+						<td width="15%">
+							<h:outputText value="#{q.conceitoComissao.nome}" rendered="#{q.conceitoComissao.id > 0}"/>
+							<b><h:outputText value=" - " rendered="#{q.conceitoComissao.id == 0}"/></b>
+						</td>
+						<h:panelGroup rendered="#{preenchimentoFichaAvaliacaoMBean.existeDiligenciaFicha}">
+							<td width="15%">
+								<h:outputText value="#{q.conceitoComissaoAposDiligencia.nome}" rendered="#{q.conceitoComissao.id > 0}"/>
+								<b><h:outputText value=" - " rendered="#{q.conceitoComissaoAposDiligencia.id == 0}"/></b>
+							</td>
+						</h:panelGroup>
+					</tr>
+				</a4j:repeat>
+			</table>
+		</div>
+		
+		<h:panelGroup id="tendenciaDominante">
+			<h:panelGroup rendered="#{preenchimentoFichaAvaliacaoMBean.exibeTendenciaDominante}">
+				<div class="form-container" style="padding-left: 65%;">
+					<div class="form-grid-1" style="width: 60%;">
+						<b><h:outputText value="Tendência Dominante:"/></b>
+					</div>
+					<div class="form-grid-1">
+						<b> #{preenchimentoFichaAvaliacaoMBean.calculaTendenciaDominanteQuesitos()} </b>
+					</div>
+				</div>
+			</h:panelGroup>
+		</h:panelGroup>
+		
+		<h:panelGroup rendered="#{!preenchimentoFichaAvaliacaoMBean.avaliacaoPrograma}">
+		
+			<h:panelGroup layout="block" styleClass="form-container" id="notas" rendered="#{preenchimentoFichaAvaliacaoMBean.obj.possuiMestrado}">
+				<h4 class="titulo-demonstrativo">Mestrado</h4>
+				
+				<h:panelGroup rendered="#{!preenchimentoFichaAvaliacaoMBean.existeDiligenciaFicha}">
+					<div class="form-container">
+						<div class="form-grid-1">
+							<h:outputText value="Aprovar?"/>
+								<h:selectOneMenu value="#{preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaB}" id="comboAprovado">
+	<!--							Alteração revertida atrealada a tarefa 54171, que poderá ser tratada posteriormente-->
+									<f:selectItem itemLabel="&#45;&#45; SELECIONE &#45;&#45;" itemValue="2" />
+									<f:selectItem itemLabel="Não aprovado" itemValue="0" />
+									<f:selectItem itemLabel="Aprovado" itemValue="1" />
+							</h:selectOneMenu>
+						</div>
+						
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{preenchimentoFichaAvaliacaoMBean.existeDiligenciaFicha}">
+					<div class="form-container">
+						<table class="listagem">
+							<thead class="header">
+								<tr>
+									<td></td>
+									<td style="text-align: center"><b>Avaliação</b></td>
+									<td style="text-align: center"><b>Avaliação após diligência</b></td>
+								</tr>
+							</thead>
+							<tr>
+								<td><b><h:outputText value="Conceito" /></b></td>
+			
+								<td style="text-align: center; width: 10%">
+									<h:selectOneMenu value="#{preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaB}" id="comboAprovado2">
+										<f:selectItem itemLabel="&#45;&#45; SELECIONE &#45;&#45;" itemValue="2" />
+										<f:selectItem itemLabel="Não aprovado" itemValue="0" />
+										<f:selectItem itemLabel="Aprovado" itemValue="1" />
+									</h:selectOneMenu>
+								</td>
+			
+								<td style="text-align: center; width: 10%">
+									<h:selectOneMenu value="#{preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaAposDiligenciaB}" id="comboAprovadoMestrado">
+										<f:selectItem itemLabel="&#45;&#45; SELECIONE &#45;&#45;" itemValue="2" />
+										<f:selectItem itemLabel="Não aprovado" itemValue="0" />
+										<f:selectItem itemLabel="Aprovado" itemValue="1" />
+									</h:selectOneMenu>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<h:panelGroup layout="block" styleClass="form-container" id="notasDoutorado" rendered="#{preenchimentoFichaAvaliacaoMBean.obj.possuiDoutorado}">
+				<h4 class="titulo-demonstrativo">Doutorado</h4>
+				
+				<h:panelGroup rendered="#{!preenchimentoFichaAvaliacaoMBean.existeDiligenciaFicha}">
+					<div class="form-container">
+						<div class="form-grid-1">
+							<h:outputText value="Aprovar?"/>
+							<h:selectOneMenu value="#{preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoB}"  id="comboAprovadoD">
+								<f:selectItem itemLabel="&#45;&#45; SELECIONE &#45;&#45;" itemValue="2" />
+								<f:selectItem itemLabel="Não aprovado" itemValue="0" />
+								<f:selectItem itemLabel="Aprovado" itemValue="1" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{preenchimentoFichaAvaliacaoMBean.existeDiligenciaFicha}">
+					<div class="form-container">
+						<table class="listagem">
+							<thead class="header">
+								<tr>
+									<td></td>
+									<td style="text-align: center"><b>Avaliação</b></td>
+									<td style="text-align: center"><b>Avaliação após diligência</b></td>
+								</tr>
+							</thead>
+							<tr>
+								<td><b><h:outputText value="Conceito" /></b></td>
+			
+								<td style="text-align: center; width: 10%">
+									<h:selectOneMenu value="#{preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoB}"  id="comboAprovadoD2">
+										<f:selectItem itemLabel="&#45;&#45; SELECIONE &#45;&#45;" itemValue="2" />
+										<f:selectItem itemLabel="Não aprovado" itemValue="0" />
+										<f:selectItem itemLabel="Aprovado" itemValue="1" />
+									</h:selectOneMenu>
+								</td>
+			
+								<td style="text-align: center; width: 10%">
+								<h:selectOneMenu value="#{preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.aprovadaDoutoradoAposDiligenciaB}" id="comboAprovadoDoutorado">
+									<f:selectItem itemLabel="&#45;&#45; SELECIONE &#45;&#45;" itemValue="2" />
+									<f:selectItem itemLabel="Não aprovado" itemValue="0" />
+									<f:selectItem itemLabel="Aprovado" itemValue="1" />
+									</h:selectOneMenu>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</h:panelGroup>
+				
+				
+			</h:panelGroup>
+		
+		</h:panelGroup>
+		
+		<h:panelGroup id="notaProgramas" rendered="#{preenchimentoFichaAvaliacaoMBean.avaliacaoPrograma}">
+			<div class="form-container">
+			
+				<h:panelGroup layout="block" styleClass="form-container" rendered="#{preenchimentoFichaAvaliacaoMBean.obj.possuiDoutorado}">
+					<br/>
+					<div class="form-grid-1" style="width: 2%;">
+						<h:selectBooleanCheckbox value="#{preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.programaElegivel}" 
+							valueChangeListener="#{preenchimentoFichaAvaliacaoMBean.selecionaProgramaElegivel}">
+							<a4j:ajax event="change" execute="@form" render="tabs notas" />
+						</h:selectBooleanCheckbox>
+					</div>
+					<div class="form-grid-2">
+						<h:outputText value="Programa Elegível para nota 6 ou 7?"/>
+					</div>
+				</h:panelGroup>
+				
+				<div class="form-grid-1">
+					<h:outputText value="Nota:"/>
+					<h:selectOneMenu value="#{preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.nota}" id="notasAvaliacaoPrograma">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{preenchimentoFichaAvaliacaoMBean.notasAvaliacao}"/>
+						<f:ajax event="change" listener="#{preenchimentoFichaAvaliacaoMBean.atualizaAprovacao}" render=":mensagensGeraisDoSistema"/>
+					</h:selectOneMenu>
+				</div>
+				
+			</div>
+		</h:panelGroup>
+		
+		<br/>
+		<div class="form-container obrigatorio">
+			<div class="form-grid-4">
+				<b><h:outputLabel for="justificativa" value="Justificativa da Avaliação:"/></b>
+				<h:inputTextarea id="justificativa" rows="15" maxlength="32000" lang="pt" 
+					value="#{preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.conceitoNota}"
+					onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+					onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+					onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');">
+					<f:ajax event="mouseout" execute="@this" render="buttons"
+							listener="#{preenchimentoFichaAvaliacaoMBean.validaJustificativaFichaAvaliacao}"/>
+				</h:inputTextarea>
+				Quantidade de caracteres digitados:
+				<span id="qtdJustificativa">${empty preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.conceitoNota.length() ? '0' : preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.conceitoNota.length()}</span>/32000
+			</div>
+		</div>
+		
+		<h:panelGroup rendered="#{preenchimentoFichaAvaliacaoMBean.existeDiligenciaFicha}">
+			<div class="form-container obrigatorio">
+				<div class="form-grid-4">
+					<b><h:outputLabel for="justificativaDiligencia" value="Justificativa da Avaliação Após Diligência:"/></b>
+					<h:inputTextarea id="justificativaDiligencia" rows="15" maxlength="32000" lang="pt" 
+						value="#{preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.conceitoNotaAposDiligencia}"
+						onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativaDiligencia');"
+						onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativaDiligencia');"
+						onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativaDiligencia');">
+						<f:ajax event="mouseout" execute="@this" render="buttons"
+								listener="#{preenchimentoFichaAvaliacaoMBean.validaJustificativaFichaAvaliacao}"/>
+					</h:inputTextarea>
+					Quantidade de caracteres digitados:
+					<span id="qtdJustificativaDiligencia">${empty preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.conceitoNotaAposDiligencia.length() ? '0' : preenchimentoFichaAvaliacaoMBean.obj.preenchimentoFicha.conceitoNotaAposDiligencia.length()}</span>/32000
+				</div>
+			</div>
+		</h:panelGroup>
+		
+		<h:panelGroup layout="block" styleClass="form-container" rendered="#{preenchimentoFichaAvaliacaoMBean.avaliacaoCursosNovos}" id="diligencia">
+			<div class="form-grid-1 " style="width: 2%;">
+				<h:selectBooleanCheckbox value="#{preenchimentoFichaAvaliacaoMBean.necessitaDiligencia}" id="checkDiligencia">
+				</h:selectBooleanCheckbox>
+			</div>
+			<div class="form-grid-1">
+				<h:outputLabel value="Necessita de Diligência"/>
+	        </div>
+		</h:panelGroup>
+
+		<h:form id="formModalConceito">
+			<div id="modalConceito" title="Nota Final">
+				<h:panelGroup id="resetnotas">
+					<div class="form-container">
+						<h:outputText
+							value="Foi selecionada a opção diligência. Esta ação apaga o campo da nota na ficha, caso esteja preenchido. Deseja realizar a operação?" />
+						<h:panelGroup layout="form-container">
+							<br />
+							<div class="form-grid-6" align="center">
+
+								<a4j:commandButton  styleClass="btn" style="width: 24% ;" value="Ok" action="#{preenchimentoFichaAvaliacaoMBean.resetNotas}">
+									<a4j:ajax execute="@this"  render="diligencia and notas" oncomplete="closeModal();"/>
+								</a4j:commandButton>
+								
+								<a4j:commandButton  value="Cancelar" styleClass="btn" style="width: 24%;" action="#{preenchimentoFichaAvaliacaoMBean.cancelarNecessidade}" >
+									<a4j:ajax execute="@this"  render="mudancaAreas and diligencia and notas" oncomplete="closeModal();"/>
+								</a4j:commandButton>
+
+							</div>
+						</h:panelGroup>
+	
+					</div>
+				</h:panelGroup>
+			</div>
+		</h:form>
+	
+		<script>
+			
+			 jQuery(getId("modalConceito")).dialog({
+					width: 450,
+					height: 150,
+					resizable: false,
+			    	modal: true,
+			        autoOpen: false
+			    });
+				function openModal(){
+					jQuery(getId("modalConceito")).dialog("open");
+				};
+				function closeModal(){
+					jQuery(getId("modalConceito")).dialog("close");
+				};
+		</script>
+	</ui:composition>
+</html>

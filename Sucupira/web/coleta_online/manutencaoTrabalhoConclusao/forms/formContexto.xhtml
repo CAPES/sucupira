@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:trabalhoConclusao="http://java.sun.com/jsf/composite/trabalhoConclusao">
+
+	<ui:composition template="/coleta_online/manutencaoTrabalhoConclusao/forms/baseFormTrabalhoConclusao.xhtml">
+		
+		<ui:define name="navigationTabs">
+			<trabalhoConclusao:navigationTabs nrAbaAtual="3"/>
+		</ui:define>
+		
+		<ui:define name="formContent">
+			<div class="form-container">
+				<div class="form-grid-2">
+					<h:outputLabel for="areaConc" value="Área de Concentração"/>
+					<h:selectOneMenu id="areaConc" value="#{manutencaoTrabalhoConclusaoMBean.obj.producao.areaConcentracao.id}">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{manutencaoTrabalhoConclusaoMBean.areasConcentracaoContexto}"/>
+						<f:ajax event="change" render="linhaPesq projPesq" listener="#{manutencaoTrabalhoConclusaoMBean.selecionaAreaConcentracaoContexto}" execute="@this" />
+					</h:selectOneMenu>
+				</div>
+			</div>
+			
+			<h:panelGroup layout="block" id="linhaPesq" styleClass="form-container">
+				<div class="form-grid-2">
+				
+					<div class="form-grid-1" style="margin-left: 0%; margin-top: 0%;">
+						<h:outputLabel for="linha" value="Linha de Pesquisa"/>
+					</div>
+					<div class="form-grid-1" style="margin-left: 0%; margin-top: -1%;">
+						<span >
+							<h:graphicImage value="/images/ico-help.png" title="A linha de pesquisa é considerada inativa quando sua data fim é menor que a data atual."/>
+							<br/>
+						</span>
+					</div>
+					<h:selectOneMenu id="linha" value="#{manutencaoTrabalhoConclusaoMBean.obj.producao.linhaPesquisa.id}">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{manutencaoTrabalhoConclusaoMBean.linhasPesquisaContexto}"/>
+						<f:ajax listener="#{manutencaoTrabalhoConclusaoMBean.selecionaLinhaPesquisaContexto}" execute="@this" event="change" render="projPesq"/>
+					</h:selectOneMenu>
+				</div>
+			</h:panelGroup>
+			
+			<br/>
+			<div class="form-container">
+				<div class="form-grid-1" style="text-align:left;width: 36%; margin-left: 0px;">
+					<h:outputLabel value="Considerar somente projetos em que o discente é associado?" />
+				</div>
+				<div class="form-grid-1" style="width: 3%; margin-left: 0px;">
+					<h:selectBooleanCheckbox id="somenteAssociadoDiscente" value="#{manutencaoTrabalhoConclusaoMBean.somenteAssociadoDiscente}">
+						<f:ajax event="click" render="projPesq" execute="somenteAssociadoDiscente projPesq" />
+					</h:selectBooleanCheckbox>
+				</div>
+			</div>
+			
+			<h:panelGroup layout="block" id="projPesq" styleClass="form-container">
+				<div class="form-grid-2">
+					<h:outputLabel for="projeto" value="Projeto de Pesquisa"/>
+					<h:selectOneMenu id="projeto" value="#{manutencaoTrabalhoConclusaoMBean.obj.producao.projeto.id}">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{manutencaoTrabalhoConclusaoMBean.projetosPesquisaContexto}"/>
+					</h:selectOneMenu>
+				</div>
+			</h:panelGroup>
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<trabalhoConclusao:navigationButtons nrAbaAtual="3"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

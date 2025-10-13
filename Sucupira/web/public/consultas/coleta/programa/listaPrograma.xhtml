@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+  <ui:define name="menu_navegacao">
+    <sucupira:migalhaPublico>
+      <li>Coleta CAPES</li>
+      <li><b>Dados Cadastrais do Programa</b></li>
+    </sucupira:migalhaPublico>
+  </ui:define>
+  <ui:define name="conteudo_publico">
+    <h:form id="form">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="conteudo-container">
+              <h1>Dados Cadastrais do Programa</h1>
+              <div class="conteudo">
+                <fieldset>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-8">
+                      <div class="form-group">
+                        <label class="control-label" onclick="check('form:checkInstituicao')">Instituição de Ensino Superior:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkInstituicao" value="#{programaPublicoMBean.checkInstituicao}" />
+                          </div>
+                          <sucupira:autocomplete id="inst" value="#{programaPublicoMBean.instituicaoEnsino.nmPessoa}"
+                            valueId="#{programaPublicoMBean.instituicaoEnsino.id}" onclick="check('form:checkInstituicao')"
+                            completionItemsMethod="#{instituicaoEnsinoMBean.autoCompletePublico}" styleInput="form-control" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-8">
+                      <div class="form-group">
+                        <label class="control-label">Programa:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkPrograma" value="#{programaPublicoMBean.checkPrograma}" />
+                          </div>
+                          <h:inputText class="form-control" value="#{programaPublicoMBean.nomePrograma}" onclick="check('form:checkPrograma')" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-8">
+                      <div class="form-group">
+                        <label class="control-label" onclick="check('checkAreaConhecimento')" for="autocompleteIes"> Área Básica: </label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox value="#{programaPublicoMBean.checkAreaConhecimento}" id="checkAreaConhecimento" />
+                          </div>
+                          <sucupira:autocomplete id="autocompleteAreaBasica" onclick="check('checkAreaConhecimento')"
+                            value="#{programaPublicoMBean.areaConhecimento.nome}" valueId="#{programaPublicoMBean.areaConhecimento.id}"
+                            completionItemsMethod="#{autocompleteMBean.areaConhecimento}" styleInput="form-control" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-8">
+                      <div class="form-group">
+                        <label class="control-label" onclick="check('checkAreaAv')" for="autocompleteAreaAv"> Área de Avaliação: </label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox value="#{programaPublicoMBean.checkAreaAvaliacao}" id="checkAreaAv" />
+                          </div>
+                          <sucupira:autocomplete id="autocompleteAreaAv" onclick="check('checkAreaAv')"
+                            value="#{programaPublicoMBean.areaAvaliacao.nome}" valueId="#{programaPublicoMBean.areaAvaliacao.id}"
+                            completionItemsMethod="#{autocompleteMBean.areaAvaliacao}" styleInput="form-control" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <h:panelGroup id="combo_conceito">
+                    <div class="row">
+                      <div class="col-xs-12 col-md-4">
+                        <div class="form-group">
+                          <label class="control-label" for="conceitoCurso">Nota do Curso: </label>
+                          <div class="input-group">
+                            <div class="input-group-addon">
+                              <h:selectBooleanCheckbox value="#{programaPublicoMBean.checkConceito}" id="checkConceito" />
+                            </div>
+                            <h:selectOneMenu value="#{programaPublicoMBean.conceitoCurso}" id="conceitoCurso"
+                              onchange="check('checkConceito')" style="width:25%" class="form-control">
+                              <f:selectItems value="#{programaPublicoMBean.comboCursoConceito}" />
+                            </h:selectOneMenu>
+                            <div class="bt-remove">
+                              <h:commandLink alt="Adicionar Conceito" id="add_conceito"> &#160; <span class="glyphicon glyphicon-plus"></span>
+                                <f:ajax listener="#{programaPublicoMBean.adicionarConceito}"
+                                  render="combo_conceito conceitosSelecionados" execute="combo_conceito" />
+                              </h:commandLink>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </h:panelGroup>
+                  <h:panelGroup id="conceitosSelecionados">
+                    <h:panelGroup rendered="#{not empty programaPublicoMBean.conceitos}">
+                      <div class="row">
+                        <div class="col-xs-1 col-md-1 table-responsive">
+                          <div class="resultados">
+                            <table class="table table-striped table-bordered">
+                              <ui:repeat value="#{programaPublicoMBean.conceitos}" var="con">
+                                <tr>
+                                  <td><h:outputText value="#{con}" /></td>
+                                  <td style="width: 1%;">
+                                    <h:commandLink onclick="return removerInformacao();">
+                                      <span class="glyphicon glyphicon-remove"></span>
+                                      <f:ajax listener="#{programaPublicoMBean.removerConceito(con)}"
+                                        render=":form:conceitosSelecionados" execute=":form:conceitosSelecionados" />
+                                    </h:commandLink></td>
+                                </tr>
+                              </ui:repeat>
+                            </table>
+                          </div>
+                        </div>
+                  	  </div>
+                    </h:panelGroup>
+                  </h:panelGroup>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-4">
+                      <div class="form-group">
+                        <label class="control-label">Situação do Programa:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkSituacao" value="#{programaPublicoMBean.checkSituacao}" />
+                          </div>
+                          <h:selectOneMenu id="situacao" onchange="check('form:checkSituacao')"
+                            value="#{programaPublicoMBean.idSituacao}" class="form-control">
+                            <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                            <f:selectItems value="#{comboBoxMBean.situacaoPrograma}" />
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-4">
+                      <div class="form-group">
+                        <label class="control-label">Modalidade:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox value="#{programaPublicoMBean.checkModalidade}" id="checkModalidade" />
+                          </div>
+                          <h:selectOneMenu value="#{programaPublicoMBean.idModalidade}" id="idModalidade"
+                            onchange="check('checkModalidade')" class="form-control">
+                            <f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+                            <f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 col-md-4">
+                      <div class="form-group">
+                        <label class="control-label" onclick="check('form:checkRegiao')">Região:</label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <h:selectBooleanCheckbox id="checkRegiao" value="#{programaPublicoMBean.checkRegiao}" />
+                          </div>
+                          <h:selectOneMenu id="regiao" onchange="check('form:checkRegiao')"
+                            value="#{programaPublicoMBean.idRegiao}" class="form-control">
+                            <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                            <f:selectItems value="#{programaPublicoMBean.comboRegiao}" />
+                            <f:ajax event="change" render="combo_uf" listener="#{programaPublicoMBean.selecionarRegiao}" />
+                          </h:selectOneMenu>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <h:panelGroup id="combo_uf">
+                    <div class="row">
+                      <div class="col-xs-12 col-md-4">
+                        <div class="form-group">
+                          <label class="control-label" onclick="check('form:combo_uf:checkUf')">UF:</label>
+                          <div class="input-group">
+                            <div class="input-group-addon">
+                              <h:selectBooleanCheckbox id="checkUf" value="#{programaPublicoMBean.checkUf}" />
+                            </div>
+                            <h:selectOneMenu id="uf" onchange="check('form:combo_uf:checkUf')"
+                              value="#{programaPublicoMBean.idUf}" class="form-control">
+                              <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                              <f:selectItems value="#{programaPublicoMBean.comboUf}" />
+                            </h:selectOneMenu>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </h:panelGroup>
+                  <div class="row">
+                    <div class="col-xs-12">
+                      <div class="form-group">
+                        <h:selectBooleanCheckbox value="#{programaPublicoMBean.checkSomenteMinterDinter}"
+                          id="checkSomenteMinterDinter" style="margin-right: 5px;"/>
+                        <h:outputLabel class="control-label" value="Apenas programas que possuem Projetos de Cooperação entre Instituições"/>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12">
+                      <div class="form-group">
+                        <h:selectBooleanCheckbox value="#{programaPublicoMBean.checkSomenteProgramaEmRede}"
+                          id="checkSomenteProgramaEmRede" style="margin-right: 5px;"/>
+                        <h:outputLabel class="control-label" value="Apenas programas em rede" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-xs-12 controles text-center">
+                      <div class="btn-group">
+                        <h:commandButton styleClass="btn btn-primary" id="consultar" value="Consultar">
+                          <a4j:ajax listener="#{programaPublicoMBean.consultar}" oncomplete="window.scrollTo(0, 0);" 
+                            execute="@form" render="listagemProgramas :mensagensGeraisDoSistema" status="resultado"/>
+                        </h:commandButton>
+                        <h:commandButton styleClass="btn btn-default" immediate="true" id="cancelar" value="Cancelar"
+                          action="#{programaPublicoMBean.cancelarColeta}" onclick="if(!cancelarOperacao()) return false" />
+                        <h:commandLink actionListener="#{programaPublicoMBean.gerarXLS}"
+                          styleClass="btn btn-success" id="gerarXLS" value="Gerar XLS" />
+                      </div>
+                    </div>
+                  </div>
+                  <a4j:status name="resultado">
+                  
+                  	<f:facet name="start">
+                  	  <div class="row">
+                  		 <div class="col-xs-12 col-md-12 text-center">
+                  			<h:graphicImage value="/images/loading.gif" alt="carregando" style="margin: 10px;"/>		
+                  		</div>
+                  	  </div>
+                  	</f:facet>
+                  	
+                  </a4j:status>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <div class="conteudo-container">
+              <div class="conteudo">
+                <h:panelGroup id="listagemProgramas">
+                  <a4j:status name="resultado">
+                  
+                  	<f:facet name="stop">
+                  		<h:panelGroup rendered="#{not empty programaPublicoMBean.programasInstituicaoEnsino}">
+		                    <p class="bg-info" style="margin: 20px 0 0 0; padding: 15px; border-radius: 5px; text-align: center">
+		                      Legenda: <span class="glyphicon glyphicon-search" style="padding-left: 15px"></span> Visualizar
+		                    </p>
+		                    <div class="col-xs-12 table-responsive">
+		                      <div class="resultados">
+		                        <table class="table table-striped table-bordered">
+		                          <caption />
+		                          <thead>
+		                            <tr>
+		                              <th>Código</th>
+		                              <th>Programa</th>
+		                              <th>Instituição de Ensino</th>
+		                              <th>Área de Avaliação</th>
+		                              <th>Área Básica</th>
+		                              <th>Situação</th>
+		                              <th>Mod.</th>
+		                              <th>ME</th>
+		                              <th>DO</th>
+		                              <th>MP</th>
+		                              <th>DP</th>
+		                              <th>&nbsp;</th>
+		                            </tr>
+		                          </thead>
+		                          <tbody>
+		                            <ui:repeat value="#{programaPublicoMBean.programasInstituicaoEnsino}" var="pIes">
+		                              <tr>
+		                                <td><h:outputText value="#{pIes.programa.codigo}" /></td>
+		                                <td><h:outputText value="#{pIes.programa.nome}" /></td>
+		                                <td><h:outputText value="#{pIes.instituicaoEnsino.nmPessoa}" />
+		                                  (<h:outputText value="#{pIes.instituicaoEnsino.sgInstituicaoEnsino}" />)
+		                                </td>
+		                                <td><h:outputText value="#{pIes.programa.areaConhecimento.areaAvaliacao.nome}" /></td>
+		                                <td><h:outputText value="#{pIes.programa.areaConhecimento.nome}" /></td>
+		                                <td><h:outputText value="#{pIes.programa.situacaoPrograma.tipoSituacao.denominacao}" /></td>
+		                                <td><h:outputText value="#{pIes.programa.modalidade.getSiglaModalidade(pIes.programa.modalidade.id)}" /></td>
+		                                <h:panelGroup rendered="#{not pIes.programa.situacaoPrograma.tipoSituacao.desativado}">
+			                                <td><h:outputText value="#{pIes.programa.csConceitoMestradoAcademico}" /></td>
+			                                <td><h:outputText value="#{pIes.programa.csConceitoDoutorado}" /></td>
+			                                <td><h:outputText value="#{pIes.programa.csConceitoMestradoProfissional}" /></td>
+			                                <td><h:outputText value="#{pIes.programa.csConceitoDoutoradoProfissional}" /></td>
+		                                </h:panelGroup>
+		                                <h:panelGroup rendered="#{pIes.programa.situacaoPrograma.tipoSituacao.desativado}">
+			                                <td>-</td>
+			                                <td>-</td>
+			                                <td>-</td>
+			                                <td>-</td>
+		                                </h:panelGroup>
+		                                <td width="1%">
+		                                  <h:link outcome="/public/consultas/coleta/programa/viewPrograma.xhtml?popup=true&amp;id_programa=#{pIes.programa.id}"
+		                                    rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=557,scrollbars=yes,resizable=yes'); return false">
+		                                    <span class="icone glyphicon glyphicon-search"></span>
+		                                  </h:link>
+		                                </td>
+		                              </tr>
+		                            </ui:repeat>
+		                          </tbody>
+		                        </table>
+		                        <sucupira:paginacao valueMBean="#{programaPublicoMBean}" reRender="listagemProgramas" formStyle="form-control" />
+		                      </div>
+		                    </div>
+		                    <b>Aca.: Acadêmico<br /> Prof.: Profissional<br />
+		                      ME: Mestrado Acadêmico<br /> DO: Doutorado<br />
+		                      MP: Mestrado Profissional<br /> DP: Doutorado Profissional
+		                    </b>
+		                    <br />
+		                  </h:panelGroup>
+                  	</f:facet>
+                  
+                  </a4j:status>
+                </h:panelGroup>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo>
+            <li>Relatório ficha de avaliação de destaques</li>
+        </sucupira:linkModulo>
+    </ui:define>
+
+    <ui:define name="conteudo">
+        <h:form id="form">
+            <div class="grid_16 painel azul">
+                <div class="conteudo-painel">
+                    <div class="titulo">
+                        Dados para consulta
+                    </div>
+
+                    <div class="form-container">
+                        <div class="form-grid-1" style="width: 3%;">
+                            <br/>
+                            <h:selectBooleanCheckbox id="checkEvento" disabled="true" value="#{relatorioFichaAvalicaoDestaqueMBean.checkEvento}"/>
+                        </div>
+                        <div class="form-grid-2 obrigatorio">
+                            <h:outputLabel value="Evento de indicação de destaques:" onclick="check('form:checkEvento')"/>
+                            <h:selectOneMenu id="eventoIndicacao"
+                                             value="#{relatorioFichaAvalicaoDestaqueMBean.filtroIdEvento}"
+                                             onchange="check('form:checkEvento')">
+                                <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                                <f:selectItems value="#{relatorioFichaAvalicaoDestaqueMBean.eventosIndicacao}"/>
+                                <f:ajax event="change" execute="@this" render="comboConsultores areaAvaliacao"/>
+                            </h:selectOneMenu>
+                        </div>
+                    </div>
+
+                    <div class="form-container">
+                        <div class="form-grid-1" style="width: 3%;">
+                            <br/>
+                            <h:selectBooleanCheckbox id="checkArea" disabled="true"
+                                                     value="#{relatorioFichaAvalicaoDestaqueMBean.checkArea}"/>
+                        </div>
+                        <div class="form-grid-2 #{not relatorioFichaAvalicaoDestaqueMBean.gestorDAV?'obrigatorio':''}" styleClass="obrigatorio">
+                            <h:outputLabel value="Área de avaliação:" onclick="check('form:checkArea')"/>
+                            <h:selectOneMenu id="areaAvaliacao"
+                                             value="#{relatorioFichaAvalicaoDestaqueMBean.filtroIdArea}"
+                                             onchange="check('form:checkArea')">
+                                <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                                <f:selectItems value="#{relatorioFichaAvalicaoDestaqueMBean.areasAvaliacao}"/>
+                                <f:ajax event="change" execute="@this" render="comboConsultores"/>
+                            </h:selectOneMenu>
+                        </div>
+                    </div>
+
+                    <h:panelGroup id="comboConsultores">
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 3%;">
+                                <br/>
+                                <h:selectBooleanCheckbox id="checkConsultor"
+                                                         value="#{relatorioFichaAvalicaoDestaqueMBean.checkConsultor}"/>
+                            </div>
+                            <div class="form-grid-2">
+                                <h:outputLabel value="Consultor associado:" onclick="check('form:checkConsultor')"/>
+                                <h:selectOneMenu id="consultorAssociado"
+                                                 value="#{relatorioFichaAvalicaoDestaqueMBean.filtroIdConsultor}"
+                                                 onchange="check('form:checkConsultor')">
+                                    <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                                    <f:selectItems value="#{relatorioFichaAvalicaoDestaqueMBean.consultores}"/>
+                                </h:selectOneMenu>
+                            </div>
+                        </div>
+                    </h:panelGroup>
+                    
+					<div class="form-container">
+						<div class="form-grid-4">
+							<h:outputLabel value="Exportar relatório para: "/>
+						</div>
+						
+						<div class="form-container">
+							<h:selectOneRadio id="tipoRelatorio" value="#{relatorioFichaAvalicaoDestaqueMBean.tipoExibicaoRelatorio}"
+								styleClass="radioright">
+								<f:selectItem itemValue="html" itemLabel="HTML"/>
+								<f:selectItem itemValue="xls" itemLabel="XLS"/>
+								<a4j:ajax event="change" listener="#{relatorioFichaAvalicaoDestaqueMBean.atualizarValoresTipoRelatorio}" render=":form:btnGroup"/>
+							</h:selectOneRadio>
+						</div>
+					</div>
+                    
+                    <div class="form-container">
+                        <div class="form-grid-4" align="center">
+	                        <h:panelGroup id="btnGroup">
+	                        	<h:panelGroup rendered="#{relatorioFichaAvalicaoDestaqueMBean.tipoExibicaoRelatorio == 'html'}">
+		                            <h:commandButton styleClass="btn" id="consultar" style="width: 15%;"
+		                                             value="Consultar"
+		                                             action="#{relatorioFichaAvalicaoDestaqueMBean.consultar}"/>
+	                            </h:panelGroup>
+	
+								<h:panelGroup rendered="#{relatorioFichaAvalicaoDestaqueMBean.tipoExibicaoRelatorio == 'xls'}">
+									<h:commandButton styleClass="btn" id="gerarRelatorio" style="width: 15%;"
+		                                             value="Consultar"
+		                                             action="#{relatorioFichaAvalicaoDestaqueMBean.gerarRelatorio}"/>
+		                        </h:panelGroup>
+		                                         
+	                            <h:commandButton styleClass="btn" id="cancelar" value="Cancelar"
+	                                             action="#{relatorioFichaAvalicaoDestaqueMBean.cancelar}"
+	                                             immediate="true" style="width: 15%;"
+	                                             onclick="if(!cancelarOperacao()) return false"/>
+                            </h:panelGroup>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid_16 painel azul">
+				<h:panelGroup id="listagemFichas" >
+					<h:panelGroup layout="block" rendered="#{not empty relatorioFichaAvalicaoDestaqueMBean.fichasDestaque}">
+						
+						<div class="conteudo-painel">
+							<div class="form-container">
+								<div class="titulo">
+				                	<h:outputText value="Fichas de avaliação por situação"/>
+				                </div>
+								<table class="listagem">
+									<thead class="relatorio-destaque">
+										<tr>
+											<th rowspan="2">Áreas de Avaliação</th>
+											<th rowspan="2">Total de fichas</th>										
+											<th colspan="10">Situação das fichas de avaliação</th>
+										</tr>										
+										<tr>
+											<th>Não Preenchida</th>
+											<th>Incompleta</th>
+											<th>Finalizada</th>
+											<th>Disponibilizada para homologação</th>
+											<th>Pendente homologação/<br/>Incompleta</th>
+											<th>Pendente homologação/<br/>Finalizada</th>
+											<th>Homologada</th>
+											<th>Retornada</th>
+											<th>Estornada</th>
+											<th>Desbloqueada</th>
+										</tr>										
+									</thead>
+									<ui:repeat var="ficha" value="#{relatorioFichaAvalicaoDestaqueMBean.fichasDestaque}">
+										<tr>
+											<td><h:outputText value="#{ficha.nomeAreaAvaliacao}"/></td>
+											<td style="text-align: center;">
+												<h:outputText value="#{ficha.totalFichas}"/>												
+											</td>
+											<td style="text-align: center;">
+												<h:commandLink action="#{relatorioFichaAvalicaoDestaqueMBean.redirecionarListaFichaPorSituacao(ficha, 1)}" rendered="#{ficha.totalNaoPreenchida != 0}">
+													<h:outputText value="#{ficha.totalNaoPreenchida}"/>
+												</h:commandLink>
+												<h:outputText value="-" rendered="#{ficha.totalNaoPreenchida == 0}"/>													
+											</td>
+											<td style="text-align: center;">
+												<h:commandLink action="#{relatorioFichaAvalicaoDestaqueMBean.redirecionarListaFichaPorSituacao(ficha, 2)}" rendered="#{ficha.totalIncompleta != 0}">
+													<h:outputText value="#{ficha.totalIncompleta}"/>
+												</h:commandLink>
+												<h:outputText value="-" rendered="#{ficha.totalIncompleta == 0}"/>													
+											</td>
+											<td style="text-align: center;">
+												<h:commandLink action="#{relatorioFichaAvalicaoDestaqueMBean.redirecionarListaFichaPorSituacao(ficha, 3)}" rendered="#{ficha.totalFinalizada != 0}">
+													<h:outputText value="#{ficha.totalFinalizada}"/>
+												</h:commandLink>
+												<h:outputText value="-" rendered="#{ficha.totalFinalizada == 0}"/>												
+											</td>
+											<td style="text-align: center;">
+												<h:commandLink action="#{relatorioFichaAvalicaoDestaqueMBean.redirecionarListaFichaPorSituacao(ficha, 4)}" rendered="#{ficha.totalDisponibilizadoHomologacao != 0}">
+													<h:outputText value="#{ficha.totalDisponibilizadoHomologacao}"/>
+												</h:commandLink>
+												<h:outputText value="-" rendered="#{ficha.totalDisponibilizadoHomologacao == 0}"/>												
+											</td>
+											<td style="text-align: center;">
+												<h:commandLink action="#{relatorioFichaAvalicaoDestaqueMBean.redirecionarListaFichaPorSituacao(ficha, 5)}" rendered="#{ficha.totalPendenteIncompleta != 0}">
+													<h:outputText value="#{ficha.totalPendenteIncompleta}"/>
+												</h:commandLink>
+												<h:outputText value="-" rendered="#{ficha.totalPendenteIncompleta == 0}"/>												
+											</td>
+											<td style="text-align: center;">
+												<h:commandLink action="#{relatorioFichaAvalicaoDestaqueMBean.redirecionarListaFichaPorSituacao(ficha, 6)}" rendered="#{ficha.totalPendenteFinalizada != 0}">
+													<h:outputText value="#{ficha.totalPendenteFinalizada}"/>
+												</h:commandLink>
+												<h:outputText value="-" rendered="#{ficha.totalPendenteFinalizada == 0}"/>												
+											</td>
+											<td style="text-align: center;">
+												<h:commandLink action="#{relatorioFichaAvalicaoDestaqueMBean.redirecionarListaFichaPorSituacao(ficha, 7)}" rendered="#{ficha.totalHomologada != 0}">
+													<h:outputText value="#{ficha.totalHomologada}"/>
+												</h:commandLink>
+												<h:outputText value="-" rendered="#{ficha.totalHomologada == 0}"/>											
+											</td>
+											<td style="text-align: center;">
+												<h:commandLink action="#{relatorioFichaAvalicaoDestaqueMBean.redirecionarListaFichaPorSituacao(ficha, 8)}" rendered="#{ficha.totalRetornada != 0}">
+													<h:outputText value="#{ficha.totalRetornada}"/>
+												</h:commandLink>
+												<h:outputText value="-" rendered="#{ficha.totalRetornada == 0}"/>												
+											</td>
+											<td style="text-align: center;">
+												<h:commandLink action="#{relatorioFichaAvalicaoDestaqueMBean.redirecionarListaFichaPorSituacao(ficha, 9)}" rendered="#{ficha.totalEstornada != 0}">
+													<h:outputText value="#{ficha.totalEstornada}"/>
+												</h:commandLink>
+												<h:outputText value="-" rendered="#{ficha.totalEstornada == 0}"/>												
+											</td>
+											<td style="text-align: center;">
+												<h:commandLink action="#{relatorioFichaAvalicaoDestaqueMBean.redirecionarListaFichaPorSituacao(ficha, 10)}" rendered="#{ficha.totalDesbloqueada != 0}">
+													<h:outputText value="#{ficha.totalDesbloqueada}"/>
+												</h:commandLink>
+												<h:outputText value="-" rendered="#{ficha.totalDesbloqueada == 0}"/>												
+											</td>
+										</tr>
+									</ui:repeat>
+								</table>
+							</div>
+						</div>
+					</h:panelGroup>	
+				</h:panelGroup>            
+            </div>
+        </h:form>
+           
+        <script type="text/javascript">
+            jQuery(function () {
+                jQuery("#modalRelatorioXls").dialog({
+                    width: 350,
+                    height: 180,
+                    resizable: false,
+                    modal: true,
+                    autoOpen: false
+                }); 
+            });
+
+            function abrirModalTipoRelatorioXls(){
+            	if(document.getElementById('form:tipoRelatorio:1').checked){
+            		jQuery('#modalRelatorioXls').dialog('open')
+            		return false;
+                }
+            	
+               	return true;
+            }            
+        </script>
+
+    </ui:define>
+</ui:composition>
+</html>

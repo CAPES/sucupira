@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+	
+	<ui:composition>
+		<table>
+			<tr>
+				<td colspan="5">
+					<div class="titulo cinza" style="text-transform: uppercase;">
+						<b><h:outputText value="Corpo Docente"/></b>
+					</div>
+				</td>
+			</tr>
+		</table>
+		
+		<table>
+			<c:forEach items="#{relatorioGeralPropostaMBean.obj.docentes}" var="docente">
+				<tr>
+					<td colspan="5" class="caption">
+						<h:outputText value="#{docente.pessoa.nome}"/>
+					</td>
+				</tr>
+			
+				<tr>
+					<td style="width: 23%"><b><h:outputText value="Data de Nascimento:"/></b></td>
+					<td colspan="4"><h:outputText value="#{docente.pessoa.dtNascimento}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Sexo:"/></b></td>
+					<td colspan="4"><h:outputText value="#{docente.pessoa.descricaoGenero}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Nacionalidade:"/></b></td>
+					<td colspan="4"><h:outputText value="#{docente.pessoa.pais.nmNacionalidade}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="E-mail:"/></b></td>
+					<td colspan="4"><h:outputText value="#{docente.pessoa.correioEletronico.dsCorreioEletronico}"/></td>
+				</tr>
+				
+				<h:panelGroup rendered="#{not empty docente.pessoa.nomesAbreviados}">
+					<tr>
+						<td><b><h:outputText value="Abreviaturas:"/></b></td>
+						<td colspan="4">
+							<c:forEach items="#{docente.pessoa.nomesAbreviados}" var="a">
+								<h:outputText value="#{a.nmAbreviadoAbnt}"/><br/>
+							</c:forEach>
+						</td>
+					</tr>
+				</h:panelGroup>
+				
+				<tr>
+					<td><b><h:outputText value="Categoria:"/></b></td>
+					<td colspan="4"><h:outputText value="#{docente.categoria.denominacao}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Horas de dedicação semanal na instituição:"/></b></td>
+					<td colspan="4"><h:outputText value="#{docente.horasDedicacaoIes}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Horas de dedicação semanal no programa:"/></b></td>
+					<td colspan="4"><h:outputText value="#{docente.horasDedicacaoPrograma}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Instituição de Ensino:"/></b></td>
+					<td colspan="4"><h:outputText value="#{docente.instituicao.nomeSigla}"/></td>
+				</tr>
+				
+				<tr><td colspan="5">&nbsp;</td></tr>
+			<!-- Início - TIULAÇÃO -->
+				<tr>
+					<td colspan="5" style="border-bottom: 1px solid #CCC; font-weight: bold; text-transform: uppercase;">
+						<h:outputText value="Titulação"/>
+					</td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Nível:"/></b></td>
+					<td colspan="4"><h:outputText value="#{docente.pessoa.tituloPessoaFisica.grauAcademico.denominacao}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Ano da Titulação:"/></b></td>
+					<td colspan="4">
+						<h:outputText value="#{docente.pessoa.tituloPessoaFisica.dataFimTitulo}">
+							<f:convertDateTime pattern="yyyy"/>
+						</h:outputText>
+					</td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="Instituição da Titulação:"/></b></td>
+					<td colspan="4"><h:outputText value="#{docente.pessoa.tituloPessoaFisica.instituicaoEnsino.nmPessoa}"/></td>
+				</tr>
+				
+				<tr>
+					<td><b><h:outputText value="País da Instituição da Titulação:"/></b></td>
+					<td colspan="4"><h:outputText value="#{docente.pessoa.tituloPessoaFisica.instituicaoEnsino.pais.nmPais}"/></td>
+				</tr>
+				
+				<tr><td colspan="5">&nbsp;</td></tr>
+			<!-- Final - TIULAÇÃO -->
+			<!-- Inicio Atividades -->	
+				<tr>
+					<td colspan="5" style="border-bottom: 1px solid #CCC; font-weight: bold; text-transform: uppercase;">
+						<h:outputText value="Experiência de Orientação Concluída"/>
+					</td>
+				</tr>
+				
+				<tr>
+					<td style="width: 20%"><b><h:outputText value="Iniciação científica:"/></b></td>
+					<td style="width: 5%"><h:outputText value="#{docente.qtdOrientandoIniciacao}"/></td>
+					<td style="width: 25%"><b><h:outputText value="Especialização:"/></b></td>
+					<td style="width: 5%"><h:outputText value="#{docente.qtdOrientandoEspecializacao}"/></td>
+				</tr>
+				
+				<tr>
+					<td style="width: 20%"><b><h:outputText value="Mestrado profissional:"/></b></td>
+					<td style="width: 5%"><h:outputText value="#{docente.qtdOrientandoMestradoProf}"/></td>
+					<td style="width: 25%"><b><h:outputText value="Trabalho de conclusão de curso:"/></b></td>
+					<td style="width: 5%"><h:outputText value="#{docente.qtdOrientandoProjetoFinal}"/></td>
+				</tr>
+				
+				<tr>
+					<td style="width: 20%"><b><h:outputText value="Doutorado:"/></b></td>
+					<td style="width: 5%"><h:outputText value="#{docente.qtdOrientandoDoutorado}"/></td>
+					<td style="width: 25%"><b><h:outputText value="Mestrado acadêmico:"/></b></td>
+					<td style="width: 5%"><h:outputText value="#{docente.qtdOrientandoMestrado}"/></td>
+				</tr>
+				
+				<tr>
+					<td style="width: 20%"><b><h:outputText value="Doutorado Profissional:"/></b></td>
+					<td style="width: 5%"><h:outputText value="#{docente.qtdOrientandoDoutoradoProf}"/></td>
+					<td style="width: 30%"><b><h:outputText value="Participação em projetos de pesquisa em andamento:"/></b></td>
+					<td style="width: 5%"><h:outputText value="#{docente.qtdParticipacaoProjeto}"/></td>
+				</tr>
+				
+				<tr><td colspan="5">&nbsp;</td></tr>
+				
+				
+				<tr>
+					<td colspan="5" style="border-bottom: 1px solid #CCC; font-weight: bold; text-transform: uppercase;">
+						<h:outputText value="Produção Complementar do Pesquisador"/>
+					</td>
+				</tr>
+				
+				<c:if test="#{fn:length(docente.producoesComplementares)>0}">
+					<c:forEach var="p" begin="0" end="${fn:length(docente.producoesComplementares)}" step="3">
+						<tr>
+							<td style="width: 20%"><b><h:outputText value="#{docente.producoesComplementares[p].subtipo.nome}:"/></b></td>
+							<td style="width: 5%"><h:outputText value="#{docente.producoesComplementares[p].qtdProducoes}"/></td>
+							
+							<c:if test="#{not empty docente.producoesComplementares[p+1]}">
+								<td style="width: 25%"><b><h:outputText value="#{docente.producoesComplementares[p+1].subtipo.nome}:"/></b></td>
+								<td style="width: 5%"><h:outputText value="#{docente.producoesComplementares[p+1].qtdProducoes}"/></td>
+							</c:if>
+							
+							<c:if test="#{not empty docente.producoesComplementares[p+2]}">
+								<td style="width: 25%"><b><h:outputText value="#{docente.producoesComplementares[p+2].subtipo.nome}:"/></b></td>
+								<td style="width: 5%"><h:outputText value="#{docente.producoesComplementares[p+2].qtdProducoes}"/></td>
+							</c:if>
+						</tr>	
+					</c:forEach>
+				</c:if>
+				<c:if test="#{fn:length(docente.producoesComplementares)==0}">
+					<tr>
+						<td><i><h:outputText value="O docente não possui produções complementares."/></i></td>
+					</tr>
+				</c:if>
+				
+				<tr><td colspan="5">&nbsp;</td></tr>
+			<!-- Fim Atividades -->	
+			
+			</c:forEach>
+		</table>
+	</ui:composition>
+</html>

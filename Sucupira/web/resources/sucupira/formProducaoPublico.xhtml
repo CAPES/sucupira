@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+
+	<composite:interface>
+		<composite:attribute name="id" default="idFormProducao"
+			shortDescription="Indica o id do componente. Por padrão é idFormProducao." />
+
+		<composite:attribute name="value" required="true"
+			shortDescription="Indica o formulário que será utilizado." />
+
+		<composite:attribute name="rendered" default="true" 
+			shortDescription="Indica se o componente deve ser mostrado. Por padrão é TRUE." />
+			
+		<composite:attribute name="disableAutoCompleteId" default="0" 
+			shortDescription="Recebe  como parâmetro o id do autocomplete que funcionará como texto" type="java.lang.Long"/>
+			
+	</composite:interface>
+
+	<composite:implementation>
+		<h:panelGroup id="itens" rendered="#{cc.attrs.rendered}" >
+			
+				<br/>
+				<h3>
+					<h:outputText value="#{cc.attrs.value.nome}"/>
+				</h3>
+				<c:forEach var="item" items="#{cc.attrs.value.itens}">
+				  <div class="row">
+					<div class="col-md-#{item.tamanhoGrid * 3}">
+						<div class="form-group #{item.obrigatorio ? 'required': ''}">
+							<h:panelGroup layout="block" rendered="#{propostaProducoesMBean.isMostrarItemCondicional(item)}">
+								<label class="control-label"><h:outputLabel value="#{item.label}" /></label>
+								<h:panelGroup rendered="#{item.existeAjuda}">
+									<span class="glyphicon glyphicon-question-sign" title="#{item.textoAjuda}" />
+								</h:panelGroup>
+							</h:panelGroup>
+							<div class="input-group padrao">
+								
+								<h:panelGroup layout="block" rendered="#{item.tipoDado.inteiro and propostaProducoesMBean.isMostrarItemCondicional(item)}">													
+									<h:inputText value="#{item.valor}"
+										size="#{item.qtCaracter}" id="in_#{item.id}" styleClass="form-control" title="#{item.textoAjuda}" alt="inteiro"
+										onkeydown="limitarCampo(this, '#{item.getTamanhoCaracterCorreto(item.qtCaracter)}');" onkeyup="limitarCampo(this, '#{item.getTamanhoCaracterCorreto(item.qtCaracter)}');" onblur="limitarCampo(this, '#{item.getTamanhoCaracterCorreto(item.qtCaracter)}');"/>
+									
+									<script type="text/javascript">
+										jQuery('in_#{item.id}').setMask('#{item.mascara}');
+									</script>
+								
+								</h:panelGroup>
+	
+								<h:panelGroup layout="block" rendered="#{item.tipoDado.numerico and propostaProducoesMBean.isMostrarItemCondicional(item)}">							
+									<h:inputText value="#{item.valor}" alt="decimal"
+										size="#{item.qtCaracter}" maxlength="#{item.qtCaracter}"
+										id="dec_#{item.id}" styleClass="form-control"/>									
+									<script type="text/javascript">
+										jQuery('dec_#{item.id}').setMask('#{item.mascara}');
+									</script>							
+								</h:panelGroup>
+	
+	
+								<h:panelGroup layout="block" rendered="#{item.tipoDado.string and propostaProducoesMBean.isMostrarItemCondicional(item)}">
+								
+									<c:if test="#{!item.textArea}">
+										<h:inputText value="#{item.valor}" size="#{item.qtCaracter}"
+											maxlength="#{item.qtCaracter}" id="tex_#{item.id}" styleClass="form-control"/>
+										
+										<script type="text/javascript">
+											jQuery('.tex_#{item.id}').setMask('#{item.mascara}');
+										</script>
+									</c:if>
+	
+									<c:if test="#{item.textArea}">
+										<h:inputTextarea value="#{item.valor}"
+											id="textArea#{item.id}" rows="5" maxlength="#{item.qtCaracter}" styleClass="form-control"
+											onkeydown="limitarCampo(this, #{item.qtCaracter});contarCaracteres(this, 'qtd#{item.id}');"
+											onkeyup="limitarCampo(this, #{item.qtCaracter});contarCaracteres(this, 'qtd#{item.id}');" 
+											onblur="limitarCampo(this, #{item.qtCaracter});contarCaracteres(this, 'qtd#{item.id}');"/>
+											
+									</c:if>							
+								</h:panelGroup>
+	
+	
+								<h:panelGroup layout="block" rendered="#{item.tipoDado.data and propostaProducoesMBean.isMostrarItemCondicional(item)}">							
+									<rich:calendar converter="dateConverter"  value="#{item.valorData}" datePattern="dd/MM/yyyy"
+										inputStyle="width: 45%;" enableManualInput="true" title="#{item.label}"
+										oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>							
+								</h:panelGroup>
+	
+								<h:panelGroup layout="block" rendered="#{item.tipoDado.boolean and propostaProducoesMBean.isMostrarItemCondicional(item)}">							
+									<h:panelGroup layout="block" rendered="#{propostaProducoesMBean.isOrigemItemCondicional(item)}">
+										<h:selectOneRadio value="#{item.valor}" styleClass="toggle-radio-buttons">
+											<f:selectItems value="#{componenteFormulario.simNao}" />
+											<f:ajax event="change" render="itens" listener="#{propostaProducoesMBean.isMostrarItemCondicional(item)}"/>
+										</h:selectOneRadio>
+									</h:panelGroup>	
+									<h:panelGroup layout="block" rendered="#{!propostaProducoesMBean.isOrigemItemCondicional(item)}">
+										<h:selectOneRadio value="#{item.valor}" styleClass="toggle-radio-buttons">
+											<f:selectItems value="#{componenteFormulario.simNao}" />
+										</h:selectOneRadio>
+									</h:panelGroup>	
+								</h:panelGroup>
+	
+								
+								<h:panelGroup layout="block" rendered="#{item.tipoDado.combo and propostaProducoesMBean.isMostrarItemCondicional(item)}">	
+									<h:panelGroup layout="block" rendered="#{propostaProducoesMBean.isOrigemItemCondicional(item)}">						
+										<h:selectOneMenu value="#{item.idValor}" styleClass="form-control">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+											<f:selectItems value="#{componenteFormulario.getValoresCombo(item)}"/>
+											<f:ajax event="change" render="itens" listener="#{propostaProducoesMBean.isMostrarItemCondicional(item)}"/>
+										</h:selectOneMenu>
+									</h:panelGroup>	
+									<h:panelGroup layout="block" rendered="#{!propostaProducoesMBean.isOrigemItemCondicional(item)}">
+											<h:selectOneMenu value="#{item.idValor}" styleClass="form-control">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+											<f:selectItems value="#{componenteFormulario.getValoresCombo(item)}"/>
+										</h:selectOneMenu>
+									</h:panelGroup>		
+									
+								</h:panelGroup>
+								
+								<h:panelGroup layout="block" rendered="#{item.tipoDado.autocomplete and propostaProducoesMBean.isMostrarItemCondicional(item)}">
+									<ui:param name="seletor"
+										value="#{componenteFormulario.getMetodoAutoComplete(item.listaValor.classe)}" />
+									
+									<h:panelGroup layout="block" rendered="#{cc.attrs.disableAutoCompleteId == 0 or item.listaValor.id != cc.attrs.disableAutoCompleteId}">
+										<sucupira:autocomplete value="#{item.valor}" size="#{item.qtCaracter}" styleInput="form-control"
+												valueId="#{item.idValor}" id="seletor_#{item.id}" completionItemsMethod="#{seletor.listaItens}"/>
+									</h:panelGroup>
+									<h:panelGroup layout="block" rendered="#{cc.attrs.disableAutoCompleteId != 0 and item.listaValor.id == cc.attrs.disableAutoCompleteId}">
+										<h:inputText value="#{item.valor}" size="#{item.qtCaracter}"
+											maxlength="#{item.qtCaracter}" id="auto_tex_#{item.id}" styleClass="form-control"/>
+										<h:inputHidden value="#{item.idValor}" id="in_tex_#{item.id}"/>
+										<script type="text/javascript">
+											jQuery('.tex_#{item.id}').setMask('#{item.mascara}');
+											jQuery(getId('in_tex_#{item.id}')).val(0);
+										</script>
+									</h:panelGroup>	
+								</h:panelGroup>	
+							</div>
+							<h:panelGroup layout="block" rendered="#{item.tipoDado.string and propostaProducoesMBean.isMostrarItemCondicional(item)}">
+								<c:if test="#{item.textArea}">
+									Quantidade de caracteres digitados:
+									<span id="qtd#{item.id}">0</span>/#{item.qtCaracter}
+								</c:if>
+							</h:panelGroup>
+							
+						</div>
+					</div>
+				  </div>
+					
+				</c:forEach>
+						
+		</h:panelGroup>
+		<h:outputScript library="javascript" name="autoComplete.js"	target="head" />
+	</composite:implementation>
+</ui:composition>

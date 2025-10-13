@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Manutenção de Programas</li>
+				<li>Listar/Alterar</li>	
+			</sucupira:linkModulo>			
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">	
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox
+								value="#{programaMBean.checkInstituicaoEnsino}"
+								id="checkInstituicaoEnsino" />
+						</div>
+
+						<div class="form-grid-3" style="width: 68%;">
+							<h:outputLabel for="autocompleteIes"
+								value="Instituição de Ensino Superior:" />
+
+							<h:panelGroup id="autocompleteContainer">
+							<!-- Autocomplete para IES Inativas -->
+								<sucupira:autocomplete id="autocompleteIesInativas"
+									value="#{programaMBean.instituicaoEnsino.nmPessoa}"
+									valueId="#{programaMBean.instituicaoEnsino.id}"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionaisInativasComProgramas}"
+									rendered="#{programaMBean.checkIesAtiva}" />
+									
+								<!-- Autocomplete para IES Ativas -->
+								<sucupira:autocomplete id="autocompleteIesAtivas"
+									value="#{programaMBean.instituicaoEnsino.nmPessoa}"
+									valueId="#{programaMBean.instituicaoEnsino.id}"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionaisComProgramas}"
+									rendered="#{!programaMBean.checkIesAtiva}" />
+							</h:panelGroup>
+						</div>
+
+						<div class="form-grid-1" style="width: 5%; text-align: center;">
+							<h:outputLabel for="checkIesAtiva" value="IES Inativa"
+								style="display: block; margin-bottom: 4px; font-size: 12px; white-space: nowrap;" />
+							<h:selectBooleanCheckbox value="#{programaMBean.checkIesAtiva}"
+								id="checkIesAtiva" immediate="true">
+								<f:ajax render="autocompleteContainer" />
+							</h:selectBooleanCheckbox>
+						</div>
+					</div>
+
+
+					<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{programaMBean.checkPrograma}" id="checkPrograma"/>
+							</div>
+							<div class="form-grid-3">									
+								<h:outputLabel for="nomeCodSiglaPrograma" value="Programa:"/>
+								<h:inputText value="#{programaMBean.nomePrograma}" id="nomeCodSiglaPrograma" onclick="check('checkPrograma')" />										
+							</div>									
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{programaMBean.checkAreaConhecimento}" id="checkAreaConhecimento"/>
+							</div>
+							<div class="form-grid-1">									
+								<h:outputLabel for="autocompleteIes" value="Área Básica:" />																				
+								<sucupira:autocomplete id="autocompleteAreaBasica" onclick="check('checkAreaConhecimento')"
+								 		value="#{programaMBean.areaConhecimento.nome}" 
+								 		valueId="#{programaMBean.areaConhecimento.id}"
+									 	completionItemsMethod="#{autocompleteMBean.areaConhecimento}" />
+							
+							</div>									
+						</div>	
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{programaMBean.checkAreaAvaliacao}" id="checkAreaAvaliacao"/>
+							</div>
+							<div class="form-grid-2">									
+								<h:outputLabel for="autocompleteAreaAv" value="Área de Avaliação:" />																				
+								<sucupira:autocomplete id="autocompleteAreaAv"  onclick="check('checkAreaAvaliacao')"
+								 		value="#{programaMBean.areaAvaliacao.nome}" 
+								 		valueId="#{programaMBean.areaAvaliacao.id}" 
+									 	completionItemsMethod="#{autocompleteMBean.areaAvaliacao}"/>									
+							</div>									
+						</div>	
+						
+						<h:panelGroup layout="block" id="combo_conceito" styleClass="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{programaMBean.checkConceitoCurso}" id="checkConceitoCurso"/>
+							</div>
+							
+							<div class="form-grid-1" style="width: 90%;">									
+								<h:outputLabel for="conceitoCurso" value="Nota do Curso:"/>
+								<h:selectOneMenu value="#{programaMBean.conceitoCurso}" id="conceitoCurso" style="width: 15%">
+									<f:selectItems value="#{comboBoxMBean.conceitosCurso}" />
+								</h:selectOneMenu>										
+								
+								<h:commandLink alt="Adicionar Conceito" style="width: 3%; padding-left:2%" id="add_conceito">
+									<h:graphicImage url="/images/adicionar.png"/>
+									<f:ajax listener="#{programaMBean.adicionarConceito}" render="combo_conceito conceitosSelecionados" execute="combo_conceito"/>
+								</h:commandLink>
+							</div>		
+						</h:panelGroup>
+						
+						<h:panelGroup id="conceitosSelecionados" layout="block">
+							<h:panelGroup rendered="#{not empty programaMBean.conceitosSelecionados}" layout="block" style="width: 18%; padding-left:6%; padding-right:33%;">
+								<br/>
+								<table class="listagem">
+									<ui:repeat value="#{programaMBean.conceitosSelecionados.toArray()}" var="con">
+										<tr>
+											<td>
+												<h:outputText value="#{con}" />
+											</td>
+											<td style="width:1%;">
+												<h:commandLink action="#{programaMBean.removerConceito(con)}" onclick="return removerInformacao();">
+													<h:graphicImage title="Remover Nota do Curso" value="/images/remover.png"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</ui:repeat>
+								</table>	
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{programaMBean.checkSituacaoPrograma}" id="checkSituacaoPrograma"/>
+							</div>								
+							
+							<div class="form-grid-1">									
+								<h:outputLabel for="idsituacao" value="Situação:" />										
+								<h:selectOneMenu value="#{programaMBean.idSituacaoPrograma}" id="idsituacao" onchange="check('checkSituacaoPrograma')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.situacaoPrograma}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{programaMBean.checkModalidade}" id="checkModalidade"/>
+							</div>		
+							<div class="form-grid-1">									
+								<h:outputLabel for="idModalidade" value="Modalidade:" />										
+								<h:selectOneMenu value="#{programaMBean.idModalidade}" id="idModalidade" onchange="check('checkModalidade')">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{programaMBean.checkSomenteMinterDinter}" id="checkSomenteMinterDinter"/>
+							</div>		
+							<div class="form-grid-3" style="padding-top: 20px;">									
+								<h:outputLabel value="Apenas programas que possuem Projetos de Cooperação entre Instituições" />
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{programaMBean.checkSomenteProgramaEmRede}" id="checkSomenteProgramaEmRede"/>
+							</div>		
+							<div class="form-grid-3" style="padding-top: 20px;">									
+								<h:outputLabel value="Apenas programas em rede" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{programaMBean.checkSomenteProgramaFormacao}" id="checkSomenteProgramaFormacao"/>
+							</div>		
+							<div class="form-grid-3" style="padding-top: 20px;">									
+								<h:outputLabel value="Programa de Formação para Professores (PROFs)" />
+							</div>
+						</div>
+						
+						<sucupira:exportacaoPDF submit="false" radioValue="#{programaMBean.tipoExibicaoRelatorio}"/>
+						
+						<br></br>
+						
+						<div align="center">
+							<b><h:outputLabel value="Listagem única de programas. 
+							Programas em rede aparecem replicados, sendo um registro para cada instituição de ensino participante." /></b>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton id="btnBuscar" styleClass="btn" value="Consultar" 
+									action="#{programaMBean.consultar}" style="width: 15%;"/>
+								&nbsp;										
+								<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" 
+									action="#{programaMBean.cancelar}" style="width: 15%;" onclick="return cancelarOperacao()"/>										
+							</div>									
+						</div>
+					
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" rendered="#{not empty programaMBean.listaProgramaIes}" id="panel_listagem">
+		        	<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel redirectResult">
+		        			
+		        			<div class="area-legendas">
+								<span>
+	      								<h:outputText value="Legenda:"/>
+	      							</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+									
+								<span>
+									<h:graphicImage style="padding-bottom: 3px; padding-left: 5px;" value="/images/transfer_32.png" height="16px" width="16px"
+										title="Origem/Destino de Migração"/>: Origem/Destino de Migração
+								</span>
+									
+								<c:if test="#{programaMBean.permiteAlterarPrograma}">								
+									<span>
+										<h:graphicImage value="/images/alterar.png"/>: Alterar
+									</span>								
+								</c:if>
+							</div>
+							
+							<div class="titulo listagem">
+								Programas Encontrados
+							</div>
+							
+							<table class="listagem tablesorter">									
+														
+								<thead>													
+									<tr>											
+										<th>Código</th>
+										<th>Programa</th>
+										<th>Instituição de Ensino</th>											
+										<th>Área de Avaliação</th>
+										<th>Área Básica</th>												
+										<th>Situação</th>
+										<th>Mod.</th>												
+										<th>ME</th>
+										<th>DO</th>
+										<th>MP</th>
+										<th>DP</th>
+										<c:if test="#{programaMBean.permiteAlterarPrograma}">
+											<th width="1%" class="noSorter"/>					
+										</c:if>						
+									</tr>
+								</thead>
+								
+								<tbody>
+									<c:forEach items="#{programaMBean.listaProgramaIes}" var="pIes">
+										<tr>
+											<td>
+													<h:outputText value="#{pIes.programa.codigo}" />
+													<migracaoPrograma:badgeProgramaMigracao programa="#{pIes.programa}" exibeDescricao="false"/>
+												</td>
+											<td><h:outputText value="#{pIes.programa.nome}" /></td>
+											<td>
+												<h:outputText value="#{pIes.instituicaoEnsino.nmPessoa}" />
+												(<h:outputText value="#{pIes.instituicaoEnsino.sgInstituicaoEnsino}" />)
+											</td>
+											<td><h:outputText value="#{pIes.programa.areaConhecimento.areaAvaliacao.nome}"/></td>
+											<td><h:outputText value="#{pIes.programa.areaConhecimento.nome}" /></td>
+											<td><h:outputText value="#{pIes.programa.situacaoPrograma.tipoSituacao.denominacao}" /></td>
+											<td><h:outputText value="#{pIes.programa.modalidade.getSiglaModalidade(pIes.programa.modalidade.id)}" /></td>
+											
+											<td><h:outputText value="#{pIes.programa.csConceitoMestradoAcademico}" /></td>
+											<td><h:outputText value="#{pIes.programa.csConceitoDoutorado}" /></td>
+											<td><h:outputText value="#{pIes.programa.csConceitoMestradoProfissional}" /></td>
+											<td><h:outputText value="#{pIes.programa.csConceitoDoutoradoProfissional}" /></td>
+											
+											<td>
+												<h:link outcome="/gestaoppg/programas/views/viewPrograma?popup=true" rel="_blank"
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<f:param name="id_programa" value="#{pIes.programa.id}"/>
+													<f:param name="id_ies" value="#{pIes.instituicaoEnsino.id}"/>
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:link>
+											</td>
+											
+											<c:if test="#{programaMBean.permiteAlterarPrograma}">
+												<td>
+													<h:commandLink action="#{programaMBean.preAlterar}">
+														<f:param name="id_programa" value="#{pIes.programa.id}"/>
+														<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+													</h:commandLink>
+												</td>
+											</c:if>
+										</tr>
+									</c:forEach>
+								</tbody>	
+	
+							</table>							
+							
+							<sucupira:paginacao  valueMBean="#{programaMBean}" reRender="panel_listagem" />
+							
+							<b>Aca.: Acadêmico<br/>
+							Prof.: Profissional<br/>
+							ME: Mestrado Acadêmico<br/>
+							DO: Doutorado<br/>
+							MP: Mestrado Profissional<br/>
+							DP: Doutorado Profissional</b><br/>
+		        		</div>
+	        		</div>
+	       		</h:panelGroup>
+		
+			</h:form>
+		</ui:define>
+		
+	</ui:composition>
+</html>

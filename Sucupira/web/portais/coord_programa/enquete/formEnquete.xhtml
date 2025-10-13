@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"> 
+
+	<ui:composition template="/layout/base_interna.xhtml">
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="titulo">
+							<h4>Enquete</h4>
+						</div>
+						
+						<div class="enquete">
+						
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 10%;">
+									<b><h:outputLabel value="Calendário: " /></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{enqueteColetaMBean.clientelaAtual.calendario.denominacao}" />
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 10%;">
+									<b><h:outputLabel value="Período: " /></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{enqueteColetaMBean.clientelaAtual.dataInicio}" >
+										<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+									</h:outputText>
+									à
+									<h:outputText value="#{enqueteColetaMBean.clientelaAtual.dataFim}" >
+										<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+									</h:outputText>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4">
+									<h:outputText escape="false" value="#{enqueteColetaMBean.textoEnquete}" style="font-size: 15px;"/>
+								</div>
+							</div>
+							
+						</div>
+						<br />
+						
+						<ui:repeat var="enquete" value="#{enqueteColetaMBean.enquete.enquetes}">
+							<div class="conteudo-painel">
+								<div class="titulo-demonstrativo">
+										<h:outputText value="#{enquete.programa.descricao}" />
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-4">
+										<h:selectOneRadio value="#{enquete.resposta}" layout="pageDirection">
+											<f:selectItems value="#{enqueteColetaMBean.alternativas}"/>
+										</h:selectOneRadio>
+									</div>
+								</div>
+								<br />
+							</div>
+							<br />
+						</ui:repeat>
+					
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="responder" style="width: 20% !important;"
+									value="Responder e Continuar" action="#{enqueteColetaMBean.cadastrar}"/>
+							</div>
+						</div>
+						
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	
+	</ui:composition>
+</html>

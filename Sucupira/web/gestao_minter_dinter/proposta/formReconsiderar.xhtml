@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:t="http://myfaces.apache.org/tomahawk">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Homologar Reconsideração da Proposta de Novos Cursos</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<h:panelGroup rendered="#{!homologarReconsideracaoMinterDinterMBean.obj.projetoAntigo}">
+						<ui:include src="/gestao_minter_dinter/view/dadosProjeto.xhtml"/>
+						<br/>
+						<ui:include src="/gestao_minter_dinter/view/detalhamentoProjeto.xhtml"/>
+						<br/>
+						<ui:include src="/gestao_minter_dinter/view/dadosHistorico.xhtml"/>
+						<br/>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{homologarReconsideracaoMinterDinterMBean.obj.projetoAntigo}">
+						<ui:include src="/gestao_minter_dinter/views/dadosProposta.xhtml"/>
+						<br/>
+						<ui:include src="/gestao_minter_dinter/views/dadosHistorico.xhtml"/>
+						<br/>
+					</h:panelGroup>
+					
+					<h:form id="formFicha">
+						<table class="listagem publico">
+							<caption>Fichas de Avaliação</caption>
+							<thead class="header">
+								<tr>
+									<th class="header">Proposta</th>
+									<th class="header">Instituição de Ensino Promotora</th>
+									<th class="header">Programa</th>
+									<th class="header">Modalidade</th>
+									<th class="header">Área de Avaliação</th>
+									<th style="width: 1%;"></th>
+									<th style="width: 1%;"></th>												
+								</tr>
+							</thead>
+	
+							<tr>
+								
+								<td>
+									<h:outputText value="#{homologarReconsideracaoMinterDinterMBean.fichaMinterDinter.proposta.numeroAno}"/>
+								</td>
+							
+								<td>
+									<h:outputText value="#{homologarReconsideracaoMinterDinterMBean.fichaMinterDinter.instituicaoEnsino}"/>
+								</td>
+								
+								<td>
+									<h:outputText value="#{homologarReconsideracaoMinterDinterMBean.fichaMinterDinter.nomePrograma}"/>
+								</td>
+								
+								<td>
+									<h:outputText value="#{homologarReconsideracaoMinterDinterMBean.fichaMinterDinter.modalidade}"/>
+								</td>
+								
+								<td>
+									<h:outputText value="#{homologarReconsideracaoMinterDinterMBean.fichaMinterDinter.areaAvaliacao}"/>
+								</td>
+								
+								
+								<td style="width: 1%;">
+									<h:commandLink action="#{consultadorFichaAvaliacaoMBean.visualizarExterno(homologarReconsideracaoMinterDinterMBean.fichaMinterDinter,false)}" target="_blank">
+										<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+									</h:commandLink>
+								</td>	
+								
+								<td style="width: 1%;">
+									<h:commandLink action="#{preenchimentoFichaAvaliacaoMBean.gerarRelatorio(homologarReconsideracaoMinterDinterMBean.fichaMinterDinter, false)}" target="_blank">
+										<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+									</h:commandLink>
+								</td>
+							</tr>
+						</table>
+					</h:form>
+					<br/>
+					
+					<h:form id="form2" enctype="multipart/form-data">
+					
+					<div class="form-container">
+						<div class="titulo">Homologação de Reconsideração da Proposta de Novos Cursos</div>
+					
+						<div class="form-container">
+							<div class="form-container obrigatorio">
+								<div class="form-grid-4 ">
+									<h:outputLabel for="justificativa" value="Parecer do Coordenador"/>
+									<h:inputTextarea id="justificativa" rows="5" maxlength="32000"  
+										value="#{homologarReconsideracaoMinterDinterMBean.reconsideracao.parecer}"
+										onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');" 
+										onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+										onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty homologarReconsideracaoMinterDinterMBean.reconsideracao.parecer.length() ? '0' : homologarReconsideracaoMinterDinterMBean.reconsideracao.parecer.length()}</span>/32000
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-container obrigatorio">
+								<div class="form-grid-4 ">
+									<h:outputLabel for="justificativa1" value="Parecer"/>
+									<h:inputTextarea id="justificativa1" rows="5" maxlength="32000"  
+										value="#{homologarReconsideracaoMinterDinterMBean.reconsideracao.parecerProReitor}"
+										onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa1');" 
+										onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa1');"
+										onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa1');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdJustificativa1">${empty homologarReconsideracaoMinterDinterMBean.reconsideracao.parecerProReitor.length() ? '0' : homologarReconsideracaoMinterDinterMBean.reconsideracao.parecerProReitor.length()}</span>/32000
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3" style="margin-right: 0px;">
+								<h:outputLabel value="Documentos:"/>
+								
+								<t:inputFileUpload styleClass="upload_file" value="#{homologarReconsideracaoMinterDinterMBean.anexoDocumento}" />
+							</div>
+							
+							<div class="form-grid-1" style="margin-left: 0px; margin-bottom: 0px; margin-right: 0px; width: 15%;">
+								<br/>
+								<h:commandButton value="Anexar" action="#{homologarReconsideracaoMinterDinterMBean.anexarDocumento}"/>
+							</div>
+						</div>
+						
+						<br />
+						
+						<h:panelGroup id="documentos">
+							<h:panelGroup rendered="#{homologarReconsideracaoMinterDinterMBean.existemDocumentos}">
+							<center>
+								<div class="conteudo-painel" style="width: 97% ; text-align: center;" >
+									<div class="form-container">
+									
+									<div class="titulo">
+										Documentos Adicionados
+									</div>
+									
+									<div class="area-legendas" >
+										<span>
+											<h:graphicImage value="/images/remover.png" />: Remover Documento
+											<h:graphicImage value="/images/download.png" />: Download
+										</span>
+									</div>
+									
+									<table class="listagem publico">
+										<c:forEach var="d" items="#{homologarReconsideracaoMinterDinterMBean.documentos}">
+											<tr>
+												<td>
+													<h:outputText value="#{d.nome}" escape="false"/>
+												</td>
+												
+												<td style="text-align: center; width: 1%;">
+													<h:commandLink style="font-weight: bold;" title="Download" action="#{arquivoMBean.recuperaArquivo(d.id)}" >
+														<h:graphicImage value="/images/download_16.png" />
+													</h:commandLink>
+												</td>
+												
+												<td style="text-align: center; width: 1%;">
+													<h:commandLink title="Remover Documento" onclick="if(!removerInformacao()) return false">
+														<h:graphicImage value="/images/remover.png"/>
+														<f:ajax render="documentos" listener="#{homologarReconsideracaoMinterDinterMBean.removerDocumento(d)}"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+									
+									</div>
+								</div>
+							</center>
+								
+							</h:panelGroup>
+						</h:panelGroup>
+						</div>
+						
+						<sucupira:confirmacaoCPFSenha/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="homologar" style="width: 15%;"
+									value="Homologar" action="#{homologarReconsideracaoMinterDinterMBean.homologar}">
+								</h:commandButton>
+								
+								<h:commandButton styleClass="btn" id="recusar" style="width: 15%;"
+									value="Recusar" action="#{homologarReconsideracaoMinterDinterMBean.recusar}"
+									onclick="if(!recusarProposta()) return false">
+								</h:commandButton>
+								
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+									action="#{homologarReconsideracaoMinterDinterMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false">
+								</h:commandButton>
+							</div>
+						</div>
+					</h:form>
+				</div>
+			</div>
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form2:justificativa")), function(i, val) {
+						 contarCaracteres(val, 'qtdJustificativa');
+					 });
+				});
+				
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form2:justificativa1")), function(i, val) {
+						 contarCaracteres(val, 'qtdJustificativa1');
+					 });
+				});
+				
+				function recusarProposta(){	
+					return confirm('Essa a\347\343o ir\341 finalizar o pedido de reconsidera\347\343o e n\343o ser\341 poss\355vel refaz\352-lo. Deseja confirmar?');
+				};
+			</script>
+		</ui:define>
+	</ui:composition>
+
+</html>

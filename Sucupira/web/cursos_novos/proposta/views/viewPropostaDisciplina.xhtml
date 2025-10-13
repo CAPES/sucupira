@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<br/>
+						
+		<table class="listagem">
+			<caption>Disciplinas</caption>
+			<thead>
+				<tr>
+					<td><b>Nome</b></td>
+					<td><b>Nível</b></td>
+					<td><b>Créditos</b></td>
+					<td><b>Obrigatória</b></td>
+					<td style="width: 1%;"></td>
+				</tr>
+			</thead>
+			<ui:repeat var="d" value="#{consultadorPropostaMBean.obj.disciplinas}">
+				<tr>
+					<td>
+						<h:outputText value="#{d.nome}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="#{d.propostaCurso.grauAcademico.denominacao}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="#{d.creditos}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="SIM" rendered="#{d.obrigatorio}"/>
+						<h:outputText value="NÃO" rendered="#{!d.obrigatorio}"/>
+					</td>
+					
+					<td style="width: 1%;">
+						<a4j:commandLink render="disciplinas" oncomplete="openModalDisciplina();" action="#{propostaDisciplinasMBean.visualizar(d)}">
+							<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+						</a4j:commandLink>
+					</td>
+				</tr>
+			</ui:repeat>
+		</table>
+		
+		<h:form id="formModalDisciplina">
+			<div id="modalDisciplina" title="Disciplina">
+				<h:panelGroup id="disciplinas">
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 9%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{propostaDisciplinasMBean.disciplina.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 9%;">
+							<b><h:outputText value="Nível:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{propostaDisciplinasMBean.disciplina.propostaCurso.grauAcademico.denominacao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 9%;">
+							<b><h:outputText value="Obrigatória:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="SIM" rendered="#{propostaDisciplinasMBean.disciplina.obrigatorio}"/>
+							<h:outputText value="NÃO" rendered="#{!propostaDisciplinasMBean.disciplina.obrigatorio}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 9%;">
+							<b><h:outputText value="Créditos:"/></b>
+						</div>
+						<div class="form-grid-1" style="width: 9%;">
+							<h:outputText value="#{propostaDisciplinasMBean.disciplina.creditos}"/>
+						</div>
+						
+						<div class="form-grid-1" style="width: 12%;">
+							<b><h:outputText value="Carga Horária:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{propostaDisciplinasMBean.disciplina.cargaHoraria}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							<b><h:outputText value="Ementa:"/></b>
+						</div>
+						<div class="form-grid-4">
+							<h:outputText value="#{propostaDisciplinasMBean.disciplina.ementa}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							<b><h:outputText value="Bibliografia:"/></b>
+						</div>
+						<div class="form-grid-4">
+							<h:outputText value="#{propostaDisciplinasMBean.disciplina.bibliografia}"/>
+						</div>
+					</div>
+					
+					<h:panelGroup layout="block" rendered="#{not empty propostaDisciplinasMBean.disciplina.areas}">
+						<br/>
+						<div class="titulo-demonstrativo">Áreas de Concentração</div>
+						<table class="listagem">
+							<c:forEach var="a" items="#{propostaDisciplinasMBean.disciplina.areasDisciplina}">
+								<tr>
+									<td>
+										<h:outputText value="#{a.areaConcCurso.propostaArea.nome}"/>
+									</td>
+								</tr>
+							</c:forEach>
+						</table>
+						<br/>
+					</h:panelGroup>
+				</h:panelGroup>	
+			</div>
+		</h:form>
+		
+		<script type="text/javascript">
+			jQuery(getId("modalDisciplina")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalDisciplina(){
+				jQuery(getId("modalDisciplina")).dialog("open");
+			};
+		</script>
+	</ui:composition>
+</html>

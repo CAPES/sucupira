@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/public/base_publica_interna_verde.xhtml">
+		<ui:define name="caminhoPagina">
+			Calendário de Eventos
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			#{calendarioEventoPublicoMBean.consultar()}
+			<h:form id="form">
+				<div class="form-area">
+	        			<div class="area-legendas">
+	        				<span>
+		        				<h:outputText value="Legenda:"/>
+		        			</span>
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar
+							</span>
+						</div>
+						
+						<h3>Calendários de Eventos</h3>
+						
+						<div class="form-container" align="center">
+							<rich:dataTable id="calendarioEvento" style="width: 100%;" styleClass="listagem publico tablesorter"
+		        				value="#{calendarioEventoPublicoMBean.model}" var="calendario">
+		        					<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Calendário"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{calendario.denominacao}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Evento"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{calendario.evento.denominacao}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: center;" headerClass="data">
+										<f:facet name="header">
+											<div style="text-align: center;">
+												<h:outputText value="Data Inicial"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{calendario.dataInicial}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</rich:column>
+									
+									<rich:column style="text-align: center;">
+										<f:facet name="header">
+											<div style="text-align: center;">
+												<h:outputText value="Data Final"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{calendario.dataFinal}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:link outcome="/public/consultas/coleta/calendarioEvento/viewCalendarioEvento?popup=true&amp;idCalendarioEvento=#{calendario.id}" rel="_blank" 
+											onclick="window.open(this.href, this.target, 'width=1024,height=557,scrollbars=yes,resizable=yes'); return false">
+											
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:link>
+									</rich:column>
+		        			</rich:dataTable>
+		        			<sucupira:paginacao  valueMBean="#{calendarioEventoPublicoMBean}" reRender="form" />
+						</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+								action="#{calendarioEventoPublicoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+						</div>
+					</div>
+				</div>
+				
+				<ui:param name="menu" value="#{'menu2'}"/>	
+			
+				<script type="text/javascript">
+					exibirMenu(#{menu});
+				</script>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

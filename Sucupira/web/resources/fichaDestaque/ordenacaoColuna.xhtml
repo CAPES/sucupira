@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+	
+	<composite:interface>
+		<composite:attribute name="label" shortDescription="Rotulo da coluna." required="true" />
+		<composite:attribute name="controller" shortDescription="ManagedBean no qual será utilizado a ordenação." required="true" />
+		<composite:attribute name="columnIndex" shortDescription="Coluna a ser ordenada" required="true" />
+	</composite:interface>
+	<composite:implementation>
+		<h:commandLink id="selecionar" action="#{cc.attrs.controller.linkPaginaOrdenacao()}" style="text-decoration: none;">
+			<h:outputText value="#{cc.attrs.label}" />
+			<f:param name="filtroIdEvento" value="#{cc.attrs.controller.filtroIdEvento}"/>
+			<f:param name="filtroIdArea" value="#{cc.attrs.controller.filtroIdArea}"/>
+			<f:param name="filtroIdSituacao" value="#{cc.attrs.controller.filtroIdSituacao}"/>
+			<f:param name="filtroIdPessoaConsultor" value="#{cc.attrs.controller.filtroIdPessoaConsultor}"/>
+			<f:param name="filtroIdModalidade" value="#{cc.attrs.controller.filtroIdModalidade}"/>
+			<f:param name="areaBasicaId" value="#{cc.attrs.controller.area.id}"/>
+			<f:param name="areaBasicaNome" value="#{ccordenacaoColuna.attrs.controller.area.nome}"/>									
+			<f:param name="iesId" value="#{cc.attrs.controller.ies.id}"/>
+			<f:param name="iesNome" value="#{cc.attrs.controller.ies.nmPessoa}"/>
+			<f:param name="programaId" value="#{cc.attrs.controller.programa.id}"/>
+			<f:param name="programaNome" value="#{cc.attrs.controller.programa.nome}"/>
+			<f:param name="ordenacaoColuna" value="#{cc.attrs.controller.indexColunaTipoEvento(cc.attrs.columnIndex)}"/>
+			<f:param name="isRealizarConsulta" value="true"/>
+		</h:commandLink>
+	</composite:implementation>
+</html>

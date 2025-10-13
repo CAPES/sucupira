@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Resumo da Publicação do Resultado</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Resumo
+						</div>
+					
+						<h:panelGroup layout="block" rendered="#{empty publicarResultadoMBean.fichasSelecionadas}">
+							<i>Nenhuma ficha foi selecionada para publicação</i>
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" id="areas" rendered="#{not empty publicarResultadoMBean.fichasSelecionadas}">
+							<div class="conteudo-painel">
+								
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 15%;">
+										<b><h:outputLabel value="Data de Publicação:" /></b>
+									</div>
+									<div class="form-grid-3" >
+										<h:outputText value="#{publicarResultadoMBean.dataPublicacao}" >
+											<f:convertDateTime pattern="dd/MM/yyyy" />
+										</h:outputText>
+									</div>
+								</div>
+								<br />
+								<table class="listagem publico">
+									<caption>Ficha Selecionada</caption>
+									<thead class="header">
+										<tr>
+											<h:panelGroup rendered="#{!publicarResultadoMBean.avaliacaoPrograma}">
+												<th class="header">Proposta</th>
+											</h:panelGroup>
+											<th class="header">Instituição de Ensino</th>
+											<th class="header">Programa</th>
+											<th class="header">Modalidade</th>
+											<th class="header">Área de Avaliação</th>
+											<h:panelGroup rendered="#{!publicarResultadoMBean.avaliacaoPrograma}">
+												<th class="header">Situação</th>
+											</h:panelGroup>
+										</tr>
+									</thead>
+									<a4j:repeat var="f" value="#{publicarResultadoMBean.fichasSelecionadas}">
+										<h:panelGroup rendered="#{publicarResultadoMBean.reconsideracao}">
+											<tr>
+												<h:panelGroup rendered="#{!publicarResultadoMBean.avaliacaoPrograma}">
+													<td>
+														<h:outputText value="#{f.proposta.numeroAno}" rendered="#{f.avaliacaoCursosNovos or f.avaliacaoMinterDinter}"/>
+													</td>
+												</h:panelGroup>
+											
+												<td>
+													<h:outputText value="#{f.instituicaoEnsino}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{f.nomePrograma}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{f.modalidade}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="#{f.areaAvaliacao}"/>
+												</td>
+												<h:panelGroup rendered="#{!publicarResultadoMBean.avaliacaoPrograma}">
+													<td>
+														<h:outputText value="#{f.proposta.situacao.tipo.nome}"/>
+													</td>
+												</h:panelGroup>
+												
+											</tr>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{not publicarResultadoMBean.reconsideracao}">
+											<h:panelGroup rendered="#{f.preenchimentoFicha.selecionado}">
+												<tr>
+													<h:panelGroup rendered="#{!publicarResultadoMBean.avaliacaoPrograma}">
+														<td>
+															<h:outputText value="#{f.proposta.numeroAno}" rendered="#{f.avaliacaoCursosNovos or f.avaliacaoMinterDinter}"/>
+														</td>
+													</h:panelGroup>
+													<td>
+														<h:outputText value="#{f.instituicaoEnsino}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{f.nomePrograma}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{f.modalidade}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{f.areaAvaliacao}"/>
+													</td>
+													<h:panelGroup rendered="#{!publicarResultadoMBean.avaliacaoPrograma}">
+														<td>
+															<h:outputText value="#{f.proposta.situacao.tipo.nome}"/>
+														</td>
+													</h:panelGroup>
+													
+												</tr>
+											</h:panelGroup>
+										</h:panelGroup>
+									</a4j:repeat>
+								</table>
+							</div>
+							
+						</h:panelGroup>
+
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnVoltar" action="#{publicarResultadoMBean.voltarFichas}" 
+								value="&lt; Voltar" style="width: 15%;" />
+									
+								<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" action="#{publicarResultadoMBean.cancelar()}" 
+								immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" />
+								
+								<h:commandButton styleClass="btn" id="btnCadastrar" action="#{publicarResultadoMBean.cadastrar}" 
+								value="Salvar" style="width: 15%;" />
+							</div>									
+						</div>
+							
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

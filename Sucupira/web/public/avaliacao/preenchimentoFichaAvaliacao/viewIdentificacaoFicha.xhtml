@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+>
+<ui:composition>
+  <c:if test="#{consultadorFichaAvaliacaoMBean.obj.avaliacaoCursosNovos}">
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Instituição de Ensino:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.fichaProposta.proposta.intituicaoEnsino.instituicao.nomeSigla}"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Programa:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.fichaProposta.proposta.descricaoPrograma}"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Número/Ano:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.fichaProposta.proposta.numeroAno}"
+        />
+        <h:commandLink action="#{consultadorPropostaMBean.visualizar(consultadorFichaAvaliacaoMBean.fichaProposta.proposta,true)}">
+          <span class="icone glyphicon glyphicon-search" title="Visualizar"/>
+        </h:commandLink>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Modalidade:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.fichaProposta.proposta.modalidade.nome}"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Área de Avaliação da Submissão:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.fichaProposta.proposta.areaAvaliacaoSubmissao.nome}"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Área de Avaliação:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.fichaProposta.proposta.areaAvaliacao.nome}"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Período de Avaliação:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.obj.ficha.etapa.periodoAvaliacao.nmPeriodoAvaliacao}"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Data da Publicação:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.dataDisponivel}"
+        />
+      </div>
+    </div>
+    <br/>
+    <div class="row">
+      <div class="col-xs-12 table-responsive">
+        <h1>Cursos</h1>
+        <div class="resultados">
+          <table class="table table-bordered table-condensed">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Nível</th>
+                <th>Situação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <c:forEach var="c" items="#{consultadorFichaAvaliacaoMBean.fichaProposta.proposta.propostasCurso}">
+                <tr>
+                  <td><h:outputText value="#{c.nomeCurso}" /></td>
+                  <td><h:outputText value="#{c.grauAcademico.denominacao}" /></td>
+                  <td><h:outputText value="#{c.denominacaoSituacao}" /></td>
+                </tr>
+              </c:forEach>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </c:if>
+  <c:if test="#{consultadorFichaAvaliacaoMBean.obj.avaliacaoMinterDinter}">
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Instituição de Ensino Promotora:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.fichaMinterDinter.proposta.iesPromotora.nomeSigla}"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Instituição de Ensino Receptora:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.fichaMinterDinter.proposta.iesReceptora.nomeSigla}"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Programa:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.fichaMinterDinter.proposta.programa.nome}"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Número/Ano:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.fichaMinterDinter.proposta.numeroAno}"
+        />
+        <h:link outcome="/public/minter_dinter/views/viewPropostaPopUp?popup=true&amp;idProposta=#{consultadorFichaAvaliacaoMBean.fichaMinterDinter.proposta.id}"
+          rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+          <span class="icone glyphicon glyphicon-search" title="Visualizar"/>
+        </h:link>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Área de Avaliação:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.fichaMinterDinter.proposta.areaAvaliacao.nome}"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Período de Avaliação:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.obj.ficha.etapa.periodoAvaliacao.nmPeriodoAvaliacao}"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Modalidade:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.obj.modalidade}"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2">
+        <b><h:outputText value="Tipo:" /></b>
+      </div>
+      <div class="col-md-10">
+        <h:outputText
+          value="#{consultadorFichaAvaliacaoMBean.fichaMinterDinter.proposta.tipo.descricao}"
+        />
+      </div>
+    </div>
+    <h:panelGroup rendered="#{not empty consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.dataDisponivel}">
+      <div class="row">
+        <div class="col-md-2">
+          <b><h:outputText value="Data da Publicação:" /></b>
+        </div>
+        <div class="col-md-10">
+          <h:outputText
+            value="#{consultadorFichaAvaliacaoMBean.obj.preenchimentoFicha.dataDisponivel}"
+          />
+        </div>
+      </div>
+    </h:panelGroup>
+  </c:if>
+</ui:composition>
+</html>

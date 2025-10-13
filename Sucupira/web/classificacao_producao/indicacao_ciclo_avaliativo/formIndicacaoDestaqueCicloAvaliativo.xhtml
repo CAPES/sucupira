@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/classificacao_producao/indicacao_ciclo_avaliativo/indicacaoDestaqueCicloAvaliativo.xhtml">
+		
+		<ui:define name="formContent">
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 3%">
+					<br/>
+					<h:selectBooleanCheckbox id="checkAnoBase" value="#{formularioIndicacaoCicloAvaliativoMBean.checkAnoBase}"/>
+				</div>
+				<div class="form-grid-1">
+					<h:outputLabel for="anoBase" value="Ano-base:"/>
+					<h:selectManyListbox id="anoBase" value="#{formularioIndicacaoCicloAvaliativoMBean.anoBase}" 
+							style="background-color: #FFF"
+							onclick="check('checkAnoBase')" size="4">
+						<f:selectItems value="#{formularioIndicacaoCicloAvaliativoMBean.anos}"/>
+					</h:selectManyListbox>
+				</div>
+				<div class="form-grid-1">
+					<br/>
+					<h:graphicImage title="Para selecionar mais de um item, clique no primeiro item desejado, aperte a tecla 'ctrl' (para windows) ou 'command' (para Macintosh) e selecione os demais" 
+						value="/images/ico-help.png" />
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 3%">
+					<br/>
+					<h:selectBooleanCheckbox id="checkTitulo" value="#{formularioIndicacaoCicloAvaliativoMBean.checkTitulo}"/>
+				</div>
+				<div class="form-grid-3">
+					<h:outputLabel for="titulo" value="Título:"/>
+					<h:inputText id="titulo" maxlength="255" value="#{formularioIndicacaoCicloAvaliativoMBean.titulo}" onclick="check('checkTitulo')"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 3%">
+					<br/>
+					<h:selectBooleanCheckbox id="checkAutor" value="#{formularioIndicacaoCicloAvaliativoMBean.checkAutor}"/>
+				</div>
+				<div class="form-grid-3">
+					<h:outputLabel for="autor" value="Autor:"/>
+					<h:inputText id="autor" maxlength="255" value="#{formularioIndicacaoCicloAvaliativoMBean.autor}" onclick="check('checkAutor')"/>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 3%">
+					<br/>
+					<h:selectBooleanCheckbox id="checkTipoProducao" value="#{formularioIndicacaoCicloAvaliativoMBean.checkTipoProducao}"/>
+				</div>
+				<div class="form-grid-2">
+					<h:outputLabel for="tipo" value="Tipo de produção:"/>
+					<h:selectManyListbox id="tipo" value="#{formularioIndicacaoCicloAvaliativoMBean.tipoProducao}" onclick="check('checkTipoProducao')" 
+					 		size="4" style="background-color: #FAFAFA" >
+						<f:selectItems value="#{formularioIndicacaoCicloAvaliativoMBean.tipos}"/>
+						<f:ajax event="change" execute="@this" render="subtipoDaProducao"/>
+					</h:selectManyListbox>
+				</div>
+				<div class="form-grid-1">
+					<br/>
+					<h:graphicImage title="Para selecionar mais de um item, clique no primeiro item desejado, aperte a tecla 'ctrl' (para windows) ou 'command' (para Macintosh) e selecione os demais" 
+						value="/images/ico-help.png" />
+				</div>
+			</div>
+			
+			<h:panelGroup id="subtipoDaProducao">			
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkSubtipo" value="#{formularioIndicacaoCicloAvaliativoMBean.checkSubtipo}"/>
+					</div>
+					<div class="form-grid-2">
+						<h:outputLabel for="subtipo" value="Subtipo de produção:" />
+						<h:selectManyListbox id="subtipo" value="#{formularioIndicacaoCicloAvaliativoMBean.subtipo}" 
+							style="background-color: #FFF" onclick="check('checkSubtipo')" size="5">
+							<f:selectItems value="#{formularioIndicacaoCicloAvaliativoMBean.subtipos}"/>
+						</h:selectManyListbox>
+					</div>
+					<div class="form-grid-1">
+						<br/>
+						<h:graphicImage title="Para selecionar mais de um item, clique no primeiro item desejado, aperte a tecla 'ctrl' (para windows) ou 'command' (para Macintosh) e selecione os demais" 
+							value="/images/ico-help.png" />
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<a4j:poll id="poll" enabled="#{!formularioIndicacaoCicloAvaliativoMBean.cargaContextoFinalizada}" render="areaLoading linhaLoading projetoLoading poll">
+			</a4j:poll>
+			<h:panelGroup id="areaLoading">
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkArea" value="#{formularioIndicacaoCicloAvaliativoMBean.checkArea}">
+							<f:ajax event="change" execute="@this" render="linhaPesquisa" />
+						</h:selectBooleanCheckbox>
+					</div>
+					<div class="form-grid-2">
+						<h:outputLabel for="areaConcetracao" value="Área de concentração:"/>
+						<h:selectOneMenu id="areaConcetracao" value="#{formularioIndicacaoCicloAvaliativoMBean.areaConcentracao}" 
+							onclick="check('checkArea')" disabled="#{!formularioIndicacaoCicloAvaliativoMBean.cargaContextoFinalizada}">
+							<f:selectItem itemValue="" itemLabel="--SELECIONE--" />
+							<f:selectItems value="#{formularioIndicacaoCicloAvaliativoMBean.areasConcentracao}"/>
+							<f:ajax event="change" execute="areaConcetracao checkArea" render="linhaPesquisa" />
+						</h:selectOneMenu>
+					</div>
+					<div class="form-grid-1">
+						<br/>
+						<h:graphicImage url="/images/ajax-loader.gif" rendered="#{!formularioIndicacaoCicloAvaliativoMBean.cargaContextoFinalizada}"/>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup id="linhaLoading">
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkLinha" value="#{formularioIndicacaoCicloAvaliativoMBean.checkLinha}"/>
+					</div>
+					<div class="form-grid-2">
+						<h:outputLabel for="linhaPesquisa" value="Linha de pesquisa:"/>
+						<h:selectOneMenu id="linhaPesquisa" value="#{formularioIndicacaoCicloAvaliativoMBean.linhaPesquisa}" 
+							onclick="check('checkLinha')" disabled="#{!formularioIndicacaoCicloAvaliativoMBean.cargaContextoFinalizada}">
+							<f:selectItem itemValue="" itemLabel="--SELECIONE--" />
+							<f:selectItems value="#{formularioIndicacaoCicloAvaliativoMBean.linhasPesquisa}"/>
+						</h:selectOneMenu>
+					</div>
+					<div class="form-grid-1">
+						<br/>
+						<h:graphicImage url="/images/ajax-loader.gif" rendered="#{!formularioIndicacaoCicloAvaliativoMBean.cargaContextoFinalizada}"/>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup id="projetoLoading">
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 3%">
+						<br/>
+						<h:selectBooleanCheckbox id="checkProjeto" value="#{formularioIndicacaoCicloAvaliativoMBean.checkProjeto}"/>
+					</div>
+					<div class="form-grid-2">
+						<h:outputLabel for="projetoPesquisa" value="Projeto de pesquisa:"/>
+						<h:selectOneMenu id="projetoPesquisa" value="#{formularioIndicacaoCicloAvaliativoMBean.projetoPesquisa}" 
+							onclick="check('checkProjeto')" disabled="#{!formularioIndicacaoCicloAvaliativoMBean.cargaContextoFinalizada}">
+							<f:selectItem itemValue="" itemLabel="--SELECIONE--" />
+							<f:selectItems value="#{formularioIndicacaoCicloAvaliativoMBean.projetosPesquisa}"/>
+						</h:selectOneMenu>
+					</div>
+					<div class="form-grid-1">
+						<br/>
+						<h:graphicImage url="/images/ajax-loader.gif" rendered="#{!formularioIndicacaoCicloAvaliativoMBean.cargaContextoFinalizada}"/>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+				
+					<h:commandButton id="btn1" styleClass="btn" style="width: 15%;" value="Consultar" action="#{formularioIndicacaoCicloAvaliativoMBean.consulta}"/>
+					
+					<h:commandButton id="btn2" styleClass="btn" style="width: 15%;" value="Cancelar" onclick="if(!cancelarOperacao()) return false"
+						action="/portais/coord_programa/index"/>
+				</div>
+			</div>
+			
+			<h:panelGroup id="resultados">
+				<h:panelGroup rendered="#{not empty formularioIndicacaoCicloAvaliativoMBean.producoes}">
+					<br/>
+					<div class="area-legendas">
+	       				<span>
+      						<h:outputText value="Legenda:"/>
+      					</span>
+						<span>
+							<h:graphicImage value="/images/lupa.png"/>: Visualizar produção intelectual/trabalho de conclusão
+						</span>
+						<span>
+							<h:graphicImage value="/images/selecionar.png"/>: Selecionar
+						</span>
+						<span>
+							<h:graphicImage value="/images/ico-clips.png"/>: Arquivo anexado à produção
+						</span>
+					</div>
+					
+					<div class="titulo">
+						PRODUÇÕES DO CICLO AVALIATIVO
+					</div>
+					<h:panelGroup rendered="#{formularioIndicacaoCicloAvaliativoMBean.programasOrigemMigracao.size() > 0 }">
+						<div align="center">
+							<table class="listagem tablesorter" style="width: 100%;" >
+								<tr style="background-color: #b8fffe">
+									<td style="text-align: center; width: 3%;">
+										As produções destacadas em cores são oriundas do programa de origem
+									</td>
+								</tr>
+							</table>
+						</div>
+					</h:panelGroup>
+					<!-- Inicio da nova tabela com o destaque da produção -->
+					<div class="conteudo-painel">
+					<table class="listagem tablesorter">
+					<thead>
+					<tr>
+						<th class="noSorter"></th>
+						<th>Título</th>
+						<th>Autor</th>
+						<th>Subtipo de produção/Trabalho de conclusão</th>
+						<th>Ano da produção</th>
+						<th></th>
+						<th></th>
+						<th></th>
+					</tr>
+					</thead>
+
+					<ui:repeat value="#{formularioIndicacaoCicloAvaliativoMBean.producoes}" var="producao">
+					<tr style="#{producao.idProgramaOrigemMigracao > 0 ? 'background-color: #b8fffe' : '' }">
+					<td>
+						<h:graphicImage value="/images/ico-clips.png" rendered="#{producao.idArquivo > 0}" alt="Arquivo anexado à produção" title="Arquivo anexado à produção"/>
+					</td>
+					<td>
+						<h:outputText value="#{producao.nome}"/>
+					</td>
+					<td>
+						<h:outputText value="#{producao.addAutorPrincipal.nomeAutor}" />
+					</td>
+					<td>
+						<h:outputText value="#{producao.subtipoProducao}" />
+					</td>
+					<td>
+						<h:outputText value="#{producao.anoProducao}" />
+					</td>
+					
+					<h:panelGroup rendered="#{producao.isTrabalhoConclusao()}">
+						<td>
+							<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewTrabalhoConclusao" rel="_blank" 
+                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+			                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+								<f:param name="idTrabalho" value="#{producao.id}"/>
+								<f:param name="popup" value="#{true}"/>
+			                </h:link>
+			             </td>
+			        </h:panelGroup>
+			        <h:panelGroup rendered="#{!producao.isTrabalhoConclusao()}">
+			        	<td>     
+							<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewProducao" rel="_blank" rendered="#{!producao.isTrabalhoConclusao()}"
+                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+			                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+								<f:param name="idProducao" value="#{producao.id}"/>
+								<f:param name="popup" value="#{true}"/>
+			                </h:link>
+						</td>
+					</h:panelGroup>
+					
+					<td>
+						<h:commandLink action="#{formularioIndicacaoCicloAvaliativoMBean.entrarFormJustificativa}">
+								<f:param name="evento" value="#{formularioIndicacaoCicloAvaliativoMBean.evento.id}"/>
+								<f:param name="producao" value="#{producao.id}"/>
+								<f:param name="filtroAplicado" value="#{formularioIndicacaoCicloAvaliativoMBean.filtroAplicado}"/>
+								<h:graphicImage value="/images/selecionar.png" title="Selecionar"/>
+						</h:commandLink>
+						</td>
+						
+					</tr>
+					</ui:repeat>
+					</table>
+					</div>
+					
+					<!-- Fim nova tabela -->
+					<!-- Código antigo comentado -->
+					<!-- h:dataTable styleClass="listagem" value="#{formularioIndicacaoCicloAvaliativoMBean.producoes}" var="producao">
+						
+						<h:column>
+							
+							<h:graphicImage value="/images/ico-clips.png" rendered="#{producao.idArquivo > 0}" alt="Arquivo anexado à produção" title="Arquivo anexado à produção"/>
+						</h:column>
+						
+						<h:column >
+							<f:facet name="header">
+								Título
+							</f:facet>
+							<h:outputText value="#{producao.nome}" />
+						</h:column>
+						
+						<h:column>
+							<f:facet name="header">
+								Autor
+							</f:facet>
+							<h:outputText value="#{producao.addAutorPrincipal.nomeAutor}" />
+						</h:column>
+						
+						<h:column>
+							<f:facet name="header">
+								Subtipo de produção/Trabalho de conclusão
+							</f:facet>
+							<h:outputText value="#{producao.subtipoProducao}" />
+						</h:column>
+						
+						<h:column>
+							<f:facet name="header">
+								Ano da produção
+							</f:facet>
+							<h:outputText value="#{producao.anoProducao}" />
+						</h:column>
+						
+						<h:column>
+							<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewTrabalhoConclusao" rel="_blank" rendered="#{producao.isTrabalhoConclusao()}"
+                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+			                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+								<f:param name="idTrabalho" value="#{producao.id}"/>
+								<f:param name="popup" value="#{true}"/>
+			                </h:link>
+			             
+							<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewProducao" rel="_blank" rendered="#{!producao.isTrabalhoConclusao()}"
+                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+			                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+								<f:param name="idProducao" value="#{producao.id}"/>
+								<f:param name="popup" value="#{true}"/>
+			                </h:link>
+						</h:column>
+						
+						<h:column>
+							<h:commandLink action="#{formularioIndicacaoCicloAvaliativoMBean.entrarFormJustificativa}">
+								<f:param name="evento" value="#{formularioIndicacaoCicloAvaliativoMBean.evento.id}"/>
+								<f:param name="producao" value="#{producao.id}"/>
+								<f:param name="filtroAplicado" value="#{formularioIndicacaoCicloAvaliativoMBean.filtroAplicado}"/>
+								<h:graphicImage value="/images/selecionar.png" title="Selecionar"/>
+							</h:commandLink>
+						</h:column>
+					</h:dataTable-->
+					<sucupira:paginacaoListagem valueMBean="#{formularioIndicacaoCicloAvaliativoMBean.controladorPaginacao}" 
+						metodoCarregamentoDados="#{formularioIndicacaoCicloAvaliativoMBean.carregaDados}" reRender="resultados"/>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<br/>
+			
+			<h:panelGroup id="indicados">
+				<h:panelGroup rendered="#{not empty formularioIndicacaoCicloAvaliativoMBean.indicados}">
+					<br/>
+					<div class="area-legendas">
+	       				<span>
+	   						<h:outputText value="Legenda:"/>
+	   					</span>
+	       				<span>
+							<h:graphicImage value="/images/lupa.png"/>: Visualizar produção intelectual/trabalho de conclusão
+						</span>
+						<span>
+							<h:graphicImage value="/images/alterar.png"/>: Alterar indicação
+						</span>
+						<span>
+							<h:graphicImage value="/images/remover.png"/>: Remover indicação
+						</span>
+					</div>
+					<br/>
+					<div class="area aviso">
+						<span>
+	       					Segure e arraste as produções indicadas para movê-las.
+	       				</span>
+	       			</div>
+	       			<h:panelGroup rendered="#{formularioIndicacaoCicloAvaliativoMBean.programasOrigemMigracao.size() > 0 }">
+					<div align="center">
+						<table class="listagem tablesorter" style="width: 100%;" >
+							<tr style="background-color: #b8fffe">
+								<td style="text-align: center; width: 3%;">
+									As produções destacadas em cores são oriundas do programa de origem
+								</td>
+							</tr>
+						</table>
+					</div>
+					</h:panelGroup>
+					<br/>
+					<rich:dragIndicator id="ind" draggingClass="default">
+				        Solte o item na posição desejada.
+				    </rich:dragIndicator>
+					
+					<div class="titulo">
+						PRODUÇÕES DO CICLO AVALIATIVO DESTACADAS
+					</div>
+					
+					<h:panelGroup layout="block" styleClass="content-overlay">
+			
+						<a4j:status name="status">
+							<f:facet name="start">
+								<div class="overlay"><div class="overlay-content"><h:graphicImage url="/images/ajax-loader.gif" /></div></div>
+							</f:facet>
+						</a4j:status>
+						
+						<div class="conteudo-painel">
+							<table class="listagem tablesorter">
+								<thead>
+									<tr>
+										<th></th>
+										<th class="noSorter">Ordem</th>
+										<th>Título</th>
+										<th>Autor</th>
+										<th>Subtipo de produção/Trabalho de conclusão</th>
+										<th>Ano da produção</th>
+										<th></th>
+									</tr>
+								</thead>
+								
+						<ui:repeat value="#{formularioIndicacaoCicloAvaliativoMBean.indicados}" var="indicado">
+						<tr style="#{indicado.idProgramaOrigemMigracao > 0 ? 'background-color: #b8fffe' : '' }">
+							<td> 
+								<h:graphicImage value="/images/ico-clips.png" rendered="#{indicado.idDocumento > 0}" alt="Arquivo anexado à produção" title="Arquivo anexado à produção"/>
+							</td>
+							<h:panelGroup layout="block" styleClass="content-overlay" rendered="#{formularioIndicacaoCicloAvaliativoMBean.iesPrincipal}">
+							
+							<td style="text-align: left;">
+									<a4j:outputPanel layout="block" styleClass="default">
+										<rich:dragSource type="item" dragValue="#{indicado.numeroOrdem}" dragIndicator="ind"/>
+										<h:outputText value="#{indicado.numeroOrdem}" />
+									</a4j:outputPanel>
+									<rich:dropTarget acceptedTypes="item" dropValue="#{indicado.numeroOrdem}" status="status"
+										dropListener="#{formularioIndicacaoCicloAvaliativoMBean.reordenaIndicacoes}" render=":form:indicados"/>
+								
+							</td>
+							</h:panelGroup>
+							
+							<td style="text-align: left; width: 25%;">
+							
+								<a4j:outputPanel layout="block" styleClass="default">
+									<rich:dragSource type="item" dragValue="#{indicado.numeroOrdem}" dragIndicator="ind"/>
+									<h:outputText value="#{indicado.addProducao.nome}" />
+								</a4j:outputPanel>
+								<rich:dropTarget acceptedTypes="item" dropValue="#{indicado.numeroOrdem}" status="status"
+										dropListener="#{formularioIndicacaoCicloAvaliativoMBean.reordenaIndicacoes}" render=":form:indicados"/>
+							
+							</td>
+							
+							<td style="text-align: left;">
+									<a4j:outputPanel layout="block" styleClass="default">
+										<rich:dragSource type="item" dragValue="#{indicado.numeroOrdem}" dragIndicator="ind"/>
+										<h:outputText value="#{indicado.addProducao.addAutorPrincipal.nomeAutor}" />
+									</a4j:outputPanel>
+									<rich:dropTarget acceptedTypes="item" dropValue="#{indicado.numeroOrdem}" status="status"
+										dropListener="#{formularioIndicacaoCicloAvaliativoMBean.reordenaIndicacoes}" render=":form:indicados"/>
+								
+							
+							</td>
+							<td style="text-align: left; width: 15%;">
+								
+									<a4j:outputPanel layout="block" styleClass="default">
+										<rich:dragSource type="item" dragValue="#{indicado.numeroOrdem}" dragIndicator="ind"/>
+										<h:outputText value="#{indicado.addProducao.subtipoProducao}" />
+									</a4j:outputPanel>
+									<rich:dropTarget acceptedTypes="item" dropValue="#{indicado.numeroOrdem}" status="status"
+										dropListener="#{formularioIndicacaoCicloAvaliativoMBean.reordenaIndicacoes}" render=":form:indicados"/>
+								
+							</td>
+							<td style="text-align: left; width: 6%;">
+								<rich:panel>
+									<a4j:outputPanel layout="block" styleClass="default">
+										<rich:dragSource type="item" dragValue="#{indicado.numeroOrdem}" dragIndicator="ind"/>
+										<h:outputText value="#{indicado.addProducao.anoProducao}" />
+									</a4j:outputPanel>
+									<rich:dropTarget acceptedTypes="item" dropValue="#{indicado.numeroOrdem}" status="status"
+										dropListener="#{formularioIndicacaoCicloAvaliativoMBean.reordenaIndicacoes}" render=":form:indicados"/>
+								</rich:panel>
+							</td>
+							<h:panelGroup rendered="#{formularioIndicacaoCicloAvaliativoMBean.iesPrincipal}">
+							<td>
+							
+								<h:commandLink rendered="#{indicado.numeroOrdem != formularioIndicacaoCicloAvaliativoMBean.indicados.size()}">
+									<h:graphicImage value="/images/arrow_down.png" alt="mover para baixo" title="Mover para baixo"/>
+									<a4j:ajax event="click" listener="#{formularioIndicacaoCicloAvaliativoMBean.moverParaBaixo(indicado.id)}" 
+										status="status" render=":form:indicados"/>
+								</h:commandLink>
+								<h:graphicImage value="/images/arrow_down_off.png" alt="mover para baixo" title="Mover para baixo" 
+									rendered="#{indicado.numeroOrdem == formularioIndicacaoCicloAvaliativoMBean.indicados.size()}"/>
+							</td>
+							<td>		
+
+								<h:commandLink rendered="#{indicado.numeroOrdem != 1}">
+									<h:graphicImage value="/images/arrow_up.png" alt="mover para cima" title="Mover para cima"/>
+									<a4j:ajax event="click" listener="#{formularioIndicacaoCicloAvaliativoMBean.moverParaCima(indicado.id)}" 
+										status="status" render=":form:indicados"/>
+								</h:commandLink>
+								<h:graphicImage value="/images/arrow_up_off.png" alt="mover para cima" title="Mover para cima" rendered="#{indicado.numeroOrdem == 1}"/>
+							</td>
+							</h:panelGroup>
+							
+							
+							<h:panelGroup rendered="#{producao.isTrabalhoConclusao()}">
+							<td>
+							
+								<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewTrabalhoConclusao" rel="_blank" rendered="#{producao.isTrabalhoConclusao()}"
+	                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+				                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+									<f:param name="idTrabalho" value="#{indicado.addProducao.id}"/>
+									<f:param name="idIndicacao" value="#{indicado.id}"/>
+									<f:param name="popup" value="#{true}"/>
+				                </h:link>
+				             </td>
+				             </h:panelGroup>
+				             <h:panelGroup rendered="#{!producao.isTrabalhoConclusao()}">
+				             <td> 
+								<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewProducao" rel="_blank" rendered="#{!producao.isTrabalhoConclusao()}"
+		                 				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+				                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+									<f:param name="idProducao" value="#{indicado.addProducao.id}"/>
+									<f:param name="idIndicacao" value="#{indicado.id}"/>
+									<f:param name="popup" value="#{true}"/>
+				                </h:link>
+							</td>
+							</h:panelGroup>
+							<td>
+								<h:commandLink action="/classificacao_producao/indicacao_ciclo_avaliativo/formJustificativaIndicacaoCicloAvaliativo.xhtml">
+									<f:param name="indicacao" value="#{indicado.id}"/>
+									<h:graphicImage value="/images/alterar.png" title="Alterar"/>
+								</h:commandLink>
+							</td>
+							<td>
+								<h:commandLink action="#{formularioIndicacaoCicloAvaliativoMBean.removeIndicacao(indicado.id)}"
+									onclick="if(!removerInformacao()) return false">
+									<h:graphicImage value="/images/remover.png" title="Remover"/>
+								</h:commandLink>
+							
+							</td>
+						</tr>
+						</ui:repeat>
+						</table>
+						</div>	
+							
+						<!--  h:dataTable styleClass="listagem" value="#{formularioIndicacaoCicloAvaliativoMBean.indicados}" var="indicado">
+							
+							<h:column>
+							
+							<h:graphicImage value="/images/ico-clips.png" rendered="#{indicado.addProducao.idArquivo > 0}" alt="Arquivo anexado à produção" title="Arquivo anexado à produção"/>
+							</h:column>
+							<h:column rendered="#{formularioIndicacaoCicloAvaliativoMBean.iesPrincipal}">
+								<f:facet name="header">
+									Ordem
+								</f:facet>
+								
+								<rich:panel>
+									<a4j:outputPanel layout="block" styleClass="default">
+										<rich:dragSource type="item" dragValue="#{indicado.numeroOrdem}" dragIndicator="ind"/>
+										<h:outputText value="#{indicado.numeroOrdem}" />
+									</a4j:outputPanel>
+									<rich:dropTarget acceptedTypes="item" dropValue="#{indicado.numeroOrdem}" status="status"
+										dropListener="#{formularioIndicacaoCicloAvaliativoMBean.reordenaIndicacoes}" render=":form:indicados"/>
+								</rich:panel>
+								
+							</h:column>
+							
+							<h:column>
+								<f:facet name="header">
+									Título
+								</f:facet>
+								<rich:panel>
+									<a4j:outputPanel layout="block" styleClass="default">
+										<rich:dragSource type="item" dragValue="#{indicado.numeroOrdem}" dragIndicator="ind"/>
+									<h:outputText value="#{indicado.addProducao.nome}" />
+									</a4j:outputPanel>
+									<rich:dropTarget acceptedTypes="item" dropValue="#{indicado.numeroOrdem}" status="status"
+										dropListener="#{formularioIndicacaoCicloAvaliativoMBean.reordenaIndicacoes}" render=":form:indicados"/>
+								</rich:panel>
+							</h:column>
+							
+							<h:column>
+								<f:facet name="header">
+									Autor
+								</f:facet>
+								<rich:panel>
+									<a4j:outputPanel layout="block" styleClass="default">
+										<rich:dragSource type="item" dragValue="#{indicado.numeroOrdem}" dragIndicator="ind"/>
+										<h:outputText value="#{indicado.addProducao.addAutorPrincipal.nomeAutor}" />
+									</a4j:outputPanel>
+									<rich:dropTarget acceptedTypes="item" dropValue="#{indicado.numeroOrdem}" status="status"
+										dropListener="#{formularioIndicacaoCicloAvaliativoMBean.reordenaIndicacoes}" render=":form:indicados"/>
+								</rich:panel>
+							</h:column>
+							
+							<h:column>
+								<f:facet name="header">
+									Subtipo de produção/trabalho de conclusão
+								</f:facet>
+								<rich:panel>
+									<a4j:outputPanel layout="block" styleClass="default">
+										<rich:dragSource type="item" dragValue="#{indicado.numeroOrdem}" dragIndicator="ind"/>
+										<h:outputText value="#{indicado.addProducao.subtipoProducao}" />
+									</a4j:outputPanel>
+									<rich:dropTarget acceptedTypes="item" dropValue="#{indicado.numeroOrdem}" status="status"
+										dropListener="#{formularioIndicacaoCicloAvaliativoMBean.reordenaIndicacoes}" render=":form:indicados"/>
+								</rich:panel>
+							</h:column>
+							
+							<h:column>
+								<f:facet name="header">
+									Ano da produção
+								</f:facet>
+								<rich:panel>
+									<a4j:outputPanel layout="block" styleClass="default">
+										<rich:dragSource type="item" dragValue="#{indicado.numeroOrdem}" dragIndicator="ind"/>
+										<h:outputText value="#{indicado.addProducao.anoProducao}" />
+									</a4j:outputPanel>
+									<rich:dropTarget acceptedTypes="item" dropValue="#{indicado.numeroOrdem}" status="status"
+										dropListener="#{formularioIndicacaoCicloAvaliativoMBean.reordenaIndicacoes}" render=":form:indicados"/>
+								</rich:panel>
+							</h:column>
+							
+							<h:column rendered="#{formularioIndicacaoCicloAvaliativoMBean.iesPrincipal}">
+								<h:commandLink rendered="#{indicado.numeroOrdem != formularioIndicacaoCicloAvaliativoMBean.indicados.size()}">
+									<h:graphicImage value="/images/arrow_down.png" alt="mover para baixo" title="Mover para baixo"/>
+									<a4j:ajax event="click" listener="#{formularioIndicacaoCicloAvaliativoMBean.moverParaBaixo(indicado.id)}" 
+										status="status" render=":form:indicados"/>
+								</h:commandLink>
+								<h:graphicImage value="/images/arrow_down_off.png" alt="mover para baixo" title="Mover para baixo" 
+									rendered="#{indicado.numeroOrdem == formularioIndicacaoCicloAvaliativoMBean.indicados.size()}"/>
+							</h:column>
+							
+							<h:column rendered="#{formularioIndicacaoCicloAvaliativoMBean.iesPrincipal}">
+								<h:commandLink rendered="#{indicado.numeroOrdem != 1}">
+									<h:graphicImage value="/images/arrow_up.png" alt="mover para cima" title="Mover para cima"/>
+									<a4j:ajax event="click" listener="#{formularioIndicacaoCicloAvaliativoMBean.moverParaCima(indicado.id)}" 
+										status="status" render=":form:indicados"/>
+								</h:commandLink>
+								<h:graphicImage value="/images/arrow_up_off.png" alt="mover para cima" title="Mover para cima" rendered="#{indicado.numeroOrdem == 1}"/>
+							</h:column>
+							
+							<h:column >
+								<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewTrabalhoConclusao" rel="_blank" rendered="#{producao.isTrabalhoConclusao()}"
+	                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+				                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+									<f:param name="idTrabalho" value="#{indicado.addProducao.id}"/>
+									<f:param name="idIndicacao" value="#{indicado.id}"/>
+									<f:param name="popup" value="#{true}"/>
+				                </h:link>
+				                
+								<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewProducao" rel="_blank" rendered="#{!producao.isTrabalhoConclusao()}"
+		                 				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+				                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+									<f:param name="idProducao" value="#{indicado.addProducao.id}"/>
+									<f:param name="idIndicacao" value="#{indicado.id}"/>
+									<f:param name="popup" value="#{true}"/>
+				                </h:link>
+							</h:column>
+							
+							<h:column>
+								<h:commandLink action="/classificacao_producao/indicacao_ciclo_avaliativo/formJustificativaIndicacaoCicloAvaliativo.xhtml">
+									<f:param name="indicacao" value="#{indicado.id}"/>
+									<h:graphicImage value="/images/alterar.png" title="Alterar"/>
+								</h:commandLink>
+							</h:column>
+	
+							<h:column>
+								<h:commandLink action="#{formularioIndicacaoCicloAvaliativoMBean.removeIndicacao(indicado.id)}"
+									onclick="if(!removerInformacao()) return false">
+									<h:graphicImage value="/images/remover.png" title="Remover"/>
+								</h:commandLink>
+							</h:column>
+						</h:dataTable -->
+						<sucupira:paginacaoListagem valueMBean="#{formularioIndicacaoCicloAvaliativoMBean.controladorPaginacaoIndicados}" 
+							metodoCarregamentoDados="#{formularioIndicacaoCicloAvaliativoMBean.carregaDadosIndicados}" reRender="indicados"/>
+					</h:panelGroup>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+		</ui:define>
+		
+	</ui:composition>
+</html>

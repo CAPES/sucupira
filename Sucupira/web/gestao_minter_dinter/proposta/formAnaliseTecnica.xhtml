@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:diligencia="http://java.sun.com/jsf/composite/minterDinter">
+
+
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Análise Técnica da Proposta de Cooperação entre Instituições</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<h:panelGroup rendered="#{!analiseTecnicaPropostaMinterDinterMBean.obj.projetoAntigo}">
+						<ui:include src="/gestao_minter_dinter/view/dadosProjeto.xhtml"/>
+						<br/>
+						<ui:include src="/gestao_minter_dinter/view/detalhamentoProjeto.xhtml"/>
+						<br/>
+						<ui:include src="/gestao_minter_dinter/view/dadosHistorico.xhtml"/>
+						<br/>
+						<!--<ui:include src="/gestao_minter_dinter/view/viewDiligencia.xhtml"/>  rendered="#{not empty consultadorPropostaMinterDinterMBean.diligencias}"-->
+						<h:panelGroup>
+							<h:form id="viewDiligencia">
+								<diligencia:viewDiligenciasTecnica
+										diligencias="#{consultadorPropostaMinterDinterMBean.diligenciasSituacao}"
+										tipoDiligenciaTecnica="0"/>
+							</h:form>
+						</h:panelGroup>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{analiseTecnicaPropostaMinterDinterMBean.obj.projetoAntigo}">
+						<ui:include src="/gestao_minter_dinter/views/dadosProposta.xhtml"/>
+						<br/>
+						<ui:include src="/gestao_minter_dinter/views/dadosHistorico.xhtml"/>
+						<br/>
+					</h:panelGroup>
+					
+					<h:form id="form2" enctype="multipart/form-data">
+						
+						<div class="form-container">
+							<div class="form-container obrigatorio">
+								<div class="form-grid-4 ">
+									<h:outputLabel for="justificativa" value="Justificativa"/>
+									<h:inputTextarea id="justificativa" rows="5"   
+										value="#{analiseTecnicaPropostaMinterDinterMBean.obj.justificativa}"
+										onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+										onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+										onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty analiseTecnicaPropostaMinterDinterMBean.obj.justificativa.length() ? '0' : analiseTecnicaPropostaMinterDinterMBean.obj.justificativa.length()}</span>/4000
+								</div>
+							</div>
+							
+							<br/>
+							
+							<h:panelGroup layout="block" id="arquivosManipulacao" rendered="#{!analiseTecnicaPropostaMinterDinterMBean.arquivoAnexado}" >
+							
+								<div class="form-grid-2 " style="margin-right: 0px;">
+									<h:outputLabel for="anexo" value="Documento:">
+										<span>
+											<h:graphicImage value="/images/ico-help.png" 
+											title="O limite máximo de upload do arquivo é de 100MB, caso deseje enviar um arquivo superior o mesmo deve ser enviado em mídia digital diretamente a CAPES. Devendo ser anexado o seu comprovante de envio."/>
+										</span>
+									</h:outputLabel>
+									<t:inputFileUpload size="50"  id="anexo" styleClass="upload_file" value="#{arquivoMBean.anexo}" />
+									
+								</div>
+												
+								<div class="form-grid-1">
+									<br/>
+									<h:commandLink action="#{arquivoMBean.adicionarAnexo(analiseTecnicaPropostaMinterDinterMBean.documentoDiligencia)}" title="Adicionar Documento"  style="width: 3%;">
+										<h:graphicImage url="/images/adicionar.png"/>
+									</h:commandLink>										
+								</div>
+							
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" styleClass="form-grid-4" id="anexos" rendered="#{analiseTecnicaPropostaMinterDinterMBean.arquivoDiligenciaAnexado}" >
+								<table class="listagem">
+									<caption>Anexo</caption>
+										<thead>
+											<tr>
+												<th>Nome</th>
+												<th>Tipo</th>
+												<th>Tamanho <span style="color: red;"> (Máximo:100Mb) </span> </th>
+												<th></th>
+												</tr>
+										</thead>
+										<tr>
+											<td>
+												<h:outputText value="#{analiseTecnicaPropostaMinterDinterMBean.documentoDiligencia.arquivo.nome}"/>
+											</td>
+														
+											<td>
+												<h:outputText value="#{analiseTecnicaPropostaMinterDinterMBean.documentoDiligencia.arquivo.contentType}"/>
+											</td>
+														
+											<td>
+												<h:outputText value="#{analiseTecnicaPropostaMinterDinterMBean.documentoDiligencia.arquivo.size}"/>
+											</td>
+														
+											<td style="text-align: center; width: 1%;">
+												<h:commandLink title="Remover">
+													<h:graphicImage value="/images/remover.png"/>
+														<f:ajax render="@form" execute="@form" listener="#{analiseTecnicaPropostaMinterDinterMBean.removerAnexoDiligencia()}"/>
+												</h:commandLink>
+											</td>
+										</tr>
+								</table>
+							</h:panelGroup>
+							<br/>
+						</div>
+						
+						<br/>
+						<sucupira:confirmacaoCPFSenha/>
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="aprovar" style="width: 15%;" 
+									value="Validar" action="#{analiseTecnicaPropostaMinterDinterMBean.validar}">
+								</h:commandButton>
+								
+								<h:commandButton styleClass="btn" id="aprovarPendencias" style="width: 22% !important;" 
+									value="Validar com Pendências" action="#{analiseTecnicaPropostaMinterDinterMBean.validarPendencias}">
+								</h:commandButton>
+								
+								<h:commandButton styleClass="btn" id="criarDiligencia" style="width: 20% !important;" 
+									value="Criar Diligência" action="#{analiseTecnicaPropostaMinterDinterMBean.criarDiligencia}">
+								</h:commandButton>
+								
+<!-- 								<h:commandButton styleClass="btn" id="recusar" style="width: 15% !important;"  -->
+<!-- 									value="Recusar" action="#{analiseTecnicaPropostaMinterDinterMBean.recusar}" -->
+<!-- 									onclick="if(!recusarProposta()) return false"> -->
+<!-- 								</h:commandButton> -->
+
+ 								<h:commandButton styleClass="btn" id="recusar" style="width: 15% !important;"
+ 									value="Retornar" action="#{analiseTecnicaPropostaMinterDinterMBean.retornar}"
+ 									onclick="if(!retornarProposta()) return false">
+ 								</h:commandButton>
+
+								
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;"
+									value="Cancelar" action="#{analiseTecnicaPropostaMinterDinterMBean.listarAnalisar}" 
+									onclick="if(!cancelarOperacao()) return false">
+								</h:commandButton>
+							</div>
+						</div>
+					</h:form>
+				</div>
+			</div>
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form2:justificativa")), function(i, val) {
+						 contarCaracteres(val, 'qtdJustificativa');
+					 });
+				});
+				
+				function recusarProposta(){	
+					return confirm('Deseja realmente recusar esta proposta?');
+				};
+
+				function retornarProposta(){	
+					return confirm('Deseja realmente retornar esta proposta?');
+				};
+				
+			</script>
+		</ui:define>
+	</ui:composition>
+
+</html>

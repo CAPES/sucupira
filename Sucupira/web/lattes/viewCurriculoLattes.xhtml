@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="#{importacaoLattesMBean.templateBase}">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo />		
+		<li>Importação de Currículo Lattes</li>
+	</ui:define>
+	
+	<ui:define name="conteudo_relatorio">
+		<div class="conteudo-painel">
+			<h:form id="formConsulta">
+			
+				#{viewLattesMBean.visualizar()}
+				
+				
+				
+				<div class="conteudo-painel">
+				
+					<h:panelGroup rendered="#{viewLattesMBean.DADOSGERAIS == null}">
+						<div class="titulo">
+							Currículo Lattes		
+						</div>
+						<i>Não foi possível carregar os dados deste Currículo.</i> 
+					</h:panelGroup>
+				
+					<h:panelGroup rendered="#{viewLattesMBean.DADOSGERAIS != null}">
+						<div class="titulo">
+							Identificação		
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" >
+								<b><h:outputText value="Nome"/></b>
+							</div>
+							<div class="form-grid-3" >
+								<h:outputText  value="#{viewLattesMBean.DADOSGERAIS.NOMECOMPLETO }" />							
+							</div>
+						</div>
+						
+						
+						<div class="form-container">
+							<div class="form-grid-1" >
+								<b><h:outputText value="Nome em citações bibliográficas"/></b>
+							</div>
+							<div class="form-grid-3" >
+								<h:outputText  value="#{viewLattesMBean.DADOSGERAIS.NOMEEMCITACOESBIBLIOGRAFICAS }" />
+							</div>
+						</div>
+						
+						
+						
+						
+						<h:panelGroup rendered="#{ not empty viewLattesMBean.ENDERECOPROFISSIONAL }" layout="block">
+							<br/>
+							<br/>
+							<div class="titulo">
+								Endereço		
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" >
+									<b><h:outputText value="Endereço Profissional"/></b>
+								</div>
+								<c:set var="ENDERECOPROFISSIONAL" value="#{viewLattesMBean.ENDERECOPROFISSIONAL}"/>
+								<div class="form-grid-3" >
+									<h:outputText value="#{ viewLattesMBean.viewObj( ENDERECOPROFISSIONAL ) }" escape="false" />
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<br/>
+						<br/>
+						
+						
+						<div class="titulo">
+							Formação acadêmica/titulação		
+						</div>
+						
+						
+						<h:panelGroup rendered="#{ not empty viewLattesMBean.POSDOUTORADO }" layout="block">
+						
+							<ui:repeat var="POSDOUTORADO" value="#{viewLattesMBean.POSDOUTORADO}">					
+								<div class="form-container">
+									<div class="form-grid-1" >
+										<b><h:outputText value="#{POSDOUTORADO.ANODEINICIO} - #{POSDOUTORADO.ANODECONCLUSAO}"/></b>
+									</div>
+									<div class="form-grid-3" >
+										<h:outputText value="#{viewLattesMBean.viewObj(POSDOUTORADO)}" escape="false"/>
+									</div>
+								</div>					
+							</ui:repeat>
+						
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{ not empty viewLattesMBean.DOUTORADO }" layout="block">
+						
+							<ui:repeat var="DOUTORADO" value="#{viewLattesMBean.DOUTORADO}">					
+								<div class="form-container">
+									<div class="form-grid-1" >
+										<b><h:outputText value="#{DOUTORADO.ANODEINICIO} - #{DOUTORADO.ANODECONCLUSAO}"/></b>
+									</div>
+									<div class="form-grid-3" >
+										<h:outputText value="#{viewLattesMBean.viewObj(DOUTORADO)}" escape="false"/>
+									</div>
+								</div>					
+							</ui:repeat>
+						
+						</h:panelGroup>
+						
+						
+						<h:panelGroup rendered="#{ not empty viewLattesMBean.MESTRADO }" layout="block">
+						
+							<ui:repeat var="MESTRADO" value="#{viewLattesMBean.MESTRADO}">					
+								<div class="form-container">
+									<div class="form-grid-1" >
+										<b><h:outputText value="#{MESTRADO.ANODEINICIO} - #{MESTRADO.ANODECONCLUSAO}"/></b>
+									</div>
+									<div class="form-grid-3" >
+										<h:outputText value="#{viewLattesMBean.viewObj(MESTRADO)}" escape="false"/>
+									</div>
+								</div>					
+							</ui:repeat>
+						
+						
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{ not empty viewLattesMBean.GRADUACAO }" layout="block">
+						
+							<ui:repeat var="GRADUACAO" value="#{viewLattesMBean.GRADUACAO}">					
+								<div class="form-container">
+									<div class="form-grid-1" >
+										<b><h:outputText value="#{GRADUACAO.ANODEINICIO} - #{GRADUACAO.ANODECONCLUSAO}"/></b>
+									</div>
+									<div class="form-grid-3" >
+										<h:outputText value="#{viewLattesMBean.viewObj(GRADUACAO)}" escape="false"/>
+									</div>
+								</div>					
+							</ui:repeat>					
+						</h:panelGroup>
+						
+						
+						
+						<br/>
+						<br/>
+						
+						<h:panelGroup rendered="#{ not empty viewLattesMBean.ATUACAOPROFISSIONAL }" layout="block">
+							<div class="titulo">Atuação Profissional</div> <br/>					
+							<ui:repeat var="ATUACAOPROFISSIONAL" value="#{viewLattesMBean.ATUACAOPROFISSIONAL}">					
+								<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;" >
+									<div class="titulo-demonstrativo"> <h:outputText value="#{ATUACAOPROFISSIONAL.NOMEINSTITUICAO}" /> </div> <br/>							
+									<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;">
+										<div class="titulo" >Vínculo Institucional</div>						
+										<h:panelGroup styleClass="form-container">
+											<div class="form-grid-4" >
+												<ui:repeat var="VINCULO" value="#{ATUACAOPROFISSIONAL.VINCULOS }">			
+													<div class="form-container">
+														<div class="form-grid-4" >																			
+															<h:outputText value="#{viewLattesMBean.viewObj(VINCULO)}" escape="false"/>							
+														</div>							
+													</div>
+													<br/>
+												</ui:repeat>					
+											</div>
+										</h:panelGroup>							
+									</div>							
+								</div>
+							</ui:repeat>
+							<br/>
+							<br/>
+						</h:panelGroup>
+						
+						
+						
+						
+						<h:panelGroup rendered="#{ viewLattesMBean.mostrarProducoes }" layout="block">
+							<div class="titulo">Produções</div> <br/>
+						</h:panelGroup>	
+						
+						
+						
+						<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;" >
+						
+							<h:panelGroup rendered="#{ viewLattesMBean.mostrarProducoesBibliograficas }" layout="block">
+								<div class="titulo-demonstrativo">Produções bibliográficas</div> <br/>
+								
+								
+								<h:panelGroup rendered="#{ not empty viewLattesMBean.ARTIGOPUBLICADO }" layout="block">
+									<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;">
+										<div class="titulo" >Artigos completos publicados em periódicos</div>						
+										<h:panelGroup styleClass="form-container">
+											<div class="form-grid-4" >
+												<ui:repeat var="ARTIGOPUBLICADO" value="#{viewLattesMBean.ARTIGOPUBLICADO}"  varStatus="cont">			
+													<div class="form-container">
+														<div class="form-grid-4" >
+															<b><h:outputText value="${cont.index+1}. " /></b>							
+															<h:outputText value="#{viewLattesMBean.viewObj(ARTIGOPUBLICADO)}" escape="false"/>							
+														</div>							
+													</div>
+													<br/>
+												</ui:repeat>					
+											</div>
+										</h:panelGroup>				
+									</div>
+								</h:panelGroup>
+								
+								
+								
+								<h:panelGroup rendered="#{ not empty viewLattesMBean.LIVROPUBLICADOOUORGANIZADO }" layout="block">
+									<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;">
+										<div class="titulo" >Livros publicados/organizados ou edições</div>						
+										<h:panelGroup styleClass="form-container">
+											<div class="form-grid-4" >
+												<ui:repeat var="LIVROPUBLICADOOUORGANIZADO" value="#{viewLattesMBean.LIVROPUBLICADOOUORGANIZADO}"  varStatus="cont">			
+													<div class="form-container">
+														<div class="form-grid-4" >
+															<b><h:outputText value="${cont.index+1}. " /></b>							
+															<h:outputText value="#{viewLattesMBean.viewObj(LIVROPUBLICADOOUORGANIZADO)}" escape="false"/>							
+														</div>							
+													</div>
+													<br/>
+												</ui:repeat>					
+											</div>
+										</h:panelGroup>				
+									</div>
+								</h:panelGroup>
+								
+								
+								<h:panelGroup rendered="#{ not empty viewLattesMBean.CAPITULODELIVROPUBLICADO }" layout="block">
+									<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;">
+										<div class="titulo" >Capítulos de livros publicados</div>						
+										<h:panelGroup styleClass="form-container">
+											<div class="form-grid-4" >
+												<ui:repeat var="CAPITULODELIVROPUBLICADO" value="#{viewLattesMBean.CAPITULODELIVROPUBLICADO}"  varStatus="cont">			
+													<div class="form-container">
+														<div class="form-grid-4" >
+															<b><h:outputText value="${cont.index+1}. " /></b>							
+															<h:outputText value="#{viewLattesMBean.viewObj(CAPITULODELIVROPUBLICADO)}" escape="false"/>							
+														</div>							
+													</div>
+													<br/>
+												</ui:repeat>					
+											</div>
+										</h:panelGroup>				
+									</div>
+								</h:panelGroup>
+								
+								
+								<h:panelGroup rendered="#{ not empty viewLattesMBean.getTRABALHOEMEVENTOS('COMPLETO') }" layout="block">
+									<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;">
+										<div class="titulo" >Trabalhos completos publicados em anais de congressos</div>						
+										<h:panelGroup styleClass="form-container">
+											<div class="form-grid-4" >
+												<ui:repeat var="TRABALHOEMEVENTOS" value="#{viewLattesMBean.getTRABALHOEMEVENTOS('COMPLETO')}"  varStatus="cont">			
+													<div class="form-container">
+														<div class="form-grid-4" >
+															<b><h:outputText value="${cont.index+1}. " /></b>							
+															<h:outputText value="#{viewLattesMBean.viewObj(TRABALHOEMEVENTOS)}" escape="false"/>							
+														</div>							
+													</div>
+													<br/>
+												</ui:repeat>					
+											</div>
+										</h:panelGroup>				
+									</div>
+								</h:panelGroup>
+								
+								
+								<h:panelGroup rendered="#{ not empty viewLattesMBean.getTRABALHOEMEVENTOS('RESUMO_EXPANDIDO') }" layout="block">
+									<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;">
+										<div class="titulo" >Resumos expandidos publicados em anais de congressos</div>						
+										<h:panelGroup styleClass="form-container">
+											<div class="form-grid-4" >
+												<ui:repeat var="TRABALHOEMEVENTOS" value="#{viewLattesMBean.getTRABALHOEMEVENTOS('RESUMO_EXPANDIDO')}"  varStatus="cont">			
+													<div class="form-container">
+														<div class="form-grid-4" >
+															<b><h:outputText value="${cont.index+1}. " /></b>							
+															<h:outputText value="#{viewLattesMBean.viewObj(TRABALHOEMEVENTOS)}" escape="false"/>							
+														</div>							
+													</div>
+													<br/>
+												</ui:repeat>					
+											</div>
+										</h:panelGroup>				
+									</div>
+								</h:panelGroup>
+								
+								
+								<h:panelGroup rendered="#{ not empty viewLattesMBean.getTRABALHOEMEVENTOS('RESUMO') }" layout="block">
+									<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;">
+										<div class="titulo" >Resumos publicados em anais de congressos</div>						
+										<h:panelGroup styleClass="form-container">
+											<div class="form-grid-4" >
+												<ui:repeat var="TRABALHOEMEVENTOS" value="#{viewLattesMBean.getTRABALHOEMEVENTOS('RESUMO')}"  varStatus="cont">			
+													<div class="form-container">
+														<div class="form-grid-4" >
+															<b><h:outputText value="${cont.index+1}. " /></b>							
+															<h:outputText value="#{viewLattesMBean.viewObj(TRABALHOEMEVENTOS)}" escape="false"/>							
+														</div>							
+													</div>
+													<br/>
+												</ui:repeat>					
+											</div>
+										</h:panelGroup>				
+									</div>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{ not empty viewLattesMBean.APRESENTACAODETRABALHO }" layout="block">
+									<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;">
+										<div class="titulo" >Apresentações de Trabalho</div>						
+										<h:panelGroup styleClass="form-container">
+											<div class="form-grid-4" >
+												<ui:repeat var="APRESENTACAODETRABALHO" value="#{viewLattesMBean.APRESENTACAODETRABALHO}"  varStatus="cont">			
+													<div class="form-container">
+														<div class="form-grid-4" >
+															<b><h:outputText value="${cont.index+1}. " /></b>							
+															<h:outputText value="#{viewLattesMBean.viewObj(APRESENTACAODETRABALHO)}" escape="false"/>							
+														</div>							
+													</div>
+													<br/>
+												</ui:repeat>					
+											</div>
+										</h:panelGroup>				
+									</div>
+								</h:panelGroup>
+								
+								
+								<h:panelGroup rendered="#{ not empty viewLattesMBean.OUTRAPRODUCAOBIBLIOGRAFICA }" layout="block">
+									<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;">
+										<div class="titulo" >Outras produções bibliográficas</div>						
+										<h:panelGroup styleClass="form-container">
+											<div class="form-grid-4" >
+												<ui:repeat var="OUTRAPRODUCAOBIBLIOGRAFICA" value="#{viewLattesMBean.OUTRAPRODUCAOBIBLIOGRAFICA}"  varStatus="cont">			
+													<div class="form-container">
+														<div class="form-grid-4" >
+															<b><h:outputText value="${cont.index+1}. " /></b>							
+															<h:outputText value="#{viewLattesMBean.viewObj(OUTRAPRODUCAOBIBLIOGRAFICA)}" escape="false"/>							
+														</div>							
+													</div>
+													<br/>
+												</ui:repeat>					
+											</div>
+										</h:panelGroup>				
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+	
+	
+							<h:panelGroup rendered="#{  viewLattesMBean.mostrarProducoesTecnicas }" layout="block">
+								<div class="titulo-demonstrativo">Produção técnica</div> <br/>
+								
+								
+								<h:panelGroup rendered="#{ not empty viewLattesMBean.getTRABALHOTECNICO('CONSULTORIA;ASSESSORIA') }" layout="block">
+									<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;">
+										<div class="titulo" >Assessoria e consultoria</div>						
+										<h:panelGroup styleClass="form-container">
+											<div class="form-grid-4" >
+												<ui:repeat var="TRABALHOTECNICO" value="#{viewLattesMBean.getTRABALHOTECNICO('CONSULTORIA;ASSESSORIA')}"  varStatus="cont">			
+													<div class="form-container">
+														<div class="form-grid-4" >
+															<b><h:outputText value="${cont.index+1}. " /></b>							
+															<h:outputText value="#{viewLattesMBean.viewObj(TRABALHOTECNICO)}" escape="false"/>							
+														</div>							 
+													</div>
+													<br/>
+												</ui:repeat>					
+											</div>
+										</h:panelGroup>				
+									</div>
+								</h:panelGroup>
+								
+								
+								<h:panelGroup rendered="#{ not empty viewLattesMBean.getTRABALHOTECNICO('PARECER;OUTRA') }" layout="block">
+									<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;">
+										<div class="titulo" >Trabalhos técnicos</div>						
+										<h:panelGroup styleClass="form-container">
+											<div class="form-grid-4" >
+												<ui:repeat var="TRABALHOTECNICO" value="#{viewLattesMBean.getTRABALHOTECNICO('PARECER;OUTRA')}"  varStatus="cont">			
+													<div class="form-container">
+														<div class="form-grid-4" >
+															<b><h:outputText value="${cont.index+1}. " /></b>							
+															<h:outputText value="#{viewLattesMBean.viewObj(TRABALHOTECNICO)}" escape="false"/>							
+														</div>							 
+													</div>
+													<br/>
+												</ui:repeat>					
+											</div>
+										</h:panelGroup>				
+									</div>
+								</h:panelGroup>
+								
+								
+								
+								
+								
+								<h:panelGroup rendered="#{ not empty viewLattesMBean.getDEMAISTIPOSDEPRODUCAOTECNICA('TODAS') }" layout="block">
+									<div class="form-container" style="width: 94%; margin-left: 3%; margin-right: 3%;">
+										<div class="titulo" >Demais tipos de produção técnica</div>													
+										<h:panelGroup styleClass="form-container">
+											<div class="form-grid-4" >
+												<ui:repeat var="DEMAISTIPOSDEPRODUCAOTECNICA" value="#{viewLattesMBean.getDEMAISTIPOSDEPRODUCAOTECNICA('TODAS')}"  varStatus="cont">			
+													<div class="form-container">
+														<div class="form-grid-4" >
+															<b><h:outputText value="${cont.index+1}. " /></b>							
+															<h:outputText value="#{viewLattesMBean.viewObj(DEMAISTIPOSDEPRODUCAOTECNICA)}" escape="false"/>							
+														</div>							 
+													</div>
+													<br/>
+												</ui:repeat>					
+											</div>
+										</h:panelGroup>				
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+																			
+						</div>	
+					</h:panelGroup>				
+				</div>
+				
+				
+				
+			</h:form>
+		</div>
+	</ui:define>
+</ui:composition>
+</html>

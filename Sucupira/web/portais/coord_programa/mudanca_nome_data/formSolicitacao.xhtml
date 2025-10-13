@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li><h:outputText value="#{solicitarAlteracaoProgCursoMBean.tituloSolicitacao}"/></li>	
+			</sucupira:linkModulo>			
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">								
+				<div class="grid_16 painel azul">						
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados da Solicitação
+						</div>
+						
+						<c:if test="#{solicitarAlteracaoProgCursoMBean.alterar}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Número/Ano:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitarAlteracaoProgCursoMBean.obj.numeroAno}"/>
+								</div>
+							</div>
+						</c:if>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Instituição de Ensino:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{solicitarAlteracaoProgCursoMBean.obj.ies.nomeSigla}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 17%;">
+								<b><h:outputText value="Programa:"/></b>
+							</div>
+							<div class="form-grid-3" >
+								<h:outputText value="#{solicitarAlteracaoProgCursoMBean.obj.programa.nome}"/>
+							</div>
+						</div>
+						
+						<!-- MUDANÇA DE NOME DO PROGRAMA -->
+						<h:panelGroup layout="block" styleClass="form-container" 
+							rendered="#{solicitarAlteracaoProgCursoMBean.obj.tipo.mudancaNomePrograma}">
+							<c:if test="#{solicitarAlteracaoProgCursoMBean.permiteEnviar}">
+								<div class="form-container">
+									<div class="form-grid-4 obrigatorio">
+										<h:outputLabel value="Novo Nome do Programa"/>						
+										<h:inputText id="nomePrograma" size="255" maxlength="255"
+											value="#{solicitarAlteracaoProgCursoMBean.obj.programa.novoNome}"/>	
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!solicitarAlteracaoProgCursoMBean.permiteEnviar}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 17%;">
+										<b><h:outputText value="Novo Nome do Programa:"/></b>
+									</div>
+									<div class="form-grid-3">
+										<h:outputText value="#{solicitarAlteracaoProgCursoMBean.obj.programa.novoNome}"/>
+									</div>
+								</div>
+							</c:if>
+						</h:panelGroup>
+						
+						<c:if test="#{!solicitarAlteracaoProgCursoMBean.permiteEnviar}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Tipo de Solicitação:" /></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitarAlteracaoProgCursoMBean.obj.tipo.descricao}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Data da Solicitação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitarAlteracaoProgCursoMBean.obj.dataSolicitacao}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Situação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitarAlteracaoProgCursoMBean.obj.status.descricao}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Justificativa:"/></b>
+								</div>
+								<div class="form-grid-3" style="text-align:justify">
+									<h:outputText value="#{solicitarAlteracaoProgCursoMBean.obj.descricao}"/>
+								</div>
+							</div>
+							
+							<c:if test="#{solicitarAlteracaoProgCursoMBean.existeArquivoSolicitacao}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 17%;">
+										<b><h:outputText value="Anexo da Solicitação:"/></b>
+									</div>
+									<div class="form-grid-3">
+										<h:commandLink id="anexoLinkSolicitacao" value="#{solicitarAlteracaoProgCursoMBean.arquivoSolicitacaoAlteracao.nome}"
+											action="#{arquivoMBean.recuperaArquivo(solicitarAlteracaoProgCursoMBean.arquivoSolicitacaoAlteracao.id)}"/>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{solicitarAlteracaoProgCursoMBean.existeArquivoPortariaCNE}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 17%;">
+										<b><h:outputText value="Anexo da Portaria do CNE:"/></b>
+									</div>
+									<div class="form-grid-3">
+										<h:commandLink id="anexoLinkPortaria" value="#{solicitarAlteracaoProgCursoMBean.arquivoPortariaCNE.nome}"
+											action="#{arquivoMBean.recuperaArquivo(solicitarAlteracaoProgCursoMBean.arquivoPortariaCNE.id)}"/>
+									</div>
+								</div>
+							</c:if>
+						</c:if>
+						
+						<!-- MUDANÇA DE NOME DO CURSO -->
+						<div class="form-container">
+							<h:panelGroup layout="block" styleClass="form-grid-4" id="cursos-nome" 
+								rendered="#{solicitarAlteracaoProgCursoMBean.obj.tipo.mudancaNomeCurso}">
+								<table class="listagem">
+									<caption>Cursos</caption>
+									<c:forEach items="#{solicitarAlteracaoProgCursoMBean.obj.programa.cursos}" var="curso">
+										<tr>
+											<td>
+												<div class="form-container">
+													<c:if test="#{solicitarAlteracaoProgCursoMBean.permiteEnviar}">
+														<div class="form-grid-1" style="width: 2%;">
+															<h:selectBooleanCheckbox value="#{curso.selecionado}">
+																<f:ajax event="change" execute="@form" render="cursos-nome"/>
+															</h:selectBooleanCheckbox>
+														</div>
+														<div class="form-grid-2">
+															<h:outputText value="#{curso.descricao}"/>
+														</div>
+													</c:if>
+													
+													<c:if test="#{!solicitarAlteracaoProgCursoMBean.permiteEnviar}">
+														<div class="form-grid-2">
+															<b><h:outputText value="#{curso.descricao}"/></b>
+														</div>
+													</c:if>
+												</div>
+												
+												<c:if test="#{curso.selecionado}">
+													<c:if test="#{solicitarAlteracaoProgCursoMBean.permiteEnviar}">
+														<div class="form-container">
+															<div class="form-grid-3 obrigatorio">
+																<h:outputLabel value="Novo Nome do Curso"/>
+																<h:inputText value="#{curso.novoNome}" size="255" maxlength="255"/>
+															</div>
+														</div>
+													</c:if>
+													
+													<c:if test="#{!solicitarAlteracaoProgCursoMBean.permiteEnviar}">
+														<div class="form-grid-1" style="width: 14%;">
+															<b><h:outputText value="Novo Nome do Curso:"/></b>
+														</div>
+														<div class="form-grid-2">
+															<h:outputText value="#{curso.novoNome}" size="255" maxlength="255"/>
+														</div>
+													</c:if>
+												</c:if>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</h:panelGroup>
+						</div>
+						
+						<!-- MUDANÇA DE DATA DE INÍCIO DO CURSO -->
+						<div class="form-container">
+							<h:panelGroup layout="block" styleClass="form-grid-4" id="cursos-data"
+								rendered="#{solicitarAlteracaoProgCursoMBean.obj.tipo.mudancaDataCurso}">
+								<table class="listagem">
+									<caption>Cursos</caption>
+									<c:forEach items="#{solicitarAlteracaoProgCursoMBean.obj.programa.cursos}" var="curso" varStatus="loop">
+										<div class="form-grid-4">
+										   <h:messages for="form:novaData_#{loop.index}" errorClass="mensagem erro"/>
+										   <br></br>
+										</div>
+										<tr>
+											<td>
+												<div class="form-container">
+													<c:if test="#{solicitarAlteracaoProgCursoMBean.permiteEnviar}">
+														<div class="form-grid-1" style="width: 2%;">
+															<h:selectBooleanCheckbox value="#{curso.selecionado}">
+																<f:ajax event="change" execute="@form" render="cursos-data"/>
+															</h:selectBooleanCheckbox>
+														</div>
+														<div class="form-grid-3" style="width: 90%;">
+															<h:outputText value="#{curso.descricao}"/>
+														</div>
+													</c:if>
+													
+													<c:if test="#{!solicitarAlteracaoProgCursoMBean.permiteEnviar}">
+														<div class="form-grid-3" style="width: 90%;">
+															<b><h:outputText value="#{curso.descricao}"/></b>
+														</div>
+													</c:if>
+													
+													<div class="form-grid-2" style="width: 12%;">
+														<b><h:outputText value="Data de Início Anterior:"/></b>
+													</div>
+													
+													<div class="form-grid-1">
+														<h:outputText value="-" rendered="#{curso.inicioFuncionamento == null}"/>
+														<h:outputText value="#{curso.inicioFuncionamento}"
+															rendered="#{curso.inicioFuncionamento != null}">
+															<f:convertDateTime pattern="dd/MM/yyyy"/>
+														</h:outputText>
+													</div>
+												</div>
+												
+												<h:panelGroup layout="block" styleClass="form-container" rendered="#{curso.selecionado}">
+													<h:panelGroup rendered="#{solicitarAlteracaoProgCursoMBean.permiteEnviar}">
+														<div class="form-grid-2 obrigatorio">
+															<h:outputLabel value="Nova Data de Início: "/>
+															<rich:calendar converter="dateConverter"  datePattern="dd/MM/yyyy" inputStyle="width: 20%;"
+																value="#{curso.novaDataInicioFuncionamento}" maxlength="10" id="novaData_#{loop.index}"
+																enableManualInput="true" title="Nova Data de Início"
+																oninputkeypress="return formatarMascara(this,event,'##/##/####');">
+																<f:ajax event="change" execute="form:cursos-data" render="@form"/>
+																<f:ajax event="inputblur" execute="form:cursos-data" render="@form"/>
+															</rich:calendar>
+														</div>
+													</h:panelGroup>
+													
+													<h:panelGroup rendered="#{!solicitarAlteracaoProgCursoMBean.permiteEnviar}">
+														<div class="form-grid-1" style="width: 12%;">
+															<b><h:outputText value="Nova Data de Início:"/></b>
+														</div>
+														<div class="form-grid-2">
+															<h:outputText value="#{curso.novaDataInicioFuncionamento}">
+																<f:convertDateTime pattern="dd/MM/yyyy"/>
+															</h:outputText>
+														</div>
+													</h:panelGroup>
+												</h:panelGroup>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</h:panelGroup>
+						</div>
+						
+						<c:if test="#{solicitarAlteracaoProgCursoMBean.permiteEnviar}">
+							<div class="form-container">
+								<div class="form-grid-4 obrigatorio">
+									<h:outputLabel for="justificativa" value="Justificativa"/>
+									<h:inputTextarea id="justificativa" rows="5" maxlength="4000"  
+										value="#{solicitarAlteracaoProgCursoMBean.obj.descricao}"
+										onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+										onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+										onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty solicitarAlteracaoProgCursoMBean.obj.descricao.length() ? '0' : solicitarAlteracaoProgCursoMBean.obj.descricao.length()}</span>/4000
+								</div>
+							</div>
+							
+							<br/>
+							<div class="form-grid-1">
+								<c:if test="#{!solicitarAlteracaoProgCursoMBean.existeArquivoSolicitacao}">
+				 					<div class="#{(solicitarAlteracaoProgCursoMBean.obj.tipo.mudancaNomeCurso || solicitarAlteracaoProgCursoMBean.obj.tipo.mudancaNomePrograma)? 'form-grid-2 obrigatorio':'form-grid-2'}">
+										<h:outputLabel for="anexoSolicitacaoAlteracao" value="Anexo da Solicitação de Alteração:"/>
+										<div class="form-container">
+											<t:inputFileUpload size="46" style="width:46%" styleClass="upload_file" value="#{solicitarAlteracaoProgCursoMBean.anexoSolicitacaoAlteracao}" id="anexoSolicitacaoAlteracao"/>
+											<h:commandLink action="#{solicitarAlteracaoProgCursoMBean.anexarArquivoSolicitacaoAlteracao}" title="Anexar">
+												<h:graphicImage url="/images/adicionar.png"/>
+											</h:commandLink>
+											<c:if test="#{!solicitarAlteracaoProgCursoMBean.obj.tipo.mudancaDataCurso}">
+												<h:graphicImage value="/images/ico-help.png" style="margin-left: 5px;"
+													title="Deve ser anexado ofício da pro-reitoria autorizando a mudança do nome do curso ou do programa."/>
+											</c:if>
+										</div>
+											
+									</div>									
+								</c:if>
+								
+								<c:if test="#{solicitarAlteracaoProgCursoMBean.existeArquivoSolicitacao}">
+									<h:panelGroup layout="block" styleClass="form-grid-4" id="anexos">
+										<div class="area-legendas">
+											<span>
+												<h:graphicImage value="/images/remover.png"/>: Remover
+											</span>
+										</div>
+										<table class="listagem">
+											<caption>Anexo da Solicitação de Alteração</caption>
+											<thead>
+												<tr>
+													<th>Nome</th>
+													<th>Tipo</th>
+													<th>Tamanho</th>
+													<th></th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><h:outputText value="#{solicitarAlteracaoProgCursoMBean.arquivoSolicitacaoAlteracao.nome}" escape="false" /></td>
+													<td><h:outputText value="#{solicitarAlteracaoProgCursoMBean.arquivoSolicitacaoAlteracao.contentType}"/></td>
+													<td><h:outputText value="#{solicitarAlteracaoProgCursoMBean.arquivoSolicitacaoAlteracao.size}"/></td>
+													<td style="text-align: center; width: 1%;">
+														<h:commandLink title="Remover" onclick="return confirm('Deseja realmente remover este arquivo?');">
+															<h:graphicImage value="/images/remover.png"/>
+															<f:ajax render="@form" execute="@form" listener="#{solicitarAlteracaoProgCursoMBean.removerAnexoSolicitacaoAlteracao}"/>
+														</h:commandLink>
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</h:panelGroup>
+								</c:if>
+							</div>
+						</c:if>
+
+						<c:if test="#{solicitarAlteracaoProgCursoMBean.alterar}">
+							<br/>
+							<rich:collapsiblePanel header="Histórico" switchType="client" expanded="false">	
+								<div class="form-container">
+									<div class="form-grid-4">
+										<table class="listagem">
+											<thead>
+												<tr>
+													<th>Usuário</th>
+													<th>Data</th>
+													<th>Situação</th>
+												</tr>
+											</thead>
+											<c:forEach items="#{solicitarAlteracaoProgCursoMBean.obj.historicoSolicitacao}" var="s">
+												<tr>
+													<td>
+														<h:outputText value="#{s.nomePessoa} ( #{s.nomeFuncao} )"/>
+													</td>
+													<td>
+														<h:outputText value="#{s.dataCadastro}">
+															<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>  
+														</h:outputText>
+													</td>
+													<td>
+														<h:outputText value="#{s.descricaoStatus}"/>
+													</td>
+												</tr>
+												<tr>
+													<td colspan="3">
+														<b><h:outputText value="Justificativa/Parecer:"/> </b>
+														<h:outputText value="#{s.observacao}"/>
+													</td>
+												</tr>
+											</c:forEach>
+										</table>
+									</div>
+								</div>
+				            	<br/>
+				       	 	</rich:collapsiblePanel>
+						</c:if>
+						
+						<sucupira:confirmacaoCPFSenha rendered="#{solicitarAlteracaoProgCursoMBean.permiteEnviar}"/>
+							
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="enviar" style="width: 15%;"
+									value="Enviar" action="#{solicitarAlteracaoProgCursoMBean.cadastrar}"
+									rendered="#{!solicitarAlteracaoProgCursoMBean.alterar and
+										solicitarAlteracaoProgCursoMBean.permiteEnviar}"/>
+									
+								<h:commandButton styleClass="btn" id="reenviar" style="width: 15%;"
+									value="Enviar" action="#{solicitarAlteracaoProgCursoMBean.reEnviar}"
+									rendered="#{solicitarAlteracaoProgCursoMBean.alterar and
+										solicitarAlteracaoProgCursoMBean.permiteEnviar}"/>								
+                
+                                <h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar"
+                                  rendered="#{solicitarAlteracaoProgCursoMBean.permiteEnviar}"
+                                  action="#{solicitarAlteracaoProgCursoMBean.cancelar}" />
+								
+								<c:if test="#{!solicitarAlteracaoProgCursoMBean.permiteEnviar}">
+									<sucupira:link label="#{solicitarAlteracaoProgCursoMBean.descricaoLink}"/>
+								</c:if>
+							</div>
+						</div>
+					</div>						
+				</div>
+			</h:form>
+			
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:justificativa")), function(i, val) {
+						 contarCaracteres(val, 'qtdJustificativa');
+					 });
+				});
+			</script>
+		</ui:define>		
+	</ui:composition>	
+</html>

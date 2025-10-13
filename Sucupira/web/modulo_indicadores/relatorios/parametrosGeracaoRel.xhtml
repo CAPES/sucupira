@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Parâmetros do Relatório</li>
+				<li>Gerar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+				        
+						<div class="form-container">							
+							<div class="form-grid-3" style="width:60%;">
+								<h:outputLabel value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete id="inst"
+									value="#{geradorRelatorioIndicadoresMBean.iesConsulta.nmPessoa}" 
+									valueId="#{geradorRelatorioIndicadoresMBean.iesConsulta.id}" 
+									reRender=":form:programa" 
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{geradorRelatorioIndicadoresMBean.atualizarProgramasListagem}"/>
+							</div>
+						</div>
+						
+						
+				        
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">						
+							
+							
+							<c:if test="#{geradorRelatorioIndicadoresMBean.iesConsulta.id != 0 }">
+								<div class="form-container">
+									<div class="form-grid-3">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programas" value="#{geradorRelatorioIndicadoresMBean.programaConsulta.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{geradorRelatorioIndicadoresMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{geradorRelatorioIndicadoresMBean.iesConsulta.id == 0}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="progPpg"
+											value="#{geradorRelatorioIndicadoresMBean.programaConsulta.nome}" 
+											valueId="#{geradorRelatorioIndicadoresMBean.programaConsulta.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}"/>
+									</div>
+								</div>
+							</c:if>
+							
+						</h:panelGroup>
+						
+						<div class="form-container">
+							
+							<div class="form-grid-2"  >
+								<h:outputLabel value="Período:" />														        	
+						        <h:inputText value="#{geradorRelatorioIndicadoresMBean.anoInicial}" maxlength="4" size="4" onkeyup="formatarInteiro(this);" style="width:15%;"/> a
+						        <h:inputText value="#{geradorRelatorioIndicadoresMBean.anoFinal}"   maxlength="4" size="4" onkeyup="formatarInteiro(this);" style="width:15%;"/>						   		
+							</div>
+						</div>
+						<c:if test="#{relatoriosDeIndicadoresDeProducoesMBean.subTipoRelatorio == 3}">
+							<div class="form-container">
+								<div class="form-grid-1">
+									<h:outputLabel value="Situação do Discente:" />
+									<h:selectOneMenu id="situacaoDiscentes" value="#{geradorRelatorioIndicadoresMBean.situacaoDiscente}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{geradorRelatorioIndicadoresMBean.comboSituacaoDiscente}"/>
+									</h:selectOneMenu>
+								</div>				
+							</div>
+						</c:if>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center"> 
+									
+								<h:commandButton styleClass="btn" id="gerarRelatorio" style="width: 15%;"	value="Gerar Relatório" action="#{geradorRelatorioIndicadoresMBean.gerarRelatorio}">
+									<f:param name="RenderOutputType" value="xls" />
+								</h:commandButton>	
+									
+																												
+								<h:commandButton styleClass="btn" id="btnCancelar1" style="width: 15%;" value="Cancelar" 
+									action="#{geradorRelatorioIndicadoresMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

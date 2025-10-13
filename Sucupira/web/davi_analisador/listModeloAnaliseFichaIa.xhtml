@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Modelos para análise de ficha com IA</li>
+			</sucupira:linkModulo>		
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<div class="area-legendas" style="text-align: left;">
+							<h4>Importante:</h4>
+							<p>Os itens aqui listados representam as possibilidades de análise disponíveis atualmente no DAVi-analisador. 
+							   Todos os itens marcados como 'Ativo' serão utilizados nas análises das ficha de avaliação, 
+							   caso algum desses não faça sentido ou não colabore para identificação de inconsistências, 
+							   basta desativa-lo clicando no ícone <h:graphicImage value="/images/ico-ativo.png" title="Ativo"/>.</p>
+						</div>
+					
+						<div class="titulo">
+							Listagem
+						</div>
+						<h:dataTable id="listaModelo" styleClass="listagem" columnClasses="coluna_secundario,coluna_secundario,coluna_icone" value="#{listaModeloAnaliseFichaIaMBean.modelos}" var="modelo">
+							
+							<h:column>
+								<f:facet name="header">
+									Modelo
+								</f:facet>
+								<h:outputText value="#{modelo.nome}"/>
+							</h:column>
+							
+							<h:column>
+								<f:facet name="header">
+									Tipo de Análise
+								</f:facet>
+								<h:outputText value="#{modelo.tipoAnaliseNome}"/>
+							</h:column>
+							
+							<h:column>
+								<h:commandLink action="#{listaModeloAnaliseFichaIaMBean.ativaDesativa}">
+									<h:graphicImage value="/images/ico-ativo.png" title="Ativo" rendered="#{modelo.ativo}"/>
+									<h:graphicImage value="/images/ico-inativo.png" title="Inativo" rendered="#{!modelo.ativo}"/>
+									<f:param name="index" value="#{listaModeloAnaliseFichaIaMBean.modelos.rowIndex}" />
+								</h:commandLink>
+							</h:column>
+							
+						</h:dataTable>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center" style="margin-left: 0px; margin-right: 0px;">
+								<h:commandButton styleClass="btn" action="#{listaModeloAnaliseFichaIaMBean.cancelar()}" value="Voltar" />
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

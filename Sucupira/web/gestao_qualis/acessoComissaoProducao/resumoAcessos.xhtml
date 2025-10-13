@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Qualis Artístico</li>
+				<li>Liberar Acesso à Comissão</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="form-container">
+							<div class="titulo_cinza" style="width:24%;">
+								(1)Evento			
+							</div>
+							<div class="titulo_cinza" style="width:24%">
+								(2)Produção
+							</div>
+							<div class="titulo_cinza" style="width:24%">
+								(3)Comissão
+							</div>							
+							<div class="titulo_azul" style="width:25%;">
+								(4)Resumo			
+							</div>		
+						</div>
+					
+						<div class="titulo">
+							Dados para acesso à comissão
+						</div>
+					
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Área de Avaliação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{acessoComissaoProducaoMBean.area.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Evento de Classificação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{acessoComissaoProducaoMBean.evento.nome}"/>
+							</div>
+						</div>
+						
+						<br/>
+						
+						<h:panelGroup id="associados" layout="block" rendered="#{not empty acessoComissaoProducaoMBean.associacoes}" >						
+							<div class="titulo" >Comissão</div>					
+							<table width="100%">								
+								<tbody>
+									<ui:repeat var="a" value="#{acessoComissaoProducaoMBean.associacoes.keySet().toArray()}">
+										<tr>
+											<td style="width: 97%">
+												<rich:collapsiblePanel header="#{a.nome}" switchType="client" expanded="false" >																								
+													<table width="100%" class="listagem" >										
+														<thead>
+															<tr>									
+																<th>Consultor</th>
+																<th>Instituição de Ensino</th>
+															</tr>
+														</thead>
+														<tbody>
+															<ui:repeat var="c" value="#{acessoComissaoProducaoMBean.associacoes.get(a)}">
+																<tr>																							
+																	<td>
+																		<h:outputText value="#{c.consultor.relacionamento.pessoa.nmPessoa}"/>
+																	</td>													
+																	<td>
+																		<h:outputText value="#{c.consultor.relacionamento.superPapel.pessoa.nomeSigla}"/>
+																	</td>
+																</tr>										
+															</ui:repeat>
+														</tbody>
+													</table>
+													<br />
+												</rich:collapsiblePanel>
+											</td>										
+										</tr>							
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnVoltar" value="&lt; Voltar" style="width: 15%;"
+									action="#{acessoComissaoProducaoMBean.voltarComissao}"/>
+									
+								<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;"
+									value="Liberar Acesso" action="#{acessoComissaoProducaoMBean.cadastrar}"/>
+									
+								<h:commandButton styleClass="btn" id="cancelar" value="Cancelar" action="#{acessoComissaoProducaoMBean.cancelar}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

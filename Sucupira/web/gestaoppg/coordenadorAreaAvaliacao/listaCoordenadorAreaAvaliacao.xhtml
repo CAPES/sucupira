@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:c="http://java.sun.com/jsp/jstl/core"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Coordenação de Área</li>
+				<li>Listar</li>
+			</sucupira:linkModulo>		
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="formConsulta" >
+							
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">							
+						
+							<div class="titulo">
+								Dados para consulta
+							</div>								
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkInstituicao" value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.checkInstituicao}"/>
+								</div>
+								<div class="form-grid-2"  onclick="getElementById('formConsulta:checkInstituicao').checked = true">
+									<h:outputLabel value="Instituição de Ensino:" />
+									<sucupira:autocomplete 
+										value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.iesConsulta.nmPessoa}" 
+										valueId="#{manutencaoCoordenadoresAreaAvaliacaoMBean.iesConsulta.id}" 
+										reRender=":formConsulta:programa" id="inst"
+										completionItemsMethod="#{instituicaoEnsinoMBean.autocomplete}"/>
+								</div>
+							</div>
+							
+							<h:panelGroup layout="block" styleClass="form-container" id="programa">
+							
+							<div class="form-container">								
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.filtroAreaAvaliacao}" id="chkFiltroAreaAvaliacao"
+									onclick=""/>
+								</div>
+								<div class="form-grid-2" onclick="getElementById('formConsulta:chkFiltroAreaAvaliacao').checked = true">									
+									<h:outputLabel for="area" value="Área de Avaliação: "/>						
+									<sucupira:autocomplete 
+										value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaConsulta.nome}" 
+										valueId="#{manutencaoCoordenadoresAreaAvaliacaoMBean.areaConsulta.id}" 
+										id="area" completionItemsMethod="#{areaAvaliacaoMBean.autocomplete}"/>
+								</div>
+							</div>
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+				        			<br/>
+				        			<h:selectBooleanCheckbox value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.filtroPessoaCoordenador}" id="chkPessoaCoordenador" />
+				        		</div>
+				        		<div class="form-grid-2" >
+									<h:outputLabel for="coord" value="Coordenador/Adjunto: "/>						
+									<h:inputText onclick="getElementById('formConsulta:chkPessoaCoordenador').checked = true"
+									value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.nomePessoaCoordenador}" id="coord" maxlength="255"/>	
+								</div>
+							</div>
+							<div class="form-container" >
+								<div class="form-grid-4" align="center">
+									 <h:commandButton id="consulta"  value="Consultar" styleClass="btn" action="#{manutencaoCoordenadoresAreaAvaliacaoMBean.buscar}"  style="width: 15%;" />
+									 &nbsp;
+									 <h:commandButton id="cancelar"  value="Cancelar" styleClass="btn" action="#{manutencaoCoordenadoresAreaAvaliacaoMBean.cancelar}"  style="width: 15%;"
+									 	onclick="return confirm('Deseja cancelar esta operação?')" /> 
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div id="conteudo">
+					<c:if test="#{not empty manutencaoCoordenadoresAreaAvaliacaoMBean.coordArea}">
+							<div class="grid_16 painel azul">
+								<div class="conteudo-painel">
+									<div class="area-legendas">
+										<span>
+		        							<h:outputText value="Legenda:"/>
+		        						</span>
+										<span>
+											<h:graphicImage value="/images/lupa.png"/>: Visualizar
+										</span>
+										<span>
+											<h:graphicImage value="/images/mail_forward_small.png"/>: Enviar Mensagem ao Coordenador de Área
+										</span>
+									</div>
+									
+									<br/>
+									<div class="titulo">
+										Coordenadores e Adjuntos de Área de Avaliação
+									</div>
+									<table class="listagem tablesorter" >
+										<thead>
+											<tr>
+												<th>Área de Avaliação</th>
+												<th>Coordenador</th>
+												<th>Adjunto de Programas Acadêmicos</th>
+                              					<th>Adjunto de Programas Profissionais</th>
+												<th>E-Mail da Área</th>
+												<th class="noSorter"></th>
+												<th class="noSorter"></th>
+											</tr>
+										</thead>
+										<tbody>
+											<c:forEach items="#{manutencaoCoordenadoresAreaAvaliacaoMBean.coordArea}" var="item">
+												<tr>
+													<td>
+														<h:outputText  value="#{item.nome}" />
+													</td>
+													<td>
+														<h:outputText value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.getNomeCoordenador(item)}"/> 
+													</td>	
+													<td>
+														<h:outputText  value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.getNomeAdjunto(item)}" />
+													</td>
+													<td>
+														<h:outputText  value="#{manutencaoCoordenadoresAreaAvaliacaoMBean.getNomeAdjuntoProfissional(item)}" />
+													</td>
+													<td>
+														<h:outputText  value="#{item.email}" />
+													</td>
+													<td style="width: 1%;" >
+														<h:commandLink action="#{manutencaoCoordenadoresAreaAvaliacaoMBean.visualizaCoordenadorAreaAvaliacao(item)}" >
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:commandLink>
+														
+													</td>
+													<td style="width: 1%;">
+														<h:commandLink action="#{manutencaoCoordenadoresAreaAvaliacaoMBean.entrarEnvioMensagem(item)}">
+															<h:graphicImage value="/images/mail_forward_small.png" alt="Enviar Mensagem ao Coordenador de Área" title="Enviar Mensagem ao Coordenador de Área"/>
+														</h:commandLink>
+													</td>
+												</tr>
+											</c:forEach>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						<sucupira:paginacao valueMBean="#{manutencaoCoordenadoresAreaAvaliacaoMBean}" reRender="form"/>
+					</c:if>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

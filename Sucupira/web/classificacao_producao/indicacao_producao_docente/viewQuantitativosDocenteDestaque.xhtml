@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:t="http://myfaces.apache.org/tomahawk">
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="conteudo">
+			<h:form id="form">
+				#{visualizarQuantitativosDocenteMBean.visualizarQuantitativos()}
+				<div class="form-container">
+				<div class="form-grid-4">
+					<table class="listagem">
+						<caption>Informações dos docentes</caption>
+						<thead>
+							<tr>
+								<th><b>Docente</b></th>
+								<th><b>Ano(s) de vínculo com o programa durante ano(s) base do evento</b></th>
+								<th><b>Quantidade máxima de produções a serem destacadas</b></th>
+								<th><b>Quantidade de produções já destacadas</b></th>
+							</tr>
+						</thead>
+						<tbody>
+							<ui:repeat var="d" value="#{visualizarQuantitativosDocenteMBean.docentes}">
+								<tr>
+									<td>
+										<h:outputText value="#{d.nome}" style="color: red" rendered="#{d.quantidadeProducoesDestacadas==0}" />
+										<h:outputText value="#{d.nome}" rendered="#{d.quantidadeProducoesDestacadas>0}" />
+									</td>
+									<td>
+										<ui:repeat var="ano" value="#{d.anos}">
+											<h:outputText value="#{ano}" style="color: red" rendered="#{d.quantidadeProducoesDestacadas==0}" />&nbsp;
+											<h:outputText value="#{ano}" rendered="#{d.quantidadeProducoesDestacadas>0}" />
+										</ui:repeat>
+									</td>
+									<td>
+										<h:outputText value="#{d.quantidadeProducoesADestacar}" style="color: red" rendered="#{d.quantidadeProducoesDestacadas==0}" />
+										<h:outputText value="#{d.quantidadeProducoesADestacar}" rendered="#{d.quantidadeProducoesDestacadas>0}" />
+									</td>
+									<td>
+										<h:outputText value="#{d.quantidadeProducoesDestacadas}" style="color: red" rendered="#{d.quantidadeProducoesDestacadas==0}" />
+										<h:outputText value="#{d.quantidadeProducoesDestacadas}" rendered="#{d.quantidadeProducoesDestacadas>0}" />
+									</td>
+								</tr>
+							</ui:repeat>
+						</tbody>
+					</table>
+				</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

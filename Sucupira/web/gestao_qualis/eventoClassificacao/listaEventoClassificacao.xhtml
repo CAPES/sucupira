@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Evento de Classificação</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="listarFichas" action="#{eventoClassificacaoMBean.preCadastrar}">
+							<h:graphicImage value="/images/adicionar.png"/>
+								Cadastrar Evento de Classificação
+						</h:commandLink>
+					</div>
+				</div>
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkNome" value="#{eventoClassificacaoMBean.checkNome}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel for="nome" value="Nome do Evento" onclick="check('form:checkNome')"/>	
+									<h:inputText id="nome" onclick="check('form:checkNome')" value="#{eventoClassificacaoMBean.nome}" maxlength="255" size="255"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkTipoProducao" value="#{eventoClassificacaoMBean.checkTipoProducao}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Tipo de Produção" onclick="check('form:checkTipoProducao')"/>
+									<h:selectOneMenu id="tipoProducao" onclick="check('form:checkTipoProducao')"
+										value="#{eventoClassificacaoMBean.tipoProducao.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{producaoMBean.tiposProducaoQualis}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkArea" value="#{eventoClassificacaoMBean.checkArea}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Área de Avaliação" onclick="check('form:checkArea')"/>
+									<h:selectOneMenu id="area" onclick="check('form:checkArea')"
+										value="#{eventoClassificacaoMBean.area.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{areaAvaliacaoMBean.areasAvaliacao}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+										action="#{eventoClassificacaoMBean.consultar}" style="width: 15%;"/>
+										
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+										action="#{eventoClassificacaoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" styleClass="grid_16 painel azul" rendered="#{not empty eventoClassificacaoMBean.eventos}">
+					<div class="conteudo-painel">
+					
+						<div class="area-legendas">
+							<span>
+		        				<h:outputText value="Legenda:"/>
+		        			</span>
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar
+							</span>
+							<span>
+								<h:graphicImage value="/images/alterar.png"/>: Alterar
+							</span>
+							<span>
+								<h:graphicImage value="/images/remover.png"/>: Remover
+							</span>
+						</div>
+						
+						<table class="listagem tablesorter" >
+							<caption>Eventos de Classificação</caption>
+							<thead>
+								<tr>
+									<th>Evento</th>
+									<th>Tipo de Produção</th>
+									<th>Área de Avaliação</th>
+									<th width="1%"/>
+									<th width="1%"/>
+									<th width="1%"/>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat var="e" value="#{eventoClassificacaoMBean.eventos}">
+									<tr>
+										<td>
+											<h:outputText value="#{e.nome}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{e.tipoProducao.nome}"/>
+										</td>
+										
+										<td>
+											<h:outputText escape="false" value="#{e.descricaoAreas}"/>
+										</td>
+										
+										<td width="1%">
+											<h:commandLink action="#{eventoClassificacaoMBean.visualizar(e)}">
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+											</h:commandLink>
+										</td>
+										
+										<td width="1%">
+											<h:commandLink action="#{eventoClassificacaoMBean.preAlterar(e)}" rendered="#{!e.eventoFechado}">
+												<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+											</h:commandLink>
+											
+											<h:commandLink rendered="#{e.eventoFechado}" disabled="#{e.eventoFechado}">
+												<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+											</h:commandLink>
+										</td>
+										
+										<td width="1%">
+											<h:commandLink action="#{eventoClassificacaoMBean.remover(e)}" rendered="#{!e.eventoFechado}"
+												onclick="if(!removerInformacao()) return false">
+												<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+											</h:commandLink>
+											
+											<h:commandLink rendered="#{e.eventoFechado}" disabled="#{e.eventoFechado}">
+												<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+			        	
+			        	<sucupira:paginacao  valueMBean="#{eventoClassificacaoMBean}" reRender="form" />
+			        </div>
+				</h:panelGroup>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

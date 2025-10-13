@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de Documentação de Programas</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAanoBase" value="#{documentacaoProgramaMBean.checkAnoBase}"/>
+							</div>
+							<div class="form-grid-1" >
+							<h:outputLabel value="Ano Base:" />
+							<h:inputText id="anoBase" value="#{documentacaoProgramaMBean.anoBase}" size="4" maxlength="4" alt="9999"
+                                 onkeyup="mascara_inteiro(this)" onclick="check('form:checkAanoBase')"
+                                 converter="javax.faces.Integer" converterMessage="Ano Base: São aceitos apenas números." style="width: 25%;"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAssunto" value="#{documentacaoProgramaMBean.checkAssunto}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;">
+								<h:outputLabel value="Assunto:" />
+								<h:inputText id="assunto" value="#{documentacaoProgramaMBean.assunto}" onclick="check('form:checkAssunto')" maxlength="1000" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkArea" value="#{documentacaoProgramaMBean.checkAreaAvaliacao}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;">
+								<h:outputLabel value="Área de Avaliação:" onclick="check('form:checkArea')"/>	
+								
+								<h:selectOneMenu  id="area" value="#{documentacaoProgramaMBean.idAreaAvalConsulta}" onchange="check('form:checkArea')" >
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{documentacaoProgramaMBean.allAreaAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkInstituicao" value="#{documentacaoProgramaMBean.checkIes}"/>
+							</div>
+						
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+								<h:outputLabel value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete 
+									value="#{documentacaoProgramaMBean.instituicao.nmPessoa}" 
+									valueId="#{documentacaoProgramaMBean.instituicao.id}"  id="ies"
+									reRender=":form:programa"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{documentacaoProgramaMBean.atualizarProgramasListagem}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+						
+							<c:if test="#{documentacaoProgramaMBean.checkIes}">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{documentacaoProgramaMBean.checkPrograma}"/>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programas" value="#{documentacaoProgramaMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{documentacaoProgramaMBean.programasIes}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!documentacaoProgramaMBean.checkIes}">
+								<div class="form-grid-1" style="width: 3%;">
+					              <br />
+					              <h:selectBooleanCheckbox id="checkNomePrograma" value="#{documentacaoProgramaMBean.checkNomePrograma}"/>
+					            </div>
+					            <div class="form-grid-3" style="width:60%;" onclick="check('form:checkNomePrograma')">
+					              <h:outputLabel value="Programa:" />
+					              <h:inputText id="nomePrograma" value="#{documentacaoProgramaMBean.nomePrograma}" maxlength="1000" onclick="check('form:checkNomePrograma')"/>
+					            </div>
+							</c:if>
+							
+						</h:panelGroup>
+						
+						<div class="form-container">
+				            <div class="form-grid-1" style="width: 3%;">
+				              <br />
+				              <h:selectBooleanCheckbox id="checkTipoDocumento" value="#{documentacaoProgramaMBean.checkTipoDocumento}"/>
+				            </div>
+				            <div class="form-grid-3" style="width:60%;" onclick="check('form:checkTipoDocumento')">
+				              <h:outputLabel value="Tipo do Documento:" />
+				              <h:selectOneMenu id="tipoDocumento" value="#{documentacaoProgramaMBean.tipoDocumento}">
+				                <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+				                <f:selectItems value="#{documentacaoProgramaMBean.tiposDocumento}"/>
+				              </h:selectOneMenu>
+				            </div>
+          				</div>	
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkNomeDocumento" value="#{documentacaoProgramaMBean.checkNomeDocumento}"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkNomeDocumento')">
+								<h:outputLabel value="Nome do documento:" />
+								<h:inputText id="nomeDocumento" value="#{documentacaoProgramaMBean.nomeDocumento}" maxlength="1000" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+				        	<div class="form-grid-3" style="width: 3%;">									
+									<h:selectBooleanCheckbox id="checkDocUtilizadoAvaliacaoPrograma" value="#{documentacaoProgramaMBean.checkDocUtilizadoAvalPrograma}" />
+							</div>
+							<div class="form-grid-3" style="width:60%;">
+									<b><h:outputText value="Documento utilizado na avaliação de programas" /></b>
+							</div>
+						</div>
+						
+						<sucupira:exportacaoPDF submit="false" radioValue="#{documentacaoProgramaMBean.tipoExibicaoRelatorio}"/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="btnGetarRelatorio" styleClass="btn" style="width: 15%;" value="Consultar" 
+									action="#{documentacaoProgramaMBean.consultarDocumentacaoPrograma}">
+									<f:param name="RenderOutputType" value="#{relatorioCoordenadorProgramaMBean.tipoExibicaoRelatorio}"/>
+									<f:param name="relatorioDoc" value="Sim"/>
+								</h:commandButton>
+								
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{relatorioCoordenadorProgramaMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+		<div class="form-grid-4">
+            <h:panelGroup id="listaDocumentacao" rendered="#{not empty documentacaoProgramaMBean.documentacoes}">
+              <div class="form-container redirectResult">
+                <br />
+                <h:panelGroup styleClass="area-legendas">
+                  <span> 
+                    <h:outputText value="Legenda:" />
+                  </span>
+                  <span>
+                    <h:graphicImage value="/images/lupa.png" />: Visualizar
+                  </span>
+                </h:panelGroup>
+
+                <div class="titulo">Documentações de Programas Encontradas</div>
+                <table class="listagem">
+                  <thead>
+                    <tr>
+                    	
+                    	<th>Programa</th>
+                    	<th>IES</th>
+                    	<th>Área de Avaliação</th>
+                    	<th>Ano Base</th>
+                    	<th>Assunto</th>
+                      	<th>Nome Documento</th>
+                      	<th>Tipo Documento</th>
+                      	<th>Utilizado na Avaliação?</th>
+                      	<th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <ui:repeat var="documentacao" value="#{documentacaoProgramaMBean.documentacoes}">
+                      <tr>
+                        <td><h:outputText value="#{documentacao.codigoPrograma}" /></td>
+                        <td><h:outputText value="#{documentacao.siglaIes}" /></td>
+                        <td><h:outputText value="#{documentacao.areaAvaliacao}" /></td>
+                        <td><h:outputText value="#{documentacao.anoBase}" /></td>
+                        <td><h:outputText value="#{documentacao.assunto}" /></td>
+                        <td><h:outputText value="#{documentacao.nomeDocumento}" /></td>
+                        <td><h:outputText value="#{documentacao.nmTpDocumento}" /></td>
+                        <td><h:outputText value="#{documentacao.docUtilizadoNaAvaliacao}" /></td>
+                        
+                        
+                        <td width="1%;">
+                          <h:link outcome="/gestaoppg/documentacaoPrograma/viewDocumentacaoPrograma?popup=true"
+                            rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                            <f:param name="documentacaoDetalhe" value="#{documentacao.id}" />
+                            <h:graphicImage value="/images/lupa.png" />
+                          </h:link>
+                        </td>
+                      </tr>
+                    </ui:repeat>
+                  </tbody>
+                </table>
+              </div> 
+    		<sucupira:paginacaoListagem valueMBean="#{documentacaoProgramaMBean.controladorPaginacao}" metodoCarregamentoDados="#{documentacaoProgramaMBean.carregarDadosListagemDocumentacao}" reRender="listaDocumentacao">
+    		
+    		</sucupira:paginacaoListagem>          
+            </h:panelGroup>
+          </div>
+		</div>
+				
+	</h:form>
+	
+	</ui:define>
+	</ui:composition>
+</html>

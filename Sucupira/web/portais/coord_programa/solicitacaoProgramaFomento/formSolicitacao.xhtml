@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Solicitação do Cadastro de Programa de Fomento Externo</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo_portal">
+			<h:form id="form" >
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">							
+						<div class="titulo">
+							Dados da Solicitação
+						</div>
+					
+						<c:if test="#{solicitacaoProgramaFomentoExternoMBean.alterar}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Número/Ano:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitacaoProgramaFomentoExternoMBean.obj.solicitacao.numeroAno}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Instituição de Ensino:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitacaoProgramaFomentoExternoMBean.obj.solicitacao.ies.nomeSigla}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Programa:"/></b>
+								</div>
+								<div class="form-grid-3" >
+									<h:outputText value="#{solicitacaoProgramaFomentoExternoMBean.obj.solicitacao.programa.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Tipo de Solicitação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitacaoProgramaFomentoExternoMBean.obj.solicitacao.tipo.descricao}"/>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Data da Solicitação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitacaoProgramaFomentoExternoMBean.obj.solicitacao.dataSolicitacao}"/>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 17%;">
+									<b><h:outputText value="Situação:"/></b>
+								</div>
+								<div class="form-grid-3">
+									<h:outputText value="#{solicitacaoProgramaFomentoExternoMBean.obj.solicitacao.status.descricao}"/>
+								</div>
+							</div>
+						</c:if>
+						
+						<div class="form-container">
+							<c:if test="#{solicitacaoProgramaFomentoExternoMBean.permiteEnviar}">
+								<div class="form-grid-2 obrigatorio" style="width:60%;">
+									<h:outputLabel value="Financiador:" />
+									<sucupira:autocomplete value="#{solicitacaoProgramaFomentoExternoMBean.financiadorSelecionado.papelPessoa.pessoa.nmPessoa}" 
+										valueId="#{solicitacaoProgramaFomentoExternoMBean.financiadorSelecionado.id}" 
+										reRender=":form:financiador" id="financiador-complete"
+										completionItemsMethod="#{manutencaoFinanciadoresProgramaMBean.financiadoresByPrograma}" 
+										listener="#{solicitacaoProgramaFomentoExternoMBean.selecionarFinanciador}"/>
+								</div>
+							</c:if>
+						</div>
+							
+						<br/>
+						<h:panelGroup layout="block" styleClass="form-container" id="financiador">
+							<c:if test="#{solicitacaoProgramaFomentoExternoMBean.financiadorSelecionado.id !=0}">
+								<div class="titulo-demonstrativo">
+									Dados do Financiador
+								</div>
+								<c:if test="#{!solicitacaoProgramaFomentoExternoMBean.financiadorSelecionado.pessoaFisicaSelecionada}">
+									<ui:include src="dadosPessoaJuridica.xhtml" />
+								</c:if>
+								<c:if test="#{solicitacaoProgramaFomentoExternoMBean.financiadorSelecionado.pessoaFisicaSelecionada}">
+									<ui:include src="dadosPessoaFisica.xhtml" />
+								</c:if>
+							</c:if>
+						</h:panelGroup>
+						
+						<br/>
+						
+						<div class="titulo-demonstrativo">
+							Dados Básicos Programa de Fomento Externo
+						</div>
+						
+						<div class="form-container">
+							<c:if test="#{solicitacaoProgramaFomentoExternoMBean.permiteEnviar}">
+								<div class="form-container">
+									<div class="form-grid-2 obrigatorio" style="width:62%;">
+										<h:outputLabel for="nome" value="Programa de Fomento Externo:"/>
+										<h:inputText id="nome" label="Programa de Fomento Externo" maxlength="200" value="#{solicitacaoProgramaFomentoExternoMBean.obj.nmProgramaExterno}"/>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!solicitacaoProgramaFomentoExternoMBean.permiteEnviar}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 14%;">
+										<b><h:outputText value="Programa de Fomento Externo:"/></b>
+									</div>
+									<div class="form-grid-3" style="text-align:justify">
+										<h:outputText value="#{solicitacaoProgramaFomentoExternoMBean.obj.nmProgramaExterno}"/>
+									</div>
+								</div>
+							</c:if>
+						</div>
+						
+						<div class="form-container">
+							<c:if test="#{solicitacaoProgramaFomentoExternoMBean.permiteEnviar}">
+								<div class="form-container">
+									<div class="form-grid-1 obrigatorio">	
+										<h:outputLabel for="sigla" value="Sigla:"/>
+										<h:inputText id="sigla" label="Sigla" maxlength="10" value="#{solicitacaoProgramaFomentoExternoMBean.obj.sgProgramaExterno}"/>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!solicitacaoProgramaFomentoExternoMBean.permiteEnviar}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 14%;">
+										<b><h:outputText value="Sigla:"/></b>
+									</div>
+									<div class="form-grid-3" style="text-align:justify">
+										<h:outputText value="#{solicitacaoProgramaFomentoExternoMBean.obj.sgProgramaExterno}"/>
+									</div>
+								</div>
+							</c:if>
+						</div>
+						
+						<div class="form-container">
+							<c:if test="#{!solicitacaoProgramaFomentoExternoMBean.permiteEnviar}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 14%;">
+										<b><h:outputText value="Justificativa:"/></b>
+									</div>
+									<div class="form-grid-3" style="text-align:justify">
+										<h:outputText value="#{solicitacaoProgramaFomentoExternoMBean.obj.solicitacao.descricao}"/>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{solicitacaoProgramaFomentoExternoMBean.permiteEnviar}">
+								<div class="form-grid-4 obrigatorio">
+									<h:outputLabel for="justificativa" value="Justificativa"/>
+									<h:inputTextarea id="justificativa" rows="5" maxlength="4000"  
+										value="#{solicitacaoProgramaFomentoExternoMBean.obj.solicitacao.descricao}"
+										onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+										onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+										onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty solicitacaoProgramaFomentoExternoMBean.obj.solicitacao.descricao.length() ? '0' : solicitacaoProgramaFomentoExternoMBean.obj.solicitacao.descricao.length()}</span>/4000
+								</div>
+							</c:if>
+						</div>
+						
+						<c:if test="#{solicitacaoProgramaFomentoExternoMBean.alterar}">
+						
+						
+							<br/>
+														
+							<rich:collapsiblePanel header="Histórico" switchType="client" expanded="false">
+						
+						
+						
+								<div class="form-container">
+									<div class="form-grid-4">
+										<table class="listagem">
+											<caption>Histórico</caption>
+											<thead>
+												<tr>
+													<th>Usuário</th>
+													<th>Data</th>
+													<th>Situação</th>
+												</tr>
+											</thead>
+											<c:forEach items="#{solicitacaoProgramaFomentoExternoMBean.obj.solicitacao.historicoSolicitacao}" var="h">
+												<tr>
+													<td>
+														<h:outputText value="#{h.nomePessoa} ( #{h.nomeFuncao} )"/>
+													</td>
+													<td>
+														<h:outputText value="#{h.dataCadastro}">
+															<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>  
+														</h:outputText>
+													</td>
+													<td>
+														<h:outputText value="#{h.descricaoStatus}"/>
+													</td>
+												</tr>
+												<tr>
+													<td colspan="3">
+														<b><h:outputText value="Justificativa/Parecer:"/> </b>
+														<h:outputText value="#{h.observacao}"/>
+													</td>
+												</tr>
+											</c:forEach>
+										</table>
+									</div>
+								</div>
+								
+								
+								<br/>
+							</rich:collapsiblePanel>
+							
+						</c:if>
+
+						<sucupira:confirmacaoCPFSenha rendered="#{solicitacaoProgramaFomentoExternoMBean.permiteEnviar}"/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="enviar" style="width: 15%;"
+									value="Enviar" action="#{solicitacaoProgramaFomentoExternoMBean.cadastrar}"
+									rendered="#{!solicitacaoProgramaFomentoExternoMBean.alterar and
+										solicitacaoProgramaFomentoExternoMBean.permiteEnviar}"/>
+									
+								<h:commandButton styleClass="btn" id="reenviar" style="width: 15%;"
+									value="Enviar" action="#{solicitacaoProgramaFomentoExternoMBean.reEnviar}"
+									rendered="#{solicitacaoProgramaFomentoExternoMBean.alterar and
+										solicitacaoProgramaFomentoExternoMBean.permiteEnviar}"/>
+									
+								<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar"
+									rendered="#{solicitacaoProgramaFomentoExternoMBean.permiteEnviar}"
+									action="#{solicitacaoProgramaFomentoExternoMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+                  
+                                <h:commandButton styleClass="btn" id="voltar" style="width: 15%;" value="Voltar"
+                                  rendered="#{not solicitacaoProgramaFomentoExternoMBean.permiteEnviar}"
+                                  action="#{solicitacaoProgramaFomentoExternoMBean.cancelar}" />
+							
+							</div>
+						</div>
+						
+					</div>
+				</div>
+			</h:form>
+			<script type="text/javascript">
+
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:justificativa")), function(i, val) {
+						 contarCaracteres(val, 'qtdJustificativa');
+					 });
+				});
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

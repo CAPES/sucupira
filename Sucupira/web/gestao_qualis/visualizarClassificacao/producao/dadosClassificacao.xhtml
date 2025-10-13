@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition>
+	<div class="titulo">
+		Dados Gerais
+	</div>
+	
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 15%;">
+			<b><h:outputText value="Tipo de Produção:"/></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText value="#{visualizaClassificacaoProducaoMBean.tipoProducao.nome}"/>
+		</div>
+	</div>
+	
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 15%;">
+			<b><h:outputText value="Evento de Classificação:"/></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText value="#{visualizaClassificacaoProducaoMBean.evento.nome}"/>
+		</div>
+	</div>
+	
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 15%;">
+			<b><h:outputText value="Área de Avaliação:"/></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText value="#{visualizaClassificacaoProducaoMBean.area.nome}"/>
+		</div>
+	</div>
+	
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 15%;">
+			<b><h:outputText value="Coordenador de Área:"/></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText value="#{visualizaClassificacaoProducaoMBean.area.coordenador.nmPessoa}"/>
+		</div>
+	</div>
+	
+	<div class="form-container">
+		<div class="form-grid-1" style="width: 15%;">
+			<b><h:outputText value="Critérios de Avaliação:"/></b>
+		</div>
+		<div class="form-grid-3">
+			<h:outputText value="#{visualizaClassificacaoProducaoMBean.criteriosAvaliacao.nome}" escape="false"/>
+			<h:commandLink style="font-weight: bold;" title="Download" action="#{arquivoMBean.recuperaArquivo(visualizaClassificacaoProducaoMBean.criteriosAvaliacao.id)}">
+				<h:graphicImage value="/images/download_16.png"/>
+			</h:commandLink>
+		</div>
+	</div>
+	
+	<div class="form-container">
+		<div class="form-grid-4" align="center">
+			<table class="listagem">
+				<caption>Comissão</caption>
+				
+				<thead>
+					<tr>
+						<th>Consultor</th>
+						<th>Instituição de Ensino</th>
+						<th>Subtipo(s) Avaliado(s)</th>
+					</tr>
+				</thead>
+				
+				<c:forEach var="c" items="#{visualizaClassificacaoProducaoMBean.consultoresProducao}">
+					<tr>
+						<td>
+							<h:outputText value="#{c.consultor.relacionamento.subPapel.pessoa.nmPessoa}"/>
+						</td>
+						
+						<td>
+							<h:outputText value="#{c.consultor.relacionamento.superPapel.pessoa.nmPessoa}"/>
+						</td>
+						
+						<td>
+							<h:outputText value="#{c.subtipo}"/>
+						</td>
+					</tr>
+				</c:forEach>
+			</table>
+		</div>
+     </div>
+</ui:composition>
+</html>

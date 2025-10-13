@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Relatório de Consolidação de Programa</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form id="form">
+			<div id="conteudo">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">Dados para Consulta</div>
+
+						<h:panelGroup rendered="#{relConsolidacaoProgramaMBean.showFiltroProgramaIes}">
+
+							<div class="form-container obrigatorio">
+								<div class="form-grid-3">
+									<h:outputLabel value="Instituição de Ensino Superior:" />
+									<sucupira:autocomplete
+										value="#{relConsolidacaoProgramaMBean.instituicaoEnsino.nmPessoa}"
+										valueId="#{relConsolidacaoProgramaMBean.instituicaoEnsino.id}"
+										reRender=":form" id="inst"
+										completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+										listener="#{relConsolidacaoProgramaMBean.atualizarProgramas}" />
+								</div>
+							</div>
+
+							<h:panelGroup layout="block" styleClass="form-container"
+								id="programa">
+								<div class="form-container obrigatorio">
+									<div class="form-grid-3">
+										<h:outputLabel value="Programa:" />
+										<h:selectOneMenu id="prog"
+											value="#{relConsolidacaoProgramaMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+											<f:selectItems
+												value="#{relConsolidacaoProgramaMBean.programas}" />
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<div class="form-container obrigatorio">
+							<div class="form-grid-1" style="width: 12%">
+								<h:outputLabel value="Ano de Referência:" />
+								<h:inputText
+									value="#{relConsolidacaoProgramaMBean.ano}"
+									alt="9999" style="width: 50%" />
+							</div>
+						</div>
+						
+						<sucupira:exportacaoPDF submit="false"
+							radioValue="#{relConsolidacaoProgramaMBean.tipoExibicaoRelatorio}" />
+
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="gerarRelatorio" style="width: 15%;" value="Gerar Relatório" 
+									action="#{relConsolidacaoProgramaMBean.gerarRelatorio}">
+									
+									<f:param name="RenderOutputType" value="#{relConsolidacaoProgramaMBean.tipoExibicaoRelatorio}" />
+								</h:commandButton>
+								&nbsp;
+								<h:commandButton styleClass="btn" id="btnCancelar"
+									value="Cancelar"
+									action="#{relConsolidacaoProgramaMBean.cancelar()}"
+									immediate="true" style="width: 15%;"
+									onclick="if(!cancelarOperacao()) return false; this.form.target='_self'" />
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+		
+		<ui:define name="topo">
+			<script>
+
+				function startTimer(){
+					const now = new Date();
+					// Adiciona 5 minutos (em milissegundos) à data/hora atual
+					// 5 minutos * 60 segundos/minuto * 1000 milissegundos/segundo
+					const countDownDate = new Date(now.getTime() + 2 * 60 * 1000).getTime();
+
+					// 2. Pega o elemento HTML onde o timer será exibido
+					const timerElement = document.getElementById("timer");
+					const countdownContainer = document.getElementById("countdown");
+
+					// 3. Atualiza o contador a cada 1 segundo
+					const countdownInterval = setInterval(function() {
+
+					    // Pega a data e hora atuais
+					    const now = new Date().getTime();
+
+					    // Calcula a distância (diferença) entre a data final e a data atual
+					    const distance = countDownDate - now;
+
+					    // 4. Calcula o tempo para minutos e segundos
+					    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+					    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+					    // Adiciona um zero à esquerda se o número for menor que 10
+					    const displayMinutes = String(minutes).padStart(2, '0');
+					    const displaySeconds = String(seconds).padStart(2, '0');
+
+					    // 5. Exibe o resultado no elemento com id="timer"
+					    timerElement.innerHTML = "Próxima atualização em "+displayMinutes + ":" + displaySeconds;
+
+					    // 6. Se a contagem regressiva terminar, exibe uma mensagem
+					    if (distance &lt; 0) {
+					        clearInterval(countdownInterval); // Para o contador
+					        timerElement.innerHTML = '';
+					    }
+					}, 1000); // 1000 milissegundos = 1 segundo
+
+				}
+			</script>
+		</ui:define>
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Base de conhecimento para IA</li>
+			</sucupira:linkModulo>		
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<div class="titulo">
+							Dados Gerais
+						</div>
+					
+						<div class="form-container">
+							<div class="form-grid-2">	
+								<h:outputLabel for="base" value="Bases de conhecimento:"/>
+								<h:selectOneMenu id="base" value="#{baseConhecimentoMBean.baseConhecimento.id}">
+									<f:selectItem itemValue="0" itemLabel="Selecione a base de conhecimento" itemDisabled="true"/>
+									<f:selectItems value="#{baseConhecimentoMBean.comboBaseConhecimento}"/>
+									<a4j:ajax event="change" execute="@this" render="basePanel" listener="#{baseConhecimentoMBean.initArquivos}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					
+						<br />
+						<h:panelGroup id="basePanel">
+							<h:messages id="baseArquivoMessage" errorClass="mensagem erro" infoClass="mensagem sucesso" warnClass="mensagem aviso"/>
+							<h:panelGroup rendered="#{baseConhecimentoMBean.baseConhecimento.id > 0}">
+								<div class="area-legendas" style="text-align: left;">
+									<h4>Importante:</h4>
+									<p>Os itens aqui listados representam os arquivos fornecidos como base de conhecimento para o DAVi-analisador utilizar nas análises com IA (apenas no método RAG). Eles podem ser removidos ou novos arquivos podem ser inseridos para próximas análises.</p> 
+								</div>
+							
+								<div class="form-container">
+									<div class="form-grid-4">
+										<h:outputLabel value="Novo arquivo:"/>
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-3">
+										<t:inputFileUpload id="file" title="Novo arquivo" value="#{baseConhecimentoMBean.novoArquivo}" accept="application/pdf,plain/text,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.xls,.xlsx"/>
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-3">
+										<h:outputLabel for="tipoDocumento" value="Tipo de documento:"/>
+										<sucupira:autocomplete id="tipoDocumento" value="#{baseConhecimentoMBean.tipoDocumento.nome}" valueId="#{baseConhecimentoMBean.tipoDocumento.id}"
+											completionItemsMethod="#{baseConhecimentoMBean.getAutocompleteTipoDocumento}">
+										</sucupira:autocomplete>
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-4" align="center" style="margin-left: 0px; margin-right: 0px;">
+										<h:commandButton styleClass="btn" action="#{baseConhecimentoMBean.adicionaArquivo}" value="Adicionar" />
+									</div>
+								</div>
+								
+								<a4j:status name="listaArquivos">
+									<f:facet name="start">
+										Atualizando lista de arquivos...
+									</f:facet>
+									<f:facet name="stop">
+										<h:panelGroup id="listaModelo">
+											<h:panelGroup rendered="#{baseConhecimentoMBean.arquivos.rowCount == 0}">
+												<div class="form-container">
+													<div class="form-grid-4">
+														<div class="titulo">
+															Documentos
+														</div>
+														<table class="listagem">
+															<thead>
+																<tr>
+																	<th>Nome do arquivo</th>
+																	<th>Tipo de documento</th>
+																	<th>Situação do processamento</th>
+																	<th>Data do processamento</th>
+																	<th>Inserido por</th>
+																	<th></th>
+																</tr>
+															</thead>
+															<tbody>
+																<tr>
+																	<td colspan="6"><i>Não foram encontrados arquivos na base de conhecimento</i></td>
+																</tr>
+															</tbody>
+														</table>
+														
+													</div>
+												</div>
+											</h:panelGroup>
+											<h:panelGroup rendered="#{baseConhecimentoMBean.arquivos.rowCount > 0}">
+												
+												<div class="form-container">
+													<div class="form-grid-4">
+														<div class="titulo">
+															Documentos
+														</div>
+														<div class="form-container">
+															<div class="form-grid-4" align="center" style="margin-left: 0px; margin-right: 0px;">
+																<div id="countdown">
+															        <span id="timer"></span>
+															        <h:commandLink action="#{baseConhecimentoMBean.initArquivos}" value="" >
+															        	<h:graphicImage value="/images/refresh.png" title="Atualizar" />
+															        </h:commandLink>
+															    </div>
+															</div>
+														</div>
+														<script>startTimer();</script>
+														<a4j:poll interval="#{1000*60*2}" status="listaArquivos" render="listaModelo" action="#{baseConhecimentoMBean.initArquivos}" ontimer="startTimer();"/>
+														<h:dataTable styleClass="listagem" value="#{baseConhecimentoMBean.arquivos}" var="arquivo">
+															
+															<h:column>
+																<f:facet name="header">
+																	Nome do arquivo
+																</f:facet>
+																<h:commandLink action="#{baseConhecimentoMBean.download()}" value="#{arquivo.nome}" />
+															</h:column>
+															
+															<h:column>
+																<f:facet name="header">
+																	Tipo de documento
+																</f:facet>
+																<h:outputText value="#{arquivo.tipoDocumentoNome}"/>
+															</h:column>
+															
+															<h:column>
+																<f:facet name="header">
+																	Situação do processamento
+																</f:facet>
+																<h:outputText value="#{arquivo.situacao}"/>
+															</h:column>
+															
+															<h:column>
+																<f:facet name="header">
+																	Data do processamento
+																</f:facet>
+																<h:outputText value="#{arquivo.dataSituacao}"/>
+															</h:column>
+															
+															<h:column>
+																<f:facet name="header">
+																	Inserido por
+																</f:facet>
+																<h:outputText value="#{arquivo.usuario}"/>
+															</h:column>
+															
+															<h:column>
+																<h:commandLink action="#{baseConhecimentoMBean.removeArquivo}" onclick="if(!removerInformacao()) return false;">
+																	<h:graphicImage value="/images/remover.png" title="Remover"/>
+																	<f:param name="index" value="#{baseConhecimentoMBean.arquivos.rowIndex}" />
+																</h:commandLink>
+															</h:column>
+															
+														</h:dataTable>
+													</div>
+												</div>
+												
+											</h:panelGroup>
+										</h:panelGroup>
+										
+									</f:facet>
+								</a4j:status>
+								
+							</h:panelGroup>
+						
+							<div class="form-container">
+								<div class="form-grid-4" align="center" style="margin-left: 0px; margin-right: 0px;">
+									<h:commandButton styleClass="btn" action="#{baseConhecimentoMBean.cancelar()}" value="Voltar" />
+								</div>
+							</div>
+						</h:panelGroup>
+					
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

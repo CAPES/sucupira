@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:t="http://myfaces.apache.org/tomahawk">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Homologar Preenchimento da Ficha de Reconsideração</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form enctype="multipart/form-data">
+				<div class="grid_16 painel azul">
+					<h:panelGroup layout="block" id="areas" rendered="#{not empty chancelarPreenchimentoFichaReconsideracaoMBean.fichasAvaliacao}">
+						<div class="conteudo-painel">
+							<div class="area-legendas">
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+							</div>
+							
+							<table class="listagem publico">
+								<caption>Fichas de Reconsideração Selecionadas</caption>
+								<thead class="header">
+									<tr>
+										<h:panelGroup rendered="#{!chancelarPreenchimentoFichaReconsideracaoMBean.avaliacaoPrograma}">
+											<th class="header">
+												<h:outputText value="Proposta"/>
+											</th>
+										</h:panelGroup>
+										<th class="header">Programa</th>
+										<th class="header">Instituição de Ensino</th>
+										<th class="header">Modalidade</th>
+										<th class="header">Área de Avaliação</th>
+										<th class="header">Situação</th>
+										<th style="width: 1%;"></th>
+									</tr>
+								</thead>
+								<a4j:repeat var="f" value="#{chancelarPreenchimentoFichaReconsideracaoMBean.fichasAvaliacao}">
+									<tr>
+										<h:panelGroup rendered="#{!chancelarPreenchimentoFichaReconsideracaoMBean.avaliacaoPrograma}">
+											<td>
+												<h:outputText value="#{f.proposta.numeroAno}"/>
+											</td>
+										</h:panelGroup>
+									
+										<td>
+											<h:outputText value="#{f.nomePrograma}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.instituicaoEnsino}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.modalidade}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.areaAvaliacao}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.situacaoPreenchimento}"/>
+										</td>
+										
+										<td style="width: 1%;">
+											<h:link outcome="/avaliacao/reconsideracao/view/viewPreenchimentoFicha?popup=true" rel="_blank" 
+												onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												<f:param name="idFicha" value="#{f.id}"/>
+												<f:param name="idTipoAvaliacao" value="#{f.tipoAvaliacao}"/>
+											</h:link>
+										</td>
+									</tr>
+								</a4j:repeat>
+							</table>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{chancelarPreenchimentoFichaReconsideracaoMBean.exibirDocumentacaoAvaliacao}">
+					
+						<h:panelGroup id="anexoDocumento" styleClass="form-container">
+						
+							<div class="form-grid-1 obrigatorio" style="width: 17%;">
+								<b><h:outputLabel value="Documento da Avaliação:" /></b>
+							</div>
+							<div id="anexo" class="form-grid-2">
+								<t:inputFileUpload id="anexo" styleClass="upload_file" value="#{chancelarPreenchimentoFichaReconsideracaoMBean.anexo}" 
+									rendered="#{chancelarPreenchimentoFichaReconsideracaoMBean.arquivo == null}" />
+									
+								<h:panelGroup rendered="#{chancelarPreenchimentoFichaReconsideracaoMBean.arquivo != null}">
+									<h:outputText value="#{chancelarPreenchimentoFichaReconsideracaoMBean.arquivo.nome}" />
+									<h:commandLink title="Download" action="#{arquivoMBean.recuperaArquivo(chancelarPreenchimentoFichaReconsideracaoMBean.arquivo.id)}" 
+										style="padding-left:1%; padding-rigth:1%;">
+										<h:graphicImage value="/images/download.png" height="16px" width="16px"/>
+									</h:commandLink>
+									<h:commandLink title="Remover" style="padding-left:1%; padding-rigth:1%;">
+										<h:graphicImage value="/images/remover.png" height="16px" width="16px"/>
+										<f:ajax render="anexoDocumento" listener="#{chancelarPreenchimentoFichaReconsideracaoMBean.removeDocumento}"/>
+									</h:commandLink>
+								</h:panelGroup>
+							</div>
+						</h:panelGroup>
+					
+					</h:panelGroup>
+					
+					<sucupira:confirmacaoCPFSenha/>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="consultar" value="Homologar" 
+								action="#{chancelarPreenchimentoFichaReconsideracaoMBean.chancelarVarios}" style="width: 15%;"/>
+								
+							<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+								action="#{chancelarPreenchimentoFichaReconsideracaoMBean.voltarListagem}" onclick="if(!cancelarOperacao()) return false"/>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

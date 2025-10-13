@@ -1,0 +1,179 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:a4j="http://richfaces.org/a4j"
+	  xmlns:rich="http://richfaces.org/rich"
+	  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<composite:interface>
+		<composite:attribute name="controlador" shortDescription="Controlador dos filtros de busca relacionados a recurso." 
+			type="br.gov.capes.sucupira.avaliacao.jsf.recurso.ConsultadorRecursoMBean" required="true"/>
+		<composite:attribute name="listaRecursos" default="#{cc.attrs.controlador.listaRecursos}"/>
+		<composite:attribute name="carregaDadosPaginacao" default="#{cc.attrs.controlador.carregarDadosListagem}" method-signature="void action()"/>
+		<composite:attribute name="paginacao" default="#{cc.attrs.controlador.controladorPaginacao}"/>
+	</composite:interface>
+	<composite:implementation>
+		
+		<h:panelGroup id="listaResultados">
+							
+			<h:panelGroup rendered="#{cc.attrs.controlador.resultadoRelatorio}">
+				
+				<h:panelGroup rendered="#{cc.attrs.controlador.relatorio != null}">
+					<center>
+						<h:commandLink action="#{cc.attrs.controlador.realizarDownloadXLS}" value="Clique aqui para realizar o download." />
+					</center>
+				</h:panelGroup>
+			
+			</h:panelGroup>
+		
+			<h:panelGroup rendered="#{cc.attrs.controlador.resultadoListagem}">
+			
+				<h:panelGroup rendered="#{not empty cc.attrs.listaRecursos}">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Recursos
+						</div>
+						
+						<h:dataTable styleClass="listagem" value="#{cc.attrs.listaRecursos}" var="recurso">
+							<h:column>
+								<f:facet name="header">
+									<h:selectBooleanCheckbox onclick="checkAll(this, 'recurso')"/>
+								</f:facet>
+								<h:selectBooleanCheckbox value="#{cc.attrs.controlador.mapaSelecionados[recurso]}" styleClass="recurso"/>
+							</h:column>
+						
+							<h:column>
+								<f:facet name="header">
+									Nº/Ano Recurso
+								</f:facet>
+								<h:outputText value="#{recurso.numeroAno}" />
+							</h:column>
+							
+							<h:column>
+								<f:facet name="header">
+									Situação do Recurso
+								</f:facet>
+								<h:outputText value="#{recurso.statusRecurso.name()}" />
+							</h:column>
+							
+							<h:column rendered="#{cc.attrs.controlador.recursoCursosNovos}">
+								<f:facet name="header">
+									Nº/Ano Proposta
+								</f:facet>
+								<h:outputText value="#{recurso.fichaAvaliacao.numeroAno}" />
+							</h:column>
+							
+							<h:column>
+								<f:facet name="header">
+									Instituição de Ensino
+								</f:facet>
+								<h:outputText value="#{recurso.instituicaoEnsino.nomeSigla}" />
+							</h:column>
+							
+							<h:column>
+								<f:facet name="header">
+									Programa
+								</f:facet>
+								<h:outputText value="#{recurso.nomePrograma}" />
+							</h:column>
+							
+							<h:column>
+								<f:facet name="header">
+									Modalidade
+								</f:facet>
+								<h:outputText value="#{recurso.modalidade.nome}" />
+							</h:column>
+							
+							<h:column>
+								<f:facet name="header">
+									Área de Avaliação
+								</f:facet>
+								<h:outputText value="#{recurso.areaAvaliacao.nome}" />
+							</h:column>
+							
+							<h:column rendered="#{cc.attrs.controlador.recursoPrograma}">
+								<f:facet name="header">
+									Nota foi alterada?
+								</f:facet>
+								<h:outputText value="SIM" rendered="#{recurso.alteraNota}"/>
+								<h:outputText value="NÃO" rendered="#{!recurso.alteraNota}"/>
+							</h:column>
+							
+							<h:column rendered="#{cc.attrs.controlador.recursoPrograma}">
+								<f:facet name="header">
+									Nota Final
+								</f:facet>
+								<h:outputText value="#{recurso.notaRecurso}" rendered="#{recurso.alteraNota}"/>
+								<h:outputText value="-" rendered="#{!recurso.alteraNota}"/>
+							</h:column>
+							
+							<h:column rendered="#{cc.attrs.controlador.recursoCursosNovos}">
+								<f:facet name="header">
+									Nota mestrado foi alterada?
+								</f:facet>
+								<h:panelGroup rendered="#{recurso.fichaAvaliacao.possuiMestrado}">
+									<h:outputText value="SIM" rendered="#{recurso.alteraNotaMestrado}"/>
+									<h:outputText value="NÃO" rendered="#{!recurso.alteraNotaMestrado}"/>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{!recurso.fichaAvaliacao.possuiMestrado}">
+									<h:outputText value="-"/>
+								</h:panelGroup>
+							</h:column>
+							
+							<h:column rendered="#{cc.attrs.controlador.recursoCursosNovos}">
+								<f:facet name="header">
+									Nota final mestrado
+								</f:facet>
+								<h:outputText value="#{recurso.notaMestradoRecurso}" rendered="#{recurso.fichaAvaliacao.possuiMestrado and recurso.alteraNotaMestrado}"/>
+								<h:outputText value="-" rendered="#{!recurso.fichaAvaliacao.possuiMestrado or !recurso.alteraNotaMestrado}"/>
+							</h:column>
+							
+							<h:column rendered="#{cc.attrs.controlador.recursoCursosNovos}">
+								<f:facet name="header">
+									Nota doutorado foi alterada?
+								</f:facet>
+								<h:panelGroup rendered="#{recurso.fichaAvaliacao.possuiDoutorado}">
+									<h:outputText value="SIM" rendered="#{recurso.alteraNotaDoutorado}"/>
+									<h:outputText value="NÃO" rendered="#{!recurso.alteraNotaDoutorado}"/>
+								</h:panelGroup>
+								<h:panelGroup rendered="#{!recurso.fichaAvaliacao.possuiDoutorado}">
+									<h:outputText value="-"/>
+								</h:panelGroup>
+								
+							</h:column>
+							
+							<h:column rendered="#{cc.attrs.controlador.recursoCursosNovos}">
+								<f:facet name="header">
+									Nota final doutorado
+								</f:facet>
+								<h:outputText value="#{recurso.notaDoutoradoRecurso}" rendered="#{recurso.fichaAvaliacao.possuiDoutorado and recurso.alteraNotaDoutorado}"/>
+								<h:outputText value="-" rendered="#{!recurso.fichaAvaliacao.possuiDoutorado or !recurso.alteraNotaDoutorado}"/>
+							</h:column>
+							
+							<h:column>
+								<h:link outcome="/gestao_recursos/manutencaoRecurso/visualizacao?popup=true" rel="_blank" 
+									onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+									<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+									<f:param name="recurso" value="#{recurso.id}"/>
+									<f:param name="tipo" value="#{recurso.tipoAvaliacao.id}"/>
+								</h:link>
+							
+							</h:column>
+							
+						</h:dataTable>
+						<sucupira:paginacaoListagem valueMBean="#{cc.attrs.controlador.controladorPaginacao}" 
+							metodoCarregamentoDados="#{cc.attrs.controlador.carregarDadosListagem}" reRender="listaResultados"/>
+							
+						<composite:insertChildren/>	
+						
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+		</h:panelGroup>
+		
+	</composite:implementation>
+</html>

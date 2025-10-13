@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:ui="http://java.sun.com/jsf/facelets"
+	  xmlns:h="http://java.sun.com/jsf/html"
+	  xmlns:f="http://java.sun.com/jsf/core"
+	  xmlns:a4j="http://richfaces.org/a4j"
+	  xmlns:rich="http://richfaces.org/rich"
+	  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira" xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+			
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo ultimoLink="#{true}">			
+			</sucupira:linkModulo>		
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form styleClass="formAbas">
+					<div class="grid_16 painel">
+						<div class="conteudo-painel">
+							<ul class="nav-tabs">
+								<li><a href="#aba1">Avaliação</a></li>
+								<li><a href="#aba2">Configuração</a></li>
+								<li><a href="#aba3">Consultas e Relatórios</a></li>
+								<li><a href="#aba4">Resultados</a></li>
+							</ul>
+							
+							<div class="abas-conteudo">
+                     			
+								<div id="aba1" class="aba">
+									<span id="operacoes-subsistema" class="reduzido" >
+										<ul>
+												<li>Agenda/Clientela de Avaliação
+													<ul>
+														<li>
+															<h:commandLink action="#{manutencaoClientelaAvaliacaoProgramaMBean.iniciarCadastro}" value="Cadastrar"/>
+														</li>
+														<li>
+															<h:commandLink action="#{manutencaoClientelaAvaliacaoProgramaMBean.iniciarConsulta}" value="Listar/Alterar"/>
+														</li>												
+													</ul>
+												</li>
+											<h:panelGroup rendered="#{manutencaoClientelaHomologacaoProgramaMBean.autorizado}">
+												<li>Agenda/Clientela de Homologação
+													<ul>
+														<li>
+															<h:commandLink action="#{manutencaoClientelaHomologacaoProgramaMBean.iniciarCadastro}" value="Cadastrar"/>
+														</li>
+														<li>
+															<h:commandLink action="#{manutencaoClientelaHomologacaoProgramaMBean.iniciarConsulta}" value="Listar/Alterar"/>
+														</li>												
+													</ul>
+												</li>
+											</h:panelGroup>
+												<li>Agenda/Clientela de Reconsideração de Avaliação
+													<ul>
+														<li>
+															<h:commandLink action="#{manutencaoClientelaReconsideracaoAvaliacaoProgramaMBean.iniciarCadastro}" value="Cadastrar"/>
+														</li>
+														<li>
+															<h:commandLink action="#{manutencaoClientelaReconsideracaoAvaliacaoProgramaMBean.iniciarConsulta}" value="Listar/Alterar"/>
+														</li>												
+													</ul>
+												</li>
+											<h:panelGroup rendered="#{manutencaoClientelaHomologacaoReconsideracaoAvaliacaoProgramaMBean.autorizado}">
+												<li>Agenda/Clientela de Homologação da Reconsideração
+													<ul>
+														<li>
+															<h:commandLink action="#{manutencaoClientelaHomologacaoReconsideracaoAvaliacaoProgramaMBean.iniciarCadastro}" value="Cadastrar"/>
+														</li>
+														<li>
+															<h:commandLink action="#{manutencaoClientelaHomologacaoReconsideracaoAvaliacaoProgramaMBean.iniciarConsulta}" value="Listar/Alterar"/>
+														</li>												
+													</ul>
+												</li>
+											</h:panelGroup>
+											<h:panelGroup>
+												<li>Fichas Avaliadas
+													<ul>
+														<li>Retorno
+															<ul>
+																<li>
+																	<h:commandLink action="#{estornoMBean.iniciaListagemPrograma}" value="Avaliação"/>
+																</li>
+																<li>
+																	<h:commandLink action="#{estornoMBean.iniciaListagemReconsideracaoPrograma}" value="Reconsideração"/>
+																</li>
+															</ul>
+														</li>											
+													</ul>
+												</li>
+											</h:panelGroup>
+										</ul>
+									</span>
+								</div>
+
+								<div id="aba2" class="aba">
+									<span id="operacoes-subsistema" class="reduzido" >
+										<ul>
+											<li>Configurações de Avaliação
+												<ul>
+													<li>
+														<h:commandLink action="#{configuracaoAvaliacaoMBean.iniciarListagem}" 
+															value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										
+											<li>Acesso às Fichas de Avaliação
+												<ul>
+													<li>
+														<h:commandLink value="Desbloquear" action="#{desbloquearFichaAvaliacaoMBean.desbloquearFichaAvaliacaoPrograma}" />
+													</li>
+													<li>
+														<h:commandLink value="Token de Acesso" action="/avaliacao/acessoFicha/listagem.xhtml" />
+													</li>
+												</ul>
+											</li>
+
+											<h:panelGroup rendered="#{!manutencaoDocumentoAvaliacaoAreaMBean.desabilitarSubstituicaoDocumentoArea}">
+												<li>Substituição do Documento de Área
+												  <ul>
+													<li>
+													  <h:commandLink value="Avaliação" action="#{manutencaoDocumentoAvaliacaoAreaMBean.iniciarAvaliacao}" />
+													</li>
+													<li>
+													  <h:commandLink value="Reconsideração" action="#{manutencaoDocumentoAvaliacaoAreaMBean.iniciarReconsideracao}" />
+													</li>
+												  </ul>
+												</li>
+											</h:panelGroup>
+                                            <h:panelGroup rendered="#{segurancaMBean.isAutorizado('avaliacaoPrograma_analisarParecerFicha_gerenciar') or segurancaMBean.isAutorizado('avaliacaoPrograma_comparacaoFicha_gerenciar')}">
+												<li>DAVi - Analisador
+													<ul>
+														<h:panelGroup rendered="#{segurancaMBean.isAutorizado('avaliacaoPrograma_analisarParecerFicha_gerenciar')}">
+															<li> 
+																<h:link outcome="/davi_analisador/listModeloAnaliseFichaIa.xhtml" 
+																	title="Itens análisados nas fichas" value="Itens analisados nas fichas">
+																</h:link> 
+															</li>
+															<li> 
+																<h:link outcome="/davi_analisador/formBaseConhecimento.xhtml" 
+																	title="Base de conhecimento" value="Base de conhecimento">
+																</h:link> 
+															</li>
+															<li> 
+																<h:link outcome="/davi_analisador/formModeloAnaliseFichaIa.xhtml" 
+																	title="Alterar modelo de questionamento" value="Alterar modelo de questionamento">
+																</h:link> 
+															</li>
+														</h:panelGroup>
+													</ul>
+												</li>
+											</h:panelGroup>
+										</ul>
+									</span>
+								</div>
+
+								<div id="aba3" class="aba">
+									<span id="operacoes-subsistema" class="reduzido" >
+										<ul>
+											<li>Consultas
+												<ul>
+													<li>
+														<h:commandLink action="#{consultadorAvaliacaoProgramaMBean.iniciarListagem}" value="Programas Avaliados"/>
+													</li>
+													<li>
+														<h:commandLink action="#{consultadorFichaAvaliacaoProgramaMBean.iniciaListagem}" value="Ficha de Avaliação/Reconsideração"/>
+													</li>
+													<li>
+														<h:commandLink action="#{acompanhamentoAvaliacaoProgramaMBean.iniciaListagem}" value="Acompanhamento da Avaliação de Programas"/>
+													</li>
+													<li>
+														<h:commandLink value="Acompanhamento de Fichas de Avaliação" action="#{acompanhamentoFichaAvaliacaoMBean.iniciaProgramas}" />
+													</li>
+												</ul>
+											</li>
+											<li>Relatórios
+												<ul>
+													<li> 
+														<h:commandLink action="#{relatorioConsultaConceitoMBean.iniciarProgramas}" value="Notas e Conceitos" /> 
+													</li>
+													<li> 
+														<h:commandLink action="#{relatorioGeralAvaliacaoProgramaMBean.acessarDav}" value="Relatório Geral da Avaliação de Programas" /> 
+													</li>
+													<li>
+														<h:commandLink action="#{relatorioAcompanhamentoQuadrienalMBean.acessarDav}" value="Relatório de Pareceres do CTC - Avaliação" />
+													</li>
+													<li>
+														<h:commandLink action="#{relatorioAcompanhamentoReconsideracaoMBean.acessarDav}" value="Relatório de Pareceres do CTC - Reconsideração" />
+													</li>
+
+
+												</ul>
+											</li>
+											
+											<h:panelGroup rendered="#{segurancaMBean.isAutorizado('avaliacaoPrograma_analisarParecerFicha_gerenciar') or segurancaMBean.isAutorizado('avaliacaoPrograma_comparacaoFicha_gerenciar')}">
+												<li>DAVi - Analisador
+													<ul>
+														<h:panelGroup rendered="#{segurancaMBean.isAutorizado('avaliacaoPrograma_analisarParecerFicha_gerenciar')}">
+															<li> 
+																<h:link outcome="/avaliacao/preenchimentoFichaAvaliacao/analiseIa/listaAcompanhamento.xhtml" 
+																	title="Análise de ficha de avaliação" value="Análise de ficha de avaliação">
+																	<f:param name="tipoAvaliacao" value="programa" />
+																</h:link> 
+															</li>
+														</h:panelGroup>
+													</ul>
+												</li>
+											</h:panelGroup>
+										</ul>
+									</span>
+								</div>
+								
+								<div id="aba4" class="aba">
+									<span id="operacoes-subsistema" class="reduzido" >
+										<ul>
+											<li>Publicar Resultado
+												<ul>
+													<li>
+														<h:commandLink value="Avaliação" action="#{publicarResultadoMBean.iniciaProgramas}" />
+													</li>
+													<li>
+														<h:commandLink value="Reconsideração" action="#{publicarResultadoMBean.iniciaProgramasReconsideracao}" />
+													</li>
+												</ul>
+											</li>
+											
+											<li>Concluir Avaliação de Programa
+												<ul>
+													<li>
+														<h:commandLink value="Avaliação" action="#{concluirAvaliacaoProgramaMBean.iniciar}" />
+													</li>
+													<li>
+														<h:commandLink value="Reconsideração" action="#{concluirAvaliacaoProgramaMBean.iniciarReconsideracao}" />
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</span>
+								</div>
+							</div>
+						</div>
+					</div> 
+			</h:form>
+			<script type="text/javascript">
+				configurarAbas(".formAbas");
+			</script>
+			
+			<ui:param name="aba" value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba'): 'aba1'}" />
+			
+			<script type="text/javascript">
+				exibirAba(#{aba});
+			</script>				
+		</ui:define>
+	</ui:composition>
+</html>

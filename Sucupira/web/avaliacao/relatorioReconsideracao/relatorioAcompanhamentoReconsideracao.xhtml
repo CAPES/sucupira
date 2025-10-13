@@ -1,0 +1,156 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+  <ui:define name="caminhoPagina">
+    <sucupira:linkModulo>
+      <li>Relatório de Pareceres do CTC - Reconsideração</li>
+    </sucupira:linkModulo>
+  </ui:define>
+
+  <ui:define name="conteudo">
+    <h:form id="form">
+      <div class="grid_16 painel azul">
+        <div class="conteudo-painel">
+          <div class="titulo">Dados para Consulta</div>
+          <div class="form-container">
+          
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+                <h:selectBooleanCheckbox id="checkIes" value="#{relatorioAcompanhamentoReconsideracaoMBean.checkIes}"/>
+              </div>
+              <div class="form-grid-3">
+                <h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')" />
+                <sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}" value="#{relatorioAcompanhamentoReconsideracaoMBean.instituicaoEnsino.nmPessoa}"
+                                       valueId="#{relatorioAcompanhamentoReconsideracaoMBean.instituicaoEnsino.id}" onclick="check('form:checkIes')" />
+              </div>
+            </div>
+            
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+                <h:selectBooleanCheckbox id="checkPrograma" value="#{relatorioAcompanhamentoReconsideracaoMBean.checkPrograma}" />
+              </div>
+              <div class="form-grid-3" onclick="check('form:checkPrograma')">
+                <h:outputLabel value="Programa:"  />
+                <!-- h:inputText id="programa" style="width: 100%; max-width: 100%;" onclick="check('form:checkPrograma')" value="#{relatorioAcompanhamentoReconsideracaoMBean.programa.nome}" /-->
+                <sucupira:autocomplete id="programa"
+                                       value="#{relatorioAcompanhamentoReconsideracaoMBean.programaConsulta.nome}"
+                                       valueId="#{relatorioAcompanhamentoReconsideracaoMBean.programaConsulta.id}"
+                                       completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}"/>
+              </div>
+            </div>
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+                <h:selectBooleanCheckbox id="checkModalidade" value="#{relatorioAcompanhamentoReconsideracaoMBean.checkModalidade}" />
+              </div>
+              <div class="form-grid-1">
+                <h:outputLabel value="Modalidade:" onclick="check('form:checkModalidade')" />
+                <h:selectOneMenu id="modalidade" onclick="check('form:checkModalidade')" value="#{relatorioAcompanhamentoReconsideracaoMBean.modalidade.id}">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+
+            <h:panelGroup id="areaAvaliacao">
+              <h:messages for="addAreaAvaliacao" errorClass="mensagem erro" />
+              <div class="form-container">
+                <div class="form-grid-1" style="width: 3%;">
+                  <br />
+                  <h:selectBooleanCheckbox id="checkArea" value="#{relatorioAcompanhamentoReconsideracaoMBean.checkArea}" disabled="#{relatorioAcompanhamentoReconsideracaoMBean.disableArea}" />
+                </div>
+                <div class="form-grid-2">
+                  <h:outputLabel value="Área de Avaliação:" onclick="check('form:checkArea')" />
+                  <h:selectOneMenu id="area" onclick="check('form:checkArea')" value="#{relatorioAcompanhamentoReconsideracaoMBean.areaAvaliacao.id}" disabled="#{relatorioAcompanhamentoReconsideracaoMBean.disableArea}">
+                    <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                    <f:selectItems value="#{areaAvaliacaoMBean.areasAvaliacao}" />
+                  </h:selectOneMenu>
+                </div>
+                <div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+                  <br/>
+                  <a4j:commandLink id="addAreaAvaliacao" style="width: 1%;" actionListener="#{relatorioAcompanhamentoReconsideracaoMBean.addAreaAvaliacao}" render="areaAvaliacao" onclick="check('form:checkArea')" disabled="#{relatorioAcompanhamentoReconsideracaoMBean.disableArea}">
+                    <h:graphicImage url="/images/adicionar.png" alt="Adicionar Área de Avaliação" title="Adicionar Área de Avaliação"/>
+                  </a4j:commandLink>
+                </div>
+              </div>
+              <h:panelGroup rendered="#{not empty relatorioAcompanhamentoReconsideracaoMBean.listaAreas}">
+                <div class="form-container">
+                <h:messages for="removeAreaAvaliacao" errorClass="mensagem erro" />
+                  <div class="form-grid-1" style="width: 3%;">
+                    <br/>
+                  </div>
+                  <div class="form-grid-2">
+                    <table class="listagem">
+                      <thead>
+                        <tr><td colspan="2"><b><h:outputText value="Área(s) de Avaliação Adicionada(s)"/></b></td></tr>
+                      </thead>
+                      <ui:repeat var="area" value="#{relatorioAcompanhamentoReconsideracaoMBean.listaAreas}">
+                        <tr>
+                          <td><h:outputText value="#{area.nome}"/></td>
+                          <td style="width: 1%;">
+                            <a4j:commandLink id="removeAreaAvaliacao" actionListener="#{relatorioAcompanhamentoReconsideracaoMBean.removeAreaAvaliacao}" render="areaAvaliacao" disabled="#{relatorioAcompanhamentoReconsideracaoMBean.disableArea}">
+                              <a4j:param name="aAvaliacaoAdicionada" value="#{area.id}" />
+                              <h:graphicImage value="/images/remover.png" alt="Remover Área de Avaliação" title="Remover Área de Avaliação"/>
+                            </a4j:commandLink>
+                          </td>
+                        </tr>
+                      </ui:repeat>
+                    </table>
+                  </div>
+                </div>
+              </h:panelGroup>
+            </h:panelGroup>
+
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br />
+                <h:selectBooleanCheckbox id="checkPeriodo" value="#{relatorioAcompanhamentoReconsideracaoMBean.checkPeriodo}" disabled="true" />
+              </div>
+              <div class="form-grid-2 obrigatorio">
+                <h:outputLabel value="Período da Avaliação:" onclick="check('form:checkPeriodo')" />
+                <h:selectOneMenu id="periodoAvaliacao" value="#{relatorioAcompanhamentoReconsideracaoMBean.periodo.id}" onchange="check('form:checkPeriodo')">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{relatorioAcompanhamentoReconsideracaoMBean.periodosAvaliacao}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+            
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br />
+                <h:selectBooleanCheckbox id="checkSituacaoFicha" value="#{relatorioAcompanhamentoReconsideracaoMBean.checkSituacaoFicha}"/>
+              </div>
+              <div class="form-grid-2">
+                <h:outputLabel value="Situação da Ficha:" onclick="check('form:checkSituacaoFicha')" />
+                <h:selectOneMenu id="situacaoFicha" value="#{relatorioAcompanhamentoReconsideracaoMBean.situacaoFicha.id}" onchange="check('form:checkSituacaoFicha')">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                  <f:selectItems value="#{relatorioAcompanhamentoReconsideracaoMBean.situacoesFichas}" />
+                </h:selectOneMenu>
+              </div>
+            </div>
+
+            <div class="form-container">
+              <div class="form-grid-4" align="center">
+                <h:commandButton styleClass="btn" id="gerarXls" value="Gerar XLS" action="#{relatorioAcompanhamentoReconsideracaoMBean.gerarXls}" style="width: 15%;">
+                </h:commandButton>
+                <h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" action="#{relatorioAcompanhamentoReconsideracaoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false" />
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

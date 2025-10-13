@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+  xmlns:t="http://myfaces.apache.org/tomahawk"
+>
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+	
+	<ui:define name="conteudo_publico">
+    <h:form id="form" enctype="multipart/form-data">
+	  <div class="container">
+        <div class="row">
+      	  <div class="col-xs-12">
+            <div class="conteudo-container">
+              <div class="conteudo">
+				<div class="row">
+					<div class="col-md-12">
+						<h1>Visualização do Preenchimento da Ficha de Avaliação</h1>
+					</div>
+				</div>
+				<div class="row">
+    			  <div class="col-md-12">
+				      <h3>#{consultadorFichaAvaliacaoMBean.obj.ficha.nome}</h3>
+				      <ui:include src="/public/avaliacao/preenchimentoFichaAvaliacao/viewIdentificacaoFicha.xhtml"/>
+				      <ui:include src="/public/avaliacao/preenchimentoFichaAvaliacao/viewInfoFicha.xhtml"/>
+				  </div>
+				</div>
+			    <br/>
+			    <div class="row">
+    			  <div class="col-md-12">
+				    <h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.reconsideracao}">
+				        <div class="row">
+				          <div class="col-md-12">
+				            <div class="form-group required">
+				              <label class="control-label"><h:outputLabel for="justificativa2" value="Justificativa:"/></label>
+				      		  <h:inputTextarea id="justificativa2" rows="15" maxlength="32000" styleClass="form-control"  
+				    			value="#{reconsideracaoMBean.justificativa}"
+				    			onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+				    			onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+				    			onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"/>
+				      		  Quantidade de caracteres digitados:
+				      		  <span id="qtdJustificativa">${empty reconsideracaoMBean.justificativa.length() ? '0' : reconsideracaoMBean.justificativa.length()}</span>/32000
+				            </div>
+				          </div>
+				        </div>
+				        <h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.existeReconsideracao}">
+				          <div class="row">
+				            <div class="col-md-12 required">
+				              <div class="form-group required">
+				                <label class="control-label"><h:outputLabel for="justificativa3" value="Justificativa do Pró-Reitor para o Retorno da Reconsideração:"/></label>
+				      		    <h:inputTextarea id="justificativa3" rows="15" maxlength="32000" styleClass="form-control"
+				    			  value="#{reconsideracaoMBean.justificativaProReitor}"
+				    			  onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+				    			  onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+				    			  onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdJustificativa');"
+				    			  disabled="#{consultadorFichaAvaliacaoMBean.desabilitarJustificativa}"/>
+				              </div>
+				            </div>
+				          </div>
+				        </h:panelGroup>
+				        <div class="row">
+				          <div class="col-md-12">
+				            <div class="form-group">
+				              <label class="control-label"><h:outputLabel value="Documentos:"/></label>
+				              <div class="input-group padrao">
+				                <t:inputFileUpload styleClass="upload_file" value="#{reconsideracaoMBean.anexoDocumento}" />
+				                <h:commandLink action="#{reconsideracaoMBean.anexarDocumento}" style="margin-left:5px;">
+				                  <span class="glyphicon glyphicon-upload" style="font-size: 20px;" title="Anexar"/>
+				                </h:commandLink>
+				              </div>
+				            </div>
+				          </div>
+				        </div>
+				        <br/>
+				        <h:panelGroup id="documentos">
+				          <h:panelGroup rendered="#{reconsideracaoMBean.existemDocumentos}">
+				            <div class="row">
+				              <div class="col-xs-12 table-responsive">
+				                <h1>Documentos adicionados</h1>
+				                <div class="resultados">
+				                  <table class="table table-bordered table-condensed">
+				                    <tbody>
+				                      <c:forEach var="d" items="#{reconsideracaoMBean.documentos}">
+				                        <tr>
+				                          <td><h:outputText value="#{d.nome}" escape="false"/></td>
+				      				      <td style="width: 1%">
+				                           <h:commandLink title="Download" action="#{arquivoMBean.recuperaArquivo(d.id)}" >
+				      					     <span class="icone glyphicon glyphicon-download" title="Download" style="margin-left: 5px;margin-right: 5px;"/>
+				      		      		   </h:commandLink>
+				                          </td>
+				      				      <td style="width: 1%">	
+				          			        <h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+				          				      <span class="icone glyphicon glyphicon-remove" title="Remover" style="margin-left: 5px;margin-right: 5px;"/>
+				          				      <f:ajax listener="#{reconsideracaoMBean.removerDocumento(d)}" render="documentos"/>
+				          				    </h:commandLink>
+				                          </td>
+				                        </tr>
+				                      </c:forEach>
+				                    </tbody>
+				                  </table>
+				                </div>
+				              </div>
+				            </div>
+				          </h:panelGroup>
+				        <div class="row">
+				          <div class="col-md-12 controles text-center">
+				            <div class="btn-group">
+				              <h:commandButton styleClass="btn btn-default" id="voltar2" value="Voltar" action="#{publicarResultadoMBean.voltarIndexPublico}"/>
+				              <h:panelGroup rendered="#{!consultadorFichaAvaliacaoMBean.existeReconsideracao}">
+				                <h:commandButton styleClass="btn btn-primary" id="estornar" value="Solicitar" action="#{reconsideracaoMBean.solicitarReconsideracao}" onclick="return alertaQtdDocumentoAnexados(#{reconsideracaoMBean.getDocumentos().size()});"/>
+				                
+				              </h:panelGroup>
+				              <h:panelGroup rendered="#{consultadorFichaAvaliacaoMBean.existeReconsideracao}">
+				                <h:commandButton styleClass="btn btn-default" id="responderReconsideracao" value="Responder" action="#{reconsideracaoMBean.responderReconsideracao}"/>
+				              </h:panelGroup>
+				              <h:commandButton styleClass="btn btn-default" id="cancelarEstorno" value="Cancelar" action="#{reconsideracaoMBean.cancelarSolicitacao}" onclick="if(!cancelarOperacao()) return false"/>
+				            </div>
+				          </div>
+				        </div>				          
+				        </h:panelGroup>
+				      </h:panelGroup>
+				    <h:panelGroup rendered="#{not consultadorFichaAvaliacaoMBean.reconsideracao}">
+				        <div class="row">
+				          <div class="col-md-12 controles text-center">
+				            <div class="btn-group">
+				              <h:commandButton styleClass="btn btn-default" id="voltar" value="Voltar" action="#{publicarResultadoMBean.voltarIndexPublico}"/>
+				            </div>
+				          </div>
+				        </div>
+				      </h:panelGroup>
+				  </div>
+			    </div>
+			  </div>
+	        </div>
+		  </div>
+		</div>
+	  </div>
+	<script>
+		function alertaQtdDocumentoAnexados(qtdArquivosAnexados) {
+			var conf;
+			if(qtdArquivosAnexados==1){
+				conf = confirm("Foi inserido "+ qtdArquivosAnexados + " arquivo em anexo. Deseja continuar?");
+			}else if(qtdArquivosAnexados>0){
+					conf = confirm("Foram inseridos "+ qtdArquivosAnexados + " arquivos em anexo. Deseja continuar?");
+			}else{
+				conf = confirm("Não foi inserido nenhum arquivo em anexo. Deseja continuar?");	
+			}
+			return conf;
+		}
+	</script>		  
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

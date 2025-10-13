@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:diligencia="http://java.sun.com/jsf/composite/minterDinter">>
+    
+	<ui:composition template="/layout/base_minter_dinter.xhtml">
+		<ui:define name="conteudo_projeto">
+			<div class="titulo-demonstrativo" >
+				Anexos
+			</div>
+			<div class="area-legendas" >
+				<span>
+		        	<h:outputText value="Legenda:"/>
+		        </span>
+				<span>
+					<h:graphicImage value="/images/remover.png" />: Remover Documento
+					<h:graphicImage value="/images/download.png" />: Download
+				</span>
+			</div>
+			<br/>
+
+			<h:panelGroup rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica 
+										and !anexosProjetoMinterDinterMBean.projetoEmDiligenciaDocumental}">
+				<div class="area-legendas">
+					Os Anexos I e II só são obrigatorios no caso de instituições de direito público.
+				</div>
+			</h:panelGroup>
+
+			<h:panelGroup class="form-container" id="anexo1" rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica 
+																		and !anexosProjetoMinterDinterMBean.projetoEmDiligenciaDocumental}">
+			<br/>
+				<div class="form-container">
+					<div class="form-grid-4">
+						<h:outputLabel for="anexo" value="Anexo 1: TERMO DE CIÊNCIA SOBRE GRATUIDADE DE PCI - INSTITUIÇÃO PROMOTORA"/>
+					</div>
+				</div>
+				<h:panelGroup class="form-container" rendered="#{empty anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo}">
+					<div class="form-container">
+						<div class="form-grid-2">
+							<t:inputFileUpload size="46" styleClass="upload_file"
+								value="#{anexosProjetoMinterDinterMBean.anexoCartaEncaminhamento}" accept="application/pdf"/>
+						</div>
+						<div class="form-grid-1" style="width: 15%">
+							<h:commandButton styleClass="btn" value="Anexar" 
+								action="#{anexosProjetoMinterDinterMBean.anexarCartaEncaminhamento}"/>
+						</div>
+					</div>	
+				</h:panelGroup>
+				<h:panelGroup class="form-container" rendered="#{not empty anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo}">
+					<h:outputText style="font-weight: bold;" value="Arquivo: #{anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo.nome} " escape="false"/>
+					
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo.id == 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo)}">
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo.id != 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docCartaEncaminhamento.arquivo.id)}">
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					
+					<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false" 
+										rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica}">
+						<h:graphicImage value="/images/remover.png" width="13px"/>
+						<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerCartaEncaminhamento}" render="anexo1"/>
+					</h:commandLink>	
+					
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<h:panelGroup class="form-container" id="anexo2" rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica 
+																		and !anexosProjetoMinterDinterMBean.projetoEmDiligenciaDocumental}">
+				<br/>
+			
+				<div class="form-container">
+					<div class="form-grid-4">
+						<h:outputLabel for="anexo" value="Anexo 2: TERMO DE CIÊNCIA SOBRE GRATUIDADE DE PCI - INSTITUIÇÃO RECEPTORA"/>
+					</div>
+				</div>
+				<h:panelGroup class="form-container" rendered="#{empty anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo}">
+					<div class="form-container">
+						<div class="form-grid-2">
+							<t:inputFileUpload size="46" styleClass="upload_file"
+								value="#{anexosProjetoMinterDinterMBean.anexoFirmadoReceptoraPromotora}" accept="application/pdf"/>
+						</div>
+						<div class="form-grid-1" style="width: 15%">
+							<h:commandButton styleClass="btn" value="Anexar" 
+								action="#{anexosProjetoMinterDinterMBean.anexarFirmadoReceptoraPromotora}"/>
+						</div>
+					</div>	
+				</h:panelGroup>
+				<h:panelGroup class="form-container" rendered="#{not empty anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo}">
+					<h:outputText style="font-weight: bold;" value="Arquivo: #{anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo.nome} " escape="false"/>
+					
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo.id == 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo.id != 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docFirmadoReceptoraPromotora.arquivo.id)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					
+					<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false" 
+												rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica}">
+						<h:graphicImage value="/images/remover.png" width="13px"/>
+						<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerFirmadoReceptoraPromotora}" render="anexo2"/>
+					</h:commandLink>	
+					
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<h:panelGroup class="form-container" id="anexo3" rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica 
+																		and !anexosProjetoMinterDinterMBean.projetoEmDiligenciaDocumental}">
+	
+				<br/>
+				<div class="form-container">
+					<div class="form-grid-4 ">
+						<h:outputLabel for="anexo" value="Anexo 3: Documento firmado entre a Instituição Promotora e a Instituição Receptora"/>
+					</div>
+				</div>
+				<h:panelGroup class="form-container" rendered="#{empty anexosProjetoMinterDinterMBean.docOutros1.arquivo}">
+					<div class="form-container">
+						<div class="form-grid-2">
+							<t:inputFileUpload size="46" styleClass="upload_file"
+								value="#{anexosProjetoMinterDinterMBean.anexoOutros1}" accept="application/pdf"/>
+						</div>
+						<div class="form-grid-1" style="width: 15%">
+							<h:commandButton styleClass="btn" value="Anexar" 
+								action="#{anexosProjetoMinterDinterMBean.anexarOutros1}"/>
+						</div>
+					</div>	
+				</h:panelGroup>
+				<h:panelGroup class="form-container" rendered="#{not empty anexosProjetoMinterDinterMBean.docOutros1.arquivo}">
+					<h:outputText style="font-weight: bold;" value="Arquivo: #{anexosProjetoMinterDinterMBean.docOutros1.arquivo.nome} " escape="false"/>
+					
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docOutros1.arquivo.id == 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docOutros1.arquivo)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docOutros1.arquivo.id != 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docOutros1.arquivo.id)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					
+					<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false"
+														rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica}">
+						<h:graphicImage value="/images/remover.png" width="13px"/>
+						<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerOutros1()}" render="anexo3"/>
+					</h:commandLink>	
+					
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<h:panelGroup class="form-container" id="anexo4" rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica 
+																		and !anexosProjetoMinterDinterMBean.projetoEmDiligenciaDocumental}">
+																		
+				<br/>
+				<div class="form-container">
+					<div class="form-grid-4 obrigatorio">
+						<h:outputLabel for="anexo" value="Anexo 4: Currículo do(a) Coordenador(a) na Receptora"/>
+					</div>
+				</div>
+				<h:panelGroup class="form-container" rendered="#{empty anexosProjetoMinterDinterMBean.docCurriculoCoordenador.arquivo}">
+					<div class="form-container">
+						<div class="form-grid-2">
+							<t:inputFileUpload size="46" styleClass="upload_file"
+								value="#{anexosProjetoMinterDinterMBean.anexoCurriculoCoordenador}" accept="application/pdf"/>
+						</div>
+						<div class="form-grid-1" style="width: 15%">
+							<h:commandButton styleClass="btn" value="Anexar" 
+								action="#{anexosProjetoMinterDinterMBean.anexarCurriculoCoordenador}"/>
+						</div>
+					</div>	
+				</h:panelGroup>
+				<h:panelGroup class="form-container" rendered="#{not empty anexosProjetoMinterDinterMBean.docCurriculoCoordenador.arquivo}">
+					<h:outputText style="font-weight: bold;" value="Arquivo: #{anexosProjetoMinterDinterMBean.docCurriculoCoordenador.arquivo.nome} " escape="false"/>
+					
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docCurriculoCoordenador.arquivo.id == 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docCurriculoCoordenador.arquivo)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docCurriculoCoordenador.arquivo.id != 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docCurriculoCoordenador.arquivo.id)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					
+					<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false" 
+														rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica}">
+						<h:graphicImage value="/images/remover.png" width="13px"/>
+						<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerCurriculoCoordenador}" render="anexo4"/>
+					</h:commandLink>	
+					
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			
+			<h:panelGroup class="form-container" id="anexo5" rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica 
+																		and !anexosProjetoMinterDinterMBean.projetoEmDiligenciaDocumental}">
+																		
+				<br/>
+				<div class="form-container">
+					<div class="form-grid-4 ">
+						<h:outputLabel for="anexo" value="Anexo 5: Documento de Liberação dos Alunos para Estágio na IES Promotora:"/>
+					</div>
+				</div>
+				<h:panelGroup class="form-container" rendered="#{empty anexosProjetoMinterDinterMBean.docLiberacaoAlunos.arquivo}">
+					<div class="form-container">
+						<div class="form-grid-2">
+							<t:inputFileUpload size="46" styleClass="upload_file"
+								value="#{anexosProjetoMinterDinterMBean.anexoLiberacaoAlunos}" accept="application/pdf"/>
+						</div>
+						<div class="form-grid-1" style="width: 15%">
+							<h:commandButton styleClass="btn" value="Anexar" 
+								action="#{anexosProjetoMinterDinterMBean.anexarDocLiberacaoAlunos}"/>
+						</div>
+					</div>	
+				</h:panelGroup>
+				<h:panelGroup class="form-container" rendered="#{not empty anexosProjetoMinterDinterMBean.docLiberacaoAlunos.arquivo}">
+					<h:outputText style="font-weight: bold;" value="Arquivo: #{anexosProjetoMinterDinterMBean.docLiberacaoAlunos.arquivo.nome} " escape="false"/>
+					
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docLiberacaoAlunos.arquivo.id == 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docLiberacaoAlunos.arquivo)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docLiberacaoAlunos.arquivo.id != 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docLiberacaoAlunos.arquivo.id)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					
+					<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false" 
+													rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica}">
+						<h:graphicImage value="/images/remover.png" width="13px"/>
+						<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerDocLiberacaoAlunos}" render="anexo5"/>
+					</h:commandLink>	
+					
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<h:panelGroup class="form-container" id="anexo6" rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica 
+																		and !anexosProjetoMinterDinterMBean.projetoEmDiligenciaDocumental}">
+																		
+				<br/>
+				<div class="form-container">
+					<div class="form-grid-4 ">
+						<h:outputLabel for="anexo" value="Anexo 6:"/>
+					</div>
+				</div>
+				<h:panelGroup class="form-container" rendered="#{empty anexosProjetoMinterDinterMBean.docOutros2.arquivo}">
+					<div class="form-container">
+						<div class="form-grid-2">
+							<t:inputFileUpload size="46" styleClass="upload_file"
+								value="#{anexosProjetoMinterDinterMBean.anexoOutros2}" accept="application/pdf"/>
+						</div>
+						<div class="form-grid-1" style="width: 15%">
+							<h:commandButton styleClass="btn" value="Anexar" 
+								action="#{anexosProjetoMinterDinterMBean.anexarOutros2}"/>
+						</div>
+					</div>	
+				</h:panelGroup>
+				<h:panelGroup class="form-container" rendered="#{not empty anexosProjetoMinterDinterMBean.docOutros2.arquivo}">
+					<h:outputText style="font-weight: bold;" value="Arquivo: #{anexosProjetoMinterDinterMBean.docOutros2.arquivo.nome} " escape="false"/>
+					
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docOutros2.arquivo.id == 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docOutros2.arquivo)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docOutros2.arquivo.id != 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docOutros2.arquivo.id)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					
+					<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false" 
+														rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica}">
+						<h:graphicImage value="/images/remover.png" width="13px"/>
+						<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerOutros2}" render="anexo6"/>
+					</h:commandLink>	
+					
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			
+			<h:panelGroup class="form-container" id="anexo7" rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica 
+																		and !anexosProjetoMinterDinterMBean.projetoEmDiligenciaDocumental}">
+																		
+				<br/>
+				<div class="form-container">
+					<div class="form-grid-4 ">
+						<h:outputLabel for="anexo" value="Anexo 7:"/>
+					</div>
+				</div>
+				<h:panelGroup class="form-container" rendered="#{empty anexosProjetoMinterDinterMBean.docOutros3.arquivo}">
+					<div class="form-container">
+						<div class="form-grid-2">
+							<t:inputFileUpload size="46" styleClass="upload_file"
+								value="#{anexosProjetoMinterDinterMBean.anexoOutros3}" accept="application/pdf"/>
+						</div>
+						<div class="form-grid-1" style="width: 15%">
+							<h:commandButton styleClass="btn" value="Anexar" 
+								action="#{anexosProjetoMinterDinterMBean.anexarOutros3}"/>
+						</div>
+					</div>	
+				</h:panelGroup>
+				<h:panelGroup class="form-container" rendered="#{not empty anexosProjetoMinterDinterMBean.docOutros3.arquivo}">
+					<h:outputText style="font-weight: bold;" value="Arquivo: #{anexosProjetoMinterDinterMBean.docOutros3.arquivo.nome} " escape="false"/>
+					
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docOutros3.arquivo.id == 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docOutros3.arquivo)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.docOutros3.arquivo.id != 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.docOutros3.arquivo.id)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					
+					<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false" 
+													rendered="#{!anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica}">
+						<h:graphicImage value="/images/remover.png" width="13px"/>
+						<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerOutros3}" render="anexo7"/>
+					</h:commandLink>	
+					
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<h:panelGroup class="form-container" id="anexo8" rendered="#{anexosProjetoMinterDinterMBean.projetoEmDiligenciaTecnica}">
+				<br/>
+				<div class="form-container">
+					<div class="form-grid-4 ">
+						<h:outputLabel for="anexo" value="Diligência Técnica:"/>
+					</div>
+				</div>
+				<h:panelGroup class="form-container"
+							  rendered="#{empty anexosProjetoMinterDinterMBean.arquivoDiligenciaTecnica}">
+					<div class="form-container">
+						<div class="form-grid-2">
+							<t:inputFileUpload size="46" styleClass="upload_file"
+											   value="#{anexosProjetoMinterDinterMBean.anexoDiligenciaTecnica}"
+											   accept="application/pdf"/>
+						</div>
+
+						<div class="form-grid-3" style="width: 8%;">
+							<span>
+								<h:graphicImage value="/images/ico-help.png"
+												title="Poderá ser anexado arquivo de até 10MB, com extensão PDF."/>
+							</span>
+						</div>
+
+						<div class="form-grid-1" style="width: 15%">
+							<h:commandButton styleClass="btn" value="Anexar"
+											 action="#{anexosProjetoMinterDinterMBean.anexarDiligenciaTecnica()}"/>
+						</div>
+					</div>
+				</h:panelGroup>
+
+				<h:panelGroup class="form-container"
+							  rendered="#{not empty anexosProjetoMinterDinterMBean.arquivoDiligenciaTecnica}">
+
+					<h:outputText style="font-weight: bold;"
+								  value="Arquivo: #{anexosProjetoMinterDinterMBean.arquivoDiligenciaTecnica.nome} "
+								  escape="false"/>
+
+					<h:commandLink style="font-weight: bold;" title="Download"
+								   rendered="#{anexosProjetoMinterDinterMBean.arquivoDiligenciaTecnica.id == 0}"
+								   action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.arquivoDiligenciaTecnica)}">
+						<h:graphicImage value="/images/download_16.png"/>
+					</h:commandLink>
+					<h:commandLink style="font-weight: bold;" title="Download"
+								   rendered="#{anexosProjetoMinterDinterMBean.arquivoDiligenciaTecnica.id != 0}"
+								   action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.arquivoDiligenciaTecnica.id)}">
+						<h:graphicImage value="/images/download_16.png"/>
+					</h:commandLink>
+
+					<h:commandLink title="Remover" style="margin-left: 5px;"
+								   onclick="if(!removerInformacao()) return false">
+						<h:graphicImage value="/images/remover.png" width="13px"/>
+						<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerDiligenciaTecnica()}"
+								render="anexo9"/>
+					</h:commandLink>
+
+				</h:panelGroup>
+
+				<br/>
+				
+				<diligencia:viewDiligenciasTecnica diligencias="#{anexosProjetoMinterDinterMBean.diligenciaTecnicaList}" tipoDiligenciaTecnica="1"/>
+				
+<!-- 				<div class="form-container"> -->
+<!-- 					<div class="form-grid-4 "> -->
+<!-- 						<h:outputLabel for="justificativa" value="Justificativa para Criação da Diligência"/> -->
+<!-- 						<h:inputTextarea id="justificativa" rows="5"    -->
+<!-- 							value="#{anexosProjetoMinterDinterMBean.justificativaDiligencia}" -->
+<!-- 							disabled="true"/> -->
+<!-- 					</div> -->
+<!-- 				</div> -->
+				
+				<div class="form-container">
+					<div class="form-grid-4 ">
+						<h:outputLabel for="justificativaResposta" value="Justificativa na Resposta à Diligência"/>
+						<h:inputTextarea id="justificativaResposta" rows="5"   
+							value="#{anexosProjetoMinterDinterMBean.diligenciaTecnicaPci.justificativa}"
+										onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+										onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+										onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+									Quantidade de caracteres digitados:
+						<span id="qtdJustificativa">${empty anexosProjetoMinterDinterMBean.diligenciaTecnicaPci.justificativa.length() ?
+														 '0' : anexosProjetoMinterDinterMBean.diligenciaTecnicaPci.justificativa.length()}</span>/4000
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup class="form-container" id="anexo9" rendered="#{anexosProjetoMinterDinterMBean.projetoEmDiligenciaDocumental}">
+				<br/>
+				
+				<div class="form-container">
+					<div class="form-grid-4 ">
+						<h:outputLabel for="justificativaSolicitacaoD" value="Justificativa para Solicitação da Diligência:"/>
+						<h:inputTextarea id="justificativaSolicitacaoD" rows="5"   
+							value="#{anexosProjetoMinterDinterMBean.diligenciaDocumentalPci.justificativaSolicitacao}"
+							disabled="true"/>
+					</div>
+				</div>
+				
+				<h:panelGroup rendered="#{not empty anexosProjetoMinterDinterMBean.diligenciaDocumentalPci.justificativaRetorno}">
+					<div class="form-container">
+						<div class="form-grid-4 ">
+							<h:outputLabel for="justificativaRetornoD" value="Justificativa para Retorno da Resposta à Diligência:"/>
+							<h:inputTextarea id="justificativaRetornoD" rows="5"   
+								value="#{anexosProjetoMinterDinterMBean.diligenciaDocumentalPci.justificativaRetorno}"
+								disabled="true"/>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<div class="form-container">
+					<div class="form-grid-4 obrigatorio">
+						<h:outputLabel for="justificativaRespostaD" value="Justificativa na Resposta à Diligência:"/>
+						<h:inputTextarea id="justificativaRespostaD" rows="5"   
+							value="#{anexosProjetoMinterDinterMBean.diligenciaDocumentalPci.justificativaResposta}"
+										onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativaRespostaD');" 
+										onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativaRespostaD');"
+										onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativaRespostaD');"/>
+									Quantidade de caracteres digitados:
+						<span id="qtdJustificativaRespostaD">${empty anexosProjetoMinterDinterMBean.diligenciaDocumentalPci.justificativaResposta.length() ?
+														 '0' : anexosProjetoMinterDinterMBean.diligenciaDocumentalPci.justificativaResposta.length()}</span>/4000
+					</div>
+				</div>
+
+				<br/>
+				
+				<div class="form-container">
+					<div class="form-grid-4 obrigatorio">
+						<h:outputLabel for="anexo" value="Diligência Documental:"/>
+					</div>
+				</div>
+				
+				<h:panelGroup class="form-container" rendered="#{empty anexosProjetoMinterDinterMBean.arquivoDiligenciaDocumental}">
+					<div class="form-container">
+						<div class="form-grid-2">
+							<t:inputFileUpload size="46" styleClass="upload_file"
+								value="#{anexosProjetoMinterDinterMBean.anexoDiligenciaDocumental}" accept="application/pdf"/>
+						</div>
+						
+						<div class="form-grid-3" style="width: 8%;">
+							<span> 
+								<h:graphicImage value="/images/ico-help.png"
+									title="Poderá ser anexado arquivo de até 10MB, com extensão PDF." />
+							</span>
+						</div>
+						
+						<div class="form-grid-1" style="width: 15%">
+							<h:commandButton styleClass="btn" value="Anexar" 
+								action="#{anexosProjetoMinterDinterMBean.anexarDiligenciaDocumental}"/>
+						</div>
+					</div>	
+				</h:panelGroup>
+
+				<h:panelGroup class="form-container" rendered="#{not empty anexosProjetoMinterDinterMBean.arquivoDiligenciaDocumental}">
+
+					<h:outputText style="font-weight: bold;" value="Arquivo: #{anexosProjetoMinterDinterMBean.arquivoDiligenciaDocumental.nome} " escape="false"/>
+
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.arquivoDiligenciaDocumental.id == 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.arquivoDiligenciaDocumental)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+					<h:commandLink style="font-weight: bold;" title="Download" rendered="#{anexosProjetoMinterDinterMBean.arquivoDiligenciaDocumental.id != 0}"
+						action="#{arquivoMBean.recuperaArquivo(anexosProjetoMinterDinterMBean.arquivoDiligenciaDocumental.id)}" >
+						<h:graphicImage value="/images/download_16.png" />
+					</h:commandLink>
+
+					<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false">
+						<h:graphicImage value="/images/remover.png" width="13px"/>
+						<f:ajax listener="#{anexosProjetoMinterDinterMBean.removerDiligenciaDocumental}" render="anexo9"/>
+					</h:commandLink>
+
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+				
+					<h:commandButton styleClass="btn" style="width: 15%;" value="&lt;&lt; Voltar" action="#{anexosProjetoMinterDinterMBean.voltar}" 
+						rendered="#{!projetoMinterDinterMBean.projetoEmDiligenciaTecnica
+									 and !anexosProjetoMinterDinterMBean.projetoEmDiligenciaDocumental}"/>
+					
+					<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" action="#{cadastroProjetoMinterDinterMBean.voltarListagem}"
+						onclick="if(!cancelarOperacao()) return false"/>
+						
+					<h:commandButton styleClass="btn" style="width: 22% !important;" value="Salvar e Avançar >>" action="#{anexosProjetoMinterDinterMBean.proximo}"/>
+				</div>
+			</div>
+			
+		</ui:define>
+	</ui:composition>
+</html>

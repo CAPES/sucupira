@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+<ui:composition>
+  <c:if test="#{portalPublico}">
+    <div class="row">
+      <div class="col-xs-12">
+        <div class="conteudo-container">
+          <h1>Projeto de Pesquisa</h1>
+          <div class="conteudo">
+            <fieldset>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label">Programa:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText
+                    value="#{contexto.addPrograma.nomePrograma}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label">Nome:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText value="#{contexto.nomeProjeto}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label">Linha de
+                    Pesquisa:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText value="#{contexto.nomeLinhaPesquisa}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label">Área de
+                    Concentração:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText value="#{contexto.nomeAreaConcentracao}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label">Data de Ínicio:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText value="#{contexto.dataInicio}">
+                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                  </h:outputText>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label">Natureza do
+                    Projeto:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText value="#{contexto.nomeNaturezaProjeto}" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label">Situação do
+                    Projeto:</label>
+                </div>
+                <div class="col-md-4">
+                  <h:outputText
+                    value="#{contexto.nomeTipoSituacaoAtual}" />
+                </div>
+                <div class="col-md-2">
+                  <label class="control-label">Data da Situação:</label>
+                </div>
+                <div class="col-md-4">
+                  <h:outputText value="#{contexto.dataSituacaoAtual}">
+                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                  </h:outputText>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2">
+                  <label class="control-label">Descrição:</label>
+                </div>
+                <div class="col-md-10">
+                  <h:outputText style="text-align: justify;"
+                    value="#{contexto.descricaoProjeto}" />
+                </div>
+              </div>
+              <h:panelGroup
+                rendered="#{contexto.qtdAlunosEspecializacao > 0}">
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Alunos de
+                      Especialização Envolvidos:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText
+                      value="#{contexto.qtdAlunosEspecializacao}" />
+                  </div>
+                </div>
+              </h:panelGroup>
+            </fieldset>
+            <br />
+            <h:panelGroup rendered="#{not empty membrosProjetos}">
+            <fieldset>
+              <h1>Membros</h1>
+              <div class="col-xs-12 table-responsive">
+                <div class="resultados">
+                  <table class="table table-striped table-bordered">
+                    <caption />
+                    <thead>
+                      <tr>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Ínicio do Vínculo</th>
+                        <th>Fim do Vínculo</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <ui:repeat value="#{membrosProjetos}" var="membro">
+                        <tr>
+                          <td><h:outputText value="#{membro.nome}" />
+                            <b><h:outputText value="(Responsável)"
+                                rendered="#{membro.responsavelProjeto}" /></b>
+                          </td>
+                          <td><h:outputText
+                              value="#{membro.categoria}" /></td>
+                          <td><h:outputText
+                              value="#{membro.dataInicio}"
+                              rendered="#{not empty membro.dataInicio}">
+                              <f:convertDateTime pattern="dd/MM/yyyy" />
+                            </h:outputText></td>
+                          <td><h:outputText
+                              value="#{membro.dataFim}"
+                              rendered="#{not empty membro.dataFim}">
+                              <f:convertDateTime pattern="dd/MM/yyyy" />
+                            </h:outputText></td>
+                        </tr>
+                      </ui:repeat>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              </fieldset>
+            </h:panelGroup>
+            <h:panelGroup rendered="#{not empty financiadoresProjeto}">
+              <fieldset>
+              <h1>Financiadores</h1>
+              <div class="col-xs-12 table-responsive">
+                <div class="resultados">
+                  <table class="table table-striped table-bordered">
+                    <caption />
+                    <thead>
+                      <tr>
+                        <th>Nome</th>
+                        <th>Natureza do Financiamento</th>
+                        <th>Ínicio</th>
+                        <th>Fim</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <ui:repeat value="#{financiadoresProjeto}" var="f">
+                        <tr>
+                          <td><h:outputText
+                              value="#{f.addFinanciador.nome}" /> - (<h:outputText
+                              value="#{f.addFinanciador.nomeProgramaFomento}" />)
+                          </td>
+                          <td><h:outputText
+                              value="#{f.nomeNaturezaFinanciamento}" /></td>
+                          <td><h:outputText value="#{f.dataInicio}">
+                              <f:convertDateTime pattern="dd/MM/yyyy" />
+                            </h:outputText></td>
+                          <td><h:outputText value="#{f.dataFim}">
+                              <f:convertDateTime pattern="dd/MM/yyyy" />
+                            </h:outputText></td>
+                        </tr>
+                      </ui:repeat>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              </fieldset>
+            </h:panelGroup>
+          </div>
+        </div>
+      </div>
+    </div>
+  </c:if>
+  <c:if test="#{!portalPublico}">
+    <div class="conteudo-painel">
+      <div class="titulo">Projeto de Pesquisa</div>
+      <div class="form-container">
+        <div class="form-grid-1" style="width: 23%;">
+          <b><h:outputText value="Programa:" /></b>
+        </div>
+        <div class="form-grid-3">
+          <h:outputText value="#{contexto.addPrograma.nomePrograma}" />
+        </div>
+      </div>
+      <div class="form-container">
+        <div class="form-grid-1" style="width: 23%;">
+          <b><h:outputText value="Nome:" /></b>
+        </div>
+        <div class="form-grid-3">
+          <h:outputText value="#{contexto.nomeProjeto}" />
+        </div>
+      </div>
+      <div class="form-container">
+        <div class="form-grid-1" style="width: 23%;">
+          <b><h:outputText value="Linha de Pesquisa:" /></b>
+        </div>
+        <div class="form-grid-1">
+          <h:outputText value="#{contexto.nomeLinhaPesquisa}" />
+        </div>
+      </div>
+      <div class="form-container">
+        <div class="form-grid-1" style="width: 23%;">
+          <b><h:outputText value="Área de Concentração:" /></b>
+        </div>
+        <div class="form-grid-1">
+          <h:outputText value="#{contexto.nomeAreaConcentracao}" />
+        </div>
+      </div>
+      <div class="form-container">
+        <div class="form-grid-1" style="width: 23%;">
+          <b><h:outputText value="Data de Início:" /></b>
+        </div>
+        <div class="form-grid-1">
+          <h:outputText value="#{contexto.dataInicio}">
+            <f:convertDateTime pattern="dd/MM/yyyy" />
+          </h:outputText>
+        </div>
+      </div>
+      <div class="form-container">
+        <div class="form-grid-1" style="width: 23%;">
+          <b><h:outputText value="Natureza do Projeto:" /></b>
+        </div>
+        <div class="form-grid-3">
+          <h:outputText value="#{contexto.nomeNaturezaProjeto}" />
+        </div>
+      </div>
+      <div class="form-container">
+        <div class="form-grid-1" style="width: 23%;">
+          <b><h:outputText value="Situação do Projeto:" /></b>
+        </div>
+        <div class="form-grid-1">
+          <h:outputText value="#{contexto.nomeTipoSituacaoAtual}" />
+        </div>
+        <div class="form-grid-1" style="width: 14%;">
+          <b><h:outputText value="Data da Situação:" /></b>
+        </div>
+        <div class="form-grid-1">
+          <h:outputText value="#{contexto.dataSituacaoAtual}">
+            <f:convertDateTime pattern="dd/MM/yyyy" />
+          </h:outputText>
+        </div>
+      </div>
+      <div class="form-container">
+        <div class="form-grid-1" style="width: 23%;">
+          <b><h:outputText value="Descrição:" /></b>
+        </div>
+        <div class="form-grid-3" style="text-align: justify">
+          <h:outputText value="#{contexto.descricaoProjeto}" />
+        </div>
+      </div>
+      <h:panelGroup layout="block" styleClass="form-container"
+        rendered="#{contexto.qtdAlunosEspecializacao > 0}">
+        <div class="form-grid-1" style="width: 23%;">
+          <b><h:outputText
+              value="Alunos de Especialização Envolvidos:" /></b>
+        </div>
+        <div class="form-grid-3" style="text-align: justify">
+          <h:outputText value="#{contexto.qtdAlunosEspecializacao}" />
+        </div>
+      </h:panelGroup>
+      <h:panelGroup layout="block" styleClass="form-container"
+        rendered="#{not empty membrosProjetos}">
+        <div class="form-container">
+          <div class="form-grid-4">
+            <div class="titulo listagem">Membros</div>
+            <table class="listagem">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Categoria</th>
+                  <th>Início do Vínculo</th>
+                  <th>Fim do Vínculo</th>
+                </tr>
+              </thead>
+              <ui:repeat value="#{membrosProjetos}" var="membro">
+                <tr>
+                  <td><h:outputText value="#{membro.nome}" /> <b><h:outputText
+                        value="(Responsável)"
+                        rendered="#{membro.responsavelProjeto}" /></b></td>
+                  <td><h:outputText value="#{membro.categoria}" />
+                  </td>
+                  <td><h:outputText value="#{membro.dataInicio}"
+                      rendered="#{not empty membro.dataInicio}">
+                      <f:convertDateTime pattern="dd/MM/yyyy" />
+                    </h:outputText></td>
+                  <td><h:outputText value="#{membro.dataFim}"
+                      rendered="#{not empty membro.dataFim}">
+                      <f:convertDateTime pattern="dd/MM/yyyy" />
+                    </h:outputText></td>
+                </tr>
+              </ui:repeat>
+            </table>
+          </div>
+        </div>
+      </h:panelGroup>
+      <h:panelGroup layout="block" styleClass="form-container"
+        rendered="#{not empty financiadoresProjeto}">
+        <div class="form-container">
+          <div class="form-grid-4">
+            <div class="titulo listagem">Financiadores</div>
+            <table class="listagem">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Natureza do Financiamento</th>
+                  <th>Início</th>
+                  <th>Fim</th>
+                </tr>
+              </thead>
+              <ui:repeat value="#{financiadoresProjeto}" var="f">
+                <tr>
+                  <td><h:outputText
+                      value="#{f.addFinanciador.nome}" /> - (<h:outputText
+                      value="#{f.addFinanciador.nomeProgramaFomento}" />)
+                  </td>
+                  <td><h:outputText
+                      value="#{f.nomeNaturezaFinanciamento}" /></td>
+                  <td><h:outputText value="#{f.dataInicio}">
+                      <f:convertDateTime pattern="dd/MM/yyyy" />
+                    </h:outputText></td>
+                  <td><h:outputText value="#{f.dataFim}">
+                      <f:convertDateTime pattern="dd/MM/yyyy" />
+                    </h:outputText></td>
+                </tr>
+              </ui:repeat>
+            </table>
+          </div>
+        </div>
+      </h:panelGroup>
+    </div>
+    <br />
+  </c:if>
+</ui:composition>
+</html>

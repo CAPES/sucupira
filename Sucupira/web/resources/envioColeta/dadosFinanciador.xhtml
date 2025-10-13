@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+  
+<composite:interface>
+  <composite:attribute name="mBean" shortDescription="mBean usado para carregar os dados da tela" />
+  <composite:attribute name="portalPublico" default="false" shortDescription="indica se está sendo mostrado no portal público ou não" />
+</composite:interface>
+
+<composite:implementation>
+  <c:if test="#{cc.attrs.portalPublico}">
+    <div class="panel panel-primary" id="financiadores">
+      <div class="panel-heading">
+        <h:panelGroup id="cabecalhoFinanciadores">
+          <h:commandLink rendered="#{!cc.attrs.mBean.exibirFinanciadores}">
+            <div onclick="animarCortina('financiadores')">
+	            <button role="button" data-toggle="collapse" href="#collapseFinanciadores" aria-expanded="false" aria-controls="collapseFinanciadores" 
+				        style=" font-size: initial; background-color: #337ab7; border-style: hidden !important; padding-left: unset; width: 132px;">
+		              <span class="seta glyphicon glyphicon-chevron-up"/> Financiadores <span class="badge">#{cc.attrs.mBean.qtdFinanciadores}</span>
+				</button>
+              <a4j:ajax status="statusFinanciadores" render="resultadoFinanciadores cabecalhoFinanciadores" listener="#{cc.attrs.mBean.carregarFinanciadoresPublico}" />
+            </div>
+          </h:commandLink>
+          <h:panelGroup rendered="#{cc.attrs.mBean.exibirFinanciadores}">
+            <div onclick="animarCortina('financiadores')">
+	            <button role="button" data-toggle="collapse" href="#collapseFinanciadores" aria-expanded="false" aria-controls="collapseFinanciadores" 
+				        style=" font-size: initial; background-color: #337ab7; border-style: hidden !important; padding-left: unset; width: 132px;">
+		              <span class="seta glyphicon glyphicon-chevron-down"/> Financiadores <span class="badge">#{cc.attrs.mBean.qtdFinanciadores}</span>
+				</button>
+            </div>
+          </h:panelGroup>
+        </h:panelGroup>
+      </div>
+      <div class="collapse" id="collapseFinanciadores">
+        <div class="well">
+          <h:panelGroup id="resultadoFinanciadores">
+            <a4j:status name="statusFinanciadores">
+              <f:facet name="start">
+                <center><div class="loader" /></center>
+              </f:facet>
+              <f:facet name="stop">
+                <h:panelGroup id="listaFinanciadores">
+                  <c:if test="#{not empty cc.attrs.mBean.financiadores}">
+                    <div class="row">
+                      <div class="col-xs-12">
+                        <div class="conteudo-container">
+                          <div class="col-xs-12 table-responsive">
+                            <div class="resultados">
+                              <table class="table table-striped table-bordered">
+                                <caption />
+                                <thead>
+                                  <tr>
+                                    <th>CNPJ/Código Governamental Internacional</th>
+                                    <th>Financiador</th>
+                                    <th>Programa de Fomento</th>
+                                    <th>&nbsp;</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <c:forEach items="#{cc.attrs.mBean.financiadores}" var="pf">
+                                    <tr>
+                                      <td>
+                                        <h:outputText value="#{pf.financiador.papelPessoa.pessoa.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}" rendered="#{item.financiador.papelPessoa.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.CNPJ}" />
+                                        <h:outputText value="#{pf.financiador.papelPessoa.pessoa.identificadorRegistrado.numeroIdentificadorRegistrado}" rendered="#{!item.financiador.papelPessoa.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.CNPJ}" />
+                                      </td>
+                                      <td><h:outputText value="#{pf.financiador.papelPessoa.pessoa.nmPessoa}" /></td>
+                                      <td>
+                                        <h:outputText value="#{pf.programaCapes.nmProgramaCapes}" />
+                                        <h:outputText value="#{pf.programaExterno.nmProgramaExterno}" />
+                                      </td>
+                                      <td width="1%">
+                                        <h:link rendered="#{!cc.attrs.portalPublico and cc.attrs.mBean.visualizacaoFoto}" rel="_blank"
+                                          outcome="/coleta_online/envioColeta/detalhesDados/viewFinanciador?popup=true&amp;idFinanciador=#{pf.financiador.id}"
+                                          onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                                          <span class="icone glyphicon glyphicon-search"/>
+                                        </h:link>
+                                        <h:link rendered="#{!cc.attrs.portalPublico and !cc.attrs.mBean.visualizacaoFoto}" rel="_blank"
+                                          outcome="/coleta_online/manutencaoFinanciadoresPrograma/viewDadosFinanciador?popup=true&amp;id_financiador=#{pf.financiador.id}"
+                                          onclick="window.open(this.href, this.target, 'width=1024,height=750,scrollbars=yes,resizable=yes'); return false">
+                                          <span class="icone glyphicon glyphicon-search"/>
+                                          <f:param name="id_programa" value="#{pf.programa.id}" />
+                                        </h:link>
+                                        <h:link rendered="#{cc.attrs.portalPublico}" rel="_blank"
+                                          outcome="/public/consultas/coleta/envioColeta/detalhesDados/viewFinanciador?popup=true&amp;idFinanciador=#{pf.financiador.id}"
+                                          onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                                          <span class="icone glyphicon glyphicon-search"/>
+                                        </h:link>
+                                      </td>
+                                    </tr>
+                                  </c:forEach>
+                                </tbody>
+                              </table>
+                              <sucupira:paginacaoListagem valueMBean="#{envioColetaViewMBean.paginacaoFinanciador}" reRender="listaFinanciadores" metodoCarregamentoDados="#{envioColetaViewMBean.carregarFinanciadoresPublico}" />
+                              <div class="text-center">
+                                <h:commandLink action="#{cc.attrs.mBean.gerarXLSFinanciadores}">
+                                  <span class="icone capes-glyph-docxls"></span>
+                                  <br />
+                                  <h:outputText value="Gerar arquivo XLS" />
+                                </h:commandLink>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </c:if>
+                  <c:if test="#{empty cc.attrs.mBean.financiadores}">
+                    <i>Não existem Financiadores informados para este programa.</i>
+                  </c:if>
+                </h:panelGroup>
+              </f:facet>
+            </a4j:status>
+          </h:panelGroup>
+        </div>
+      </div>
+    </div>
+  </c:if>
+  
+  <c:if test="#{!cc.attrs.portalPublico}">
+    <c:if test="#{not empty cc.attrs.mBean.financiadores}">
+      <div class="form-container">
+        <div class="form-grid-4">
+          <table class="listagem tablesorter">
+            <thead>
+              <tr>
+                <th>CNPJ/Código Governamental Internacional</th>
+                <th>Financiador</th>
+                <th>Programa de Fomento</th>
+                <th class="noSorter"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <c:forEach items="#{cc.attrs.mBean.financiadores}"
+                var="pf">
+                <tr>
+                  <td style="width: 20%;"><h:outputText
+                      value="#{pf.financiador.papelPessoa.pessoa.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}"
+                      rendered="#{item.financiador.papelPessoa.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.CNPJ}" />
+                    <h:outputText
+                      value="#{pf.financiador.papelPessoa.pessoa.identificadorRegistrado.numeroIdentificadorRegistrado}"
+                      rendered="#{!item.financiador.papelPessoa.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.CNPJ}" />
+                  </td>
+                  <td><h:outputText
+                      value="#{pf.financiador.papelPessoa.pessoa.nmPessoa}" />
+                  </td>
+                  <td><h:outputText
+                      value="#{pf.programaCapes.nmProgramaCapes}" /> <h:outputText
+                      value="#{pf.programaExterno.nmProgramaExterno}" />
+                  </td>
+                  <td style="width: 1%;"><h:link
+                      rendered="#{!cc.attrs.portalPublico and cc.attrs.mBean.visualizacaoFoto}"
+                      outcome="/coleta_online/envioColeta/detalhesDados/viewFinanciador?popup=true&amp;idFinanciador=#{pf.financiador.id}"
+                      rel="_blank"
+                      onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                      <h:graphicImage value="/images/lupa.png"
+                        alt="Visualizar" title="Visualizar" />
+                    </h:link> <h:link
+                      rendered="#{!cc.attrs.portalPublico and !cc.attrs.mBean.visualizacaoFoto}"
+                      outcome="/coleta_online/manutencaoFinanciadoresPrograma/viewDadosFinanciador?popup=true&amp;id_financiador=#{pf.financiador.id}"
+                      rel="_blank"
+                      onclick="window.open(this.href, this.target, 'width=1024,height=750,scrollbars=yes,resizable=yes'); return false">
+                      <f:param name="id_programa"
+                        value="#{pf.programa.id}" />
+                      <h:graphicImage title="Visualizar"
+                        value="/images/lupa.png" />
+                    </h:link> <h:link rendered="#{cc.attrs.portalPublico}"
+                      outcome="/public/consultas/coleta/envioColeta/detalhesDados/viewFinanciador?popup=true&amp;idFinanciador=#{pf.financiador.id}"
+                      rel="_blank"
+                      onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                      <h:graphicImage value="/images/lupa.png"
+                        alt="Visualizar" title="Visualizar" />
+                    </h:link></td>
+                </tr>
+              </c:forEach>
+            </tbody>
+          </table>
+          <br />
+          <h:panelGroup style="padding-left: 49%;">
+            <h:commandLink
+              action="#{cc.attrs.mBean.gerarXLSFinanciadores}">
+              <h:graphicImage value="/images/xls-medio.png"
+                alt="Gerar arquivo XLS" title="Gerar arquivo XLS" />
+              <br />
+              <h:outputText value="Gerar arquivo XLS"
+                style="padding-left: 46%;" />
+            </h:commandLink>
+          </h:panelGroup>
+        </div>
+      </div>
+    </c:if>
+    <c:if test="#{empty cc.attrs.mBean.financiadores}">
+      <i>Não existem Financiadores informados para este programa.</i>
+    </c:if>
+  </c:if>
+</composite:implementation>
+</html>

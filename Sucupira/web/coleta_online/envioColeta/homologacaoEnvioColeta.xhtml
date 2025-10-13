@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:envioColeta="http://java.sun.com/jsf/composite/envioColeta"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Homologação do Envio dos Dados do Coleta</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<h:panelGroup layout="block" >
+							
+							#{envioColetaViewMBean.visualizar(envioColetaMBean.obj.id)}
+							
+							<envioColeta:detalhesEnvioColeta mBean="#{envioColetaViewMBean}" />
+							
+							<br/>
+							
+							 <envioColeta:dadosEnvioColeta mBean="#{envioColetaViewMBean}" />
+							
+						</h:panelGroup>
+						
+						<br/>
+						<div class="titulo">
+							Dados para homologação do Envio do Coleta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4 obrigatorio">
+								<h:outputLabel for="parecer" value="Parecer"/>
+								<h:inputTextarea id="parecer" rows="5" maxlength="4000"  
+									value="#{envioColetaMBean.justificativaMudancaSituacao}"
+									onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdParecer');" 
+									onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdParecer');"
+									onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdParecer');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdParecer">${empty envioColetaMBean.justificativaMudancaSituacao.length() ? '0' :envioColetaMBean.justificativaMudancaSituacao.length()}</span>/4000
+							</div>
+						</div>
+								
+						<sucupira:confirmacaoCPFSenha />
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnHomologar" style="width: 15%;" 
+									value="Homologar" action="#{envioColetaMBean.homologar}" 
+									rendered="#{envioColetaMBean.isPermiteHomologar(envioColetaMBean.obj)}"/>
+								&nbsp;	
+								<h:commandButton styleClass="btn" id="btnRemover" style="width: 15%;" 
+									value="Retornar" action="#{envioColetaMBean.retornar}"
+									rendered="#{envioColetaMBean.isPermiteRetornar(envioColetaMBean.obj)}"/>
+								<h:commandButton styleClass="btn" id="btnNegar" style="width: 15%;" 
+									value="Negar" action="#{envioColetaMBean.negar}"
+									rendered="#{envioColetaMBean.capes}"/>	
+								&nbsp;	
+								<h:commandButton styleClass="btn" id="btnCancelar" style="width: 15%;" 
+									value="Cancelar" action="#{envioColetaMBean.cancelar}"
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+			
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:parecer")), function(i, val) {
+						 contarCaracteres(val, 'qtdParecer');
+					 });
+				});
+			</script>
+				
+		</ui:define>
+	</ui:composition>
+</html>

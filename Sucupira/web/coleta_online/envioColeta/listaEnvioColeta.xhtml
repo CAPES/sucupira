@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>#{envioColetaMBean.descricaoOperacao}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" rendered="#{envioColetaMBean.proReitor}">
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+								</div>
+								<div class="form-grid-3 obrigatorio">
+									<h:outputLabel value="Calendário:" onclick="check('form:checkCalendario')"/>
+									<h:selectOneMenu id="calendario" value="#{envioColetaMBean.idCalendario}" onchange="check('form:checkCalendario')">
+										<a4j:ajax event="change" listener="#{envioColetaMBean.atualizarClientelaListagem}" render=":form:cli"/>
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{comboBoxMBean.calendariosColeta}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" styleClass="form-container" rendered="#{envioColetaMBean.capes}">
+							<div class="form-container obrigatorio" >
+								<div style="margin-left: 6%; width: 47%; float: left;">
+									<h:outputLabel for="calendarios" value="Calendário:" />
+									<h:selectManyListbox value="#{envioColetaMBean.idsCalendarios}" size="5" style="width: 98%;">
+										<a4j:ajax event="change" listener="#{envioColetaMBean.atualizarClientelaListagem}" render=":form:cli"/>
+										<f:selectItems value="#{comboBoxMBean.calendariosColeta}" />
+									</h:selectManyListbox>
+								</div>
+								<div style="width: 3%; float: left;">
+									<br />
+									<h:graphicImage
+										title="Para selecionar mais de um item, clique no primeiro item desejado, aperte a tecla 'ctrl' (para windows) ou 'command' (para Macintosh) e selecione os demais"
+										value="/images/ico-help.png" />
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="cli">
+						
+							<div class="form-container" >
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkClientela" value="#{envioColetaMBean.checkClientela}"/>
+								</div>
+								<div style="margin-left: 1%; width: 47%; float: left;">
+									<h:outputLabel for="calendarios" value="Clientela:" />
+									<h:selectManyListbox value="#{envioColetaMBean.idsClientelas}" style="width: 98%;"
+										size="5" onchange="check('form:checkClientela')">
+										<f:selectItems value="#{envioColetaMBean.clientelas}" />
+									</h:selectManyListbox>
+								</div>
+								<div style="width: 3%; float: left;">
+									<br />
+									<h:graphicImage
+										title="Para selecionar mais de um item, clique no primeiro item desejado, aperte a tecla 'ctrl' (para windows) ou 'command' (para Macintosh) e selecione os demais"
+										value="/images/ico-help.png" />
+								</div>
+							</div>
+						</h:panelGroup>
+
+						<h:panelGroup layout="block" rendered="#{envioColetaMBean.capes}" >
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br />
+									<h:selectBooleanCheckbox id="checkIes" value="#{envioColetaMBean.checkIes}">
+										<a4j:ajax event="change" listener="#{envioColetaMBean.limparPrograma}" render=":form:prog" />
+									</h:selectBooleanCheckbox>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="Instituição de Ensino Superior:" />
+									<sucupira:autocomplete id="ies" 
+															onclick="check('form:checkIes')"
+															value="#{envioColetaMBean.instituicaoEnsino.nmPessoa}"
+															valueId="#{envioColetaMBean.instituicaoEnsino.id}"
+															completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+															listener="#{envioColetaMBean.selecionarInstituicaoEnsino}"
+															reRender=":form:prog" />
+								</div>
+							</div>
+
+						</h:panelGroup>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="prog">
+								
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{envioColetaMBean.checkPrograma}"/>
+								</div>
+								
+								<div class="form-grid-3">
+									<h:outputLabel value="Programa:" />
+									
+									<h:panelGroup layout="block" styleClass="form-container" rendered="#{envioColetaMBean.checkIes}">
+										<h:selectOneMenu id="programa" value="#{envioColetaMBean.programa.id}" onchange="check('form:checkPrograma')">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{envioColetaMBean.programas}"/>
+										</h:selectOneMenu>
+									</h:panelGroup>
+									
+									<h:panelGroup layout="block" styleClass="form-container" rendered="#{not envioColetaMBean.checkIes}">
+										<sucupira:autocomplete id="programaAutoComplete"
+																onclick="check('form:checkPrograma')"
+																value="#{envioColetaMBean.programa.nome}"
+																valueId="#{envioColetaMBean.programa.id}"
+																listener="#{envioColetaMBean.selecionarPrograma}"
+																completionItemsMethod="#{autocompleteMBean.programas}" />
+									</h:panelGroup>
+									
+								</div>
+									
+							</div>
+							
+						</h:panelGroup>
+
+						<h:panelGroup layout="block" rendered="#{!envioColetaMBean.operacaoHomologarOuNegar}">
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPeriodo" value="#{envioColetaMBean.checkPeriodo}"/>
+								</div>
+								<div class="form-grid-2" onclick="check('form:checkPeriodo')">
+									<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+									<rich:calendar id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 20%;"
+							        	value="#{envioColetaMBean.dataInicial}" onchange="check('form:checkPeriodo')" 
+							        	enableManualInput="true" title="Data Inicial" converter="dateConverter"
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+							   		
+							   		<rich:calendar id="final" datePattern="dd/MM/yyyy" inputStyle="width: 20%;"
+							        	value="#{envioColetaMBean.dataFinal}" onchange="check('form:checkPeriodo')" 
+							        	enableManualInput="true" title="Data Final" converter="dateConverter"
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkSituacao" value="#{envioColetaMBean.checkSituacao}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Situação:" onclick="check('form:checkSituacao')"/>
+									<h:selectOneMenu id="btnSituacao" value="#{envioColetaMBean.idSituacao}" onchange="check('form:checkSituacao')">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{envioColetaMBean.situacoesEnvioColeta}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkSituacaoProcessamento" value="#{envioColetaMBean.checkSituacaoProcessamento}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Situação processamento:"/>
+									<h:selectOneMenu id="situacaoProcessamento" value="#{envioColetaMBean.idSituacaoProcessamento}" 
+														onchange="check('form:checkSituacaoProcessamento')">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{envioColetaMBean.getSituacoesProcessamento()}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkUltimaVersao" value="#{envioColetaMBean.checkSomenteUltimaVersao}"/>
+								</div>
+								<div class="form-grid-2">
+									<br/>
+									<h:outputText value="Considerar apenas a última versão enviada" />
+								</div>
+							</div>
+							
+							<br/>
+							
+							<sucupira:exportacaoPDF submit="false" radioValue="#{envioColetaMBean.tipoExibicaoRelatorio}" />
+							
+						</h:panelGroup>
+							
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="btnConsultar1" styleClass="btn" value="Consultar" 
+									action="#{envioColetaMBean.consultar}" style="width: 15%;"/>	
+								&nbsp;																		
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{envioColetaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+			       </div>
+				</div>
+			
+				<h:panelGroup layout="block" styleClass="grid_16 painel azul" id="envios" rendered="#{not empty envioColetaMBean.listaEnvioColeta}">
+					<div class="conteudo-painel">
+						<div class="area-legendas redirectResult">
+							<span>
+		        				<h:outputText value="Legenda:"/>
+		        			</span>
+							<c:if test="#{!envioColetaMBean.operacaoHomologarOuNegar}">
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+							</c:if>
+							<c:if test="#{envioColetaMBean.operacaoHomologarOuNegar}">
+								<span>
+									<h:graphicImage value="/images/selecionar.png"/>:
+									<c:if test="#{envioColetaMBean.proReitor}"> 
+										Homologar
+									</c:if>
+									<c:if test="#{envioColetaMBean.capes}">
+										Negar
+									</c:if>
+								</span>
+							</c:if>
+						</div>
+						
+						<table class="listagem tablesorter">
+							<caption>Programas</caption>
+							<thead>
+								<tr>
+									<h:panelGroup rendered="#{envioColetaMBean.capes and envioColetaMBean.operacaoHomologarOuNegar}">
+										<th class="noSorter">
+											<h:selectBooleanCheckbox onclick="checkAll(this, 'selecionavel');" />
+										</th>
+									</h:panelGroup>
+									<th>Instituição de Ensino</th>
+									<th>Programa</th>
+									<th>Data do Envio</th>
+									<th>Situação</th>
+									<th class="noSorter"/>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat var="addPrograma" value="#{envioColetaMBean.listaEnvioColeta}">
+									<tr>
+										<h:panelGroup rendered="#{envioColetaMBean.capes and envioColetaMBean.operacaoHomologarOuNegar}">
+											<td>
+												<h:selectBooleanCheckbox value="#{addPrograma.selecionado}" styleClass="selecionavel" rendered="#{envioColetaMBean.isPermiteNegar(addPrograma)}"/>
+											</td>
+										</h:panelGroup>
+									
+										<td>
+											<h:outputText value="#{addPrograma.addProgramaIesPrincipal.nomeIes}"/>
+										</td>
+										<td>
+											<h:outputText value="#{addPrograma.nomeCodigoPrograma}" />
+										</td>
+										<td>
+											<h:outputText value="#{addPrograma.dataFoto}">
+												<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+											</h:outputText>
+										</td>
+										<td>
+											<h:outputText value="#{addPrograma.situacaoAtual.nomeSituacao}"/>
+										</td>
+										<h:panelGroup rendered="#{!envioColetaMBean.operacaoHomologarOuNegar}">
+											<td>
+												<h:link outcome="/coleta_online/envioColeta/dadosFotoEnvioColeta">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" />
+													<f:param name="id_add_programa" value="#{addPrograma.id}" />
+												</h:link>
+											</td>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{envioColetaMBean.operacaoHomologarOuNegar}">
+											<td>
+												<c:if test="#{envioColetaMBean.capes}">
+													<h:panelGroup rendered="#{envioColetaMBean.isPermiteNegar(addPrograma)}">
+														<h:commandLink action="#{envioColetaMBean.iniciarHomologacao(addPrograma)}">
+															<h:graphicImage value="/images/selecionar.png" alt="Homologar" title="Homologar"/>	
+														</h:commandLink>
+													</h:panelGroup>
+													<h:panelGroup rendered="#{!envioColetaMBean.isPermiteNegar(addPrograma)}">
+														<h:graphicImage value="/images/selecionar_off.png" alt="Negar" title="Negar"/>
+													</h:panelGroup>
+												</c:if>
+												<c:if test="#{envioColetaMBean.proReitor}">
+													<h:panelGroup rendered="#{envioColetaMBean.isPermiteHomologar(addPrograma)}">
+														<h:commandLink action="#{envioColetaMBean.iniciarHomologacao(addPrograma)}">
+															<h:graphicImage value="/images/selecionar.png" alt="Homologar" title="Homologar"/>	
+														</h:commandLink>
+													</h:panelGroup>
+													<h:panelGroup rendered="#{!envioColetaMBean.isPermiteHomologar(addPrograma)}">
+														<h:graphicImage value="/images/selecionar_off.png" alt="Homologar" title="Homologar"/>
+													</h:panelGroup>
+												</c:if>
+											</td>
+										</h:panelGroup>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+						
+						<h:panelGroup rendered="#{envioColetaMBean.capes and envioColetaMBean.operacaoHomologarOuNegar}">
+							
+							<sucupira:confirmacaoCPFSenha />
+						
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="btnNegar"  style="width: 20% !important;"
+										value="Negar Selecionados" action="#{envioColetaMBean.negarSelecionados}"/>
+								</div>
+							</div>
+							
+						</h:panelGroup>
+						
+						<sucupira:paginacao valueMBean="#{envioColetaMBean}" reRender="envios"/>
+						
+					</div>
+				</h:panelGroup>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

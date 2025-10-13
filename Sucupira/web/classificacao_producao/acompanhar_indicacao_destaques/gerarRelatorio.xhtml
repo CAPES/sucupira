@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Destaques</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<h:panelGroup id="link" rendered="#{acompanhamentoIndicacaoDestaquesMBean.isRelatorioPronto()}">
+								<h:commandLink 
+											rendered="#{acompanhamentoIndicacaoDestaquesMBean.arquivo != null}" 
+											action="#{acompanhamentoIndicacaoDestaquesMBean.realizarDownload}" 
+											onclick="$( getId('dialog-modal')).dialog( 'close' )" 
+											value="Clique aqui para realizar o download."/>
+								
+								<h:outputText rendered="#{acompanhamentoIndicacaoDestaquesMBean.arquivo == null}" value="#{acompanhamentoIndicacaoDestaquesMBean.msgErro}"/>
+			            </h:panelGroup>
+			            
+						<h:outputText value="Por favor, aguarde enquanto o relatório está sendo gerado." 
+							rendered="#{!acompanhamentoIndicacaoDestaquesMBean.isRelatorioPronto()}" id="texto"/>
+						
+						<h:graphicImage id="autocomplete_loading" url="/images/ajax-loader.gif" styleClass="ico-loader-au" 
+							rendered="#{!acompanhamentoIndicacaoDestaquesMBean.isRelatorioPronto()}" />	
+							
+			        </div>
+				</div>
+				<h:panelGroup id="link2" rendered="#{!acompanhamentoIndicacaoDestaquesMBean.isRelatorioPronto()}">
+					<script>
+						setTimeout(function(){
+						   window.location.reload(1);
+						}, 10000);
+					</script>
+				</h:panelGroup>					
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

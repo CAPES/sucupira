@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_portal.xhtml">
+
+	<ui:define name="caminhoPagina">
+      <sucupira:linkModulo ultimoLink="true"/>
+	</ui:define>
+	
+	<ui:define name="dados_usuario">
+		<label><strong>Perfil:</strong> Pró-Reitor</label>
+       	<label><strong>Nome:</strong> #{infoUsuario.usuario.pessoaFisica.nmPessoa}</label>
+       	<label><strong>E-mail:</strong> #{infoUsuario.usuario.email}</label>
+		<label><strong>IES:</strong> #{infoUsuario.usuario.ies.nomeSigla}</label>
+	</ui:define>
+	
+	<ui:define name="menu_portal">
+		<ui:include src="menu_index.xhtml" />
+	</ui:define>
+	
+	<ui:define name="conteudo_portal_acima_aba">
+		
+		<h:form styleClass="formAbas" id="form">
+		
+			<h:panelGroup styleClass="form-container" style="margin-left: 10px;" rendered="#{portalColetaOnlineMBean.proReitorVariasIes}" layout="block">
+				<div class="form-grid-4">
+					<h:outputLabel value="Instituições de Ensino"/>
+					<h:selectOneMenu id="instituicaoEnsino" value="#{portalColetaOnlineMBean.programaIes.instituicaoEnsino.id}" style="width:95%;"
+						valueChangeListener="#{portalColetaOnlineMBean.selecionaIesProReitor}" onchange="jQuery(getId('form:programa')).val(0); submit();" immediate="true">
+						<f:selectItems value="#{portalColetaOnlineMBean.instituicoesProReitor}"/>
+					</h:selectOneMenu>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup styleClass="form-container" style="margin-left: 10px;" layout="block">
+				<div class="form-grid-4">
+					<h:outputLabel value="Programa de Pós-Graduação"/>
+					<h:selectOneMenu value="#{portalColetaOnlineMBean.programaIes.programa.id}" style="width:95%;" id="programa"
+						valueChangeListener="#{portalColetaOnlineMBean.selecionaProgramaProReitor}" onchange="if(jQuery(getId('form:programa')).val() >= 0) submit();"  immediate="true">
+						<f:selectItems value="#{portalColetaOnlineMBean.programasProReitor}"/>
+					</h:selectOneMenu>
+				</div>
+			</h:panelGroup>
+		</h:form>
+	</ui:define>
+	
+	<ui:define name="conteudo_portal">
+		<ul class="nav-tabs">
+			<li class="ativo"><a href="#aba1">Solicitações</a></li>
+			<li><a href="#aba4">Avaliação</a></li>
+			<li><a href="#aba2">Portal Coleta</a></li>
+			<li style="display:#{(!portalColetaOnlineMBean.isProgramaAtivo())?'none':''}"><a href="#aba3">Recebimento da Informação</a></li>
+			<li><a href="#aba5">Recursos</a></li>
+		</ul>
+		
+		<div class="abas-conteudo">
+			<div id="aba1" class="aba">
+				<h:form styleClass="formAbas">
+					<ui:include src="abas/aba_solicitacoes.xhtml" />
+				</h:form>
+			</div>
+			
+			<div id="aba2" class="aba">
+				<h:form styleClass="formAbas">
+					<ui:include src="abas/aba_coleta.xhtml" />
+				</h:form>
+			</div>
+			
+			<div id="aba3" class="aba">
+				<h:form styleClass="formAbas">
+					<ui:include src="abas/aba_envio_coleta.xhtml" />
+				</h:form>
+			</div>
+			
+			<div id="aba4" class="aba">
+				<h:form styleClass="formAbas">
+					<ui:include src="abas/aba_avaliacao.xhtml" />
+				</h:form>
+			</div>
+
+			<div id="aba5" class="aba">
+				<h:form styleClass="formAbas">
+					<ui:include src="abas/aba_recursos.xhtml" />
+				</h:form>
+			</div>
+						
+		</div>
+		
+		<script type="text/javascript">
+			configurarAbas(".formAbas");
+		</script>
+		
+		<ui:param name="aba" value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba') : 'aba1'}" />
+		
+		<script type="text/javascript">
+			exibirAba(#{aba});
+		</script>		
+	</ui:define>
+
+	
+</ui:composition>
+
+</html>

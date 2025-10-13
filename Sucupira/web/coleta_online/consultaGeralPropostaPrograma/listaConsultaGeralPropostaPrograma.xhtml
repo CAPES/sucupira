@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Consulta Geral de Proposta de Programa</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+					
+						<div class="form-container"  align="center" >
+							<div class="area-legendas" >
+								<h:outputText escape="false" style="text-align: justify;" 
+									value="Esta consulta trará somente os programas que possuírem ao menos um item da proposta cadastrado."/>
+							</div>
+						</div>
+						
+						<br/>
+					
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAno" value="#{consultaGeralPropostaProgramaMBean.checkAno}"/>
+							</div>
+							<div class="form-grid-1" style="width: 5%;" >
+								<h:outputLabel value="Ano:" />
+								<h:inputText id="ano" maxlength="4" label="Ano" value="#{consultaGeralPropostaProgramaMBean.ano}"
+									onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{consultaGeralPropostaProgramaMBean.checkIes}">
+									<f:ajax event="change" render=":form:divprog" />
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-3" style="width:60%;">
+								<h:outputLabel for="ies" value="Instituição de Ensino Superior:" onclick="check('form:checkIes')"/>	
+								<sucupira:autocomplete reRender=":form:divprog" 
+									value="#{consultaGeralPropostaProgramaMBean.ies.nmPessoa}" 
+									valueId="#{consultaGeralPropostaProgramaMBean.ies.id}" id="ies"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{consultaGeralPropostaProgramaMBean.atualizarProgramas}"
+									onclick="check('form:checkIes')" />
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" id="divprog"   >
+							<h:panelGroup layout="block" styleClass="form-container" id="prog">
+				        		<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{consultaGeralPropostaProgramaMBean.checkPrograma}"/>
+								</div>
+								<div  onclick="check('form:checkPrograma')" >
+								<c:choose>
+									<c:when test="#{consultaGeralPropostaProgramaMBean.checkIes}">
+										<h:panelGroup layout="block" styleClass="form-grid-3" style="width:60%;">
+											<h:outputLabel for="programaCombo" value="Programa:" onclick="check('form:checkPrograma')"/>	
+											<h:selectOneMenu value="#{consultaGeralPropostaProgramaMBean.programa.id}" 
+												id="programaCombo">
+												<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+												<f:selectItems value="#{consultaGeralPropostaProgramaMBean.comboProgramas}" />
+											</h:selectOneMenu>
+										</h:panelGroup>
+									</c:when>
+									<c:otherwise>
+										<h:panelGroup layout="block" styleClass="form-grid-3" style="width:60%;">
+											<h:outputLabel for="programa" value="Programa:" onclick="check('form:checkPrograma')"/>	
+											<sucupira:autocomplete value="#{consultaGeralPropostaProgramaMBean.programa.nome}" 
+												valueId="#{consultaGeralPropostaProgramaMBean.programa.id}" id="programa"
+												completionItemsMethod="#{programaAutoCompleteMBean.autocompleteSemRestricao}"
+												/>
+										</h:panelGroup>
+									</c:otherwise>
+								</c:choose>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{consultaGeralPropostaProgramaMBean.consultar}" style="width: 15%;"/>																			
+								<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar" 
+									action="#{consultaGeralPropostaProgramaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						<br/>
+						
+						<h:panelGroup rendered="#{not empty consultaGeralPropostaProgramaMBean.mapaIesFormularioPrograma}">
+							
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+							</div>
+							<br/>
+						
+							<c:forEach items="#{consultaGeralPropostaProgramaMBean.mapaIesFormularioPrograma}" var="ies" >
+								
+								<div class="titulo">
+									#{ies.key.nomeSigla}
+								</div>
+								
+								<table class="listagem tablesorter" >
+									<thead>
+										<tr>
+											<th>Ano</th>
+											<th>Programa</th>
+											<th class="noSorter" width="1%"/>
+										</tr>
+									</thead>
+									<tbody>
+										<c:forEach items="#{ies.value}" var="formulario" >
+											<c:forEach items="#{formulario.value}" var="programa" >
+												<tr>
+													<td>
+														<h:outputText value="#{formulario.key.anoBase}" />
+													</td>
+													<td>
+														<h:outputText value="#{programa.descricao}" />
+													</td>
+													<td style="width: 3%;" >
+														<h:link outcome="/coleta_online/consultaGeralPropostaPrograma/viewConsultaGeralPropostaPrograma?popup=true&amp;" 
+															rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+															
+															<f:param name="id_formulario" value="#{formulario.key.id}" />
+															<f:param name="id_programa" value="#{programa.id}" />
+															<f:param name="ds_ies" value="#{ies.key.nomeSigla}" />
+															<f:param name="ds_programa" value="#{programa.descricao}" />
+														</h:link>
+													</td>
+												</tr>
+											</c:forEach>
+										</c:forEach>
+									</tbody>
+								</table>
+								
+								<br/>
+							</c:forEach>
+						</h:panelGroup>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

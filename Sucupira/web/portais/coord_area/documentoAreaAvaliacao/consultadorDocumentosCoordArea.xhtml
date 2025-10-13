@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo>
+            <li>Documentos de Avaliação</li>
+            <li>Consultar</li>
+        </sucupira:linkModulo>
+    </ui:define>
+
+    <ui:define name="conteudo">
+        <h:form id="form" prependId="false">
+            <div class="grid_16 painel azul">
+                <div class="conteudo-painel">
+                    <div class="titulo">Dados para Consulta</div>
+                    <div class="form-container">
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 3%;">
+                                <br/>
+                                <h:selectBooleanCheckbox id="checkAno"
+                                                         value="#{consultadorDocumentosCoordAreaMBean.checkAno}"/>
+                            </div>
+                            <div class="form-grid-1" style="width: 5%;" onclick="check('checkAno')">
+                                <h:outputLabel value="Ano:"/>
+                                <h:inputText id="ano" maxlength="4" label="Ano"
+                                             value="#{consultadorDocumentosCoordAreaMBean.anoDocumento}"
+                                             onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+                            </div>
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 3%;">
+                                <br/>
+                                <h:selectBooleanCheckbox id="checkPeriodo"
+                                                         value="#{consultadorDocumentosCoordAreaMBean.checkPeriodo}"/>
+                            </div>
+                            <div class="form-grid-3" onclick="check('checkPeriodo')">
+                                <h:outputLabel value="Período:"/>
+                                <rich:calendar converter="dateConverter" id="inicial" datePattern="dd/MM/yyyy"
+                                               inputStyle="width: 15%;"
+                                               value="#{consultadorDocumentosCoordAreaMBean.dataInicio}"
+                                               enableManualInput="true" title="Data Inicial" maxlength="10"
+                                               oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+                                <rich:calendar converter="dateConverter" id="final" datePattern="dd/MM/yyyy"
+                                               inputStyle="width: 15%;"
+                                               value="#{consultadorDocumentosCoordAreaMBean.dataFim}"
+                                               enableManualInput="true" title="Data Final" maxlength="10"
+                                               oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+                            </div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 3%;">
+                                <br/>
+                                <h:selectBooleanCheckbox id="checkAssunto"
+                                                         value="#{consultadorDocumentosCoordAreaMBean.checkAssunto}"/>
+                            </div>
+                            <div class="form-grid-3" onclick="check('checkAssunto')">
+                                <h:outputLabel value="Assunto do documento:"/>
+                                <h:inputText id="assuntoDocumento" maxlength="255"
+                                             value="#{consultadorDocumentosCoordAreaMBean.assuntoDocumento}" />
+                            </div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 3%;">
+                                <br/>
+                                <h:selectBooleanCheckbox id="checkPalavrasChave"
+                                                         value="#{consultadorDocumentosCoordAreaMBean.checkPalavrasChave}"/>
+                            </div>
+                            <div class="form-grid-3" style="width:61%;" onclick="check('checkPalavrasChave')">
+                                <h:outputLabel value="Palavra-chave:">
+                                    <b/>
+                                    <h:graphicImage value="/images/ico-help.png" title="Inserir a palavra-chave com ; ou enter."
+                                                    height="16px" width="16px" style="cursor:default;"/>
+                                </h:outputLabel>
+                                <h:inputText id="palavrachave"
+                                             value="#{consultadorDocumentosCoordAreaMBean.palavrasChave}"
+                                             maxlength="500"/>
+                                <div class="markuppalavraschave"></div>
+                            </div>
+                        </div>
+                        <div class="form-container">
+                            <div class="form-grid-4" align="center">
+                                <h:commandButton id="consultar" styleClass="btn"
+                                                 action="#{consultadorDocumentosCoordAreaMBean.iniciaListagem()}"
+                                                 value="Consultar" style="width: 15%;"/>
+                                &nbsp;
+                                <h:commandButton id="cancelar" styleClass="btn" value="Cancelar" style="width: 15%;"
+                                                 action="#{consultadorDocumentosCoordAreaMBean.cancelar()}"
+                                                 onclick="if(!cancelarOperacao()) return false"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                
+            <br/>
+            <h:panelGroup id="resultado">
+            	<div class="grid_16 painel azul">
+                	<div class="conteudo-painel">
+                    	<div class="titulo listagem">
+                    		Documentos de avaliação encontrados
+                    	</div>
+                        <div class="resultados">
+                            <table class="listagem tablesorter">
+                                <thead>
+	                                <tr>
+	                                    <th>Assunto do documento</th>
+	                                    <th>Ano</th>
+	                                    <th width="30%" class="noSorter"></th>
+	                                </tr>
+                                </thead>
+                                <tbody>
+	                                <ui:repeat
+	                                        value="#{consultadorDocumentosCoordAreaMBean.documentosCoordenacaoAreaAvaliacao}"
+	                                        var="s">
+	                                    <tr>
+	                                        <td><h:outputText value="#{s.dsAssuntoDocumento}"/></td>
+	                                        <td><h:outputText value="#{s.anoDocumento}"/></td>
+	                                        <td>
+	                                            <h:commandLink value="#{s.nomeDocumento}"
+	                                                           actionListener="#{arquivoMBean.recuperaArquivo(s.idDocumento)}"/>
+	                                        </td>
+	                                    </tr>
+	                                </ui:repeat>
+                                </tbody>
+                            </table>
+                        </div>
+                        <sucupira:paginacao valueMBean="#{consultadorDocumentosCoordAreaMBean}"
+                                            reRender="form:resultado"/>
+                    </div>
+                </div>
+            </h:panelGroup>
+            
+            <script>
+                $('#palavrachave').inputosaurus({
+                    outputDelimiter: ';',
+                    change: function (ev) {
+                        $('#markuppalavraschave').val(ev.target.value);
+                    }
+                });
+                $('.markup').on('click', 'a', function (ev) {
+                    $(ev.currentTarget).next('div').toggle();
+                });
+            </script>
+        </h:form>
+    </ui:define>
+</ui:composition>
+
+</html>

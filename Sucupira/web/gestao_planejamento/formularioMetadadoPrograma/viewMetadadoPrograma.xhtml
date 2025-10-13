@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="#{formularioMetadadoProgramaMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<h:form id="form">					
+				<div class="conteudo-painel">
+					
+					#{formularioMetadadoProgramaMBean.visualizarItem()}
+					
+					<div class="titulo">
+						Formulário da Proposta de Programa
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width:8%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-1" style="width: 60%;">
+							<h:outputText value="#{formularioMetadadoProgramaMBean.obj.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width:8%;">
+							<b><h:outputText value="Evento:"/></b>
+						</div>
+						<div class="form-grid-1" style="width: 60%;">
+							<h:outputText value="#{formularioMetadadoProgramaMBean.obj.evento.denominacao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width:8%;">
+							<b><h:outputText value="Ano Base:"/></b>
+						</div>
+						<div class="form-grid-1" style="width: 60%;">
+							<h:outputText value="#{formularioMetadadoProgramaMBean.obj.descricaoAnoBase}"/>
+						</div>
+					</div>
+					
+					<div class="titulo" >
+						Quesito do Formulário
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width:8%;">
+							<b><h:outputText value="Ordem:"/></b>
+						</div>
+						<div class="form-grid-1" style="width: 60%;">
+							<h:outputText value="#{formularioMetadadoProgramaMBean.metadadoProgramaView.nrOrdemApresentacao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 8%;">
+							<b><h:outputText value="Quesito:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{formularioMetadadoProgramaMBean.metadadoProgramaView.nmItemPropostaPrograma}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 8%;">
+							<b><h:outputText value="Texto Ajuda:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{formularioMetadadoProgramaMBean.metadadoProgramaView.textoAjuda}"/>
+						</div>
+					</div>
+					
+					<div class="titulo-demonstrativo" style="padding-top: 5px;">
+						Itens adicionados ao quesito
+					</div>
+					
+					<h:panelGroup layout="block" rendered="#{empty formularioMetadadoProgramaMBean.metadadoProgramaView.detalhesMetadadoPrograma}">
+						<i>Nenhum item foi adicionado ao quesito até o momento.</i>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" styleClass="form-container" style="padding-bottom: 10px;" rendered="#{not empty formularioMetadadoProgramaMBean.metadadoProgramaView.detalhesMetadadoPrograma}" >
+						<table class="listagem">
+							<thead>
+								<tr>
+									<th width="5%">Ordem</th>
+									<th width="40%">Item</th>
+									<th width="7%">Quantidade de caracteres</th>
+									<th width="10%">Possui Justificativa?</th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat var="d" value="#{formularioMetadadoProgramaMBean.metadadoProgramaView.detalhesMetadadoPrograma}">
+									<tr>
+										<td><h:outputText value="#{d.nrOrdemApresentacao}" /></td>
+										<td><h:outputText value="#{d.nmDetalheMetadadoPrograma}" /></td>
+										<td><h:outputText value="#{d.qtCaracteres}" /></td>
+										<td><h:outputText value="#{d.inHabilitaConteudo ? 'Sim' : 'Não'}" /></td>
+									</tr>									
+								</ui:repeat>
+							</tbody>
+						</table>
+					</h:panelGroup>
+					
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

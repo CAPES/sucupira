@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+	
+	<composite:interface>
+		<composite:attribute name="nrAbaAtual" default="1" shortDescription="Indica o número da aba atual"/>
+		<composite:attribute name="managedBean" type="br.gov.capes.sucupirabase.jsf.componente.AbstractNavigationTabButtons" 
+			shortDescription="Bean responsável pelo controle do componente" />
+	</composite:interface>
+	
+	<composite:implementation>
+		
+		<div class="form-container">
+			<c:forEach var="aba" items="#{cc.attrs.managedBean.mapaAbas}">
+				<h:commandLink action="#{cc.attrs.managedBean.mudarAba(cc.attrs.nrAbaAtual, aba.key)}" disabled="#{cc.attrs.nrAbaAtual == aba.key or !aba.value.habilitada}">
+					<h:panelGroup styleClass="#{cc.attrs.nrAbaAtual == aba.key ? 'titulo_azul' : 'titulo_cinza'}" style="width:#{97/cc.attrs.managedBean.mapaAbas.size()}%;">
+						(#{aba.key}) #{aba.value.titulo}
+					</h:panelGroup>
+				</h:commandLink>
+			</c:forEach>
+		
+		</div>
+		
+	</composite:implementation>
+
+</html>

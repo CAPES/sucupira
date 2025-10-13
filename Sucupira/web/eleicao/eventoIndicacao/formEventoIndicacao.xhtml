@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Evento de Indicação</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{eventoIndicacaoMBean.listar}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Eventos de Indicação
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="form-container">
+							<div class="titulo-demonstrativo">
+								Dados Gerais
+							</div>
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio">	
+									<h:outputLabel for="nome" value="Nome"/>
+									<h:inputText id="nome" label="Nome do Evento" maxlength="200"  value="#{eventoIndicacaoMBean.evento.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-4 obrigatorio">
+									<h:outputLabel value="Descrição"/>
+									<h:inputTextarea id="descricao" rows="5"  
+										value="#{eventoIndicacaoMBean.evento.descricao}"
+										onkeydown="limitarCampo(this, 1000);contarCaracteres(this,'qtdDescricao');" 
+										onkeyup="limitarCampo(this, 1000);contarCaracteres(this,'qtdDescricao');"
+										onblur="limitarCampo(this, 1000);contarCaracteres(this,'qtdDescricao');"/>
+									Quantidade de caracteres digitados:
+									<span id="qtdDescricao">${empty eventoIndicacaoMBean.evento.descricao.length() ? 
+										'0' : eventoIndicacaoMBean.evento.descricao.length()}</span>/1000
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio">	
+									<h:outputLabel for="Data Inicial" value="Data Inicial"/>
+									<rich:calendar converter="dateConverter" id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 40%;" maxlength="10"
+							        	value="#{eventoIndicacaoMBean.evento.dataInicio}"  
+							        	enableManualInput="true" title="Data Inicial"
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+
+								<div class="form-grid-1 obrigatorio">	
+									<h:outputLabel for="Data Final" value="Data Final"/>
+									<rich:calendar converter="dateConverter" id="final" datePattern="dd/MM/yyyy" inputStyle="width: 40%;" maxlength="10"
+							        	value="#{eventoIndicacaoMBean.evento.dataFim}" 
+							        	enableManualInput="true" title="Data Final"
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+							</div>
+							
+							<br/>
+							<div class="titulo-demonstrativo">
+								Grupo de Indicáveis
+							</div>
+							<h:panelGroup styleClass="form-container" id="elegiveisDiv" layout="block">
+								<div class="form-container">
+									<div class="form-grid-4">
+										<h:messages for="addElegivel" errorClass="mensagem erro"/>
+									</div>
+								</div>
+							
+								<h:panelGroup id="addElegiveis">
+									<div class="form-grid-2">
+										<h:selectOneMenu value="#{eventoIndicacaoMBean.elegivel.id}" id="idElegivel">
+											<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+											<f:selectItems value="#{eventoIndicacaoMBean.allElegiveis}" />
+										</h:selectOneMenu>
+									</div>					
+									
+									<div class="form-grid-1">
+										<h:commandLink title="Adicionar Grupo Elegível" id="addElegivel" >
+											<h:graphicImage  value="/images/adicionar.png" alt="Adicionar" title="Adicionar"/>
+											<a4j:ajax execute="form:elegiveisDiv" render="form:elegiveisDiv" listener="#{eventoIndicacaoMBean.adicionarElegiveis}"  />													
+										</h:commandLink>									
+									</div>
+								</h:panelGroup>
+								<h:panelGroup id="listElegiveis" rendered="#{not empty eventoIndicacaoMBean.evento.gruposElegiveis}" >
+									<table class="listagem">
+										<thead>
+											<th>Nome</th>
+										</thead>
+										<tbody>
+											<c:forEach items="#{eventoIndicacaoMBean.evento.gruposElegiveis}" var="g">
+												<tr>
+													<td><h:outputText  value="#{g.nome}" /></td>
+													<td width="2%">
+														<ul class="acoes-tabela">													
+															<li>
+																<h:commandLink  title="Remover Grupo Elegível">
+																	<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+																	<a4j:ajax execute="form:elegiveisDiv" render="form:elegiveisDiv" listener="#{eventoIndicacaoMBean.removerElegiveis(g)}"/>													
+																</h:commandLink>
+															</li>
+														</ul>
+													</td>
+												</tr>
+											</c:forEach>
+										</tbody>
+									</table>
+								</h:panelGroup>			
+							</h:panelGroup> 
+							
+							<br/>
+							<div class="titulo-demonstrativo">
+								Grupo de Públicos Eleitores
+							</div>
+							<h:panelGroup styleClass="form-container" id="eleitoresDiv" layout="block">
+								<div class="form-container">
+									<div class="form-grid-4">
+										<h:messages for="addEleitor" errorClass="mensagem erro"/>
+									</div>
+								</div>
+							
+								<h:panelGroup id="addEleitores">
+									<div class="form-grid-2">
+										<h:selectOneMenu value="#{eventoIndicacaoMBean.eleitor.id}" id="idEleitor">
+											<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+											<f:selectItems value="#{eventoIndicacaoMBean.allEleitores}" />
+										</h:selectOneMenu>
+									</div>					
+									
+									<div class="form-grid-1">
+										<h:commandLink title="Adicionar Grupo Eleitor" id="addEleitor" >
+											<h:graphicImage  value="/images/adicionar.png" alt="Adicionar" title="Adicionar"/>
+											<a4j:ajax execute="form:eleitoresDiv" render="form:eleitoresDiv" listener="#{eventoIndicacaoMBean.adicionarEleitores}"  />													
+										</h:commandLink>									
+									</div>
+								</h:panelGroup>
+								<h:panelGroup id="listEleitores" rendered="#{not empty eventoIndicacaoMBean.evento.gruposEleitor}" >
+									<table class="listagem">
+										<thead>
+											<th>Nome</th>
+										</thead>
+										<tbody>
+											<c:forEach items="#{eventoIndicacaoMBean.evento.gruposEleitor}" var="g">
+												<tr>
+													<td><h:outputText  value="#{g.nome}" /></td>
+													<td width="2%">
+														<ul class="acoes-tabela">													
+															<li>
+																<h:commandLink  title="Remover Grupo Eleitor">
+																	<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+																	<a4j:ajax execute="form:eleitoresDiv" render="form:eleitoresDiv" listener="#{eventoIndicacaoMBean.removerEleitores(g)}"/>													
+																</h:commandLink>
+															</li>
+														</ul>
+													</td>
+												</tr>
+											</c:forEach>
+										</tbody>
+									</table>
+								</h:panelGroup>			
+							</h:panelGroup> 
+							
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Cadastrar" action="#{eventoIndicacaoMBean.cadastrar}" rendered="#{eventoIndicacaoMBean.evento.id == 0}"/>
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Alterar" action="#{eventoIndicacaoMBean.cadastrar}" rendered="#{eventoIndicacaoMBean.evento.id != 0}"/>
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Atualizar Grupos" action="#{eventoIndicacaoMBean.atualizarGrupos}" rendered="#{eventoIndicacaoMBean.evento.id != 0}"/>
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" id ="btnCancelar"
+									action="#{eventoIndicacaoMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+					</div>
+				</div>
+				
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:t="http://myfaces.apache.org/tomahawk"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:recursos="http://java.sun.com/jsf/composite/recursos">
+    <ui:composition template="/layout/base_interna.xhtml">
+        <ui:define name="caminhoPagina">
+            <sucupira:linkModulo>
+                <li>Manutenção de Recursos</li>
+                <li>Adicionar Informações</li>
+            </sucupira:linkModulo>
+        </ui:define>
+
+        <ui:define name="conteudo">
+            <h:form id="form" enctype="multipart/form-data">
+                <div class="grid_16 painel azul">
+                    <div class="conteudo-painel">
+
+                        <div class="titulo">
+                            Dados do Recurso
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 15%;">
+                                <b><h:outputLabel value="Nº/Ano Recurso:" /></b>
+                            </div>
+                            <div class="form-grid-2">
+                                <h:outputText value="#{manterRecursoInformacaoAdicionalMBean.obj.recurso.numeroAno}" />
+                                &nbsp;
+                                <h:link outcome="/gestao_recursos/manutencaoRecurso/visualizacao?popup=true" rel="_blank"
+                                        onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                                    <h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" width="16px;" height="16px;"/>
+                                    <f:param name="recurso" value="#{manterRecursoInformacaoAdicionalMBean.obj.recurso.id}"/>
+                                    <f:param name="tipo" value="#{manterRecursoInformacaoAdicionalMBean.obj.recurso.tipoAvaliacao.id}"/>
+                                </h:link>
+                            </div>
+                        </div>
+
+                        <div class="form-container">
+                            <h:panelGroup rendered="#{manterRecursoInformacaoAdicionalMBean.obj.recurso.tipoAvaliacao.cursosNovos}">
+                                <div class="form-grid-1" style="width: 15%;">
+                                    <b><h:outputLabel value="Nº/Ano da Proposta:" /></b>
+                                </div>
+                                <div class="form-grid-2">
+                                    <h:outputText value="#{manterRecursoInformacaoAdicionalMBean.obj.recurso.fichaAvaliacao.numeroAno}" />
+                                </div>
+                            </h:panelGroup>
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 15%;">
+                                <b><h:outputLabel value="Instituição de Ensino Superior:" /></b>
+                            </div>
+                            <div class="form-grid-2">
+                                <h:outputText value="#{manterRecursoInformacaoAdicionalMBean.obj.recurso.instituicaoEnsino.nomeSigla}" />
+                            </div>
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 15%;">
+                                <b><h:outputLabel value="Programa:" /></b>
+                            </div>
+                            <div class="form-grid-2">
+                                <h:outputText value="#{manterRecursoInformacaoAdicionalMBean.obj.recurso.nomePrograma}" />
+                            </div>
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 15%;">
+                                <b><h:outputLabel value="Modalidade:" /></b>
+                            </div>
+                            <div class="form-grid-2">
+                                <h:outputText value="#{manterRecursoInformacaoAdicionalMBean.obj.recurso.modalidade.nome}" />
+                            </div>
+                        </div>
+
+                        <br />
+                        <div class="titulo">
+                            Informações Adicionais
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-1">
+                                <h:outputLabel for="processoSei" value="Número Processo SEI:" />
+                                <h:inputText id="processoSei" value="#{manterRecursoInformacaoAdicionalMBean.obj.numeroProcessoSei}" size="17" maxlength="17"
+                                             onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+                            </div>
+                        </div>
+
+                        <h:messages id="mensagemAnexo" for="btnAnexar" errorClass="mensagem erro" infoClass="mensagem sucesso"/>
+
+                        <div class="form-container">
+                            <div class="form-grid-2">
+                                <h:outputLabel value="Tipo do Documento:" />
+                                <h:selectOneMenu id="tipoDocumento" value="#{manterRecursoInformacaoAdicionalMBean.tpRecursoDocumento}" converter="tipoRecursoDocumentoConverter">
+                                    <f:selectItem itemLabel="-- SELECIONE --" itemValue="#{null}"/>
+                                    <f:selectItems value="#{manterRecursoInformacaoAdicionalMBean.tiposDocumento}"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-2" style="width: 30%;">
+                                <h:outputLabel value="Documento deve ser exibido no Portal Público?" />
+                            </div>
+                            <div class="form-grid-2">
+                                <h:selectOneRadio id="exibirPortalPublico" value="#{manterRecursoInformacaoAdicionalMBean.exibirPortalPublico}">
+                                    <f:selectItem itemLabel="Sim" itemValue="#{true}" />
+                                    <f:selectItem itemLabel="Não" itemValue="#{false}" />
+                                </h:selectOneRadio>
+                            </div>
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 5%;">
+                                <h:outputLabel value="Anexo:" />
+                            </div>
+
+                            <div class="form-grid-1">
+                                <h:graphicImage value="/images/ico-help.png" width="16px" height="16px"
+                                                title="Poderão ser anexados arquivos até 10 MB e com extensão doc, docx, odt ou pdf."/>
+                            </div>
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-2">
+                                <t:inputFileUpload styleClass="upload_file" value="#{manterRecursoInformacaoAdicionalMBean.uploader}" />
+                            </div>
+
+                            <div class="form-grid-1">
+                                <br/>
+                                <h:commandLink id="btnAnexar" action="#{manterRecursoInformacaoAdicionalMBean.anexarDocumento}">
+                                    <h:graphicImage value="/images/adicionar.png" />
+                                </h:commandLink>
+                            </div>
+                        </div>
+
+                        <h:panelGroup id="documentos">
+                            <h:panelGroup rendered="#{not empty manterRecursoInformacaoAdicionalMBean.obj.documentos}">
+                                <br/>
+                                <div class="form-container">
+                                    <div class="titulo-demonstrativo">
+                                        Documentos Adicionados
+                                    </div>
+
+                                    <center>
+                                        <div class="conteudo-painel" style="width: 75% ; text-align: center;">
+                                            <div class="form-container">
+
+                                                <div class="area-legendas" >
+											<span>
+												<h:graphicImage value="/images/remover.png" />: Remover Documento
+											</span>
+                                                </div>
+
+                                                <table class="listagem" >
+                                                    <thead>
+                                                    <tr>
+                                                        <th>Nome</th>
+                                                        <th>Tipo do Documento</th>
+                                                        <th>Exibido no Portal Público?</th>
+                                                        <th></th>
+                                                    </tr>
+                                                    </thead>
+
+                                                    <c:forEach var="d" items="#{manterRecursoInformacaoAdicionalMBean.obj.documentos}">
+                                                        <tr>
+                                                            <td>
+                                                                <h:outputText value="#{d.arquivo.nome}" escape="false"/>
+                                                            </td>
+
+                                                            <td>
+                                                                <h:outputText value="#{d.tituloTipoRecursoDocumento}" escape="false"/>
+                                                            </td>
+                                                            <td>
+                                                                <h:outputText value="Sim" rendered="#{d.exibirPortalPublico}" />
+                                                                <h:outputText value="Não" rendered="#{!d.exibirPortalPublico}" />
+                                                            </td>
+
+                                                            <td style="text-align: center; width: 1%;">
+                                                                <h:commandLink title="Remover" onclick="if(!removerInformacao()) return false">
+                                                                    <h:graphicImage value="/images/remover.png"/>
+                                                                    <f:ajax render="documentos" listener="#{manterRecursoInformacaoAdicionalMBean.removerDocumento(d)}"/>
+                                                                </h:commandLink>
+                                                            </td>
+                                                        </tr>
+                                                    </c:forEach>
+                                                </table>
+
+                                            </div>
+                                        </div>
+                                    </center>
+                                </div>
+                            </h:panelGroup>
+                        </h:panelGroup>
+
+                        <div class="form-container">
+                            <div class="form-grid-4">
+                                <h:outputLabel value="Parecer adicional:" />
+                                <h:inputTextarea id="parecerAdicional" rows="10" maxlength="32000"
+                                                 value="#{manterRecursoInformacaoAdicionalMBean.obj.parecerAdicional}"
+                                                 onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdParecerAdicional');"
+                                                 onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdParecerAdicional');"
+                                                 onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdParecerAdicional');"/>
+                                Quantidade de caracteres digitados:
+                                <span id="qtdParecerAdicional">${empty manterRecursoInformacaoAdicionalMBean.obj.parecerAdicional.length() ? '0' : manterRecursoInformacaoAdicionalMBean.obj.parecerAdicional.length()}</span>/32000
+                            </div>
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-4" align="center">
+                                <h:commandButton styleClass="btn" id="salvar" action="#{manterRecursoInformacaoAdicionalMBean.salvar}" value="Salvar" style="width: 15%;"/>
+
+                                <h:commandButton id="cancelar" styleClass="btn" action="#{manterRecursoInformacaoAdicionalMBean.cancelar}" style="width: 15%;" value="Cancelar" onclick="if(!cancelarOperacao()) return false"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

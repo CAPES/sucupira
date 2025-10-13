@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition>
+		#{solicitacaoPropostaProgramaMBean.carregaPropostaUsuario()}
+		<h:panelGroup rendered="#{not empty solicitacaoPropostaProgramaMBean.propostas}">
+			
+			<h:panelGroup id="mensagemCopia">
+				
+				<a4j:jsFunction name="recarregaListagem" actionListener="#{copiaPropostaProgramaMBean.recarregaListagem}" render="listagemProposta"/>
+				<a4j:jsFunction name="marcaConcluido" actionListener="#{copiaPropostaProgramaMBean.marcaConcluido}">
+					<a4j:param name="propostaConcluida"/> 
+				</a4j:jsFunction>
+				
+				<h:panelGroup rendered="#{not empty copiaPropostaProgramaMBean.propostasProcessamento}">
+					<a4j:poll id="poll" enabled="#{copiaPropostaProgramaMBean.existeEmProcessamento}" 
+						interval="1000" render="poll mensagemCopia"/>
+				
+					<ui:repeat var="proposta" value="#{copiaPropostaProgramaMBean.propostasProcessamento}">
+					
+						<h:panelGroup rendered="#{!copiaPropostaProgramaMBean.verificaProcessamento(proposta)}">
+							<div class="alert alert-info" role="alert">
+								<div class="loader" style="width: 16px; height: 16px; float: left; margin: 2px 5px"/>
+								<h:outputText value="A proposta #{proposta.numeroAno} está sendo copiada." />
+							</div>
+						</h:panelGroup>
+						
+						
+						<h:panelGroup rendered="#{copiaPropostaProgramaMBean.verificaProcessamento(proposta)}">
+							<h:panelGroup rendered="#{copiaPropostaProgramaMBean.isErro(proposta)}">
+								<div class="alert alert-danger alert-dismissible" role="alert">
+									<button type="button" class="close" data-dismiss="alert" aria-label="Fechar" onclick="marcaConcluido(#{proposta.id})">
+										<span aria-hidden="true">&times;</span>
+									</button>
+									<h:outputText value="Ocorreu um erro ao tentar copiar a proposta #{proposta.numeroAno}. Tente novamente." />
+								</div>
+							</h:panelGroup>
+							<h:panelGroup rendered="#{copiaPropostaProgramaMBean.isSucesso(proposta)}">
+								<div class="alert alert-success alert-dismissible" role="alert">
+									<button type="button" class="close" data-dismiss="alert" aria-label="Fechar" onclick="marcaConcluido(#{proposta.id})">
+										<span aria-hidden="true">&times;</span>
+									</button>
+									<h:outputText value="Proposta #{proposta.numeroAno} copiada com sucesso. O processo resultou na proposta #{copiaPropostaProgramaMBean.getNumeroAnoPropostaCopiada(proposta)}." />
+									<script>
+										recarregaListagem();
+									</script>
+								</div>
+							</h:panelGroup>
+							
+						</h:panelGroup>
+					</ui:repeat>
+				</h:panelGroup>
+				
+			</h:panelGroup>
+			
+			<div class="row">
+				<div class="col-md-12 table-responsive">
+					<div class="resultados">
+					  <h:panelGroup id="listagemProposta">
+						  <p class="bg-info" style="margin: 50px 0 0 0; padding: 15px; border-radius: 5px; text-align: center">
+			                      Legenda: <span class="glyphicon glyphicon-search" style="padding-left: 15px"/> Visualizar
+			                      			<span class="glyphicon glyphicon-save-file" style="padding-left: 15px"/> Gerar Relatório
+			                      			<span class="glyphicon glyphicon-duplicate" style="padding-left: 15px"/> Copiar Proposta
+                                            <span class="glyphicon glyphicon-ban-circle" style="padding-left: 15px"/> Solicitar Cancelamento
+			                      			<span class="glyphicon glyphicon-play-circle" style="padding-left: 15px"/> Selecionar
+			              </p>
+						  <table class="table">
+						  	<ui:repeat value="#{solicitacaoPropostaProgramaMBean.getInstituicoesProposta()}" var="ies">
+								<tr>
+									<td>
+										<h1><h:outputText value="#{ies.nomeSigla} - #{solicitacaoPropostaProgramaMBean.getPropostasInstituicao(ies).size()}"/></h1>
+								  		<table class="table table-striped table-bordered">
+											<thead>
+												<tr>
+													<th>Número/Ano</th>
+													<th>Programa</th>
+													<th>Área de Avaliação da Submissão</th>
+													<th>Modalidade</th>
+													<th colspan="5" width="11%;"></th>
+												</tr>
+											</thead>
+											
+											<ui:repeat value="#{solicitacaoPropostaProgramaMBean.getPropostasInstituicao(ies)}" var="p">
+												<tr>
+													<td>
+														<h:outputText value="#{p.numeroAno}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.descricaoPrograma}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.areaAvaliacaoSubmissao.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.modalidade.nome}"/>
+													</td>
+													
+													<td>
+														<h:link outcome="/public/proposta/viewProposta" rel="_blank" 
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false" style="text-decoration: none;">
+															<span class="icone glyphicon glyphicon-search" title="Visualizar Dados da Proposta"/>
+															<f:param name="popup" value="true"/>
+															<f:param name="idProposta" value="#{p.id}"/>
+															<f:param name="publico" value="true" />
+														</h:link>
+													</td>
+													<td>
+														<h:commandLink action="#{relatorioGeralPropostaMBean.gerarRelatorio(p,true)}" target="_blank">
+															<span class="glyphicon glyphicon-save-file" style="font-size: 16px;" title="Gerar Relatório"/>
+															<f:param name="RenderOutputType" value="html"/>
+														</h:commandLink>
+													</td>
+													<td>
+														
+														<h:commandLink action="#{copiaPropostaProgramaMBean.iniciaCopia(p)}" 
+															onclick="if (!confirm('Essa ação iniciará o processo de cópia da proposta #{p.numeroAno}. Deseja continuar?')) return false;">
+															<span class="icone glyphicon glyphicon-duplicate" title="Copiar Proposta"/>
+														</h:commandLink>
+															
+													</td>
+													<td>
+														<h:commandLink action="#{solicitacaoCancelamentoPropostaMBean.entrarSolicitacaoCancelamento(p)}" >
+															<span class="icone glyphicon glyphicon-ban-circle"  style="font-size: 16px;" title="Solicitar Cancelamento"/>
+														</h:commandLink>
+													</td>
+													<td>
+														<h:panelGroup rendered="#{p.permiteAlterar}">
+															<h:commandLink action="#{solicitacaoPropostaProgramaMBean.selecionarProposta(p)}">
+																<span class="glyphicon glyphicon-play-circle" style="font-size: 16px;" title="Selecionar"/>
+															</h:commandLink>
+														</h:panelGroup>
+														<h:panelGroup rendered="#{!p.permiteAlterar}">
+															<span class="glyphicon glyphicon-play-circle" style="font-size: 16px;" title="Selecionar"/>
+														</h:panelGroup>
+													</td>
+												</tr>
+											</ui:repeat>
+								  		</table>
+						  			</td>
+						  		</tr>
+						  		
+							</ui:repeat>
+						  </table>
+						</h:panelGroup>
+					</div>
+				</div>			
+			</div>
+        </h:panelGroup>
+        <h:panelGroup rendered="#{empty solicitacaoPropostaProgramaMBean.propostas}">
+        	<div class="row text-center">
+        		<i> <h:outputText value="Não foram encontradas propostas." /> </i>
+        	</div>
+        </h:panelGroup>
+	</ui:composition>
+</html>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich">
+
+	<ui:composition template="/layout/public/base_publica_geral.xhtml">
+		<ui:define name="pos_barra_topo">
+			<f:event listener="#{solicitacoesMBean.carregaMinhasPropostasMeusProjetos}" type="preRenderView"></f:event>
+			<div class="container-fluid" id="cabecalho">
+		      <div class="row">
+		        <div class="col-sm-8 col-md-8 col-lg-9">
+		          <h1 class="logo logo-img"><a href="#{request.contextPath}/public/index.xhtml">Plataforma Sucupira</a></h1>
+		        </div>
+		        <div class="col-sm-4 col-md-4 col-lg-3">
+		        </div>
+		      </div>
+		    </div>
+		</ui:define>
+	
+		<ui:define name="conteudo_publico">
+		  <div class="container-fluid">
+		  
+		  	<div class="conteudo-container">
+              <div class="conteudo">
+		  
+			  	<div class="row">
+				  <div class="col-md-12 text-center">
+				  	
+				  	<h:graphicImage id="redirect_loading" url="/images/loading.gif" alt="carregando" />
+				  
+				  </div>
+				</div>
+				<div class="row">
+				  <div class="col-md-12 text-center">
+				  	
+				  	<h:outputText value="Redirecionando..." />
+				  	
+				  	<script type="text/javascript">
+					  	$(function() {
+					  	    setTimeout(redirect, 500);
+					  	});
+					</script>
+				  	
+				  	<a4j:region>
+						
+						<a4j:jsFunction name="redirect" action="#{solicitacoesMBean.logon}">
+							<f:param name="redirecionamento" value="#{param.redirecionamento}"></f:param>
+							<f:param name="public" value="#{param.public}"></f:param>
+						</a4j:jsFunction>
+						
+					</a4j:region>
+				  	
+				  </div>
+				</div>
+				
+			  </div>
+		    </div>
+		  </div>
+		</ui:define>
+	</ui:composition>
+
+</html>

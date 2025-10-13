@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+        "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo ultimoLink="#{true}">
+        </sucupira:linkModulo>
+    </ui:define>
+
+    <ui:define name="conteudo">
+        <h:form styleClass="formAbas">
+            <div class="grid_16 painel">
+                <div class="conteudo-painel">
+                    <ul class="nav-tabs">
+                        <li><a href="#aba1">Planejamento da Avaliação</a></li>
+                        <li><a href="#aba2">Ficha de Avaliação</a></li>
+                        <li><a href="#aba3">Cadastros</a></li>
+                    </ul>
+
+                    <div class="abas-conteudo">
+                        <div id="aba1" class="aba">
+							<span id="operacoes-subsistema" class="reduzido">
+								<ul>
+									<li>Manutenção do calendário de eventos/etapas
+										<ul>
+											<h:panelGroup
+                                                    rendered="#{segurancaMBean.isAutorizado('gestaoPlanejamento.calendarioEvento.gerenciar')}">
+												<li>
+													<h:commandLink action="#{calendarioEventoMBean.preCadastrar}"
+                                                                   value="Cadastrar"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink action="#{calendarioEventoMBean.irParaListar}"
+                                                               value="Listar/Alterar"/>
+											</li>
+										</ul>
+									</li>
+									
+									<h:panelGroup>
+										<li>Manutenção do Período de Avaliação
+											<ul>
+												<h:panelGroup
+                                                        rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.periodoAvaliacao.gerenciar')}">
+													<li>
+														<h:commandLink
+                                                                action="#{manutencaoPeriodoAvaliacaoMBean.preCadastrar}"
+                                                                value="Cadastrar"/>
+													</li>
+												</h:panelGroup>
+												<li>
+													<h:commandLink action="#{manutencaoPeriodoAvaliacaoMBean.consultar}"
+                                                                   value="Listar/Alterar"/>
+												</li>
+											</ul>
+										</li>
+									</h:panelGroup>
+
+									<h:panelGroup>
+										<li>Manutenção das Etapas de Avaliação
+											<ul>
+												<h:panelGroup
+                                                        rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.etapasAvaliacao.gerenciar')}">
+													<li>
+														<h:commandLink
+                                                                action="#{manutencaoEtapaAvaliacaoMBean.preCadastrar}"
+                                                                value="Cadastrar"/>
+													</li>
+												</h:panelGroup>
+												<li>
+													<h:commandLink
+                                                            action="#{manutencaoEtapaAvaliacaoMBean.irParaListar}"
+                                                            value="Listar/Alterar"/>
+												</li>
+											</ul>
+										</li>
+									</h:panelGroup>
+
+									<h:panelGroup>
+										<li>Manutenção de Formulários Dinâmicos
+											<ul>
+												<h:panelGroup
+                                                        rendered="#{formularioMetadadoProgramaMBean.autorizadoGerenciar}">
+													<li>
+														<h:commandLink id="cadastrarFormulario"
+                                                                       action="#{formularioMetadadoProgramaMBean.preCadastrarFormulario}"
+                                                                       value="Cadastrar"/>
+													</li>
+												</h:panelGroup>
+												
+												<li>
+													<h:commandLink id="listarFormulario"
+                                                                   action="#{formularioMetadadoProgramaMBean.entrarListagemFormulario}"
+                                                                   value="Listar/Alterar"/>
+												</li>
+											</ul>
+										</li>
+									</h:panelGroup>
+									
+									<h:panelGroup
+                                            rendered="#{segurancaMBean.isAutorizado('sucupira_manterEventoDestaque_gerenciar')}">
+										<li>Manutenção de Eventos do Módulo de Destaques
+											<ul>
+												<li>
+													<h:commandLink id="cadastroEventoIndicacao"
+                                                                   action="/classificacao_producao/evento_destaque/formEventoIndicacaoDestaque.xhtml"
+                                                                   value="Cadastrar"/>
+												</li>
+												<li>
+													<h:commandLink id="listaEventoIndicacao"
+                                                                   action="/classificacao_producao/evento_destaque/listEventoIndicacaoDestaque.xhtml"
+                                                                   value="Listar/Alterar"/>
+												</li>
+											</ul>
+										</li>
+									</h:panelGroup>
+									<h:panelGroup
+                                            rendered="#{segurancaMBean.isAutorizado('sucupira_manterAgendaAvaliacaoDestaque_gerenciar')}">
+										<li>Manutenção de Agenda de Avaliação de Destaques
+											<ul>
+												<li>
+													<h:commandLink value="Cadastrar"
+                                                                   action="#{formularioAgendaAvaliacaoDestaqueMBean.iniciarDados}"/>
+												</li>
+												<li>
+													<h:commandLink value="Listar/Alterar"
+                                                                   action="#{formularioAgendaAvaliacaoDestaqueMBean.listar}"/>
+												</li>
+											</ul>
+										</li>
+									</h:panelGroup>									
+								</ul>
+							</span>
+                        </div>
+
+                        <div id="aba2" class="aba">
+							<span id="operacoes-subsistema" class="reduzido">
+								<ul>
+									<li>Manutenção Ficha de Avaliação
+										<ul>
+											<h:panelGroup
+                                                    rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos.fichaAvaliacao.gerenciar')}">
+												<li>
+													<h:commandLink value="Cadastrar"
+                                                                   action="#{fichaAvaliacaoMBean.preCadastrar}"/>
+												</li>
+											</h:panelGroup>
+											<li>
+												<h:commandLink value="Listar/Alterar"
+                                                               action="#{fichaAvaliacaoMBean.listar}"/>
+											</li>
+										</ul>
+									</li>
+									<h:panelGroup>
+									<li>Atribuição de Pesos à Ficha de Avaliação
+										<ul>
+											<li>
+												<h:commandLink value="Atribuir"
+                                                               action="#{atribuicaoPesoFichaMBean.iniciar}"/>
+											</li>
+										</ul>
+									</li>
+									</h:panelGroup>
+									<h:panelGroup>
+									<li>Ficha de avaliação de destaques
+										<ul>
+											<li>
+												<h:commandLink
+														action="/classificacao_producao/estornar_ficha_destaque/listarFichaDestaqueParaEstorno.xhtml"
+														value="Estornar"
+														rendered="#{segurancaMBean.isAutorizado('sucupira.estornarFichaAvaliacaoDestaque.gerenciar')}">
+													<f:param name="estornar" value="#{true}" />
+                                            	</h:commandLink>
+											</li>
+										</ul>
+									</li>
+									</h:panelGroup>
+									<h:panelGroup  rendered="#{segurancaMBean.isAutorizado('sucupira_manterFichaAvaliacaoDestaque_gerenciar')}">
+										<li>Manutenção de Ficha de Avaliação de Destaques
+											<ul>
+												<li>
+													<h:commandLink value="Cadastrar"
+                                                                   action="#{fichaAvaliacaoDestaqueMBean.iniciarCadastro}"/>
+												</li>
+												<li>
+													<h:commandLink value="Listar/Alterar"
+                                                                   action="#{fichaAvaliacaoDestaqueMBean.listar}"/>
+												</li>
+											</ul>
+										</li>
+									</h:panelGroup>
+										<li>Consultas e relatórios
+											<ul>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('sucupira_acompanhamentoFichaDestaques_consultar')}">
+													<li>
+														<h:commandLink id="relatorioAcompanhamentoFichaDestaque" 
+																		value="Acompanhar preenchimento de ficha de avaliação de destaques" 								
+																		action="#{relatorioFichaAvalicaoDestaqueMBean.iniciar}" />
+													</li>
+												</h:panelGroup>
+												<li>
+													<h:commandLink
+	                                                    action="/classificacao_producao/preencher_ficha_destaque/listarFichasDestaque.xhtml"
+	                                                    value="Consultar fichas de avaliação de destaques">
+	                                                    <f:param name="isConsultar" value="true"/>
+                                                    </h:commandLink>
+												</li>												
+											</ul>
+										</li>
+								</ul>
+							</span>
+                        </div>
+
+                        <div id="aba3" class="aba">
+							<span id="operacoes-subsistema" class="reduzido">
+								<ul>
+									<h:panelGroup>
+										<li>Manutenção de Grupo de Conceito
+											<ul>
+												<li><h:commandLink
+                                                        action="#{manutencaoGrupoConceitoMBean.preCadastrar}"
+                                                        value="Cadastrar"/></li>
+
+												<li><h:commandLink
+                                                        action="#{manutencaoGrupoConceitoMBean.listar}"
+                                                        value="Listar/Alterar"/></li>
+											</ul>
+										</li>
+									</h:panelGroup>
+
+								</ul>
+							</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </h:form>
+        <script type="text/javascript">
+            configurarAbas(".formAbas");
+        </script>
+
+        <ui:param name="aba"
+                  value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba'): 'aba1'}"/>
+
+        <script type="text/javascript">
+            exibirAba(#{aba});
+        </script>
+    </ui:define>
+</ui:composition>
+</html>

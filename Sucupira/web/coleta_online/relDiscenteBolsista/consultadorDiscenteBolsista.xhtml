@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+  xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:componenteFormulario="http://java.sun.com/jsf/composite/componenteFormulario"
+  xmlns:componenteConsulta="http://java.sun.com/jsf/composite/componenteConsulta">
+
+<ui:composition template="/layout/base_portal.xhtml">
+  <ui:define name="caminhoPagina">
+    <sucupira:linkModulo>
+      <li>Relatório de Discentes Bolsistas</li>
+    </sucupira:linkModulo>
+  </ui:define>
+  <ui:define name="conteudo">
+    <h:form id="form">
+      <div class="grid_16 painel azul">
+        <div class="conteudo-painel">
+          <div class="titulo">
+            <h:outputText value="Dados para Consulta" />
+          </div>
+          
+          <componenteConsulta:numero idCheck="checkNumero" valorCheck="false" renderedCheck="false"
+            labelNumero="Ano:" idNumero="ano" valorNumero="#{consultadorDiscenteBolsistaMBean.ano}" />
+          
+          <h:panelGroup layout="block" rendered="#{!consultadorDiscenteBolsistaMBean.moduloCoordenadorProgramaOrProReitor}">
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+              </div>
+              <div class="form-grid-3 obrigatorio">
+                <h:outputLabel value="Instituição de Ensino Superior:" />
+                <sucupira:autocomplete id="ies" value="#{consultadorDiscenteBolsistaMBean.ies.nmPessoa}" valueId="#{consultadorDiscenteBolsistaMBean.ies.id}" reRender=":form:programas" 
+                  completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}" listener="#{consultadorDiscenteBolsistaMBean.atualizarProgramas}"/>
+              </div>
+            </div>
+            
+            <div class="form-container">
+              <div class="form-grid-1" style="width: 3%;">
+                <br/>
+              </div>
+              <div class="form-grid-3 obrigatorio">
+                <h:outputLabel value="Programa:"/>
+                <h:selectOneMenu id="programas" value="#{consultadorDiscenteBolsistaMBean.programa.id}" onclick="check('form:checkPrograma')">
+                  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                  <f:selectItems value="#{consultadorDiscenteBolsistaMBean.programas}"/>
+                </h:selectOneMenu>
+              </div>
+            </div>
+          </h:panelGroup>
+
+          <componenteFormulario:input idCheck="checkDiscente" valorCheck="#{consultadorDiscenteBolsistaMBean.checkDiscente}"
+            labelInput="Discente:" idInput="discente" valorInput="#{consultadorDiscenteBolsistaMBean.nomeDiscente}" />
+          <componenteConsulta:combo idCheck="checkNivel" valorCheck="#{consultadorDiscenteBolsistaMBean.checkNivel}" classDivCombo="form-grid-2"
+            labelCombo="Nível:" idCombo="idComboNivel" itensCombo="#{consultadorDiscenteBolsistaMBean.comboNivel}" valorCombo="#{consultadorDiscenteBolsistaMBean.idNivel}" />
+          <componenteConsulta:combo idCheck="checkSituacao" valorCheck="#{consultadorDiscenteBolsistaMBean.checkSituacao}" classDivCombo="form-grid-2" 
+            labelCombo="Situação do Bolsista:" idCombo="idComboSituacao" itensCombo="#{comboBoxMBean.situacoesDiscente}" valorCombo="#{consultadorDiscenteBolsistaMBean.idSituacao}" />
+          <sucupira:exportacaoPDF label="Gerar relatório em:" radioValue="#{consultadorDiscenteBolsistaMBean.tipoExibicaoRelatorio}" />
+          
+          <div class="form-container">
+            <div class="form-grid-4" align="center">
+              <h:commandButton styleClass="btn" id="idBotaoGerarRelatorio" value="Gerar Relatório" style="width: 15%;" action="#{consultadorDiscenteBolsistaMBean.verificaDiscentes()}">
+                <f:param name="idPrograma" value="#{consultadorDiscenteBolsistaMBean.programa.id}" />
+                <f:param name="ano" value="#{consultadorDiscenteBolsistaMBean.ano}" />
+                <f:param name="discente" value="#{consultadorDiscenteBolsistaMBean.nomeDiscenteConsulta}" />
+                <f:param name="idSituacao" value="#{consultadorDiscenteBolsistaMBean.idSituacaoConsulta}" />
+                <f:param name="idNivel" value="#{consultadorDiscenteBolsistaMBean.idNivelConsulta}" />
+              </h:commandButton>
+              &nbsp;
+              <h:commandButton styleClass="btn" id="idBotaoCancelar" style="width: 15%;" value="Cancelar" action="#{consultadorDiscenteBolsistaMBean.cancelar}" 
+                onclick="if(!cancelarOperacao()) return false" />
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

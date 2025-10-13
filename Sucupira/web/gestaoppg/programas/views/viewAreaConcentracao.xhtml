@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="#{areaConcentracaoProgramaMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<h:form id="form">					
+				<div class="conteudo-painel">
+					
+					#{areaConcentracaoProgramaMBean.visualizar()}
+				
+					<div class="titulo">
+						Área de Concentração
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Programa:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{areaConcentracaoProgramaMBean.objView.programa.descricao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{areaConcentracaoProgramaMBean.objView.nome}"/>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Data de Início:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{areaConcentracaoProgramaMBean.objView.dataInclusao}" >
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Data de Fim:"/></b>
+						</div>
+						<div class="form-grid-2">							
+							<h:outputText value="#{areaConcentracaoProgramaMBean.objView.dataExclusao}" rendered="#{not empty  areaConcentracaoProgramaMBean.objView.dataExclusao}" >
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+							<h:outputText value=" - " rendered="#{empty areaConcentracaoProgramaMBean.objView.dataExclusao}" />
+						</div>
+					</div>
+					
+					<h:panelGroup layout="block"><br />
+						<div class="titulo">
+							Cursos associados
+						</div>
+						
+						<h:panelGroup rendered="#{empty areaConcentracaoProgramaMBean.objView.areaCursos}">
+							<div class="form-container" >
+								<div class="form-container" >
+									<i><h:outputLabel value="Não existem cursos associados à área de concentração." /></i>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{not empty areaConcentracaoProgramaMBean.objView.areaCursos}">
+							<table class="listagem">
+								<thead>
+									<tr>										
+										<th>
+											<h:outputText value="Nome"/>
+										</th>
+										<th>
+											<h:outputText value="Nível" />
+										</th>										
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat value="#{areaConcentracaoProgramaMBean.objView.areaCursos}" var="ac">
+										<tr>											
+											<td>
+												<h:outputText value="#{ac.curso.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{ac.curso.grauAcademico.denominacao}" />
+											</td>											
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+						
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block"><br />
+						<div class="titulo">
+							Disciplinas associadas
+						</div>
+						
+						<h:panelGroup rendered="#{empty areaConcentracaoProgramaMBean.objView.disciplinasArea}">
+							<div class="form-container" >
+								<div class="form-container" >
+									<i><h:outputLabel value="Não existem disciplinas associadas à área de concentração." /></i>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{not empty areaConcentracaoProgramaMBean.objView.disciplinasArea}">
+							<table class="listagem">
+								<thead>
+									<tr>										
+										<th>
+											<h:outputText value="Nome"/>
+										</th>
+										<th>
+											<h:outputText value="Curso(s) (Carga Horária)" />
+										</th>
+										<th>
+											<h:outputText value="Nível" />
+										</th>
+										<th>
+											<h:outputText value="Data de Início" />
+										</th>									
+										<th>
+											<h:outputText value="Data de Fim" />
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat var="dc" value="#{areaConcentracaoProgramaMBean.objView.disciplinasArea}">
+										<tr>
+											<td>
+												<h:outputText value="#{dc.disciplina.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{dc.disciplina.descricaoCursos}" escape="false"/>	
+											</td>
+											<td>
+												<h:outputText value="#{dc.disciplina.grauAcademicoCursos}" escape="false"/>	
+											</td>
+											<td style="text-align: center;">
+												<h:outputText value="#{dc.disciplina.dataInclusao}">
+													<f:convertDateTime pattern="dd/MM/yyyy" />
+												</h:outputText>
+											</td>
+											<td style="text-align: center;">
+												<h:outputText value="#{dc.disciplina.dataExclusao}">
+													<f:convertDateTime pattern="dd/MM/yyyy" />
+												</h:outputText>
+												<h:outputText value="-" rendered="#{empty dc.disciplina.dataExclusao}" />
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+						
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" ><br />
+						<div class="titulo">
+								Linhas de Pesquisa Associadas
+						</div>
+						
+						<h:panelGroup rendered="#{empty areaConcentracaoProgramaMBean.objView.linhas}">
+							<div class="form-container" >
+								<div class="form-container" >
+									<i><h:outputLabel value="Não existem linhas de pesquisa associadas à área de concentração." /></i>
+								</div>
+							</div>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{not empty areaConcentracaoProgramaMBean.objView.linhas}">	
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>
+											<h:outputText value="Linha de Pesquisa"/>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat value="#{areaConcentracaoProgramaMBean.objView.linhas}" var="linha">
+										<tr>
+											<td>
+												<h:outputText value="#{linha.nome}"/>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+					</h:panelGroup>	
+					
+					<h:panelGroup layout="block" ><br />
+						<div class="titulo">
+								Projetos de Pesquisa Associados
+						</div>
+						<h:panelGroup rendered="#{empty areaConcentracaoProgramaMBean.objView.projetos}">
+							<div class="form-container" >
+								<div class="form-container" >
+									<i><h:outputLabel value="Não existem projetos de pesquisa associados à área de concentração." /></i>
+								</div>
+							</div>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{not empty areaConcentracaoProgramaMBean.objView.projetos}">	
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>
+											<h:outputText value="Projeto de Pesquisa"/>
+										</th>
+										<th>
+											<h:outputText value="Linha de Pesquisa"/>
+										</th>
+										<th>
+											<h:outputText value="Natureza do Projeto"/>
+										</th>
+										<th>
+											<h:outputText value="Situação"/>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat value="#{areaConcentracaoProgramaMBean.objView.projetos}" var="p">
+										<tr>
+											<td>
+												<h:outputText value="#{p.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{p.linhaPesquisa.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{p.natureza.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{p.situacao.nome}"/>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+					</h:panelGroup>
+					<h:panelGroup layout="block" ><br />
+						<div class="titulo">
+							Produções Intelectuais associadas
+						</div>
+						
+						<h:panelGroup rendered="#{empty areaConcentracaoProgramaMBean.objView.producoes}">
+							<div class="form-container" >
+								<div class="form-container" >
+									<i><h:outputLabel value="Não existem produções intelectuais associadas à área de concentração." /></i>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{not empty areaConcentracaoProgramaMBean.objView.producoes}">
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>
+											<h:outputText value="Título"/>
+										</th>
+										<th>
+											<h:outputText value="Tipo da Produção"/>
+										</th>
+										<th>
+											<h:outputText value="Subtipo da Produção"/>
+										</th>
+										<th>
+											<h:outputText value="Ano da Publicação"/>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat value="#{areaConcentracaoProgramaMBean.objView.producoes}" var="pr">
+										<tr>
+											<td>
+												<h:outputText value="#{pr.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{pr.tipo.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{pr.subtipo.nome}"/>
+											</td>
+											<td>
+												<f:facet name="header">
+													<h:outputText value="Ano da Publicação"/>
+												</f:facet>
+												<h:outputText value="#{pr.dataProducao}">
+													<f:convertDateTime pattern="yyyy"/>
+												</h:outputText>											
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+					</h:panelGroup>
+					
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

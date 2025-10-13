@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:composite="http://java.sun.com/jsf/composite"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">	
+			
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de Pareceres da Triagem</li>
+				<li>Consultar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form>
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Dados para Consulta
+					</div>
+				
+					<div class="form-container">
+			        	<h:panelGroup styleClass="form-container" layout="block" >
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkNumeroAno" value="#{relatorioParecerTriagemMBean.checkNumeroAno}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Número/Ano:" onclick="check('form:checkNumeroAno')"/>
+								<h:inputText id="numero" value="#{relatorioParecerTriagemMBean.numero}" size="6" maxlength="6"
+									alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')"/>/
+								<h:inputText id="ano" value="#{relatorioParecerTriagemMBean.ano}" size="4" maxlength="4"
+									alt="ano" style="width: 20%;" onclick="check('form:checkNumeroAno')"/>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" layout="block" >
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{relatorioParecerTriagemMBean.checkIes}" />
+							</div>
+		
+							<div class="form-grid-3">
+								<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')" />
+								
+								<sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									value="#{relatorioParecerTriagemMBean.ies.nmPessoa}" 
+									valueId="#{relatorioParecerTriagemMBean.ies.id}" 
+			 						onclick="check('form:checkIes')"/>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" layout="block" >
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{relatorioParecerTriagemMBean.checkPrograma}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+								<h:inputText id="programa" style="width: 100%; max-width: 100%;" onclick="check('form:checkPrograma')" 
+									value="#{relatorioParecerTriagemMBean.programa.nome}"/>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" layout="block">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkModalidade" value="#{relatorioParecerTriagemMBean.checkModalidade}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Modalidade:" onclick="check('form:checkModalidade')"/>
+								<h:selectOneMenu id="modalidade" onclick="check('form:checkModalidade')"
+									value="#{relatorioParecerTriagemMBean.modalidade.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioParecerTriagemMBean.modalidades}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" layout="block" >
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkSituacao" value="#{relatorioParecerTriagemMBean.checkSituacao}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Situação:" onclick="check('form:checkSituacao')"/>
+								<h:selectOneMenu id="situacao" onclick="check('form:checkSituacao')"
+									value="#{relatorioParecerTriagemMBean.situacao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioParecerTriagemMBean.situacoes}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" layout="block" >
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAreaAvaliacaoAtual" value="#{relatorioParecerTriagemMBean.checkAreaAvaliacaoAtual}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Área de Avaliação de Destino:" onclick="check('form:checkAreaAvaliacaoAtual')"/>
+								
+								<h:selectOneMenu id="areaAtual" onclick="check('form:checkAreaAvaliacaoAtual')" 
+									value="#{relatorioParecerTriagemMBean.areaAvaliacaoAtual.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{areaAvaliacaoMBean.areasAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" layout="block" >
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox disabled="#{relatorioParecerTriagemMBean.disableAreaOrigem}" id="checkAreaAvaliacaoAnterior" 
+									value="#{relatorioParecerTriagemMBean.checkAreaAvaliacaoAnterior}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Área de Avaliação de Origem:" onclick="check('form:checkAreaAvaliacaoAnterior')"/>
+								
+								<h:selectOneMenu id="areaAnterior" onclick="check('form:checkAreaAvaliacaoAnterior')" 
+									value="#{relatorioParecerTriagemMBean.areaAvaliacaoAnterior.id}" 
+									disabled="#{relatorioParecerTriagemMBean.disableAreaOrigem}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioParecerTriagemMBean.areasAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" layout="block" >
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{relatorioParecerTriagemMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Período de Avaliação:" onclick="check('form:checkPeriodo')"/>
+								
+								<h:selectOneMenu id="periodo" onclick="check('form:checkPeriodo')" 
+									value="#{relatorioParecerTriagemMBean.periodo.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioParecerTriagemMBean.periodosAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup styleClass="form-container" layout="block" >
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkEtapa" value="#{relatorioParecerTriagemMBean.checkEtapa}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Etapa de Avaliação:" onclick="check('form:checkEtapa')"/>
+								
+								<h:selectOneMenu id="etapa" onclick="check('form:checkEtapa')" 
+									value="#{relatorioParecerTriagemMBean.etapa.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{relatorioParecerTriagemMBean.etapasAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<sucupira:exportacaoPDF label="Exportar relatório para:" submit="false" 
+							exibir="#{relatorioParecerTriagemMBean.exibirTipoRelatorio}"
+							radioValue="#{relatorioParecerTriagemMBean.tipoExibicaoRelatorio}"/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{relatorioParecerTriagemMBean.consultar}" style="width: 15%;"/>
+									
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{relatorioParecerTriagemMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+			        </div>
+				</div>
+			</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

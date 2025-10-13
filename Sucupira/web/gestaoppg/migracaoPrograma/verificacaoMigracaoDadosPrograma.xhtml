@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+      xmlns:componenteFormulario="http://java.sun.com/jsf/composite/componenteFormulario"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:a4j="http://richfaces.org/a4j">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li><h:outputText value="Migração de Programa" /></li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							<h:outputText value="Verificação de Migração dos Dados do Programa" />
+						</div>
+						
+						<componenteFormulario:input obrigatorio="true" renderedCheck="false" labelInput="Código" idInput="inputCodigo" 
+							valorInput="#{verificacaoMigracaoDadosProgramaMBean.codigo}" />
+						<componenteFormulario:grupoBotoes acaoBotaoOperacao="#{verificacaoMigracaoDadosProgramaMBean.consulta}" 
+							acaoBotaoCancelar="#{verificacaoMigracaoDadosProgramaMBean.cancelar}" idBotaoCancelar="btCancelar" labelBotaoOperacao="Consultar" 
+							idBotaoOperacao="btConsulta"/>
+						
+						<h:panelGroup rendered="#{empty verificacaoMigracaoDadosProgramaMBean.codigo}">
+						
+							<h:dataTable styleClass="listagem" value="#{executorMigracaoDadosPrograma.executando}" var="executando" 
+								rendered="#{not empty executorMigracaoDadosPrograma.executando}" columnClasses="coluna_titulo,coluna_icone,coluna_icone">
+							
+								<h:column>
+									<f:facet name="header">
+										<h:outputText value="Código" />
+									</f:facet>
+									<h:outputText value="#{executando}" />
+								</h:column>
+							
+								<h:column>
+									<f:facet name="header">
+										<h:outputText value="Status" />
+									</f:facet>
+									<h:graphicImage value="/images/ajax-loader.gif" title="Processando" 
+										rendered="#{!executorMigracaoDadosPrograma.getStatus(executando).isErroProcessamento() and !executorMigracaoDadosPrograma.getStatus(executando).isConcluido()}" />
+									<h:graphicImage value="/images/ico-erro.png" title="Erro no processamento" 
+										rendered="#{executorMigracaoDadosPrograma.getStatus(executando).isErroProcessamento()}" />
+									<h:graphicImage value="/images/ico-sucesso.png" title="Concluído" 
+										rendered="#{executorMigracaoDadosPrograma.getStatus(executando).isConcluido()}" />
+								</h:column>
+								
+								<h:column>
+									<h:link outcome="/gestaoppg/migracaoPrograma/verificacaoMigracaoDadosPrograma.xhtml" >
+										<h:graphicImage value="/images/selecionar.png" />
+										<f:param name="codigo" value="#{executando}" />
+									</h:link>
+								</h:column>
+							</h:dataTable>
+						
+						</h:panelGroup>
+						
+						
+						
+						<h:panelGroup rendered="#{not empty verificacaoMigracaoDadosProgramaMBean.codigo}">
+							<br />
+							<div class="titulo">
+								<h:outputText value="Resultado" />
+							</div>
+							
+							<h:panelGroup rendered="#{verificacaoMigracaoDadosProgramaMBean.msgErro == null}">
+								<h:panelGroup id="status">
+									
+									<h:panelGroup rendered="#{verificacaoMigracaoDadosProgramaMBean.migracao != null}">
+										<componenteVisualizacao:labelValor labelCampo="Instituição de Origem:" valorCampo="#{verificacaoMigracaoDadosProgramaMBean.migracao.iesOrigem.nomeSigla}"/>
+										<componenteVisualizacao:labelValor labelCampo="Programa de Origem:" valorCampo="#{verificacaoMigracaoDadosProgramaMBean.migracao.programaOrigem.descricao}"/>
+										<componenteVisualizacao:labelValor labelCampo="Instituição de Destino:" valorCampo="#{verificacaoMigracaoDadosProgramaMBean.migracao.iesDestino.nomeSigla}"/>
+										<componenteVisualizacao:labelValor labelCampo="Programa de Destino:" valorCampo="#{verificacaoMigracaoDadosProgramaMBean.migracao.programaDestino.descricao}"
+											rendered="#{verificacaoMigracaoDadosProgramaMBean.migracao.tipo == 'FUSAO'}"/>
+										<componenteVisualizacao:labelValor labelCampo="Tipo:" valorCampo="#{verificacaoMigracaoDadosProgramaMBean.migracao.tipo.toString()}"/>
+									</h:panelGroup>
+									
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusMigracao}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusPrograma}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusCurso}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusInstituicao}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusArea}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusLinha}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusFinanciador}"/>
+									<h:panelGroup rendered="#{verificacaoMigracaoDadosProgramaMBean.migracao.tipo != 'FUSAO'}">
+										<br />
+										<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusFormulario}" />
+									</h:panelGroup>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusDisciplina}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusParticipante}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusDocente}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusDiscente}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusTurma}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusProjetoPesquisa}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusProducao}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusProducaoRelevante}"/>
+									<br />
+									<h:outputText escape="false" value="#{verificacaoMigracaoDadosProgramaMBean.statusTrabalho}"/>
+								
+									<a4j:poll id="poll" interval="1000" render="poll status" action="#{verificacaoMigracaoDadosProgramaMBean.getStatusMigracao()}"
+										enabled="#{!verificacaoMigracaoDadosProgramaMBean.erroProcessamento or !verificacaoMigracaoDadosProgramaMBean.concluido}"/>
+								</h:panelGroup>
+							</h:panelGroup>
+							<h:outputText value="#{verificacaoMigracaoDadosProgramaMBean.msgErro}" rendered="#{verificacaoMigracaoDadosProgramaMBean.msgErro != null}" />
+						</h:panelGroup>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

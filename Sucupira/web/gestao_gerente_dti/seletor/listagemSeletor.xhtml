@@ -1,0 +1,76 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:componenteSucupira="http://java.sun.com/jsf/composite/componenteSucupira"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>
+					Seletor de Conteúdo
+				</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:link outcome="/gestao_gerente_dti/seletor/formSeletor" title="Alterar">
+							<h:graphicImage value="/images/adicionar.png"/> 
+							Cadastrar Item de Formulário
+						</h:link>
+					</div>
+				</div>
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							<h:outputText value="Resultado" />
+						</div>
+						
+						<h:dataTable id="listaSeletor" styleClass="listagem" value="#{manutencaoSeletorMBean.seletores}" var="seletor">
+						
+							<h:column>
+								<f:facet name="header">
+									Nome
+								</f:facet>
+								<h:outputText value="#{seletor.nome}" />
+							</h:column>
+						
+							<h:column>
+								<f:facet name="header">
+									Classe Seletor
+								</f:facet>
+								<h:outputText value="#{seletor.classe}" />
+							</h:column>
+						
+							<h:column>
+								<h:commandLink action="#{manutencaoSeletorMBean.ativaDesativaSeletor}">
+									<h:graphicImage value="/images/ico-ativo.png" title="Ativo" rendered="#{empty seletor.dataFim}"/>
+									<h:graphicImage value="/images/ico-inativo.png" title="Inativo" rendered="#{not empty seletor.dataFim}"/>
+									<f:param name="seletor" value="#{seletor.id}"/>
+								</h:commandLink>
+							</h:column>
+						
+							<h:column>
+								<h:link outcome="/gestao_gerente_dti/seletor/formSeletor" title="Alterar" disabled="#{manutencaoSeletorMBean.isDesabilitaAlteracao(seletor.id)}">
+									<h:graphicImage value="/images/alterar.png" title="Alterar" />
+									<f:param name="seletor" value="#{seletor.id}"/>
+								</h:link>
+							</h:column>
+						
+						</h:dataTable>
+						
+						<sucupira:paginacaoListagem valueMBean="#{manutencaoSeletorMBean.controladorPaginacao}" 
+							metodoCarregamentoDados="#{manutencaoSeletorMBean.carregarDadosListagem}" reRender="form:listaSeletor"/>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

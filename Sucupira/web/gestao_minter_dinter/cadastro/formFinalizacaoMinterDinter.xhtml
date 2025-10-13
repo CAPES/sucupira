@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/base_minter_dinter.xhtml">
+		<ui:define name="conteudo_projeto">
+			<div class="titulo-demonstrativo" >
+				Finalização
+			</div>
+			
+			<c:if test="#{!finalizacaoProjetoMinterDinterMBean.existePendencias}">
+				<div style="font-weight: bold; color: #FF0000; text-align: center;">
+					<h:outputText value="Não existem pendências."/>
+				</div>
+			</c:if>
+			
+			<c:forEach var="p" items="#{finalizacaoProjetoMinterDinterMBean.pendencias}">
+				<c:if test="#{p.existePendencia}">
+					<h6 style="border-bottom: 1px dashed #B5B5B5; color: #1695D4;"><h:outputText value="#{p.denominacao}"/></h6>
+					
+					<c:forEach var="mensagem" items="#{p.mensagens}">
+						<div>
+							<h:outputText value="#{mensagem}" escape="false"/>
+						</div>
+					</c:forEach>
+					<br/>
+				</c:if>
+			</c:forEach>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+					<h:commandLink action="#{consultadorPropostaMinterDinterMBean.gerarRelatorio(manutencaoCadastroProjetoMinterDinterMBean.obj,false)}" target="_blank">
+						<img src="#{request.contextPath}/images/relatorio.png" alt="Gerar Relatório" title="Clique aqui para visualizar o relatório deste projeto" />
+						<br />
+						<span>Gerar Relatório</span>
+					</h:commandLink>
+				</div>
+			</div>
+			
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+				
+					<h:commandButton styleClass="btn" style="width: 15%;" value="&lt;&lt; Voltar" action="#{finalizacaoProjetoMinterDinterMBean.voltar}"/>
+					
+					<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" action="#{cadastroProjetoMinterDinterMBean.voltarListagem}"
+						onclick="if(!cancelarOperacao()) return false"/>
+						
+					<h:commandButton styleClass="btn" style="width: 15%;" value="Enviar" action="#{finalizacaoProjetoMinterDinterMBean.enviar}"/>
+				</div>
+			</div>
+			
+		</ui:define>
+	</ui:composition>
+</html>

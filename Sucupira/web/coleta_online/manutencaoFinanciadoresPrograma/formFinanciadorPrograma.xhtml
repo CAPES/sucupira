@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Financiador Programa</li>
+				<li>Vincular Financiador</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo_portal">
+			<h:form id="formCadastro" >
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{manutencaoFinanciadoresProgramaMBean.entrarManutencaoFinanciador}" >
+							<h:graphicImage value="/images/listagem.png" />
+							Listar Financiador
+						</h:commandLink>
+					</div>
+				</div>
+				<br/>
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">	
+						<div class="titulo">
+							Vincular Financiador
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2" style="width:20%;">
+								<b><h:outputLabel value="Programa: " /></b>
+							</div>
+							<div class="form-grid-2" style="width:50%;">
+								<h:outputText value="#{manutencaoFinanciadoresProgramaMBean.obj.programa.descricao}" />
+							</div>
+						</div>
+						
+						<c:if test="#{!manutencaoFinanciadoresProgramaMBean.alteracao}">
+							<div class="form-container">
+								<div class="form-grid-2" style="width: 20%;text-align:left;">
+									<h:outputLabel for="tipoFinanciador" value="Tipo do Financiador"/>
+								</div>
+								<div class="form-grid-1" >	
+									<h:selectOneMenu id="tipoFinanciador" label="tipoFinanciador" value="#{manutencaoFinanciadoresProgramaMBean.idTipoFinanciadorCadastro}">
+										<f:selectItems value="#{manutencaoFinanciadoresProgramaMBean.comboTipoFinanciador}"/>
+										<f:ajax event="change" listener="#{manutencaoFinanciadoresProgramaMBean.resetDadosFinanciador}" render="@form"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</c:if>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio" style="width:20%;">
+								<h:outputLabel value="Financiador: " />
+							</div>
+							
+							<c:if test="#{!manutencaoFinanciadoresProgramaMBean.alteracao}">
+								<div class="form-grid-2" style="width:50%;">
+									<sucupira:autocomplete id="autocompletefinanciador"
+										value="#{manutencaoFinanciadoresProgramaMBean.obj.papelPessoa.pessoa.nmPessoa}"										
+										valueId="#{manutencaoFinanciadoresProgramaMBean.obj.id}"
+										listener="#{manutencaoFinanciadoresProgramaMBean.carregarFinanciador}"
+										completionItemsMethod="#{manutencaoFinanciadoresProgramaMBean.autoCompleteFinanciador}" 
+										reRender=":formCadastro" usaConversation="false" />
+								</div>
+								
+								
+								<div class="form-grid-2" style="width:2%;">
+									<h:graphicImage value="/images/ico-help.png" title="Cadastro destinado para registro de financiadores de projetos de pesquisa e de bolsas declaratórias."/>
+								</div>
+								<div class="form-grid-2" style="width:18%;">
+									<h:commandLink id="btnIniciarSolicitacao" action="#{manutencaoFinanciadoresProgramaMBean.iniciarSolicitacaoNovoFinanciador}">
+										<i>Não encontrou o financiador? Clique para solicitar a inclusão.</i>
+									</h:commandLink>
+								</div>
+							</c:if>
+							
+							<c:if test="#{manutencaoFinanciadoresProgramaMBean.alteracao}">
+								<div class="form-grid-2" style="width:50%;">
+									<h:inputText id="finan" value="#{manutencaoFinanciadoresProgramaMBean.obj.papelPessoa.pessoa.nmPessoa}" disabled="true" />
+								</div>
+							</c:if>			
+						</div>
+						
+						<h:panelGroup layout="block" rendered="#{manutencaoFinanciadoresProgramaMBean.obj.id > 0}">
+						
+							<h:panelGroup layout="block" rendered="#{manutencaoFinanciadoresProgramaMBean.obj.financiadorPessoaJuridica}">
+								<div class="form-container">
+									<div class="form-grid-2" style="width: 20%;">
+										<b>Fantasia: </b>
+									</div>
+									<div class="form-grid-3">
+										<h:outputLabel value="#{manutencaoFinanciadoresProgramaMBean.obj.pessoa.nmFantasiaPessoaJuridica}" />
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-2" style="width: 20%;">
+										<b><h:outputText value="#{manutencaoFinanciadoresProgramaMBean.obj.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}" />:</b>
+									</div>
+									<div class="form-grid-2" >
+										<h:outputText value="#{manutencaoFinanciadoresProgramaMBean.obj.pessoa.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}" />
+									</div>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-2" style="width:20%;">
+										<b>Status Jurídico:</b>
+									</div>
+									<div class="form-grid-2">
+										<h:outputText value="#{manutencaoFinanciadoresProgramaMBean.obj.pessoa.denominacaoCsStatusJuridico}" />
+									</div>
+								</div>	
+									
+								<div class="form-container">
+									<div class="form-grid-2" style="width:20%;">
+										<b>Tipo de Natureza Jurídica:</b>
+									</div>
+									<div class="form-grid-2" style="width: 50%;">
+										<h:outputText value="#{manutencaoFinanciadoresProgramaMBean.obj.pessoa.naturezaJuridica.tipoNaturezaJuridica.nmTipoNaturezaJuridica}" />
+									</div>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-2 obrigatorio" style="width:20%;">
+										<b>Natureza Jurídica:</b>
+									</div>
+									<div class="form-grid-2" style="width: 50%;">
+										<h:outputText value="#{manutencaoFinanciadoresProgramaMBean.obj.pessoa.naturezaJuridica.nmNaturezaJuridica}" />
+									</div>
+								</div>						
+								<div class="form-container">
+									<div class="form-grid-2" style="width:20%;">
+										<b>País:</b>
+									</div>
+									<div class="form-grid-2">
+										<h:outputText value="#{manutencaoFinanciadoresProgramaMBean.obj.pessoa.pais.nmPais}" />
+									</div>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-2" style="width:20%;">
+										<b>Site:</b>
+									</div>
+									<div class="form-grid-2">
+										<h:outputText value="#{manutencaoFinanciadoresProgramaMBean.obj.pessoa.enderecoUrl.dsUrl}" />
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup layout="block" rendered="#{manutencaoFinanciadoresProgramaMBean.obj.financiadorPessoaFisica}">
+								<div class="form-container">
+									<div class="form-grid-2" style="width: 20%;">
+										<b><h:outputText value="#{manutencaoFinanciadoresProgramaMBean.obj.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}" />:</b>
+									</div>
+									<div class="form-grid-2" >
+										<h:outputText value="#{manutencaoFinanciadoresProgramaMBean.obj.pessoa.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}" />
+									</div>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-2" style="width:20%;">
+										<b>País:</b>
+									</div>
+									<div class="form-grid-2">
+										<h:outputText value="#{manutencaoFinanciadoresProgramaMBean.obj.pessoa.pais.nmPais}" />
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-2" style="width:20%;">
+										<b>E-mail:</b>
+									</div>
+									<div class="form-grid-2">
+										<h:outputText value="#{manutencaoFinanciadoresProgramaMBean.obj.pessoa.correioEletronico.dsCorreioEletronico}" />
+									</div>
+								</div>
+							</h:panelGroup>
+						
+						
+							<br/>
+							
+							<h:panelGroup layout="block"  id="programasFomento">
+								<div class="form-container">
+									
+									<div class="form-grid-4">
+										<h:messages for="add_programa_fomento" errorClass="mensagem erro"/>
+									</div>
+									<div class="form-grid-4">
+										<h:messages for="alterar_programa_fomento" errorClass="mensagem erro"/>
+									</div>
+									
+									<div class="form-grid-2 obrigatorio" style="width: 20%;">
+										<h:outputLabel value="Programa de Fomento: " />
+									</div>
+									<div class="form-grid-2" style="width:40%;">	
+										<h:selectOneMenu id="comboProgramaFomento" value="#{manutencaoFinanciadoresProgramaMBean.programaFinanciador.idProgramaFomento}"
+											rendered="#{!manutencaoFinanciadoresProgramaMBean.obj.financiadorCapes}">	
+											<f:selectItem itemValue="0" itemLabel="--SELECIONE--" />
+											<f:selectItems value="#{manutencaoFinanciadoresProgramaMBean.comboProgramaFomentoExterno}" />
+										</h:selectOneMenu>
+										<h:selectOneMenu id="programaFinanciadorCapesJuridica" value="#{manutencaoFinanciadoresProgramaMBean.programaFinanciador.idProgramaFomento}"
+											rendered="#{manutencaoFinanciadoresProgramaMBean.obj.financiadorCapes}">
+											<f:selectItem itemValue="0" itemLabel="--SELECIONE--" />
+											<f:selectItems value="#{manutencaoFinanciadoresProgramaMBean.comboProgramaFomentoCapes}" />
+										</h:selectOneMenu>
+									</div>
+								
+									<h:panelGroup id="panel_add_fomento" rendered="#{!manutencaoFinanciadoresProgramaMBean.alterarProgramaFomento}">
+										<div class="form-grid-1" style="width:10%">
+											<h:commandLink alt="Adicionar Programa de Fomento"  style="width: 3%;" id="add_programa_fomento">	
+												<a4j:ajax listener="#{manutencaoFinanciadoresProgramaMBean.addProgramaFomento}" render="programasFomento" execute="programasFomento"/>													
+												<h:graphicImage url="/images/adicionar.png"/>
+											</h:commandLink>
+										</div>
+										
+										<div class="form-grid-2" style="width:20%;">
+											<h:commandLink action="#{solicitacaoProgramaFomentoExternoMBean.iniciarSolicitacaoComFinanciador(manutencaoFinanciadoresProgramaMBean.obj.id)}" 
+													id="addFinanCaps" rendered="#{!manutencaoFinanciadoresProgramaMBean.obj.financiadorCapes}">
+												<i>Não encontrou o Programa de Fomento Externo? Clique para solicitar a inclusão.</i>
+											</h:commandLink>
+										</div>
+									</h:panelGroup>
+									
+									<h:panelGroup id="panel_alterar_fomento" rendered="#{manutencaoFinanciadoresProgramaMBean.alterarProgramaFomento}">
+										<div class="form-container">
+											<div class="form-grid-4" align="center">
+												<h:commandButton styleClass="btn" id="alterar_programa_fomento" value="Alterar" >
+													<f:ajax execute="@form" render="programasFomento botoes_vincular_cancelar" listener="#{manutencaoFinanciadoresProgramaMBean.alterarProgramaFomento}" />
+												</h:commandButton>
+												&nbsp;
+												<h:commandButton  styleClass="btn" id="btnCancelarAlterarFomento" value="Cancelar" onclick="return cancelarOperacao();" >
+													<f:ajax execute="panel_alterar_fomento" render="programasFomento botoes_vincular_cancelar" listener="#{manutencaoFinanciadoresProgramaMBean.cancelarAlterarProgramaFomento}" />
+												</h:commandButton>
+											</div>
+										</div>
+									</h:panelGroup>
+								</div>
+								
+								<br/>
+								
+								<div class="form-grid-4" style="width:73%; padding-left:12%;" >
+									<c:if test="#{not empty manutencaoFinanciadoresProgramaMBean.obj.programasFinanciador}">
+										<div class="area-legendas">
+											<span>
+		        								<h:outputText value="Legenda:"/>
+		        							</span>
+											<span>
+												<h:graphicImage value="/images/remover.png"/>: Remover Programa de Fomento
+											</span>
+											
+											<h:panelGroup layout="block" rendered="#{manutencaoFinanciadoresProgramaMBean.possuiProgramaFomentoNaoInformado}">
+												<span>
+													<h:graphicImage value="/images/alterar.png"/>: Alterar Programa de Fomento
+												</span>
+											</h:panelGroup>
+										</div>
+										<br/>
+										<div class="conteudo-painel">
+											<div class="titulo">
+												Programas de Fomento Selecionados
+											</div>
+											<table class="listagem">
+												<c:forEach items="#{manutencaoFinanciadoresProgramaMBean.obj.programasFinanciador}" var="programaFomento">
+													<tr>
+														<td>
+															<h:outputText value="#{programaFomento.nomeProgramaFomento}" />
+														</td>
+														
+														<td style="width:1%;">
+															<h:commandLink onclick="return removerInformacao();" rendered="#{manutencaoFinanciadoresProgramaMBean.obj.financiadorCapes}"
+																action="#{manutencaoFinanciadoresProgramaMBean.removeProgramaFomento(programaFomento.programaCapes.id)}" >
+																<h:graphicImage title="Remover Programa de Fomento" value="/images/remover.png"/>
+															</h:commandLink>
+															
+															<h:commandLink onclick="return removerInformacao();" rendered="#{!manutencaoFinanciadoresProgramaMBean.obj.financiadorCapes}"
+																action="#{manutencaoFinanciadoresProgramaMBean.removeProgramaFomento(programaFomento.programaExterno.id)}" >
+																<h:graphicImage title="Remover Programa de Fomento" value="/images/remover.png"/>
+															</h:commandLink>
+														</td>
+														
+														<h:panelGroup layout="block" rendered="#{programaFomento.programaCapes.id == 0 and programaFomento.programaExterno.id == 0}">
+															<td style="width:1%;">
+																<h:commandLink>
+																	<f:param name="id_programa_financiador" value="#{programaFomento.id}" />
+																	<f:ajax execute="@form" listener="#{manutencaoFinanciadoresProgramaMBean.preAlterarProgramaFomento}" render="programasFomento botoes_vincular_cancelar"/>
+																	<h:graphicImage title="Alterar Programa de Fomento" value="/images/alterar.png"/>
+																</h:commandLink>
+															</td>
+														</h:panelGroup>
+													</tr>
+												</c:forEach>
+											</table>
+										</div>
+									</c:if>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<h:panelGroup id="botoes_vincular_cancelar">
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="btnVincular" value="Vincular" action="#{manutencaoFinanciadoresProgramaMBean.cadastrar}" 
+											rendered="#{!manutencaoFinanciadoresProgramaMBean.alterarProgramaFomento}"/>
+									&nbsp;
+									<h:commandButton  styleClass="btn" id="btnCancelar" value="Cancelar" onclick="return cancelarOperacao();"
+										action="#{manutencaoFinanciadoresProgramaMBean.cancelar}" 
+										rendered="#{!manutencaoFinanciadoresProgramaMBean.alterarProgramaFomento}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Indicadores</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<c:if test="#{!indicadoresMBean.coordenador}">
+						<div class="area-legendas destaque">
+							<h:commandLink id="listarFichas" action="#{indicadoresMBean.preCadastrar}" >
+								<h:graphicImage value="/images/listagem.png"/>
+									Cadastrar Indicador
+							</h:commandLink>
+						</div>
+					</c:if>
+				</div>
+			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkNome" value="#{indicadoresMBean.checkNome}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel for="nome" value="Nome" onclick="check('form:checkNome')"/>	
+									<h:inputText id="nome" onclick="check('form:checkNome')" value="#{indicadoresMBean.nome}" maxlength="255"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkCategoria" value="#{indicadoresMBean.checkCategoria}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Categoria" onclick="check('form:checkCategoria')"/>
+									<h:selectOneMenu id="categoria" onclick="check('form:checkCategoria')"
+										value="#{indicadoresMBean.categoria.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{indicadoresMBean.categorias}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkSituacao" value="#{indicadoresMBean.checkSituacao}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Situacao" onclick="check('form:checkSituacao')"/>
+									<h:selectOneMenu id="situacao" onclick="check('form:checkSituacao')"
+										value="#{indicadoresMBean.tipoSituacao.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{indicadoresMBean.situacoes}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+														
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+										action="#{indicadoresMBean.consultar}" style="width: 15%;"/>
+										
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+										action="#{indicadoresMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" styleClass="grid_16 painel azul" rendered="#{not empty indicadoresMBean.indicadores}">
+					<div class="conteudo-painel">
+					
+						<div class="area-legendas">
+							<span>
+		        				<h:outputText value="Legenda:"/>
+		        			</span>
+		        			<c:if test="#{!indicadoresMBean.coordenador}">
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover
+								</span>
+							</c:if>
+							<c:if test="#{indicadoresMBean.coordenador}">
+								<span>
+									<h:graphicImage value="/images/selecionar.png"/>: Selecionar
+								</span>
+							</c:if>
+						</div>
+						
+						<table class="listagem tablesorter" >
+							<caption>Indicadores</caption>
+							<thead>
+								<tr>
+									<th>Nome</th>
+									<th>Categoria</th>
+									<th>Situação</th>							
+									<c:if test="#{!indicadoresMBean.coordenador}">
+										<th width="1%"/>
+										<th width="1%"/>
+										<th width="1%"/>
+									</c:if>
+									<c:if test="#{indicadoresMBean.coordenador}">
+										<th width="1%"/>
+									</c:if>
+									
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat var="i" value="#{indicadoresMBean.indicadores}">
+									<tr>
+										<td>
+											<h:outputText value="#{i.nome}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{i.categoria.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{i.situacaoAtual.tipo.nome}"/>
+										</td>									
+										<c:if test="#{!indicadoresMBean.coordenador}">
+											<td width="1%">
+												<h:commandLink action="#{indicadoresMBean.visualizar(i)}">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:commandLink>
+											</td>
+											
+											<td width="1%">
+												<h:commandLink action="#{indicadoresMBean.preAlterar(i)}" rendered="#{!i.publicado}">
+													<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar" />
+												</h:commandLink>												
+												<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar" rendered="#{i.publicado}" />																						
+											</td>
+											
+											<td width="1%">
+												<h:commandLink action="#{indicadoresMBean.remover(i)}" onclick="if(!removerInformacao()) return false" rendered="#{!i.publicado}" >
+													<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" />
+												</h:commandLink>
+												<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover" rendered="#{i.publicado}"/>
+											</td>
+										</c:if>
+										<c:if test="#{indicadoresMBean.coordenador}">
+											<td width="1%">
+												<h:commandLink action="#{indicadoresMBean.preAvaliarCoordenador(i)}">
+													<h:graphicImage value="/images/selecionar.png" alt="Selecionar" title="Selecionar"/>													
+												</h:commandLink>											
+											</td>
+										</c:if>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+			        </div>
+				</h:panelGroup>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

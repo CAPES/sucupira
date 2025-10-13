@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:trabalhoConclusao="http://java.sun.com/jsf/composite/trabalhoConclusao">
+
+	<ui:composition template="/coleta_online/manutencaoTrabalhoConclusao/forms/baseFormTrabalhoConclusao.xhtml">
+	
+		<ui:define name="navigationTabs">
+			<trabalhoConclusao:navigationTabs nrAbaAtual="2"/>
+		</ui:define>
+		
+		<ui:define name="formContent">
+			<div class="form-container">
+				<div class="form-grid-2 obrigatorio"  style="width:95%;">
+					<h:outputLabel value="Resumo" />
+					<h:inputTextarea id="resumoa" value="#{manutencaoTrabalhoConclusaoMBean.obj.txResumo}" rows="10" 
+						onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdCaracteresResumo');"
+						onkeyup="limitarCampo(this, 32000;contarCaracteres(this, 'qtdCaracteresResumo');" 
+						onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdCaracteresResumo');"/>
+						Quantidade de caracteres digitados:
+						<span id="qtdCaracteresResumo">0</span>/32000
+				</div>
+			</div>
+			<div class="form-container">
+				
+				<h:graphicImage value="/images/ico-help.png" title="Inserir a palavra-chave com ; ou enter."
+						 height="16px" width="16px" style="margin-top: 10px;" />
+				<div class="form-grid-1 obrigatorio" style="width:10%;"> 
+					<label>Palavras-chave</label>
+				</div>
+				
+				<div class="form-grid-2 " style="width:95%;">
+					<h:inputText id="palavraschave" value="#{manutencaoTrabalhoConclusaoMBean.obj.txPalavraChave}" maxlength="500"/>
+					<div class="markuppalavraschave" >
+					</div>
+				</div>
+			</div> 
+			<div class="form-container"> 
+				<div class="form-grid-2 obrigatorio"  style="width:95%;"> 
+					<h:outputLabel value="Abstract" />
+					<h:inputTextarea id="abstract" value="#{manutencaoTrabalhoConclusaoMBean.obj.txAbstract}" rows="10"
+						onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdCaracteres');"
+						onkeyup="limitarCampo(this, 32000;contarCaracteres(this, 'qtdCaracteres');" 
+						onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdCaracteres');"/>
+						Quantidade de caracteres digitados:
+						<span id="qtdCaracteres">0</span>/32000
+				</div>
+			</div>
+			<div class="form-container" >
+				<h:graphicImage value="/images/ico-help.png" title="Inserir a keyword com ; ou enter"
+						 height="16px" width="16px" style="margin-top: 10px;" />
+				<div class="form-grid-1 obrigatorio" style="width:7%;"> 
+					<h:outputLabel value="Keywords" />
+				</div>
+				<div class="form-grid-2" style="width:95%;">
+					<h:inputText id="keywords" value="#{manutencaoTrabalhoConclusaoMBean.obj.txKeyword}" title="Keywords" maxlength="500"/>
+					<div class="markupkeywords"> 
+						
+					</div>
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-2" style="width:14%;">
+					<h:outputLabel value="Volume" />
+					<h:inputText id="volume" value="#{manutencaoTrabalhoConclusaoMBean.obj.qtVolume}" maxlength="10" />
+				</div>
+				<div class="form-grid-2" style="width:14%;">
+					<h:outputLabel value="Páginas" />
+					<h:inputText id="paginas" value="#{manutencaoTrabalhoConclusaoMBean.obj.qtPagina}" alt="9999999999" />
+				</div>
+				<div class="form-grid-2 obrigatorio" style="width:25%;">
+					<h:outputLabel value="Idioma" />
+					<h:selectOneMenu id="idioma" value="#{manutencaoTrabalhoConclusaoMBean.obj.idioma.id}">
+						<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+						<f:selectItems value="#{manutencaoTrabalhoConclusaoMBean.allIdiomas}"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-2" style="width:95%;">
+				<h:outputLabel value="Biblioteca depositária" />
+					<h:inputText styleClass="noclass" id="biblioteca" value="#{manutencaoTrabalhoConclusaoMBean.obj.dsBibliotecaDepositaria}" maxlength="255" />
+				</div>
+			</div>
+				<script>
+					$('#palavraschave').inputosaurus({
+						outputDelimiter : ';',
+						change : function(ev){
+							$('#markuppalavraschave').val(ev.target.value);
+						}
+					});
+
+					$('#keywords').inputosaurus({
+						outputDelimiter : ';',
+						change : function(ev){
+							$('#markupkeywords').val(ev.target.value);
+						}
+					});
+					
+					$('.markup').on('click', 'a', function(ev){ $(ev.currentTarget).next('div').toggle(); });
+				</script>
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<trabalhoConclusao:navigationButtons nrAbaAtual="2"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

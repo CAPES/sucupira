@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Resultados</li>
+				<li>Avaliação de Programas</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel" style="overflow: inherit">
+					<h:form id="form">	
+						<h:panelGroup rendered="#{consultadorRecursoInstanciaSuperiorMBean.solicitaRecursoAtivo}">
+						<div class="area-legendas">
+							<span>
+				        		<h:outputText value="Legenda:"/>
+				        	</span>
+							<span>
+								<h:graphicImage value="/images/relatorio.png"/>: Gerar Relatório da Ficha
+								<h:graphicImage value="/images/selecionar.png"/>: Solicitar Reconsideração
+								<h:graphicImage value="/images/icones/gestao_mat_avaliacao2.png"/>: Solicitar Recurso à Instância Superior
+								<br /><br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<h:graphicImage value="/images/icones/gestao_mat_avaliacao.png"/>: Recurso Enviado à Presidência
+								<h:graphicImage value="/images/icones/recurso_enviado.png"/>: Recurso Enviado à Pró-reitoria
+								<h:graphicImage value="/images/icones/recurso_negado.png"/>: Recurso Recusado pela Pró-reitoria
+							</span>
+						</div>
+						</h:panelGroup>
+						<h:panelGroup layout="block" rendered="#{empty publicarResultadoMBean.fichasAvaliacao}">
+							<table class="listagem">
+								<caption>Resultados da Avaliação</caption>
+								<tr>
+								   <td><i>Não existem avaliações com resultado publicado.</i></td>
+								</tr>  
+							</table>
+						</h:panelGroup>
+					
+						<h:panelGroup layout="block" rendered="#{not empty publicarResultadoMBean.fichasAvaliacao}">
+						
+							<table class="listagem">
+								
+								<caption>Resultados da Avaliação</caption>
+								
+								<thead class="header">
+									<tr>
+										<th class="header">Período de Avaliação</th>
+										<th class="header">Programa</th>
+										<th class="header">Instituição de Ensino</th>
+										<th class="header">Área de Avaliação</th>
+										<th class="header">Modalidade</th>
+										<th/>
+										<th/>
+										<h:panelGroup rendered="#{consultadorRecursoInstanciaSuperiorMBean.solicitaRecursoAtivo}">
+										<th/>
+										<th class="header" style="text-align: center;">Data de Envio do Recurso</th>
+										</h:panelGroup>
+										
+									</tr>
+								</thead>
+								<ui:repeat var="f" value="#{publicarResultadoMBean.fichasAvaliacao}">
+								
+									<tr>
+										<td>
+											<h:outputText value="#{f.preenchimentoFicha.fichaAvaliacao.etapa.periodoAvaliacao.nmPeriodoAvaliacao}" />
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.nomePrograma}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.instituicaoEnsino}"/>
+										</td>
+									
+										<td>
+											<h:outputText value="#{f.areaAvaliacao}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.modalidade}"/>
+										</td>
+										
+										<td style="width: 1%;">
+											<h:commandLink action="#{preenchimentoFichaAvaliacaoMBean.gerarRelatorio(f, false)}" target="_blank">
+												<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+											</h:commandLink>
+										</td>
+										<td style="width: 1%;">
+											<h:panelGroup rendered="#{publicarResultadoMBean.permiteReconsideracao(f)}">
+												<h:commandLink action="#{reconsideracaoMBean.selecionar(f)}" >
+													<h:graphicImage value="/images/selecionar.png" alt="Solicitar Reconsideração" title="Solicitar Reconsideração"/>
+												</h:commandLink>
+											</h:panelGroup>
+								
+											<h:panelGroup rendered="#{not publicarResultadoMBean.permiteReconsideracao(f)}">
+												<h:commandLink disabled="true">
+													<h:graphicImage value="/images/selecionar_off.png" alt="Solicitar Reconsideração" title="Solicitar Reconsideração"/>
+												</h:commandLink>
+											</h:panelGroup>
+										</td>
+										<h:panelGroup rendered="#{consultadorRecursoInstanciaSuperiorMBean.solicitaRecursoAtivo}">
+										<td style="width: 1%;">
+										<h:panelGroup rendered="true"><!-- #{consultadorRecursoInstanciaSuperiorMBean.permiteRecurso(f)} -->
+											<h:panelGroup rendered="#{not consultadorRecursoInstanciaSuperiorMBean.existeRecurso(f)}">
+												<h:commandLink action="#{consultadorRecursoInstanciaSuperiorMBean.selecionar(f)}" >
+													<h:graphicImage value="/images/icones/gestao_mat_avaliacao2.png" alt="Solicitar Recurso" title="Solicitar Recurso"/>
+												</h:commandLink>
+											</h:panelGroup>
+											<h:panelGroup rendered="#{consultadorRecursoInstanciaSuperiorMBean.possuiRecurso and not consultadorRecursoInstanciaSuperiorMBean.recursoAprovado and not consultadorRecursoInstanciaSuperiorMBean.recursoRecusado}">
+												<h:commandLink action="#{consultadorRecursoInstanciaSuperiorMBean.selecionar(f)}">
+													<h:graphicImage value="/images/icones/recurso_enviado.png" alt="Recurso Enviado a Pró-reitoria" title="Recurso Enviado a Pró-reitoria"/>
+												</h:commandLink>
+											</h:panelGroup>
+								
+											<h:panelGroup rendered="#{consultadorRecursoInstanciaSuperiorMBean.possuiRecurso and consultadorRecursoInstanciaSuperiorMBean.recursoAprovado}">
+												<h:commandLink action="#{consultadorRecursoInstanciaSuperiorMBean.selecionar(f)}">
+													<h:graphicImage value="/images/icones/gestao_mat_avaliacao.png" alt="Recurso Enviado a Presidência" title="Recurso Enviado a Presidência"/>
+												</h:commandLink>
+											</h:panelGroup>
+											<h:panelGroup rendered="#{consultadorRecursoInstanciaSuperiorMBean.possuiRecurso and consultadorRecursoInstanciaSuperiorMBean.recursoRecusado}">
+												<h:commandLink action="#{consultadorRecursoInstanciaSuperiorMBean.selecionar(f)}">
+													<h:graphicImage value="/images/icones/recurso_negado.png" alt="Recurso Recusado pela Pró-reitoria" title="Recurso Recusado pela Pró-reitoria"/>
+												</h:commandLink>
+											</h:panelGroup>
+										</h:panelGroup>
+										<h:panelGroup rendered="false"><!-- #{not consultadorRecursoInstanciaSuperiorMBean.permiteRecurso(f)} -->
+											<h:commandLink disable="true">
+														<h:graphicImage value="/images/icones/gestao_mat_avaliacao2_off.png" alt="Solicitar Recurso" title="Solicitar Recurso"/>
+													</h:commandLink>
+											</h:panelGroup>
+										</td>
+										<td>
+											<h:outputText value="#{consultadorRecursoInstanciaSuperiorMBean.recurso.dataRecurso}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</td>
+										</h:panelGroup>
+									</tr>
+								</ui:repeat>
+							</table>
+						
+						</h:panelGroup>
+					
+						<br />
+						
+						<h:panelGroup layout="block" rendered="#{empty publicarResultadoMBean.fichasReconsideracao}">
+							<table class="listagem">
+								<caption>Resultados da Reconsideração</caption>
+								<tr>
+								   <td><i>Não existem reconsiderações da avaliação de programa com resultado publicado.</i></td>
+								</tr>  
+							</table>
+						</h:panelGroup>
+					
+						<h:panelGroup layout="block" rendered="#{not empty publicarResultadoMBean.fichasReconsideracao}">
+						
+							<table class="listagem">
+								
+								<caption>Resultados da reconsideração</caption>
+								
+								<thead class="header">
+									<tr>
+										<th class="header">Período de Avaliação</th>
+										<th class="header">Programa</th>
+										<th class="header">Instituição de Ensino</th>
+										<th class="header">Área de Avaliação</th>
+										<th class="header">Modalidade</th>
+										<th/>
+									</tr>
+								</thead>
+								<ui:repeat var="f" value="#{publicarResultadoMBean.fichasReconsideracao}">
+								
+									<tr>
+										<td>
+											<h:outputText value="#{f.preenchimentoFicha.fichaAvaliacao.etapa.periodoAvaliacao.nmPeriodoAvaliacao}" />
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.nomePrograma}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.instituicaoEnsino}"/>
+										</td>
+									
+										<td>
+											<h:outputText value="#{f.areaAvaliacao}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.modalidade}"/>
+										</td>
+										
+										<td style="width: 1%;">
+											<h:commandLink action="#{consultadorReconsideracaoMBean.gerarRelatorio(f, false)}" target="_blank">
+												<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+											</h:commandLink>
+										</td>										
+									</tr>
+								</ui:repeat>
+							</table>
+						
+						</h:panelGroup>
+					</h:form>
+				</div>
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

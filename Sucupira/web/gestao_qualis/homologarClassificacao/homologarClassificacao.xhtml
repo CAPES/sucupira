@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Qualis Periódico</li>
+				<li>Homologar Classificações</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+			        		<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="producao" value="Tipo de Produção"/>
+								<h:selectOneMenu id="producao" label="producao" value="#{homologarClassificacaoMBean.subtipoProducao.id}"
+									valueChangeListener="#{homologarClassificacaoMBean.selecionaSubtipoProducao}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{tipoProducaoQualisMBean.subtiposProducao}"/>
+									<f:ajax event="change" execute="@form" render="@form"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+							</div>
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="evento" value="Evento de Classificação"/>
+								<h:selectOneMenu id="evento" label="evento" value="#{homologarClassificacaoMBean.evento.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{homologarClassificacaoMBean.eventos}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+					
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIssn" value="#{homologarClassificacaoMBean.checkIssn}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel for="issn" value="ISSN" onclick="check('form:checkIssn')"/>
+								<sucupira:inputIssn id="issn" onclick="check('form:checkIssn')" value="#{homologarClassificacaoMBean.issn}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkTitulo" value="#{homologarClassificacaoMBean.checkTitulo}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel for="titulo" value="Título" onclick="check('form:checkTitulo')"/>	
+								<h:inputText id="titulo" onclick="check('form:checkTitulo')" value="#{homologarClassificacaoMBean.titulo}" maxlength="255"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">						
+								<br/>
+								<h:selectBooleanCheckbox id="checkEstrato" value="#{homologarClassificacaoMBean.checkEstrato}"/>
+							</div>
+							<div class="form-grid-1" style="width: 15%;">
+								<h:outputLabel for="estrato" value="Estrato" onclick="check('form:checkEstrato')"/>
+								<h:selectOneMenu id="estrato" onclick="check('form:checkEstrato')"
+									value="#{homologarClassificacaoMBean.estrato.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{homologarClassificacaoMBean.estratosConsulta}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodico" value="#{homologarClassificacaoMBean.checkPeriodico}"/>
+							</div>
+							<div class="form-grid-1" style="width: 15%;">
+								<h:outputLabel for="periodico" value="Periódico" onclick="check('form:checkPeriodico')"/>
+								<h:selectOneMenu id="periodico" onclick="check('form:checkPeriodico')"
+									value="#{homologarClassificacaoMBean.periodico}">
+									<f:selectItems value="#{homologarClassificacaoMBean.simNao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">						
+								<br/>
+								<h:selectBooleanCheckbox id="unificados" value="#{homologarClassificacaoMBean.buscaUnificados}"/>
+							</div>
+							<div class="form-grid-1" style="width: 30%;">
+								<br/>
+								<h:outputLabel value="Trazer apenas os veículos unificados." />
+							</div>
+						</div>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar" style="width: 15%;"
+									value="Consultar" action="#{homologarClassificacaoMBean.consultar}"/>
+										
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" style="width: 15%;" immediate="true"
+									action="#{homologarClassificacaoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>		
+						</div>
+						
+						<a4j:region>
+							<a4j:poll id="poll" render="grid, poll, legenda" enabled="#{homologarClassificacaoMBean.ativo}" interval="3000"/>
+						</a4j:region>
+						
+						<h:panelGroup id="listaClassificacoes">
+							<h:panelGroup rendered="#{not empty homologarClassificacaoMBean.classificacoes}">
+								<br/>
+								<div class="form-container">
+									<div class="conteudo-painel" id="legendas" style="padding-left: 0; padding-right: 0; border: 0;border-radius: 0;">
+										<div id="bloco"/>
+										
+										<div class="nav-container">
+											<div class="area-legendas" style="text-align: center;">
+												<span>
+													<h:outputText value="Legenda:"/>
+												</span>
+												<span>
+													<h:graphicImage value="/images/branch_element.png" /> Remover unificação
+												</span>
+											</div>
+											
+											<h:panelGroup id="legenda" styleClass="area-legendas destaque">
+												<h:commandLink action="#{homologarClassificacaoMBean.unificarPeriodicos}" 
+													onclick="return confirm('Deseja realmente realizar a unificação dos periódicos?')">
+													<h:graphicImage value="/images/unificacao.png"/> Unificar Periódicos 
+												</h:commandLink>
+												
+												<h:commandLink action="#{homologarClassificacaoMBean.aceitarSugestoesComissao}" 
+													onclick="return confirm('${homologarClassificacaoMBean.mensagemAlertaSugestao}')">
+													<h:graphicImage value="/images/ico-ativo.png"/> Aceitar Sugestões da Comissão 
+												</h:commandLink>
+											
+												<h:graphicImage style="width:20px;" value="/images/lupa.png"/> 
+												<h:link outcome="/gestao_qualis/homologarClassificacao/estatisticaClassificacao?popup=true" rel="_blank" value="Verificar Índices"
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false"/>
+												
+												<h:commandLink action="#{homologarClassificacaoMBean.exportarArquivo}" rendered="#{!homologarClassificacaoMBean.ativo}">
+													<h:graphicImage value="/images/xls.gif"/>
+													Exportar Arquivo de Classificação 
+												</h:commandLink>
+												
+												<h:panelGroup rendered="#{homologarClassificacaoMBean.ativo}">
+													<div class="mensagem aviso">
+														#{homologarClassificacaoMBean.mensagemAviso}
+													</div>
+													<h:graphicImage value="/images/ajax-loader.gif"/> Exportando Arquivo de Classificação
+												</h:panelGroup>
+											</h:panelGroup>
+											
+											<h:panelGroup id="consideraPeriodicos">
+												<div class="area-legendas destaque">
+													<h:commandLink value="Clique aqui para considerar todos desta página como NÃO periódico" rendered="#{homologarClassificacaoMBean.considerarTodosPeriodicos}"
+														onclick="return confirm('Você irá perder os estratos já informados nas classificações desta página. Deseja realmente considerar todos os veículos como NÃO periódicos?')">
+														<f:ajax event="click" execute="@this" render="consideraPeriodicos formConsulta" listener="#{homologarClassificacaoMBean.selecionarTodosVeiculosPeriodicos}"/>
+													</h:commandLink>
+													<h:commandLink value="Clique aqui para considerar todos desta página como periódico" rendered="#{!homologarClassificacaoMBean.considerarTodosPeriodicos}">
+														<f:ajax event="click" execute="@this" render="consideraPeriodicos formConsulta" listener="#{homologarClassificacaoMBean.selecionarTodosVeiculosPeriodicos}"/>
+													</h:commandLink>
+												</div>
+											</h:panelGroup>
+											
+											<h:panelGroup id="grid">
+												<h:panelGroup styleClass="area-legendas destaque" rendered="#{homologarClassificacaoMBean.relatorioPronto}">
+													<h:commandLink value="Clique aqui para realizar o download do arquivo de classificação" action="#{homologarClassificacaoMBean.realizarDownload}"/>
+												</h:panelGroup>
+											</h:panelGroup>
+											
+											<table class="listagem">
+												<caption>Periódicos</caption>
+												<thead>
+													<tr style="text-align: left;">
+														<th style="width: 3%;"></th>
+														<th style="width: 7%;">ISSN</th>
+														<th style="width: 38%;">Título</th>
+														<th style="width: 14%;">Tipo de Produção</th>
+														<th style="width: 8%;">Comissão</th>
+														<th style="width: 14%;">Estrato</th>
+														<th style="width: 7%;">Considera Periódico</th>
+													</tr>
+												</thead>
+											</table>
+										</div> 
+									</div>
+									<h:panelGroup layout="block" id="formConsulta">
+										<table class="listagem">
+											<tbody>
+												<c:forEach var="c" items="#{homologarClassificacaoMBean.classificacoes}">
+													<tr>
+														<td style="width: 3%;">
+															<h:selectBooleanCheckbox value="#{c.veiculo.selecionado}" rendered="#{!c.veiculo.unificado}">
+																<f:ajax listener="#{homologarClassificacaoMBean.selecionaClassificacao(c)}" execute="@this" render="@this"/>
+															</h:selectBooleanCheckbox>
+															<h:commandLink action="#{homologarClassificacaoMBean.desunificarPeriodicos(c)}" rendered="#{c.veiculo.unificado}"
+																onclick="return confirm('Deseja realmente remover a unificação dos periódicos?')">
+																<h:graphicImage value="/images/branch_element.png" title="Remover unificação"/>
+															</h:commandLink>
+														</td>
+														<td style="width: 7%;">
+															<h:outputText value="#{c.veiculo.descricaoIdentificadorListagem}" escape="false"/>
+															<br/>
+															<h:outputText value="#{c.veiculo.descricaoIdentificadoresVeiculosUnificados}" rendered="#{c.veiculo.unificado}" escape="false"/>
+														</td>
+														
+														<td style="width: 40%;">
+															<h:outputText value="#{c.veiculo.titulo}"/>
+															<br/>
+															<h:outputText value="#{c.veiculo.descricaoVeiculosUnificados}" rendered="#{c.veiculo.unificado}" escape="false"/>
+														</td>
+														
+														<td style="width: 15%;">
+															<h:outputText value="#{c.subtipoProducao.nome}"/>
+														</td>
+														
+														<td style="width: 8%; text-align: center;">
+															<h:outputText value="#{c.notaComissao}"/>
+														</td>
+														
+														<td style="width: 14%; text-align: center;">
+															<h:selectOneMenu value="#{c.estrato.id}" disabled="#{!c.periodico}">
+																<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+																<f:selectItems value="#{homologarClassificacaoMBean.estratos}"/>
+																<f:ajax listener="#{homologarClassificacaoMBean.selecionaEstrato(c)}" execute="@this" render="@this"/>
+															</h:selectOneMenu>
+														</td>
+														
+														<td style="width: 7%; text-align: center;">
+															<h:selectOneMenu value="#{c.periodico}">
+																<f:selectItems value="#{homologarClassificacaoMBean.simNao}"/>
+																<f:ajax listener="#{homologarClassificacaoMBean.selecionaPeriodico(c)}" execute="@this" render="@this formConsulta"/>
+															</h:selectOneMenu>
+														</td>
+													</tr>
+												</c:forEach>
+											</tbody>
+										</table>
+										
+										<sucupira:paginacao valueMBean="#{homologarClassificacaoMBean}" reRender="formConsulta, consideraPeriodicos"/>
+										
+										<h:panelGroup class="form-container" id="criteriosAvaliacao">
+											<div class="form-grid-3 obrigatorio" style="margin-right: 0px;">
+												<h:outputLabel value="Critérios de Avaliação"/>
+												
+												<t:inputFileUpload rendered="#{!homologarClassificacaoMBean.existeCriteriosAvaliacao}" 
+													styleClass="upload_file" value="#{homologarClassificacaoMBean.anexoCriteriosAvaliacao}"/>
+											
+												<h:panelGroup rendered="#{homologarClassificacaoMBean.existeCriteriosAvaliacao}">
+													<h:outputText style="font-weight: bold;" value="Arquivo: #{homologarClassificacaoMBean.criteriosAvaliacao.nome} " escape="false"/>
+													
+													<h:commandLink style="font-weight: bold;" title="Download" action="#{arquivoMBean.recuperaArquivo(homologarClassificacaoMBean.criteriosAvaliacao.id)}" >
+														<h:graphicImage value="/images/download_16.png" />
+													</h:commandLink>
+													
+													<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false">
+														<h:graphicImage value="/images/remover.png" width="13px"/>
+														<f:ajax listener="#{homologarClassificacaoMBean.removerCriteriosAvaliacao}" render="criteriosAvaliacao"/>
+													</h:commandLink>
+												</h:panelGroup>
+											</div>
+											
+											<h:panelGroup layout="block" rendered="#{!homologarClassificacaoMBean.existeCriteriosAvaliacao}">
+												<div class="form-grid-1" style="margin-left: 0px; margin-bottom: 0px; margin-right: 0px; width: 15%;">
+													<br/>
+													<h:commandButton value="Anexar" action="#{homologarClassificacaoMBean.anexarCriteriosAvaliacao}"/>
+												</div>
+												<div class="form-grid-1" style="width: 5%;">
+													<br/>	
+													<span>
+														<h:graphicImage value="/images/ico-help.png" title="É possível anexar apenas arquivos no formato PDF, DOC ou DOCX."/>
+													</span>
+												</div>
+											</h:panelGroup>
+										</h:panelGroup>
+										
+										<h:panelGroup class="form-container" id="arquivoXls">
+											<div class="form-grid-3" style="margin-right: 0px;">
+												<h:outputLabel value="Arquivo de Classificação"/>
+												
+												<t:inputFileUpload styleClass="upload_file" value="#{homologarClassificacaoMBean.anexoArquivoXls}"/>
+											</div>
+											
+											<div class="form-grid-1" style="margin-left: 0px; margin-bottom: 0px; margin-right: 0px; width: 15%;">
+												<br/>
+												<h:commandButton value="Importar" action="#{homologarClassificacaoMBean.importarArquivo}"/>
+											</div>
+											<div class="form-grid-1" style="width: 5%;">
+												<br/>	
+												<span>
+													<h:graphicImage value="/images/ico-help.png" title="É possível anexar apenas arquivos no formato EXCEL(XLS)."/>
+												</span>
+											</div>
+											
+											<h:panelGroup layout="block" rendered="#{homologarClassificacaoMBean.existeDocumentoXls}">
+												<div class="form-grid-3">
+													<h:outputText style="font-weight: bold;" value="#{homologarClassificacaoMBean.descricaoDocumentoXls}" escape="false"/>
+														
+													<h:commandLink style="font-weight: bold;" title="Download do Arquivo de Classificação" 
+														action="#{arquivoMBean.recuperaArquivo(homologarClassificacaoMBean.documentoXls.id)}">
+														<h:graphicImage value="/images/download_16.png"/>
+													</h:commandLink>
+												</div>
+											</h:panelGroup>
+										</h:panelGroup>
+										
+										<h:panelGroup class="form-container" id="arquivoXlsDav">
+											<div class="form-grid-3" style="margin-right: 0px;">
+												<h:outputLabel value="Arquivo de Classificação Formatado Pela DAV"/>
+												
+												<t:inputFileUpload styleClass="upload_file" value="#{homologarClassificacaoMBean.anexoArquivoXlsDav}"/>
+											</div>
+											
+											<div class="form-grid-1" style="margin-left: 0px; margin-bottom: 0px; margin-right: 0px; width: 15%;">
+												<br/>
+												<h:commandButton value="Importar" action="#{homologarClassificacaoMBean.importarArquivoDav}"/>
+											</div>
+											<div class="form-grid-1" style="width: 5%;">
+												<br/>	
+												<span>
+													<h:graphicImage value="/images/ico-help.png" title="É possível anexar apenas arquivos no formato EXCEL(XLS)."/>
+												</span>
+											</div>
+											
+											<h:panelGroup layout="block" rendered="#{homologarClassificacaoMBean.existeDocumentoXlsDav}">
+												<div class="form-grid-3">
+													<h:outputText style="font-weight: bold;" value="#{homologarClassificacaoMBean.descricaoDocumentoXlsDav}" escape="false"/>
+														
+													<h:commandLink style="font-weight: bold;" title="Download do Arquivo de Classificação Formatado Pela DAV" 
+														action="#{arquivoMBean.recuperaArquivo(homologarClassificacaoMBean.documentoXlsDav.id)}">
+														<h:graphicImage value="/images/download_16.png"/>
+													</h:commandLink>
+												</div>
+											</h:panelGroup>
+										</h:panelGroup>
+									</h:panelGroup>
+									
+									<div style="text-align: center;">
+										<a4j:status name="salvarAjax">
+						                    <f:facet name="start">                        
+						                        <h:graphicImage id="autocomplete_loading" url="/images/ajax-loader.gif" style="width:25px; height:25px;" alt="ai"/>
+						                        <br/>
+						                    </f:facet>
+							            </a4j:status>			
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+											<h:commandButton styleClass="btn" id="cadastrar" style="width: 15%;"
+												value="Salvar" action="#{homologarClassificacaoMBean.salvar}" onclick="desabilitarBotoesPaginacao();">
+												
+												<a4j:ajax status="salvarAjax" render="mensagensGeraisDoSistema"  oncomplete="refreshPaginacao();window.scroll(0,0);"   />
+												
+											</h:commandButton>
+												
+											<h:commandButton styleClass="btn" id="homologar" style="width: 15%;"
+												value="Homologar" action="#{homologarClassificacaoMBean.cadastrar}" onclick="desabilitarBotoesPaginacao();">
+												
+												<a4j:ajax status="salvarAjax" render="mensagensGeraisDoSistema"  oncomplete="refreshPaginacao();window.scroll(0,0);"   />
+												
+											</h:commandButton>
+										</div>
+									</div>
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+					</div>
+				</div>
+				<script type="text/javascript">
+					jQuery("document").ready(function($){
+						
+						var nav = $('.nav-container');
+						var legenda = $('#legendas');
+						var bloco = $('#bloco');
+						
+						$(window).scroll(function () {
+							if ($(this).scrollTop() > legenda.offset().top) {
+								bloco.css("margin-top",nav.height());
+								nav.addClass("h-nav");
+								nav.css("width",bloco.width());
+							} else {
+								nav.removeClass("h-nav");
+								bloco.css("margin-top","0");
+							}
+						});
+		
+					});
+				</script>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

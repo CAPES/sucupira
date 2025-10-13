@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo>
+            <li>Relatório ficha de avaliação de destaques</li>
+        </sucupira:linkModulo>
+    </ui:define>
+
+    <ui:define name="conteudo">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<h:panelGroup id="listagemFichas" >
+					<h:panelGroup layout="block" rendered="#{not empty relatorioFichaAvalicaoDestaqueMBean.fichasPreenchidas}">
+						
+						<div class="conteudo-painel">
+							<div class="form-container" style="float: right; margin-top: 3px; margin-right: 3px;"> 
+								<h:commandLink action="#{relatorioFichaAvalicaoDestaqueMBean.consultar}" title="Fechar">
+									<img src="../../images/close.png" style="width: 20px;"/>
+								</h:commandLink>	
+							</div>
+							
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar ficha
+								</span>
+							</div>
+							
+							<div class="form-container">
+								<div class="titulo">
+				                	<h:outputText value="Fichas de avaliação de destaques"/>
+				                </div>
+				                
+				                <sucupira:paginacaoListagem valueMBean="#{relatorioFichaAvalicaoDestaqueMBean.componentePaginacao}" reRender=":form:listagemFichas" metodoCarregamentoDados="#{relatorioFichaAvalicaoDestaqueMBean.carregarDadosListagemSituacao()}"/>
+								<table class="listagem">
+									<thead>
+										<tr>
+											<th style="width:20%;"><h:outputText value="#{relatorioFichaAvalicaoDestaqueMBean.descricaoColunaTitulo}"/></th>
+											<th><h:outputText value="IES"/></th>
+											<th><h:outputText value="Programa"/></th>
+											<th><h:outputText value="Situação da ficha"/></th>
+											<th><h:outputText value="Responsável pelo preenchimento"/></th>
+											<th style="width:3%;"></th>
+										</tr>
+									</thead>
+									<ui:repeat var="f" value="#{relatorioFichaAvalicaoDestaqueMBean.fichasPreenchidas}">
+										
+										<tr>
+											<td>
+												<h:outputText value="#{f.nomeProducaoEgresso}"/>
+											</td>
+											<td>
+												<h:outputText value="#{f.sgIes}"/>
+											</td>
+											<td>
+												<h:outputText value="#{f.nomeCodigoPrograma}"/>
+											</td>
+											<td>
+												<h:outputText value="#{f.situacaoFicha}"/>
+												<br/>	
+												<h:link class="justificativa" title="Justificativa/observação do coordenador de área" 
+													rendered = "#{f.idSituacaoFicha == 8}"> exibir justificativa
+												</h:link>	
+												<span class="content" style="display: none;">
+													<h:outputText value="#{f.txJustificativa}" escape="false"/>
+												</span>
+												
+											</td>
+											<td>
+												<h:outputText value="#{f.responsavelPreenchimento}"/>
+											</td>
+											
+											<td>
+												<h:link outcome="/classificacao_producao/relatorio_ficha_destaque/viewFichaAvaliacaoDestaquePreenchida"
+													rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													<f:param name="idIndicacaoVisualizar" value="#{f.idIndicacao}" />
+													<f:param name="idEvento" value="#{f.idEvento}" />
+													<f:param name="idArea" value="#{f.idArea}" />
+													<f:param name="isIndicacaoEgresso" value="#{f.eventoEgresso}" />
+													<f:param name="isExisteFicha" value="#{f.idFichaDestaquePreenchida > 0}" />
+												</h:link>
+											</td>
+										</tr>
+									</ui:repeat>
+								</table>
+								
+								<sucupira:paginacaoListagem valueMBean="#{relatorioFichaAvalicaoDestaqueMBean.componentePaginacao}" reRender=":form:listagemFichas" metodoCarregamentoDados="#{relatorioFichaAvalicaoDestaqueMBean.carregarDadosListagemSituacao()}"/>
+							</div>
+							
+						</div>
+					</h:panelGroup>	
+				</h:panelGroup>
+			</div>
+		</h:form>        
+    </ui:define>
+</ui:composition>
+</html>

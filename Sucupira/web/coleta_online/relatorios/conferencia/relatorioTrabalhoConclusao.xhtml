@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			
+			<h2>Relatório de Conferência de Trabalhos de Conclusão</h2>
+			
+			<table>
+				<tbody>
+					<tr>
+						<td>
+							<b><h:outputText value="Ano de Referência:"/></b>		
+						</td>
+						<td>
+							<h:outputText value="#{relatorioConferenciaProgramaMBean.ano}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td width="19%">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioTrabalhoConclusaoConferenciaMBean.programaIes.instituicaoEnsino.nomeSigla}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td>
+							<b><h:outputText value="Programa:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioTrabalhoConclusaoConferenciaMBean.programaIes.programa.descricao}"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			
+			<br/>
+			
+			<table class="borda">
+				<tbody>
+				
+				
+					<ui:repeat var="trabalho" value="#{relatorioTrabalhoConclusaoConferenciaMBean.trabalhosConclusao}">
+						<tr>
+							<td colspan="3" style="background-color: #8B8989;">
+								<b><h:outputText value="#{trabalho.producao.nome}"/></b>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3">
+								<b><h:outputText value="Autor:   "/></b>
+								<h:outputText value="#{trabalho.autorSelecionado.relacionamento.subPapel.pessoa.nmPessoa}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="2">
+								<b><h:outputText value="Tipo de Trabalho de Conclusão:   "/></b>
+								<h:outputText value="#{trabalho.producao.subtipo.nome}"/>
+							</td>
+							<td>
+								<b><h:outputText value="Data da Defesa:   "/></b>
+								<h:outputText value="#{trabalho.producao.dataProducao}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>	
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3">
+								<p align="justify">
+									<b><h:outputText value="Resumo:   "/></b>
+									<h:outputText value="#{trabalho.txResumo}"/>
+								</p>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3">
+								<b><h:outputText value="Palavras-chave:   "/></b>
+								<h:outputText value="#{trabalho.txPalavraChave}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3">
+								<p align="justify">
+									<b><h:outputText value="Abstract:   "/></b>
+									<h:outputText value="#{trabalho.txAbstract}"/>
+									<h:outputText value="-" rendered="#{empty trabalho.txAbstract}"/>
+								</p>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3">
+								<p align="justify">
+									<b><h:outputText value="Keywords:   "/></b>
+									<h:outputText value="#{trabalho.txKeyword}"/>
+									<h:outputText value="-" rendered="#{empty trabalho.txKeyword}"/>
+								</p>
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<b><h:outputText value="Volume:   "/></b>
+								<h:outputText value="#{trabalho.qtVolume}"/>
+								<h:outputText value="-" rendered="#{empty trabalho.qtVolume}"/>
+							</td>
+							
+							<td>
+								<b><h:outputText value="Páginas:   "/></b>
+								<h:outputText value="#{trabalho.qtPagina}"/>
+								<h:outputText value="-" rendered="#{empty trabalho.qtPagina}"/>
+							</td>
+							
+							<td>
+								<b><h:outputText value="Idioma:   "/></b>
+								<h:outputText value="#{trabalho.idioma.nmIdioma}" rendered="#{trabalho.idioma.id != 0 }"/>
+								<h:outputText value="-" rendered="#{trabalho.idioma.id == 0 }"/>
+							</td>
+							
+						</tr>
+						
+						<tr>
+							<td colspan="3">
+								<b><h:outputText value="Biblioteca depositada:   "/></b>
+								<h:outputText value="#{trabalho.dsBibliotecaDepositaria}"/>
+								<h:outputText value="-" rendered="#{empty trabalho.dsBibliotecaDepositaria}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3">
+								<b><h:outputText value="Área de Concentração:   "/></b>
+								<h:outputText value="#{trabalho.producao.areaConcentracao.nome}"/>
+								<h:outputText value="Não informada" rendered="#{trabalho.producao.areaConcentracao.id == 0}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3">
+								<b><h:outputText value="Linha de Pesquisa:   "/></b>
+								<h:outputText value="#{trabalho.producao.linhaPesquisa.nome}"/>
+								<h:outputText value="Não informada" rendered="#{trabalho.producao.linhaPesquisa.id == 0}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3">
+								<b><h:outputText value="Projeto de Pesquisa:   "/></b>
+								<h:outputText value="#{trabalho.producao.projeto.nome}"/>
+								<h:outputText value="Não informado" rendered="#{trabalho.producao.projeto.id == 0}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3">
+								<b><h:outputText value="Orientador:   " /></b>
+								<h:outputText value="#{trabalho.orientador.orientacao.relacionamentoOrientador.subPapel.pessoa.nmPessoa}" />
+								<br />
+								<b><h:outputText value="O orientador principal compôs a banca do discente? " /></b>
+								<h:outputText value="Sim" rendered="#{trabalho.orienPrincipalPartBanca}"/>
+						        <h:outputText value="Não" rendered="#{!trabalho.orienPrincipalPartBanca}"/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3" style="padding-left: 5px; padding-right: 5px;">
+								<h1>Banca Examinadora</h1>
+						
+								<h:panelGroup layout="block" rendered="#{empty trabalho.membrosBancaExaminadora}">
+									<i>Não existem membros de banca associados ao trabalho de conclusão.</i>
+								</h:panelGroup>
+															
+								<h:panelGroup layout="block" rendered="#{not empty trabalho.membrosBancaExaminadora}">
+									<table >
+										<thead>
+											<tr>
+												<th>Nome</th>
+												<th>Categoria</th>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="b" value="#{trabalho.membrosBancaExaminadora}">
+												<tr>
+													<td><h:outputText value="#{b.relacionamentoPessoa.subPapel.pessoa.nmPessoa}"/></td>
+													<td><h:outputText value="#{b.relacionamentoPessoa.tipoRelacionamento.dsTipoRelacionamento}"/></td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+								</h:panelGroup>
+							</td>
+						</tr>
+						
+						<tr>
+							<td colspan="3" style="padding-left: 5px; padding-right: 5px;">
+								<h1>Financiadores</h1>
+								
+								<h:panelGroup rendered="#{not empty relatorioTrabalhoConclusaoConferenciaMBean.mapFinanciadores.get(trabalho.id)}">
+									<table >
+										<thead>
+											<tr>
+												<th>CNPJ/Código Governamental Internacional</th>
+												<th>Descrição</th>
+												<th>Número de Meses</th>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="f" value="#{relatorioTrabalhoConclusaoConferenciaMBean.mapFinanciadores.get(trabalho.id)}">
+												<tr>
+													<td><h:outputText value="#{f.programaFinanciador.financiador.papelPessoa.pessoa.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}" /></td>
+													<td><h:outputText value="#{f.programaFinanciador.financiador.papelPessoa.pessoa.nmPessoa}"/></td>
+													<td><h:outputText value="#{f.qtMeses}"/></td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{empty relatorioTrabalhoConclusaoConferenciaMBean.mapFinanciadores.get(trabalho.id)}">
+									<i><h:outputLabel value="Não existem financiadores associados ao trabalho de conclusão." /></i>
+								</h:panelGroup>
+							</td>
+						</tr>
+					</ui:repeat>
+				</tbody>
+			</table>
+			<h:panelGroup style="text-align: right;">
+				<br/>
+				<b><h:outputText value="Total de Trabalhos de Conclusão: "/></b>
+				<h:outputText value="#{relatorioTrabalhoConclusaoConferenciaMBean.totalConclusoes}" />
+			</h:panelGroup>
+		</ui:define>
+	</ui:composition>
+
+</html>

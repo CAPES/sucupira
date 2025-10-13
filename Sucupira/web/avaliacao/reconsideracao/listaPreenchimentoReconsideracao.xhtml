@@ -1,0 +1,752 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>#{consultadorReconsideracaoMBean.descricao}</li>
+		</sucupira:linkModulo>
+	</ui:define>
+	<ui:define name="conteudo">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">Dados para Consulta</div>
+					<div class="form-container">
+						<h:panelGroup
+							rendered="#{consultadorReconsideracaoMBean.exibirNumeroAno and !consultadorReconsideracaoMBean.avaliacaoPrograma}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br />
+									<h:selectBooleanCheckbox id="checkNumProposta"
+										value="#{consultadorReconsideracaoMBean.checkNumeroProposta}" />
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Número/Ano da Proposta:"
+										onclick="check('form:checkNumProposta')" />
+									<h:inputText id="numeroProposta"
+										value="#{consultadorReconsideracaoMBean.numeroProposta}"
+										size="6" maxlength="6" alt="inteiro" style="width: 25%;"
+										onclick="getElementById('form:checkNumProposta').checked=true;" />
+									/
+									<h:inputText id="ano"
+										value="#{consultadorReconsideracaoMBean.anoProposta}" size="4"
+										maxlength="4" alt="ano" style="width: 20%;"
+										onclick="getElementById('form:checkNumProposta').checked=true;" />
+								</div>
+							</div>
+						</h:panelGroup>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkIes"
+									value="#{consultadorReconsideracaoMBean.checkIes}"
+									disabled="#{consultadorReconsideracaoMBean.disableIes}" />
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Instituição de Ensino Superior:"
+									onclick="check('form:checkIes')" />
+								<h:panelGroup
+									rendered="#{consultadorReconsideracaoMBean.exibirIesCombo}">
+									<h:selectOneMenu id="iesCombo"
+										value="#{consultadorReconsideracaoMBean.ies.id}"
+										disabled="#{consultadorReconsideracaoMBean.disableIes}"
+										onclick="getElementById('form:checkIes').checked=true;">
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems
+											value="#{consultadorReconsideracaoMBean.comboIes}" />
+									</h:selectOneMenu>
+								</h:panelGroup>
+								<h:panelGroup
+									rendered="#{!consultadorReconsideracaoMBean.exibirIesCombo}">
+									<sucupira:autocomplete id="ies"
+										completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+										value="#{consultadorReconsideracaoMBean.ies.nmPessoa}"
+										valueId="#{consultadorReconsideracaoMBean.ies.id}"
+										disabled="#{consultadorReconsideracaoMBean.disableIes}"
+										onclick="getElementById('form:checkIes').checked=true;" />
+								</h:panelGroup>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkPrograma"
+									value="#{consultadorReconsideracaoMBean.checkPrograma}" />
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Programa:"
+									onclick="check('form:checkPrograma')" />
+								<h:inputText id="programa" style="width: 100%; max-width: 100%;"
+									onclick="getElementById('form:checkPrograma').checked=true;"
+									value="#{consultadorReconsideracaoMBean.programa.nome}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkModalidade"
+									value="#{consultadorReconsideracaoMBean.checkModalidade}" />
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Modalidade:"
+									onclick="check('form:checkModalidade')" />
+								<h:selectOneMenu id="modalidade"
+									onclick="getElementById('form:checkModalidade').checked=true;"
+									value="#{consultadorReconsideracaoMBean.modalidade.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems
+										value="#{consultadorReconsideracaoMBean.modalidades}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkArea"
+									disabled="#{consultadorReconsideracaoMBean.disabledArea or consultadorReconsideracaoMBean.disabledCheckArea}"
+									value="#{consultadorReconsideracaoMBean.checkArea}" />
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Área de Avaliação:"
+									onclick="getElementById('form:checkArea').checked=true;"
+									rendered="#{!consultadorReconsideracaoMBean.exibeFiltroAreaAvaliacaoSubmissao}" />
+								<h:outputLabel value="Área de Avaliação da Submissão:"
+									onclick="getElementById('form:checkArea').checked=true;"
+									rendered="#{consultadorReconsideracaoMBean.exibeFiltroAreaAvaliacaoSubmissao and consultadorReconsideracaoMBean.avaliacaoCursosNovos}" />
+								<h:selectOneMenu id="area"
+									onclick="getElementById('form:checkArea').checked=true;"
+									disabled="#{consultadorReconsideracaoMBean.disabledArea}"
+									value="#{consultadorReconsideracaoMBean.areaAvaliacao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems
+										value="#{consultadorReconsideracaoMBean.areasAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						<h:panelGroup
+							rendered="#{consultadorReconsideracaoMBean.exibirTipo}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br />
+									<h:selectBooleanCheckbox id="checkTipo"
+										value="#{consultadorReconsideracaoMBean.checkTipo}"
+										disabled="#{consultadorReconsideracaoMBean.disabledTipo}" />
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Tipo da Avaliação:"
+										onclick="check('form:checkTipo')" />
+									<h:selectOneMenu id="tipoAvaliacao"
+										value="#{consultadorReconsideracaoMBean.tipo.id}"
+										onclick="getElementById('form:checkTipo').checked=true;"
+										disabled="#{consultadorReconsideracaoMBean.disabledTipo}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+										<f:selectItems
+											value="#{consultadorReconsideracaoMBean.tiposAvaliacao}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						<h:panelGroup
+							rendered="#{consultadorReconsideracaoMBean.exibirPeriodoEtapa}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br />
+									<h:selectBooleanCheckbox
+										disabled="#{consultadorReconsideracaoMBean.disableCheckPeriodo}"
+										id="checkPeriodo"
+										value="#{consultadorReconsideracaoMBean.checkPeriodo}" />
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Período da Avaliação:"
+										onclick="check('form:checkPeriodo')" />
+									<h:selectOneMenu id="periodoAvaliacao"
+										value="#{consultadorReconsideracaoMBean.periodo.id}"
+										onclick="getElementById('form:checkPeriodo').checked=true;"
+									 	disabled="#{consultadorReconsideracaoMBean.disableCheckPeriodo}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+										<f:selectItems
+											value="#{consultadorReconsideracaoMBean.periodosAvaliacao}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br />
+									<h:selectBooleanCheckbox id="checkEtapa"
+										value="#{consultadorReconsideracaoMBean.checkEtapa}" />
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Etapa da Avaliação:"
+										onclick="check('form:checkEtapa')" />
+									<h:selectOneMenu id="etapaAvaliacao"
+										value="#{consultadorReconsideracaoMBean.etapa.id}"
+										onclick="getElementById('form:checkEtapa').checked=true;">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+										<f:selectItems
+											value="#{consultadorReconsideracaoMBean.etapasAvaliacao}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						<h:panelGroup
+							rendered="#{consultadorReconsideracaoMBean.exibirSituacaoFicha}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br />
+									<h:selectBooleanCheckbox id="checkSituacaoFicha"
+										value="#{consultadorReconsideracaoMBean.checkSituacaoFicha}"
+										disabled="#{consultadorReconsideracaoMBean.disableSituacaoFicha}" />
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Situação da Ficha:"
+										onclick="check('form:checkSituacaoFicha')" />
+									<h:selectOneMenu id="situacaoFicha"
+										value="#{consultadorReconsideracaoMBean.situacaoFicha.id}"
+										onclick="getElementById('form:checkSituacaoFicha').checked=true;"
+										disabled="#{consultadorReconsideracaoMBean.disableSituacaoFicha}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+										<f:selectItems
+											value="#{consultadorReconsideracaoMBean.situacoesFichas}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						<h:panelGroup
+							rendered="#{consultadorReconsideracaoMBean.exibirSituacao}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br />
+									<h:selectBooleanCheckbox id="checkSituacao"
+										value="#{consultadorReconsideracaoMBean.checkSituacao}"
+										disabled="#{consultadorReconsideracaoMBean.disableSituacao}" />
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Situação da Avaliação:" />
+									<h:selectOneMenu id="situacao"
+										value="#{consultadorReconsideracaoMBean.situacao}"
+										onclick="getElementById('form:checkSituacao').checked=true;"
+										disabled="#{consultadorReconsideracaoMBean.disableSituacao}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+										<f:selectItems
+											value="#{consultadorReconsideracaoMBean.situacoes}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar"
+									value="Consultar"
+									action="#{consultadorReconsideracaoMBean.consultar}"
+									style="width: 15%;" />
+								<h:commandButton id="cancelar" styleClass="btn"
+									style="width: 15%;" value="Cancelar"
+									action="#{consultadorReconsideracaoMBean.cancelar}"
+									onclick="if(!cancelarOperacao()) return false" />
+							</div>
+						</div>
+					</div>
+					<br />
+					<h:panelGroup layout="block" id="areas"
+						rendered="#{not empty consultadorReconsideracaoMBean.fichasAvaliacao}">
+						<div class="area-legendas redirectResult">
+							<span> <h:outputText value="Legenda:" />
+							</span> <span> <h:graphicImage value="/images/lupa.png" />:
+								Visualizar
+							</span> <span> <h:graphicImage value="/images/relatorio.png" />:
+								Gerar Relatório
+							</span>
+							<h:panelGroup
+								rendered="#{consultadorReconsideracaoMBean.exibirDiligenciaListagem}">
+								<span> <h:graphicImage
+										value="/images/briefcase_document.png" />: Solicitar
+									Diligência
+								</span>
+							</h:panelGroup>
+							<h:panelGroup
+								rendered="#{not consultadorReconsideracaoMBean.bloqueioSelecionar}">
+								<span> <h:graphicImage value="/images/selecionar.png" />:
+									<h:outputText
+										value="#{consultadorReconsideracaoMBean.descricaoBotaoSelecionar}" />
+								</span>
+							</h:panelGroup>
+							<c:if
+								test="#{consultadorReconsideracaoMBean.avaliacaoCursosNovos}">
+								<span> <h:graphicImage value="/images/xls.gif" />:
+									Relatório XLS
+								</span>
+							</c:if>
+						</div>
+						<div align="center">
+							<h:panelGroup
+								rendered="#{consultadorReconsideracaoMBean.avaliacaoCursosNovos and consultadorReconsideracaoMBean.portalCTC}">
+								<table class="listagem tablesorter" style="width: 100%;">
+									<tr style="background-color: #ff6721">
+										<td style="text-align: center; width: 3%;">As propostas
+											destacadas em cores se encontram SUSPENSAS</td>
+									</tr>
+								</table>
+							</h:panelGroup>
+						</div>
+						<table class="listagem publico">
+							<caption>Fichas de Reconsideração</caption>
+							<h:form id="formListagem">
+							<h:panelGroup
+								rendered="#{consultadorReconsideracaoMBean.avaliacaoCursosNovos}">
+								<rich:dataTable styleClass="listagem tablesorter"
+									style="width: 100%;"
+									value="#{consultadorReconsideracaoMBean.fichasAvaliacao}"
+									var="f">
+									<rich:column
+										rendered="#{consultadorReconsideracaoMBean.exibirCheckListagem}"
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}">
+										<f:facet name="header">
+											<div align="left" id="checkAll">
+												<h:selectBooleanCheckbox styleClass="disponivel"
+													onclick="checkAll(this, 'disponivel')" />
+											</div>
+										</f:facet>
+										<h:selectBooleanCheckbox styleClass="disponivel"
+											value="#{consultadorReconsideracaoMBean.checkedFichas[f]}">
+											<f:ajax event="change" execute="@this" />
+										</h:selectBooleanCheckbox>
+									</rich:column>
+									<rich:column
+										rendered="#{!consultadorReconsideracaoMBean.avaliacaoPrograma}"
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Proposta" />
+											</div>
+										</f:facet>
+											<h:outputText value="#{f.proposta.numeroAno}" />
+									</rich:column>
+									<rich:column
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Instituição de Ensino" />
+											</div>
+										</f:facet>
+										<h:outputText value="#{f.instituicaoEnsino}" />
+									</rich:column>
+									<rich:column
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Programa" />
+											</div>
+										</f:facet>
+										<h:outputText value="#{f.nomePrograma}" />
+									</rich:column>
+									<rich:column
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Modalidade" />
+											</div>
+										</f:facet>
+										<h:outputText value="#{f.modalidade}" />
+									</rich:column>
+									<rich:column
+										rendered="#{consultadorReconsideracaoMBean.exibeResultadoAreaAvaliacaoSubmissao and consultadorReconsideracaoMBean.avaliacaoCursosNovos}"
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Área de Avaliação Submissão" />
+											</div>
+										</f:facet>
+										<h:outputText
+											value="#{f.proposta.areaAvaliacaoSubmissao.nome}" />
+									</rich:column>
+									<rich:column
+										rendered="#{consultadorReconsideracaoMBean.exibeResultadoAreaAvaliacao}"
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Área de Avaliação" />
+											</div>
+										</f:facet>
+										<h:outputText value="#{f.areaAvaliacao}" />
+									</rich:column>
+									<rich:column
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Situação da Ficha" />
+											</div>
+										</f:facet>
+										<h:outputText value="#{f.situacaoPreenchimento}" />
+									</rich:column>
+									<rich:column
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}"
+										rendered="#{consultadorReconsideracaoMBean.apenasResultadosPublicados}">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Data de Publicação" />
+											</div>
+										</f:facet>
+										<h:outputText
+											value="#{f.preenchimentoFicha.reconsideracao.dataDisponivel}" />
+									</rich:column>
+									<rich:column
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}">
+										<h:link
+											outcome="/avaliacao/preenchimentoFichaAvaliacao/view/viewPreenchimentoFicha?popup=true"
+											rel="_blank"
+											onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage value="/images/lupa.png"
+												alt="Visualizar Ficha de Reconsideração"
+												title="Visualizar Ficha de Reconsideração" />
+											<f:param name="idFicha" value="#{f.id}" />
+											<f:param name="idTipoAvaliacao" value="#{f.tipoAvaliacao}" />
+										</h:link>
+									</rich:column>
+									<rich:column
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}"
+										rendered="#{consultadorReconsideracaoMBean.avaliacaoCursosNovos}">
+										<a4j:commandLink render="relatorio"
+											oncomplete="openModalTiposRelatorioXLS();"
+											action="#{relatorioDocentePropostaMBean.propostaSelecionada(f.proposta)}">
+											<h:graphicImage value="/images/xls.gif" alt="Relatório XLS"
+												title="Relatório XLS" />
+										</a4j:commandLink>
+									</rich:column>
+									<rich:column
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}"
+										rendered="#{not f.preenchimentoFicha.situacao.tipo.naoPreenchida}">
+										<a4j:commandLink
+											action="#{consultadorReconsideracaoMBean.gerarRelatorio(f, false)}"
+											target="_blank">
+											<h:graphicImage value="/images/relatorio.png"
+												alt="Gerar Relatório" title="Gerar Relatório" />
+										</a4j:commandLink>
+									</rich:column>
+									<rich:column
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}"
+										rendered="#{f.preenchimentoFicha.situacao.tipo.naoPreenchida}">
+										<a4j:commandLink disabled="true">
+											<h:graphicImage value="/images/relatorio_off.png"
+												alt="Gerar Relatório" title="Gerar Relatório" />
+										</a4j:commandLink>
+									</rich:column>
+									<rich:column
+										style="#{f.proposta.suspensa == false ? '' : 'background-color: #ff6721'}"
+										rendered="#{not consultadorReconsideracaoMBean.bloqueioSelecionar}">
+										<a4j:commandLink
+											action="#{consultadorReconsideracaoMBean.selecionarFicha(f)}"
+											render=":mensagensGeraisDoSistema">
+											<h:graphicImage value="/images/selecionar.png"
+												alt="#{consultadorReconsideracaoMBean.descricaoBotaoSelecionar}"
+												title="#{consultadorReconsideracaoMBean.descricaoBotaoSelecionar}" />
+										</a4j:commandLink>
+									</rich:column>
+								</rich:dataTable>
+							</h:panelGroup>
+							
+							<h:panelGroup
+								rendered="#{consultadorReconsideracaoMBean.avaliacaoMinterDinter or consultadorReconsideracaoMBean.avaliacaoPrograma}">
+							  <rich:dataTable styleClass="listagem tablesorter"
+                                                                        style="width: 100%;"
+                                                                        value="#{consultadorReconsideracaoMBean.fichasAvaliacao}"
+                                                                        var="f">
+                                                                        <rich:column 
+                                                                                rendered="#{consultadorReconsideracaoMBean.exibirCheckListagem}"
+                                                                                sortOrder="unsorted" >
+                                                                                <f:facet name="header">
+                                                                                        <div align="left" id="checkAll">
+                                                                                                <h:selectBooleanCheckbox styleClass="disponivel" 
+                                                                                                        onclick="checkAll(this, 'disponivel')" />
+                                                                                        </div>
+                                                                                </f:facet>
+                                                                                <h:selectBooleanCheckbox styleClass="disponivel"
+                                                                                        value="#{consultadorReconsideracaoMBean.checkedFichas[f]}">
+                                                                                        <f:ajax event="change" execute="@this" />
+                                                                                </h:selectBooleanCheckbox>
+                                                                        </rich:column>
+                                                                        <rich:column
+                                                                                rendered="#{!consultadorReconsideracaoMBean.avaliacaoPrograma}">
+                                                                                <f:facet name="header">
+                                                                                        <div align="left">
+                                                                                                <h:outputText value="Proposta" />
+                                                                                        </div>
+                                                                                </f:facet>
+                                                                               
+                                                                                        <h:outputText value="#{f.proposta.numeroAno}" />
+                                                                                
+                                                                        </rich:column>
+                                                                        <rich:column>
+                                                                                <f:facet name="header">
+                                                                                        <div align="left">
+                                                                                                <h:outputText value="Instituição de Ensino" />
+                                                                                        </div>
+                                                                                </f:facet>
+                                                                                <h:outputText value="#{f.instituicaoEnsino}" />
+                                                                        </rich:column>
+                                                                        <rich:column>
+                                                                                <f:facet name="header">
+                                                                                        <div align="left">
+                                                                                                <h:outputText value="Programa" />
+                                                                                        </div>
+                                                                                </f:facet>
+                                                                                <h:outputText value="#{f.nomePrograma}" />
+                                                                        </rich:column>
+                                                                        <rich:column>
+                                                                                <f:facet name="header">
+                                                                                        <div align="left">
+                                                                                                <h:outputText value="Modalidade" />
+                                                                                        </div>
+                                                                                </f:facet>
+                                                                                <h:outputText value="#{f.modalidade}" />
+                                                                        </rich:column>
+                                                                        <rich:column
+                                                                                rendered="#{consultadorReconsideracaoMBean.exibeResultadoAreaAvaliacaoSubmissao and consultadorReconsideracaoMBean.avaliacaoCursosNovos}">
+                                                                                <f:facet name="header">
+                                                                                        <div align="left">
+                                                                                                <h:outputText value="Área de Avaliação Submissão" />
+                                                                                        </div>
+                                                                                </f:facet>
+                                                                                <h:outputText
+                                                                                        value="#{f.proposta.areaAvaliacaoSubmissao.nome}" />
+                                                                        </rich:column>
+                                                                        <rich:column
+                                                                                rendered="#{consultadorReconsideracaoMBean.exibeResultadoAreaAvaliacao}">
+                                                                                <f:facet name="header">
+                                                                                        <div align="left">
+                                                                                                <h:outputText value="Área de Avaliação" />
+                                                                                        </div>
+                                                                                </f:facet>
+                                                                                <h:outputText value="#{f.areaAvaliacao}" />
+                                                                        </rich:column>
+                                                                        <rich:column>
+                                                                                <f:facet name="header">
+                                                                                        <div align="left">
+                                                                                                <h:outputText value="Situação da Ficha" />
+                                                                                        </div>
+                                                                                </f:facet>
+                                                                                <h:outputText value="#{f.situacaoPreenchimento}" />
+                                                                        </rich:column>
+                                                                        <rich:column
+                                                                                rendered="#{consultadorReconsideracaoMBean.apenasResultadosPublicados}">
+                                                                                <f:facet name="header">
+                                                                                        <div align="left">
+                                                                                                <h:outputText value="Data de Publicação" />
+                                                                                        </div>
+                                                                                </f:facet>
+                                                                                <h:outputText
+                                                                                        value="#{f.preenchimentoFicha.reconsideracao.dataDisponivel}" />
+                                                                        </rich:column>
+                                                                        <rich:column>
+                                                                                <h:link
+                                                                                        outcome="/avaliacao/preenchimentoFichaAvaliacao/view/viewPreenchimentoFicha?popup=true"
+                                                                                        rel="_blank"
+                                                                                        onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+                                                                                        <h:graphicImage value="/images/lupa.png"
+                                                                                                alt="Visualizar Ficha de Reconsideração"
+                                                                                                title="Visualizar Ficha de Reconsideração" />
+                                                                                        <f:param name="idFicha" value="#{f.id}" />
+                                                                                        <f:param name="idTipoAvaliacao" value="#{f.tipoAvaliacao}" />
+                                                                                </h:link>
+                                                                        </rich:column>
+                                                                        <rich:column
+                                                                                rendered="#{consultadorReconsideracaoMBean.avaliacaoCursosNovos}">
+                                                                                <a4j:commandLink render="relatorio"
+                                                                                        oncomplete="openModalTiposRelatorioXLS();"
+                                                                                        action="#{relatorioDocentePropostaMBean.propostaSelecionada(f.proposta)}">
+                                                                                        <h:graphicImage value="/images/xls.gif" alt="Relatório XLS"
+                                                                                                title="Relatório XLS" />
+                                                                                </a4j:commandLink>
+                                                                        </rich:column>
+                                                                        <rich:column
+                                                                                rendered="#{not f.preenchimentoFicha.situacao.tipo.naoPreenchida}">
+                                                                                <a4j:commandLink
+                                                                                        action="#{consultadorReconsideracaoMBean.gerarRelatorio(f, false)}"
+                                                                                        target="_blank">
+                                                                                        <h:graphicImage value="/images/relatorio.png"
+                                                                                                alt="Gerar Relatório" title="Gerar Relatório" />
+                                                                                </a4j:commandLink>
+                                                                        </rich:column>
+                                                                        <rich:column
+                                                                                rendered="#{f.preenchimentoFicha.situacao.tipo.naoPreenchida}">
+                                                                                <a4j:commandLink disabled="true">
+                                                                                        <h:graphicImage value="/images/relatorio_off.png"
+                                                                                                alt="Gerar Relatório" title="Gerar Relatório" />
+                                                                                </a4j:commandLink>
+                                                                        </rich:column>
+                                                                        <rich:column
+                                                                                rendered="#{not consultadorReconsideracaoMBean.bloqueioSelecionar}">
+                                                                                <a4j:commandLink
+                                                                                        action="#{consultadorReconsideracaoMBean.selecionarFicha(f)}" render=":mensagensGeraisDoSistema">
+                                                                                        <h:graphicImage value="/images/selecionar.png"
+                                                                                                alt="#{consultadorReconsideracaoMBean.descricaoBotaoSelecionar}"
+                                                                                                title="#{consultadorReconsideracaoMBean.descricaoBotaoSelecionar}" />
+                                                                                </a4j:commandLink>
+                                                                        </rich:column>
+                                                                </rich:dataTable>
+                                                                </h:panelGroup>
+								<h:panelGroup>
+									<sucupira:paginacao
+										valueMBean="#{consultadorReconsideracaoMBean}"
+										reRender="formlistagem"
+										metodoCarregamentoDados="#{consultadorReconsideracaoMBean.carregarDadosListagem}" />
+								</h:panelGroup>
+
+							</h:form>
+							<div class="form-grid-2">
+								<h:messages errorClass="mensagem erro" for="dtPublicacao" />
+							</div>
+						</table>
+						
+						<h:panelGroup styleClass="form-container"
+							rendered="#{consultadorReconsideracaoMBean.publicarResultado}">
+							<div class="form-container obrigatorio">
+								<div class="form-grid-1">
+									<h:outputLabel for="dtPublicacao" value="Data da Publicação" />
+									<rich:calendar converter="dateConverter" id="dtPublicacao"
+										datePattern="dd/MM/yyyy" inputStyle="width: 56%;"
+										value="#{publicarResultadoMBean.dataPublicacao}"
+										enableManualInput="true" title="Data da Publicação"
+										maxlength="10"
+										disabled="#{consultadorReconsideracaoMBean.desabilitarDataPublicacao}"
+										oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+								</div>
+							</div>
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnVoltar"
+									action="#{publicarResultadoMBean.voltarAreas}"
+									value="&lt; Voltar" style="width: 15%;" />
+								<h:commandButton id="btnCancelar" styleClass="btn"
+									value="Cancelar" action="#{publicarResultadoMBean.cancelar()}"
+									immediate="true" style="width: 15%;"
+									onclick="if(!cancelarOperacao()) return false" />
+								<h:commandButton styleClass="btn" id="btnCadastrar"
+									action="#{publicarResultadoMBean.avancarResumo}"
+									value="Avançar &gt;" style="width: 15%;" />
+							</div>
+						</h:panelGroup>
+						<h:panelGroup
+							rendered="#{consultadorReconsideracaoMBean.chancelaReconsideracao}">
+							<br />
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnAvancar"
+									action="#{chancelarPreenchimentoFichaReconsideracaoMBean.iniciarChancelarVarios}"
+									value="Avançar &gt;" style="width: 15%;" />
+							</div>
+						</h:panelGroup>
+					</h:panelGroup>
+				</div>
+			</div>
+		</h:form>
+		<div id="modalTiposRelatorio"
+			title="Tipos de Relatórios de Indicadores">
+			<h:form prependId="false">
+				<h:panelGroup id="relatorio">
+					<div class="form-container">
+						<div class="form-grid-4">
+							<b><h:outputLabel value="Tipo de Relatório:" /></b>
+						</div>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-4">
+							<h:selectBooleanCheckbox styleClass="checkmark"
+								style="width: 5%;height: 16px;" onclick="check(this);" />
+							<b><h:outputLabel value="Selecionar todos" /></b>
+							<h:selectManyCheckbox layout="pageDirection"
+								id="comboTiposRelatorios" styleClass="grid"
+								value="#{relatorioDocentePropostaMBean.relatoriosSelecionados}">
+								<f:selectItems
+									value="#{relatorioDocentePropostaMBean.tiposRelatorio}"
+									style="display:block;" />
+							</h:selectManyCheckbox>
+							<div class="form-grid-4"
+								style="align: center; text-align: center;">
+								<h:commandLink value="Confirmar" styleClass="btn"
+									style="width:15%;" target="_blank" id="botaoConfirmar"
+									action="#{relatorioDocentePropostaMBean.gerarRelatorio()}"
+									oncomplete="closeModal();" />
+								<h:outputText value=" " />
+								<h:commandLink id="btnCancelar" value="Cancelar"
+									styleClass="btn" oncomplete="closeModal();" style="width:15%;" />
+							</div>
+						</div>
+					</div>
+				</h:panelGroup>
+			</h:form>
+		</div>
+		<style>
+.grid td {
+	display: block;
+	float: left;
+	white-space: nowrap;
+	width: 6%;
+	box-sizing: border-box;
+}
+
+.grid td:nth-child(2n+3) {
+	clear: left;
+}
+
+.checkmark {
+	display: block;
+	float: left;
+	white-space: nowrap;
+	width: 6%;
+	box-sizing: border-box;
+	size: 20.8, 16;
+}
+</style>
+		<script type="text/javascript">
+                                $("#modalTiposRelatorio").dialog({
+                                        width: 400,
+                                        height: 310,
+                                        resizable: false,
+                                    modal: true,
+                                autoOpen: false,
+                                position: "center"
+                            });
+                                
+                                function closeModal(){
+                                        $("#modalTiposRelatorio").dialog("close");
+                                        var body = document.body,
+                                    html = document.documentElement;
+
+                                        var height = Math.max( body.scrollHeight, body.offsetHeight, 
+                                                               html.clientHeight, html.scrollHeight, html.offsetHeight );
+                                        $(".ui-widget-overlay").css("height",height);
+                                        
+                                };
+                                
+                                function openModalTiposRelatorioXLS(){
+                                        $("#modalTiposRelatorio").dialog("open");
+                                        var body = document.body,
+                                    html = document.documentElement;
+
+                                        var height = Math.max( body.scrollHeight, body.offsetHeight, 
+                                                               html.clientHeight, html.scrollHeight, html.offsetHeight );
+                                        $(".ui-widget-overlay").css("height",height);
+                                        
+                                };
+
+                                function check(o) {
+                                          var boxes = document.getElementsByName('comboTiposRelatorios');
+                                          for (var x = 0; x &lt; boxes.length; x++) {
+                                            var obj = boxes[x];
+                                            if (obj.type == "checkbox") {
+                                              if (obj.name != "check")
+                                                obj.checked = o.checked;
+                                            }
+                                          }
+                                };
+                        </script>
+	</ui:define>
+</ui:composition>
+</html>

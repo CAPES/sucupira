@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:navigationTabsButtons="http://java.sun.com/jsf/composite/navigationTabsButtons">
+
+	<ui:composition template="/avaliacao/clientela/template/baseClientelaAvaliacao.xhtml">
+	
+		<ui:define name="navigationTabs">
+				<navigationTabsButtons:navigationTabs nrAbaAtual="1"
+					managedBean="#{clientelaAvaliacaoMBean}" />
+		</ui:define>
+	
+		<ui:define name="formContent">
+		
+			<div class="form-container">
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel for="periodoAvaliacaoCombo" value="Período de Avaliação:"/>
+					<h:selectOneMenu id="periodoAvaliacaoCombo" label="periodoAvaliacaoCombo" disabled="#{clientelaAvaliacaoMBean.alterar}" 
+						value="#{clientelaAvaliacaoMBean.obj.periodoAvaliacao.id}">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{clientelaAvaliacaoMBean.periodosAvaliacao}"/>	
+						<f:ajax event="change" execute="@this" render="comboEtAvaliacao"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+			
+			<h:panelGroup styleClass="form-container" id="comboEtAvaliacao" >
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel for="etapaAvaliacaoCombo" value="Etapa de Avaliação:"/>
+					<h:selectOneMenu id="etapaAvaliacaoCombo" label="etapaAvaliacaoCombo" disabled="#{clientelaAvaliacaoMBean.alterar}"
+						value="#{clientelaAvaliacaoMBean.obj.etapaAvaliacao.id}">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{clientelaAvaliacaoMBean.etapasAvaliacao}"/>	
+						<f:ajax event="change" execute="@this"/>
+					</h:selectOneMenu>
+				</div>
+				<div class="form-grid-1" style="width: 5%;">
+					<br/>	
+					<span>
+						<h:graphicImage value="/images/ico-help.png" title="São listadas apenas etapas associadas ao periodo de avaliação selecionado."/>
+					</span>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup styleClass="form-container" id="comboAAvaliacao" >
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel for="areaAvaliacaoCombo" value="Área de Avaliação:"/>
+					<h:selectOneMenu id="areaAvaliacaoCombo" label="areaAvaliacaoCombo" disabled="#{clientelaAvaliacaoMBean.alterar}" 
+						value="#{clientelaAvaliacaoMBean.obj.areaAvaliacao.id}">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{clientelaAvaliacaoMBean.areasAvaliacao}"/>
+						<f:ajax execute="@this" event="change" render="listaProposta"
+							listener="#{clientelaAvaliacaoMBean.alterarAreaAvaliacao}"/>
+					</h:selectOneMenu>
+				</div>
+			</h:panelGroup>
+			
+			<div class="form-container">
+				<div class="form-grid-2 ">
+					<h:outputLabel for="modalidadeAvaliacaoCombo" value="Modalidade do Programa:"/>
+					<h:selectOneMenu id="modalidadeAvaliacaoCombo"   label="modalidadeAvaliacaoCombo"
+						disabled="#{clientelaAvaliacaoMBean.alterar}" value="#{clientelaAvaliacaoMBean.obj.modalidade.id}">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{clientelaAvaliacaoMBean.modalidadesCadastro}"/>	
+						<f:ajax execute="@this" event="change" render="listaProposta"
+							listener="#{clientelaAvaliacaoMBean.listarPropostasRelacionadas}"/>
+							
+					</h:selectOneMenu>
+				</div>
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1 obrigatorio" style="width: 15%;">	
+					<h:outputLabel for="dataInicial" value="Data Inicial"/>
+					<rich:calendar converter="dateConverterData" maxlength="10" id="dataInicial" datePattern="dd/MM/yyyy" inputStyle="width: 70%;"
+			        	value="#{clientelaAvaliacaoMBean.obj.dataInicial}" enableManualInput="true" title="Data Inicial"
+			        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+				</div>
+				
+				<div class="form-grid-1 obrigatorio"  style="width: 15%;">
+					<h:outputLabel value="Hora de Início"/>
+					<h:inputText id="horaInicio" size="4" maxlength="5" style="width: 30%;"
+						alt="time" value="#{clientelaAvaliacaoMBean.horaInicio}"/>
+				</div>
+				
+				<div class="form-grid-1 obrigatorio" style="width: 15%;">	
+					<h:outputLabel for="dataFinal" value="Data Final"/>
+			   		<rich:calendar converter="dateConverterData" maxlength="10" id="dataFinal" datePattern="dd/MM/yyyy" inputStyle="width: 70%;"
+			        	value="#{clientelaAvaliacaoMBean.obj.dataFinal}" enableManualInput="true" title="Data Final"
+			        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+				</div>
+				
+				<div class="form-grid-1 obrigatorio" style="width: 15%;">
+					<h:outputLabel value="Hora de Fim"/>
+					<h:inputText id="horaFim" size="4" maxlength="5" style="width: 30%;"
+						alt="time" value="#{clientelaAvaliacaoMBean.horaFim}"/>
+				</div>
+			</div>
+			
+			<div class="form-grid-4" >
+				<h:panelGroup id="listaProposta">
+					<div class="form-container" >
+						<br/>
+						<h:panelGroup rendered="#{not empty clientelaAvaliacaoMBean.listaPropostasAssociadas or not empty clientelaAvaliacaoMBean.listaPropostas}" 
+							styleClass="area-legendas">
+							<span>
+      								<h:outputText value="Legenda:"/>
+      							</span>
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar
+							</span>
+							<span>
+								<h:graphicImage value="/images/relatorio.png" />: Gerar Relatório
+							</span>
+						</h:panelGroup>
+						<div align="center">
+						<table class="listagem tablesorter" style="width: 100%;" >
+						<tr style="background-color: #ff6721">
+						<td style="text-align: center; width: 3%;">
+								As propostas destacadas em cores se encontram SUSPENSAS
+							 </td>
+						</tr>
+						</table>							
+						</div>
+						<h:panelGroup rendered="#{not empty clientelaAvaliacaoMBean.listaPropostasAssociadas}">
+							
+							<table class="listagem tablesorter">
+								<caption>Propostas Associadas</caption>
+								<thead>
+									<tr>
+										<th class="noSorter"></th>
+										<th class="noSorter">Número/Ano</th>
+										<th>Programa</th>
+										<th>IES</th>
+										<th>Coordenador</th>
+										<th>Área de Avaliação</th>
+										<th>Modalidade</th>
+										<th>Situação</th>
+										<th class="noSorter"></th>
+										<th class="noSorter"></th>
+									</tr>
+								</thead>
+								<ui:repeat var="entidade" value="#{clientelaAvaliacaoMBean.listaPropostasAssociadas}">
+									
+									
+									<tr style="#{entidade.propostaPrograma.suspensa == false ? '' : 'background-color: #ff6721'}">
+									
+										<td>
+											<h:selectBooleanCheckbox disabled="#{!clientelaAvaliacaoMBean.permiteAlteracao(entidade)}" 
+												value="#{clientelaAvaliacaoMBean.checkedPropostas[entidade.propostaPrograma]}" checked="#{clientelaAvaliacaoMBean.checkedPropostas[entidade.propostaPrograma]}" />
+										</td>
+										<td>
+											<h:outputText value="#{entidade.propostaPrograma.numeroAno}"/>
+										</td>
+										<td>
+											<h:outputText value="#{entidade.propostaPrograma.descricaoPrograma}"/>
+										</td>
+										<td>
+											<h:outputText value="#{entidade.propostaPrograma.intituicaoEnsino.instituicao.sgInstituicaoEnsino}"/>
+										</td>
+										<td>
+											<h:outputText value="#{entidade.propostaPrograma.pessoa.nmPessoa}"/>
+										</td>
+										<td>
+											<h:outputText value="#{entidade.propostaPrograma.areaAvaliacao.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{entidade.propostaPrograma.modalidade.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{entidade.propostaPrograma.situacao.tipo.nome}"/>
+										</td>
+										
+										<td class="noSorter">
+											<h:commandLink action="#{consultadorPropostaMBean.visualizar(entidade.propostaPrograma)}">
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+											</h:commandLink>
+										</td>
+										<td class="noSorter">
+											<h:commandLink action="#{relatorioGeralPropostaMBean.gerarRelatorio(entidade.propostaPrograma,false)}">
+												<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</ui:repeat>
+							</table>
+						</h:panelGroup>
+							
+						<br/>
+						
+						<h:panelGroup rendered="#{not empty clientelaAvaliacaoMBean.listaPropostas}">
+							<table class="listagem tablesorter">
+								<caption>Propostas Relacionadas aos Filtros - <h:outputText value="#{clientelaAvaliacaoMBean.listaPropostas.size()}" /></caption>
+								<thead>
+									<tr>
+										<th class="noSorter">
+											<h:selectBooleanCheckbox onclick="checkAll(this, 'proposta')" />
+										</th>
+										<th class="noSorter">Número/Ano</th>
+										<th>Programa</th>
+										<th>IES</th>
+										<th>Coordenador</th>
+										<th>Área de Avaliação</th>
+										<th>Modalidade</th>
+										<th>Situação</th>
+										<th class="noSorter"></th>
+										<th class="noSorter"></th>
+									</tr>
+								</thead>
+								<ui:repeat var="p" value="#{clientelaAvaliacaoMBean.listaPropostas}">
+									<tr>
+										<td>
+											<h:selectBooleanCheckbox styleClass="proposta" value="#{clientelaAvaliacaoMBean.checkedPropostas[p]}" 
+												checked="#{clientelaAvaliacaoMBean.checkedPropostas[p]}" />
+										</td>
+										<td>
+											<h:outputText value="#{p.numeroAno}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.descricaoPrograma}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.intituicaoEnsino.instituicao.sgInstituicaoEnsino}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.pessoa.nmPessoa}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.areaAvaliacao.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.modalidade.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{p.situacao.tipo.nome}"/>
+										</td>
+										
+										<td class="noSorter">
+											<h:commandLink action="#{consultadorPropostaMBean.visualizar(p)}">
+												<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+											</h:commandLink>
+										</td>
+										<td class="noSorter">
+											<h:commandLink action="#{relatorioGeralPropostaMBean.gerarRelatorio(p,false)}">
+												<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</ui:repeat>
+							</table>
+				        </h:panelGroup>
+					</div>
+				</h:panelGroup>
+			</div>
+		
+		</ui:define>
+		
+		<br/>
+		<ui:define name="navigationButtons">
+			<navigationTabsButtons:navigationButtons nrAbaAtual="1" isSalvarContinuar="false" managedBean="#{clientelaAvaliacaoMBean}"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

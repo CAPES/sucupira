@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="#{linhaPesquisaMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<h:form id="form">					
+				<div class="conteudo-painel">
+					#{linhaPesquisaMBean.visualizar()}
+					
+					<div class="titulo">
+						Linha de Pesquisa
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Programa:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{linhaPesquisaMBean.objView.programa.descricao}"/>
+						</div>
+					</div>
+				
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Linha de Pesquisa:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{linhaPesquisaMBean.objView.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Descrição:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{linhaPesquisaMBean.objView.descricao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">							
+							<b><h:outputText value="Data de Início:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{linhaPesquisaMBean.objView.dhInicio}"> 
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Data de Fim:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{linhaPesquisaMBean.objView.dhFim}" rendered="#{not empty linhaPesquisaMBean.objView.dhFim}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+							<h:outputText value=" - " rendered="#{empty linhaPesquisaMBean.objView.dhFim}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Área de Concentração"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="${linhaPesquisaMBean.objView.areaConcentracaoPrograma.nome}"  rendered="#{not empty linhaPesquisaMBean.objView.areaConcentracaoPrograma.nome}"/>
+							<h:outputText value="Não Associado"  rendered="#{ empty linhaPesquisaMBean.objView.areaConcentracaoPrograma.nome}" style="font-style: italic; "/>
+						</div>
+					</div>
+					
+					<h:panelGroup layout="block" ><br />
+						<div class="titulo">
+							Projetos de Pesquisa Associados
+						</div>
+						
+						<h:panelGroup rendered="#{empty linhaPesquisaMBean.objView.projetosPesquisa}">
+							<div class="form-container" >
+								<div class="form-container" >
+									<i><h:outputLabel value="Não existem projetos de pesquisa associados à linha de pesquisa." /></i>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{not empty linhaPesquisaMBean.objView.projetosPesquisa}">	
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>
+											<h:outputText value="Projeto de Pesquisa"/>
+										</th>
+										<th>
+											<h:outputText value="Natureza do Projeto"/>
+										</th>
+										<th>
+											<h:outputText value="Situação"/>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat value="#{linhaPesquisaMBean.objView.projetosPesquisa}" var="p">
+										<tr>
+											<td>
+												<h:outputText value="#{p.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{p.natureza.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{p.situacao.nome}"/>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+					</h:panelGroup>
+
+					<h:panelGroup layout="block" ><br />
+						<div class="titulo">
+								Produções Intelectuais Associadas
+						</div>
+						
+						<h:panelGroup rendered="#{empty linhaPesquisaMBean.objView.producoes}">
+							<div class="form-container" >
+								<div class="form-container" >
+									<i><h:outputLabel value="Não existem produções intelectuais associadas à linha de pesquisa." /></i>
+								</div>
+							</div>
+						</h:panelGroup>
+					
+						<h:panelGroup rendered="#{not empty linhaPesquisaMBean.objView.producoes}">
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>
+											<h:outputText value="Título"/>
+										</th>
+										<th>
+											<h:outputText value="Tipo da Produção"/>
+										</th>
+										<th>
+											<h:outputText value="Subtipo da Produção"/>
+										</th>
+										<th>
+											<h:outputText value="Ano da Publicação"/>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat value="#{linhaPesquisaMBean.objView.producoes}" var="pr">
+										<tr>
+											<td>
+												<h:outputText value="#{pr.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{pr.tipo.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{pr.subtipo.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{pr.dataProducao}">
+													<f:convertDateTime pattern="yyyy"/>
+												</h:outputText>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" ><br />
+						<div class="titulo">
+							Trabalhos de Conclusão Associados
+						</div>
+						
+						<h:panelGroup rendered="#{empty linhaPesquisaMBean.objView.trabalhosConclusao}">
+							<div class="form-container" >
+								<div class="form-container" >
+									<i><h:outputLabel value="Não existem trabalhos de conclusão associados à linha de pesquisa." /></i>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{not empty linhaPesquisaMBean.objView.trabalhosConclusao}">
+							<table class="listagem">
+								<thead>
+									<tr>
+										<c:if test="${linhaPesquisaMBean.programaRede}">
+											<th>
+												<h:outputText value="Instituição de Ensino" />
+											</th>
+										</c:if>
+										<th>
+											<h:outputText value="Título"/>
+										</th>
+										<th>
+											<h:outputText value="Autor"/>
+										</th>
+										<th>
+											<h:outputText value="Tipo de Trabalho"/>
+										</th>
+										<th>
+											<h:outputText value="Data da Defesa"/>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat value="#{linhaPesquisaMBean.objView.trabalhosConclusao}" var="t">
+										<tr>
+											<c:if test="${linhaPesquisaMBean.programaRede}">
+												<td>
+													<h:outputText value="#{t.autorSelecionado.ies.nome}"/>
+												</td>
+											</c:if>
+											<td>
+												<h:outputText value="#{t.producao.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{t.autorSelecionado.relacionamento.subPapel.pessoa.nmPessoa}"/>
+											</td>
+											<td>
+												<h:outputText value="#{t.producao.subtipo.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{t.producao.dataProducao}">
+													<f:convertDateTime pattern="dd/MM/yyyy"/>
+												</h:outputText>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+					</h:panelGroup>
+					
+					<migracaoPrograma:viewMigracaoEntidade entidade="#{linhaPesquisaMBean.objView}" programa="#{linhaPesquisaMBean.objView.programa}" />
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

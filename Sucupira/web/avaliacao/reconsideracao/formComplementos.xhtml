@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition>
+		<div class="form-container">
+			<c:forEach var="c" items="#{preenchimentoFichaReconsideracaoMBean.obj.preenchimentoFicha.conteudoMetadados}" varStatus="status">
+				<div class="form-container">
+					<div class="form-grid-4" style="margin-bottom: 0px;">
+						<h:outputText value="#{c.detalhe.nmDetalheMetadadoPrograma}"/>
+						<c:if test="#{not empty c.detalhe.textoAjuda}">
+							<span title="${c.detalhe.textoAjuda}" style="padding-left: 1%;">
+								<h:graphicImage value="/images/ico-help.png"/>
+							</span>
+						</c:if>
+					</div>
+					
+					<h:panelGroup class="form-grid-4" rendered="#{c.detalhe.inHabilitaConteudo}">
+						<h:selectOneMenu id="simnao-${status.index}" style="width: 10%;" value="#{c.detalhe.inRespostaSim}">
+							<f:selectItems value="#{propostaProgramaMBean.simNao}"/>
+							<a4j:ajax event="change" execute="@this" render="conteudo1-#{status.index} conteudo-#{status.index}"/>
+						</h:selectOneMenu>
+						
+						<h:panelGroup layout="block" id="conteudo1-#{status.index}">
+							<h:panelGroup rendered="#{propostaProgramaMBean.exibeDescricao(c.detalhe)}">
+								<h:outputText value="#{c.detalhe.descricao}"/>
+								<h:inputTextarea rows="10" maxlength="#{c.detalhe.qtCaracteres}" value="#{c.conteudo}"
+									onkeydown="limitarCampo(this, ${c.detalhe.qtCaracteres});contarCaracteres(this, 'qtdCaracters_${status.index}');" 
+									onkeyup="limitarCampo(this, ${c.detalhe.qtCaracteres});contarCaracteres(this, 'qtdCaracters_${status.index}');"
+									onblur="limitarCampo(this, ${c.detalhe.qtCaracteres});contarCaracteres(this, 'qtdCaracters_${status.index}');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdCaracters_#{status.index}">${empty c.conteudo.length() ? '0' : c.conteudo.length()}</span>/#{c.detalhe.qtCaracteres}
+							</h:panelGroup>
+						</h:panelGroup>
+					</h:panelGroup>
+				</div>
+				
+				<div class="form-container" style="margin-top: 0px;">
+					<h:panelGroup layout="block" id="conteudo-#{status.index}">
+						<h:panelGroup styleClass="form-grid-4" rendered="#{propostaProgramaMBean.exibeCampoTexto(c.detalhe)}">
+							<h:inputTextarea id="obs-${status.index}" rows="10" maxlength="#{c.detalhe.qtCaracteres}" value="#{c.conteudo}"
+								onkeydown="limitarCampo(this, ${c.detalhe.qtCaracteres});contarCaracteres(this, 'qtdCaracters_${status.index}');" 
+								onkeyup="limitarCampo(this, ${c.detalhe.qtCaracteres});contarCaracteres(this, 'qtdCaracters_${status.index}');"
+								onblur="limitarCampo(this, ${c.detalhe.qtCaracteres});contarCaracteres(this, 'qtdCaracters_${status.index}');"/>
+							Quantidade de caracteres digitados:
+							<span id="qtdCaracters_#{status.index}">${empty c.conteudo.length() ? '0' : c.conteudo.length()}</span>/#{c.detalhe.qtCaracteres}
+						</h:panelGroup>
+					</h:panelGroup>
+				</div>
+			</c:forEach>
+		</div>
+	</ui:composition>
+</html>

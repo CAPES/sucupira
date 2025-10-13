@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/public/base_publica_minter_dinter.xhtml">
+		<ui:define name="pagina_atual">
+			<li>Disciplinas</li>
+		</ui:define>
+	
+		<ui:define name="conteudo_projeto">
+			<h3>
+				Alteração de Disciplina
+			</h3>
+			<h:form id="alterarDisciplina">			
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group required">
+							<h:outputLabel styleClass="control-label" for="nome" value="Nome"/>
+							<div class="input-group padrao">
+								<h:inputText styleClass="form-control" id="nome" label="Nome" value="#{disciplinasProjetoMinterDinterMBean.obj.nome}" maxlength="100" />
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="col-md-4">
+						<div class="form-group required">
+							<h:outputLabel styleClass="control-label" for="sigla" value="Sigla"/>
+							<div class="input-group padrao">
+								<h:inputText styleClass="form-control" id="sigla" label="Sigla" value="#{disciplinasProjetoMinterDinterMBean.obj.sigla}" maxlength="10" />
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group required">
+							<h:outputLabel styleClass="control-label" for="numero" value="Número"/>
+							<div class="input-group padrao">
+								<h:inputText styleClass="form-control" id="numero" label="Número" alt="9999999" value="#{disciplinasProjetoMinterDinterMBean.obj.numero}" maxlength="7" />
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group required">
+							<h:outputLabel styleClass="control-label" for="creditos" value="Créditos"/>
+							<div class="input-group padrao">
+								<h:inputText styleClass="form-control" id="creditos" label="Créditos" alt="999" value="#{disciplinasProjetoMinterDinterMBean.obj.creditos}" />
+							</div>
+						</div>	
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="col-md-3">
+						<h:outputLabel value="Disciplina obrigatória:" />
+					</div>
+					<div class="col-md-1">
+						<h:selectOneRadio value="#{disciplinasProjetoMinterDinterMBean.obj.obrigatoria}" styleClass="toggle-radio-buttons sm">
+							<f:selectItem itemLabel="SIM" itemValue="true"/>
+							<f:selectItem itemLabel="NÃO" itemValue="false"/>
+						</h:selectOneRadio>
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group required">
+							<h:outputLabel styleClass="control-label" for="ementa" value="Ementa"/>
+							<div class="input-group padrao">
+								<h:inputTextarea id="ementa" label="Ementa" value="#{disciplinasProjetoMinterDinterMBean.obj.ementa}" maxlength="32000"
+									onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdEmenta');" styleClass="form-control"
+									onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdEmenta');"
+									onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdEmenta');" rows="6"/>
+							</div>
+							Quantidade de caracteres digitados:
+							<span id="qtdEmenta">${empty disciplinasProjetoMinterDinterMBean.obj.ementa.length() ? 
+							'0' : disciplinasProjetoMinterDinterMBean.obj.ementa.length()}</span>/32000
+						</div>
+					</div>
+				</div>
+				
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group required">
+							<h:outputLabel styleClass="control-label" for="bibliografia" value="Bibliografia"/>
+							<div class="input-group padrao">
+								<h:inputTextarea id="bibliografia" label="Bibliografia" maxlength="32000"  
+									value="#{disciplinasProjetoMinterDinterMBean.obj.bibliografia}" styleClass="form-control"
+									onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdBibliografia');"
+									onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdBibliografia');"
+									onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdBibliografia');" rows="6"/>
+							</div>
+							Quantidade de caracteres digitados:
+							<span id="qtdBibliografia">${empty disciplinasProjetoMinterDinterMBean.obj.bibliografia.length() ? 
+							'0' : disciplinasProjetoMinterDinterMBean.obj.bibliografia.length()}</span>/32000
+						</div>
+					</div>
+				</div>
+				
+				<h3>
+					<h:outputLabel value="Associação com Área de Concentração" />
+				</h3>
+				
+				<div class="row">
+					<div class="col-md-12">
+						<div class="mensagem">
+							<h:messages for="addArea" errorClass="alert alert-danger"/>
+						</div>
+					</div>
+				</div>
+				<h:panelGroup id="comboAreasConcentracao">
+					<div class="row">
+						<div class="col-md-12">
+							<div class="form-group">
+								<h:outputLabel styleClass="control-label" value="Áreas de Concentração:" />
+								<div class="input-group padrao">
+									<h:selectOneMenu value="#{disciplinasProjetoMinterDinterMBean.areaSelecionada.id}" styleClass="form-control">
+										<f:selectItem itemValue="0" itemLabel="-- Selecione --"/>
+										<f:selectItems value="#{disciplinasProjetoMinterDinterMBean.areasProjeto}" />
+										<f:ajax event="change" execute="comboAreasConcentracao"/>
+									</h:selectOneMenu>
+									<h:commandLink id="addArea" >
+										<span class="botaoAdd glyphicon glyphicon-plus" title="Adicionar Área de Concentração"/>
+										<f:ajax listener="#{disciplinasProjetoMinterDinterMBean.addAreaDisciplina}" render="comboAreasConcentracao"/>
+									</h:commandLink>
+								</div>
+							</div>
+						</div>
+					</div>
+					<h:panelGroup rendered="#{not empty disciplinasProjetoMinterDinterMBean.areasSelecionadas}">
+						<div class="row">
+							<div class="col-md-10 col-md-offset-1 table-responsive">
+							
+								<div class="panel panel-primary">
+									<div class="panel-heading">
+										<div class="panel-title"><h:outputText value="Áreas de Concentração associadas a disciplina"/></div>
+									</div>
+								
+									<table class="table table-borderes table-condensed">
+										<c:forEach var="area" items="#{disciplinasProjetoMinterDinterMBean.areasSelecionadas}">
+											<tr>
+												<td>
+													<h:outputText value="#{area.nome}"/>
+												</td>
+												<td style="width: 1%;">
+													<h:commandLink action="#{disciplinasProjetoMinterDinterMBean.removerArea(area)}">
+														<span class="icone glyphicon glyphicon-remove" title="Remover"/>
+														<f:ajax execute="@this" render="comboAreasConcentracao"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+								</div>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<h3>
+					<h:outputLabel value="Associação com Curso" />
+				</h3>
+				
+				<div class="row">
+					<div class="col-md-12">
+						<div class="mensagem">
+							<h:messages for="addCurso" errorClass="alert alert-danger"/>
+						</div>
+					</div>
+				</div>
+				<h:panelGroup id="comboCursos">
+					<div class="row">
+						<div class="col-md-12">
+							<div class="form-group">
+								<h:outputLabel styleClass="control-label" value="Cursos:" />
+								<div class="input-group padrao">
+									<h:selectOneMenu value="#{disciplinasProjetoMinterDinterMBean.cursoSelecionado.id}" styleClass="form-control">
+										<f:selectItem itemValue="0" itemLabel="-- Selecione --"/>
+										<f:selectItems value="#{disciplinasProjetoMinterDinterMBean.cursosProjeto}" />
+										<f:ajax  event="change" execute="@this"/>
+									</h:selectOneMenu>
+									<h:commandLink id="addCurso">
+										<span class="botaoAdd glyphicon glyphicon-plus" title="Adicionar Curso"/>
+										<f:ajax listener="#{disciplinasProjetoMinterDinterMBean.addCursoDisciplina}" render="comboCursos"/>
+									</h:commandLink>
+								</div>
+							</div>
+						</div>
+					</div>
+					<h:panelGroup layout="block" rendered="#{not empty disciplinasProjetoMinterDinterMBean.cursosSelecionados}">
+						<div class="row">
+							<div class="col-md-10 col-md-offset-1 table-responsive">
+							
+								<div class="panel panel-primary">
+									<div class="panel-heading">
+										<div class="panel-title">Cursos associados a disciplina</div>
+									</div>
+									<table class="table table-bordered table-condensed">
+										<thead>
+											<tr>
+												<td>
+													<b><h:outputText value="Cursos associados a disciplina"/></b>
+												</td>
+												<td>
+													<b><h:outputText value="Nível" /></b>
+												</td>
+												<td></td>
+											</tr>
+										</thead>
+										<c:forEach var="curso" items="#{disciplinasProjetoMinterDinterMBean.cursosSelecionados}">
+											<tr>
+												<td>
+													<h:outputText value="#{curso.nome}"/>
+												</td>
+												<td>
+													<h:outputText value="#{curso.nmGrauAcademico}"/>
+												</td>
+												<td style="width: 1%;">
+													<h:commandLink action="#{disciplinasProjetoMinterDinterMBean.removerCurso(curso)}">
+														<h:graphicImage value="/images/remover.png" alt="Remover Curso" title="Remover Curso"/>
+														<f:ajax execute="@this" render="comboCursos"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+								</div>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<br />
+				
+				<div class="row">
+					<div class="col-md-12 text-center">
+						<div class="btn-group">
+							<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{disciplinasProjetoMinterDinterMBean.cancelarAlteracao}"
+								onclick="if(!cancelarOperacao()) return false"/>
+							
+							<h:commandButton styleClass="btn btn-primary" value="Alterar" action="#{disciplinasProjetoMinterDinterMBean.alterar}"/>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

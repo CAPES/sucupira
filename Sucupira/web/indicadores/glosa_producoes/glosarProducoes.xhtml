@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Indicadores</li>				
+				<li>Glosar</li>								
+			</sucupira:linkModulo>
+		</ui:define>
+				
+		<ui:define name="conteudo">
+			<h:form id="form">			
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">						
+						<div class="titulo">
+							Produção Intelectual
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Ano da Publicação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{glosaProducaoMBean.producaoGlosa.dataProducao}">
+									<f:convertDateTime pattern="yyyy"/>
+								</h:outputText>
+							</div>
+						</div>
+							
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 14%;">
+								<b><h:outputText value="Título:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{glosaProducaoMBean.producaoGlosa.nome}"/>
+							</div>
+						</div>						
+						<br />
+						<div class="area-legendas">
+							<span>
+        						<h:outputText value="Legenda:"/>
+        					</span>
+        					<span>
+								<h:graphicImage value="/images/ok.png"/>: Produção Vigente
+							</span>
+							<span>
+								<h:graphicImage value="/images/ok_off.png"/>: Glosa Solicitada
+							</span>
+        					<span>
+								<h:graphicImage value="/images/exclamacao.png"/>: Produção Glosada
+							</span>
+							<span>
+								<h:graphicImage value="/images/desvincular.png"/>: Glosa Recusada
+							</span>
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar
+							</span>										
+						</div>
+						<div class="titulo">
+							#{glosaProducaoMBean.producoesAmbiguas.size()} Produções Ambíguas
+						</div>
+							
+						<div class="form-container">							
+							<h:panelGroup id="producoes" layout="block">
+								<table class="listagem nozebra">															
+									<thead>													
+										<tr>
+											<th><h:selectBooleanCheckbox onclick="checkAll(this, 'glosa')"/></th>
+											<th>Status</th>		
+											<th>Título</th>
+											<th>Tipo da Produção</th>
+											<th>Subtipo da Produção</th>
+											<th>Ano</th>
+											<th>Programa</th>
+											<th>Autores</th>
+											<th></th>
+										</tr>
+									</thead>															
+									
+									<c:forEach items="#{glosaProducaoMBean.producoesAmbiguas}" var="pa">
+										<tr>
+											<td style="text-align: center; width: 3%;">
+												<c:if test="#{empty glosaProducaoMBean.historicos[pa.producao.id] or glosaProducaoMBean.historicos[pa.producao.id].situacaoGlosa.id == 3}">
+													<h:selectBooleanCheckbox styleClass="glosa" value="#{pa.selecionado}" />
+												</c:if>
+											</td>
+											<td  style="text-align: center; width: 3%;">
+												<c:if test="#{empty glosaProducaoMBean.historicos[pa.producao.id]}">
+													<h:graphicImage value="/images/ok.png"/>
+												</c:if>
+												<c:if test="#{glosaProducaoMBean.historicos[pa.producao.id].situacaoGlosa.id == 1}">
+													<h:graphicImage value="/images/ok_off.png"/>
+												</c:if>
+												<c:if test="#{glosaProducaoMBean.historicos[pa.producao.id].situacaoGlosa.id == 2}">
+													<h:graphicImage value="/images/exclamacao.png"/>
+												</c:if>
+												<c:if test="#{glosaProducaoMBean.historicos[pa.producao.id].situacaoGlosa.id == 3}">
+													<h:graphicImage value="/images/desvincular.png"/>
+												</c:if>
+											</td>
+											<td>												
+												<h:outputText value="#{pa.producao.nome}" />
+											</td>												
+											<td><h:outputText value="#{pa.producao.tipoProducao}" /></td>
+											<td width="10%"><h:outputText value="#{pa.producao.subtipoProducao}" /></td>
+											<td>
+												<h:outputText value="#{pa.producao.dataProducao}">
+													<f:convertDateTime pattern="yyyy"/>
+												</h:outputText>
+											</td>
+											<td><h:outputText value="#{pa.producao.addPrograma.nomePrograma}" /> </td>
+											<td width="20%">
+												<c:forEach var="a" varStatus="s" items="#{pa.producao.autores}">
+													<h:outputText value="#{a.nome}"/>
+													<c:if test="#{!s.last}"><h:outputText value=", "/></c:if>
+												</c:forEach>
+											</td>
+											<td width="2%" >
+												<ul class="acoes-tabela" >
+													<li>
+														<h:link outcome="/indicadores/glosa_producoes/viewProducaoGlosa?popup=true&amp;idProducao=#{pa.producao.id}" rel="_blank" 
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:link>
+													</li>
+												</ul>
+											</td>													
+										</tr>
+										<h:panelGroup rendered="#{not empty glosaProducaoMBean.diferencas.get(pa.producao)}">
+											<tr>
+												<td width="100%" colspan="9">																																
+													<rich:collapsiblePanel header="Diferenças" switchType="client" expanded="true" rendered="true" >
+														<div class="form-container">
+															<div class="form-grid-3" style="width: 98%;">
+																<table class="listagem">															
+																	<thead>													
+																		<tr>																				
+																			<th>Item</th>
+																			<th>Valor</th>																		
+																		</tr>
+																	</thead>
+																	<c:forEach items="#{glosaProducaoMBean.diferencas.get(pa.producao)}" var="d">
+																		<tr>																								
+																			<td style="width: 30%;">
+																				<h:outputText value="#{d.itemFormulario}" /> 
+																			</td>
+																			<td>
+																				<h:outputText value="#{d.valorItem}" />
+																			</td>
+																		</tr>																											
+																	</c:forEach>																																								
+																</table>
+															</div>
+														</div>	
+													</rich:collapsiblePanel>																											
+												</td>
+											</tr>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{empty glosaProducaoMBean.diferencas.get(pa.producao) and glosaProducaoMBean.producoesAmbiguas.size() > 1}">
+											<tr>
+												<td width="98%" colspan="9">																																
+													<h:outputText value="Não foram encontradas diferenças entre esta produção e as demais."  />																										
+												</td>
+											</tr>
+										</h:panelGroup>																																	
+									</c:forEach>										
+								</table>
+								</h:panelGroup>							
+							</div>
+							<br />					
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" style="width: 15%;" value="Glosar" id="btnGlosar" 
+										action="#{glosaProducaoMBean.preGlosar}"
+										onclick="return confirmaGlosa()" />
+									<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" id ="btnCancelar"
+										action="#{glosaProducaoMBean.cancelarGlosar}" 
+										onclick="if(!cancelarOperacao()) return false"/>							
+								</div>
+							</div>						
+					</div>
+				</div>
+				<script>
+					function confirmaGlosa(){	
+						return confirm('Deseja realmente glosar estas produ\u00e7\u00f5es?');
+					};			
+				</script>
+									
+			<rich:popupPanel rendered="#{glosaProducaoMBean.exibePopup}" show="#{glosaProducaoMBean.exibePopup}" id="popup" modal="true" resizeable="true" width="900" height="500">				
+			     <div class="grid_16 painel azul">
+					<div class="conteudo-painel">	
+					     <f:facet name="header">
+					         <h:outputText value="Produções ambíguas de outros Programas" />
+					     </f:facet>
+					     <!-- 
+					     <f:facet name="controls">
+				            <h:outputLink value="#" onclick="#{rich:component('popup')}.hide(); return false;" style="color: inherit" >
+				                X
+				            </h:outputLink>
+				        </f:facet>
+				         -->		       			
+				        <div class="titulo">
+				        	<h6>Produções Ambíguas Em Outros Programas</h6>			    	
+					    </div>
+			    		<br />
+					     <table class="listagem">															
+							<thead>													
+								<tr>									
+									<th>Título</th>
+									<th>Tipo da Produção</th>
+									<th>Subtipo da Produção</th>
+									<th>Ano</th>
+									<th>Programa</th>
+									<th>Autores</th>
+									<th></th>
+								</tr>
+							</thead>															
+							
+							<c:forEach items="#{glosaProducaoMBean.prodTodosProgramas}" var="pt">
+								<tr>														
+									<td>
+										<c:if test="#{pt.glosa == 'true'}">
+											<h:graphicImage value="/images/exclamacao.png"/>
+										</c:if>
+										<h:outputText value="#{pt.nome}" />
+									</td>
+									<td><h:outputText value="#{pt.tipoProducao}" /></td>
+									<td width="10%"><h:outputText value="#{pt.subtipoProducao}" /></td>
+									<td>
+										<h:outputText value="#{pt.dataProducao}">
+											<f:convertDateTime pattern="yyyy"/>
+										</h:outputText>
+									</td>
+									<td><h:outputText value="#{pt.addPrograma.getNomeCodigoPrograma()}" /> </td>
+									<td width="20%">
+										<c:forEach var="a" varStatus="s" items="#{pt.autores}">
+											<h:outputText value="#{a.nome}"/>
+											<c:if test="#{!s.last}"><h:outputText value=", "/></c:if>
+										</c:forEach>
+									</td>
+									<td width="2%" >
+										<ul class="acoes-tabela" >
+											<li>
+												<h:link outcome="/indicadores/glosa_producoes/viewProducaoGlosa?popup=true&amp;idProducao=#{pt.id}" rel="_blank" 
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:link>
+											</li>
+										</ul>
+									</td>
+								</tr>
+							</c:forEach>										
+						</table>
+						<br />
+			     		<div class="form-container">
+						     <center>										
+								<a4j:commandButton styleClass="btn" style="width: 40%;" action="#{glosaProducaoMBean.glosarTodosProgramas}" 
+										onbeforedomupdate="#{rich:component('popup')}.hide(); return false;" execute="@form"  render="form" 
+										value="Glosar Em Todos Programas" type="submit" />
+								<a4j:commandButton styleClass="btn" style="width: 40%;" action="#{glosaProducaoMBean.glosar}" 
+										onbeforedomupdate="#{rich:component('popup')}.hide(); return false;" execute="@form"  render="form" 
+										value="Glosar Apenas Neste Programa" type="submit" />
+							</center>
+						</div>
+					</div>
+				</div>
+			 </rich:popupPanel>	
+						
+			 </h:form>
+		</ui:define>		
+	</ui:composition>
+</html>

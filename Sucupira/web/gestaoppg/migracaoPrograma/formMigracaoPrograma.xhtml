@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:componenteSucupira="http://java.sun.com/jsf/composite/componenteSucupira"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+      xmlns:componenteFormulario="http://java.sun.com/jsf/composite/componenteFormulario"
+      xmlns:componenteConsulta="http://java.sun.com/jsf/composite/componenteConsulta"
+      xmlns:navigationTabsButtons="http://java.sun.com/jsf/composite/navigationTabsButtons">
+
+	<ui:composition template="/gestaoppg/migracaoPrograma/baseMigracaoPrograma.xhtml">
+		<ui:define name="navigationTabs">
+			<navigationTabsButtons:navigationTabs nrAbaAtual="1"
+					managedBean="#{migracaoProgramaMBean.controlador}" />
+		</ui:define>
+		<ui:define name="formContent">
+			
+			<div class="conteudo-painel">
+					
+				<componenteConsulta:combo labelCombo="Tipo de Migração:" idCombo="tipoMigacao" itensCombo="#{migracaoProgramaMBean.tiposMigracao}" 
+					valorCombo="#{migracaoProgramaMBean.tipo}" execute="@this" render="@form" disabledCombo="#{migracaoProgramaMBean.alteracao}"
+					listener="#{migracaoProgramaMBean.resetaMigracao}" renderedCheck="false" classDivCombo="form-grid-2">
+					<f:selectItem itemLabel="-- SELECIONE --" itemValue="#{null}"/>
+				</componenteConsulta:combo>
+				
+				<br />
+				
+				<componenteVisualizacao:tituloDemonstrativo valorTitulo="Origem" />
+				
+				<componenteSucupira:autocompleteIes id="instituicaoOrigem" instituicaoEnsino="#{migracaoProgramaMBean.iesOrigem}" 
+					renderedCheck="false" listener="#{migracaoProgramaMBean.carregaProgramaOrigem}" reRender=":form:programaOrigem"
+					disabledCampo="#{migracaoProgramaMBean.alteracao}"/>
+				
+				<h:panelGroup id="programaOrigem">
+					<componenteSucupira:comboPrograma idCombo="comboProgramaOrigem" listaProgramas="#{migracaoProgramaMBean.programasPorIesOrigem}" 
+						programa="#{migracaoProgramaMBean.programaOrigem}" renderedCheck="false" 
+						disabledCampo="#{migracaoProgramaMBean.iesOrigem.id == 0 or migracaoProgramaMBean.alteracao}"
+						execute="@this" render=":form:cursoOrigem" />
+						
+					<h:panelGroup id="cursoOrigem" rendered="#{migracaoProgramaMBean.tipo == 'DESMEMBRAMENTO'}">
+					
+						<componenteSucupira:comboCurso idCombo="comboCursoOrigem" listaCursos="#{migracaoProgramaMBean.cursosPorProgramaOrigem}" 
+							curso="#{migracaoProgramaMBean.cursoOrigem}" renderedCheck="false" 
+							disabledCampo="#{migracaoProgramaMBean.programaOrigem.id == 0 or migracaoProgramaMBean.alteracao}"/>
+						
+					</h:panelGroup>
+				</h:panelGroup>
+				
+				<br />
+				
+				<componenteVisualizacao:tituloDemonstrativo valorTitulo="Destino" />
+				
+				<componenteSucupira:autocompleteIes id="instituicaoDestino" instituicaoEnsino="#{migracaoProgramaMBean.iesDestino}" 
+					renderedCheck="false" listener="#{migracaoProgramaMBean.carregaProgramaDestino}" reRender=":form:dadosDestino"
+					disabledCampo="#{migracaoProgramaMBean.alteracao}"/>
+				
+				<h:panelGroup id="dadosDestino">
+				
+					<h:panelGroup rendered="#{migracaoProgramaMBean.tipo == 'FUSAO'}">
+						<componenteSucupira:comboPrograma idCombo="comboProgramaDestino" listaProgramas="#{migracaoProgramaMBean.programasPorIesDestino}" 
+							programa="#{migracaoProgramaMBean.programaDestino}" renderedCheck="false" 
+							disabledCampo="#{migracaoProgramaMBean.iesDestino.id == 0 or migracaoProgramaMBean.alteracao}"/>
+					</h:panelGroup>
+				
+				</h:panelGroup>
+				
+			</div>
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<navigationTabsButtons:navigationButtons nrAbaAtual="1" isSalvarContinuar="false" isOpcaoSalvar="false" 
+				managedBean="#{migracaoProgramaMBean.controlador}"/>
+		</ui:define>
+	</ui:composition>
+</html>

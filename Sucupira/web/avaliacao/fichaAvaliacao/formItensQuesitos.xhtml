@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Ficha de Avaliação</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<script>
+				function mascara(o,f){
+				    v_obj=o
+				    v_fun=f
+				    setTimeout("execmascara()",1)
+				}
+	
+				function execmascara(){
+				    v_obj.value=v_fun(v_obj.value)
+				}
+				
+				function mascara_peso(v){
+				    v=v.replace(/\D/g,"")                 //Remove tudo o que não é dígito
+				    v=v.replace(/(\d{3})(\d)/,"$1.$2")    //Coloca hífen entre o quarto e o quinto dígitos
+				    return v
+				}
+			</script>
+			<h:form id="form">
+				<h:panelGroup id="msgErros2">
+					<h:messages for="btn_form_quesito" errorClass="mensagem erro"/>
+				</h:panelGroup>
+				
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="listarFichasAvaliacao" action="#{fichaAvaliacaoMBean.listar}">
+							<h:graphicImage value="/images/listagem.png"/>
+								Listar Fichas de Avaliação
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="form-container">
+							<div class="titulo_cinza" style="width:32%">
+								(1)Ficha de Avaliação
+							</div>
+							<div class="titulo_azul" style="width:34%">
+								(2)Quesito
+							</div>
+							<div class="titulo_cinza" style="width:32%;">
+								(3)Resumo			
+							</div>
+						</div>
+						
+						<h:panelGroup id="form_quesito">
+						
+							<div class="form-container">
+								<div class="form-grid-3 obrigatorio">
+									<h:outputLabel value="Denominação"/>
+									<h:inputText id="denominacao" value="#{fichaAvaliacaoMBean.quesito.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio">
+									<h:outputLabel value="Grupo de Conceito"/>
+									<h:selectOneMenu id="grupoConceito" value="#{fichaAvaliacaoMBean.quesito.grupo.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{fichaAvaliacaoMBean.gruposConceito}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio" style="width : 16%; margin-right: 0%;">
+									<h:outputLabel value="Ponderável?"/>
+								</div>
+								<div class="form-grid-1">
+									<h:selectOneRadio id="ponderavel" value="#{fichaAvaliacaoMBean.quesito.ponderavel}" styleClass="radioSimNao">
+										 <f:selectItem itemValue="true" itemLabel="Sim"/>
+										 <f:selectItem itemValue="false" itemLabel="Não"/>
+										 <f:ajax listener="#{fichaAvaliacaoMBean.selecionaPonderavel}" execute="form_quesito" render="pesos"/>
+									</h:selectOneRadio>
+								</div>
+							</div>
+							
+							<h:panelGroup layout="block" id="pesos">
+								<h:panelGroup layout="block" styleClass="form-container" rendered="#{fichaAvaliacaoMBean.quesito.ponderavel}">
+									<div class="form-grid-1 obrigatorio" style="width: 9%;">
+										<h:outputLabel value="Peso Mínimo:"/>
+									</div>
+									<div class="form-grid-1" style="width: 5%;">
+										<h:inputText id="pesoMinimo" maxlength="6" onkeypress="mascara(this,mascara_peso)" 
+											 converter="pesoConverter" value="#{fichaAvaliacaoMBean.quesito.pesoMinimo}"/>
+									</div>
+									
+									<div class="form-grid-1 obrigatorio" style="width: 9%; margin-left: 5%;">
+										<h:outputLabel value="Peso Máximo:"/>
+									</div>
+									<div class="form-grid-1" style="width: 5%;">
+										<h:inputText id="pesoMaximo" maxlength="6" onkeypress="mascara(this,mascara_peso)"  
+											converter="pesoConverter" value="#{fichaAvaliacaoMBean.quesito.pesoMaximo}"/>
+									</div>
+									
+								</h:panelGroup>
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio" style="width : 16%; margin-right: 0%;">
+									<h:outputLabel value="Atribuição de Nota 6 e 7?"/>
+								</div>
+								<div class="form-grid-1">
+									<h:selectOneRadio id="atribuicaoNotas" value="#{fichaAvaliacaoMBean.quesito.excelencia}" styleClass="radioSimNao">
+										 <f:selectItem itemValue="true" itemLabel="Sim"/>
+										 <f:selectItem itemValue="false" itemLabel="Não"/>
+									</h:selectOneRadio>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<br/>
+						
+						
+						<div class="titulo cinza">
+							Item
+						</div>
+						
+						<h:panelGroup id="form_item">
+							<h:panelGroup  id="msgErros" style="width:80%;" >
+								<h:messages for="btn_form_item" errorClass="mensagem erro"/>
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-3 obrigatorio">
+									<h:outputLabel value="Denominação"/>
+									<h:inputText id="denominacaoItem" value="#{fichaAvaliacaoMBean.itemQuesito.nome}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio" style="width : 16%; margin-right: 0%;">
+									<h:outputLabel value="Ponderável?"/>
+								</div>
+								<div class="form-grid-1">
+									<h:selectOneRadio id="ponderavelItem" value="#{fichaAvaliacaoMBean.itemQuesito.ponderavel}" styleClass="radioSimNao">
+										 <f:selectItem itemValue="true" itemLabel="Sim"/>
+										 <f:selectItem itemValue="false" itemLabel="Não"/>
+										 <f:ajax listener="#{fichaAvaliacaoMBean.selecionaItemPonderavel}" execute="@form" render="pesos_item"/>
+									</h:selectOneRadio>
+								</div>
+							</div>
+							
+							<h:panelGroup layout="block" id="pesos_item">
+								<h:panelGroup layout="block" styleClass="form-container" rendered="#{fichaAvaliacaoMBean.itemQuesito.ponderavel}">
+									<div class="form-grid-1 obrigatorio" style="width: 9%;">
+										<h:outputLabel value="Peso Mínimo:"/>
+									</div>
+									<div class="form-grid-1" style="width: 5%;">
+										<h:inputText id="pesoMinimoItem" maxlength="6" onkeypress="mascara(this,mascara_peso)" 
+											converter="pesoConverter" value="#{fichaAvaliacaoMBean.itemQuesito.pesoMinimo}"/>
+									</div>
+									
+									<div class="form-grid-1 obrigatorio" style="width: 9%; margin-left: 5%;">
+										<h:outputLabel value="Peso Máximo:"/>
+									</div>
+									<div class="form-grid-1" style="width: 5%;">
+										<h:inputText id="pesoMaximoItem" maxlength="6" onkeypress="mascara(this,mascara_peso)" 
+											converter="pesoConverter" value="#{fichaAvaliacaoMBean.itemQuesito.pesoMaximo}"/>
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" style="width: 17%;" value="#{fichaAvaliacaoMBean.descricaoBotaoItemQuesito}" id="btn_form_item" action="#{fichaAvaliacaoMBean.adicionarItemQuesito}">
+										
+									</h:commandButton>
+										
+									<h:commandButton id="btnCancelar" styleClass="btn" style="width: 17%;" value="Cancelar" rendered="#{fichaAvaliacaoMBean.alterarItemQuesito}">
+										<f:ajax execute="@this" listener="#{fichaAvaliacaoMBean.cancelarAtualizarItemQuesito}" render="form_item"  />
+									</h:commandButton>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						
+						<br/>
+						
+						<div class="titulo cinza">
+							Itens Adicionados
+						</div>
+						
+						<h:panelGroup id="itens">
+						
+							<h:panelGroup layout="block" rendered="#{empty fichaAvaliacaoMBean.quesito.itens}">
+								<i>Não há itens cadastrados.</i>
+							</h:panelGroup>
+			
+							<h:panelGroup layout="block" rendered="#{not empty fichaAvaliacaoMBean.quesito.itens}">
+								
+								<table class="listagem">
+									<thead>
+										<tr>
+											<td><b>Denominação</b></td>
+											<td><b>Ponderável</b></td>
+											<td><b>Pesos</b></td>
+											<td style="width: 1%;"></td>
+											<td style="width: 1%;"></td>
+											<td style="width: 1%;"></td>
+											<td style="width: 1%;"></td>
+										</tr>
+									</thead>
+									<c:forEach var="i" items="#{fichaAvaliacaoMBean.quesito.itens}" varStatus="status">
+										<tr>
+											<td>
+												<h:outputText value="#{i.nome}"/>
+											</td>
+											
+											<td width="10%">
+												<h:outputText value="SIM" rendered="#{i.ponderavel}"/>
+												<h:outputText value="NÃO" rendered="#{!i.ponderavel}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{i.descricaoPesos}"/>
+											</td>
+											
+											<td style="width: 1%;">
+												<h:graphicImage value="/images/arrow_up_off.png" rendered="#{i.ordem == 1}"/>
+												
+												<h:commandLink actionListener="#{fichaAvaliacaoMBean.moverCimaItemQuesito}" rendered="#{i.ordem > 1}">
+													<h:graphicImage value="/images/arrow_up.png"/>
+													<f:ajax execute="itens" render="itens"/>
+													<f:param name="ordemAtual" value="#{i.ordem}"/>													
+												</h:commandLink>
+											</td>
+											
+											<td style="width: 1%;">
+												<h:graphicImage value="/images/arrow_down_off.png" rendered="#{i.ordem == fichaAvaliacaoMBean.quesito.itens.size()}"/>
+												
+												<h:commandLink actionListener="#{fichaAvaliacaoMBean.moverBaixoItemQuesito}"
+													rendered="#{i.ordem != fichaAvaliacaoMBean.quesito.itens.size()}">
+													
+													<h:graphicImage value="/images/arrow_down.png"/>
+													<f:ajax execute="itens" render="itens"/>
+													<f:param name="ordemAtual" value="#{i.ordem}"/>
+												</h:commandLink>
+											</td>
+											
+											<td style="width: 1%;">
+												<h:commandLink>
+													<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+													<f:ajax listener="#{fichaAvaliacaoMBean.atualizarItemQuesito(i)}" execute="@this" render="form_item"/>
+												</h:commandLink>
+											</td>
+											
+											<td style="width: 1%;">
+												<h:commandLink onclick="if(!removerInformacao()) return false">
+													<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+													<f:ajax listener="#{fichaAvaliacaoMBean.removerItemQuesito(i)}" execute="itens" render="itens"/>													
+													<f:param name="indice" value="${i.ordem}"/>
+												</h:commandLink>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</h:panelGroup>
+							
+						</h:panelGroup>
+						
+						<br/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" style="width: 17%;" value="#{fichaAvaliacaoMBean.descricaoBotaoQuesito}" id="btn_form_quesito" action="#{fichaAvaliacaoMBean.adicionarQuesito}">
+									
+								</h:commandButton>
+									
+								<h:commandButton styleClass="btn" style="width: 17%;" value="Cancelar" rendered="#{fichaAvaliacaoMBean.alterarQuesito}" >
+									<f:ajax execute="@this" listener="#{fichaAvaliacaoMBean.cancelarAtualizarQuesito}" render="@form"  />
+								</h:commandButton>
+							</div>
+						</div>
+						
+					</div>
+				</div>
+				
+				
+						
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+							
+						<div class="area-legendas">
+							<span>
+		        				<h:outputText value="Legenda:"/>
+		        			</span>
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar
+							</span>
+							<span>
+								<h:graphicImage value="/images/arrow_up.png"/>: Mover Para Cima
+							</span>
+							<span>
+								<h:graphicImage value="/images/arrow_down.png"/>: Mover Para Baixo
+							</span>
+							<span>
+								<h:graphicImage value="/images/alterar.png"/>: Alterar
+							</span>
+							<span>
+								<h:graphicImage value="/images/remover.png"/>: Remover
+							</span>
+						</div>
+						
+						<div class="titulo">
+							Quesitos Adicionados
+						</div>
+						
+						<h:panelGroup id="quesitos">
+						
+							<h:panelGroup layout="block" rendered="#{empty fichaAvaliacaoMBean.obj.quesitos}">
+								 <i>Não há quesitos cadastrados.</i>
+							</h:panelGroup>
+							<h:panelGroup layout="block" rendered="#{not empty fichaAvaliacaoMBean.obj.quesitos}">
+								<div class="form-container">
+									<table class="listagem">
+										<thead>
+											<tr>
+												<td><b>Denominação</b></td>
+												<td><b>Ponderável</b></td>
+												<td><b>Excelência</b></td>
+												<td style="width: 1%;"></td>
+												<td style="width: 1%;"></td>
+												<td style="width: 1%;"></td>
+												<td style="width: 1%;"></td>
+											</tr>
+										</thead>
+										<c:forEach var="q" items="#{fichaAvaliacaoMBean.obj.quesitos}" status="status">
+											<tr>
+												<td>
+													<h:outputText value="#{q.nome}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="SIM" rendered="#{q.ponderavel}"/>
+													<h:outputText value="NÃO" rendered="#{!q.ponderavel}"/>
+												</td>
+												
+												<td>
+													<h:outputText value="SIM" rendered="#{q.excelencia}"/>
+													<h:outputText value="NÃO" rendered="#{!q.excelencia}"/>
+												</td>
+												
+												<td style="width: 1%;">
+													<h:link outcome="/avaliacao/fichaAvaliacao/viewQuesitosFicha?popup=true&amp;" rel="_blank" 
+														onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+
+														<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														<f:param name="ordemAtual" value="#{q.ordem}"/>
+													</h:link>
+												</td>
+												
+												<td style="width: 1%;">
+													<h:graphicImage value="/images/arrow_up_off.png" rendered="#{q.ordem == 1}"/>
+													
+													<h:commandLink actionListener="#{fichaAvaliacaoMBean.moverCimaQuesito}" rendered="#{q.ordem > 1}">
+														<h:graphicImage value="/images/arrow_up.png"/>
+														<f:ajax execute="quesitos" render="quesitos"/>
+														<f:param name="ordemAtual" value="#{q.ordem}"/>
+													</h:commandLink>
+												</td>
+												
+												<td style="width: 1%;">
+													<h:graphicImage value="/images/arrow_down_off.png" rendered="#{q.ordem == fichaAvaliacaoMBean.obj.quesitos.size()}"/>
+													
+													<h:commandLink actionListener="#{fichaAvaliacaoMBean.moverBaixoQuesito}" 
+														rendered="#{q.ordem != fichaAvaliacaoMBean.obj.quesitos.size()}">
+														
+														<h:graphicImage value="/images/arrow_down.png"/>
+														<f:ajax execute="quesitos" render="quesitos"/>
+														<f:param name="ordemAtual" value="#{q.ordem}"/>
+													</h:commandLink>
+												</td>
+												
+												<td style="width: 1%;">
+													<h:commandLink>
+														<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+														<f:ajax listener="#{fichaAvaliacaoMBean.atualizarQuesito(q)}" execute="@this" render="@form"/>
+													</h:commandLink>
+												</td>
+												
+												<td style="width: 1%;">
+													<h:commandLink onclick="if(!removerInformacao()) return false" >
+														<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+														<f:ajax listener="#{fichaAvaliacaoMBean.removerQuesito(q)}" execute="quesitos" render="quesitos"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+								
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+					</div>
+				</div>
+
+				<div class="form-container">
+					<div class="form-grid-4" align="center">
+						<h:commandButton styleClass="btn" id="btnvoltar" style="width: 15%;" 
+							value="&lt;&lt; Voltar" action="#{fichaAvaliacaoMBean.voltarFichaAvaliacao}"/>
+							
+						<h:commandButton styleClass="btn" id="cancelar" value="Cancelar" action="#{fichaAvaliacaoMBean.cancelar}" 
+							immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>	
+						
+						<h:commandButton styleClass="btn" id="btncadastrar" style="width: 15%;"
+							value="Avançar >>" action="#{fichaAvaliacaoMBean.avancarCadastrar}"/>
+					</div>									
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

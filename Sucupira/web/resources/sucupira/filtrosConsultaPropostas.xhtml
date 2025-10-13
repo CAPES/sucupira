@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:composite="http://java.sun.com/jsf/composite"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+<composite:interface>
+	<composite:attribute name="id" shortDescription="Indica o id do componente."/>
+	
+	<composite:attribute name="renderedCancelar" default="true" shortDescription="Indica se o botão cancelar será renderizado. Por padrão, sempre será renderizado."/>
+	
+	<composite:attribute name="renderedd" default="true" shortDescription="Indica se o componente será renderizado. Por padrão, sempre será renderizado."/>
+  
+    <composite:attribute name="renderFiltroAdmissibilidade" default="false" shortDescription="Indica se o filtro de admissibilidade será renderizado. Por padrão, não será renderizado." />
+	
+	<composite:attribute name="consultar" 
+		default="#{consultadorPropostaMBean.consultar}"
+		method-signature="java.lang.String action()"
+		shortDescription="Indica a ação do botão de consultar."/>
+		
+	<composite:attribute name="cancelar" 
+		default="#{consultadorPropostaMBean.cancelar}"
+		method-signature="java.lang.String action()"
+		shortDescription="Indica a ação do botão de cancelar."/>
+		
+	<composite:attribute name="exibeAgrupadoresXLS" default="false" shortDescription="Indica se exibe ou não os agrupadores para geração em XLS."/>
+</composite:interface>
+
+<composite:implementation>
+	<h:panelGroup layout="block" rendered="#{cc.attrs.renderedd}">
+		<div class="grid_16 painel azul">
+			<div class="conteudo-painel">
+				<div class="titulo">
+					Dados para Consulta
+				</div>
+			
+				<div class="form-container">
+		        	<div class="form-container">
+		        		<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkNumeroAno" value="#{consultadorPropostaMBean.checkNumeroAno}"/>
+						</div>
+						<div class="form-grid-1">
+							<h:outputLabel value="Número/Ano:" onclick="check('form:checkNumeroAno')"/>
+							<h:inputText id="numero" value="#{consultadorPropostaMBean.numero}" size="6" maxlength="6"
+								alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')"/>/
+							<h:inputText id="ano" value="#{consultadorPropostaMBean.ano}" size="4" maxlength="4"
+								alt="ano" style="width: 20%;" onclick="check('form:checkNumeroAno')"/>
+							<span>
+								<h:graphicImage value="/images/ico-help.png" title="Também é possível informar somente o número ou ano."/>
+							</span>
+						</div>
+					</div>
+					
+					<h:panelGroup styleClass="form-container" layout="block" rendered="#{consultadorPropostaMBean.exibirIes}">
+					
+	
+						<h:panelGroup rendered="#{consultadorPropostaMBean.exibirComboIes}">	
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIesCombo" value="#{consultadorPropostaMBean.checkIes}" disabled="#{consultadorPropostaMBean.disabledIes}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Instituição de Ensino:" onclick="check('form:checkIesCombo')" />
+								
+								<h:selectOneMenu id="iesCombo" value="#{consultadorPropostaMBean.ies.id}" 
+												 disabled="#{consultadorPropostaMBean.disabledIes}" 
+												 onclick="check('form:checkIesCombo')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{consultadorPropostaMBean.comboIes}" />
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup id="autocompleteIes" rendered="#{!consultadorPropostaMBean.exibirComboIes}">
+							<h:panelGroup rendered="#{consultadorPropostaMBean.utilizarAddIes}" StyleClass="form-container">
+								<div class="form-grid-4">
+									<h:messages for="addIes" errorClass="mensagem erro"/>
+								</div>
+							</h:panelGroup>
+							
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{consultadorPropostaMBean.checkIes}" disabled="#{consultadorPropostaMBean.disabledIes}"/>
+							</div>
+								
+							<div class="form-grid-3">
+								<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')" />
+								
+								<sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									value="#{consultadorPropostaMBean.ies.nmPessoa}" 
+									valueId="#{consultadorPropostaMBean.ies.id}" 
+			 						onclick="check('form:checkIes')"/>
+			 				</div>
+		 					<h:panelGroup rendered="#{consultadorPropostaMBean.utilizarAddIes}">
+		 						
+			 					<div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+									<br/>
+									<h:commandLink id="addIes" style="width: 1%;">
+										<h:graphicImage url="/images/adicionar.png" alt="Adicionar Instituição de Ensino" title="Adicionar Instituição de Ensino"/>
+										<f:ajax listener="#{consultadorPropostaMBean.addIes}" render="autocompleteIes"/>
+									</h:commandLink>
+								</div>
+								
+								<h:panelGroup layout="block" rendered="#{not empty consultadorPropostaMBean.iesAdicionadas}">
+									<div class="form-container">
+										
+										<div class="form-grid-2">
+											<table class="listagem" style="margin-left: 10%;">
+												<thead>
+													<tr>
+														<td colspan="2">
+															<b><h:outputText value="Instituições de ensino superior consideradas na consulta"/></b>
+														</td>
+													</tr>
+												</thead>
+												<c:forEach var="instituicao" items="#{consultadorPropostaMBean.iesAdicionadas}">
+													<tr>
+														<td>
+															<h:outputText value="#{instituicao.nomeSigla}"/>
+														</td>
+														<td style="width: 1%;">
+															<h:commandLink action="#{consultadorPropostaMBean.removerIes(instituicao)}">
+																<h:graphicImage value="/images/remover.png" alt="Remover Instituição de Ensino" title="Remover Instituição de Ensino"/>
+																<f:ajax execute="@this" render="autocompleteIes"/>
+															</h:commandLink>
+														</td>
+													</tr>
+												</c:forEach>
+											</table>
+										</div>
+									</div>
+								</h:panelGroup>	
+		 					</h:panelGroup>
+						</h:panelGroup>
+					</h:panelGroup>
+					
+					<h:panelGroup styleClass="form-container" layout="block" rendered="#{consultadorPropostaMBean.exibirPrograma}">
+		        		<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkPrograma" value="#{consultadorPropostaMBean.checkPrograma}"/>
+						</div>
+						<div class="form-grid-3">
+							<h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+							<h:inputText id="programa" style="width: 100%; max-width: 100%;" onclick="check('form:checkPrograma')" 
+								value="#{consultadorPropostaMBean.programa}"/>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup styleClass="form-container" layout="block" rendered="#{consultadorPropostaMBean.exibirEtapaAvaliacao}">
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkEtapaAvaliacao" value="#{consultadorPropostaMBean.checkEtapaAvaliacao}"/>
+							</div>		
+							<div class="form-grid-2">									
+								<h:outputLabel for="etapa" value="Etapa de Avaliação:" onclick="check('form:checkEtapa')"/>										
+								<h:selectOneMenu value="#{consultadorPropostaMBean.etapa.id}" id="etapaAvaliacao" onclick="check('form:checkEtapaAvaliacao')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{consultadorPropostaMBean.etapas}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup styleClass="form-container" layout="block" rendered="#{consultadorPropostaMBean.exibirModalidade}">
+		        		<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkModalidade" value="#{consultadorPropostaMBean.checkModalidade}"/>
+						</div>
+						<div class="form-grid-1">
+							<h:outputLabel value="Modalidade:" onclick="check('form:checkModalidade')"/>
+							<h:selectOneMenu id="modalidade" onclick="check('form:checkModalidade')"
+								value="#{consultadorPropostaMBean.modalidade.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{consultadorPropostaMBean.modalidades}"/>
+							</h:selectOneMenu>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup styleClass="form-container" layout="block" rendered="#{consultadorPropostaMBean.exibirModalidadeEnsino}">
+		        		<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkModalidadeEnsino" value="#{consultadorPropostaMBean.checkModalidadeEnsino}"/>
+						</div>
+						<div class="form-grid-1">
+							<h:outputLabel value="Modalidade de Ensino:" onclick="check('form:checkModalidadeEnsino')"/>
+							<h:selectOneMenu id="modalidadeEnsino" onclick="check('form:checkModalidadeEnsino')"
+								value="#{consultadorPropostaMBean.modalidadeEnsino.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{consultadorPropostaMBean.modalidadesEnsino}"/>
+							</h:selectOneMenu>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup styleClass="form-container" layout="block" rendered="#{consultadorPropostaMBean.exibirCalendario}"
+						id="comboCalendario">
+		        		
+		        		<h:panelGroup rendered="#{consultadorPropostaMBean.utilizarAddCalendario}" styleClass="form-container">
+							<div class="form-grid-4">
+								<h:messages for="addCalendario" errorClass="mensagem erro"/>
+							</div>
+						</h:panelGroup>
+		        		
+		        		<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkCalendario" value="#{consultadorPropostaMBean.checkCalendario}"/>
+						</div>
+						
+						<div class="form-grid-2">
+							<h:outputLabel value="Calendário:" onclick="check('form:checkCalendario')"/>
+							<h:selectOneMenu id="calendario" onclick="check('form:checkCalendario')"
+								value="#{consultadorPropostaMBean.calendario.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{consultadorPropostaMBean.calendarios}"/>
+								<f:ajax  event="change" execute="@this"/>
+							</h:selectOneMenu>
+						</div>
+						
+						<h:panelGroup rendered="#{consultadorPropostaMBean.utilizarAddCalendario}">
+		 						
+		 					<div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+								<br/>
+								<h:commandLink id="addCalendario" style="width: 1%;">
+									<h:graphicImage url="/images/adicionar.png" alt="Adicionar Calendário" title="Adicionar Calendário"/>
+									<f:ajax listener="#{consultadorPropostaMBean.addCalendario}" render="comboCalendario"/>
+								</h:commandLink>
+							</div>
+							
+							<h:panelGroup layout="block" rendered="#{not empty consultadorPropostaMBean.calendarioAdicionados}">
+								<div class="form-container">
+									
+									<div class="form-grid-2">
+										<table class="listagem" style="margin-left: 10%;">
+											<thead>
+												<tr>
+													<td colspan="2">
+														<b><h:outputText value="Calendários consideradas na consulta"/></b>
+													</td>
+												</tr>
+											</thead>
+											<c:forEach var="cal" items="#{consultadorPropostaMBean.calendarioAdicionados}">
+												<tr>
+													<td>
+														<h:outputText value="#{cal.denominacao}"/>
+													</td>
+													<td style="width: 1%;">
+														<h:commandLink action="#{consultadorPropostaMBean.removerCalendario(cal)}">
+															<h:graphicImage value="/images/remover.png" alt="Remover Calendário" title="Remover Calendário"/>
+															<f:ajax execute="@this" render="comboCalendario"/>
+														</h:commandLink>
+													</td>
+												</tr>
+											</c:forEach>
+										</table>
+									</div>
+								</div>
+							</h:panelGroup>	
+	 					</h:panelGroup>
+					</h:panelGroup>
+
+					<h:panelGroup id="comboAddSitucao">
+						<h:panelGroup rendered="#{consultadorPropostaMBean.utilizarAddSituacao}" styleClass="form-container">
+							<div class="form-grid-4">
+								<h:messages for="addSituacao" errorClass="mensagem erro"/>
+							</div>
+						</h:panelGroup>
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAddSituacao" disabled="#{consultadorPropostaMBean.disabledSituacao}"
+									value="#{consultadorPropostaMBean.checkSituacao}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Situação:" onclick="check('form:checkAddSituacao')"/>
+								<h:selectOneMenu id="situacaoAdd" onclick="check('form:checkAddSituacao')" 
+									disabled="#{consultadorPropostaMBean.disabledSituacao}" 
+									value="#{consultadorPropostaMBean.situacao.id}" immediate="true">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{consultadorPropostaMBean.situacoes}"/>
+									<f:ajax  event="change" execute="@this"/>
+								</h:selectOneMenu>
+							</div>
+							
+							<h:panelGroup rendered="#{consultadorPropostaMBean.utilizarAddSituacao}">
+								<div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+									<br/>
+									<h:commandLink id="addSituacao" style="width: 1%;">
+										<h:graphicImage url="/images/adicionar.png" alt="Adicionar Situação" title="Adicionar Situação"/>
+										<f:ajax listener="#{consultadorPropostaMBean.addSituacao}" render="comboAddSitucao"/>
+									</h:commandLink>
+								</div>
+								
+								<h:panelGroup layout="block" rendered="#{not empty consultadorPropostaMBean.situacoesAdicionadas}">
+									<div class="form-container">
+										
+										<div class="form-grid-2">
+											<table class="listagem" style="margin-left: 10%;">
+												<thead>
+													<tr>
+														<td colspan="2">
+															<b><h:outputText value="Situações consideradas na consulta"/></b>
+														</td>
+													</tr>
+												</thead>
+												<c:forEach var="sit" items="#{consultadorPropostaMBean.situacoesAdicionadas}">
+													<tr>
+														<td>
+															<h:outputText value="#{sit.nome}"/>
+														</td>
+														<td style="width: 1%;">
+															<h:commandLink action="#{consultadorPropostaMBean.removerSituacao(sit)}">
+																<h:graphicImage value="/images/remover.png" alt="Remover Situação" title="Remover Situação"/>
+																<f:ajax execute="@this" render="comboAddSitucao"/>
+															</h:commandLink>
+														</td>
+													</tr>
+												</c:forEach>
+											</table>
+										</div>
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{consultadorPropostaMBean.exibeFiltroAreaAvaliacaoSubmissao}">
+					
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAreaAvaliacaoSubmissao" value="#{consultadorPropostaMBean.checkAreaSubmissao}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Área de Avaliação da Submissão:" onclick="check('form:checkAreaAvaliacaoSubmissao')"/>
+								
+								<h:selectOneMenu id="areaSubmissao" onclick="check('form:checkAreaAvaliacaoSubmissao')" 
+									value="#{consultadorPropostaMBean.areaAvaliacaoSubmissao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{consultadorPropostaMBean.areasAvaliacao}"/>
+									<f:ajax  event="change" execute="@this"/>
+								</h:selectOneMenu>
+								
+							</div>
+						</div>
+					
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{consultadorPropostaMBean.exibeFiltroAreaAvaliacao}">
+						<h:panelGroup id="comboAddArea"  styleClass="form-container">
+						
+							<h:panelGroup rendered="#{consultadorPropostaMBean.utilizarAddArea}" styleClass="form-container">
+								<div class="form-grid-4">
+									<h:messages for="addArea" errorClass="mensagem erro"/>
+								</div>
+							</h:panelGroup>
+						
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAreaAvaliacao" disabled="#{consultadorPropostaMBean.disabledArea}"
+									value="#{consultadorPropostaMBean.checkAreaAvaliacao}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Área de Avaliação:" onclick="check('form:checkAreaAvaliacao')"/>
+								
+								<h:selectOneMenu id="area" onclick="check('form:checkAreaAvaliacao')" 
+									disabled="#{consultadorPropostaMBean.disabledArea}"
+									value="#{consultadorPropostaMBean.areaAvaliacao.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{consultadorPropostaMBean.areasAvaliacao}"/>
+									<f:ajax  event="change" execute="@this"/>
+								</h:selectOneMenu>
+								
+							</div>
+							
+							<h:panelGroup rendered="#{consultadorPropostaMBean.utilizarAddArea}">
+								<div class="form-grid-1" style="margin-left: 5px; margin-bottom: 0px; margin-right: 0px; width: 1%;">
+									<br/>
+									<h:commandLink id="addArea" style="width: 1%;">
+										<h:graphicImage url="/images/adicionar.png" alt="Adicionar Área de Avaliação" title="Adicionar Área de Avaliação"/>
+										<f:ajax listener="#{consultadorPropostaMBean.addArea}" render="comboAddArea"/>
+									</h:commandLink>
+								</div>
+								
+								<h:panelGroup layout="block" rendered="#{not empty consultadorPropostaMBean.areaAdicionadas}">
+									<div class="form-container">
+										
+										<div class="form-grid-2">
+											<table class="listagem" style="margin-left: 10%;">
+												<thead>
+													<tr>
+														<td colspan="2">
+															<b><h:outputText value="Áreas de Avaliação consideradas na consulta"/></b>
+														</td>
+													</tr>
+												</thead>
+												<c:forEach var="area" items="#{consultadorPropostaMBean.areaAdicionadas}">
+													<tr>
+														<td>
+															<h:outputText value="#{area.nome}"/>
+														</td>
+														<td style="width: 1%;">
+															<h:commandLink action="#{consultadorPropostaMBean.removerArea(area)}">
+																<h:graphicImage value="/images/remover.png" alt="Remover Situação" title="Remover Área de Avaliação"/>
+																<f:ajax execute="@this" render="comboAddArea"/>
+															</h:commandLink>
+														</td>
+													</tr>
+												</c:forEach>
+											</table>
+										</div>
+									</div>
+								</h:panelGroup>
+							</h:panelGroup>
+							
+						</h:panelGroup>
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox id="checkPeriodo" value="#{consultadorPropostaMBean.checkPeriodo}"/>
+						</div>
+						<div class="form-grid-2" style="width:60%;">
+							<h:outputLabel value="Período da Solicitação:" onclick="check('form:checkPeriodo')"/>
+							<rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+					        	value="#{consultadorPropostaMBean.dataInicial}" enableManualInput="true" title="Período Inicial"
+					        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+					   		<rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+					        	value="#{consultadorPropostaMBean.dataFinal}" enableManualInput="true" title="Período Final"
+					        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+						</div>
+					</div>
+          
+                    <h:panelGroup rendered="#{cc.attrs.renderFiltroAdmissibilidade}" >
+					  <div class="form-container">
+			        	<div class="form-grid-1" style="width: 3%;">
+						  <br/>
+						  <h:selectBooleanCheckbox id="checkStatusAdmissibilidade" value="#{consultadorPropostaMBean.checkStatusAdmissibilidade}"/>
+						</div>
+						<div class="form-grid-2">
+						  <h:outputLabel value="Status da Admissibilidade:" onchange="check('form:checkStatusAdmissibilidade')"/>
+						  <h:selectOneMenu id="statusAdmissibilidade" onchange="check('form:checkStatusAdmissibilidade')" value="#{consultadorPropostaMBean.statusAdmissibilidade}" immediate="true">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+							<f:selectItems value="#{consultadorPropostaMBean.comboAdmissibilidade}"/>
+							<f:ajax  event="change" execute="@this"/>
+						  </h:selectOneMenu>
+						</div>
+                      </div>
+                    </h:panelGroup>
+          	
+          			<h:panelGroup rendered="#{consultadorPropostaMBean.exibirEncaminhadas()}">
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkDentroPrazo" value="#{consultadorPropostaMBean.encaminhadaCapes}"/>
+							</div>
+							<div class="form-grid-3" style="padding-top: 20px;" onclick="check('form:checkDentroPrazo')">
+								Trazer propostas efetivamente encaminhadas à CAPES dentro do prazo do calendário.
+							</div>
+						</div>
+					</h:panelGroup>
+
+					<sucupira:exportacaoPDF label="Exportar relatório para:" submit="false" 
+						exibir="#{consultadorPropostaMBean.exibirTipoRelatorio}"
+						radioValue="#{consultadorPropostaMBean.tipoExibicaoRelatorio}"
+						render=":form:#{cc.attrs.id}:agrupadores"/>
+					<h:panelGroup id="agrupadores">
+						<h:panelGroup rendered="#{cc.attrs.exibeAgrupadoresXLS and consultadorPropostaMBean.exibirTipoRelatorio and consultadorPropostaMBean.tipoExibicaoRelatorio eq 'xls'}">
+							<div class="form-container">
+				        		<div class="form-grid-4">
+				        			<table class="listagem">
+										<thead>
+											<tr>
+												<th style="width: 25px;">
+													<h:selectBooleanCheckbox value="#{consultadorPropostaMBean.marcarTodos}" >
+														<f:ajax event="change" execute="@this" listener="#{consultadorPropostaMBean.marcarTodosRelatorios}" render="agrupadores"/>
+													</h:selectBooleanCheckbox>
+												</th>
+												<th>Agrupadores</th>
+												<th style="width: 25px;"></th>
+											</tr>
+										</thead>
+										<c:forEach items="#{consultadorPropostaMBean.agrupadores}" var="agrupador" varStatus="loop">
+											<tr>
+												<td>
+													<h:selectBooleanCheckbox value="#{agrupador.selecionado}" id="checkAgrupador_${loop.index}" disabled="#{agrupador.agrupador eq 'DADOS_PROPOSTA' ? true : false}"/>
+												</td>
+												<td><h:outputText value="#{agrupador.agrupador.nomeAgrupador}"/></td> 
+												<td style="vertical-align: middle;">
+													<h:graphicImage id="img-agrupador-${loop.index}" title="teste" value="/images/ico-help.png" styleClass="img-agrupador-${loop.index}"/>
+													<script> 
+														configurarTooltip('img-agrupador-${loop.index}', '#{agrupador.tooltip}'); 
+													</script>
+												</td>  
+											</tr>
+										</c:forEach>
+									</table>
+				        		</div>
+				        	</div>
+				        </h:panelGroup>
+					</h:panelGroup>	
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+								action="#{cc.attrs.consultar}" style="width: 15%;"/>
+								
+							<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" rendered="#{cc.attrs.renderedCancelar}"
+								action="#{cc.attrs.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+						</div>
+					</div>
+		        </div>
+			</div>
+		</div>
+		
+		<br/>
+	</h:panelGroup>
+</composite:implementation>
+
+</html>

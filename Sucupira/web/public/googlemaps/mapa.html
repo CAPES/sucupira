@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no">
+    <meta charset="utf-8">
+    <title>Google Maps</title>
+    <style>
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      #map {
+        height: 100%;
+      } 
+    </style>
+  
+  </head>
+  <body>
+  
+    <div id="map"></div>
+    <script>
+
+// variaveis usadas para o mapa
+map = null;
+marker = null;
+
+// coordenadas default
+coordenadas = {lat: -15.787912 , lng: -47.8782 };
+
+
+function posicionar(coord, readonly){
+  if (isNaN(coord.lat) || isNaN(coord.lng))  
+    return;
+    
+    
+  coordenadas = coord;
+  // configura a posicao do maker
+  marker.setPosition(coord);
+  
+  
+  // configura as coordenadas do mapa
+  map.setCenter(coord);
+  
+  // configura o zoom do mapa
+  map.setZoom(16);
+}
+
+
+window.posicionar = posicionar;
+
+function autocomplete(input){
+  return new google.maps.places.Autocomplete(input);
+}
+
+function PlacesService(map) {
+  return new google.maps.places.PlacesService(map);
+}
+
+function addListener(htmlElement,event,callback){
+  google.maps.event.addListener(htmlElement,event,callback);
+}
+
+function initMap() {
+
+  map = new google.maps.Map(document.getElementById('map'), {
+    zoom: 4,
+    center: {lat: -15.787912 , lng: -47.8782 }
+  });
+  
+  
+  // cria o marker que será usado no mapa
+  marker = new google.maps.Marker({
+  	map : map,
+  	draggable : true,
+  	optimized : true,
+  	raiseOnDrag : true,
+  });
+  
+  
+  // listener para modificar posição no drag
+  google.maps.event.addListener(marker, 'drag', function(event) {
+      coordenadas = {lat: event.latLng.lat(), lng: event.latLng.lng()}
+  });
+
+  // quando clicar no mapa reposiciona o marker  
+  google.maps.event.addListener(map, 'click', function(event) {
+      marker.setPosition(event.latLng);
+      coordenadas = {lat: event.latLng.lat(), lng: event.latLng.lng()};
+  });
+
+}
+    </script>
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB0YOy6dfD3SehVH-5NVmVXaRrbIkjtxw0&signed_in=true&callback=initMap&libraries=places"></script>
+  </body>
+</html>

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/base_minter_dinter.xhtml">
+		<ui:define name="conteudo_projeto">
+			<div class="titulo-demonstrativo" >
+				Coordenação na Receptora
+				<span style="padding-left: 490px;">
+					<h:graphicImage value="/images/ico-help.png" title="Informações declaradas no Módulo Coleta da Plataforma Sucupira."/>
+				</span>
+			</div>
+			
+			<h:panelGroup rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.id == 0}">
+				
+				<i>Nenhuma Instituição de Ensino Receptora foi selecionada</i>
+				
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.id != 0}">
+			
+				<h:panelGroup rendered="#{!coordenacaoReceptoraProjetoMinterDinterMBean.projeto.internacional}">
+					<h6 style="border-bottom: 1px dashed #B5B5B5; color: #1695D4;">1. Dados do Pró-Reitor</h6>
+					<h:panelGroup rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.id != 0}">
+						<div class="form-container">
+							<div class="form-grid-1">	
+								<b><h:outputLabel value="Tipo do Documento:"/></b>
+							</div>
+							<div class="form-grid-3">	
+								<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1">	
+								<b><h:outputLabel value="Número do Documento:"/></b>
+							</div>
+							<div class="form-grid-3">	
+								<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.identificadorRegistrado.numeroIdentificadorRegistradoFormatado}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1 ">	
+								<b><h:outputLabel for="nome" value="Nome:"/></b>
+							</div>
+							<div class="form-grid-3 ">
+								<h:outputLabel for="nome" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.nmPessoa}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1 ">	
+								<b><h:outputLabel for="dataNascimento" value="Data de Nascimento:"/></b>
+							</div>
+							<div class="form-grid-3 ">
+								<h:outputLabel for="dtNascimento" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.dtNascimento}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1 ">	
+								<b><h:outputLabel for="sexo" value="Sexo:"/></b>
+							</div>
+							<div class="form-grid-3 ">
+								<h:outputText value="Masculino" rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.tpGenero == 'M'}"/>
+								<h:outputText value="Feminino" rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.tpGenero == 'F'}"/>
+								<h:outputText value="Não informado" rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.tpGenero == 'X'}"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1 ">	
+								<b><h:outputLabel for="nacionalidade" value="Nacionalidade:"/></b>
+							</div>
+							<div class="form-grid-3 ">
+								<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.pais.nmPais}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1 ">	
+								<b><h:outputLabel for="email" value="E-mail Institucional:"/></b>
+							</div>
+							<div class="form-grid-3 ">
+								<h:outputLabel value="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.pessoa.correioEletronico.dsCorreioEletronico}"/>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.proReitor.id == 0}">
+						<i>A instituição de ensino receptora não possui um pró-reitor vigente.</i>
+					</h:panelGroup>
+					
+					<br/>
+					
+					<h6 style="border-bottom: 1px dashed #B5B5B5; color: #1695D4;">2. Dados do Coordenador do Projeto na Receptora</h6>
+					
+				</h:panelGroup>
+
+				<h:panelGroup rendered="#{coordenacaoReceptoraProjetoMinterDinterMBean.projeto.internacional}">
+					<h6 style="border-bottom: 1px dashed #B5B5B5; color: #1695D4;">1. Dados do Coordenador do Projeto na Receptora</h6>
+				</h:panelGroup>
+				<h:panelGroup id="dadosCoord">
+						
+					<sucupira:componenteCadastroPessoa value="#{coordenacaoReceptoraProjetoMinterDinterMBean.pessoa}" />
+					
+					<br/>
+					
+					<div class="form-container">
+						<div class="form-grid-4 obrigatorio">	
+							<h:outputLabel for="cargo" value="Cargo/Função:"/>
+						</div>
+						<div class="form-grid-4 obrigatorio" style="width: 40%;">
+							<h:selectOneMenu id="cargofuncao" 
+								value="#{coordenacaoReceptoraProjetoMinterDinterMBean.obj.tipoCargo.id}">
+								<f:selectItems value="#{coordenacaoReceptoraProjetoMinterDinterMBean.cargosCombo}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{!coordenacaoReceptoraProjetoMinterDinterMBean.projeto.internacional}">
+					<h6 style="border-bottom: 1px dashed #B5B5B5; color: #1695D4;">3. Endereço/Contato da Instituição Receptora</h6>
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="CEP:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="cep" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.nrCep}"/>
+						</div>
+					</div>
+					
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Logradouro:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="logradouro" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.dsLogradouro}"/>
+						</div>
+					</div>
+					
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Número:"/></b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText id="numPies" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.dsNumeroEndereco}"/>
+							<h:outputText id="numPiesVazio" value="-" rendered="#{empty coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.dsNumeroEndereco}"/>
+						</div>
+					</div>
+					
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Complemento:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="complemento" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.dsComplemento}"/>
+							<h:outputText id="complementoVazio" value="-" rendered="#{empty coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.dsComplemento}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Bairro:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="bairro" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.nmBairro}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="UF:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="uf" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.municipio.uf.sgUf}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Município:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText id="cidade" value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.enderecoFisico.municipio.nmMunicipio}"/>
+						</div>
+					</div>
+					
+					<br/>
+					
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center" >																
+							<table class="listagem">	
+								
+								<thead>													
+									<tr>											
+										<th>DDD</th>
+										<th>Telefone</th>
+										<th>Ramal</th>											
+									</tr>
+								</thead>
+								
+								<tbody>
+										<tr>											
+											<td><h:outputText value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.telefone.cdPrefixoNacional}" /></td>
+											<td><h:outputText value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.telefone.nrTelefone}" /></td>
+											<td><h:outputText value="#{coordenacaoReceptoraProjetoMinterDinterMBean.iesReceptora.telefone.dsRamal}" /></td>										
+										</tr>
+								</tbody>
+								
+							</table>
+						</div>								
+					</div>
+			
+					<br/>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+		
+					<h:commandButton styleClass="btn" style="width: 15%;" value="&lt;&lt; Voltar" action="#{coordenacaoReceptoraProjetoMinterDinterMBean.voltar}"/>
+					
+					<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" action="#{cadastroProjetoMinterDinterMBean.voltarListagem}"
+						onclick="if(!cancelarOperacao()) return false"/>
+						
+					<h:commandButton styleClass="btn" style="width: 22% !important;" value="Salvar e Avançar >>" action="#{coordenacaoReceptoraProjetoMinterDinterMBean.proximo}"/>
+				</div>
+			</div>
+			
+		</ui:define>
+	</ui:composition>
+</html>

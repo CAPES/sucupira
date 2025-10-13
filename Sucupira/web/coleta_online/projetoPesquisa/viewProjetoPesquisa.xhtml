@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:migracaoPrograma="http://java.sun.com/jsf/composite/migracaoPrograma">
+
+	<ui:composition template="#{projetoPesquisaMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<h:form id="form">					
+				<div class="conteudo-painel">
+					#{projetoPesquisaMBean.visualizar()}
+					
+					<div class="titulo">
+						Projeto de Pesquisa
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 23%;">
+							<b><h:outputText value="Programa:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{projetoPesquisaMBean.objView.programa.descricao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 23%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{projetoPesquisaMBean.objView.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 23%;">
+							<b><h:outputText value="Data de Início:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{projetoPesquisaMBean.objView.dataInicio}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 23%;">
+							<b><h:outputText value="Natureza do Projeto:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{projetoPesquisaMBean.objView.natureza.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 23%;">
+							<b><h:outputText value="Situação do Projeto:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{projetoPesquisaMBean.objView.situacao.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 23%;">
+							<b><h:outputText value="Descrição:"/></b>
+						</div>
+						<div class="form-grid-3" style="text-align:justify">
+							<h:outputText value="#{projetoPesquisaMBean.objView.descricao}"/>
+						</div>
+					</div>
+					
+					<br/>
+					
+					<div class="form-container"  align="center">
+							
+						<div class="titulo" style="width: 70%;">
+							Histórico de Situações do Projeto
+						</div>
+						
+						<h:panelGroup rendered="#{not empty projetoPesquisaMBean.objView.historico}">
+							<table class="listagem" style="width: 70%;">
+								<thead>
+									<tr>
+										<th style="width: 55%;">Nome</th>
+										<th style="text-align: center;">Data de Alteração da Situação</th>
+									</tr>
+								</thead>
+								<ui:repeat value="#{projetoPesquisaMBean.objView.historico}" var="hist">
+									<tr>
+										<td>
+											<h:outputText value="#{hist.situacao.nome}"/>
+										</td>
+										<td style="text-align: center;">
+											<h:outputText value="#{hist.dataSituacao}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</td>
+									</tr>
+								</ui:repeat>
+							</table>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{empty projetoPesquisaMBean.objView.historico}">
+							<div class="form-container" >
+								<i><h:outputLabel value="Não há registro de histórico para o projeto de pesquisa." /></i>
+							</div>
+						</h:panelGroup>
+							
+					</div>
+
+					<br/>
+					
+					<div class="titulo">
+						Histórico de Linhas de Pesquisa
+					</div>
+					
+					<div class="form-container">
+					
+						<h:panelGroup rendered="#{not empty projetoPesquisaMBean.objView.historicoLinha}">
+							<table class="listagem" >
+								<thead>
+									<tr>
+										<th>Linha de Pesquisa</th>
+										<th>Área de Concentração</th>
+										<th style="text-align: center;">Data de Início</th>
+									</tr>
+								</thead>
+								<ui:repeat value="#{projetoPesquisaMBean.objView.historicoLinha.toArray()}" var="hist">
+									<tr>
+										<td>
+											<h:outputText value="#{hist.linhaPesquisa.nome}"/>
+										</td>
+										<td>
+											<h:outputText value="#{hist.linhaPesquisa.areaConcentracaoPrograma.nome}"/>
+										</td>
+										<td style="text-align: center;">
+											<h:outputText value="#{hist.dataInicio}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</td>
+									</tr>
+								</ui:repeat>
+							</table>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{empty projetoPesquisaMBean.objView.historicoLinha}">
+							<div class="form-container" >
+								<i><h:outputLabel value="Não há registro de histórico de linha de pesquisa para o projeto de pesquisa." /></i>
+							</div>
+						</h:panelGroup>
+							
+					</div>
+					
+					<br/>
+
+					<h:panelGroup layout="block">
+						<div class="titulo">
+							Equipe <h:outputText value=" - #{projetoPesquisaMBean.executorListagem.ano}" rendered="#{projetoPesquisaMBean.executorListagem.ano!=0}"/>
+						</div>
+						
+						<h:panelGroup rendered="#{not empty projetoPesquisaMBean.objView.membros}">
+							<div class="form-container">
+								<div class="form-container">
+									<table class="listagem">
+										<thead>
+											<tr>
+												<th>Nome</th>
+												<th>Categoria</th>
+												<th>Início do Vínculo</th>
+												<th>Fim do Vínculo</th>
+											</tr>
+										</thead>
+										<ui:repeat value="#{projetoPesquisaMBean.objView.membros}" var="membro">
+											<tr>
+												<td>
+													<h:outputText value="#{membro.pessoa.nmPessoa}"/>
+													<b><h:outputText value=" (Responsável pelo Projeto)" rendered="#{membro.responsavelProjeto}"/></b>
+												</td>
+												<td>
+													<h:outputText value="#{membro.descricaoCategoria}"/>
+												</td>
+												<td>
+													<h:outputText value="#{membro.dataInicio}" rendered="#{not empty membro.dataInicio}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+													<h:outputText value="-" rendered="#{empty membro.dataInicio}"/>
+												</td>
+												<td>
+													<h:outputText value="#{membro.dataFim}" rendered="#{not empty membro.dataFim}">
+														<f:convertDateTime pattern="dd/MM/yyyy"/>
+													</h:outputText>
+													<h:outputText value="-" rendered="#{empty membro.dataFim}"/>
+												</td>
+											</tr>
+										</ui:repeat>
+									</table>
+								</div>
+							</div>
+						</h:panelGroup>
+					</h:panelGroup>
+					
+					<br/>
+					
+					<h:panelGroup layout="block">
+						<div class="titulo">
+							Financiadores
+						</div>
+								
+						<h:panelGroup rendered="#{empty projetoPesquisaMBean.objView.financiadores}">
+							<div class="form-container" >
+								<div class="form-container" >
+									<i><h:outputLabel value="Não existem financiadores associadas ao projeto de pesquisa." /></i>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{not empty projetoPesquisaMBean.objView.financiadores}">
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>Nome</th>
+										<th>Natureza do Financiamento</th>
+										<th>Início</th>
+										<th>Fim</th>
+									</tr>
+								</thead>
+								
+								<ui:repeat value="#{projetoPesquisaMBean.objView.financiadores}" var="f">
+									<tr>
+										<td>
+											<h:outputText value="#{f.programaFinanciador.descricaoFinanciadorProgramaFomento}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.natureza.denominacao}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.dataInicio}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</td>
+										
+										<td>
+											<h:outputText value="#{f.dataFim}">
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</td>
+									</tr>
+								</ui:repeat>
+							</table>
+						</h:panelGroup>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block"> <br/>
+						<div class="titulo">
+							Produções Intelectuais Associadas
+						</div>
+						<h:panelGroup rendered="#{empty projetoPesquisaMBean.objView.producoesAssociadas}">
+							<div class="form-container" >
+								<div class="form-container" >
+									<i><h:outputLabel value="Não existem produções intelectuais associadas ao projeto de pesquisa." /></i>
+								</div>
+							</div>
+						</h:panelGroup>
+					
+						<h:panelGroup rendered="#{not empty projetoPesquisaMBean.objView.producoesAssociadas}">
+							<table class="listagem">
+								<thead>
+									<tr>
+										<c:if test="${projetoPesquisaMBean.programaRede}">
+											<th>
+												<h:outputText value="Instituição de Ensino" />
+											</th>
+										</c:if>
+										<th>
+											<h:outputText value="Título"/>
+										</th>
+										<th>
+											<h:outputText value="Tipo da Produção"/>
+										</th>
+										<th>
+											<h:outputText value="Subtipo da Produção"/>
+										</th>
+										<th>
+											<h:outputText value="Ano da Publicação"/>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat value="#{projetoPesquisaMBean.objView.producoesAssociadas}" var="pr">
+										<tr>
+											<c:if test="${projetoPesquisaMBean.programaRede}">
+												<td>
+													<h:outputText value="#{pr.instituicaoEnsino.sgInstituicaoEnsino}"/>
+												</td>
+											</c:if>
+											<td>
+												<h:outputText value="#{pr.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{pr.tipo.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{pr.subtipo.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{pr.dataProducao}">
+													<f:convertDateTime pattern="yyyy"/>
+												</h:outputText>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+					</h:panelGroup>
+						
+						<h:panelGroup layout="block"> <br/>
+							<div class="titulo">
+								Trabalhos de Conclusão Associados
+							</div>
+							
+							<h:panelGroup rendered="#{empty projetoPesquisaMBean.objView.trabalhosConclusao}">
+								<div class="form-container" >
+									<div class="form-container" >
+										<i><h:outputLabel value="Não existem trabalhos de conclusão associados ao projeto de pesquisa." /></i>
+									</div>
+								</div>
+							</h:panelGroup>
+					
+						<h:panelGroup rendered="#{not empty projetoPesquisaMBean.objView.trabalhosConclusao}">
+							<table class="listagem">
+								<thead>
+									<tr>
+										<c:if test="${projetoPesquisaMBean.objView.programa.rede}">
+											<th>
+												<h:outputText value="Instituição de Ensino" />
+											</th>
+										</c:if>
+										<th>
+											<h:outputText value="Título"/>
+										</th>
+										<th>
+											<h:outputText value="Autor"/>
+										</th>
+										<th>
+											<h:outputText value="Tipo de Trabalho"/>
+										</th>
+										<th>
+											<h:outputText value="Data da Defesa"/>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat value="#{projetoPesquisaMBean.objView.trabalhosConclusao}" var="t">
+										<tr>
+											<c:if test="${projetoPesquisaMBean.objView.programa.rede}">
+												<td>
+													<h:outputText value="#{t.producao.instituicaoEnsino.sgInstituicaoEnsino}"/>
+												</td>
+											</c:if>
+											<td>
+												<h:outputText value="#{t.producao.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{t.autorSelecionado.relacionamento.subPapel.pessoa.nmPessoa}"/>
+											</td>
+											<td>
+												<h:outputText value="#{t.producao.subtipo.nome}"/>
+											</td>
+											<td>
+												<h:outputText value="#{t.producao.dataProducao}">
+													<f:convertDateTime pattern="dd/MM/yyyy" />
+												</h:outputText>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+						</h:panelGroup>
+					</h:panelGroup>
+					
+					<migracaoPrograma:viewMigracaoEntidade entidade="#{projetoPesquisaMBean.objView}" programa="#{projetoPesquisaMBean.objView.programa}" />
+				</div>
+				<br/>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

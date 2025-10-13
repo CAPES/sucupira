@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:c="http://java.sun.com/jsp/jstl/core"
+ 	xmlns:t="http://myfaces.apache.org/tomahawk"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Manutenção de Pró-Reitores</li>
+				<li>Enviar Mensagem</li>
+			</sucupira:linkModulo>	
+		</ui:define>
+		<ui:define name="conteudo">
+			<h:form id="formEnvio" enctype="multipart/form-data">
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">							
+							<div class="titulo">
+								Enviar Mensagem
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width:15%;">
+									<b><h:outputLabel for="instituicaoEnsino" value="Instituição de Ensino:" /></b>
+								</div>
+								<div class="form-grid-1" style="width: 70%;" >
+									<h:outputText id="instituicaoEnsino" value="#{proReitorMBean.instituicaoEnsino.nmPessoa}" />
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width:15%;">
+									<b><h:outputLabel for="pessoa" value="Pró-Reitor:" /></b>
+								</div>
+								<div class="form-grid-1" style="width: 70%;" >
+									<h:outputText id="pessoa" value="#{proReitorMBean.pessoaVisualizado.nmPessoa}" />
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width:15%;">
+									<b><h:outputLabel for="email" value="E-mail:" /></b>
+								</div>
+								<div class="form-grid-1" style="width: 70%;" >
+									<h:outputText id="email" value="#{proReitorMBean.email}" />
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width:15%;">
+									<b><h:outputLabel for="cc" value="CC: "/></b>
+								</div>
+								<div class="form-grid-1" style="width: 70%;">
+									<h:inputText id="cc" maxlength="255" value="#{proReitorMBean.cc}" />
+								</div>
+							</div>
+							<div class="form-container">								
+								<div class="form-grid-1 obrigatorio" style="width: 15%;">
+									<b><h:outputLabel for="titulo" value="Título: "/></b>						
+								</div>
+								<div class="form-grid-1" style="width: 70%;" >
+									<h:inputText id="titulo" maxlength="100" onkeyup="limitarCampo(this, 100);" onkeydown="limitarCampo(this, 100);" onblur="limitarCampo(this, 100);" value="#{proReitorMBean.titulo}" />
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio" style="width: 15%;">
+									<b><h:outputLabel for="mensagem" value="Corpo da Mensagem:"/></b>
+								</div>
+								<div class="form-grid-1" style="width: 70%;">
+									<h:inputTextarea id="mensagem" value="#{proReitorMBean.mensagem}" 
+										onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'quantidadeDigitada2');" 
+										  onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'quantidadeDigitada2');"
+											  onblur="limitarCampo(this, 4000);contarCaracteres(this, 'quantidadeDigitada2');"  />
+									Quantidade de caracteres digitados:
+									<span id="quantidadeDigitada2">${empty proReitorMBean.mensagem.length() ? '0' : proReitorMBean.mensagem.length()}</span>/4000
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 15%;" >
+									<b><h:outputLabel for="arquivo" value="Arquivo:" /></b>
+								</div>
+								<div class="form-grid-1" style="width: 30%;">
+									<t:inputFileUpload value="#{proReitorMBean.uploadedFile}" id="arquivo" />
+								</div>
+								<div class="form-grid-1" style="width:2%;">
+									<h:commandLink id="addArquivo" action="#{proReitorMBean.submeterArquivo}">
+										<h:graphicImage value="/images/adicionar.png" />
+									</h:commandLink>
+								</div>
+							</div>
+							<div class="form-container" >
+								<div class="form-grid-1" style="width:95%;" >
+									<c:if test="#{not empty proReitorMBean.files}">
+										<br/>
+										<div class="area-legendas">
+											<h:graphicImage value="/images/remover.png" />
+												: Remover
+										</div>
+										<br/>
+										<table class="listagem" style="width:100%;" >
+											<caption>
+												Arquivos Anexados
+											</caption>
+											<thead>
+												<tr>
+													<th>Nome</th>
+													<th>Tamanho</th>
+													<th></th>
+												</tr>
+											</thead>
+											<tbody>
+												<c:forEach items="#{proReitorMBean.files}" var="item" varStatus="i" >
+													<tr>
+														<td>
+														 	<b><h:outputText value="#{item.name}" /></b><br/>
+														</td>
+														<td>
+														 	<b>
+															 	<h:outputText value="#{(item.size)/1024}" >
+																	<f:convertNumber pattern="#,##0.00" />
+																</h:outputText> Kbytes
+															</b><br/>
+														</td>
+														<td>
+															<h:commandLink action="#{proReitorMBean.removerItem}" title="Remover" onclick="return removerInformacao();" >
+																<f:param name="index" value="#{i.index}" />
+																<h:graphicImage value="/images/remover.png" />
+															</h:commandLink>
+														</td>
+													</tr>
+												</c:forEach>
+											</tbody>
+											<tfoot>
+												<tr>
+													<td>
+													</td>
+													<td style="text-align:right;" >
+														<h:outputText value="#{proReitorMBean.totalTamanhoArquivos/1024}">
+															<f:convertNumber pattern="#,##0.00" />
+														</h:outputText>
+														 Kbytes
+													</td>
+												</tr>
+											</tfoot>
+										</table>
+									</c:if>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 20%;">
+								</div>
+								<div class="form-grid-1" style="text-align: center;">
+									<h:commandButton value="Enviar E-Mail" styleClass="btn" id="btnEnviarEmail" action="#{proReitorMBean.enviarEmail}" />
+								</div>
+								<div class="form-grid-1" style="text-align:center;" >
+									<h:commandButton value="Cancelar" styleClass="btn" id="btnCancelar" action="#{proReitorMBean.voltarListagem}" onclick="return cancelarOperacao();" />
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+			<script type="text/javascript">
+
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("formEnvio:mensagem")), function(i, val) {
+						 contarCaracteres(val, 'quantidadeDigitada2');
+					 });
+				});
+			</script>
+		</ui:define>
+	</ui:composition>
+</html>

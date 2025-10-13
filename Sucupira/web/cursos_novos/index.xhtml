@@ -1,0 +1,548 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+		
+		
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo ultimoLink="#{true}">			
+			</sucupira:linkModulo>	
+
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form styleClass="formAbas">
+				<div class="grid_16 painel">
+					<div class="conteudo-painel">
+						<ul class="nav-tabs">
+							<li><a href="#aba1">Avaliação</a></li>
+							<li><a href="#aba2">Diligência</a></li>
+							<li><a href="#aba3">Configurações</a></li>
+							<li><a href="#aba4">Consultas e Relatórios</a></li>
+							<li><a href="#aba5">Resultados</a></li>
+						</ul>
+						
+						<div class="abas-conteudo">
+							
+							<div id="aba1" class="aba">
+								<span id="operacoes-subsistema" class="reduzido" >
+									<ul>
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos_configuracoes_analiseTecnica')}">
+										
+											<li>Análise Técnica
+												<ul>
+													<li>
+														<h:commandLink value="Analisar" action="#{analiseTecnicaPropostaMBean.listarAnalisar}">
+																<f:param name="analisar" value="#{true}"/>
+														</h:commandLink>
+														<h:outputText styleClass="notification"
+															value="(#{analiseTecnicaPropostaMBean.homologadosProReitor})"/>
+													</li>
+													<li>
+														<h:commandLink value="Listar" action="#{analiseTecnicaPropostaMBean.iniciarConsulta}"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup>
+											<li>Agenda/Clientela de Avaliação
+	
+												<ul>
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos_agendaClientelaAvaliacao_gerenciar')}">
+														<li>
+															<h:commandLink action="#{manutencaoClientelaAvaliacaoMBean.iniciarCadastro}" value="Cadastrar" />
+														</li>
+													</h:panelGroup>
+													<li>
+														<h:commandLink action="#{manutencaoClientelaAvaliacaoMBean.iniciarConsulta}" value="Listar/Alterar" />
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup>
+											<li>Agenda/Clientela de Triagem
+	
+												<ul>
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos_agendaClientelaAvaliacao_gerenciar')}">
+														<li>
+															<h:commandLink action="#{manutencaoClientelaTriagemMBean.iniciarCadastro}" value="Cadastrar" />
+														</li>
+													</h:panelGroup>
+													<li>
+														<h:commandLink action="#{manutencaoClientelaTriagemMBean.iniciarConsulta}" value="Listar/Alterar" />
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										 
+										<h:panelGroup>
+											<li>Agenda/Clientela de Homologação da Avaliação
+	
+												<ul>
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos_agendaClientelaAvaliacao_gerenciar')}">
+														<li>
+															<h:commandLink action="#{manutencaoClientelaHomologacaoAvaliacaoMBean.iniciarCadastro}" value="Cadastrar" />
+														</li>
+													</h:panelGroup>
+													<li>
+														<h:commandLink action="#{manutencaoClientelaHomologacaoAvaliacaoMBean.iniciarConsulta}" value="Listar/Alterar" />
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup>
+											<li>Agenda/Clientela de Reconsideração
+												<ul>
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos_agendaClientelaAvaliacao_gerenciar')}">
+														<li>
+															<h:commandLink action="#{clientelaReconsideracaoMBean.iniciarCadastro}" value="Cadastrar"/>
+														</li>
+													</h:panelGroup>
+													<li>
+														<h:commandLink action="#{clientelaReconsideracaoMBean.iniciarConsulta}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup>
+											<li>Agenda/Clientela de Homologação da Reconsideração da Avaliação
+	
+												<ul>
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('cursosNovos_agendaClientelaHomologacaoReconsideracao_gerenciar')}">
+														<li>
+															<h:commandLink action="#{manutencaoClientelaHomologacaoReconsideracaoMBean.iniciarCadastro}" value="Cadastrar" />
+														</li>
+													</h:panelGroup>
+													<li>
+														<h:commandLink action="#{manutencaoClientelaHomologacaoReconsideracaoMBean.iniciarConsulta}" value="Listar/Alterar" />
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('cursosNovos_ficha_estornar_chancela') or segurancaMBean.isAutorizado('cursosNovos_liberacaoParecerComplementar_gerenciar')}">
+											<li>Fichas Avaliadas
+												<ul>
+													<li> Retorno
+														<ul>
+															<h:panelGroup rendered="#{segurancaMBean.isAutorizado('cursosNovos_ficha_estornar_chancela')}">
+																<li>
+																	<h:commandLink action="#{estornoMBean.iniciaListagemAPCN}" value="Avaliação"/>
+																</li>
+															</h:panelGroup>
+															<h:panelGroup rendered="#{segurancaMBean.isAutorizado('cursosNovos_retornarChancelaFichaReconsideracao_gerenciar')}">
+																<li>
+																	<h:commandLink action="#{estornoReconsideracaoMBean.iniciaListagemAPCN}" value="Reconsideração"/>
+																</li>
+															</h:panelGroup>
+														</ul>
+													</li>
+												</ul>
+												<ul>
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('cursosNovos_liberacaoParecerComplementar_gerenciar')}">
+														<li>
+															<h:commandLink action="#{parecerAdicionalFichaMBean.entrarListagem}" value="Permitir Parecer Adicional"/>
+														</li>
+													</h:panelGroup>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<li>Enquadramento
+											<ul>
+												<li>
+													<h:commandLink action="#{enquadramentoPropostaMBean.inicia}" value="Realizar"/>
+												</li>
+											</ul>
+										</li>
+										
+										<li>Suspender Proposta de Curso Novo
+											<ul>
+												<li>
+													<h:commandLink action="#{suspensaoPropostaMBean.iniciarListagem(false)}" value="Suspender Proposta"/>
+												</li>
+												<li>
+													<h:commandLink action="#{suspensaoPropostaMBean.iniciarListagem(true)}" value="Listar/Cancelar Suspensão"/>
+												</li>
+											</ul>
+										</li>
+										
+									</ul>
+								</span>
+							</div>
+							
+							<div id="aba2" class="aba">
+								<span id="operacoes-subsistema" class="reduzido">
+									<ul>
+										<li>Análise de Solicitações
+											<ul>
+												<li>
+													<h:commandLink action="#{analiseSolicitacaoDiligenciaMBean.iniciarOperacaoDiligencia}" 
+														value="Analisar"/>
+													<h:outputText styleClass="notification"
+														value="(#{analiseSolicitacaoVisitaMBean.qntDiligenciasPendenteAnalise()})"/>
+												</li>
+												<li>
+													<h:commandLink action="#{analiseSolicitacaoDiligenciaMBean.iniciarConsulta}" 
+														value="Listar"/>
+												</li>
+											</ul>
+										</li>
+										
+										<h:panelGroup rendered="#{analiseDiligenciaPrazoExpiradoMBean.autorizado}">
+											<li>Análise de Diligências com Prazo de Resposta Expirado
+												<ul>
+													<li>
+														<h:commandLink action="#{analiseDiligenciaPrazoExpiradoMBean.iniciarOperacaoDiligencia}" 
+															value="Analisar"/>
+														<h:outputText styleClass="notification"
+															value="(#{analiseDiligenciaPrazoExpiradoMBean.qntDiligenciasExpiradas})"/>
+													</li>
+													<li>
+														<h:commandLink action="#{analiseDiligenciaPrazoExpiradoMBean.iniciarConsulta}" 
+															value="Listar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<li>Agenda/Clientela de Visita
+											<ul>
+												<h:panelGroup rendered="#{analiseSolicitacaoVisitaMBean.autorizado}">
+													<li>
+														<h:commandLink action="#{manutencaoClientelaVisitaMBean.iniciarCadastro}" 
+															value="Cadastrar"/>
+													</li>
+													<li>
+														<h:commandLink action="#{manutencaoClientelaVisitaMBean.iniciarConsultaPendencias}" 
+															value="Pendente Retorno"/>
+														<h:outputText styleClass="notification"
+															value="(#{manutencaoClientelaVisitaMBean.qntClientelaVisitaPendenteRetorno()})"/>
+														
+													</li>
+												</h:panelGroup>
+												<li>
+													<h:commandLink action="#{manutencaoClientelaVisitaMBean.iniciarConsulta}" 
+														value="Listar/Alterar"/>
+												</li>
+											</ul>
+										</li>
+										
+										<li>Análise de Relatório de Visita
+											<ul>
+												<li>
+													<h:commandLink action="#{cadastroRelatorioVisitaMBean.iniciarOperacaoDiligencia}" value="Analisar"/>
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</span>
+							</div>
+							
+							<div id="aba3" class="aba">
+								<span id="operacoes-subsistema" class="reduzido">
+									<ul>
+									
+										<h:panelGroup>
+											<li>Configurações de Avaliação
+												<ul>
+													<li>
+														<h:commandLink action="#{configuracaoAvaliacaoMBean.iniciarListagem}" 
+															value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{acessoPropostasCoordAreaMBean.autorizado}">
+											<li>Acesso às Propostas para Coordenador de Área
+												<ul>
+													<li>
+														<h:commandLink action="#{acessoPropostasCoordAreaMBean.iniciarAcessoCoordenador}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup rendered="#{acessoPropostasCoordAreaMBean.autorizado}">
+											<li>Acesso às Propostas para a Comissão
+												<ul>
+													<li>
+														<h:commandLink action="#{acessoPropostasCoordAreaMBean.iniciarAcessoComissao}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<li>Acesso às Fichas de Avaliação
+											<ul>
+												<li>
+													<h:commandLink action="#{desbloquearFichaAvaliacaoMBean.desbloquearFichaAvaliacaoCursosNovos}" value="Desbloquear"/>
+												</li>
+												<li>
+													<h:commandLink action="#{desbloquearFichaAvaliacaoMBean.desbloquearFichaAvaliacaoCursosNovosParaCtc}" value="Desbloquear para o CTC"/>
+												</li>												
+												<li>
+													<h:commandLink value="Token de Acesso" action="/avaliacao/acessoFicha/listagem.xhtml" />
+												</li>
+											</ul>
+										</li>
+										
+										<h:panelGroup rendered="#{manutencaoVisibilidadeSituacaoMBean.autorizado}">
+											<li>Visibilidade de Situação de Proposta
+												<ul>
+													<li>
+														<h:commandLink value="Listar/Alterar" action="#{manutencaoVisibilidadeSituacaoMBean.iniciar}"/>
+													</li>
+												</ul>										
+											</li>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{manutencaoCalendarioCursosNovosMBean.autorizado}">
+											<li>Calendário de Cursos Novos
+												<ul>
+													<li>
+														<h:commandLink action="#{manutencaoCalendarioCursosNovosMBean.carregarDadosCadastro}" value="Cadastrar"/>
+													</li>
+												
+													<li>
+														<h:commandLink action="#{manutencaoCalendarioCursosNovosMBean.listagem}" value="Listar/Alterar"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('avaliacaoPrograma_analisarParecerFicha_gerenciar') or segurancaMBean.isAutorizado('avaliacaoPrograma_comparacaoFicha_gerenciar')}">
+											<li>DAVi - Analisador
+												<ul>
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('avaliacaoPrograma_analisarParecerFicha_gerenciar')}">
+														<li> 
+															<h:link outcome="/davi_analisador/listModeloAnaliseFichaIa.xhtml" 
+																title="Itens análisados nas fichas" value="Itens analisados nas fichas">
+															</h:link> 
+														</li>
+														<li> 
+															<h:link outcome="/davi_analisador/formModeloAnaliseFichaIa.xhtml" 
+																title="Alterar modelo de questionamento" value="Alterar modelo de questionamento">
+															</h:link> 
+														</li>
+													</h:panelGroup>
+												</ul>
+											</li>
+										</h:panelGroup>
+									</ul>
+								</span>
+							</div>
+							
+               				<div id="aba4" class="aba">
+								<span id="operacoes-subsistema" class="reduzido">
+									<ul>
+									
+										<li>Consultas
+											<ul>
+												<li>
+													<h:commandLink value="Consulta Geral de Propostas" 
+														action="#{consultadorPropostaMBean.iniciarConsultaGeral}"/>
+												</li>
+												
+												<li>
+													<h:commandLink value="Ficha de Avaliação/Reconsideração" 
+														action="#{consultadorFichaAvaliacaoCursosNovosMBean.iniciaListagem}"/>
+												</li>
+												
+												<li>
+													<h:commandLink value="Resultados Publicados de Propostas" 
+														action="#{propostasCursosNovosResultadoPublicadoMBean.inicioConsulta}"/>
+												</li>
+												
+												<li>
+													<h:commandLink value="Resultados Publicados de Propostas em Reconsideração"
+														action="#{resultadosPublicadosMBean.listarResultadosReconsideracaoCursosNovos}"/>
+												</li>
+												<li>
+													<h:commandLink value="Propostas Recomendadas" 
+														action="#{concluirPropostaProgramaMBean.iniciarRelatorioCursosNovos}" />
+												</li>
+												<li>
+													<h:commandLink value="Propostas Não Recomendadas - Avaliação" 
+														action="#{concluirPropostaNaoRecomendadaMBean.iniciarCursosNovosRelatorio(false)}" />
+												</li>
+												<li>
+													<h:commandLink value="Propostas Não Recomendadas - Reconsideração" 
+														action="#{concluirPropostaNaoRecomendadaMBean.iniciarCursosNovosRelatorio(true)}" />
+												</li>
+												<li>
+													<h:commandLink value="Acompanhamento de Fichas de Avaliação" 
+														action="#{acompanhamentoFichaAvaliacaoMBean.iniciaCursosNovos}" />
+												</li>
+											</ul>
+										</li>
+											
+										<li>Relatórios
+											<ul>
+<!-- 												<li> -->
+<!-- 													<h:commandLink value="Relatório de Propostas Enviadas"  -->
+<!-- 														action="#{relatorioPropostasEnviadasMBean.iniciar}"/> -->
+<!-- 												</li> -->
+												<li>
+													<h:commandLink value="Relatório Geral da Proposta" 
+														action="#{relatorioGeralPropostaMBean.iniciarConsulta}"/>
+												</li>
+												<h:panelGroup rendered="#{segurancaMBean.isAutorizado('gestaoCursosNovos_relatorios_quantitativoPropostas')}">
+													<li>
+														<h:commandLink value="Relatório Quantitativo da Proposta" 
+															action="#{consultadorQuantitativoPropostaMBean.iniciarConsulta}"/>
+													</li>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{relatorioParecerTriagemMBean.autorizado}">
+													<li>
+														<h:commandLink action="#{relatorioParecerTriagemMBean.iniciarConsulta}" value="Relatório de Pareceres da Triagem" />
+													</li>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{relatorioDocentePropostaMBean.autorizado}">
+													<li>
+														<h:commandLink value="Relatório de Indicadores dos Docentes das Propostas" 
+															action="#{relatorioDocentePropostaMBean.iniciarConsulta}"/>
+													</li>
+												</h:panelGroup>
+												 
+												<h:panelGroup rendered="#{relatorioReuniaoCTCMBean.autorizado}">
+													<li>
+														<h:commandLink value="Relatório de Reuniões do CTC-ES" 
+															action="#{relatorioReuniaoCTCMBean.iniciarConsulta}"/>
+													</li>
+												</h:panelGroup>
+												
+												<h:panelGroup rendered="#{relatorioConsultaConceitoMBean.autorizado}">
+													<li>
+														<h:commandLink value="Relatório de Conceitos" 
+															action="#{relatorioConsultaConceitoMBean.iniciarCursosNovos}"/>
+													</li>
+												</h:panelGroup>
+												
+												<h:panelGroup rendered="#{relatorioReuniaoCTCMBean.autorizado}">
+													<li>
+														<h:commandLink value="Pauta CTC" 
+															action="#{relatorioPautaCTCMBean.iniciarConsulta}"/>
+													</li>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{relatorioPareceresCTCMBean.autorizado}">
+													<li>
+														<h:commandLink value="Relatório de Pareceres do CTC - Avaliação" 
+															action="#{relatorioPareceresCTCMBean.entrarListagem(false)}"/>
+													</li>
+													<li>
+														<h:commandLink value="Relatório de Pareceres do CTC - Reconsideração"
+																	   action="#{relatorioPareceresCTCMBean.entrarListagem(true)}"/>
+													</li>
+													<li>
+														<h:commandLink value="Relatório de Diligência"
+																	   action="#{relatorioDiligenciaMBean.iniciarConsultaGeral}"/>
+													</li>
+												</h:panelGroup>
+											</ul>
+										</li>
+										<h:panelGroup rendered="#{segurancaMBean.isAutorizado('avaliacaoPrograma_analisarParecerFicha_gerenciar') or segurancaMBean.isAutorizado('avaliacaoPrograma_comparacaoFicha_gerenciar')}">
+											<li>DAVi - Analisador
+												<ul>
+													<h:panelGroup rendered="#{segurancaMBean.isAutorizado('avaliacaoPrograma_analisarParecerFicha_gerenciar')}">
+														<li> 
+															<h:link outcome="/avaliacao/preenchimentoFichaAvaliacao/analiseIa/listaAcompanhamento.xhtml" 
+																title="Análise de ficha de avaliação" value="Análise de ficha de avaliação">
+																<f:param name="tipoAvaliacao" value="cursos_novos" />
+															</h:link> 
+														</li>
+													</h:panelGroup>
+												</ul>
+											</li>
+										</h:panelGroup>
+									</ul>
+								</span>
+							</div>
+							<div id="aba5" class="aba">
+								<span id="operacoes-subsistema" class="reduzido">
+									<ul>
+										<h:panelGroup>
+											<li>Publicar Resultados
+												<ul>
+													<li>
+														<h:commandLink value="Avaliação" action="#{publicarResultadoMBean.iniciaCursosNovos}"/>
+													</li>
+													<li>
+														<h:commandLink value="Reconsideração" action="#{publicarResultadoMBean.iniciaCursosNovosReconsideracao}"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup>
+											<li>Concluir Propostas Recomendadas
+												<ul>
+													<li>
+														<h:commandLink value="Avaliação" action="#{concluirPropostaProgramaMBean.iniciarCursosNovos(false)}"/>
+													</li>
+													<li>
+														<h:commandLink value="Reconsideração" action="#{concluirPropostaProgramaMBean.iniciarCursosNovos(true)}"/>
+													</li>
+												</ul>
+											</li>
+											<li>Concluir Propostas Não Recomendadas
+												<ul>
+													<li>
+														<h:commandLink value="Avaliação" action="#{concluirPropostaNaoRecomendadaMBean.iniciarCursosNovos(false)}"/>
+													</li>
+													<li>
+														<h:commandLink value="Reconsideração" action="#{concluirPropostaNaoRecomendadaMBean.iniciarCursosNovos(true)}"/>
+													</li>
+												</ul>
+											</li>
+										</h:panelGroup>
+										
+										<h:panelGroup>
+											<li>Cancelar Proposta
+												<ul>
+													<li>
+														<h:commandLink value="Homologar" action="#{consultaSolCancelamentoPropostaMBean.iniciarConsulta}"/>
+														<h:outputText styleClass="notification" value="(#{consultaSolCancelamentoPropostaMBean.homologacoesPendentes})"/>
+													</li>
+													<li>
+														<h:commandLink value="Cancelar" action="#{cancelarPropostaProgramaMBean.iniciarConsulta}"/>
+													</li>
+                                                    <li>
+                                                        <h:commandLink value="Listar" action="#{consultaSolCancelamentoPropostaMBean.iniciarConsultaPropostas}"/>
+                                                    </li>
+												</ul>
+											</li>
+										</h:panelGroup>
+									</ul>
+								</span>
+							</div>
+								
+						</div>
+					</div>
+				</div> 
+			</h:form>
+			
+			<script type="text/javascript">
+				configurarAbas(".formAbas");
+			</script>
+		
+			<ui:param name="aba" value="#{not empty session.getAttribute('aba') ? session.getAttribute('aba'): 'aba1'}" />
+		
+			<script type="text/javascript">
+				exibirAba(#{aba});
+			</script>		
+		
+		</ui:define>
+	</ui:composition>
+</html>

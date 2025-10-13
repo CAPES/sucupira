@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Evento</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink  id="cadastrarEvento" action="#{eventoMBean.preCadastrar}">
+							<h:graphicImage value="/images/adicionar.png" alt="Cadastrar Evento" title="Cadastrar Evento"/>  Cadastrar Evento
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+					
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkDenominacao" value="#{eventoMBean.checkDenominacao}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Evento:" onclick="check('form:checkDenominacao')"/>
+								<h:inputText id="nome" label="Evento" onclick="check('form:checkDenominacao')"
+									value="#{eventoMBean.denomincaoConsulta}" maxlength="200"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="consultar" styleClass="btn" style="width: 15%;" value="Consultar" 
+									action="#{eventoMBean.consultar}"/>																			
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{eventoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<h:panelGroup layout="block" rendered="#{not empty eventoMBean.eventos}">
+		        	<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel">
+		        			<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover
+								</span>
+							</div>
+							
+							<br/>
+							
+							<div class="titulo listagem">
+								Eventos
+							</div>
+							
+							<div class="form-container" align="center">
+					        	<rich:dataTable style="width: 100%;" styleClass="listagem tablesorter"
+					        		value="#{eventoMBean.model}" var="evento">
+					       			    		
+					        		<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div style="text-align: left;">
+												<h:outputText value="Nome"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{evento.denominacao}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:commandLink action="#{eventoMBean.preAlterar}">
+											<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+										</h:commandLink>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:commandLink action="#{eventoMBean.remover}" 
+											onclick="if(!removerInformacao()) return false">
+											<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+										</h:commandLink>
+									</rich:column>
+					        	</rich:dataTable>
+					        </div>
+		        		</div>
+		        	</div>
+		        </h:panelGroup>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

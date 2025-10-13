@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>#{manualMBean.descricaoMigalha}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form" prependId="false" enctype="multipart/form-data">
+				<h:panelGroup rendered="#{manualMBean.autorizadoCadastrarAlterar}">
+					<div class="grid_16 painel">
+						<div class="area-legendas destaque">
+							<h:commandLink id="btnCadastro" action="#{manualMBean.preCadastrar()}">
+				                <h:graphicImage value="/images/adicionar.png" /> Cadastrar Documento
+				              </h:commandLink>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup>
+		        	<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="titulo">
+								Dados para Consulta
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkAnoManual" value="#{manualMBean.checkAnoManual}"/>
+								</div>
+								<div class="form-grid-1" style="width: 5%;" >
+									<h:outputLabel value="Ano:" />
+									<h:inputText id="ano" maxlength="4" label="Ano" value="#{manualMBean.ano}"
+									onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"
+									onclick="check('checkAnoManual')"/>
+								</div>
+							</div>
+							<div class="form-container" rendered="#{!manualMBean.acessoGestorDAV}">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkDescricao" value="#{manualMBean.checkDescricao}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Descrição do Documento:"/>
+									<h:inputText id="descricao" value="#{manualMBean.descricao}" maxlength="500" onclick="check('checkDescricao')"/>
+				 				</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPalavraChave" value="#{manualMBean.checkPalavraChave}"/>
+								</div>
+								<h:graphicImage value="/images/ico-help.png" title="Inserir a palavra-chave com ; ou enter."
+									height="16px" width="16px" style="position: absolute; margin-left: 93px; margin-top: 11px;"/>
+								<div class="form-grid-2" onclick="check('checkPalavraChave')">
+									<h:outputLabel value="Palavra-chave:"/>
+									<h:inputText id="palavraschave" value="#{manualMBean.palavrasChave}" alt="Palavra-chave" maxlength="500"/>
+									<div class="markuppalavraschave"></div>
+				 				</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkNrManual" value="#{manualMBean.checkNrManual}"/>
+								</div>
+								<div class="form-grid-1" >
+									<h:outputLabel value="Número do Documento:" />
+									<h:inputText id="numero" maxlength="30" label="Número" value="#{manualMBean.nrManual}"
+									onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"
+									onclick="check('checkNrManual')" style="width: 90px;"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkTipoManual" 
+										value="#{manualMBean.checkTipoManual}" 
+											disabled="#{manualMBean.disabledTipo}"/>
+								</div>								
+								<div class="form-grid-1">									
+									<h:outputLabel value="Tipo de Documentos:"/>										
+									<h:selectOneMenu id="etapaAvaliacao" onclick="check('checkTipoManual')" 
+										disabled="#{manualMBean.disabledTipo}" value="#{manualMBean.tpManual}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+										<f:selectItems value="#{manualMBean.tipoManual}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+										style="width: 15%;" action="#{manualMBean.realizarConsulta()}"/>
+									&nbsp;
+									<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" 
+										style="width: 15%;" onclick="if(!cancelarOperacao()) return false"
+										action="#{manualMBean.cancelar}"/>
+								</div>
+							</div>
+						</div>
+					</div>
+		        </h:panelGroup>
+				<br/>
+
+		        <h:panelGroup layout="block" rendered="#{not empty manualMBean.listaManual}">
+		        	<div class="grid_16 painel azul">
+		        		<div class="conteudo-painel">
+		        			<h:panelGroup rendered="#{manualMBean.acessoGestorDAV}"> 
+			        			<div class="area-legendas">
+			        				<span>
+			        					<h:outputText value="Legenda:"/>
+			        				</span>
+									<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</span>
+									<span>
+										<h:graphicImage value="/images/alterar.png"/>: Alterar
+									</span>
+									<span>
+										<h:graphicImage value="/images/remover.png" />: Remover
+									</span>
+								</div>
+							</h:panelGroup>
+		        			
+		        			<br/>
+							
+							<div class="titulo listagem">
+								Documentos
+							</div>
+							
+		        			<div class="form-container">
+			        			<rich:dataTable id="listaManuais" style="width: 100%;" styleClass="listagem tablesorter"
+			        				value="#{manualMBean.listaManual}" var="r">
+			    					
+									<rich:column id="documento" style="text-align: left;" rendered="#{!manualMBean.acessoGestorDAV and !r.visualizado}" >
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Documento"/>
+											</div>
+										</f:facet>
+										<h:commandLink id="campo" value="#{r.arquivo.nome}" immediate="true" action="#{manualMBean.abrirManualNaoVisualizado(r.idArquivo, r)}" 
+											onclick="hideElement('badge#{r.idArquivo}');">
+											<span id="badge#{r.idArquivo}" class="badge" style="top: -6px; margin-left: 1px; font-size: 5px; padding: 0px 3px; position: relative;"/>
+											<f:ajax reRender="@form" event="dblclick"/>
+										</h:commandLink>
+									</rich:column>
+									<rich:column style="text-align: left;" rendered="#{!manualMBean.acessoGestorDAV and r.visualizado}" >
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Documento"/>
+											</div>
+										</f:facet>
+										<h:commandLink value="#{r.arquivo.nome}" action="#{manualMBean.abrirManualNaoVisualizado(r.idArquivo, r)}">
+											
+										</h:commandLink>
+									</rich:column>
+									
+									<rich:column style="text-align: left;" rendered="#{manualMBean.acessoGestorDAV}">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Documento"/>
+											</div>
+										</f:facet>
+										<h:commandLink value="#{r.arquivo.nome}" action="#{manualMBean.abrirManualPorId(r.idArquivo)}" />
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Descrição"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{r.descricao}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Tipo de Documento"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{r.tipoManual.nome}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left; width:20px" rendered="#{!manualMBean.acessoGestorDAV}">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Palavras-Chave"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{r.palavrasChave}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Ano"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{r.anoManual}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Número"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{r.nrManual}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;" rendered="#{manualMBean.acessoGestorDAV}">
+										<h:link outcome="/coleta_online/manual/viewManual?popup=true&amp;id_manual=#{r.id}"
+				                               rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+			                               <h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:link>
+									</rich:column>
+									
+									<rich:column style="text-align: left;" rendered="#{manualMBean.acessoGestorDAV}">
+										<h:commandLink action="#{manualMBean.preAlterar(r.id)}" title="Alterar">
+					                        <h:graphicImage value="/images/alterar.png" />
+					                      </h:commandLink>
+									</rich:column>
+									
+									<rich:column style="text-align: left;" rendered="#{manualMBean.acessoGestorDAV}">
+										<h:commandLink action="#{manualMBean.removerManual(r.id)}" title="Remover" onclick="return removerInformacao();">
+					                        <h:graphicImage value="/images/remover.png" />
+					                    </h:commandLink>
+									</rich:column>
+									
+					        	</rich:dataTable>
+					        </div>
+			        	</div>
+			        </div>			 
+		        <br/>
+		     	<sucupira:paginacaoRichDataTable valueMBean="#{manualMBean}" reRender="form"/>
+		        </h:panelGroup>
+		        <script>
+					$('#palavraschave').inputosaurus({
+						outputDelimiter : ';',
+						change : function(ev){
+							$('#markuppalavraschave').val(ev.target.value);
+						}
+					});
+					
+					$('.markup').on('click', 'a', function(ev){ $(ev.currentTarget).next('div').toggle(); });
+
+					function hideElement(field) {
+                        document.getElementById(field).style.display = "none";
+                    }
+
+				</script>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

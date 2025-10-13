@@ -1,0 +1,231 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:a4j="http://richfaces.org/a4j"
+	  xmlns:rich="http://richfaces.org/rich"
+	  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	  xmlns:recursos="http://java.sun.com/jsf/composite/recursos">
+	  
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Resultados</li>
+				<li>Publicar Resultado</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			
+			<h:panelGroup id="listaArea">
+				<h:panelGroup rendered="#{empty publicarRecursoMBean.area}">
+					<sucupira:listagemAreaAvaliacao controlador="#{publicarRecursoMBean}"/>
+				</h:panelGroup>
+		
+				<h:panelGroup rendered="#{not empty publicarRecursoMBean.area}">
+					<h:form id="form">
+						<h:panelGroup rendered="#{empty publicarRecursoMBean.recursosSelecionados or empty publicarRecursoMBean.dataPublicacao}">
+						
+							<recursos:filtrosConsultaRecurso controlador="#{publicarRecursoMBean.controlador}" metodoConsulta="#{publicarRecursoMBean.consulta}"/>
+							
+							<div class="grid_16 painel azul">
+								<recursos:listagemConsultaRecurso controlador="#{publicarRecursoMBean.controlador}" listaRecursos="#{publicarRecursoMBean.listaRecursos}"
+									carregaDadosPaginacao="#{publicarRecursoMBean.carregarDadosListagem}" paginacao="#{publicarRecursoMBean.controladorPaginacao}">
+								
+									<div class="form-container">
+										<div class="form-grid-1 obrigatorio">
+											<h:outputLabel value="Data de Publicação:" />
+											<rich:calendar converter="dateConverter" id="dataPublicacao" datePattern="dd/MM/yyyy" maxlength="10"
+												value="#{publicarRecursoMBean.dataPublicacao}" enableManualInput="true"
+												oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+										</div>
+									</div>
+								
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+						
+											<h:commandButton styleClass="btn" id="voltarPublicacao" value="Voltar"  
+												action="#{publicarRecursoMBean.voltarListaAreas}"/>
+							
+											<h:commandButton styleClass="btn" id="cancelarPublicacao" value="Cancelar"  
+												action="#{publicarRecursoMBean.cancelar}"/>
+							
+											<h:commandButton styleClass="btn" id="avancarPublicacao" value="Avançar"  
+												action="#{publicarRecursoMBean.avancarPublicacao}"/>
+						
+										</div>
+									</div>
+								</recursos:listagemConsultaRecurso>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{not empty publicarRecursoMBean.recursosSelecionados and not empty publicarRecursoMBean.dataPublicacao}">
+							<div class="grid_16 painel azul">
+								<div class="conteudo-painel">
+									<div class="titulo">
+										Resumo
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-1" style="width: 15%">
+											<b><h:outputLabel value="Data de Publicação:" /></b>
+										</div>
+										<div class="form-grid-3">
+											<h:outputText value="#{publicarRecursoMBean.dataPublicacao}" >
+												<f:convertDateTime pattern="dd/MM/yyyy"/>
+											</h:outputText>
+										</div>
+									</div>
+									
+									<br />
+									
+									<div class="form-container">
+										<h:dataTable styleClass="listagem" value="#{publicarRecursoMBean.recursosSelecionados}" var="recurso">
+											<f:facet name="caption">
+												Recursos Selecionados
+											</f:facet>
+											
+											<h:column>
+												<f:facet name="header">
+													Nº/Ano Recurso
+												</f:facet>
+												<h:outputText value="#{recurso.numeroAno}" />
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													Situação do Recurso
+												</f:facet>
+												<h:outputText value="#{recurso.statusRecurso.name()}" />
+											</h:column>
+											
+											<h:column rendered="#{publicarRecursoMBean.controlador.recursoCursosNovos}">
+												<f:facet name="header">
+													Nº/Ano Proposta
+												</f:facet>
+												<h:outputText value="#{recurso.fichaAvaliacao.numeroAno}" />
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													Instituição de Ensino
+												</f:facet>
+												<h:outputText value="#{recurso.instituicaoEnsino.nomeSigla}" />
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													Programa
+												</f:facet>
+												<h:outputText value="#{recurso.nomePrograma}" />
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													Modalidade
+												</f:facet>
+												<h:outputText value="#{recurso.modalidade.nome}" />
+											</h:column>
+											
+											<h:column>
+												<f:facet name="header">
+													Área de Avaliação
+												</f:facet>
+												<h:outputText value="#{recurso.areaAvaliacao.nome}" />
+											</h:column>
+											
+											<h:column rendered="#{publicarRecursoMBean.controlador.recursoPrograma}">
+												<f:facet name="header">
+													Nota foi alterada?
+												</f:facet>
+												<h:outputText value="SIM" rendered="#{recurso.alteraNota}"/>
+												<h:outputText value="NÃO" rendered="#{!recurso.alteraNota}"/>
+											</h:column>
+											
+											<h:column rendered="#{publicarRecursoMBean.controlador.recursoPrograma}">
+												<f:facet name="header">
+													Nota Final
+												</f:facet>
+												<h:outputText value="#{recurso.notaRecurso}" rendered="#{recurso.alteraNota}"/>
+												<h:outputText value="-" rendered="#{!recurso.alteraNota}"/>
+											</h:column>
+											
+											<h:column rendered="#{publicarRecursoMBean.controlador.recursoCursosNovos}">
+												<f:facet name="header">
+													Nota mestrado foi alterada?
+												</f:facet>
+												<h:panelGroup rendered="#{recurso.fichaAvaliacao.possuiMestrado}">
+													<h:outputText value="SIM" rendered="#{recurso.alteraNotaMestrado}"/>
+													<h:outputText value="NÃO" rendered="#{!recurso.alteraNotaMestrado}"/>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{!recurso.fichaAvaliacao.possuiMestrado}">
+													<h:outputText value="-"/>
+												</h:panelGroup>
+											</h:column>
+											
+											<h:column rendered="#{publicarRecursoMBean.controlador.recursoCursosNovos}">
+												<f:facet name="header">
+													Nota final mestrado
+												</f:facet>
+												<h:outputText value="#{recurso.notaMestradoRecurso}" rendered="#{recurso.fichaAvaliacao.possuiMestrado and recurso.alteraNotaMestrado}"/>
+												<h:outputText value="-" rendered="#{!recurso.fichaAvaliacao.possuiMestrado or !recurso.alteraNotaMestrado}"/>
+											</h:column>
+											
+											<h:column rendered="#{publicarRecursoMBean.controlador.recursoCursosNovos}">
+												<f:facet name="header">
+													Nota doutorado foi alterada?
+												</f:facet>
+												<h:panelGroup rendered="#{recurso.fichaAvaliacao.possuiDoutorado}">
+													<h:outputText value="SIM" rendered="#{recurso.alteraNotaDoutorado}"/>
+													<h:outputText value="NÃO" rendered="#{!recurso.alteraNotaDoutorado}"/>
+												</h:panelGroup>
+												<h:panelGroup rendered="#{!recurso.fichaAvaliacao.possuiDoutorado}">
+													<h:outputText value="-"/>
+												</h:panelGroup>
+												
+											</h:column>
+											
+											<h:column rendered="#{publicarRecursoMBean.controlador.recursoCursosNovos}">
+												<f:facet name="header">
+													Nota final doutorado
+												</f:facet>
+												<h:outputText value="#{recurso.notaDoutoradoRecurso}" rendered="#{recurso.fichaAvaliacao.possuiDoutorado and recurso.alteraNotaDoutorado}"/>
+												<h:outputText value="-" rendered="#{!recurso.fichaAvaliacao.possuiDoutorado or !recurso.alteraNotaDoutorado}"/>
+											</h:column>
+											
+											<h:column>
+												<h:link outcome="/gestao_recursos/manutencaoRecurso/visualizacao?popup=true" rel="_blank" 
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+													<f:param name="recurso" value="#{recurso.id}"/>
+													<f:param name="tipo" value="#{recurso.tipoAvaliacao.id}"/>
+												</h:link>
+											
+											</h:column>
+											
+										</h:dataTable>
+									</div>
+									
+									<div class="form-container">
+										<div class="form-grid-4" align="center">
+										
+											<h:commandButton id="btnPublicar" styleClass="btn" style="width: 15%;" value="Publicar" action="#{publicarRecursoMBean.publicar}"/>
+											
+											<h:commandButton id="btnVoltarLista" styleClass="btn" style="width: 15%;" value="Voltar" action="#{publicarRecursoMBean.voltarListagem}"/>
+										</div>
+									</div>
+								</div>
+							</div>	
+						</h:panelGroup>
+						
+					</h:form>
+				</h:panelGroup>
+			</h:panelGroup>
+					
+		</ui:define>
+	</ui:composition>
+	
+</html>

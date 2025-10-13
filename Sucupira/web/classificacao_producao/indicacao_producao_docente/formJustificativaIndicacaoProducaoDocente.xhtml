@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+	xmlns:t="http://myfaces.apache.org/tomahawk">
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Indicar produções de destaque</li>
+				<li>Justificativa</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		<ui:define name="conteudo">
+			<h:form id="form" enctype="multipart/form-data">	
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">	
+					        <div class="titulo">
+					        	<h:outputText value="Trabalho de conclusão de curso" rendered="#{justificativaIndicacaoProducaoDocenteMBean.dto.idTipoProducao == 4}"/>
+					        	<h:outputText value="Produção intelectual" rendered="#{justificativaIndicacaoProducaoDocenteMBean.dto.idTipoProducao != 4}"/> 
+					        </div>
+					        <div class="form-container">
+								<div class="form-grid-1">
+									<b><h:outputLabel value="Tipo de produção/trabalho de conclusão:"/></b>
+								</div>					        
+					        	<div class="form-grid-2">
+					        		<h:outputText value="#{justificativaIndicacaoProducaoDocenteMBean.dto.nomeTipoProducao}" />
+					        	</div>
+					        </div>
+					        <div class="form-container">
+					        	<div class="form-grid-1">
+					        		<b><h:outputLabel value="Subtipo:"/></b>
+					        	</div>
+					        	<div class="form-grid-2">
+					        		<h:outputText value="#{justificativaIndicacaoProducaoDocenteMBean.dto.nomeSubtipoProducao}" />
+					        	</div>
+					        </div>
+					        <div class="form-container">
+					        	<div class="form-grid-1">
+					        		<b><h:outputLabel value="Título:"/></b>
+					        	</div>
+					        	<div class="form-grid-3">
+					        		<h:outputText value="#{justificativaIndicacaoProducaoDocenteMBean.dto.tituloProducao}" />
+					        	</div>
+					        </div>
+					        
+					        <div class="form-container">
+					        	<div class="form-grid-1">
+					        		<b><h:outputLabel value="Autor principal:"/></b>
+					        	</div>
+					        	<div class="form-grid-3">
+					        		<h:outputText value="#{justificativaIndicacaoProducaoDocenteMBean.dto.nomeAutorPrincipal}" />
+					        	</div>
+					        </div>
+					        
+					        <div class="form-container">
+					        	<div class="form-grid-1">
+					        		<b><h:outputLabel value="Ano da publicação:"/></b>
+					        	</div>
+					        	<div class="form-grid-2">
+					        		<h:outputText value="#{justificativaIndicacaoProducaoDocenteMBean.dto.anoPublicacao}" />
+					        	</div>
+					        </div>
+					    
+					        <br/>
+					            
+							    <div class="titulo">
+						        	Docente destacado
+						        </div>
+						        <div class="form-container">
+						        	<div class="form-grid-1">
+						        		<b><h:outputLabel value="Nome:"/></b>
+						        	</div>
+						        	<div class="form-grid-2">
+						        		<h:outputText value="#{justificativaIndicacaoProducaoDocenteMBean.dto.nomeDocente}" />
+						        	</div>
+						        </div>
+					        
+						</div>
+					</div>
+					
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+							<div class="form-container">
+					        	<div class="form-grid-4  obrigatorio">
+					        		<h:outputLabel for="justificativa" value="Justificativa:"/>
+					        		<h:inputTextarea id="justificativa" rows="5" value="#{justificativaIndicacaoProducaoDocenteMBean.dto.justificativa}"
+					        		onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+									onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+									onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+									
+									Quantidade de caracteres digitados:
+									<span id="qtdJustificativa">${empty justificativaIndicacaoProducaoDocenteMBean.dto.justificativa ? '0' : justificativaIndicacaoProducaoDocenteMBean.dto.justificativa.length()}</span> de 4000
+					        	</div>
+					        </div>
+					        
+					        <h:panelGroup id="anexoArquivo">
+						        <div class="form-container">
+						        	<h:panelGroup rendered="#{justificativaIndicacaoProducaoDocenteMBean.arquivo == null}">
+										<div class="form-grid-2">
+											<h:outputLabel for="upload" value="Anexo" />																				
+											<t:inputFileUpload styleClass="upload_file" value="#{justificativaIndicacaoProducaoDocenteMBean.anexo}" id="upload"/>
+										</div>
+										<div class="form-container">
+											<div class="form-grid-4" align="center">
+												<h:commandButton id="btnanexar" styleClass="btn" style="width: 25%;" value="Anexar" 
+													action="#{justificativaIndicacaoProducaoDocenteMBean.anexarDocumento}"/>
+											</div>
+										</div>
+									</h:panelGroup>
+									<h:panelGroup rendered="#{justificativaIndicacaoProducaoDocenteMBean.arquivo != null}">
+										<div class="form-grid-2">
+																						
+											<h:outputText style="font-weight: bold;" value="Arquivo: #{justificativaIndicacaoProducaoDocenteMBean.arquivo.nome} "
+												rendered="#{justificativaIndicacaoProducaoDocenteMBean.arquivo.id == 0}" escape="false"/>
+																						
+											<h:commandLink style="font-weight: bold;" title="Download" action="#{arquivoMBean.recuperaArquivo(justificativaIndicacaoProducaoDocenteMBean.arquivo.id)}"
+												rendered="#{justificativaIndicacaoProducaoDocenteMBean.arquivo.id > 0}" >
+												<h:outputText value="#{justificativaIndicacaoProducaoDocenteMBean.arquivo.nome}"/>
+											</h:commandLink>
+											
+											<h:commandLink id="removeAnexo" title="Remove anexo" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false">
+												<h:graphicImage value="/images/remover.png" width="13px"/>
+												<f:ajax event="click" listener="#{justificativaIndicacaoProducaoDocenteMBean.removeAnexo}" render="anexoArquivo"/>
+											</h:commandLink>
+										</div>
+									</h:panelGroup>
+								</div>
+					        </h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+								
+									<h:commandButton id="btnCadastro" styleClass="btn" style="width: 25%;" value="#{justificativaIndicacaoProducaoDocenteMBean.alteracao ? 'Alterar' : 'Cadastrar'}" 
+										action="#{justificativaIndicacaoProducaoDocenteMBean.cadastra}"  
+										onclick="return confirm('A produção foi indicada como de destaque para mais de um docente. Confirma a indicação?')"
+										rendered="#{justificativaIndicacaoProducaoDocenteMBean.producaoJaDestacada}">
+										<f:param name="filtroAplicado" value="#{justificativaIndicacaoProducaoDocenteMBean.filtroAplicado}"/>
+									</h:commandButton>
+										
+									<h:commandButton id="btnCadastro2" styleClass="btn" style="width: 25%;" value="#{justificativaIndicacaoProducaoDocenteMBean.alteracao ? 'Alterar' : 'Cadastrar'}" 
+										action="#{justificativaIndicacaoProducaoDocenteMBean.cadastra}"
+										rendered="#{!justificativaIndicacaoProducaoDocenteMBean.producaoJaDestacada}">
+										<f:param name="filtroAplicado" value="#{justificativaIndicacaoProducaoDocenteMBean.filtroAplicado}"/>
+									</h:commandButton>
+										
+									
+									<h:commandButton id="btnCancelar" styleClass="btn" style="width: 25%;" value="Cancelar" 
+										action="#{justificativaIndicacaoProducaoDocenteMBean.getListagemIndicacao()}"/>
+								</div>
+							</div>
+						</div>
+					</div>
+		        </div>
+
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Minhas Propostas - Cursos Novos</li>
+				<li>#{acessoPropostasCoordAreaMBean.descricao}</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<sucupira:filtrosConsultaPropostas renderedd="#{!acessoPropostasCoordAreaMBean.moduloGestaoPPG}"
+					consultar="#{acessoPropostasCoordAreaMBean.consultarPropostas}" 
+					/>
+				
+				<sucupira:filtrosConsultaPropostas renderedd="#{acessoPropostasCoordAreaMBean.moduloGestaoPPG}" 
+					consultar="#{acessoPropostasCoordAreaMBean.consultarPropostas}"
+					renderedCancelar="{!acessoPropostasCoordAreaMBean.coordenadorArea}"/>
+				
+				<h:panelGroup class="block" id="listaProposta">
+					<h:panelGroup layout="block" rendered="#{not empty consultadorPropostaMBean.mapaPropostas or not empty acessoPropostasCoordAreaMBean.propostasPermitidas}">
+						<div class="grid_16 painel azul">
+				        	<div class="conteudo-painel">
+				        		<div class="area-legendas">
+				        			<span>
+		        						<h:outputText value="Legenda:"/>
+		        					</span>
+									<span>
+										<h:graphicImage value="/images/lupa.png"/>: Visualizar
+									</span>
+									<h:panelGroup rendered="#{acessoPropostasCoordAreaMBean.coordenadorAreaOuConsultorArea}">
+										<span>
+											<h:graphicImage value="/images/xls.gif"/>: Relatório XLS
+										</span>
+										<span>
+											<h:graphicImage value="/images/relatorio.png"/>: Relatório da Proposta
+										</span>
+									</h:panelGroup>
+								</div>
+								
+								<h:panelGroup rendered="#{not empty consultadorPropostaMBean.mapaPropostas}">
+						        <br />
+							        <div class="form-container">
+										<table class="listagem tablesorter">
+											<caption>Propostas Disponíveis</caption>
+										</table>
+										<div class="form-container">
+											<div class="form-grid-4" align="center">
+												<b><h:outputText value="Total de propostas: #{consultadorPropostaMBean.qteTotalPropostas}"/></b>
+											</div>
+										</div>
+										<table class="listagem tablesorter">
+											
+											<thead>
+												<tr>
+													<h:panelGroup rendered="#{!acessoPropostasCoordAreaMBean.coordenadorAreaOuConsultorArea}">
+														<th class="noSorter">
+															<h:selectBooleanCheckbox value="#{acessoPropostasCoordAreaMBean.marcarTodas}" 
+																checked="#{acessoPropostasCoordAreaMBean.marcarTodas}" valueChangeListener="#{acessoPropostasCoordAreaMBean.marcarPropostas}">
+																<f:ajax event="change" execute="@this" render="listaProposta"/>
+															</h:selectBooleanCheckbox>
+														</th>
+													</h:panelGroup>
+													<th class="noSorter">Número/Ano</th>
+													<th>Programa</th>
+													<th>IES</th>
+													<th>Coordenador</th>
+													<th>Área de Avaliação</th>
+													<th>Modalidade</th>
+													<h:panelGroup rendered="#{consultadorPropostaMBean.exibirHistorico()}">
+														<th>Situação</th>
+													</h:panelGroup>
+													<th class="noSorter"></th>
+													<h:panelGroup rendered="#{acessoPropostasCoordAreaMBean.coordenadorAreaOuConsultorArea}">
+														<th class="noSorter"></th>
+														<th class="noSorter"></th>
+													</h:panelGroup>
+												</tr>
+											</thead>
+											
+											<ui:repeat var="ies" value="#{consultadorPropostaMBean.mapaPropostas.keySet().toArray()}">
+												<ui:repeat var="p" value="#{consultadorPropostaMBean.mapaPropostas.get(ies)}" >
+													<tr>
+														<h:panelGroup rendered="#{!acessoPropostasCoordAreaMBean.coordenadorAreaOuConsultorArea}">
+															<td>
+																<h:selectBooleanCheckbox value="#{acessoPropostasCoordAreaMBean.checkedPropostas[p]}"/>
+															</td>
+														</h:panelGroup>
+														<td>
+															<h:outputText value="#{p.numeroAno}"/>
+														</td>
+														<td>
+															<h:outputText value="#{p.descricaoPrograma}"/>
+														</td>
+														<td>
+															<h:outputText value="#{ies.sgInstituicaoEnsino}"/>
+														</td>
+														<td>
+															<h:outputText value="#{p.pessoa.nmPessoa}"/>
+														</td>
+														<td>
+															<h:outputText value="#{p.areaAvaliacao.nome}"/>
+														</td>
+														<td>
+															<h:outputText value="#{p.modalidade.nome}"/>
+														</td>
+														<h:panelGroup rendered="#{consultadorPropostaMBean.exibirHistorico()}">
+															<td>
+																<h:outputText value="#{p.situacao.tipo.nome}"/>
+															</td>
+														</h:panelGroup>
+														<td class="noSorter">
+															<h:commandLink action="#{consultadorPropostaMBean.visualizar(p)}">
+																<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+															</h:commandLink>
+														</td>
+														<h:panelGroup rendered="#{acessoPropostasCoordAreaMBean.coordenadorAreaOuConsultorArea}">
+															<td class="noSorter">
+																<a4j:commandLink render="relatorio" oncomplete="openModalTiposRelatorioXLS();" action="#{relatorioDocentePropostaMBean.propostaSelecionada(p)}">
+																	<h:graphicImage value="/images/xls.gif" alt="Relatório XLS" title="Relatório XLS"/>
+																</a4j:commandLink>
+															</td>
+															<td class="noSorter">
+																<h:commandLink render="relatorioPdf" target="_blank" action="#{consultadorPropostaMBean.gerarRelatorio(p,false)}">
+																	<h:graphicImage value="/images/relatorio.png" alt="Relatório da Proposta" title="Relatório da Proposta"/>
+																</h:commandLink>
+															</td>
+														</h:panelGroup>
+													</tr>
+												</ui:repeat>
+											</ui:repeat>
+										</table>
+							        </div>
+							        
+							        <h:panelGroup rendered="#{consultadorPropostaMBean.paginarConsulta}">
+							        	<sucupira:paginacao  valueMBean="#{consultadorPropostaMBean}" reRender="listaProposta" />
+							        </h:panelGroup>
+							        
+						        </h:panelGroup>
+						        
+						        <br/>
+								
+								<h:panelGroup rendered="#{not empty acessoPropostasCoordAreaMBean.propostasPermitidas}">
+									<div class="form-container">
+										<table class="listagem tablesorter">
+											<caption>Propostas Associadas Anteriormente</caption>
+										</table>
+										<div class="form-container">
+											<div class="form-grid-4" align="center">
+												<b><h:outputText value="Total de propostas: #{acessoPropostasCoordAreaMBean.propostasPermitidas.size()}"/></b>
+											</div>
+										</div>
+										<table class="listagem tablesorter">
+											
+											<thead>
+												<tr>
+													<c:if test="#{!acessoPropostasCoordAreaMBean.coordenadorAreaOuConsultorArea}">
+														<th class="noSorter">
+															<h:selectBooleanCheckbox value="#{acessoPropostasCoordAreaMBean.marcarTodasPermitidas}" 
+																checked="#{acessoPropostasCoordAreaMBean.marcarTodasPermitidas}" valueChangeListener="#{acessoPropostasCoordAreaMBean.marcarPropostasPermitidas}">
+																<f:ajax event="change" execute="@this" render="listaProposta"/>
+															</h:selectBooleanCheckbox>
+														</th>
+													</c:if>
+													<th class="noSorter">Número/Ano</th>
+													<th>Programa</th>
+													<th>IES</th>
+													<th>Coordenador</th>
+													<th>Área de Avaliação</th>
+													<th>Modalidade</th>
+													<th>Situação</th>
+													<th class="noSorter"></th>
+													<c:if test="#{acessoPropostasCoordAreaMBean.coordenadorAreaOuConsultorArea}">
+														<th class="noSorter"></th>
+													</c:if>
+												</tr>
+											</thead>
+											
+											<c:forEach items="#{acessoPropostasCoordAreaMBean.propostasPermitidas}" var="prop">
+												
+													<tr>
+														<c:if test="#{!acessoPropostasCoordAreaMBean.coordenadorAreaOuConsultorArea}">
+															<td>
+																<h:selectBooleanCheckbox value="#{acessoPropostasCoordAreaMBean.checkedPropostas[prop]}"/>
+															</td>
+														</c:if>
+														<td>
+															<h:outputText value="#{prop.numeroAno}"/>
+														</td>
+														<td>
+															<h:outputText value="#{prop.descricaoPrograma}"/>
+														</td>
+														<td>
+															<h:outputText value="#{prop.intituicaoEnsino.instituicao.sgInstituicaoEnsino}"/>
+														</td>
+														<td>
+															<h:outputText value="#{prop.pessoa.nmPessoa}"/>
+														</td>
+														<td>
+															<h:outputText value="#{prop.areaAvaliacao.nome}"/>
+														</td>
+														<td>
+															<h:outputText value="#{prop.modalidade.nome}"/>
+														</td>
+														<td>
+															<h:outputText value="#{prop.situacao.tipo.nome}"/>
+														</td>
+														
+														<td class="noSorter">
+															<h:commandLink action="#{consultadorPropostaMBean.visualizar(prop)}">
+																<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+															</h:commandLink>
+														</td>
+														<c:if test="#{acessoPropostasCoordAreaMBean.coordenadorAreaOuConsultorArea}">
+															<td class="noSorter">
+																<a4j:commandLink render="relatorio" oncomplete="openModalTiposRelatorioXLS();" action="#{relatorioDocentePropostaMBean.propostaSelecionada(prop)}">
+																	<h:graphicImage value="/images/xls.gif" alt="Relatório XLS" title="Relatório XLS"/>
+																</a4j:commandLink>
+															</td>
+														</c:if>
+													</tr>
+											</c:forEach>
+										</table>
+							        </div>
+						        </h:panelGroup>
+						        
+						        
+					        </div>
+						</div>
+						
+						<h:panelGroup layout="form-container" rendered="#{!acessoPropostasCoordAreaMBean.coordenadorArea and !acessoPropostasCoordAreaMBean.consultorArea}">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="btnVoltarConsultaAreas" style="width: 15%;" value="&lt;&lt; Voltar" 
+									action="#{acessoPropostasCoordAreaMBean.consultarAreas}" rendered="#{acessoPropostasCoordAreaMBean.acessoCoordenadorArea}"/>
+									
+									<h:commandButton styleClass="btn" id="btnVoltarConsultaEventos" style="width: 15%;" value="&lt;&lt; Voltar" 
+									action="#{acessoPropostasCoordAreaMBean.consultarEventosSAE}" rendered="#{!acessoPropostasCoordAreaMBean.acessoCoordenadorArea}"/>
+								
+								<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar"
+									action="#{acessoPropostasCoordAreaMBean.consultarAreas}" onclick="if(!cancelarOperacao()) return false"/>
+									
+								<h:commandButton styleClass="btn" id="cadastrarCoordArea" style="width: 15%;" value="Avançar >>"
+									 action="#{acessoPropostasCoordAreaMBean.preCadastrar}" rendered="#{acessoPropostasCoordAreaMBean.acessoCoordenadorArea}"/>
+									 
+								<h:commandButton styleClass="btn" id="cadastrarComissao" style="width: 15%;" value="Avançar >>"
+									 action="#{acessoPropostasCoordAreaMBean.preCadastrar}" rendered="#{!acessoPropostasCoordAreaMBean.acessoCoordenadorArea}"/>
+							</div>
+						</h:panelGroup>			
+					</h:panelGroup>
+				</h:panelGroup>
+			</h:form>
+			
+			<div id = "modalTiposRelatorio" title="Tipos de Relatórios de Indicadores">
+				<h:form prependId="false" >
+					<h:panelGroup id="relatorio">
+						<div class="form-container">
+							<div class="form-grid-4">
+								<b><h:outputLabel value="Tipo de Relatório:" /></b>
+							</div>
+						</div>	
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<h:selectBooleanCheckbox styleClass="checkmark" style="width: 5%;height: 16px;" onclick="check(this);"/>
+								<b><h:outputLabel value="Selecionar todos" /></b>
+								
+								<h:selectManyCheckbox layout="pageDirection" id="comboTiposRelatorios" styleClass="grid" value="#{relatorioDocentePropostaMBean.relatoriosSelecionados}">
+									<f:selectItems value="#{relatorioDocentePropostaMBean.tiposRelatorio}" style="display:block;" />
+								</h:selectManyCheckbox>
+
+								<div class="form-grid-4" style="align: center; text-align: center;">
+									<h:commandLink value="Confirmar" styleClass="btn"
+										style="width:15%;" target="_blank" id="botaoConfirmar"
+										action="#{relatorioDocentePropostaMBean.gerarRelatorio()}" 
+										oncomplete="closeModal();"/>
+									<h:outputText value=" " />
+									<h:commandLink id="btnCancelar" value="Cancelar" styleClass="btn"
+										oncomplete="closeModal();" style="width:15%;" />
+								</div>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:form>
+			</div>
+			
+			<style>
+				.grid td {
+				    display: block;
+				    float: left;
+				    white-space: nowrap;
+				    width: 6%;
+				    box-sizing: border-box;
+				}
+				
+				.grid td:nth-child(2n+3) {
+				    clear: left;
+				}
+				
+				.checkmark {
+				  display: block;
+				  float: left;
+				  white-space: nowrap;
+				  width: 6%;
+				  box-sizing: border-box;
+				  size: 20.8, 16;
+				}
+			</style>
+
+			<script type="text/javascript">
+				$("#modalTiposRelatorio").dialog({
+					width: 400,
+					height: 310,
+					resizable: false,
+			    	modal: true,
+			        autoOpen: false,
+			        position: "center"
+			    });
+				
+				function closeModal(){
+					$("#modalTiposRelatorio").dialog("close");
+					var body = document.body,
+				    html = document.documentElement;
+
+					var height = Math.max( body.scrollHeight, body.offsetHeight, 
+					                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+					$(".ui-widget-overlay").css("height",height);
+					
+				};
+				
+				function openModalTiposRelatorioXLS(){
+					$("#modalTiposRelatorio").dialog("open");
+					var body = document.body,
+				    html = document.documentElement;
+
+					var height = Math.max( body.scrollHeight, body.offsetHeight, 
+					                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+					$(".ui-widget-overlay").css("height",height);
+					
+				};
+
+				function check(o) {
+					  var boxes = document.getElementsByName('comboTiposRelatorios');
+					  for (var x = 0; x &lt; boxes.length; x++) {
+					    var obj = boxes[x];
+					    if (obj.type == "checkbox") {
+					      if (obj.name != "check")
+					        obj.checked = o.checked;
+					    }
+					  }
+				};
+			</script>
+		</ui:define>
+	</ui:composition>
+
+</html>

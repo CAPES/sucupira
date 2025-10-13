@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+		<table class="listagem">
+			<caption>Cursos</caption>
+			<thead>
+				<tr>
+					<td><b>Nome</b></td>
+					<td><b>Nível</b></td>
+					<td><b>Situação</b></td>
+					<td><b>Histórico do Curso na CAPES</b></td>
+					<td style="width: 1%;"></td>
+				</tr>
+			</thead>
+			<ui:repeat var="c" value="#{consultadorPropostaMBean.obj.propostasCurso}">
+				<tr>
+					<td>
+						<h:outputText value="#{c.nomeCurso}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="#{c.grauAcademico.denominacao}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="#{c.denominacaoSituacao}"/>
+					</td>
+					
+					<td>
+						<h:outputText value="#{c.tipo.descricao}"/>
+					</td>
+					
+					<td style="width: 1%;">
+						<a4j:commandLink render="conteudo_cursos" oncomplete="openModalCurso();" action="#{propostaCursosMBean.visualizar(c)}">
+							<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+						</a4j:commandLink>
+					</td>
+				</tr>
+			</ui:repeat>
+		</table>
+		
+		<h:form id="formModalCurso">
+			<div id="modalCurso" title="Curso">
+				<h:panelGroup id="conteudo_cursos" layout="block">
+					<h:panelGroup id="cursos" layout="block" rendered="#{propostaCursosMBean.curso.id != 0}">
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Nome:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{propostaCursosMBean.curso.nomeCurso}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Nível:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{propostaCursosMBean.curso.grauAcademico.nome}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Situação:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{propostaCursosMBean.curso.denominacaoSituacao}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup styleClass="form-container" rendered="#{propostaCursosMBean.curso.emFuncionamento}">
+							<div class="form-grid-1">
+								<b><h:outputText value="Início do Funcionamento:"/></b>
+							</div>
+							<div class="form-grid-3">
+							
+								<h:outputText rendered="#{propostaCursosMBean.curso.inicioFuncionamento == null}" value="-">
+								</h:outputText>
+								
+								<h:outputText rendered="#{propostaCursosMBean.curso.inicioFuncionamento != null}" value="#{propostaCursosMBean.curso.inicioFuncionamento}">
+									<f:convertDateTime pattern="dd/MM/yyyy"/>
+								</h:outputText>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Histórico do Curso na CAPES:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{propostaCursosMBean.curso.descricaoTipoHistorico}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" rendered="#{not empty propostaCursosMBean.curso.associacoesCurso}">
+							<br/>
+							<div class="titulo-demonstrativo">Programas Originais</div>
+							<table class="listagem">
+								<thead>
+									<tr>
+										<td><b>Código</b></td>
+										<td><b>Programa</b></td>
+										<td><b>Nível</b></td>
+										<td><b>Situação</b></td>
+									</tr>
+								</thead>
+								<c:forEach var="a" items="#{propostaCursosMBean.curso.associacoesCurso}">
+									<tr>
+										<td>
+											<h:outputText value="#{a.curso.programa.codigo}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{a.curso.programa.nome}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{a.curso.grauAcademico.denominacao}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{a.curso.programa.situacaoPrograma.tipoSituacao.denominacao}"/>
+										</td>
+									</tr>
+								</c:forEach>
+							</table>
+							<br/>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<b><h:outputText value="Objetivo do curso/perfil do profissional a ser formado:"/></b>
+							</div>
+							<div class="form-grid-4">
+								<h:outputText value="#{propostaCursosMBean.curso.objetivo}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Créditos das Disciplinas: "/></b>
+								<h:outputText value="#{propostaCursosMBean.curso.creditoDisciplina}"/>
+							</div>
+							
+							<div class="form-grid-1">
+								<b><h:outputText value="Créditos Tese/Dissertação: "/></b>
+								<h:outputText value="#{propostaCursosMBean.curso.creditoConclusao}"/>
+							</div>
+							
+							<div class="form-grid-1">
+								<b><h:outputText value="Outros Créditos: "/></b>
+								<h:outputText value="#{propostaCursosMBean.curso.creditoOutraAtividade}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1">
+								<b><h:outputText value="Vagas por seleção: "/></b>
+								<h:outputText value="#{propostaCursosMBean.curso.vagasSelecao}"/>
+							</div>
+							
+							<div class="form-grid-1">
+								<b><h:outputText value="Equivalência hora/aula: "/></b>
+								<h:outputText value="#{propostaCursosMBean.curso.qtdEquivalencia}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4">
+								<b><h:outputText value="Descrição sintética do esquema de oferta de curso:"/></b>
+							</div>
+							<div class="form-grid-4">
+								<h:outputText value="#{propostaCursosMBean.curso.ofertaCurso}"/>
+							</div>
+						</div>
+						
+						<br/>
+						<div class="titulo-demonstrativo">Áreas de Concentração</div>
+						<table class="listagem">
+							<c:forEach var="a" items="#{propostaCursosMBean.curso.areas}">
+								<tr>
+									<td>
+										<h:outputText value="#{a.nome}"/>
+									</td>
+								</tr>
+							</c:forEach>
+						</table>
+					</h:panelGroup>	
+				</h:panelGroup>
+			</div>
+		</h:form>
+		
+		<script type="text/javascript">
+			jQuery(getId("modalCurso")).dialog({
+				width: 800,
+				height: 400,
+				resizable: false,
+		    	modal: true,
+		        autoOpen: false
+		    });
+
+			function openModalCurso(){
+				jQuery(getId("modalCurso")).dialog("open");
+			};
+		</script>
+	</ui:composition>
+</html>

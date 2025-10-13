@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">	
+	
+	<ui:composition template="#{proReitorPublicaMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<h:form id="formConsulta" >	
+				<div class="conteudo-painel">				
+						#{proReitorPublicaMBean.visualizar()}
+								<div class="titulo">
+									Dados do Pró-Reitor
+								</div>
+					
+							 	<div class="form-container">
+									<div class="form-grid-1" style="width: 16%;">
+										<b><h:outputText value="Nome:"/></b>
+									</div>
+									<div class="form-grid-1" style="width: 70%;">
+										<h:outputText value="#{proReitorPublicaMBean.pessoaVisualizado.nmPessoa}"/>
+									</div>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 16%;">
+										<b><h:outputText value="Nacionalidade:"/></b>
+									</div>
+									<div class="form-grid-1" style="width: 70%;">
+										<h:outputText value="#{proReitorPublicaMBean.pessoaVisualizado.pais.nmNacionalidade}"/>
+									</div>
+								</div>
+								
+								<br/>
+								
+						       	<div class="titulo">
+						       		Dados Institucionais
+						       	</div>
+
+								<div class="form-container">
+									<div class="form-grid-1" style="width:16%;">
+										<b><h:outputText value="Instituição:" /> </b>
+									</div>
+									<div class="form-grid-1" style="width: 70%;" >
+										<h:outputText value="#{proReitorPublicaMBean.instituicaoEnsinoVisualizado.nmPessoa}" />
+										(<h:outputText value="#{proReitorPublicaMBean.instituicaoEnsinoVisualizado.sgInstituicaoEnsino}" />)  
+									</div>
+								</div>
+
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 16%;">
+										<b><h:outputText value="CEP:"/></b>
+									</div>
+									<div class="form-grid-1" style="width: 70%;">
+										<h:outputText value="#{proReitorPublicaMBean.enderecoFisico.nrCep}" />
+									</div>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 16%;">
+										<b><h:outputText value="Logradouro:"/></b>
+									</div>
+									<div class="form-grid-1" style="width: 70%;">
+										<h:outputText value="#{proReitorPublicaMBean.enderecoFisico.dsLogradouro}" />
+									</div>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 16%;">
+										<b><h:outputText value="Número:"/></b>
+									</div>
+									<div class="form-grid-1" style="width: 70%;">
+										<h:outputText value="#{proReitorPublicaMBean.enderecoFisico.dsNumeroEndereco}" />
+									</div>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 16%;">
+										<b><h:outputText value="Complemento:"/></b>
+									</div>
+									<div class="form-grid-1" style="width: 70%;">
+										<h:outputText value="#{proReitorPublicaMBean.enderecoFisico.dsComplemento}" />
+									</div>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 16%;">
+										<b><h:outputText value="Bairro:"/></b>
+									</div>
+									<div class="form-grid-1" style="width: 70%;">
+										<h:outputText value="#{proReitorPublicaMBean.enderecoFisico.nmBairro}" />
+									</div>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 16%;">
+										<b><h:outputText value="Município:"/></b>
+									</div>
+									<div class="form-grid-1" style="width: 70%;">
+										<h:outputText value="#{proReitorPublicaMBean.enderecoFisico.municipio.nmMunicipio}" />
+										 - <h:outputText value="#{proReitorPublicaMBean.enderecoFisico.municipio.uf.sgUf}" />
+									</div>
+								</div>
+								
+								<div class="form-container" >
+									<div class="form-grid-1" style="width: 16%;">
+										<b><h:outputText value="Telefone(s):"/></b>
+									</div>
+									<div class="form-grid-2">
+										<table>
+											<ui:repeat var="tels" value="#{proReitorPublicaMBean.telefonesInstituicao}"  >
+												<tr>
+													<td width="50%" >
+														(<h:outputText value="#{tels.cdArea}" />)
+														<h:outputText value="#{tels.nrTelefone}" />
+													</td>
+													<td align="right">&nbsp;
+														<b><h:outputText value="Ramal:"/></b> &nbsp;
+														<h:outputText value="#{tels.dsRamal}" />
+													</td>
+												</tr>
+											</ui:repeat>
+										</table>
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 16%;">
+										<b><h:outputText value="E-mail Institucional:"/></b>
+									</div>
+									<div class="form-grid-1" style="width: 70%;">
+										<h:outputText value="#{proReitorPublicaMBean.correioEletronicoIes.dsCorreioEletronico}" />
+									</div>
+								</div>
+								<div class="form-container" >
+									<div class="form-grid-1" style="width: 16%;">
+										<b><h:outputText value="URL:"/></b>
+									</div>
+									<div class="form-grid-3">
+										<table width="100%">
+											<ui:repeat var="sites" value="#{proReitorPublicaMBean.urlsInstituicao}"  >
+												<tr>
+													<td >
+														<h:outputText value="#{sites.dsUrl}" /> 
+													</td>
+												</tr>
+											</ui:repeat>
+										</table>
+									</div>
+								</div>
+								
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

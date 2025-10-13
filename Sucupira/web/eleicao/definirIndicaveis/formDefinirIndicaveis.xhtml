@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Definir Indicáveis</li>
+			<li>#{definirIndicaveisMBean.descricaoOperacao}</li>
+		</sucupira:linkModulo>
+	</ui:define>
+	
+	<ui:define name="conteudo">
+		<h:form id="form">
+			<div class="grid_16 painel">
+				<div class="area-legendas destaque">
+					<h:commandLink id="btnListar" action="#{definirIndicaveisMBean.listar}">
+						<h:graphicImage value="/images/listagem.png"/>
+							Listar Indicáveis
+						</h:commandLink>
+					</div>
+			</div>			
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					
+					<div class="titulo">
+						Definir Indicáveis
+					</div>
+
+					<div class="form-container">
+						<div class="form-grid-3 obrigatorio">
+							<h:outputLabel for="nome" value="Nome:" />
+							<h:inputText id="nome" label="Nome" maxlength="255" value="#{definirIndicaveisMBean.obj.nome}" />
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4 obrigatorio">
+							<h:outputLabel for="descricao" value="Descrição:" />
+							<h:inputTextarea
+								value="#{definirIndicaveisMBean.obj.descricao}"
+								id="descricao" label="Descrição" maxlength="4000" rows="5" 
+								onkeydown="limitarCampo(this, 3000);contarCaracteres(this, 'qtdDescricao');" 
+								onkeyup="limitarCampo(this, 3000);contarCaracteres(this, 'qtdDescricao');"
+								onblur="limitarCampo(this, 3000);contarCaracteres(this, 'qtdDescricao');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdDescricao">${empty definirIndicaveisMBean.obj.descricao.length() ? '0' : definirIndicaveisMBean.obj.descricao.length()}</span>/3000
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-4 obrigatorio">
+							<h:outputLabel for="consulta" value="Consulta:" />
+							<h:inputTextarea
+								value="#{definirIndicaveisMBean.obj.consulta}"
+								id="consulta" label="Descrição" maxlength="4000" rows="5" 
+								onkeydown="limitarCampo(this, 3000);contarCaracteres(this, 'qtdConsulta');" 
+								onkeyup="limitarCampo(this, 3000);contarCaracteres(this, 'qtdConsulta');"
+								onblur="limitarCampo(this, 3000);contarCaracteres(this, 'qtdConsulta');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdConsulta">${empty definirIndicaveisMBean.obj.consulta.length() ? '0' : definirIndicaveisMBean.obj.consulta.length()}</span>/3000
+						</div>
+					</div>
+					
+
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="cadastrar"
+								style="width: 15%;" value="#{definirIndicaveisMBean.descricaoOperacao}"
+								action="#{definirIndicaveisMBean.cadastrar}"/>
+								
+							 <h:commandButton styleClass="btn" id="btnCancelar2" style="width: 15%;" value="Cancelar" 
+								action="#{definirIndicaveisMBean.cancelar}" 
+								onclick="if(!cancelarOperacao()) return false"/>
+						</div>
+					</div>
+				</div>
+			</div>
+		</h:form>
+		
+		<script type="text/javascript">
+			jQuery(document).ready(function(){
+				 jQuery.each(jQuery(getId("form:descricao")), function(i, val) {
+					 contarCaracteres(val, 'qtdDescricao');
+				 });
+				 jQuery.each(jQuery(getId("form:consulta")), function(i, val) {
+					 contarCaracteres(val, 'qtdConsulta');
+				 });
+			});
+		</script>
+			
+	</ui:define>
+</ui:composition>
+</html>

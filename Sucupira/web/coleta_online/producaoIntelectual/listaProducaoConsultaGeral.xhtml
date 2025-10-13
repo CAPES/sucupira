@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Produção Intelectual</li>
+				<li>Consulta Geral</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkInstituicao" value="#{consultaGeralProducaoIntelectualMBean.checkInstituicao}">
+									<a4j:ajax  event="change" render=":form:programa"/>
+								</h:selectBooleanCheckbox>
+							</div>
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+								<h:outputLabel value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete 
+									value="#{consultaGeralProducaoIntelectualMBean.producao.instituicaoEnsino.nmPessoa}" 
+									valueId="#{consultaGeralProducaoIntelectualMBean.producao.instituicaoEnsino.id}" 
+									reRender=":form" id="inst"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{consultaGeralProducaoIntelectualMBean.atualizarProgramas}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{consultaGeralProducaoIntelectualMBean.checkPrograma}"/>
+							</div>
+							
+							<c:if test="#{consultaGeralProducaoIntelectualMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programaprod" value="#{consultaGeralProducaoIntelectualMBean.producao.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{consultaGeralProducaoIntelectualMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!consultaGeralProducaoIntelectualMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="programaAutoComplete"
+											value="#{consultaGeralProducaoIntelectualMBean.producao.programa.nome}" 
+											valueId="#{consultaGeralProducaoIntelectualMBean.producao.programa.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocompleteSemRestricao}"/>
+									</div>
+								</div>
+							</c:if>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAno" value="#{consultaGeralProducaoIntelectualMBean.checkAno}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Ano de Publicação:" onclick="check('form:checkAno')"/>
+								<h:inputText id="anoPublicacao" value="#{consultaGeralProducaoIntelectualMBean.ano}" 
+									style="width: 20%;" alt="9999" onclick="check('form:checkAno')"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkTitulo" value="#{consultaGeralProducaoIntelectualMBean.checkTitulo}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Título:" onclick="check('form:checkTitulo')"/>
+								<h:inputText id="titulo" value="#{consultaGeralProducaoIntelectualMBean.producao.nome}" size="255" maxlength="255"
+									onclick="check('form:checkTitulo')"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkAutor" value="#{consultaGeralProducaoIntelectualMBean.checkAutor}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Autor:" onclick="check('form:checkAutor')"/>
+								<h:inputText id="autorProducao" value="#{consultaGeralProducaoIntelectualMBean.nomeAutor}" size="255" maxlength="255" onclick="check('form:checkAutor')"/>
+							</div>
+						</div>
+						<h:panelGroup id="subTipoISSN">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkISSN" value="#{consultaGeralProducaoIntelectualMBean.checkISSN}"/>
+								</div>
+								<div class="form-grid-1" style="width: 20%;">
+									<h:outputLabel value="Número ISSN:" onclick="check('form:checkISSN')"/>
+									<h:inputText id="numeroISSN" value="#{consultaGeralProducaoIntelectualMBean.numeroISSN}" size="50" maxlength="50" onclick="check('form:checkISSN')"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipo" value="#{consultaGeralProducaoIntelectualMBean.checkTipo}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Tipo da Produção:" onclick="check('form:checkTipo')"/>
+								<h:selectOneMenu id="tipo" value="#{consultaGeralProducaoIntelectualMBean.producao.tipo.id}"
+									onchange="check('form:checkTipo')">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{consultaGeralProducaoIntelectualMBean.tiposProducaoConsulta}"/>
+									<f:ajax event="change" render=":form:subTipo"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup id="subTipo">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkSubtipo" value="#{consultaGeralProducaoIntelectualMBean.checkSubtipo}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Subtipo da Produção:" onclick="check('form:checkSubtipo')"/>
+									<h:selectOneMenu id="subtipo" value="#{consultaGeralProducaoIntelectualMBean.producao.subtipo.id}"
+										onchange="check('form:checkSubtipo')">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{consultaGeralProducaoIntelectualMBean.subtiposProducaoConsulta}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{consultaGeralProducaoIntelectualMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2"  onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverterPeriodo"  id="periodoInicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultaGeralProducaoIntelectualMBean.dataInicial}" enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+					        	à
+					        	<rich:calendar converter="dateConverterPeriodo"  id="periodoFinal" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultaGeralProducaoIntelectualMBean.dataFinal}" enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');" maxlength="10"/>
+							</div>
+						</div>
+						
+						<sucupira:exportacaoPDF label="Gerar relatório em:" submit="true" 
+								exibir="#{consultaGeralProducaoIntelectualMBean.exibirTipoRelatorio}"
+								radioValue="#{consultaGeralProducaoIntelectualMBean.tipoExibicaoRelatorio}"/>
+								
+						<div align="center">
+							<h:outputText escape="false" style="text-align: center;" rendered="#{consultaGeralProducaoIntelectualMBean.tipoExibicaoRelatorio == 'xls'}"   
+								  styleClass="area-legendas" value=" A consulta trará no máximo 300 registros também na geração do relatório xls."/>
+						</div>
+								
+						
+ 						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{consultaGeralProducaoIntelectualMBean.consultar}" style="width: 15%;"/>		
+								&nbsp;																	
+								<h:commandButton styleClass="btn" id="btnCancelar" style="width: 15%;" value="Cancelar" 
+									action="#{consultaGeralProducaoIntelectualMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+
+						<h:panelGroup layout="block" rendered="#{not empty consultaGeralProducaoIntelectualMBean.resultadoConsulta}">
+							<br/>
+							<div class="area-legendas redirectResult">
+								<span>
+	        						<h:outputText value="Legenda:"/>
+	        					</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+							</div>
+							<br/>
+							
+							<ui:repeat var="ies" value="#{consultaGeralProducaoIntelectualMBean.resultadoConsulta.keySet().toArray()}">
+								
+								<div class="titulo">
+									#{ies.nomeSigla}
+								</div>
+								
+								<ui:repeat var="programa" value="#{consultaGeralProducaoIntelectualMBean.resultadoConsulta.get(ies).keySet().toArray()}">
+								
+									<div class="titulo-demonstrativo">
+										#{programa.descricao}
+									</div>
+									
+									<br/>
+									<div class="titulo cinza">
+					                	<h:outputText value="Produções Intelectuais"/>
+					                </div>
+									
+									<table class="listagem tablesorter" >
+										<thead>
+											<tr>
+												<th>Título</th>																						
+												<th>Autor Principal</th>
+												<th>Tipo da Produção</th>
+												<th>Ano da Publicação</th>													
+												<th class="noSorter"></th>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="p" value="#{consultaGeralProducaoIntelectualMBean.resultadoConsulta.get(ies).get(programa)}">
+												<tr> 
+													<td >
+														 <h:outputText  value="#{p.nome}" />
+													</td>											
+													<td >
+														 <h:outputText  value="#{consultaGeralProducaoIntelectualMBean.getNomeAutorPrincipal(p.id)}" />
+													</td>
+													<td >
+														 <h:outputText  value="#{p.tipo.nome}" />
+													</td>
+													<td >
+														<h:outputText value="#{p.dataProducao}">
+															<f:convertDateTime pattern="yyyy"/>
+														</h:outputText>
+													</td>
+													<td style="width: 3%;" >
+														<h:link outcome="/coleta_online/producaoIntelectual/viewProducao?popup=true&amp;idProducao=#{p.id}" rel="_blank" 
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+															<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+														</h:link>
+													</td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+									<br/>
+									
+		               			</ui:repeat>
+		               			
+							</ui:repeat>		
+																		
+						</h:panelGroup>
+							
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

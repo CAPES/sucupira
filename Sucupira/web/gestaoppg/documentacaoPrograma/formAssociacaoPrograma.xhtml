@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:navigationTabsButtons="http://java.sun.com/jsf/composite/navigationTabsButtons">
+
+	<ui:composition template="/gestaoppg/documentacaoPrograma/template/baseCadastroDocumentacaoPrograma.xhtml">
+	
+		<ui:define name="navigationTabs">
+			<navigationTabsButtons:navigationTabs nrAbaAtual="2" managedBean="#{documentacaoProgramaMBean}" />
+		</ui:define>
+	
+		<ui:define name="formContent">
+
+			<h:panelGroup id="consultaProgramas">
+				
+				<h:panelGroup id="formulario">
+				
+					<h:messages for="consulta" errorClass="mensagem erro" warnClass="mensagem aviso" />
+			
+					<div class="form-container">
+		        		<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkIes" value="#{documentacaoProgramaMBean.checkIes}">
+								<a4j:ajax  event="change" listener="#{documentacaoProgramaMBean.limparProgramaConsulta}" render=":form:programa"/>
+							</h:selectBooleanCheckbox>
+						</div>
+		
+						<div class="form-grid-2" style="width:60%;">
+							<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')" />
+							
+							<sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+								value="#{documentacaoProgramaMBean.instituicao.nmPessoa}" 
+								valueId="#{documentacaoProgramaMBean.instituicao.id}"
+								reRender=":form:programa"
+		 						onclick="check('form:checkIes')"
+		 						listener="#{documentacaoProgramaMBean.atualizarProgramasListagem}"/>
+						</div>
+					</div>	      
+					<h:panelGroup layout="block" styleClass="form-container" id="programa">
+						<div class="form-container" >
+			        		<div class="form-grid-1" style="width: 3%;" >
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{documentacaoProgramaMBean.checkPrograma}"/>
+							</div>
+							
+							<c:if test="#{documentacaoProgramaMBean.checkIes}">
+								<div class="form-grid-2" style="width:60%;" onclick="check('form:checkPrograma')">
+									<h:outputLabel value="Programa:" />
+									<h:selectOneMenu id="programas" value="#{documentacaoProgramaMBean.programa.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{documentacaoProgramaMBean.programasIes}"/>
+									</h:selectOneMenu>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!documentacaoProgramaMBean.checkIes}">
+								<div class="form-grid-2" style="width:60%;" onclick="check('form:checkPrograma')">
+									<h:outputLabel value="Programa:" />
+									<sucupira:autocomplete id="progPpg"
+										value="#{documentacaoProgramaMBean.programa.nome}" 
+										valueId="#{documentacaoProgramaMBean.programa.id}" 
+										completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}"/>
+								</div>
+							</c:if>
+						</div>
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox value="#{documentacaoProgramaMBean.checkAreaConhecimento}" id="checkAreaConhecimento"/>
+						</div>
+						<div class="form-grid-2" style="width:60%;">									
+							<h:outputLabel for="autocompleteIes" value="Área Básica:" />																				
+							<sucupira:autocomplete id="autocompleteAreaBasica" onclick="check('checkAreaConhecimento')"
+							 		value="#{documentacaoProgramaMBean.areaConhecimento.nome}" 
+							 		valueId="#{documentacaoProgramaMBean.areaConhecimento.id}"
+								 	completionItemsMethod="#{autocompleteMBean.areaConhecimento}" />
+						
+						</div>									
+					</div>	
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox value="#{documentacaoProgramaMBean.checkAreaAvaliacao}" id="checkAreaAvaliacao"/>
+						</div>
+						<div class="form-grid-2">									
+							<h:outputLabel for="autocompleteAreaAv" value="Área de Avaliação:" />																				
+							<sucupira:autocomplete id="autocompleteAreaAv"  onclick="check('checkAreaAvaliacao')"
+							 		value="#{documentacaoProgramaMBean.areaAvaliacao.nome}" 
+							 		valueId="#{documentacaoProgramaMBean.areaAvaliacao.id}" 
+								 	completionItemsMethod="#{autocompleteMBean.areaAvaliacao}"/>									
+						</div>									
+					</div>
+					
+					<div class="form-container">								
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox value="#{documentacaoProgramaMBean.checkModalidade}" id="checkModalidade"/>
+						</div>		
+						<div class="form-grid-2">									
+							<h:outputLabel for="idModalidade" value="Modalidade:" />										
+							<h:selectOneMenu value="#{documentacaoProgramaMBean.modalidade.id}" id="idModalidade" onchange="check('checkModalidade')">
+							<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+								<f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="form-container">								
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox value="#{documentacaoProgramaMBean.checkTpSituacao}" id="checkSituacaoPrograma"/>
+						</div>								
+						
+						<div class="form-grid-2">									
+							<h:outputLabel for="idsituacao" value="Situação do Programa:" />										
+							<h:selectOneMenu value="#{documentacaoProgramaMBean.tipoSituacao.id}" id="idsituacao" onchange="check('checkSituacaoPrograma')">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+								<f:selectItems value="#{comboBoxMBean.situacaoPrograma}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+				
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="consulta" value="Consultar" >
+								<a4j:ajax execute="formulario" render="listaPrograma consultaProgramas" listener="#{documentacaoProgramaMBean.consultaProgramas}" 
+									status="carregamentoProgramas"/>
+							</h:commandButton>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup id="listaPrograma">
+					
+					<a4j:status name="carregamentoProgramas">
+						<f:facet name="start">
+							<div class="form-container" >
+								<center>
+									<h:graphicImage url="/images/ajax-loader.gif"/>
+								</center>
+							</div>
+						</f:facet>
+						<f:facet name="stop">
+					
+							<h:panelGroup rendered="#{not empty documentacaoProgramaMBean.programas}">
+								<div class="form-container" >
+									<br/>
+									<h:panelGroup styleClass="area-legendas">
+										<span>
+			   								<h:outputText value="Legenda:"/>
+			   							</span>
+										<span>
+											<h:graphicImage value="/images/lupa.png"/>: Visualizar
+										</span>
+									</h:panelGroup>
+									
+									<div class="titulo">
+										Programas
+									</div>
+									
+									<h:messages errorClass="mensagem erro" warnClass="mensagem aviso" infoClass="mensagem sucesso" for="btAssociarMarcados"/>
+					
+									<h:messages errorClass="mensagem erro" warnClass="mensagem aviso" infoClass="mensagem sucesso"  for="btAssociarTodos"/>
+									
+									<h:panelGroup id="contadorSelecao">
+										<span style="text-align: center;">
+											<h5>
+												<h:outputLabel value="#{documentacaoProgramaMBean.qntProgramasSelecionados} Programa(s) Selecionado(s)" />
+											</h5>
+										</span>
+									</h:panelGroup>
+									
+									<div class="form-grid-2">
+										<h:commandButton id="btAssociarMarcados" value="Associar programa(s) selecionado(s)" >
+											<f:ajax render="programasAssociados listaPrograma" listener="#{documentacaoProgramaMBean.associarSelecionados}" />
+										</h:commandButton>
+									</div>
+									
+									<div class="form-grid-2">
+										<h:commandButton id="btAssociarTodos" value="Associar todos os programas encontrados" >
+											<f:ajax render="programasAssociados listaPrograma" listener="#{documentacaoProgramaMBean.associarTodos}" />
+										</h:commandButton>
+									</div>
+									
+									<h:dataTable id="listaProgramas" styleClass="listagem" var="programa" value="#{documentacaoProgramaMBean.programas}" >
+										<h:column>
+											<f:facet name="header">
+												<h:selectBooleanCheckbox onclick="checkAll(this, 'programa')" value="#{documentacaoProgramaMBean.marcarTodosPagina}" 
+													valueChangeListener="#{documentacaoProgramaMBean.marcaTodosPagina}">
+													<a4j:ajax event="change" render="checkPrograma form:contadorSelecao" />
+												</h:selectBooleanCheckbox>
+											</f:facet>
+											<h:selectBooleanCheckbox id="checkPrograma" styleClass="programa" value="#{documentacaoProgramaMBean.mapaProgramasSelecionados[programa]}" >
+												<a4j:ajax event="change" execute="@this" render="form:contadorSelecao"/>
+											</h:selectBooleanCheckbox>
+										</h:column>
+									
+										<h:column>
+											<f:facet name="header">
+												Programa
+											</f:facet>
+											<h:outputText value="#{programa.descricao}" />
+										</h:column>
+									
+										<h:column>
+											<f:facet name="header">
+												Instituição de Ensino
+											</f:facet>
+											<h:outputText value="#{programa.iesPrincipal.sgInstituicaoEnsino}" />
+										</h:column>
+									
+										<h:column>
+											<f:facet name="header">
+												Área de Avaliação
+											</f:facet>
+											<h:outputText value="#{programa.areaConhecimento.areaAvaliacao.nome}"/>
+										</h:column>
+										
+										<h:column>
+											<f:facet name="header">
+												Área Básica
+											</f:facet>
+											<h:outputText value="#{programa.areaConhecimento.nome}" />
+										</h:column>
+									
+										<h:column>
+											<f:facet name="header">
+												Modalidade
+											</f:facet>
+											<h:outputText value="#{programa.modalidade.nome}" />
+										</h:column>
+										
+										<h:column>
+											<f:facet name="header">
+												Situação do Programa
+											</f:facet>
+											<h:outputText value="#{programa.situacaoPrograma.tipoSituacao.denominacao}" />
+										</h:column>
+									
+										<h:column>
+											<f:facet name="header">
+											</f:facet>
+											<h:link outcome="/gestaoppg/programas/views/viewPrograma?popup=true&amp;id_programa=#{programa.id}" rel="_blank"
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:link>
+										</h:column>
+									
+									</h:dataTable>
+									
+									<br />
+									<sucupira:paginacaoListagem  valueMBean="#{documentacaoProgramaMBean.controladorPaginacao}" reRender="listaPrograma" 
+										metodoCarregamentoDados="#{documentacaoProgramaMBean.carregarDadosListagemProgramas}"/>
+								</div>
+							</h:panelGroup>
+							
+						</f:facet>
+					</a4j:status>
+				</h:panelGroup>
+			
+			</h:panelGroup>
+			
+			<h:panelGroup id="programasAssociados">
+			
+				<h:panelGroup rendered="#{not empty documentacaoProgramaMBean.programasAssociados}">
+					
+					<div class="form-container">
+					
+						<div class="titulo-demonstrativo">Programas Associados</div>
+						
+						<rich:collapsiblePanel id="painelAssociados" expanded="false"  header="Programas (#{documentacaoProgramaMBean.programasAssociados.size()})">
+						
+							
+							<h:messages errorClass="mensagem erro" warnClass="mensagem aviso" infoClass="mensagem sucesso" for="btDesassociarMarcados"/>
+				
+							<h:messages errorClass="mensagem erro" warnClass="mensagem aviso" infoClass="mensagem sucesso"  for="btDesassociarTodos"/>
+							
+							<h:panelGroup id="contadorSelecaoAssociado">
+								<span style="text-align: center;">
+									<h5>
+										<h:outputLabel value="#{documentacaoProgramaMBean.qntAssociadosSelecionados} Programa(s) Selecionado(s)" />
+									</h5>
+								</span>
+							</h:panelGroup>
+							 
+							<div class="form-grid-2">
+								<h:commandButton id="btDesassociarMarcados" value="Desassociar programa(s) selecionado(s)" >
+									<f:ajax render="programasAssociados" listener="#{documentacaoProgramaMBean.desassociarSelecionados}" />
+								</h:commandButton>
+							</div>
+							
+							<div class="form-grid-2">
+								<h:commandButton id="btDesassociarTodos" value="Desassociar todos os programas" >
+									<f:ajax render="programasAssociados" listener="#{documentacaoProgramaMBean.desassociarTodos}" />
+								</h:commandButton>
+							</div>
+						
+							<rich:dataTable id="listaProgramasAssociados" styleClass="listagem" var="programa" value="#{documentacaoProgramaMBean.programasAssociados}" 
+								rows="50" >
+								<h:column>
+									<f:facet name="header">
+										<h:selectBooleanCheckbox onclick="checkAll(this, 'programaAssociado')" value="#{documentacaoProgramaMBean.marcarTodosAssociadosPagina}">
+											<a4j:ajax event="change" execute="listaProgramasAssociados" render="checkProgramaAssociado form:contadorSelecaoAssociado" />
+										</h:selectBooleanCheckbox>
+									</f:facet>
+									<h:selectBooleanCheckbox id="checkProgramaAssociado" styleClass="programaAssociado" value="#{documentacaoProgramaMBean.mapaProgramasAssociadosSelecionados[programa]}" >
+										<a4j:ajax event="change" execute="@this" render="form:contadorSelecaoAssociado"/>
+									</h:selectBooleanCheckbox>
+								</h:column>
+							
+								<h:column>
+									<f:facet name="header">
+										Programa
+									</f:facet>
+									<h:outputText value="#{programa.descricao}" />
+								</h:column>
+							
+								<h:column>
+									<f:facet name="header">
+										Instituição de Ensino
+									</f:facet>
+									<h:outputText value="#{programa.iesPrincipal.sgInstituicaoEnsino}" />
+								</h:column>
+							
+								<h:column>
+									<f:facet name="header">
+										Área de Avaliação
+									</f:facet>
+									<h:outputText value="#{programa.areaConhecimento.areaAvaliacao.nome}"/>
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										Área Básica
+									</f:facet>
+									<h:outputText value="#{programa.areaConhecimento.nome}" />
+								</h:column>
+							
+								<h:column>
+									<f:facet name="header">
+										Modalidade
+									</f:facet>
+									<h:outputText value="#{programa.modalidade.nome}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										Situação do Programa
+									</f:facet>
+									<h:outputText value="#{programa.situacaoPrograma.tipoSituacao.denominacao}" />
+								</h:column>
+							
+								<h:column>
+									<f:facet name="header">
+									</f:facet>
+									<h:link outcome="/gestaoppg/programas/views/viewPrograma?popup=true&amp;id_programa=#{programa.id}" rel="_blank"
+											onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:link>
+								</h:column>
+							
+							</rich:dataTable>
+							<center>
+								<rich:dataScroller for="listaProgramasAssociados" fastStep="3"/>
+							</center>
+						</rich:collapsiblePanel>
+					</div>
+					
+				</h:panelGroup>
+			
+			</h:panelGroup>
+		
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<navigationTabsButtons:navigationButtons nrAbaAtual="2" isSalvarContinuar="false" managedBean="#{documentacaoProgramaMBean}"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

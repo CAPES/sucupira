@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+  xmlns:envioColeta="http://java.sun.com/jsf/composite/envioColeta">
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+
+  <ui:define name="menu_navegacao">
+    <sucupira:migalhaPublico>
+      <li>Coleta CAPES</li>
+      <li><b>Dados do Envio</b></li>
+    </sucupira:migalhaPublico>
+  </ui:define>
+
+  <ui:define name="conteudo_publico">
+    <h:form id="form">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="conteudo-container">
+              <h1>Dados do Envio</h1>
+              <div class="conteudo">
+                <fieldset>
+                  <sucupira:baseConsultasPublica mBean="#{envioColetaPublicoMBean}" submitAoMudarComboPrograma="false"/>
+                  <div class="row">
+                    <div class="col-xs-12 controles text-center">
+                      <div class="btn-group">
+                        <h:commandButton styleClass="btn btn-primary" id="consultar" value="Consultar">
+                          <a4j:ajax listener="#{envioColetaPublicoMBean.consultar}" oncomplete="window.scrollTo(0, 0);" execute="@form" render="listagemEnvio :mensagensGeraisDoSistema" status="resultado" />
+                        </h:commandButton>
+                        <h:commandButton styleClass="btn btn-default" id="cancelar" value="Cancelar" action="#{envioColetaPublicoMBean.cancelarColeta}" onclick="if(!cancelarOperacao()) return false" />
+                      </div>
+                    </div>
+                  </div>
+                  <a4j:status name="resultado">
+                    <f:facet name="start">
+                      <div class="row">
+                        <div class="col-xs-12 col-md-12">
+                          <br />
+                          <center>
+                            <div class="loader" />
+                          </center>
+                        </div>
+                      </div>
+                    </f:facet>
+                  </a4j:status>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <div class="conteudo-container">
+              <div class="conteudo">
+                <h:panelGroup id="listagemEnvio">
+                  <a4j:status name="resultado">
+                    <f:facet name="stop">
+                      <h:panelGroup rendered="#{envioColetaPublicoMBean.existeEnvio}">
+  	  	                #{envioColetaViewMBean.visualizarPublico(envioColetaPublicoMBean.objView.id)}
+  	                    <envioColeta:detalhesEnvioColeta mBean="#{envioColetaViewMBean}" mostrarHistorico="false" portalPublico="true" />
+                        <br />
+                        <envioColeta:dadosEnvioColeta mBean="#{envioColetaViewMBean}" portalPublico="true" />
+                      </h:panelGroup>
+                    </f:facet>
+                  </a4j:status>
+                </h:panelGroup>
+                <br/>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+  
+</ui:composition>
+</html>

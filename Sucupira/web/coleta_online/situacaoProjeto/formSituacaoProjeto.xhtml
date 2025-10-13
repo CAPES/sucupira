@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Situação de Projeto de Pesquisa</li>
+				<li>Cadastrar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{situacaoProjetoMBean.irParaListar()}">
+							<h:graphicImage value="/images/listagem.png"/>
+							Listar Situações de Projeto de Pesquisa
+						</h:commandLink>
+					</div>
+				</div>						
+				<div id="conteudo">
+						<div class="grid_16 painel azul">
+							<div class="conteudo-painel">							
+								<div class="titulo">
+									Dados da Situação de Projeto de Pesquisa
+								</div>						
+								
+								<div class="form-container">
+									<div class="form-grid-3 obrigatorio">	
+										<h:outputLabel value="Situação de Projeto de Pesquisa" />
+										<h:inputText id="nomeSituacao" label="Nome da Situação de Projeto de Pesquisa"	value="#{situacaoProjetoMBean.obj.nome}" />
+									</div>
+								</div>
+								
+								<div class="form-container">									
+									<div class="form-grid-3">	
+										<h:outputLabel for="descricao" value="Descrição" />							
+										<h:inputTextarea id="descricao" rows="5" maxlength="4000" 
+											value="#{situacaoProjetoMBean.obj.descricao}"
+											onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+											onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+											onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+										Quantidade de caracteres digitados:
+										<span id="qtdJustificativa">${empty situacaoProjetoMBean.obj.descricao.length() ? '0' : situacaoProjetoMBean.obj.descricao.length()}</span>/4000
+									</div>												
+								</div>
+								
+								<div class="form-container">									
+									<div class="form-grid-4 obrigatorio" align="center">							
+										<h:commandButton styleClass="btn" id="btnCadastrar" action="#{situacaoProjetoMBean.cadastrar}" 
+											value="Cadastrar" style="width: 15%;" rendered="#{!situacaoProjetoMBean.alterar}"/>	
+										
+										<h:commandButton styleClass="btn" id="btnAlterar" action="#{situacaoProjetoMBean.alterar}" 
+											value="Alterar" style="width: 15%;" rendered="#{situacaoProjetoMBean.alterar}"/>	
+										
+										<h:commandButton styleClass="btn" id="btnCancelarAlterar" value="Cancelar" action="#{situacaoProjetoMBean.cancelarAlterar()}" 
+										immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{situacaoProjetoMBean.alterar}"/>	
+										
+										<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{situacaoProjetoMBean.cancelar}" 
+										immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{!situacaoProjetoMBean.alterar}"/>	
+									</div>
+								</div>
+								<br/>		
+							</div>
+						</div>
+					</div>
+			</h:form>	
+			<script type="text/javascript">
+				jQuery(document).ready(function(){
+					 jQuery.each(jQuery(getId("form:descricao")), function(i, val) {
+						 contarCaracteres(val, 'qtdJustificativa');
+					 });
+				});
+			</script>			
+		</ui:define>
+	</ui:composition>
+</html>

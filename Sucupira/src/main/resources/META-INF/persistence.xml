@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://java.sun.com/xml/ns/persistence"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd"
+	version="2.0">
+	
+	<persistence-unit name="sucupira" transaction-type="JTA">
+		<!-- <provider>org.hibernate.ejb.HibernatePersistence</provider> -->
+		<jta-data-source>java:jboss/datasources/sucupiraDS</jta-data-source>
+		<shared-cache-mode>ENABLE_SELECTIVE</shared-cache-mode>
+
+		<jar-file>lib/sucupira-arquitetura-${sucupira-arquitetura.version}.jar</jar-file>
+		<jar-file>lib/sucupira-corporativo-${sucupira-corporativo.version}.jar</jar-file>
+		<jar-file>lib/sucupira-legados-${sucupira-legados.version}.jar</jar-file>
+		<jar-file>lib/sucupira-services-${sucupira-services.version}.jar</jar-file>
+		<jar-file>lib/sucupira-base-${sucupira-base.version}.jar</jar-file>
+		<jar-file>lib/sucupira-gestao-online-${sucupira-gestao-online.version}.jar</jar-file>
+		<jar-file>lib/sucupira-coleta-${sucupira-coleta.version}.jar</jar-file>
+		<jar-file>lib/sucupira-qualis-${sucupira-qualis.version}.jar</jar-file>
+		<jar-file>lib/sucupira-minter-dinter-${sucupira-minter-dinter.version}.jar</jar-file>
+		<jar-file>lib/sucupira-indicadores-${sucupira-indicadores.version}.jar</jar-file>
+		<jar-file>lib/sucupira-eleicoes-${sucupira-eleicoes.version}.jar</jar-file>
+				
+		<properties>
+			<!-- <property name="hibernate.transaction.manager_lookup_class" value="org.hibernate.transaction.JBossTransactionManagerLookup"/> -->
+			<property name="hibernate.dialect" value="org.hibernate.dialect.Oracle10gDialect" />
+
+			
+				<!--
+			<property name="hibernate.hbm2ddl.auto" value="validate"/>
+			<property name="hibernate.use_sql_comments" value="true" />
+			<property name="hibernate.generate_statistics" value="true" />
+			 -->
+			<!-- Print sql executed - useful for debugging -->
+			
+      		<property name="hibernate.show_sql" value="true"/>
+      		<property name="hibernate.connection.oracle.jdbc.V8Compatible" value="true"/>
+      		<!--<property name="hibernate.format_sql" value="true"/>
+    		 Auto-detect entity classes 
+    		 -->
+   		 	<property name="hibernate.max_fetch_depth" value="2"/>
+   		 	<property name="hibernate.default_batch_fetch_size" value="100"/>
+   		 	<property name="hibernate.jdbc.batch_size" value="1000" />
+   		 	
+       		<property name="hibernate.archive.autodetection" value="class, hbm"/>
+       		<property name="hibernate.connection.SetBigStringTryClob" value="true"/>
+       		
+       		<!-- Cache -->
+       		<property name="hibernate.cache.region.factory_class" value="org.jboss.as.jpa.hibernate4.infinispan.InfinispanRegionFactory"/>
+			<property name="hibernate.cache.infinispan.cachemanager" value="java:jboss/infinispan/container/hibernate"/>
+			<property name="hibernate.cache.use_second_level_cache" value="true"/>
+			<property name="hibernate.cache.use_structured_entries" value="true"/>
+			<property name="hibernate.cache.use_query_cache" value="true" />
+			<property name="hibernate.cache.use_minimal_puts" value="true"/>
+
+		</properties>
+	</persistence-unit>
+	
+</persistence>

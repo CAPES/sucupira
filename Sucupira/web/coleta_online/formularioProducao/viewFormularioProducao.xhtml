@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="#{formularioProducaoMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<h:form id="form">					
+				<div class="conteudo-painel">
+				
+					<div class="titulo">
+						Formulário de Produção
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Formulário de Produção:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{formularioProducaoMBean.objView.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Tipo de Produção:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{formularioProducaoMBean.objView.tipo.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Subtipo de Produção:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{formularioProducaoMBean.objView.subtipo.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Situação:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{formularioProducaoMBean.objView.situacao}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Ano:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{formularioProducaoMBean.objView.anoReferencia}"/>
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{not empty formularioProducaoMBean.areas}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<b><h:outputText value="Áreas:"/></b>
+							</div>
+							<div class="form-grid-1" >
+								<table class="listagem">
+									<tbody>
+										<ui:repeat value="#{formularioProducaoMBean.areas}" varStatus="i" var="area">
+											<tr>											
+												<td>
+													<h:outputLabel value="#{area.nome}" style="width: 90%"/>
+												</td>					
+											</tr>
+										</ui:repeat>
+									</tbody>												
+								</table>	
+								<br/>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							<rich:dataTable id="campos" style="width: 100%;" styleClass="listagem"
+					        		value="#{formularioProducaoMBean.objView.itens}" var="i">
+							
+									<f:facet name="header">
+	           							<rich:columnGroup>
+	           								<rich:column colspan="9">
+	           									<h:outputText value="Campos do Formulário"/>
+	           								</rich:column>
+	           							</rich:columnGroup>
+	           						</f:facet>
+	           						
+	           						<rich:column style="text-align: right;">
+										<f:facet name="header">
+											<div align="right">
+												<h:outputText value="Ordem"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{i.numeroOrdem}"/>
+									</rich:column>
+							
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Item"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{i.label}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Tipo de Dado"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{i.tipoDado.nome}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Descrição do Item"/>
+											</div>
+										</f:facet>
+										<h:outputText id="label" value="#{i.label}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Valor referente do Lattes"/>
+											</div>
+										</f:facet>
+										<h:outputText id="campolates" value="#{i.campoLattes}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Texto de Ajuda"/>
+											</div>
+										</f:facet>
+										<h:outputText id="txtAjuda" value="#{i.textoAjuda}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: right;">
+										<f:facet name="header">
+											<div align="right">
+												<h:outputText value="Tamanho do Campo"/>
+											</div>
+										</f:facet>
+										<h:outputText id="tamanho" value="#{i.qtCaracter}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Máscara"/>
+											</div>
+										</f:facet>
+										<h:outputText id="mascara" value="#{i.mascara}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Obrigatório"/>
+											</div>
+										</f:facet>
+										<h:outputText value="Sim" rendered="#{i.obrigatorio}"/>
+										<h:outputText value="Não" rendered="#{!i.obrigatorio}"/>
+									</rich:column>
+							</rich:dataTable>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

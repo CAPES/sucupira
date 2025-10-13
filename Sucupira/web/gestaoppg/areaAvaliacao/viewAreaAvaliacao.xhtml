@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="#{areaAvaliacaoMBean.templateBase}">
+		<ui:define name="conteudo_relatorio">
+			<h:form id="form">					
+				<div class="conteudo-painel">
+					#{areaAvaliacaoMBean.visualizar()}
+					
+					<div class="titulo">
+						Área de Avaliação
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{areaAvaliacaoMBean.obj.nome}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="E-Mail:"/></b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{areaAvaliacaoMBean.obj.email}"/>
+						</div>
+					</div>
+					
+					
+					
+					<br/>
+					
+					<div class="titulo">
+						Dados do Coordenador
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3">
+								<h:outputText value="#{areaAvaliacaoMBean.obj.coordenador.nmPessoa}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="E-Mail:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{areaAvaliacaoMBean.obj.coordenador.email}"/>
+						</div>
+					</div>
+					
+					<br/>
+					
+					<div class="titulo">
+						Dados do Adjunto
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="Nome:"/></b>
+						</div>
+						<div class="form-grid-3">
+							
+								<h:outputText value="#{areaAvaliacaoMBean.obj.adjunto.nmPessoa}"/>
+							
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 16%;">
+							<b><h:outputText value="E-Mail:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{areaAvaliacaoMBean.obj.adjunto.email}"/>
+						</div>
+					</div>
+					
+					<h:panelGroup layout="block" rendered="#{not empty areaAvaliacaoMBean.obj.areasConhecimento}">
+						<br/>
+						<div class="form-container" align="center">
+							<div class="titulo listagem" style="width: 70%;">
+								Áreas de Conhecimento
+							</div>
+				        	<rich:dataTable id="areasConhecimento" style="width: 70%;" styleClass="listagem"
+				        		value="#{areaAvaliacaoMBean.modelAreaConhecimento}" var="a">
+				        		
+				        		<rich:column style="text-align: right;">
+									<f:facet name="header">
+										<div style="text-align: left;">
+											<h:outputText value="Código"/>
+										</div>
+									</f:facet>
+									<h:outputText value="#{a.areaConhecimento.codigo}"/>
+								</rich:column>
+								
+								<rich:column style="text-align: left;">
+									<f:facet name="header">
+										<div style="text-align: left;">
+											<h:outputText value="Nome"/>
+										</div>
+									</f:facet>
+									<h:outputText value="#{a.areaConhecimento.nome}"/>
+								</rich:column>
+								
+								<rich:column style="text-align: left;">
+									<f:facet name="header">
+										<div style="text-align: left;">
+											<h:outputText value="Abrangência"/>
+										</div>
+									</f:facet>
+									<h:outputText value="#{a.areaConhecimento.tipoAreaConhecimento}"/>
+								</rich:column>
+				        	</rich:dataTable>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup layout="block" rendered="#{not empty areaAvaliacaoMBean.areasConhecimentosExcluidas}">
+						<br/>
+						<div class="form-container" align="center">
+							<div class="titulo listagem" style="width: 70%;">
+								Histórico de Associações de Áreas de Conhecimento
+							</div>
+				        	<rich:dataTable id="areasConhecimentoExcluidas" style="width: 70%;" styleClass="listagem"
+				        		value="#{areaAvaliacaoMBean.areasConhecimentosExcluidas}" var="a">
+				        		
+				        		<rich:column style="text-align: right;">
+									<f:facet name="header">
+										<div style="text-align: left;">
+											<h:outputText value="Código"/>
+										</div>
+									</f:facet>
+									<h:outputText value="#{a.areaConhecimento.codigo}"/>
+								</rich:column>
+								
+								<rich:column style="text-align: left;">
+									<f:facet name="header">
+										<div style="text-align: left;">
+											<h:outputText value="Nome"/>
+										</div>
+									</f:facet>
+									<h:outputText value="#{a.areaConhecimento.nome}"/>
+								</rich:column>
+								
+								<rich:column style="text-align: left;">
+									<f:facet name="header">
+										<div style="text-align: left;">
+											<h:outputText value="Abrangência"/>
+										</div>
+									</f:facet>
+									<h:outputText value="#{a.areaConhecimento.tipoAreaConhecimento}"/>
+								</rich:column>
+								
+								<rich:column style="text-align: center;">
+									<f:facet name="header">
+										<div style="text-align: left;">
+											<h:outputText value="Período de Associação"/>
+										</div>
+									</f:facet>
+									<h:outputText value="#{a.dtInclusao}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+									à
+									<h:outputText value="#{a.dtExclusao}">
+										<f:convertDateTime pattern="dd/MM/yyyy"/>
+									</h:outputText>
+								</rich:column>
+				        	</rich:dataTable>
+						</div>
+					</h:panelGroup>
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Cadastrar/Alterar Documentos</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form id="form" prependId="false" enctype="multipart/form-data">
+			<h:panelGroup rendered="#{manualMBean.isAutorizadoCadastrarAlterar()}">
+				<div class="grid_16 painel azul">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{manualMBean.listarManuais()}">
+							<h:graphicImage value="/images/listagem.png" /> Listar Documentos
+            			</h:commandLink>
+					</div>
+				</div>
+			</h:panelGroup>
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">Documento</div>
+
+					<div class="form-container">
+						<div class="form-grid-4 obrigatorio">
+							<h:outputLabel value="Descrição do Documento:" />
+							<h:inputText value="#{manualMBean.novoManual.descricao}"
+								id="descricao" maxlength="255" />
+						</div>
+					</div>
+
+					<div class="form-container">
+						<div class="form-grid-1 obrigatorio">
+							<h:outputLabel for="tipo" value="Tipo de Documento:" />
+							<h:selectOneMenu id="tipo" value="#{manualMBean.novoManual.tipoManual.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+								<f:selectItems value="#{manualMBean.tipoManual}" />
+								<f:ajax execute="@this" event="change" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 7%;">
+							<h:outputLabel value="Número:" />
+							<h:inputText id="numero" label="Número" value="#{manualMBean.novoManual.nrManual}" 
+							onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+						</div>
+					</div>
+
+					<div class="form-container">
+						<div class="form-grid-1 obrigatorio" style="width: 7%;">
+							<h:outputLabel value="Ano:" />
+							<h:inputText id="ano" maxlength="4" label="Ano" value="#{manualMBean.novoManual.anoManual}" 
+							onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)"/>
+						</div>
+					</div>
+					
+					<div class="form-container obrigatorio">
+						<h:graphicImage value="/images/ico-help.png" title="Inserir a palavra-chave com ; ou enter."
+							height="16px" width="16px" style="position: absolute; margin-left: 99px; margin-top: 11px;"/>
+						<div class="form-grid-2">
+							<h:outputLabel value="Palavra-chave:"/>
+							<h:inputText id="palavraschave" value="#{manualMBean.novoManual.palavrasChave}" alt="Palavra-chave" maxlength="500"/>
+							<div id="markuppalavraschave">
+							</div>
+		 				</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-2 obrigatorio" style="width: 230px;">
+							<h:outputLabel value="Comunicado a ser publicado nos portais:" />
+						</div>
+						
+						<div class="form-grid-1">
+							<div>
+								<h:selectBooleanCheckbox id="checkCoordernadorPPG" value="#{manualMBean.novoManual.portalCoordPpg}" style="float: left; width: 6%;"/>
+								<h:outputLabel value="Coordenador de Programa" />
+							</div>
+							<div>
+								<h:selectBooleanCheckbox id="checkPublico" value="#{manualMBean.novoManual.portalPublico}" style="float: left; width: 6%;">
+									<f:ajax event="change" render="form" execute="@all"/>
+								</h:selectBooleanCheckbox>
+								<h:outputLabel value="Público"/>
+							</div>
+							<div>
+								<h:selectBooleanCheckbox id="checkAdjunto" value="#{manualMBean.novoManual.portalCoordAdjunto}" style="float: left; width: 6%;">
+									<f:ajax event="change" render="form" execute="@all"/>
+								</h:selectBooleanCheckbox>
+								<h:outputLabel value="Coordenador Adjunto"/>
+							</div>
+						</div>
+						<div class="form-grid-1">
+							<div>
+								<h:selectBooleanCheckbox id="checkIes" value="#{manualMBean.novoManual.portalIes}" style="float: left; width: 6%;"/>
+								<h:outputLabel value="Instituição de Ensino" />
+							</div>
+							<div>
+								<h:selectBooleanCheckbox id="checkCoordenadorArea" value="#{manualMBean.novoManual.portalCoordArea}" style="float: left; width: 6%;"/>
+								<h:outputLabel value="Coordenador de Área" />
+							</div>
+						</div>
+					</div>
+					<h:panelGroup rendered="#{manualMBean.novoManual.portalPublico}" id="modulos">
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio" style="width: 230px;">
+								<h:outputLabel value="Comunicado a ser publicado nos módulos:" />
+							</div>
+							
+							<div class="form-grid-1">
+								<div>
+									<h:selectBooleanCheckbox  value="#{manualMBean.novoManual.moduloAvaliacao}" style="float: left; width: 6%;"/>
+									<h:outputLabel value="Conheça a Avaliação" />
+								</div>
+								<div>
+									<h:selectBooleanCheckbox value="#{manualMBean.novoManual.moduloCursosAvaliados}" style="float: left; width: 6%;"/>
+									<h:outputLabel value="Cursos avaliados e reconhecidos"/>
+									
+								</div>
+								<div>
+									<h:selectBooleanCheckbox value="#{manualMBean.novoManual.moduloColeta}" style="float: left; width: 6%;"/>
+									<h:outputLabel value="Coleta Capes" />
+								</div>
+								<div>
+									<h:selectBooleanCheckbox  value="#{manualMBean.novoManual.moduloAvaliacaoQuadrienal}" style="float: left; width: 6%;"/>
+									<h:outputLabel value="Avaliação Quadrienal" />
+								</div>
+								
+							</div>
+							<div class="form-grid-1">
+								<div>
+									<h:selectBooleanCheckbox value="#{manualMBean.novoManual.moduloApcn}" style="float: left; width: 6%;"/>
+									<h:outputLabel value="APCN" />
+								</div>
+								<div>
+									<h:selectBooleanCheckbox  value="#{manualMBean.novoManual.moduloPci}" style="float: left; width: 6%;"/>
+									<h:outputLabel value="PCI" />
+								</div>
+								<div>
+									<h:selectBooleanCheckbox value="#{manualMBean.novoManual.moduloQualis}" style="float: left; width: 6%;"/>
+									<h:outputLabel value="Qualis" />
+								</div>
+								<div>
+									<h:selectBooleanCheckbox  value="#{manualMBean.novoManual.moduloDadosEstatisticas}" style="float: left; width: 6%;"/>
+									<h:outputLabel value="Dados e Estatísticas" />
+								</div>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+<!-- 					<div class="form-container"> -->
+<!-- 						<div class="form-grid-2" style="width: 224px;"> -->
+<!-- 							<h:outputLabel for="publico" value="O Documento é Público:" /> -->
+<!-- 						</div> -->
+<!-- 						<div class="form-grid-1" style="width: 3%;"> -->
+<!-- 							<h:selectBooleanCheckbox id="publico" -->
+<!-- 								value="#{manualMBean.novoManual.publicado}" /> -->
+<!-- 						</div> -->
+<!-- 					</div> -->
+
+					<div class="form-container">
+						<h:panelGroup rendered="#{empty manualMBean.novoManual.arquivo}">
+							<div class="form-grid-2" style="margin-right: 0px;">
+								<h:outputLabel for="anexo" value="Arquivo do Documento:">
+									<span><h:graphicImage value="/images/ico-help.png" 
+									title="O limite máximo de upload do arquivo é de 400MB." height="16px" width="16px" /></span>
+								</h:outputLabel>
+								<t:inputFileUpload size="46" styleClass="upload_file"
+									value="#{manualMBean.anexo}" id="anexo" />
+							</div>
+							<div class="form-grid-1">
+								<br />
+								<h:commandLink action="#{manualMBean.anexarArquivo}"
+									title="Anexar">
+									<h:graphicImage url="/images/adicionar.png" />
+								</h:commandLink>
+							</div>
+						</h:panelGroup>
+						<h:panelGroup
+							rendered="#{not empty manualMBean.novoManual.arquivo}">
+							<h:panelGroup layout="block" styleClass="form-grid-4" id="anexos">
+								<table class="listagem">
+									<caption>Documento adicionado</caption>
+									<thead>
+										<tr>
+											<th>Nome</th>
+											<th>Tipo</th>
+											<th>Tamanho</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tr>
+										<td><h:outputText
+												value="#{manualMBean.novoManual.arquivo.nome}" /></td>
+										<td><h:outputText
+												value="#{manualMBean.novoManual.arquivo.extensao}" /></td>
+										<td><h:outputText
+												value="#{manualMBean.novoManual.arquivo.size}" /></td>
+										<td style="width: 1%;"><h:commandLink title="Remover">
+												<h:graphicImage value="/images/remover.png" />
+												<f:ajax render="@form" execute="@form"
+													listener="#{manualMBean.removerAnexo}" />
+											</h:commandLink></td>
+									</tr>
+								</table>
+							</h:panelGroup>
+						</h:panelGroup>
+					</div>
+					<br/>
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="btnAtualizarManual" style="width: 15%;" value="#{manualMBean.descricaoBotao}"
+								action="#{manualMBean.cadastrar}" />
+							<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" style="width: 15%;"
+								onclick="if(!cancelarOperacao()) return false" action="#{manualMBean.cancelar}" />
+						</div>
+					</div>
+					<br/>
+				</div>
+			</div>
+		</h:form>
+		
+		<script>
+			$('#palavraschave').inputosaurus({
+				outputDelimiter : ';'
+			});
+	
+			$('.markup').on('click', 'a', function(ev){ $(ev.currentTarget).next('div').toggle(); });
+			
+			$( document ).ready(function() {
+				setTimeout(() => {
+					document.getElementsByName("palavraschave")[0].value = '#{manualMBean.novoManual.palavrasChave}';				
+				}, 1000);
+			});
+	  </script>
+	</ui:define>
+</ui:composition>
+</html>

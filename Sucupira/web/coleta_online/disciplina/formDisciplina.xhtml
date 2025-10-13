@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Disciplinas</li>
+				<li>#{disciplinaMBean.descricaoOperacao}</li>
+			</sucupira:linkModulo>
+			
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<h:form id="formulario">					
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnListar" action="#{disciplinaMBean.entrarManutencaoDisciplina}"  >
+							<h:graphicImage value="/images/listagem.png" />
+							Listar Disciplinas
+						</h:commandLink>	
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+							<div class="titulo">
+								Dados Básicos
+							</div>
+						
+						<div class="form-container">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel for="nome" value="Nome"/>
+								<h:inputText id="nome" label="Nome" value="#{disciplinaMBean.obj.nome}" maxlength="150" />
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel for="sigla" value="Sigla"/>
+								<h:inputText id="sigla" label="Sigla" value="#{disciplinaMBean.obj.sigla}" maxlength="10" >
+									<f:ajax event="blur" listener="#{disciplinaMBean.formataSigla}" render="@this" />
+								</h:inputText>
+							</div>
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel for="numero" value="Número"/>
+								<h:inputText id="numero" label="Número" alt="9999999" value="#{disciplinaMBean.obj.numero}" maxlength="7" />
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel for="creditos" value="Créditos"/>
+								<h:inputText id="creditos" label="Créditos" alt="999" value="#{disciplinaMBean.obj.creditos}">
+									<f:ajax event="blur" execute="@this" render="nivel"/>
+								</h:inputText>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Data de Início" />
+								<rich:calendar id="dataInicio" converter="dateConverter" 
+									datePattern="dd/MM/yyyy" maxlength="10" inputStyle="width: 80%;"
+						        	value="#{disciplinaMBean.obj.dataInclusao}"
+						        	enableManualInput="true" title="Data de Início"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Data de Fim" />
+								<rich:calendar id="datafim" converter="dateConverter" 
+									datePattern="dd/MM/yyyy" maxlength="10" inputStyle="width: 80%;"
+						        	value="#{disciplinaMBean.obj.dataExclusao}" 
+						        	enableManualInput="true" title="Data de Fim"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 16%;">
+								<h:outputLabel value="Disciplina obrigatória:" />
+							</div>
+							<div class="form-grid-1" style="width: 3%; margin-left: 0%;">
+								<h:selectBooleanCheckbox value="#{disciplinaMBean.obj.obrigatoria}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4 obrigatorio">
+								<h:outputLabel for="ementa" value="Ementa"/>
+								<h:inputTextarea id="ementa" label="Ementa" value="#{disciplinaMBean.obj.ementa}" maxlength="32000"
+									onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdEmenta');"
+									onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdEmenta');"
+									onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdEmenta');" rows="6"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdEmenta">${empty disciplinaMBean.obj.ementa.length() ? '0' : disciplinaMBean.obj.ementa.length()}</span>/32000
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4 obrigatorio">
+								<h:outputLabel for="bibliografia" value="Bibliografia"/>
+								<h:inputTextarea id="bibliografia" label="Bibliografia" maxlength="32000"  
+									value="#{disciplinaMBean.obj.bibliografia}"
+									onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdBibliografia');"
+									onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdBibliografia');"
+									onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdBibliografia');" rows="6"/>
+									Quantidade de caracteres digitados:
+								<span id="qtdBibliografia">${empty disciplinaMBean.obj.bibliografia.length() ? '0' : disciplinaMBean.obj.bibliografia.length()}</span>/32000
+							</div>
+						</div>
+						
+						<br/>
+						
+						<div class="area-legendas">
+							<span>
+		        				<h:outputText value="Legenda:"/>
+		        			</span>
+							<span>
+								<h:graphicImage value="/images/lupa.png"/>: Visualizar Curso
+							</span>																					
+						</div>
+																	
+						<div class="form-container">
+							<h:panelGroup layout="block" styleClass="form-grid-4" id="nivel">
+								<table class="listagem">
+									<caption>Cursos</caption>
+									<thead>
+										<tr>
+											<th width="%"/>
+											<th>Nome</th>
+											<th>Nível</th>
+											<th>Carga Horária</th>
+											<th width="%"/>
+										</tr>
+									</thead>
+									
+									<c:forEach items="#{disciplinaMBean.cursos}" var="curso">
+										<tr>
+											<td style="text-align: center; width: 1%;" >
+												<h:selectBooleanCheckbox value="#{curso.selecionado}">
+													<f:ajax event="click" execute="@this" render="comboAreaConcentracao"/>
+												</h:selectBooleanCheckbox>
+											</td>
+											<td>
+												#{curso.nome}
+											</td>
+											<td>
+												#{curso.grauAcademico.denominacao}
+											</td>
+											<td>
+												<h:outputText value="#{disciplinaMBean.getCalculoCH(curso.equivalenciaCreditoCargaHoraria,disciplinaMBean.obj.creditos)}" />
+											</td>
+											<td style="text-align: center; width: 3%;">
+												<h:link outcome="/gestaoppg/programas/views/viewCurso?popup=true&amp;id_curso=#{curso.id}" rel="_blank"
+													onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar" />
+													<f:param name="is_dav" value="false"/>
+												</h:link>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+							</h:panelGroup>
+						</div>
+						
+						<br/>
+						<h4 class="titulo-demonstrativo">Área(s) de Concentração Obrigatória(s) à Disciplina</h4>
+						
+						<h:panelGroup layout="block" id="comboAreaConcentracao">
+						
+							<div class="form-container">
+								<div class="form-grid-2 obrigatorio" style="margin-right: 0px;">
+									<h:selectOneMenu id="areaConcentracao" value="#{disciplinaMBean.areaConcentracao.id}" >
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{disciplinaMBean.allAreasConcentracao}"/>
+									</h:selectOneMenu>
+									
+								</div>
+								<div class="form-grid-1" style="margin-left: 0px;">
+									<h:commandLink  id="btnAddArea" title="Adicionar Área de Concentração" >
+										<f:ajax listener="#{disciplinaMBean.addArea}" execute="comboAreaConcentracao dataInicio datafim" render="comboAreaConcentracao"/>																			
+										<h:graphicImage url="/images/adicionar.png"/>										
+									</h:commandLink>
+								</div>
+							</div>
+						
+							<div class="form-grid-2">
+								<h:messages for="btnAddArea" errorClass="mensagem erro"/>
+							</div>
+						
+							<div class="form-container" align="center">
+								<br></br>
+								<h:panelGroup rendered="#{not empty disciplinaMBean.obj.disciplinaAreaConcentracao}" >
+									<table class="listagem" style="width: 60%">
+										<caption>Áreas de Concentração</caption>
+										<thead>
+											<tr>
+												<th>Nome</th>
+												<th></th>
+											</tr>
+										</thead>
+										
+										<tbody>
+											<c:forEach items="#{disciplinaMBean.obj.disciplinaAreaConcentracao}" var="area">
+												<tr>
+													<td><h:outputText value="#{area.areaConcentracaoPrograma.nome}"/></td>
+													
+													<td style="width: 3%;">
+														<h:commandLink title="Remover Área de Concentração" onclick="if(!removerInformacao()) return false">
+															<f:ajax listener="#{disciplinaMBean.removerArea(area.areaConcentracaoPrograma.id)}" execute="comboAreaConcentracao" render="comboAreaConcentracao"/>
+															<h:graphicImage value="/images/remover.png" alt="Remover Área de Concentração" title="Remover Área de Concentração"/>
+														</h:commandLink>
+													</td>
+												</tr>
+											</c:forEach>
+										</tbody>
+									</table>
+								</h:panelGroup>
+					        </div>
+				        </h:panelGroup>
+						
+						<br/>
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn only-one-click" id="cadastrar" style="width: 15%;"
+									value="#{disciplinaMBean.descricaoOperacao}" action="#{disciplinaMBean.cadastrar}"/>
+									
+								<h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" value="Cancelar"
+									action="#{disciplinaMBean.voltarListagem}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>	
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,640 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_coleta.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Docente</li>
+			<li>#{cadastroDocenteMBean.descricaoOperacao}</li>
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo_portal">
+		<h:form id="form">
+			<div class="grid_16 painel">
+				<div class="area-legendas destaque">
+					<h:commandLink id="btnListar"
+						action="#{manutencaoDocenteMBean.entrarListagem}">
+						<h:graphicImage value="/images/listagem.png" />
+						Listar Docentes
+					</h:commandLink>
+				</div>
+			</div>
+
+			<div class="grid_16 painel azul">
+
+				<div class="conteudo-painel">
+
+					<div class="titulo_azul" style="width: 33%;">Dados Básicos(1)
+					</div>
+					<div class="titulo_cinza" style="width: 32%;">
+						<c:if test="${cadastroDocenteMBean.alterarPessoa}">
+							<h:commandLink id="aba2" style="text-decoration:none;"
+								action="#{cadastroDocenteMBean.entrarCadastroQuantitativoDocente}"
+								value="Atuação Acadêmica(2)" />
+						</c:if>
+						<c:if test="${!cadastroDocenteMBean.alterarPessoa}">
+					 		Atuação Acadêmica(2)
+					 	</c:if>
+					</div>
+					<div class="titulo_cinza" style="width: 32%;">
+						<c:if test="${cadastroDocenteMBean.alterarPessoa}">
+							<h:commandLink id="aba3" style="text-decoration:none;"
+								action="#{cadastroDocenteMBean.entrarPassoCadastroAfastamento}"
+								value="Afastamento Docente(3)" />
+						</c:if>
+						<c:if test="${!cadastroDocenteMBean.alterarPessoa}">
+						Afastamento Docente(3)
+					</c:if>
+					</div>
+
+					<a4j:region>
+
+						<h:panelGroup id="cadastroSemID"
+							rendered="#{cadastroDocenteMBean.isExibeCheckBuscas()}">
+
+							<div class="form-container">
+
+								<div class="form-grid-1" style="width: 3%;">
+									<h:selectBooleanCheckbox id="checkEstrangeiro"
+										value="#{cadastroDocenteMBean.cadastroSemIdentificador}">
+										<f:ajax event="change" render="@form" execute="@this"
+											listener="#{cadastroDocenteMBean.atualizaComponenteCadastroPessoasOrcid}" />
+									</h:selectBooleanCheckbox>
+								</div>
+
+								<div class="form-grid-2" style="width: 45%;">
+									<h:outputLabel value="Docente Estrangeiro" />
+								</div>
+
+							</div>
+						</h:panelGroup>
+						<h:panelGroup id="buscaEmail"
+							rendered="#{cadastroDocenteMBean.isExibeCheckBuscas()}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<h:selectBooleanCheckbox id="checkBuscaEmail"
+										value="#{cadastroDocenteMBean.exibirBuscaPorEmail}">
+										<f:ajax event="change" render="@form" execute="@this"
+											listener="#{cadastroDocenteMBean.atualizaComponenteCadastroPessoasEmail}" />
+									</h:selectBooleanCheckbox>
+								</div>
+
+								<div class="form-grid-1" style="width: 15%;">
+									<h:outputLabel value="Realizar busca por email" />
+								</div>
+
+								<span> <h:graphicImage value="/images/ico-help.png"
+										style="margin-top: 4px;"
+										title="Ao preencher o Email os dados pessoais serão preenchidos, caso o email informado exista na base de dados." />
+								</span>
+							</div>
+						</h:panelGroup>
+
+
+						<sucupira:componenteCadastroPessoas disabledValidator="true"
+							mBean="#{cadastroDocenteMBean.componenteCadastroPessoas}"
+							atualizarValoresPessoa="#{cadastroDocenteMBean.atualizarValoresPessoa}"
+							atualizarValoresPessoaPorEmail="#{cadastroDocenteMBean.atualizarValoresPessoaPorEmail}"
+							buscaTitulacoes="#{cadastroDocenteMBean.buscaTitulacoes}"
+							showORCid="true" id="cadastro"
+							render="form:titulacao form:formVinculo" />
+
+					</a4j:region>
+
+
+
+					<h:panelGroup
+						rendered="#{not empty cadastroDocenteMBean.comboMinterDinter}"
+						id="programasMinterDinter">
+						<br />
+						<br />
+						<h4 class="titulo-demonstrativo">Atuação em Projetos de
+							Cooperação entre Instituições</h4>
+
+						<div class="form-container">
+							<div class="form-grid-3">
+								<h:outputLabel for="minterdinter"
+									value="Projeto de Cooperação entre Instituições - Instituição Receptora" />
+								<h:selectOneMenu id="minterdinter"
+									value="#{cadastroDocenteMBean.docenteMinterDinter.programaMinterDinter.id}">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems
+										value="#{cadastroDocenteMBean.comboMinterDinter}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio" style="width: 20%;">
+								<h:outputLabel value="Início" />
+								<rich:calendar converter="dateConverter" maxlength="10"
+									inputStyle="width:80%;"
+									value="#{cadastroDocenteMBean.docenteMinterDinter.dataInicio}"
+									popup="true" datePattern="dd/MM/yyyy"
+									id="dataInicioMinterDinter" enableManualInput="true"
+									title="Início"
+									oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+							</div>
+
+							<div class="form-grid-1" style="width: 20%;">
+								<h:outputLabel value="Fim" />
+								<rich:calendar converter="dateConverter" maxlength="10"
+									inputStyle="width:80%;"
+									value="#{cadastroDocenteMBean.docenteMinterDinter.dataFim}"
+									popup="true" datePattern="dd/MM/yyyy" id="dataFimMinterDinter"
+									enableManualInput="true" title="Fim"
+									oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+							</div>
+
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton
+										value="#{cadastroDocenteMBean.docenteMinterDinter.docente != null ? 'Alterar Vínculo' : 'Inserir Vínculo'}"
+										styleClass="btn" id="btnAddMinterDinter"
+										actionListener="#{cadastroDocenteMBean.adicionarMinterDinter}">
+									</h:commandButton>
+								</div>
+							</div>
+						</div>
+
+						<br />
+
+						<h:panelGroup id="associacoesMinterDinterAdicionados">
+							<h:panelGroup layout="block"
+								rendered="#{ not empty cadastroDocenteMBean.docente.associacaoDocenteMinterDinters}">
+
+								<table id="tableMinter" class="listagem">
+									<caption>Atuação em Projetos de Cooperação entre
+										Instituições</caption>
+									<thead>
+										<tr>
+											<th>Projeto de Cooperação entre Instituições</th>
+											<th>Data de Início</th>
+											<th>Data de Fim</th>
+											<th></th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+
+										<c:forEach var="obj"
+											items="#{cadastroDocenteMBean.docente.associacaoDocenteMinterDinters}">
+											<tr>
+												<td><h:outputText
+														value="#{obj.programaMinterDinter.descricao }" /></td>
+
+												<td><h:outputText value="#{obj.dataInicio}" /></td>
+
+												<td><h:outputText value="#{obj.dataFim}" /></td>
+
+												<td style="width: 3%;"><h:commandLink title="Alterar">
+														<h:graphicImage url="/images/alterar.png" />
+														<f:ajax
+															listener="#{cadastroDocenteMBean.preAlterarMinterDinter(obj.index)}"
+															render=":form:programasMinterDinter" />
+													</h:commandLink></td>
+												<td style="width: 3%;"><h:commandLink
+														actionListener="#{cadastroDocenteMBean.removerMinterDinter(obj)}"
+														onclick="if(!removerInformacao()) return false">
+														<h:graphicImage value="/images/remover.png" alt="Remover"
+															title="Remover" />
+													</h:commandLink></td>
+											</tr>
+										</c:forEach>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</h:panelGroup>
+
+					</h:panelGroup>
+
+					<a4j:region>
+						<h:panelGroup id="titulacao">
+							<!--  TITULACAO -->
+						&nbsp;
+						<h4 class="titulo-demonstrativo">Maior Titulação</h4>
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio" style="width: 40%;">
+									<h:outputLabel value="Nível" />
+									<h:selectOneMenu id="nivelEnsino"
+										value="#{cadastroDocenteMBean.tituloPessoaFisica.grauAcademico.id}">
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems value="#{grauAcademicoMBean.grausTitulacao}" />
+									</h:selectOneMenu>
+								</div>
+							</div>
+
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio" style="width: 20%;">
+									<h:outputLabel value="Ano da Titulação:" />
+									<h:inputText id="ano" title="Ano de Titulação"
+										value="#{cadastroDocenteMBean.anoTitulacao}"
+										style="width: 20%;" alt="9999" maxlength="4" />
+								</div>
+							</div>
+
+							<a4j:region id="regiao_area">
+								<sucupira:treeAreaConhecimento id="treeArea" renderedAdd="false"
+									label="Área de Conhecimento" />
+							</a4j:region>
+
+							<h:panelGroup layout="block" styleClass="form-container"
+								id="panel_pais_ies_titulo">
+								<div class="form-grid-1" style="width: 20%;">
+									<h:outputLabel value="País da Instituição" />
+									<h:selectOneMenu
+										value="#{cadastroDocenteMBean.tituloPessoaFisica.instituicaoEnsino.pais.id}"
+										disabled="#{cadastroDocenteMBean.docenteTituladoIesDoPrograma}"
+										id="idPaisInstituicao">
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems value="#{cadastroDocenteMBean.allComboPais}" />
+										<a4j:ajax event="change" execute="@this"
+											render=":form:auto_ies"
+											listener="#{cadastroDocenteMBean.limparIesTitulo}" />
+									</h:selectOneMenu>
+								</div>
+								<div class="form-grid-3" style="width: 8%;">
+									<br /> <span> <h:graphicImage
+											value="/images/ico-help.png"
+											title="O país onde o docente foi titulado." />
+									</span>
+								</div>
+							</h:panelGroup>
+
+							<div class="form-container">
+								<h:panelGroup layout="block"
+									styleClass="form-grid-1 obrigatorio" style="width: 65%;"
+									id="auto_ies">
+									<h:outputLabel value="Instituição" />
+									<sucupira:autocomplete id="instituicaoEnsinoField"
+										value="#{cadastroDocenteMBean.tituloPessoaFisica.instituicaoEnsino.nmPessoa}"
+										valueId="#{cadastroDocenteMBean.tituloPessoaFisica.instituicaoEnsino.id}"
+										completionItemsMethod="#{instituicaoEnsinoMBean.autocomplete}"
+										listener="#{cadastroDocenteMBean.atualizarIesTitulo}"
+										reRender=":form:panel_pais_ies_titulo">
+										<input type="hidden"
+											value="#{cadastroDocenteMBean.paisTitulacao.id}"
+											name="idPais" />
+									</sucupira:autocomplete>
+								</h:panelGroup>
+								<div class="form-grid-3" style="width: 8%;">
+									<br /> <span> <h:graphicImage
+											value="/images/ico-help.png"
+											title="Caso nao tenha encontrado a Instituicao, solicite o cadastro nos seguintes endereços: instituicoes nacionais: cadastroies@capes.gov.br instituicoes estrangeiras: cadiesestrangeiras@capes.gov.br" />
+									</span>
+								</div>
+							</div>
+						</h:panelGroup>
+					</a4j:region>
+					<h:panelGroup id="formVinculo">
+	                    &nbsp;
+		                <h4 class="titulo-demonstrativo">Vínculo com a
+							IES</h4>
+
+						<h:panelGroup styleClass="form-container"
+							rendered="#{cadastroDocenteMBean.programaEmRede and cadastroDocenteMBean.coordenadorIesPrincipal}">
+							<div class="form-grid-3 obrigatorio">
+								<h:outputLabel value="Instituição de Ensino da Rede" />
+								<c:if test="#{cadastroDocenteMBean.docente.id > 0}">
+									<h:selectOneMenu value="#{cadastroDocenteMBean.pies.id }"
+										disabled="true" id="iesRede">
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems
+											value="#{cadastroDocenteMBean.instituicoesEnsinoRede}" />
+									</h:selectOneMenu>
+								</c:if>
+								<c:if test="#{cadastroDocenteMBean.docente.id == 0}">
+									<h:selectOneMenu value="#{cadastroDocenteMBean.pies.id }"
+										disabled="false" id="iesRede">
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems
+											value="#{cadastroDocenteMBean.instituicoesEnsinoRede}" />
+									</h:selectOneMenu>
+								</c:if>
+							</div>
+						</h:panelGroup>
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio" style="width: 40%;">
+								<h:outputLabel value="Tipo de Vínculo com a Instituição" />
+								<h:selectOneMenu id="tipoVinculo"
+									value="#{cadastroDocenteMBean.vinculoDocente.tipoVinculo}">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems
+										value="#{cadastroDocenteMBean.allComboTipoVinculo}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio">
+								<h:outputLabel value="Regime de Trabalho" />
+								<h:selectOneMenu id="tipoRegime"
+									value="#{cadastroDocenteMBean.vinculoDocente.tipoRegimeTrabalho}">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems
+										value="#{cadastroDocenteMBean.allComboTipoRegimeTrabalho}" />
+
+								</h:selectOneMenu>
+							</div>
+
+							<div class="form-grid-1" style="width: 1%">
+								<br /> <span> <h:graphicImage
+										value="/images/ico-help.png"
+										title="O regime de trabalho do docente abrange as modalidades: “Dedicação Exclusiva”, com obrigação de prestar quarenta horas semanais de trabalho e impedimento do exercício de outra atividade remunerada; “Integral”, quarenta horas semanais de trabalho, sem dedicação exclusiva e “Regime Parcial”, de acordo com o número de horas semanais dedicadas à instituição." />
+								</span>
+							</div>
+
+
+
+
+						</div>
+
+
+						<h:panelGroup rendered="false">
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio" style="width: 20%;">
+									<h:outputLabel value="Início do Vínculo" />
+									<rich:calendar converter="dateConverter" maxlength="10"
+										inputStyle="width:80%;"
+										value="#{cadastroDocenteMBean.vinculoDocente.dataInicio}"
+										popup="true" datePattern="dd/MM/yyyy" id="dtInicio"
+										enableManualInput="true" title="Início do Vínculo"
+										oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						&nbsp;
+						<h4 class="titulo-demonstrativo">Vínculo com o programa</h4>
+
+						<h:panelGroup layout="block" id="tabelaCargaHorariaOutrosProg"
+							rendered="#{cadastroDocenteMBean.mostrarTabelaCargaHorariaOutrosProg}">
+							<div class="form-container">
+								<div class="form-grid-4">
+
+
+									<table class="listagem">
+										<caption>
+											<h:outputText
+												value="Participações em outros Programas como docente Permanente       " />
+											<span> <h:graphicImage value="/images/ico-help.png"
+													title="Só é exibida a participação mais atual do docente permanente no programa" />
+											</span>
+										</caption>
+										<thead>
+											<tr>
+												<th>Instituição de Ensino</th>
+												<th>Programa</th>
+												<th style="text-align: center;">Carga Horária</th>
+												<th style="text-align: center;">Início</th>
+												<th style="text-align: center;">Fim</th>
+
+											</tr>
+										</thead>
+										<tbody>
+											<c:forEach var="drc"
+												items="#{cadastroDocenteMBean.docentesRelOutrosProgramas}">
+												<tr>
+
+													<td><h:outputText
+															value="#{drc.docente.programaInstituicaoEnsino.instituicaoEnsino.nmPessoa }" />
+													</td>
+
+													<td><h:outputText
+															value="#{drc.docente.programaInstituicaoEnsino.programa.descricao  }" />
+													</td>
+
+													<td style="width: 10%; text-align: center;"><h:outputText
+															value="#{drc.cargaHorariaSemanal}" /></td>
+
+
+													<td style="width: 10%; text-align: center;"><h:outputText
+															value="#{drc.dtInicio}">
+															<f:convertDateTime pattern="dd/MM/yyyy" />
+														</h:outputText></td>
+
+													<td style="width: 10%; text-align: center;"><h:outputText
+															value="#{drc.dtFim}" rendered="#{ not empty drc.dtFim }">
+															<f:convertDateTime pattern="dd/MM/yyyy" />
+														</h:outputText> <h:outputText value="-" rendered="#{ empty drc.dtFim }">
+
+														</h:outputText></td>
+
+												</tr>
+											</c:forEach>
+										</tbody>
+									</table>
+
+								</div>
+							</div>
+						</h:panelGroup>
+
+
+						<div class="form-container">
+							<h:panelGroup layout="block" id="CHSemanal">
+								<h:panelGroup layout="block"
+									styleClass="form-grid-1 obrigatorio"
+									rendered="#{cadastroDocenteMBean.permiteInserirCHSemanal}"
+									style="width: 16%;">
+									<h:outputLabel value="Carga Horária Semanal" />
+									<h:inputText alt="99" maxlength="2"
+										label="Carga Horária Semanal"
+										value="#{cadastroDocenteMBean.docenteRelCategoria.cargaHorariaSemanal}"
+										id="CHSemana" />
+								</h:panelGroup>
+							</h:panelGroup>
+						</div>
+
+
+						<h:panelGroup layout="block" id="formCategoria">
+							<div class="form-container">
+								<div class="form-grid-1 obrigatorio" style="width: 30%;">
+									<h:outputLabel value="Categoria do Docente no Programa" />
+									<h:selectOneMenu id="categoriaDocente"
+										value="#{cadastroDocenteMBean.docenteRelCategoria.id}">
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems
+											value="#{categoriaDocenteMBean.comboCategoriaDocenteAtivo}" />
+									</h:selectOneMenu>
+								</div>
+
+
+
+
+								<div class="form-grid-1 obrigatorio" style="width: 20%;">
+									<h:outputLabel value="Início" />
+									<rich:calendar converter="dateConverter" maxlength="10"
+										inputStyle="width:80%;"
+										value="#{cadastroDocenteMBean.docenteRelCategoria.dtInicio}"
+										popup="true" datePattern="dd/MM/yyyy" id="dataInicio"
+										enableManualInput="true" title="Início"
+										oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+								</div>
+
+								<div class="form-grid-1" style="width: 20%;">
+									<h:outputLabel value="Fim" />
+									<rich:calendar converter="dateConverter" maxlength="10"
+										inputStyle="width:80%;"
+										value="#{cadastroDocenteMBean.docenteRelCategoria.dtFim}"
+										popup="true" datePattern="dd/MM/yyyy" id="dataFim"
+										enableManualInput="true" title="Fim"
+										oninputkeypress="return formatarMascara(this,event,'##/##/####');" />
+								</div>
+
+							</div>
+						</h:panelGroup>
+
+
+
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton value="Adicionar" styleClass="btn"
+									id="btnAddCat"
+									actionListener="#{cadastroDocenteMBean.adicionarCategoria}">
+								</h:commandButton>
+							</div>
+						</div>
+						<br />
+
+
+
+
+
+
+
+
+						<h:panelGroup id="categoriasInseridas">
+							<h:panelGroup layout="block"
+								rendered="#{ not empty cadastroDocenteMBean.docente.categorias}">
+
+								<table id="tableOrientadores" class="listagem">
+									<caption>Categorias do Docente</caption>
+									<thead>
+										<tr>
+											<th>Categoria</th>
+											<th width="15%">Carga Horária Semanal</th>
+											<th>Início</th>
+											<th>Fim</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<h:panelGroup id="vinculos">
+											<c:forEach var="cat"
+												items="#{cadastroDocenteMBean.docente.categorias }"
+												varStatus="status">
+												<tr>
+													<td><h:outputText
+															value="#{cat.categoriaDocente.denominacao }" /></td>
+
+
+													<td width="15%"><h:inputText
+															id="cargaHorariaSemanal_#{status.index}"
+															value="#{cat.cargaHorariaSemanal }"
+															onkeyup="formatarInteiro(this);" maxlength="2" size="10" />
+													</td>
+
+
+													<td style="vertical-align: middle; width: 15%"><rich:calendar
+															converter="dateConverter" datePattern="dd/MM/yyyy"
+															inputStyle="width: 75%;" id="dtInicio_#{status.index}"
+															value="#{cat.dtInicio}" enableManualInput="true"
+															title="Data de Início"
+															oninputkeypress="return formatarMascara(this,event,'##/##/####',10);"
+															onchange="atualizaBotao();"
+															oninputkeyup="atualizaBotao();" /></td>
+
+													<td style="vertical-align: middle; width: 15%"><rich:calendar
+															id="dtVinculo_#{status.index}" converter="dateConverter"
+															datePattern="dd/MM/yyyy" inputStyle="width: 75%;"
+															value="#{cat.dtFim}" enableManualInput="true"
+															title="Data Fim"
+															oninputkeypress="return formatarMascara(this,event,'##/##/####',10);"
+															onchange="atualizaBotao();"
+															oninputkeyup="atualizaBotao();" /> <a4j:jsFunction
+															name="atualizaBotao" render="botoes" execute="vinculos" />
+
+
+
+													</td>
+
+
+
+													<td style="width: 3%;"><h:commandLink
+															actionListener="#{cadastroDocenteMBean.removerCategoria(cat)}"
+															onclick="if(!removerInformacao()) return false">
+															<h:graphicImage value="/images/remover.png" alt="Remover"
+																title="Remover" />
+														</h:commandLink></td>
+												</tr>
+											</c:forEach>
+										</h:panelGroup>
+									</tbody>
+								</table>
+							</h:panelGroup>
+						</h:panelGroup>
+
+						<h:panelGroup id="botoes">
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton value="Cancelar" styleClass="btn"
+										id="btnCancelar1" onclick="return cancelarOperacao();"
+										action="#{manutencaoDocenteMBean.voltarListagem}" />
+
+									<h:commandButton id="btnCadastrarDocente"
+										action="#{cadastroDocenteMBean.cadastrarDocente}"
+										value="Salvar e Avançar &#62;&#62;" styleClass="btn"
+										style="width: 18% !important;"
+										rendered="#{!cadastroDocenteMBean.alterarPessoa}" />
+
+									<h:commandButton id="btnAlterarDocente"
+										action="#{cadastroDocenteMBean.alterarDocente}"
+										value="Salvar e Avançar &#62;&#62;" styleClass="btn"
+										style="width: 18% !important;"
+										rendered="#{cadastroDocenteMBean.alterarPessoa}"
+										onclick="return caixaDialogo(#{cadastroDocenteMBean.mostrarReferenciaAlteracao}, '#{cadastroDocenteMBean.alertaReferenciaAlteracao}')" />
+								</div>
+							</div>
+						</h:panelGroup>
+					</h:panelGroup>
+				</div>
+			</div>
+		</h:form>
+
+		<script type="text/javascript">
+			function caixaDialogo(mostrarReferencia, alertaReferencia) {
+				if(mostrarReferencia){
+					return confirm(alertaReferencia);
+				}
+				return true;
+			}
+		</script>
+
+		<script type="text/javascript">	
+		
+			function atualizarMask(event) {
+				if(event.status == "success") {
+					setarMask();
+				}
+			}
+
+			function setarMask() {					
+				jQuery('.campo').setMask('99');						
+			}
+
+			setarMask();
+
+		</script>
+
+	</ui:define>
+</ui:composition>
+</html>

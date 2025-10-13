@@ -1,0 +1,260 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:davi="http://java.sun.com/jsf/composite/daviAnalisador">
+
+<composite:interface>
+	<composite:attribute name="listaFichas" default="#{cc.attrs.controlador.fichas}"/>
+	<composite:attribute name="carregaDadosPaginacao" default="#{cc.attrs.controlador.carregarDadosListagem}" method-signature="void action()"/>
+	<composite:attribute name="paginacao" default="#{cc.attrs.controlador.componentePaginacao}"/>
+	<composite:attribute name="controlador" required="true" type="br.gov.capes.sucupira.avaliacao.jsf.ConsultadorAvaliacaoMBean"/>
+	<composite:attribute name="listaFichasRelatorioLote" default="#{cc.attrs.controlador.todasFichasPorFiltros}"/>
+</composite:interface>
+
+<composite:implementation>
+
+	<h:panelGroup rendered="#{not empty cc.attrs.listaFichas}">
+		<div class="titulo">
+			Resultado
+		</div>
+	
+		<div class="area-legendas">
+			<span>
+     			<h:outputText value="Legenda:"/>
+     		</span>
+			<span>
+				<h:graphicImage value="/images/lupa.png"/>: Visualizar
+			</span>
+			<span>
+				<h:graphicImage value="/images/relatorio.png"/>: Gerar Relatório
+			</span>
+			<h:panelGroup rendered="#{cc.attrs.controlador.exibeAnaliseFicha}">
+				<span>
+					<h:graphicImage value="/images/machineLearning.png"/>: Analisar com DAVi-Analisador
+				</span>
+			</h:panelGroup>
+		</div>
+		
+		<h:panelGroup rendered="#{cc.attrs.controlador.exibeRelatorioLote}">
+			<br />
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+				
+					<h:panelGroup rendered="#{cc.attrs.controlador.exibeBotaoRelatorioLote}">
+						<ul class="modulos">
+							<h:commandLink action="#{cc.attrs.controlador.gerarRelatorioLote(cc.attrs.listaFichasRelatorioLote)}">
+								<h:graphicImage value="/images/relatorio.png" /> 
+								<span>Gerar relatório dos itens listados</span>
+							</h:commandLink>
+						</ul>
+					</h:panelGroup>
+				
+					<h:panelGroup rendered="#{!cc.attrs.controlador.exibeBotaoRelatorioLote}">
+						<h:panelGroup id="div_to_download" >
+							
+						  <h:inputHidden value="#{cc.attrs.controlador.verificaRelatorioPronto()}" rendered="#{!cc.attrs.controlador.relatorioPronto}"/>
+							
+						  <h:panelGroup rendered="#{!cc.attrs.controlador.relatorioPronto}" styleClass="area aviso">
+							  <h:graphicImage value="/images/ajax-loader.gif"/>
+							  <br />
+					          <h:outputText id="texto" value=" Por favor, aguarde enquanto o relatório está sendo gerado." />
+						  </h:panelGroup>
+					
+						  <h:panelGroup rendered="#{cc.attrs.controlador.relatorioPronto}" >
+							
+							  <h:panelGroup rendered="#{!cc.attrs.controlador.erroRelatorio}" styleClass="area aviso">
+								<h:commandLink action="#{cc.attrs.controlador.realizarDownload}" value="Clique aqui para realizar o download." />
+							  </h:panelGroup>
+								
+							  <h:panelGroup rendered="#{cc.attrs.controlador.erroRelatorio}" styleClass="area erro">
+								<h:outputText id="texto_erro"
+									value="Ocorreu um erro na geração do relatório. O Setor responsável já foi notificado sobre este problema através de um e-mail automático e providenciará em breve sua correção."  />
+								<h:commandLink action="#{cc.attrs.controlador.gerarRelatorioLote}" value="Tentar novamente."/>
+							  </h:panelGroup>
+							  
+						  </h:panelGroup>
+							
+						</h:panelGroup>
+					
+						<a4j:poll id="poll"  render="div_to_download poll" enabled="#{cc.attrs.controlador.exibeLoading}" interval="5000"/>
+					</h:panelGroup>
+				
+				</div>
+			</div>
+		</h:panelGroup>
+		
+		<h:panelGroup layout="block" id="listaFichas" styleClass="redirectResult">
+			<div class="form-container">
+				<h:dataTable styleClass="listagem" var="f" rowIndexVar="row" value="#{cc.attrs.listaFichas}" >
+				
+					<h:column rendered="#{cc.attrs.controlador.exibeSelecionaMultiplos}">
+						<f:facet name="header">
+							<h:selectBooleanCheckbox onclick="checkAll(this, 'ficha')" />
+						</f:facet>
+						<h:selectBooleanCheckbox styleClass="ficha" value="#{cc.attrs.controlador.mapaSelecionados[f]}" />
+					</h:column>
+					
+					<h:column rendered="#{cc.attrs.controlador.exibeNumeroAno}">
+						<f:facet name="header">
+							<h:outputText value="Nº/Ano"/>
+						</f:facet>
+						<h:outputText value="#{f.proposta.numeroAno}" rendered="#{f.avaliacaoCursosNovos or f.avaliacaoMinterDinter}"/>
+					</h:column>
+				
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Programa" />
+						</f:facet>
+						<h:outputText value="#{f.nomePrograma}"/>
+					</h:column>
+				
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Instituição de Ensino" />
+						</f:facet>
+						<h:outputText value="#{f.instituicaoEnsino}"/>
+					</h:column>
+				
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Modalidade" />
+						</f:facet>
+						<h:outputText value="#{f.modalidade}"/>
+					</h:column>
+					
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Área de Avaliação" />
+						</f:facet>
+						<h:outputText value="#{f.areaAvaliacao}"/>
+					</h:column>
+				
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Situação da Ficha" />
+						</f:facet>
+						<h:outputText value="#{f.situacaoPreenchimento}"/>
+					</h:column>
+					
+					<h:column rendered="#{cc.attrs.controlador.exibeReconsideracao}">
+						<f:facet name="header">
+							<h:outputText value="Reconsideração" />
+						</f:facet>
+						<h:outputText value="SIM" rendered="#{f.emReconsideracao}" />
+						<h:outputText value="NÃO" rendered="#{!f.emReconsideracao}" />
+					</h:column>
+					<h:column>
+						<f:facet name="header">
+							<h:outputText value="Nota foi alterada pelo recurso?" />
+						</f:facet>
+						<h:outputText value="#{f.notaAlterada}" />
+					    </h:column>
+						<h:column>
+							<f:facet name="header">
+								<h:outputText value="Nota Final" />
+							</f:facet>
+							<h:panelGroup rendered="#{f.notaAlterada == 'NÃO'}">
+								<h:outputText value="#{f.vlNotaMestradoCtc}" />
+							</h:panelGroup>
+							<h:panelGroup rendered="#{f.notaAlterada == 'SIM'}">
+								<h:outputText value="#{f.vlNotaRecurso}" />
+							</h:panelGroup>
+							<h:panelGroup rendered="#{(f.notaAlterada == '-') and (f.emReconsideracao == true)}">
+								<h:outputText value="#{f.vlNotaMestradoCtc}" />
+							</h:panelGroup>
+							<h:panelGroup rendered="#{(f.notaAlterada == '-') and (f.emReconsideracao == false)}">
+								<h:outputText value="#{f.vlNotaCtc}" />
+							</h:panelGroup>
+						</h:column>
+	
+						<h:column rendered="#{cc.attrs.controlador.exibeVisualizar}">
+						<f:facet name="header">
+						</f:facet>
+						<h:link outcome="/avaliacao/preenchimentoFichaAvaliacao/view/viewPreenchimentoFicha?popup=true" rendered="#{f.id != 0}"
+							rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+							<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+							<f:param name="idFicha" value="#{f.id}"/>
+							<f:param name="idTipoAvaliacao" value="#{f.tipoAvaliacao}"/>
+						</h:link>
+						<h:graphicImage rendered="#{f.id == 0}" value="/images/lupa_off.png" alt="Visualizar" title="Visualizar"/>
+					</h:column>
+					
+					<h:column rendered="#{cc.attrs.controlador.exibeRelatorio}">
+						<f:facet name="header">
+						</f:facet>
+						
+						<h:link outcome="/avaliacao/consultador/gerarRelatorioView?popup=true" rendered="#{f.id != 0}"
+							rel="_blank" onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+							<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+							<f:param name="idFicha" value="#{f.id}"/>
+							<f:param name="idTipoAvaliacao" value="#{f.tipoAvaliacao}"/>
+						</h:link>
+						
+						<h:graphicImage rendered="#{f.id == 0}" value="/images/relatorio_off.png" alt="Gerar Relatório" title="Gerar Relatório"/>
+					</h:column>
+	
+					<h:column rendered="#{cc.attrs.controlador.exibeAnaliseFicha}">
+						<f:facet name="header">
+						</f:facet>
+						<a4j:commandLink rendered="#{cc.attrs.controlador.passivelChecagemMachineLearning(f.situacaoPreenchimento)}" 
+							execute="@this" oncomplete="#{rich:component('modalAnalise')}.show();" 
+							action="#{cc.attrs.controlador.processarFichaComIa(f)}" >
+							<h:graphicImage value="/images/machineLearning.png" alt="Analisar com DAVi-Analisador" title="Analisar com DAVi-Analisador"/>
+						</a4j:commandLink>
+					</h:column>
+				
+				</h:dataTable>
+			</div>
+		
+		</h:panelGroup>
+		<sucupira:paginacaoListagem metodoCarregamentoDados="#{cc.attrs.carregaDadosPaginacao}" valueMBean="#{cc.attrs.paginacao}" reRender="listaFichas"/> 
+		
+	</h:panelGroup>
+
+	<rich:popupPanel id="modalAnalise" modal="true" width="640" height="480">
+		<f:facet name="header">
+	        <h:outputText value="Configuração da análise da ficha" />
+	    </f:facet>
+	    <f:facet name="controls">
+	        <h:commandButton type="button" action="#" value="X" styleClass="btn"
+	                        onclick="#{rich:component('modalAnalise')}.hide();" />
+	    </f:facet>
+	    <davi:alterarConfiguracao alteraParametrizacao="#{cc.attrs.controlador.alteraConfiguracao}" 
+	    	parametrizacao="#{cc.attrs.controlador.parametrizacao}" posExecucaoRender="listaFichas" 
+	    	enviaAnalise="#{cc.attrs.controlador.enviaAnalise}" 
+	    	posExecucaoJs="#{rich:component('modalAnalise')}.hide();" />
+	</rich:popupPanel>
+	
+	<script type="text/javascript">
+		$("#modalAnalise").dialog({
+			width: 640,
+			height: 480,
+			resizable: false,
+	    	modal: true,
+	        autoOpen: false
+	    });
+		
+		function openModalAnalise(){
+			$("#modalAnalise").dialog("open");
+			var body = document.body,
+		    html = document.documentElement;
+	
+			var height = Math.max( body.scrollHeight, body.offsetHeight, 
+			                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+			$(".ui-widget-overlay").css("height",height);
+		};
+		function closeModalAnalise(){
+			$("#modalAnalise").dialog("close");
+		};
+	</script>
+	
+</composite:implementation>
+</html>

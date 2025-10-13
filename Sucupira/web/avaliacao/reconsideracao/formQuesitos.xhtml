@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition>
+	
+		<div class="form-container">
+			<div class="form-container">
+				<div class="form-grid-1" style="width: 5%;">
+					<h:outputText value="Quesito:"/>
+				</div>
+				<div class="form-grid-3">
+					<h:selectOneMenu value="#{preenchimentoFichaReconsideracaoMBean.idQuesitoArea}">
+						<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+						<f:selectItems value="#{preenchimentoFichaReconsideracaoMBean.quesitos}"/>
+						<f:ajax event="change" execute="@form" render="itensQuesitos"
+							listener="#{preenchimentoFichaReconsideracaoMBean.carregaItensQuesitos}"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+			
+			<h:panelGroup layout="block" id="itensQuesitos">
+				<h:panelGroup layout="block" rendered="#{not empty preenchimentoFichaReconsideracaoMBean.preenchimentoQuesito.preenchimentoItens}">
+					<div class="form-container">
+						<br/>
+						<table class="listagem">
+							<thead class="header">
+								<tr>
+									<td><b>Itens de Avaliação</b></td>
+									<td style="text-align: center"><b>Peso</b></td>
+									<td style="text-align: center"><b>Avaliação</b></td>
+									<h:panelGroup rendered="#{preenchimentoFichaReconsideracaoMBean.existeDiligenciaFicha}">
+										<td style="text-align: center"><b>Avaliação Após Diligência</b></td>
+									</h:panelGroup>
+									<td style="text-align: center"><b>Reconsideração</b></td>
+								</tr>
+							</thead>
+							<ui:repeat value="#{preenchimentoFichaReconsideracaoMBean.preenchimentoQuesito.preenchimentoItens}" var="item">
+								<tr>
+									<td>
+										<h:outputText value="#{item.itemQuesito.itemQuesito.nome}"/>
+									</td>
+									
+									<td style="text-align: center; width: 10%">
+										<h:outputText value="#{item.itemQuesito.peso}" rendered="#{item.itemQuesito.peso > 0}"/>
+										<h:outputText value=" - " rendered="#{item.itemQuesito.peso == 0}"/>
+									</td>
+									
+									<td style="text-align: center; width: 10%">
+										<h:outputText value="#{item.avaliacao.nome}"/>
+									</td>
+									
+									<h:panelGroup rendered="#{preenchimentoFichaReconsideracaoMBean.existeDiligenciaFicha}">
+										<td style="text-align: center; width: 10%">
+											<h:outputText value="#{item.avaliacaoAposDiligencia.nome}"/>
+										</td>
+									</h:panelGroup>
+									
+									<td style="text-align: center; width: 20%">
+										<center>
+											<h:selectOneMenu value="#{preenchimentoFichaReconsideracaoMBean.mapaPreenchimentoQuesito[item]}">
+												<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+												<f:selectItems itemValue="#{igc.id}" itemLabel="#{igc.nome}" itemDescription="#{igc.nome}"  var="igc"  
+													value="#{preenchimentoFichaReconsideracaoMBean.getConceitosQuesito(preenchimentoFichaReconsideracaoMBean.preenchimentoQuesito.quesitoFicha)}" />
+												<a4j:ajax event="change" execute="@form" render="form:tendenciaDominanteItens form:tendenciaDominante conceitoNota :mensagensGeraisDoSistema"
+													listener="#{preenchimentoFichaReconsideracaoMBean.preencheConceitoQuesito}"/>
+											</h:selectOneMenu>
+										</center>
+									</td>
+								</tr>
+							</ui:repeat>
+						</table>
+					</div>
+					
+					<br/>
+					
+					<h:panelGroup layout="block" styleClass="form-container" id="tendenciaDominanteItens">
+						<h:panelGroup layout="block" rendered="#{preenchimentoFichaReconsideracaoMBean.exibeTendenciaDominante}">
+                          <div class="form-container" style="padding-left: 65%;">
+							<div class="form-grid-1" style="width: 60%;">
+								<b><h:outputText value="Tendência Dominante:"/></b>
+							</div>
+							<div class="form-grid-1">
+								<b> #{preenchimentoFichaReconsideracaoMBean.calculaTendenciaDominanteItens()} </b>
+							</div>
+                          </div>
+                          <br/>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<table class="listagem">
+								<thead class="header">
+									<tr>
+										<td></td>
+										<td style="text-align: center"><b>Avaliação</b></td>
+										<h:panelGroup rendered="#{preenchimentoFichaReconsideracaoMBean.existeDiligenciaFicha}">
+											<td style="text-align: center"><b>Avaliação Após Diligência</b></td>
+										</h:panelGroup>
+										<td style="text-align: center"><b>Reconsideracão</b></td>
+									</tr>
+								</thead>
+								<tr>
+									<td>
+										<b><h:outputText value="Conceito da Comissão"/></b>
+									</td>
+									<td style="text-align: center; width: 10%">
+										<center><h:outputText value="#{preenchimentoFichaReconsideracaoMBean.preenchimentoQuesito.conceitoComissao.nome}"/></center>
+									</td>
+									
+									<h:panelGroup rendered="#{preenchimentoFichaReconsideracaoMBean.existeDiligenciaFicha}">
+										<td style="text-align: center; width: 10%">
+											<center><h:outputText value="#{preenchimentoFichaReconsideracaoMBean.preenchimentoQuesito.conceitoComissaoAposDiligencia.nome}"/></center>
+										</td>
+									</h:panelGroup>
+									<td style="text-align: center; width: 20%"> 
+										<center>
+											<h:selectOneMenu value="#{preenchimentoFichaReconsideracaoMBean.preenchimentoQuesito.conceitoReconsideracao.id}"
+												disabled="#{preenchimentoFichaReconsideracaoMBean.impossibilitaAlterarConceitoComissao}">
+												<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+												<f:selectItems itemValue="#{igc.id}" itemLabel="#{igc.nome}" itemDescription="#{igc.nome}"  var="igc"  
+													value="#{preenchimentoFichaReconsideracaoMBean.getConceitosQuesito(preenchimentoFichaReconsideracaoMBean.preenchimentoQuesito.quesitoFicha)}"/>
+												<f:ajax event="change" execute="@form" render="conceitoNota :mensagensGeraisDoSistema"
+													listener="#{preenchimentoFichaReconsideracaoMBean.selecionaConceitoComissao}"/>
+											</h:selectOneMenu>
+										</center>
+									</td>
+								</tr>
+							</table>
+						</div>
+						
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 22%">
+							<b><h:outputLabel value="Apreciação da Avaliação:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText value="#{preenchimentoFichaReconsideracaoMBean.preenchimentoQuesito.apreciacao}"/>
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{preenchimentoFichaReconsideracaoMBean.existeDiligenciaFicha}">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 22%">
+								<b><h:outputLabel value="Apreciação da Avaliação Após Diligência:"/></b>
+							</div>
+							<div class="form-grid-3">
+								<h:outputText value="#{preenchimentoFichaReconsideracaoMBean.preenchimentoQuesito.apreciacaoAposDiligencia}"/>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<div class="form-grid-4">
+							<b><h:outputLabel for="apreciacaoReconsideracao" value="Apreciação da Reconsideração:"/></b>
+						
+							<h:inputTextarea id="apreciacaoReconsideracao" rows="15" maxlength="32000"  
+								value="#{preenchimentoFichaReconsideracaoMBean.preenchimentoQuesito.apreciacaoReconsideracao}"
+								onkeydown="limitarCampo(this, 32000);contarCaracteres(this, 'qtdApreciacao');" 
+								onkeyup="limitarCampo(this, 32000);contarCaracteres(this, 'qtdApreciacao');"
+								onblur="limitarCampo(this, 32000);contarCaracteres(this, 'qtdApreciacao');"/>
+							Quantidade de caracteres digitados:
+							<span id="qtdApreciacao">${empty preenchimentoFichaReconsideracaoMBean.preenchimentoQuesito.apreciacaoReconsideracao.length() ? '0' : preenchimentoFichaReconsideracaoMBean.preenchimentoQuesito.apreciacaoReconsideracao.length()}</span>/32000
+						</div>
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+		</div>
+	</ui:composition>
+</html>

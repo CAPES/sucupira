@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:h="http://java.sun.com/jsf/html">
+	<ui:composition id="apcn">
+			<h:form id="formApcn">
+		      <div class="content-box">
+		        <div class="box-header">
+		          <h2>APCN</h2>
+		        </div>
+		        <div class="box-body">
+		          <div class="text">
+		            <p><h:outputText value="#{msg['texto.esse.local.e.destinado']}"/></p>
+		          </div>
+		          <div class="links">
+		            <div style="padding:5px;"><h:outputText value="#{msg['texto.proposta.cursos.novos']}"/></div>
+                    <c:if test="#{!loginMBean.manutencaoSistemaAtiva}">
+    		            <ul>
+    		              <li><h:commandLink value="#{msg['label.minhas.propostas']}" action="#{solicitacoesMBean.iniciarPropostaAPCN}"/></li>
+    		              <li><h:commandLink value="#{msg['label.solicitacao.cursos.novos.academico']}" action="#{solicitacaoPropostaProgramaMBean.preCadastrarAcademico}"/></li>
+    		              <li><h:commandLink value="#{msg['label.solicitacao.cursos.novos.profissional']}" action="#{solicitacaoPropostaProgramaMBean.preCadastrarProfissional}"/></li>
+    		            </ul>
+                    </c:if>
+                    <c:if test="#{loginMBean.manutencaoSistemaAtiva}">
+    		            <ul>
+                          <li><a href="#" class="linkDisable"><h:outputText value="#{msg['label.minhas.propostas']}"/></a></li>
+    		              <li><a href="#" class="linkDisable"><h:outputText value="#{msg['label.solicitacao.cursos.novos.academico']}"/></a></li>
+    		              <li><a href="#" class="linkDisable"><h:outputText value="#{msg['label.solicitacao.cursos.novos.profissional']}"/></a></li>
+    		            </ul>
+                    </c:if>
+		            <div style="padding:5px;"><h:outputText value="#{msg['texto.apoio.ao.preenchimento']}"/></div>
+		            <ul>
+	            		<c:forEach items="#{manualMBean.manuaisAPCN}" var="manual"> 
+			          		<li><h:commandLink value="#{manual.descricao}" action="#{manualMBean.abrirManualPorId(manual.idArquivo)}" /></li>
+			          	</c:forEach>
+<!-- 		            	<li> -->
+<!-- 							<h:commandLink action="#{arquivoMBean.recuperaArquivo(solicitacaoPropostaProgramaMBean.manual.idArquivo)}" value="#{msg['texto.manual.apcn']}"  -->
+<!-- 								rendered="#{not empty solicitacaoPropostaProgramaMBean.manual}" /> -->
+<!-- 							<h:panelGroup rendered="#{empty solicitacaoPropostaProgramaMBean.manual}"> -->
+<!-- 								<em><h:outputText value="Não existe manual APCN cadastrado." /></em> -->
+<!-- 							</h:panelGroup> -->
+<!-- 		            	</li> -->
+<!-- 		            	<li><a href="http://capes.gov.br/tutoriais/apcn/" target="_blank"><h:outputText value="#{msg['texto.tutorial.treinamento.apcn']}"/></a></li> -->
+		            </ul>
+		          </div>
+		          <div class="contatos">
+		            <div class="contato-box">
+		              <div style="padding:5px;font-weight:bold;"><h:outputText value="#{msg['texto.contato']}"/></div>
+		              <div class="contato">
+		              	<h:outputLabel for="formApcn:telefoneApcn" value="#{msg['texto.telefone']}"/>
+		                <p><h:outputText value="#{msg['texto.numero.telefone.apcn']}" id="telefoneApcn" /></p>
+		              </div>
+		              <div class="contato">
+		              	<h:outputLabel for="formApcn:mailApcn" value="#{msg['texto.email']}" />
+		                <p> <a id="mailApcn" href="mailto:sucupira.apcn@capes.gov.br" target="_blank">sucupira.apcn@capes.gov.br</a></p>
+		              </div>
+		            </div>
+		          </div>
+		        </div>
+		      </div>
+		    </h:form>
+  </ui:composition>
+</html>

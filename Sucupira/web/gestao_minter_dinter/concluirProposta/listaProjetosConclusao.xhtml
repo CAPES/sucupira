@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Concluir Projeto de Cooperação entre Instituições</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+					
+						<div class="form-container">
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkNumeroAno" value="#{concluirProjetoMinterDinterMBean.checkNumeroAno}"/>
+								</div>
+								<div class="form-grid-1">
+									<h:outputLabel value="Número/Ano do Projeto:" onclick="check('form:checkNumeroAno')"/>
+									<h:inputText id="numeroProposta" value="#{concluirProjetoMinterDinterMBean.numero}" size="6" maxlength="6"
+										alt="inteiro" style="width: 25%;" onclick="check('form:checkNumeroAno')"/>/
+									<h:inputText id="ano" value="#{concluirProjetoMinterDinterMBean.ano}" size="4" maxlength="4"
+										alt="ano" style="width: 20%;" onclick="check('form:checkNumeroAno')"/>
+								</div>
+							</div>
+									
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkIesPromotora" value="#{concluirProjetoMinterDinterMBean.checkIesPromotora}"/>
+								</div>
+			
+								<div class="form-grid-3">
+									<h:outputLabel value="Instituição de Ensino Promotora:" onclick="check('form:checkIesPromotora')" />
+									
+									<sucupira:autocomplete id="iesPromotora" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+										value="#{concluirProjetoMinterDinterMBean.iesPromotora.nmPessoa}" 
+										valueId="#{concluirProjetoMinterDinterMBean.iesPromotora.id}" 
+				 						onclick="check('form:checkIesPromotora')"/>
+								</div>
+							</div>	  
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkIesReceptora" value="#{concluirProjetoMinterDinterMBean.checkIesReceptora}"/>
+								</div>
+			
+								<div class="form-grid-3">
+									<h:outputLabel value="Instituição de Ensino Receptora:" onclick="check('form:checkIesReceptora')" />
+									
+									<sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocomplete}"
+										value="#{concluirProjetoMinterDinterMBean.iesReceptora.nmPessoa}" 
+										valueId="#{concluirProjetoMinterDinterMBean.iesReceptora.id}" 
+				 						onclick="check('form:checkIesReceptora')"/>
+								</div>
+							</div>	        							
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{concluirProjetoMinterDinterMBean.checkPrograma}"/>
+								</div>
+								<div class="form-grid-3">
+									<h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+									<h:inputText id="programa" style="width: 100%; max-width: 100%;" onclick="check('form:checkPrograma')" 
+										value="#{concluirProjetoMinterDinterMBean.programa}"/>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkTipo" value="#{concluirProjetoMinterDinterMBean.checkTipo}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Tipo do Projeto:" onclick="check('form:checkTipo')"/>
+									<h:selectOneMenu id="tipo" onclick="check('form:checkTipo')"
+										value="#{concluirProjetoMinterDinterMBean.tipo.id}">
+										<f:selectItems value="#{concluirProjetoMinterDinterMBean.tipos}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>
+							
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">
+									<br/>
+									<h:selectBooleanCheckbox id="checkArea" value="#{concluirProjetoMinterDinterMBean.checkArea}"/>
+								</div>
+								<div class="form-grid-2">
+									<h:outputLabel value="Área de Avaliação:" onclick="check('form:checkArea')"/>
+									<h:selectOneMenu id="area" onclick="check('form:checkArea')" 
+										value="#{concluirProjetoMinterDinterMBean.area.id}">
+										<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+										<f:selectItems value="#{concluirProjetoMinterDinterMBean.areasAvaliacao}"/>
+									</h:selectOneMenu>
+								</div>
+							</div>				
+							
+							<h:panelGroup rendered="#{!concluirProjetoMinterDinterMBean.reconsideracao}">
+								<div class="form-container">
+					        		<div class="form-grid-1" style="width: 3%;">
+										<br/>
+										<h:selectBooleanCheckbox id="checkEtapa" value="#{concluirProjetoMinterDinterMBean.checkEtapa}"/>
+									</div>
+									<div class="form-grid-2">
+										<h:outputLabel value="Etapa da Avaliação:" onclick="check('form:checkEtapa')"/>
+										<h:selectOneMenu id="etapa" onclick="check('form:checkEtapa')" 
+											value="#{concluirProjetoMinterDinterMBean.etapa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{concluirProjetoMinterDinterMBean.etapasAvaliacao}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>			
+							</h:panelGroup>	
+							
+							<h:panelGroup id="comboSituacao">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br/>
+										<h:selectBooleanCheckbox id="checkSituacao" value="#{concluirProjetoMinterDinterMBean.checkSituacao}"
+											disabled="#{concluirProjetoMinterDinterMBean.disabledSituacao}"/>
+									</div>
+									<div class="form-grid-2">
+										<h:outputLabel value="Situação do Projeto:"/>
+										<h:selectOneMenu id="situacao" value="#{concluirProjetoMinterDinterMBean.situacao.id}" onchange="check('form:checkSituacao')"
+											disabled="#{concluirProjetoMinterDinterMBean.disabledSituacao}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{concluirProjetoMinterDinterMBean.situacoes}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{!concluirProjetoMinterDinterMBean.reconsideracao}">
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">
+										<br/>
+										<h:selectBooleanCheckbox id="checkReconsideracao" value="#{concluirProjetoMinterDinterMBean.prazoReconsideracao}" 
+											valueChangeListener="#{concluirProjetoMinterDinterMBean.propostasSolicitadas}">
+											<f:ajax event="change" render="comboSituacao" />
+										</h:selectBooleanCheckbox>
+									</div>
+									<div class="form-grid-2" style="width:80%;">
+										<br />
+										<h:outputLabel value="Trazer Propostas Solicitadas Reconsideração com o Prazo para Homologação Expirado"/>
+									</div>
+								</div>
+							</h:panelGroup>
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+										action="#{concluirProjetoMinterDinterMBean.consultar}" style="width: 15%;"/>
+									
+									<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+										action="#{concluirProjetoMinterDinterMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+								</div>
+							</div>
+				        </div>
+					
+						<h:panelGroup layout="block" id="areas" rendered="#{not empty concluirProjetoMinterDinterMBean.projetos}">
+						
+							<br />
+						
+							<div class="area-legendas">
+								<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar Projeto
+								</span>
+								<span>
+									<h:graphicImage value="/images/relatorio.png"/>: Gerar Relatório
+								</span>
+							</div>
+							
+							<div class="conteudo-painel redirectResult">
+							
+								<table class="listagem tablesorter">
+									<caption>Projetos Encontrados</caption>
+									<thead>
+										<tr>
+											<th class="noSorter">
+												<h:selectBooleanCheckbox onclick="checkAll(this, 'proposta')"/>
+											</th>
+											<th>Número/Ano</th>
+											<th>Programa</th>
+											<th>Instituição Promotora</th>
+											<th>Instituição Receptora</th>
+											<th>Área de Avaliação</th>
+											<th>Tipo</th>
+											<th>Situação</th>
+											<th class="noSorter" style="width: 1%;"></th>
+											<th class="noSorter" style="width: 1%;"></th>										
+										</tr>
+									</thead>
+									<a4j:repeat var="p" value="#{concluirProjetoMinterDinterMBean.projetos}">
+										<tr>
+											<td>
+												<h:selectBooleanCheckbox styleClass="proposta" value="#{concluirProjetoMinterDinterMBean.mapaCheckedProjeto[p]}" />
+											</td>
+											<td>
+												<h:outputText value="#{p.numeroAno}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.programa.descricao}"/>
+											</td>
+										
+											<td>
+												<h:outputText value="#{p.iesPromotora.sgInstituicaoEnsino}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.iesReceptora.sgInstituicaoEnsino}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.areaAvaliacao.nome}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.tipo.descricao}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{p.situacao.tipo.nome}"/>
+											</td>
+											
+											<td class="noSorter">
+												<h:commandLink action="#{consultadorPropostaMinterDinterMBean.visualizar(p)}" rendered="#{!p.projetoAntigo}">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:commandLink>
+												<h:commandLink action="#{consultadorPropostaMinterDinterMBean.visualizar(p)}" rendered="#{p.projetoAntigo}">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:commandLink>
+											</td>
+											
+											<td class="noSorter">
+												<h:commandLink action="#{consultadorPropostaMinterDinterMBean.gerarRelatorio(p,false)}"  target="_blank" rendered="#{!p.projetoAntigo}">
+													<h:graphicImage value="/images/relatorio.png" alt="Gerar Relatório" title="Gerar Relatório" />
+													<f:param name="RenderOutputType" value="html"/>
+												</h:commandLink>
+												<h:graphicImage value="/images/relatorio_off.png" alt="Gerar Relatório" title="Gerar Relatório"  rendered="#{p.projetoAntigo}"/>
+											</td>
+	
+										</tr>
+									</a4j:repeat>
+								</table>
+							</div>	
+							
+							<sucupira:confirmacaoCPFSenha />
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton styleClass="btn" id="criarPrograma" value="Criar Programa(s)" 
+										action="#{concluirProjetoMinterDinterMBean.criarPrograma}" style="width: 15%;"/>
+								</div>
+							</div>
+						</h:panelGroup>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

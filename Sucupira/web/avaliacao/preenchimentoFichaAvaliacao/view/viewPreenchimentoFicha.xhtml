@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:avaliacao="http://java.sun.com/jsf/composite/avaliacao"
+	xmlns:diligencia="http://java.sun.com/jsf/composite/minterDinter">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+
+		<ui:define name="conteudo">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<h:form>
+						<f:metadata>
+                        <f:viewAction action="#{visualizacaoAvaliacaoMBean.visualizar()}" />
+                        </f:metadata>
+						<div class="titulo">
+							<h:outputText value="#{visualizacaoAvaliacaoMBean.obj.ficha.nome}"/>
+						</div>
+						
+						  <ui:include src="/avaliacao/preenchimentoFichaAvaliacao/view/viewIdentificacaoFicha.xhtml"/>
+						
+						<br/>
+						
+						<ui:include src="/avaliacao/preenchimentoFichaAvaliacao/view/viewInfoFicha.xhtml"/>
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.tipoFichaMinterDinter()}" >
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.possuiDiligenciaTecnica}" >
+							<h:form id="viewDiligenciaTecnica">
+								<diligencia:viewDiligenciasTecnica
+										diligencias="#{visualizacaoAvaliacaoMBean.diligenciasTecnicasSituacao}"
+										tipoDiligenciaTecnica="0"/>
+							</h:form>
+						</h:panelGroup>
+						<h:panelGroup rendered="#{visualizacaoAvaliacaoMBean.possuiDiligenciaDocumental}" >
+							<h:form id="viewDiligenciaDocumental">
+								<diligencia:viewDiligenciasDocumental
+										diligencias="#{visualizacaoAvaliacaoMBean.diligenciasDocumentalSituacao}"
+										tipoDiligenciaDocumental="0"/>
+							</h:form>
+						</h:panelGroup>
+						</h:panelGroup>
+						<!--   <h:panelGroup rendered="#{not empty visualizacaoAvaliacaoMBean.diligenciasPci}">
+							<avaliacao:viewDiligencia diligencias="#{visualizacaoAvaliacaoMBean.diligenciasPci}"/>
+						</h:panelGroup>  -->
+						</h:form>
+					</div>
+				</div>
+				
+		</ui:define>
+	</ui:composition>
+</html>

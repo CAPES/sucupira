@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+    xmlns:rich="http://richfaces.org/rich"
+    xmlns:c="http://java.sun.com/jsp/jstl/core"
+    xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">	
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>#{consultaGeralTrabalhoConclusaoMBean.descricaoOperacao}</li>
+				<c:if test="#{consultaGeralTrabalhoConclusaoMBean.alterarDocumento}">
+					<li>Listar/Alterar</li>
+				</c:if>
+			</sucupira:linkModulo>
+	</ui:define>
+		
+		<ui:define name="conteudo">
+			
+			<h:form id="form" >					
+						<div class="grid_16 painel azul">
+							<div class="conteudo-painel">				
+								<div class="titulo">
+									Dados para consulta
+								</div>
+								
+								<div class="form-container">
+								<div class="form-grid-4">
+									<h:messages for="dtInicio" errorClass="mensagem erro"/>
+									<h:messages for="dtFim" errorClass="mensagem erro"/>
+								</div>
+									<div class="form-grid-1" style="width: 3%;">									
+										<br/>
+										<h:selectBooleanCheckbox id="checkInstituicao" value="#{consultaGeralTrabalhoConclusaoMBean.checkInstituicao}">
+											<a4j:ajax  event="change" render=":form:programa"/>
+										</h:selectBooleanCheckbox>
+									</div>
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+										<h:outputLabel value="Instituição de Ensino Superior:" />
+										<sucupira:autocomplete 
+											value="#{consultaGeralTrabalhoConclusaoMBean.instituicaoEnsino.nmPessoa}" 
+											valueId="#{consultaGeralTrabalhoConclusaoMBean.instituicaoEnsino.id}" 
+											reRender=":form" id="inst"
+											completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+											listener="#{consultaGeralTrabalhoConclusaoMBean.atualizarProgramas}"/>
+									</div>
+								</div>
+						
+								<h:panelGroup layout="block" styleClass="form-container" id="programa">
+									<div class="form-grid-1" style="width: 3%;">									
+										<br/>
+										<h:selectBooleanCheckbox id="checkPrograma" value="#{consultaGeralTrabalhoConclusaoMBean.checkPrograma}"/>
+									</div>
+									
+									<c:if test="#{consultaGeralTrabalhoConclusaoMBean.checkInstituicao}">
+										<div class="form-container">
+											<div class="form-grid-3" onclick="check('form:checkPrograma')">
+												<h:outputLabel value="Programa:"/>
+												<h:selectOneMenu 
+												onchange="submit()"
+												id="programatra" value="#{consultaGeralTrabalhoConclusaoMBean.programa.id}">
+													<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+													<f:selectItems value="#{consultaGeralTrabalhoConclusaoMBean.programas}"/>
+												</h:selectOneMenu>
+											</div>
+										</div>
+									</c:if>
+									
+									<c:if test="#{!consultaGeralTrabalhoConclusaoMBean.checkInstituicao}">
+										<div class="form-container">
+											<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+												<h:outputLabel value="Programa:" />
+												<sucupira:autocomplete id="programaAutoComplete"
+													value="#{consultaGeralTrabalhoConclusaoMBean.programa.nome}" 
+													valueId="#{consultaGeralTrabalhoConclusaoMBean.programa.id}" 
+													completionItemsMethod="#{programaAutoCompleteMBean.autocompleteSemRestricao}"
+													reRender=":form"/>
+											</div>
+										</div>
+									</c:if>
+								</h:panelGroup>
+								
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">									
+										<br/>
+										<h:selectBooleanCheckbox value="#{consultaGeralTrabalhoConclusaoMBean.filtroTitulo}" id="chkTitulo"
+										onclick=""/>
+									</div>
+									<div class="form-grid-2" style="width:80%;" onclick="check('form:chkTitulo');">									
+										<h:outputLabel value="Título:"/>
+										<h:inputText id="titulo" value="#{consultaGeralTrabalhoConclusaoMBean.titulo}" maxlength="255" />
+									</div>
+								</div>
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">									
+										<br/>
+										<h:selectBooleanCheckbox 
+										
+										value="#{consultaGeralTrabalhoConclusaoMBean.filtroSubtipo}" id="chkSubtipo"
+										onclick=""/>
+									</div>
+									<div class="form-grid-2" style="width:50%;" onclick="check('form:chkSubtipo');" >									
+										<h:outputLabel value="Tipo de Trabalho de Conclusão: "/>						
+										<h:selectOneMenu 
+										id="tipoTrabalho" 
+										value="#{consultaGeralTrabalhoConclusaoMBean.subtipoProducao.id}">
+											<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+											<f:selectItems value="#{consultaGeralTrabalhoConclusaoMBean.allSubtipoProducao}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+								
+								<div class="form-container">
+									<div class="form-grid-1" style="width: 3%;">									
+										<br/>
+										<h:selectBooleanCheckbox value="#{consultaGeralTrabalhoConclusaoMBean.filtroPeriodoDefesa}" id="chkPeriodoDefesa"
+										onclick=""/>
+									</div>																																
+									<div class="form-grid-2" onclick="check('form:chkPeriodoDefesa');" >		
+											<h:outputLabel value="Período de Defesa: "  onclick="check('form:chkPeriodoDefesa');" />
+											<rich:calendar converter="dateConverter"  id="dtInicio" datePattern="dd/MM/yyyy" inputStyle="width:20%;" maxlength="10"												
+												value="#{consultaGeralTrabalhoConclusaoMBean.dataInicio}" enableManualInput="true" title="Início" popup="true" 												  																							
+												oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+
+											à								
+											<rich:calendar converter="dateConverter" id="dtFim" datePattern="dd/MM/yyyy" inputStyle="width:20%;" maxlength="10"												
+												value="#{consultaGeralTrabalhoConclusaoMBean.dataFim}" enableManualInput="true" title="Fim"	popup="true"   										
+												oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+
+									</div>
+								</div>
+								
+								<sucupira:exportacaoPDF label="Gerar relatório em:" submit="true" 
+														exibir="#{consultaGeralTrabalhoConclusaoMBean.exibirTipoRelatorio}"
+														radioValue="#{consultaGeralTrabalhoConclusaoMBean.tipoExibicaoRelatorio}"/>
+								 
+									<div align="center">
+										<h:outputText escape="false" style="text-align: center;" rendered="#{consultaGeralTrabalhoConclusaoMBean.tipoExibicaoRelatorio == 'xls'}"   
+										  styleClass="area-legendas" value=" A consulta trará no máximo 300 registros também na geração do relatório xls."/>
+								    </div>
+								
+								<div class="form-container">
+									<div class="form-grid-4" align="center">
+										<h:link id="cancelarLink" outcome="/coleta_online/index" style="display:block" />
+										<h:commandButton id="btnConsultar1" class="btn" value="Consultar" style="width:15%;" 
+											action="#{consultaGeralTrabalhoConclusaoMBean.consultar}"/>
+										 &nbsp;
+										<h:commandButton id="btnCancelar1" class="btn" type="button" onclick="return pageRedirect()" value="Cancelar" style="width:15%;" />
+									</div>
+									<script>
+										function pageRedirect() {
+											if(!cancelarOperacao()) return false;
+											document.getElementById("form:cancelarLink").click(); 
+									    }  
+									</script>
+								</div>
+								
+								<h:panelGroup layout="block" id="listaproducoes">
+									<h:panelGroup layout="block" rendered="#{not empty consultaGeralTrabalhoConclusaoMBean.resultadoConsulta}">
+										<br/>
+										<div class="area-legendas redirectResult">
+											<span>
+		        								<h:outputText value="Legenda:"/>
+		        							</span>
+											<span>
+												<h:graphicImage value="/images/lupa.png"/>: Visualizar Trabalho de Conclusão
+											</span>
+											<h:panelGroup rendered="#{consultaGeralTrabalhoConclusaoMBean.alterarDocumento}">
+												<span>
+													<h:graphicImage value="/images/alterar.png"/>: Alterar Documento
+												</span>
+											</h:panelGroup>
+										</div>
+										<br/>
+										
+										<ui:repeat  var="r" value="#{consultaGeralTrabalhoConclusaoMBean.resultadoConsulta.keySet().toArray()}"  >
+											<div class="titulo">#{consultaGeralTrabalhoConclusaoMBean.mapIdNomeIes.get(r).toString()}</div>
+											<ui:repeat var="programa" value="#{consultaGeralTrabalhoConclusaoMBean.resultadoConsulta.get(r).keySet().toArray()}" >
+												
+												<div class="titulo-demonstrativo">#{consultaGeralTrabalhoConclusaoMBean.mapIdNomePrograma.get(programa).toString()}</div>
+												<br/>
+												<div class="titulo cinza">
+								                	<h:outputText value="Trabalhos de Conclusão"/>
+								                </div>
+												
+												<table class="listagem tablesorter" >
+													<thead>
+														<tr>
+															<th>Título</th>
+															<th>Autor</th>
+															<th>Tipo de Trabalho de Conclusão</th>
+															<th>Data da Defesa</th>																						
+															<th></th>
+														</tr>
+													</thead>
+													<tbody>
+														<ui:repeat var="t" value="#{consultaGeralTrabalhoConclusaoMBean.resultadoConsulta.get(r).get(programa)}"  >
+															<tr> 
+																<td>
+																	 <h:outputText  value="#{t.producao.nome}" />
+																</td>
+																<td>
+																	<h:outputText value="#{t.autorSelecionado.relacionamento.subPapel.pessoa.nmPessoa}" />
+																</td>	
+																<td>
+																	<h:outputText value="#{t.producao.subtipo.nome}" />
+																</td>
+																<td>
+																	<h:outputText value="#{t.producao.dataProducao}">
+																		<f:convertDateTime pattern="dd/MM/yyyy"/>
+																	</h:outputText>
+																</td>										
+																<td style="width: 1%;">
+																	<h:link outcome="/coleta_online/manutencaoTrabalhoConclusao/viewTrabalho?popup=true&amp;" rel="_blank"
+																		onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+																		<h:graphicImage value="/images/lupa.png" alt="Visualizar Trabalho de Conclusão" title="Visualizar Trabalho de Conclusão"/>																		
+																		<f:param name="id_trabalho_conclusao" value="#{t.id}" />
+																	</h:link>
+																</td>
+																<h:panelGroup rendered="#{consultaGeralTrabalhoConclusaoMBean.alterarDocumento and segurancaMBean.isAutorizado('coletaOnline_manutencaoTrabalhoConclusao_gerenciar')}">
+																	<td style="width:1%;">
+																		<h:commandLink action="#{consultaGeralTrabalhoConclusaoMBean.iniciarCadastroDocumento}" title="Alterar Documento">
+																			<f:param name="idTrabalhoConclusao" value="#{t.id}" />
+																			<h:graphicImage value="/images/alterar.png"/>
+																		</h:commandLink>
+																		
+																		<h:graphicImage value="/images/alterar_off.png" rendered="#{!segurancaMBean.isAutorizado('coletaOnline_manutencaoTrabalhoConclusao_gerenciar')}"/>
+																	</td>
+																</h:panelGroup>
+															</tr>
+														</ui:repeat>
+													</tbody>
+												</table>
+												<br/>
+					               			</ui:repeat>
+									    </ui:repeat>
+										
+									</h:panelGroup>
+									
+								</h:panelGroup>
+							</div>
+						</div> 
+				</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

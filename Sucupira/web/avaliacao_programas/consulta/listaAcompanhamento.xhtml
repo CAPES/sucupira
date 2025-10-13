@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Acompanhamento da Avaliação de Programas</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+							</div>		
+							<div class="form-grid-2 obrigatorio">									
+								<h:outputLabel for="idPeriodo" value="Período de Avaliação:" />										
+								<h:selectOneMenu value="#{acompanhamentoAvaliacaoProgramaMBean.periodo.id}" id="idPeriodo">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{acompanhamentoAvaliacaoProgramaMBean.periodosAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkIes" value="#{acompanhamentoAvaliacaoProgramaMBean.checkIes}"/>
+							</div>
+		
+							<div class="form-grid-2">
+								<h:outputLabel value="Instituição de Ensino Superior:" onclick="check('form:checkIes')" />
+								
+								<sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									value="#{acompanhamentoAvaliacaoProgramaMBean.instituicao.nmPessoa}" 
+									valueId="#{acompanhamentoAvaliacaoProgramaMBean.instituicao.id}" 
+			 						onclick="check('form:checkIes')"/>
+							</div>
+						</div>	        							
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{acompanhamentoAvaliacaoProgramaMBean.checkPrograma}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkPrograma')">
+								<h:outputLabel value="Programa:" />
+								<sucupira:autocomplete id="progPpg"
+									value="#{acompanhamentoAvaliacaoProgramaMBean.programa.nome}" 
+									valueId="#{acompanhamentoAvaliacaoProgramaMBean.programa.id}" 
+									completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{acompanhamentoAvaliacaoProgramaMBean.checkAreaConhecimento}" id="checkAreaConhecimento"/>
+							</div>
+							<div class="form-grid-2">									
+								<h:outputLabel for="autocompleteIes" value="Área Básica:" />																				
+								<sucupira:autocomplete id="autocompleteAreaBasica" onclick="check('checkAreaConhecimento')"
+								 		value="#{acompanhamentoAvaliacaoProgramaMBean.areaConhecimento.nome}" 
+								 		valueId="#{acompanhamentoAvaliacaoProgramaMBean.areaConhecimento.id}"
+									 	completionItemsMethod="#{autocompleteMBean.areaConhecimento}" />
+							
+							</div>									
+						</div>	
+						
+						<div class="form-container">
+                          <div class="form-grid-1" style="width: 3%;">
+                            <br/>
+                            <h:selectBooleanCheckbox id="checkAreaAvaliacao" value="#{acompanhamentoAvaliacaoProgramaMBean.checkAreaAvaliacao}" />
+                          </div>
+                          <div class="form-grid-2">
+                            <h:outputLabel value="Área de Avaliação:" />
+                            <h:selectOneMenu id="area" onchange="check('form:checkAreaAvaliacao')" value="#{acompanhamentoAvaliacaoProgramaMBean.areaAvaliacao.id}">
+                              <f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+                              <f:selectItems value="#{areaAvaliacaoMBean.areasAvaliacao}" />
+                            </h:selectOneMenu>
+                          </div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{acompanhamentoAvaliacaoProgramaMBean.checkModalidade}" id="checkModalidade"/>
+							</div>		
+							<div class="form-grid-2">									
+								<h:outputLabel for="idModalidade" value="Modalidade:" />										
+								<h:selectOneMenu value="#{acompanhamentoAvaliacaoProgramaMBean.modalidade.id}" id="idModalidade" onchange="check('checkModalidade')">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{acompanhamentoAvaliacaoProgramaMBean.checkTpSituacao}" id="checkSituacaoPrograma"/>
+							</div>								
+							
+							<div class="form-grid-2">									
+								<h:outputLabel for="idsituacao" value="Situação do Programa:" />										
+								<h:selectOneMenu value="#{acompanhamentoAvaliacaoProgramaMBean.tipoSituacao.id}" id="idsituacao" onchange="check('checkSituacaoPrograma')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.situacaoPrograma}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{acompanhamentoAvaliacaoProgramaMBean.checkTpSituacaoAval}" id="checkSituacaoAval"/>
+							</div>								
+							
+							<div class="form-grid-2">									
+								<h:outputLabel for="idsituacaoAval" value="Situação da Avaliação:" />										
+								<h:selectOneMenu value="#{acompanhamentoAvaliacaoProgramaMBean.tipoSituacaoAval.id}" id="idsituacaoAval" onchange="check('checkSituacaoAval')">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{acompanhamentoAvaliacaoProgramaMBean.situacoesAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<sucupira:exportacaoPDF label="Exportar para:" submit="false" 
+							exibir="#{acompanhamentoAvaliacaoProgramaMBean.exibirTipoRelatorio}"
+							radioValue="#{acompanhamentoAvaliacaoProgramaMBean.tipoExibicaoRelatorio}"/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{acompanhamentoAvaliacaoProgramaMBean.consultar}" style="width: 15%;"/>
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{acompanhamentoAvaliacaoProgramaMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+						
+						<h:panelGroup id="listaPrograma" >
+							<h:panelGroup rendered="#{not empty acompanhamentoAvaliacaoProgramaMBean.mapaListagem}">
+								<div class="form-container" >
+									
+									<div class="conteudo-painel" id="legenda" style="padding-left: 0; padding-right: 0; border: 0;border-radius: 0;">
+										
+										<div id="bloco"/>
+										
+										<div class="nav-container">
+											<div class="area-legendas" style="text-align: left;">
+						        				<span>
+					        						<h:outputText value="Legenda"/>
+					        					</span>
+					        					<br />
+												<ui:repeat var="tpSituacao" value="#{acompanhamentoAvaliacaoProgramaMBean.situacaoAvaliacao}">
+													<span class="form-grid-1">
+														<b><h:outputText value="S#{tpSituacao.ordem}: " title="#{tpSituacao.descricao}" /></b>
+														<h:outputText value="#{tpSituacao.descricao}" />
+													</span>
+												</ui:repeat>
+											</div>
+											<table class="listagem">
+												<thead>
+													<tr>
+														<th colspan="2"></th>
+														<th colspan="#{acompanhamentoAvaliacaoProgramaMBean.situacaoAvaliacao.size()}" style="text-align: center;">Situações da Avaliação de Programas</th>
+													</tr>
+													<tr>
+														<th style="width:32%">Área de Avaliação</th>
+														<th style="width:8%; text-align: center;">Total de Programas</th>
+														<ui:repeat var="tpSituacao" value="#{acompanhamentoAvaliacaoProgramaMBean.situacaoAvaliacao}">
+															<th style="text-align: center; width: #{60/acompanhamentoAvaliacaoProgramaMBean.situacaoAvaliacao.size()}%;">
+																<h:outputText value="S#{tpSituacao.ordem}" title="#{tpSituacao.descricao}" />
+															</th>
+														</ui:repeat>
+													</tr>
+												</thead>
+											</table>
+										</div>
+									</div>
+									
+									<table class="listagem">
+										<tbody>
+											<ui:repeat var="area" value="#{acompanhamentoAvaliacaoProgramaMBean.listaAreas}">
+												<tr>
+													<td style="width:30%"><h:outputText value="#{area.nome}" /></td>
+													<td style="width:10%; text-align: center;"><h:outputText value="#{acompanhamentoAvaliacaoProgramaMBean.getTotalProgramasArea(area)}" /></td>
+													<ui:repeat var="tpSituacao" value="#{acompanhamentoAvaliacaoProgramaMBean.situacaoAvaliacao}">
+														<td style="width: #{60/acompanhamentoAvaliacaoProgramaMBean.situacaoAvaliacao.size()}%; text-align: center;">
+															<h:panelGroup rendered="#{acompanhamentoAvaliacaoProgramaMBean.mapaListagem.containsKey(area)}">
+																<a4j:commandLink rendered="#{acompanhamentoAvaliacaoProgramaMBean.mapaListagem[area].containsKey(tpSituacao)}" 
+																	value="#{acompanhamentoAvaliacaoProgramaMBean.mapaListagem[area][tpSituacao].size()}" render="viewProgramas"
+																	action="#{acompanhamentoAvaliacaoProgramaMBean.visualizar(area,tpSituacao)}" 
+																	oncomplete="#{rich:component('modalProgramas')}.show()">
+																	
+																</a4j:commandLink>
+																
+																<h:outputText rendered="#{!acompanhamentoAvaliacaoProgramaMBean.mapaListagem[area].containsKey(tpSituacao)}" value="-" />
+															</h:panelGroup>
+															
+															<h:outputText rendered="#{!acompanhamentoAvaliacaoProgramaMBean.mapaListagem.containsKey(area)}" value="-" />
+														</td>
+													</ui:repeat>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+									
+								</div>
+							</h:panelGroup>
+						</h:panelGroup>
+						
+						<rich:popupPanel id="modalProgramas" modal="true" height="600" width="800" resizeable="false">
+							<f:facet name="header">
+					            <h:outputText value="Lista de Programas"/>
+					        </f:facet>
+					        <f:facet name="controls">
+					            <h:outputLink value="#" onclick="#{rich:component('modalProgramas')}.hide(); return false;" style="color: inherit">
+					                X
+					            </h:outputLink>
+					        </f:facet>
+					        <h:panelGroup id="viewProgramas">
+						        <center><rich:dataScroller for="programasAssociados" fastStep="3" /></center>
+						        <rich:dataTable id="programasAssociados" styleClass="listagem" var="programa" rows="50"
+									value="#{acompanhamentoAvaliacaoProgramaMBean.mapaListagem[acompanhamentoAvaliacaoProgramaMBean.areaVisualizacao][acompanhamentoAvaliacaoProgramaMBean.situacaoVisualizacao]}"  >
+									<rich:column>
+										<f:facet name="header">
+											Programa
+										</f:facet>
+										<h:outputText value="#{programa.descricao}" />
+									</rich:column>
+									<rich:column>
+										<f:facet name="header">
+											Instituição de Ensino
+										</f:facet>
+										<h:outputText value="#{programa.iesPrincipal.nomeSigla}" />
+									</rich:column>
+						        </rich:dataTable>
+						         <center><rich:dataScroller for="programasAssociados" fastStep="3" /></center>
+					        </h:panelGroup>
+					        
+					    </rich:popupPanel>
+						
+					</div>
+				</div>
+				
+				<script type="text/javascript">
+					jQuery("document").ready(function($){
+						
+						var nav = $('.nav-container');
+						var legenda = $('#legenda');
+						var bloco = $('#bloco');
+						
+						$(window).scroll(function () {
+							if ($(this).scrollTop() > legenda.offset().top) {
+								bloco.css("margin-top",nav.height());
+								nav.addClass("h-nav");
+								nav.css("width",bloco.width());
+							} else {
+								nav.removeClass("h-nav");
+								bloco.css("margin-top","0");
+							}
+						});
+		
+					});
+				</script>
+				
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

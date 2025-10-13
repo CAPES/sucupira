@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li><h:outputText value="#{consultadorClientelaMinterDinterMBean.tituloClientela}"/></li>
+				<li>Consultar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<h:panelGroup >
+					<div class="grid_16 painel">
+						<div class="area-legendas destaque">
+							<h:commandLink id="cadastrarAgendaClientela" action="#{consultadorClientelaMinterDinterMBean.iniciarCadastro}">
+								<h:graphicImage value="/images/adicionar.png"/> 
+								<h:outputText value="Cadastrar #{consultadorClientelaMinterDinterMBean.tituloClientela}"/>
+							</h:commandLink>
+						</div>
+					</div>
+				</h:panelGroup>
+
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+							</div>
+							<div class="form-grid-2" >
+								<h:outputLabel for="periodoAvaliacaoCombo" value="Período de Avaliação:"/>
+								<h:selectOneMenu id="periodoAvaliacaoCombo" label="periodoAvaliacaoCombo" value="#{consultadorClientelaMinterDinterMBean.periodo.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{consultadorClientelaMinterDinterMBean.periodosAvaliacao}"/>
+									<a4j:ajax  event="change" execute=":form" render="checkEtapa etapaAvaliacaoCombo"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkEtapa" value="#{consultadorClientelaMinterDinterMBean.checkEtapa}"
+									disabled="#{consultadorClientelaMinterDinterMBean.periodo.id eq 0}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkEtapa')">
+								<h:outputLabel for="etapaAvaliacaoCombo" value="Etapa de Avaliação:"/>
+								<h:selectOneMenu id="etapaAvaliacaoCombo" label="etapaAvaliacaoCombo" value="#{consultadorClientelaMinterDinterMBean.etapa.id}" 
+									disabled="#{consultadorClientelaMinterDinterMBean.periodo.id eq 0}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{consultadorClientelaMinterDinterMBean.etapas}"/>	
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkArea" value="#{consultadorClientelaMinterDinterMBean.checkArea}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkArea')">
+								<h:outputLabel for="areaAvaliacaoCombo" value="Área de Avaliação:"/>
+								<h:selectOneMenu id="areaAvaliacaoCombo" label="areaAvaliacaoCombo" value="#{consultadorClientelaMinterDinterMBean.area.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{consultadorClientelaMinterDinterMBean.areasAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkModalidade" value="#{consultadorClientelaMinterDinterMBean.checkModalidade}"/>
+							</div>
+							<div class="form-grid-2" onclick="check('form:checkModalidade')">
+								<h:outputLabel for="modalidadeAvaliacaoCombo" value="Modalidade do Programa:"/>
+								<h:selectOneMenu id="modalidadeAvaliacaoCombo" label="modalidadeAvaliacaoCombo" value="#{consultadorClientelaMinterDinterMBean.modalidade.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{consultadorClientelaMinterDinterMBean.modalidadesPrograma}"/>	
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{consultadorClientelaMinterDinterMBean.checkPeriodo}"/>
+							</div>
+							<div class="form-grid-2"  onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverter" maxlength="10" id="dataInicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultadorClientelaMinterDinterMBean.inicio}" enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+					        	a
+					        	<rich:calendar converter="dateConverter" maxlength="10" id="dataFinal" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{consultadorClientelaMinterDinterMBean.fim}" enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+							
+								<h:commandButton styleClass="btn" id="consultar" style="width: 15%;"
+									value="Consultar" action="#{consultadorClientelaMinterDinterMBean.consultar}"/>
+							
+								<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{consultadorClientelaMinterDinterMBean.cancelar()}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>		
+							
+										
+							</div>									
+						</div>
+					</div>
+					
+					<h:panelGroup layout="block" rendered="#{not empty consultadorClientelaMinterDinterMBean.listaContextoAvaliacao}">
+		        		<div class="conteudo-painel redirectResult">
+		        			<div class="area-legendas">
+		        				<span>
+	        						<h:outputText value="Legenda:"/>
+	        					</span>
+		        				<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png"/>: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover
+								</span>
+							</div>
+							<br/>
+							<div class="form-container">
+								<table class="listagem tablesorter">
+									<caption>
+										<h:outputText value="#{consultadorClientelaMinterDinterMBean.tituloClientela}"/>
+									</caption>
+									
+									<thead>
+										<tr>
+											<th>Período de Avaliação</th>
+											<th>Etapa de Avaliação</th>
+											<th>Área de Avaliação</th>
+											<th>Modalidade</th>
+											<th>Período</th>
+											<th class="noSorter"></th>
+											<th class="noSorter"></th>
+											<th class="noSorter"></th>
+										</tr>
+									</thead>
+									
+									<c:forEach items="#{consultadorClientelaMinterDinterMBean.listaContextoAvaliacao}" var="con">
+										
+										<tr>
+											<td>
+												<h:outputText value="#{con.periodoAvaliacao.nmPeriodoAvaliacao}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{con.etapaAvaliacao.nmEtapaAvaliacao}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{con.areaAvaliacao.nome}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{con.modalidade.nome}" rendered="#{con.modalidade != null}"/>
+												<h:outputText value="AMBAS" rendered="#{con.modalidade == null}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{con.dataInicial}">
+													<f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+												</h:outputText>
+												<h:outputText value=" a "/>
+												<h:outputText value="#{con.dataFinal}">
+													<f:convertDateTime pattern="dd/MM/yyyy  HH:mm"/>
+												</h:outputText>
+											</td>
+											
+											<td class="noSorter">
+												<h:commandLink action="#{consultadorClientelaMinterDinterMBean.visualizar(con.id)}">
+													<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+												</h:commandLink>
+											</td>
+											
+											<td class="noSorter">
+												<h:panelGroup rendered="#{consultadorClientelaMinterDinterMBean.autorizadoGerenciar}">
+													<h:commandLink action="#{consultadorClientelaMinterDinterMBean.iniciarAlterar(con)}">
+														<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar"/>
+													</h:commandLink>
+												</h:panelGroup>
+											
+												<h:panelGroup rendered="#{consultadorClientelaMinterDinterMBean.autorizadoVisualizar}">
+													<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"/>
+												</h:panelGroup>
+											</td>
+											
+											<td class="noSorter">
+												<h:panelGroup rendered="#{consultadorClientelaMinterDinterMBean.autorizadoGerenciar}">
+													
+													<h:commandLink rendered="#{consultadorClientelaMinterDinterMBean.permiteRemover(con)}" 
+														action="#{consultadorClientelaMinterDinterMBean.remover(con)}" 
+														onclick="if(!removerInformacao()) return false">
+														<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+													</h:commandLink>
+													
+													<h:graphicImage rendered="#{!consultadorClientelaMinterDinterMBean.permiteRemover(con)}"
+														value="/images/remover_off.png" alt="Remover" title="Remover"/>
+													
+													<!--  h:commandLink  
+														action="#{consultadorClientelaMinterDinterMBean.remover(con)}" 
+														onclick="if(!removerInformacao()) return false">
+														<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+													</h:commandLink-->
+													
+													
+												</h:panelGroup>
+											
+												<h:panelGroup rendered="#{consultadorClientelaMinterDinterMBean.autorizadoVisualizar}">
+													<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover"/>
+												</h:panelGroup>
+											</td>
+										</tr>
+									</c:forEach>
+								</table>
+								<sucupira:paginacao  valueMBean="#{consultadorClientelaMinterDinterMBean}" reRender="form" />
+					        </div>
+						</div>
+					</h:panelGroup>
+				</div> 
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

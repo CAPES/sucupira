@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Cancelamento de Proposta de Programa</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form2" enctype="multipart/form-data">
+				<div class="grid_16 painel azul">
+				
+					<div class="conteudo-painel">
+	
+						<ui:include src="/cursos_novos/proposta/views/dadosProposta.xhtml"/>
+						<br/>
+						<ui:include src="/cursos_novos/proposta/views/detalhamentoProposta.xhtml"/>
+						<br/>
+						<ui:include src="/cursos_novos/proposta/views/dadosHistorico.xhtml"/>
+				
+						<br />
+				
+						<div class="titulo">
+							Formulário de Cancelamento
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4 obrigatorio">
+								<h:outputLabel value="Justificativa:"/>
+								<h:inputTextarea id="parecer" rows="5" 
+									value="#{cancelarPropostaProgramaMBean.obj.justificativa}"
+									onkeydown="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');" 
+									onkeyup="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"
+									onblur="limitarCampo(this, 4000);contarCaracteres(this, 'qtdJustificativa');"/>
+								Quantidade de caracteres digitados:
+								<span id="qtdJustificativa">${empty cancelarPropostaProgramaMBean.obj.justificativa.length() ? '0' : cancelarPropostaProgramaMBean.obj.justificativa.length()}</span>/4000
+							</div>
+						</div>
+						
+						<h:panelGroup class="form-container" id="anexo">
+								
+							<h:panelGroup rendered="#{cancelarPropostaProgramaMBean.existeAnexo}">
+							
+								<div class="area-legendas" >
+									<span>
+	        							<h:outputText value="Legenda:"/>
+	        						</span>
+									<span>
+										<h:graphicImage value="/images/remover.png" />: Remover Documento
+									</span>
+								</div>
+						
+							</h:panelGroup>
+							
+							<div class="form-grid-3 obrigatorio" style="margin-right: 0px;">
+								<h:outputLabel value="Anexo:"/>
+								
+								<t:inputFileUpload rendered="#{!cancelarPropostaProgramaMBean.existeAnexo}" styleClass="upload_file" value="#{cancelarPropostaProgramaMBean.anexo}" />
+								
+								<h:panelGroup rendered="#{cancelarPropostaProgramaMBean.existeAnexo}">
+									<h:outputText style="font-weight: bold;" value="Arquivo: #{cancelarPropostaProgramaMBean.documento.nome} " escape="false"/>
+									
+									<h:commandLink title="Remover" style="margin-left: 5px;" onclick="if(!removerInformacao()) return false">
+										<h:graphicImage value="/images/remover.png" width="13px"/>
+										<f:ajax listener="#{cancelarPropostaProgramaMBean.removerAnexo}" render="anexo"/>
+									</h:commandLink>
+								</h:panelGroup>
+							</div>
+							
+							<div class="form-grid-1" style="margin-left: 0px; margin-bottom: 0px; margin-right: 0px; width: 15%;">
+								<br/>
+								<h:commandButton rendered="#{!cancelarPropostaProgramaMBean.existeAnexo}" value="Anexar" action="#{cancelarPropostaProgramaMBean.anexarDocumento}"/>
+							</div>
+						</h:panelGroup>
+						
+						
+						<sucupira:confirmacaoCPFSenha/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="confirmar" style="width: 15%;"
+									value="Confirmar" action="#{cancelarPropostaProgramaMBean.confirmar}">
+								</h:commandButton>
+								
+								<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" 
+									value="Cancelar" action="#{cancelarPropostaProgramaMBean.iniciarConsulta}" 
+									onclick="if(!cancelarOperacao()) return false">
+								</h:commandButton>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

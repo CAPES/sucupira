@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Clientela de Visita</li>
+				<h:panelGroup rendered="#{manutencaoClientelaVisitaMBean.visualizacao}">
+					<li><h:outputText value="Visualizar" /></li>
+				</h:panelGroup>
+				<h:panelGroup rendered="#{!manutencaoClientelaVisitaMBean.visualizacao}">
+					<li><h:outputText value="Informações Gerais" rendered="#{!manutencaoClientelaVisitaMBean.visualizacao}"/></li>
+				</h:panelGroup>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<h:panelGroup rendered="#{!manutencaoClientelaVisitaMBean.visualizacao}">
+							<div class="form-container">
+								<div class="titulo_cinza" style="width:32%">
+									(1)Dados e Diligências
+								</div>
+								<div class="titulo_cinza" style="width:34%">
+									(2)Consultores
+								</div>
+								<div class="titulo_azul" style="width:32%">
+									(3)Informações Gerais
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{manutencaoClientelaVisitaMBean.visualizacao}">
+							<div class="titulo">
+								Informações Gerais
+							</div>
+						</h:panelGroup>
+						
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Área de Avaliação:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="areaAvaliacao" value="#{manutencaoClientelaVisitaMBean.obj.areaAvaliacao.nome}"/>
+						</div>	
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="ies" value="#{manutencaoClientelaVisitaMBean.obj.instituicao.nomeSigla}"/>
+						</div>	
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Tipo de Comissão:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="tipoComissao" value="#{manutencaoClientelaVisitaMBean.tituloComissaSAE}"/>
+						</div>	
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 14%;">
+							<b><h:outputText value="Evento Associado:"/></b>
+						</div>
+						<div class="form-grid-3">
+							<h:outputText id="eventoAssociado" value="#{manutencaoClientelaVisitaMBean.eventoSAE}"/>
+						</div>	
+					</div>
+					
+					
+						<br />
+						
+					
+					<div class="form-container">
+						<div class="conteudo-painel">
+							
+							<div class="titulo">
+								<h:outputText value="Proposta Associada"/>
+							</div>
+							
+							<table class="listagem">
+								<thead>
+									<tr>
+										<th>Número/Ano</th>
+										<th>Programa</th>
+										<th>Instituição de Ensino</th>
+										<th>Área de Avaliação</th>
+										<th>Modalidade</th>
+										<th>Situação</th>
+										<th class="noSorter"></th>
+									</tr>
+								</thead>
+								
+								<c:set value="#{manutencaoClientelaVisitaMBean.diligencia.proposta}" var="p" />
+								
+								<tr>
+									<td>
+										<h:outputText value="#{p.numeroAno}"/>
+									</td>
+									<td>
+										<h:outputText value="#{p.descricaoPrograma}"/>
+									</td>
+									<td>
+										<h:outputText value="#{p.intituicaoEnsino.instituicao.nomeSigla}"/>
+									</td>
+									<td>
+										<h:outputText value="#{p.areaAvaliacao.nome}"/>
+									</td>
+									<td>
+										<h:outputText value="#{p.modalidade.nome}"/>
+									</td>
+									<td>
+										<h:outputText value="#{p.situacao.tipo.nome}"/>
+									</td>
+									<td class="noSorter">
+										<h:commandLink action="#{consultadorPropostaMBean.visualizar(p)}">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:commandLink>
+									</td>
+								</tr>
+							</table>
+						</div>
+						
+						<br />
+						
+						<div class="conteudo-painel">
+							<div class="titulo">
+								<h:outputText value="Diligência Associada"/>
+							</div>
+							
+							<table class="listagem">
+							
+								<thead>
+									<tr>
+										<th class="noSorter">Número/Ano</th>
+										<th class="noSorter">Tipo de Etapa</th>
+										<th class="noSorter">Tipo de Diligência</th>
+										<th class="noSorter">Status da Diligência</th>
+										<th class="noSorter">Data da Solicitação</th>
+										<th class="noSorter">Situação</th>
+										<th class="noSorter"></th>
+									</tr>
+								</thead>
+								
+								<c:set value="#{manutencaoClientelaVisitaMBean.diligencia}" var="diligencia" />
+								
+								<tr>
+									<td>
+										<h:outputText value="#{diligencia.diligencia.numeroAno}"/>
+									</td>
+									<td>
+										<h:outputText value="#{diligencia.diligencia.tipoEtapa.nmTipoEtapa}"/>
+									</td>
+									<td>
+										<h:outputText value="#{diligencia.tiposSubDiligencia}" />
+									</td>
+									<td>
+										<h:outputText value="#{diligencia.diligencia.nomeStatus}"/>
+									</td>
+									<td>
+										<h:outputText value="#{diligencia.diligencia.dataCadastro}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</td>
+									<td>
+										<h:outputText value="#{diligencia.subDiligencias[0].situacaoSubDiligencia.tipo.nome}" />
+									</td>
+									
+									<td class="noSorter">
+										<h:commandLink action="#{consultadorDiligenciaMBean.visualizar(diligencia,false)}">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:commandLink>
+									</td>
+									
+								</tr>
+							</table>
+						</div>
+						
+						<br />
+						
+						<div class="conteudo-painel">
+							<div class="titulo">
+								<h:outputText value="Consultores Associados"/> - <h:outputText value="#{manutencaoClientelaVisitaMBean.listaConsultores.size()}"/>
+					        </div>
+					        
+					        <table class="listagem">
+								<thead>
+									<tr>
+										<th>Documento</th>
+										<th>Nome do Consultor</th>
+										<th>Instituição de Ensino</th>
+									</tr>
+								</thead>
+								
+								<c:forEach items="#{manutencaoClientelaVisitaMBean.listaConsultores}" var="p">
+									
+									<tr>
+										<td>
+											<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.tipoIdentificadorRegistrado.dsTipoIdentificador}"/>
+											-
+											<h:outputText value="#{p.subPapel.pessoa.identificadorRegistrado.numeroIdentificadorRegistrado}"/>
+										</td>
+										
+										<td>
+											<h:outputText value="#{p.subPapel.pessoa.nmPessoa} "/> 
+										</td>
+										
+										<td>
+											<h:outputText value="#{p.superPapel.pessoa.nmPessoa}"/>
+										</td>
+									</tr>
+
+								</c:forEach>
+							</table>
+					        
+						</div>
+
+						
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+								
+									<h:panelGroup rendered="#{!manutencaoClientelaVisitaMBean.visualizacao}">
+										<h:commandButton styleClass="btn" id="btnVoltar" action="#{manutencaoClientelaVisitaMBean.voltarInfo}" 
+										value="&lt; Voltar" style="width: 15%;" rendered="#{!manutencaoClientelaVisitaMBean.pendencias}"/>
+											
+										<h:commandButton styleClass="btn" id="btnVoltarPendencias" action="#{manutencaoClientelaVisitaMBean.voltarInfo}" 
+										value="&lt; Voltar" style="width: 15%;" rendered="#{manutencaoClientelaVisitaMBean.pendencias}"/>
+											
+										<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" action="#{manutencaoClientelaVisitaMBean.cancelar()}" 
+										immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{manutencaoClientelaVisitaMBean.cadastrar or manutencaoClientelaVisitaMBean.pendencias}" />
+											
+										<h:commandButton styleClass="btn" id="btnRetornar" action="#{manutencaoClientelaVisitaMBean.retornar}" 
+										value="Retornar" style="width: 15%;" rendered="#{manutencaoClientelaVisitaMBean.pendencias}" />
+										
+										<h:commandButton id="btnCancelarAlterar" styleClass="btn" value="Cancelar" action="#{manutencaoClientelaVisitaMBean.cancelarAlterar()}" 
+										immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{manutencaoClientelaVisitaMBean.alterar}" />
+										
+										<h:commandButton styleClass="btn" id="btnCadastrar" action="#{manutencaoClientelaVisitaMBean.cadastrar}" 
+										value="Cadastrar" style="width: 15%;" rendered="#{manutencaoClientelaVisitaMBean.cadastrar}" />
+										
+										<h:commandButton styleClass="btn" id="btnAlterar" action="#{manutencaoClientelaVisitaMBean.alterar}" 
+										value="Alterar" style="width: 15%;" rendered="#{manutencaoClientelaVisitaMBean.alterar}" />		
+									</h:panelGroup>	
+									
+								</div>									
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+			<h:panelGroup rendered="#{manutencaoClientelaVisitaMBean.visualizacao}">
+				<div class="form-container">
+					<div class="form-grid-4" align="center">
+						<h:commandButton styleClass="btn" id="voltar" value="Voltar" 
+							onclick="javascript:history.go(-1)" style="width: 15%;"/>										
+					</div>									
+				</div>
+			</h:panelGroup>
+		</ui:define>
+	</ui:composition>
+</html>

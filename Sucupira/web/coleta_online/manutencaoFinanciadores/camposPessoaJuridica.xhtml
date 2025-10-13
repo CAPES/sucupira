@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<body>
+	<div class="form-container">
+		<div class="form-grid-2 obrigatorio" style="width: 31%;">	
+			<h:panelGroup rendered="#{!manutencaoCadastroFinanciadoresMBean.financiadorEstrangeiro}" id="divCnpj">
+				<h:outputLabel for="cnpj" value="CNPJ: "/>						
+				<h:inputText alt="cnpj" id="cnpj" value="#{manutencaoCadastroFinanciadoresMBean.identificadorRegistrado.numeroIdentificadorRegistrado}" maxlength="18"
+						disabled="#{manutencaoCadastroFinanciadoresMBean.alteracao}">
+					<f:converter converterId="cnpjConverter" />
+					<a4j:ajax status="status_identificador_cnpf" event="blur" listener="#{manutencaoCadastroFinanciadoresMBean.atualizarDadosPessoaJuridica}" 
+						render="formConsulta:nome, 
+								formConsulta:pais, 
+								formConsulta:url, 
+								formConsulta:classeCnae, 
+								formConsulta:subclasseCnae,
+								formConsulta:tipoNaturezaJuridica,
+								formConsulta:naturezaJuridica,
+								formConsulta" />
+				</h:inputText>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{manutencaoCadastroFinanciadoresMBean.financiadorEstrangeiro}" id="divIdentificacao">
+				<h:outputLabel for="nIdentGovernamental" value="Número de Identificação Governamental: "/>
+				<h:inputText id="nIdentGovernamental" value="#{manutencaoCadastroFinanciadoresMBean.identificadorRegistrado.numeroIdentificadorRegistrado}" maxlength="20"
+					disabled="#{manutencaoCadastroFinanciadoresMBean.alteracao}" >
+					<a4j:ajax status="status_identificador_cnpf" event="blur" listener="#{manutencaoCadastroFinanciadoresMBean.atualizarDadosPessoaJuridica}" 
+						render="formConsulta:nome, 
+								formConsulta:pais, 
+								formConsulta:url,
+								formConsulta:classeCnae, 
+								formConsulta:subclasseCnae,
+								formConsulta:tipoNaturezaJuridica, 
+								formConsulta:naturezaJuridica" />
+				</h:inputText> 
+			</h:panelGroup>
+		</div>
+		<div class="form-grid-2" >
+			<br/>
+			<a4j:status name="status_identificador_cnpf">
+				<f:facet name="start">
+					<h:graphicImage url="/images/ajax-loader.gif" />
+				</f:facet>
+			</a4j:status>
+		</div>
+	</div>
+	<div class="form-container">								
+		<div class="form-grid-1 obrigatorio" style="width: 80%;">									
+			<h:outputLabel for="nome" value="Nome: "/>						
+			<h:inputText value="#{manutencaoCadastroFinanciadoresMBean.pessoaJuridica.nmPessoa}" maxlength="255"
+				id="nome" disabled="#{manutencaoCadastroFinanciadoresMBean.alteracao or manutencaoCadastroFinanciadoresMBean.disableDados}" />
+		</div>
+	</div>
+	
+	<div class="form-container">								
+		<div class="form-grid-1 " style="width: 80%;">									
+			<h:outputLabel for="fantasia" value="Nome Fantasia: "/>						
+			<h:inputText value="#{manutencaoCadastroFinanciadoresMBean.pessoaJuridica.nmFantasiaPessoaJuridica}" maxlength="255"
+				id="nomeFanta"  />
+		</div>
+	</div>
+	
+	<div class="form-container">
+		<div class="form-grid-1 obrigatorio" style="width: 45%;">
+			<h:outputLabel for="statusJuridico" value="Status Jurídico: "/>
+			<h:selectOneMenu id="statusJuridico" value="#{manutencaoCadastroFinanciadoresMBean.pessoaJuridica.csStatusJuridico}">
+				<f:selectItem itemLabel="--SELECIONE--" itemValue=" " />
+				<f:selectItems value="#{manutencaoCadastroFinanciadoresMBean.allComboTipoStatusJuridico}" />
+			</h:selectOneMenu>
+		</div>
+	</div>
+	
+	<div class="form-container">								
+		<div class="form-grid-1 obrigatorio" style="width: 30%;">									
+			<h:outputLabel for="pais" value="País: "/>						
+			<h:selectOneMenu id="pais" value="#{manutencaoCadastroFinanciadoresMBean.pessoaJuridica.pais.id}" 
+				disabled="#{!manutencaoCadastroFinanciadoresMBean.financiadorEstrangeiro or manutencaoCadastroFinanciadoresMBean.alteracao}"  >
+				<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+				<f:selectItems value="#{manutencaoCadastroFinanciadoresMBean.allComboPais}"/>
+			</h:selectOneMenu>
+		</div>
+		
+		<div class="form-grid-1 obrigatorio" style="width: 45%;">									
+			<h:outputLabel for="url" value="Endereço Eletrônico: "/>						
+			<h:inputText value="#{manutencaoCadastroFinanciadoresMBean.enderecoUrl.dsUrl}" id="url" maxlength="100"/>
+		</div>
+		<div class="form-grid-1">
+			<b><small><h:outputLabel value="Exemplo: http://www.site.com.br"/></small></b>									
+		</div>
+	</div>
+	
+	<div class="form-container">
+		<div class="form-grid-1 obrigatorio" style="width: 46%;">
+			<h:outputLabel value="Classe CNAE: "/>
+			<h:selectOneMenu disabled="#{manutencaoCadastroFinanciadoresMBean.desabilitaCamposPessoaJuridica}"
+				id="classeCnae" value="#{manutencaoCadastroFinanciadoresMBean.pessoaJuridica.cnaeClasse.id}">
+				<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+				<f:selectItems value="#{manutencaoCadastroFinanciadoresMBean.allCNAEClasse}" />
+				
+				<a4j:ajax event="change" render="subclasseCnae, divsub" />
+			</h:selectOneMenu>
+		</div>
+		
+		<h:panelGroup  styleClass="form-grid-1 obrigatorio" style="width: 46%;" id="divsub">
+			<h:outputLabel value="Subclasse CNAE: "/>
+			<h:selectOneMenu disabled="#{manutencaoCadastroFinanciadoresMBean.desabilitaCamposPessoaJuridica or manutencaoCadastroFinanciadoresMBean.disableCnaeSub}"
+				id="subclasseCnae" value="#{manutencaoCadastroFinanciadoresMBean.pessoaJuridica.cnaeSubClasse.id}">
+				<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+				<f:selectItems value="#{manutencaoCadastroFinanciadoresMBean.allCNAESubClasse}" />
+			</h:selectOneMenu>
+		</h:panelGroup>
+	</div>
+	
+	<div class="form-container">
+		<div class="form-grid-1 obrigatorio" style="width: 46%;">
+			<h:outputLabel value="Tipo de Natureza Jurídica: "/>
+			<h:selectOneMenu disabled="#{manutencaoCadastroFinanciadoresMBean.desabilitaCamposPessoaJuridica}"
+				id="tipoNaturezaJuridica" 
+					value="#{manutencaoCadastroFinanciadoresMBean.tipoNaturezaJuridica.id}">
+				<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+				<f:selectItems value="#{manutencaoCadastroFinanciadoresMBean.allComboTipoNaturezaJuridica}"/>
+				
+				<a4j:ajax event="change" render="naturezaJuridica" />
+			</h:selectOneMenu>
+		</div>
+		
+		<div class="form-grid-1 obrigatorio" style="width: 46%;">
+			<h:outputLabel value="Natureza Jurídica: "/>
+			<h:selectOneMenu disabled="#{manutencaoCadastroFinanciadoresMBean.desabilitaCamposPessoaJuridica}"
+				id="naturezaJuridica" value="#{manutencaoCadastroFinanciadoresMBean.pessoaJuridica.naturezaJuridica.id}">
+				<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+				<f:selectItems value="#{manutencaoCadastroFinanciadoresMBean.allComboNaturezaJuridica}"/>
+			</h:selectOneMenu>
+		</div>
+	</div>
+</body>
+</html>

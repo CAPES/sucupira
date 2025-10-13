@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+		
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Visualizar dados de avaliação de produção intelectual</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div id="conteudo">
+					<div class="grid_16 painel azul">
+						<div class="conteudo-painel">
+						
+							<div class="titulo">
+								Dados para Consulta
+							</div>
+							
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkPrograma" value="#{visualizacaoAvaliacaoProducaoIntelectualMBean.checkPrograma}"/>
+								</div>
+								<div class="form-grid-3" style="width:60%;" onclick="check(':form:checkPrograma')">
+									<h:outputLabel value="Programa:" />
+									<sucupira:autocomplete id="progPpg"
+										value="#{visualizacaoAvaliacaoProducaoIntelectualMBean.programa.nome}" 
+										valueId="#{visualizacaoAvaliacaoProducaoIntelectualMBean.programa.id}" 
+										completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}"/>
+								</div>
+							</div>
+							
+							<h:panelGroup rendered="#{visualizacaoAvaliacaoProducaoIntelectualMBean.existeClientelaParaUsuario}">
+								<div class="form-container">
+			                        <div class="form-grid-4" align="center">
+			                            <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+			                            		action="#{visualizacaoAvaliacaoProducaoIntelectualMBean.consultar}" style="width: 15%;" />
+			                            &nbsp;
+			                            <h:commandButton styleClass="btn" id="cancelar" style="width: 15%;" 
+			                            		value="Cancelar" action="#{visualizacaoAvaliacaoProducaoIntelectualMBean.cancelar}"/>
+			                        </div>
+			                    </div>
+		                    </h:panelGroup>
+		                    
+							
+							<h:panelGroup rendered="#{not empty visualizacaoAvaliacaoProducaoIntelectualMBean.producoes}" id="producoes">
+								<br></br>
+								<div class="form-container">
+									<div class="area-legendas">
+					       				<span>
+				      						<h:outputText value="Legenda:"/>
+				      					</span>
+					       				<span>
+											<h:graphicImage value="/images/lupa.png"/>: Visualizar produção
+										</span>
+										<span>
+											<h:graphicImage value="/images/icone-lupa.png"/>: Visualizar ficha de avaliação
+										</span>
+										<span>
+											<h:graphicImage value="/images/text_view.png"/>: Visualizar indicação
+										</span>
+									</div>
+								</div>
+									
+								<div class="titulo">
+									Produções
+								</div>
+								
+								<div class="form-container">
+									<table class="listagem" >
+										<thead>
+											<tr>
+												<th>Título</th>
+												<th>Autor Principal</th>
+												<th>Tipo de produção/trabalho de conclusão</th>
+												<th>Ano da publicação</th>
+												<th width="1%"/>
+												<th width="1%"/>
+												<th width="1%"/>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="p" value="#{visualizacaoAvaliacaoProducaoIntelectualMBean.producoes}">
+												<tr>
+													<td>
+														<h:outputText value="#{p.nomeProducao}"/>
+													</td>
+													
+													<td>
+														<h:outputText value="#{p.nomeAutor}"/>
+													</td>
+												
+													<td>
+														<h:outputText value="#{p.nomeTipoProducao}" />/
+														<h:outputText value="#{p.nomeSubtipoProducao}" />
+													</td>
+												
+													<td>
+														<h:outputText value="#{p.ano}"/>
+													</td>
+												
+													<td>
+														<h:link outcome="/coleta_online/envioColeta/detalhesDados/viewProducao" rel="_blank"
+							                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+										                  	<h:graphicImage value="/images/lupa.png" alt="Visualizar Produção" title="Visualizar Produção"/>
+															<f:param name="idProducao" value="#{p.idAddProducao}"/>
+															<f:param name="popup" value="#{true}"/>
+										                </h:link>
+													</td>
+													
+													<td>
+														<h:outputLink value="#{visualizacaoAvaliacaoProducaoIntelectualMBean.getLinkVisualizacaoFicha(p.idDistribuicao)}" 
+															onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false"
+															rel="_blank">
+															<h:graphicImage value="/images/icone-lupa.png" alt="Visualizar indicação" title="Visualizar ficha de avaliação"/>
+														</h:outputLink>
+													</td>
+													
+													<h:panelGroup rendered="#{p.idProducaoRelevante > 0}">
+														<td>
+															<h:link outcome="/classificacao_producao/visualizar_destaque_area/viewIndicacao" rel="_blank"
+								                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											                  	<h:graphicImage value="/images/text_view.png" alt="Visualizar indicação" title="Visualizar indicação"/>
+																<f:param name="idProducaoRelevante" value="#{p.idProducaoRelevante}"/>
+																<f:param name="popup" value="#{true}"/>
+											                </h:link>
+														</td>
+													</h:panelGroup>
+													
+													<h:panelGroup rendered="#{p.idProducaoRelevante == 0}">
+														<td>
+															<h:link outcome="/classificacao_producao/visualizar_destaque_area/viewIndicacao" rel="_blank" disabled="true"
+								                  				onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+											                  	<h:graphicImage value="/images/text_view.png" style="filter: grayscale(1);" alt="Visualizar indicação" title="Visualizar indicação"/>
+											                </h:link>
+														</td>
+													</h:panelGroup>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+								</div>
+								
+								<sucupira:paginacao valueMBean="#{visualizacaoAvaliacaoProducaoIntelectualMBean}" reRender="form:producoes"/>
+							</h:panelGroup>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			<h2>Relatório Quantitativo de Discentes</h2>
+			
+			
+			<table>
+				<tbody>
+					<tr>
+						<td width="19%"><b><h:outputText value="Ano:"/></b></td>
+						<td colspan="2"><h:outputText value="#{relatorioQuantitativoDiscenteMBean.ano}" /></td>
+					</tr>
+					
+					<c:if test="#{relatorioQuantitativoDiscenteMBean.checkIes}">
+						<tr>
+							<td width="19%"><b><h:outputText value="Instituição de Ensino:"/></b></td>
+							<td colspan="2"><h:outputText value="#{relatorioQuantitativoDiscenteMBean.ies.nomeSigla}" /></td>
+						</tr>
+					</c:if>
+					
+					<c:if test="#{relatorioQuantitativoDiscenteMBean.checkPrograma}">
+						<tr>
+							<td width="19%"><b><h:outputText value="Programa:"/></b></td>
+							<td colspan="2"><h:outputText value="#{relatorioQuantitativoDiscenteMBean.programa.descricao}"/></td>
+						</tr>
+					</c:if>
+					
+					<c:if test="#{relatorioQuantitativoDiscenteMBean.checkNivelEnsino}">
+						<tr>
+							<td width="19%"><b><h:outputText value="Nível de Ensino:"/></b></td>
+							<td colspan="2"><h:outputText value="#{relatorioQuantitativoDiscenteMBean.grauAcademico.denominacao}"/></td>
+						</tr>
+					</c:if>
+					
+					<c:if test="#{relatorioQuantitativoDiscenteMBean.checkDiscenteSituacao}">
+						<tr>
+							<td width="19%"><b><h:outputText value="Situação:"/></b></td>
+							<td colspan="2"><h:outputText value="#{relatorioQuantitativoDiscenteMBean.situacao.descricao}"/></td>
+						</tr>
+					</c:if>
+					
+				</tbody>
+			</table>
+		
+
+			<br/>
+										  
+			<div class="form-container">
+				<ui:repeat value="#{relatorioQuantitativoDiscenteMBean.mapa.keySet().toArray()}" var="ies" >
+						<table>
+							<caption style="background-color: #C0C0C0" ><h:outputText value="#{ies.nomeSigla}"/></caption>									
+							<tbody>
+						
+								<ui:repeat value="#{relatorioQuantitativoDiscenteMBean.mapa.get(ies).keySet().toArray()}" var="programa" >
+									<tr style="border-top: thin;border-top-style: solid;border-bottom: thin;border-bottom-style: solid;" >
+										<td  colspan="3">
+											<b><h:outputText value="#{programa.descricao}: "/></b>																																
+										</td>
+									</tr>
+									
+									<ui:repeat value="#{relatorioQuantitativoDiscenteMBean.mapa.get(ies).get(programa).keySet().toArray()}" var="grau" >
+										
+										<tr>
+											<td style="width: 1%" > </td>
+											<td style="border: thin;" colspan="3">
+												<b><h:outputText value="#{grau.denominacao}: "/></b>																															
+											</td>
+										</tr>
+										
+											<ui:repeat value="#{relatorioQuantitativoDiscenteMBean.mapa.get(ies).get(programa).get(grau).keySet().toArray()}" var="situacao" >
+												<tr>
+													<td style="width: 5%" colspan="2" > </td>
+													<td style="border: thin;" colspan="3">
+														<b><h:outputText value="#{situacao.denominacao}: "/></b>
+														<h:outputText value="#{relatorioQuantitativoDiscenteMBean.mapa.get(ies).get(programa).get(grau).get(situacao)}"/>																																
+													</td>
+												</tr>
+											</ui:repeat>
+									</ui:repeat>
+								</ui:repeat>
+ 							</tbody>
+ 							<tr>
+								<td colspan="3" style="text-align: right;border: thin;">
+									<b><h:outputText value="Total: #{relatorioQuantitativoDiscenteMBean.totalPorIes.get(ies)}"/></b>																																
+								</td>
+							</tr> 
+						</table>
+				</ui:repeat>
+				<br/>
+				<table>
+					<tbody>
+						<tr>
+							<td colspan="3" style="text-align: right;" >
+								<b><h:outputText value="Total Geral: #{relatorioQuantitativoDiscenteMBean.total}"/></b>																																
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>	
+		</ui:define>
+	</ui:composition>
+</html>

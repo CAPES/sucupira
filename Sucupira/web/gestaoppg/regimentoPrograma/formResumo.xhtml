@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:navigationTabsButtons="http://java.sun.com/jsf/composite/navigationTabsButtons">
+
+	<ui:composition template="/gestaoppg/regimentoPrograma/template/baseCadastroRegimentoPrograma.xhtml">
+	
+		<ui:define name="navigationTabs">
+			<navigationTabsButtons:navigationTabs nrAbaAtual="3" managedBean="#{regimentoInternoProgramaMBean}" />
+		</ui:define>
+	
+		<ui:define name="formContent">
+		
+			<div class="form-container">
+			
+				<div class="titulo-demonstrativo">Dados Gerais</div>
+			
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputLabel value="Assunto:" /></b>
+					</div>
+					
+					<div class="form-grid-1">
+						<h:outputText value="#{regimentoInternoProgramaMBean.obj.assunto}" />
+					</div>
+				</div>
+			
+				<div class="form-container">
+					<div class="form-grid-1" style="width: 10%;">
+						<b><h:outputLabel value="Ano base:" /></b>
+					</div>
+					
+					<div class="form-grid-1">
+						<h:outputText value="#{regimentoInternoProgramaMBean.obj.anoBase}" />
+					</div>
+				</div>
+			
+			</div>
+			
+			<br />
+			
+			<div class="form-container">
+			
+				<div class="titulo-demonstrativo">Documentos</div>
+			
+				<table class="listagem" >
+					<thead>
+						<tr>
+							<th>Nome</th>
+							<th>Tipo do Documento</th>
+							<th width="15%">Utilizado na Avaliação?</th>
+						</tr>
+					</thead>
+					
+					<c:forEach var="d" items="#{regimentoInternoProgramaMBean.documentos}">
+						<tr>
+							<td>
+								<h:outputText value="#{d.arquivo.nome}" escape="false"/>
+							</td>
+							
+							<td>
+								<h:outputText value="#{d.tipoDocumento.nome}" escape="false"/>
+							</td>
+							
+							<td>
+								<h:outputText rendered="#{d.documentoAvaliacao}" value="SIM"/>
+								<h:outputText rendered="#{!d.documentoAvaliacao}" value="NÃO"/>
+							</td>
+							
+						</tr>
+					</c:forEach>
+				</table>
+			
+			</div>
+		
+			<br />
+		
+			<div class="form-container">
+			
+				<div class="titulo-demonstrativo">Programas</div>
+			
+				<div class="form-container">
+					
+					<rich:collapsiblePanel id="painelAssociados" expanded="false"  header="Programas (#{regimentoInternoProgramaMBean.programasAssociados.size()})">
+					
+						<rich:dataTable id="listaProgramasAssociados" styleClass="listagem" var="programa" value="#{regimentoInternoProgramaMBean.programasAssociados}"
+							rows="50" >
+						
+							<h:column>
+								<f:facet name="header">
+									Programa
+								</f:facet>
+								<h:outputText value="#{programa.descricao}" />
+							</h:column>
+						
+							<h:column>
+								<f:facet name="header">
+									Instituição de Ensino
+								</f:facet>
+								<h:outputText value="#{programa.iesPrincipal.sgInstituicaoEnsino}" />
+							</h:column>
+						
+							<h:column>
+								<f:facet name="header">
+									Área de Avaliação
+								</f:facet>
+								<h:outputText value="#{programa.areaConhecimento.areaAvaliacao.nome}"/>
+							</h:column>
+							
+							<h:column>
+								<f:facet name="header">
+									Área Básica
+								</f:facet>
+								<h:outputText value="#{programa.areaConhecimento.nome}" />
+							</h:column>
+						
+							<h:column>
+								<f:facet name="header">
+									Modalidade
+								</f:facet>
+								<h:outputText value="#{programa.modalidade.nome}" />
+							</h:column>
+							
+							<h:column>
+								<f:facet name="header">
+									Situação do Programa
+								</f:facet>
+								<h:outputText value="#{programa.situacaoPrograma.tipoSituacao.denominacao}" />
+							</h:column>
+						
+							<h:column>
+								<f:facet name="header">
+								</f:facet>
+								<h:link outcome="/gestaoppg/programas/views/viewPrograma?popup=true&amp;id_programa=#{programa.id}" rel="_blank"
+										onclick="window.open(this.href, this.target, 'width=1024,height=650,scrollbars=yes,resizable=yes'); return false">
+										<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+									</h:link>
+							</h:column>
+						
+						</rich:dataTable>
+						<center>
+							<rich:dataScroller for="listaProgramasAssociados" fastStep="3"/>
+						</center>
+					</rich:collapsiblePanel>
+				</div>
+			
+			</div>
+		
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<navigationTabsButtons:navigationButtons nrAbaAtual="3" isSalvarContinuar="false" managedBean="#{regimentoInternoProgramaMBean}"/>
+		</ui:define>
+	</ui:composition>
+</html>

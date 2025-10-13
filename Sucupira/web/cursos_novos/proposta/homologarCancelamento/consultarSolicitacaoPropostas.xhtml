@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:t="http://myfaces.apache.org/tomahawk"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:cursosNovos="http://java.sun.com/jsf/composite/cursosNovos">
+
+<ui:composition template="/layout/base_portal.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Consulta de Propostas de Curso</li>
+		</sucupira:linkModulo>
+	</ui:define>
+	<ui:define name="conteudo">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						<h:outputText value="Dados da Consulta" />
+					</div>
+					<div class="form-container">
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkNumSol"
+									value="#{consultaSolCancelamentoPropostaMBean.checkNumeroAnoSolicitacao}" />
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Número/Ano Solicitação:"
+									onclick="check('form:checkNumSol')" />
+								<h:inputText id="numeroSolicitacao"
+									value="#{consultaSolCancelamentoPropostaMBean.nrSolicitacao}"
+									size="6" maxlength="6" alt="inteiro" style="width: 25%;"
+									onclick="check('form:checkNumSol')" />
+								/
+								<h:inputText id="anoSolicitacao"
+									value="#{consultaSolCancelamentoPropostaMBean.anSolicitacao}"
+									size="4" maxlength="4" alt="ano" style="width: 20%;"
+									onclick="check('form:checkNumSol')" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkNumProp"
+									value="#{consultaSolCancelamentoPropostaMBean.checkNumeroAnoProposta}" />
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Número/Ano Proposta:"
+									onclick="check('form:checkNumProp')" />
+								<h:inputText id="numeroProposta"
+									value="#{consultaSolCancelamentoPropostaMBean.nrProposta}"
+									size="6" maxlength="6" alt="inteiro" style="width: 25%;"
+									onclick="check('form:checkNumProp')" />
+								/
+								<h:inputText id="anoProposta"
+									value="#{consultaSolCancelamentoPropostaMBean.anProposta}"
+									size="4" maxlength="4" alt="ano" style="width: 20%;"
+									onclick="check('form:checkNumProp')" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkIes"
+									value="#{consultaSolCancelamentoPropostaMBean.checkInstituicaoEnsino}"/>
+							</div>
+
+							<div class="form-grid-3">
+								<h:outputLabel value="Instituição de Ensino Superior:"
+									onclick="check('form:checkIes')" />
+								<sucupira:autocomplete id="ies"
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									value="#{consultaSolCancelamentoPropostaMBean.instituicaoEnsino.nmPessoa}"
+									valueId="#{consultaSolCancelamentoPropostaMBean.instituicaoEnsino.id}"
+									onclick="check('form:checkIes')" />
+
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkPrograma"
+									value="#{consultaSolCancelamentoPropostaMBean.checkPrograma}" />
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Programa:"
+									onclick="check('form:checkPrograma')" />
+								<h:inputText onclick="check('form:checkPrograma')"
+									value="#{consultaSolCancelamentoPropostaMBean.programa.nome}" />
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkModalidade"
+									value="#{consultaSolCancelamentoPropostaMBean.checkModalidade}" />
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Modalidade:"
+									onclick="check('form:checkModalidade')" />
+								<h:selectOneMenu id="modalidade"
+									onclick="check('form:checkModalidade')"
+									value="#{consultaSolCancelamentoPropostaMBean.modalidade.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkArea" disabled="true"
+									value="#{consultaSolCancelamentoPropostaMBean.checkAreaAvaliacao}" />
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Área de Avaliação:"
+									onclick="check('form:checkArea')" />
+								<h:selectOneMenu id="area" onclick="check('form:checkArea')"
+									value="#{consultaSolCancelamentoPropostaMBean.areaAvaliacao.id}">
+									<f:selectItems value="#{consultaSolCancelamentoPropostaMBean.areasAvaliacao}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+                        <div class="form-container">
+                            <div class="form-grid-1" style="width: 3%;">
+                          	  <br/>
+                          	  <h:selectBooleanCheckbox id="checkCalendario" value="#{consultaSolCancelamentoPropostaMBean.checkCalendario}"/>
+                            </div>
+                            <div class="form-grid-2">
+                          	  <h:outputLabel value="Calendário:" onclick="check('form:checkCalendario')"/>
+                              <h:selectOneMenu id="calendario" onchange="check('form:checkCalendario')"
+                                  value="#{consultaSolCancelamentoPropostaMBean.calendarioEvento.id}">
+                            	  <f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+                            	  <f:selectItems value="#{consultaSolCancelamentoPropostaMBean.calendarios}"/>
+                            	  <f:ajax event="change" execute="@this"/>
+                              </h:selectOneMenu>
+                            </div>
+                        </div>
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkSituacao"
+									value="#{consultaSolCancelamentoPropostaMBean.checkSituacaoSolicitacao}" />
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Situação da Proposta:"
+									onclick="check('form:checkSituacao')" />
+								<h:selectOneMenu id="situacao"
+									value="#{consultaSolCancelamentoPropostaMBean.situacaoSolicitacao}"
+									onchange="check('form:checkSituacao')"
+									>
+									<f:selectItem itemLabel=" SELECIONE " itemValue="0" />
+									<f:selectItems value="#{consultaSolCancelamentoPropostaMBean.situacoes}" />
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br />
+								<h:selectBooleanCheckbox id="checkPeriodo"
+									value="#{consultaSolCancelamentoPropostaMBean.checkPeriodoSol}"/>
+							</div>
+							<div class="form-grid-2">
+								<h:outputLabel value="Período da Solicitação:"
+									onclick="check('form:checkPeriodo')" />
+								<rich:calendar converter="dateConverter"  id="dataInicio" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							        	value="#{consultaSolCancelamentoPropostaMBean.inicioPeriodoSol}" enableManualInput="true" title="Início"
+							        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');" onclick="check('form:checkPeriodo')"/>
+							        	a
+					        	<rich:calendar converter="dateConverter"  id="dataFim" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							        	value="#{consultaSolCancelamentoPropostaMBean.fimPeriodoSol}" enableManualInput="true" title="Fim"
+							        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');" onclick="check('form:checkPeriodo')"/>
+							</div>
+						</div>
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton styleClass="btn" id="consultar"
+									value="Consultar" style="width: 15%;"
+									action="#{consultaSolCancelamentoPropostaMBean.consultarPropostas}">
+								</h:commandButton>
+								<h:commandButton id="cancelar" styleClass="btn"
+									style="width: 15%;" value="Cancelar"
+									action="#{consultaSolCancelamentoPropostaMBean.cancelar}"
+									onclick="if(!cancelarOperacao()) return false" />
+							</div>
+						</div>
+					</div>
+					<h:panelGroup
+						rendered="#{not empty consultaSolCancelamentoPropostaMBean.listaSolCancelamentoProposta}">
+						<br />
+  		        		<div class="conteudo-painel redirectResult">
+      						<h:dataTable id="listagemProposta" styleClass="listagem"
+      							value="#{consultaSolCancelamentoPropostaMBean.listaSolCancelamentoProposta}"
+      							var="sol">
+      							<f:facet name="caption">
+      								Solicitações
+      							</f:facet>
+      
+      							<h:column>
+      								<f:facet name="header">
+      									<h:outputLabel value="Nº/Ano da Solicitacao" />
+      								</f:facet>
+      								<h:outputText value="#{sol.numeroAno}" />
+      							</h:column>
+      
+      							<h:column>
+      								<f:facet name="header">
+      									<h:outputLabel value="Nº/Ano da Proposta" />
+      								</f:facet>
+      								<h:outputText value="#{sol.propostaPrograma.numeroAno}" />
+      							</h:column>
+      
+      							<h:column>
+      								<f:facet name="header">
+      									<h:outputLabel value="Programa" />
+      								</f:facet>
+      								<h:outputText value="#{sol.propostaPrograma.descricaoPrograma}" />
+      							</h:column>
+      
+      							<h:column>
+      								<f:facet name="header">
+      									<h:outputLabel value="Instituição de Ensino" />
+      								</f:facet>
+      								<h:outputText
+      									value="#{sol.propostaPrograma.intituicaoEnsino.instituicao.nomeSigla}" />
+      							</h:column>
+      
+      							<h:column>
+      								<f:facet name="header">
+      									<h:outputLabel value="Área de Avaliação" />
+      								</f:facet>
+      								<h:outputText value="#{sol.propostaPrograma.areaAvaliacao.nome}" />
+      							</h:column>
+      
+      							<h:column>
+      								<f:facet name="header">
+      									<h:outputLabel value="Modalidade" />
+      								</f:facet>
+      								<h:outputText value="#{sol.propostaPrograma.modalidade.nome}" />
+      							</h:column>
+      
+      							<h:column>
+      								<f:facet name="header">
+      									<h:outputLabel value="Situação" />
+      								</f:facet>
+      								<h:outputText value="#{sol.situacaoAtualSolicitacao.descricaoStatus}" /> 
+      							</h:column>
+      							<h:column>
+      								<f:facet name="header">
+      									<h:outputLabel value="Data da Solicitação" />
+      								</f:facet>
+      								<h:outputText value="#{sol.dataSolicitacao}" /> 
+      							</h:column>
+      
+      							<h:column>
+      								<h:commandLink action="#{consultaSolCancelamentoPropostaMBean.visualizar(sol)}" >
+      									<h:graphicImage id="lupa" url="/images/lupa.png"
+      										alt="Visualizar" title="Visualizar" width="16px;"
+      										height="16px;" />
+      								</h:commandLink>
+      							</h:column>
+      							
+      						</h:dataTable>
+  
+  						<sucupira:paginacaoListagem
+  							metodoCarregamentoDados="#{consultaSolCancelamentoPropostaMBean.carregarDadosListagem}"
+  							valueMBean="#{consultaSolCancelamentoPropostaMBean.componentePaginacao}"
+  							reRender="form:listagemProposta" />
+                        </div>
+					</h:panelGroup>
+				</div>
+			</div>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

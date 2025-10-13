@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			<h2>Relatório de Pareceres de Triagem</h2>
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+					<b><h:outputText value="Total de propostas: #{relatorioParecerTriagemMBean.listaPendencias.size()}"/></b>
+				</div>
+			</div>
+			<br />
+			<c:forEach items="#{relatorioParecerTriagemMBean.listaPendencias}" var="pendencia">
+				<table style="border-bottom: 1px solid #000000;">
+					
+					<tr>
+						<td colspan="5">
+							<table>
+								<caption class="titulo cinza">Dados da Proposta</caption>
+							</table>
+						</td>
+					</tr>
+					
+					<tr>
+						<td style="width: 23%"><b><h:outputText value="Número/Ano:"/></b></td>
+						<td colspan="4"><h:outputText value="#{pendencia.proposta.numeroAno}"/></td>
+					</tr>
+					<tr>
+						<td><b><h:outputText value="Instituição de Ensino:"/></b></td>
+						<td colspan="4"><h:outputText value="#{pendencia.proposta.intituicaoEnsino.instituicao.nmPessoa}"/></td>
+					</tr>
+					<tr>
+						<td><b><h:outputText value="Programa:"/></b></td>
+						<td colspan="4">
+							<h:outputText value="#{pendencia.proposta.descricaoPrograma}" />
+						</td>
+					</tr>
+					<tr>
+						<td><b><h:outputText value="Área Básica de Destino:"/></b></td>
+						<td colspan="4"><h:outputText value="#{pendencia.proposta.areaConhecimento.nome}"/></td>
+					</tr>
+					<tr>
+						<td><b><h:outputText value="Área de Avaliação de Destino:"/></b></td>
+						<td colspan="4"><h:outputText value="#{pendencia.proposta.areaAvaliacao.nome}"/></td>
+					</tr>
+					<tr>
+						<td><b><h:outputText value="Coordenador:"/></b></td>
+						<td colspan="4"><h:outputText value="#{pendencia.proposta.pessoa.nmPessoa}"/></td>
+					</tr>
+					<tr>
+						<td><b><h:outputText value="Situação:"/></b></td>
+						<td colspan="4"><h:outputText value="#{pendencia.proposta.situacao.tipo.nome}"/></td>
+					</tr>
+					<tr><td><br /></td></tr>
+					<tr>
+						<td colspan="4">
+							<table style="padding-top: 5%;padding-bottom: 5%;">
+								<caption>Parecer da Triagem</caption>
+								<tr><td><br /></td></tr>
+								<tr>
+									<td width="23%"><b><h:outputText value="Área Básica de Origem:"/></b></td>
+									<td colspan="4"><h:outputText value="#{pendencia.areaConhecimentoAtual.nome}"/></td>
+								</tr>
+								<tr>
+									<td><b><h:outputText value="Área de Avaliação de Origem:"/></b></td>
+									<td colspan="4"><h:outputText value="#{pendencia.areaConhecimentoAtual.areaAvaliacao.nome}"/></td>
+								</tr>
+								<tr>
+									<td><b><h:outputText value="Parecer:"/></b></td>
+								</tr>
+								<tr>
+									<td colspan="4" align="justify" ><h:outputText value="#{pendencia.justificativa}"/></td>
+								</tr>
+								<tr><td><br /></td></tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+				<br />
+			</c:forEach>
+
+			<br/>
+		</ui:define>
+	</ui:composition>
+</html>

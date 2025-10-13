@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Qualis Artístico</li>
+				<li>Liberar Acesso à Comissão</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="form-container">
+							<div class="titulo_cinza" style="width:24%;">
+								(1)Evento			
+							</div>
+							<div class="titulo_cinza" style="width:24%">
+								(2)Produção
+							</div>
+							<div class="titulo_azul" style="width:24%">
+								(3)Comissão
+							</div>							
+							<div class="titulo_cinza" style="width:25%;">
+								(4)Resumo			
+							</div>		
+						</div>
+					
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+					
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="subTipos" value="Subtipos:"/>
+								<h:selectOneMenu id="subTipos" label="subtipos" value="#{acessoComissaoProducaoMBean.subtipoSelecionado.id}">									
+									<f:selectItems value="#{acessoComissaoProducaoMBean.subtiposComboSelecionados}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<br/>	
+				
+						<h:panelGroup id="panelComissao" layout="block" rendered="#{not empty acessoComissaoProducaoMBean.comissao}"> 
+					
+							<table class="listagem tablesorter" >
+								<caption>Comissão</caption>
+								<thead>
+									<tr>
+										<th class="noSorter">
+											<h:selectBooleanCheckbox onclick="checkAll(this, 'consultor')"/>
+										</th>
+										<th>Consultor</th>
+										<th>Instituição de Ensino</th>
+									</tr>
+								</thead>
+								<tbody>
+									<ui:repeat var="c" value="#{acessoComissaoProducaoMBean.comissao}">
+										<tr>
+											<td>
+												<h:selectBooleanCheckbox styleClass="consultor" value="#{c.acesso}" checked="#{c.acesso}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{c.relacionamento.pessoa.nmPessoa}"/>
+											</td>
+											
+											<td>
+												<h:outputText value="#{c.relacionamento.superPapel.pessoa.nomeSigla}"/>
+											</td>
+										</tr>
+									</ui:repeat>
+								</tbody>
+							</table>
+							<sucupira:paginacao  valueMBean="#{acessoComissaoProducaoMBean}" reRender="panelComissao" />
+							<br />
+							<div class="form-grid-4" align="center">							
+								<h:commandButton styleClass="btn"  value="Associar" style="width: 15%;"
+									alt="Associar" title="Associar"
+									action="#{acessoComissaoProducaoMBean.associarConsultores}"/>
+							</div>
+							<br />					
+						</h:panelGroup>
+				
+						<h:panelGroup id="associados" layout="block" rendered="#{not empty acessoComissaoProducaoMBean.associacoes}" >
+							<div class="area-legendas">
+								<span>
+			        				<h:outputText value="Legenda:"/>
+			        			</span>							
+								<span>
+									<h:graphicImage value="/images/remover.png"/>: Remover
+								</span>
+							</div>
+							<div class="form-container">
+								<div class="titulo">Comissão</div>				
+								
+								<table width="100%">												
+									<tbody>
+										<ui:repeat var="a" value="#{acessoComissaoProducaoMBean.associacoes.keySet().toArray()}">
+											<tr>
+												<td>										
+													<rich:collapsiblePanel header="#{a.nome}" switchType="client" expanded="false" >																								
+														<div class="form-container">
+															<div class="form-grid-4">
+																<table width="100%" class="listagem" >
+																	<thead>
+																		<tr>									
+																			<th>Consultor</th>
+																			<th>Instituição de Ensino</th>
+																			<th class="noSorter"></th>
+																		</tr>
+																	</thead>
+																	<tbody>
+																	 	<ui:repeat var="c" value="#{acessoComissaoProducaoMBean.associacoes.get(a)}">
+																			<tr>																							
+																				<td>
+																			 		<h:outputText value="#{c.consultor.relacionamento.pessoa.nmPessoa}"/>  
+																				</td>													
+																				<td>
+																					<h:outputText value="#{c.consultor.relacionamento.superPapel.pessoa.nomeSigla}"/>
+																				</td>
+																				<td style="width: 3%">																																									
+																					<h:commandLink id="remover" action="#{acessoComissaoProducaoMBean.removerConsultor(a, c)}" 
+																						onclick="if(!removerInformacao()) return false">
+																						<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+																					</h:commandLink>																			
+																				</td>
+																			</tr>										
+																		</ui:repeat>  
+																	</tbody>
+																</table>
+															</div>	
+														</div>
+														<br />
+													</rich:collapsiblePanel>											
+												</td>
+												<td style="width: 3%">																																	
+													<h:commandLink id="remover" action="#{acessoComissaoProducaoMBean.removerSubtipo(a)}" 
+														onclick="if(!removerInformacao()) return false">
+														<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+													</h:commandLink>																					
+												</td>										
+											</tr>							
+										</ui:repeat>
+									</tbody>
+								</table>
+							</div>
+						</h:panelGroup>
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-4" align="center">
+						<h:commandButton styleClass="btn" id="btnVoltar" value="&lt; Voltar" style="width: 15%;"
+							action="#{acessoComissaoProducaoMBean.voltarProducoes}"/>
+						<h:commandButton styleClass="btn" id="btnCancelar2" value="Cancelar" action="#{acessoComissaoProducaoMBean.cancelar}" 
+							immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false"/>							
+						<h:commandButton styleClass="btn" id="avancar" style="width: 15%;"
+							value="Avançar &gt;" action="#{acessoComissaoProducaoMBean.avancarResumo}"/>
+					</div>									
+				</div>
+			</h:form>			
+		</ui:define>
+	</ui:composition>
+</html>

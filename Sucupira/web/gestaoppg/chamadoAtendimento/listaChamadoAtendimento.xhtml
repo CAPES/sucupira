@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Chamado de Atendimento</li>
+				<li>Listar/Alterar</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				 <div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="btnAbrirChamado"  action="#{chamadoAtendimentoMBean.preCadastrar}">
+							<h:graphicImage value="/images/adicionar.png" alt="Abrir Chamado de Atendimento" title="Abrir Chamado de Atendimento"/>  Abrir Chamado de Atendimento
+						</h:commandLink>
+					</div>
+				</div> 
+				
+	        	<div class="grid_16 painel azul">
+	        		<div class="conteudo-painel">
+	        		
+	        			<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkAssunto" value="#{chamadoAtendimentoMBean.checkAssunto}"/>
+							</div>
+							<div class="form-grid-3">
+								<h:outputLabel value="Assunto:" onclick="check('form:checkAssunto')"/>
+								<h:inputText maxlength="255" id="assunto" label="Assunto" onclick="check('form:checkAssunto')"
+									value="#{chamadoAtendimentoMBean.assunto}"/>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkTipo" value="#{chamadoAtendimentoMBean.checkTipo}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Tipo do Chamado:" onclick="check('form:checkTipo')"/>
+								<h:selectOneMenu id="tipo" onchange="check('form:checkTipo')"
+									value="#{chamadoAtendimentoMBean.idTipo}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{chamadoAtendimentoMBean.comboTipo}"/>
+								</h:selectOneMenu>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPeriodo" value="#{chamadoAtendimentoMBean.checkPeriodo}"/>
+							</div>
+							
+							<div class="form-grid-2"  onclick="check('form:checkPeriodo')">
+								<h:outputLabel value="Período do Envio:" onclick="check('form:checkPeriodo')"/>
+								<rich:calendar converter="dateConverter"  id="periodoInicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{chamadoAtendimentoMBean.dataInicial}" 
+						        	enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+					        	a
+					        	<rich:calendar converter="dateConverter"  id="periodoFinal" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+						        	value="#{chamadoAtendimentoMBean.dataFinal}" 
+						        	enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkSituacao" value="#{chamadoAtendimentoMBean.checkSituacao}"/>
+							</div>
+							<div class="form-grid-1">
+								<h:outputLabel value="Situação:" onclick="check('form:checkSituacao')"/>
+								<h:selectOneMenu id="situacao" onchange="check('form:checkSituacao')"
+									value="#{chamadoAtendimentoMBean.idSituacao}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{chamadoAtendimentoMBean.comboSituacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div> 
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+									action="#{chamadoAtendimentoMBean.consultar}" style="width: 15%;"/>																			
+								<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{chamadoAtendimentoMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+		        		
+						<h:panelGroup layout="block" rendered="#{not empty chamadoAtendimentoMBean.chamados}">
+							<br/>
+		        			<div class="area-legendas">
+		        				<span>
+		        					<h:outputText value="Legenda:"/>
+		        				</span>
+								<span>
+									<h:graphicImage value="/images/lupa.png"/>: Visualizar
+								</span>
+								<span>
+									<h:graphicImage value="/images/alterar.png" />: Alterar
+								</span>
+								<span>
+									<h:graphicImage value="/images/remover.png" />: Remover
+								</span>
+							</div>
+							
+							<br/>
+							
+							<div class="titulo listagem">
+								Chamadas de Atendimento
+							</div>
+							
+							<div class="form-container">
+			        			<rich:dataTable id="regimesLetivos" style="width: 100%;" styleClass="listagem tablesorter"
+			        				value="#{chamadoAtendimentoMBean.chamados}" var="c">
+			        													
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Assunto"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{c.assunto}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Tipo do Chamado"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{c.tipo.nome}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Data do Envio"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{c.primeiraSituacao.dataSituacao}">
+											<f:convertDateTime pattern="dd/MM/yyyy"/>
+										</h:outputText>
+									</rich:column>
+									
+									<rich:column style="text-align: left;">
+										<f:facet name="header">
+											<div align="left">
+												<h:outputText value="Situação"/>
+											</div>
+										</f:facet>
+										<h:outputText value="#{chamadoAtendimentoMBean.getDescricaoSituacao(c.situacaoAtual.situacao)}" />
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:link outcome="/gestaoppg/chamadoAtendimento/viewChamadoAtendimento?popup=true&amp;idChamadoAtendimento=#{c.id}" rel="_blank" 
+											onclick="window.open(this.href, this.target, 'width=1024,height=600,scrollbars=yes,resizable=yes'); return false">
+											<h:graphicImage value="/images/lupa.png" alt="Visualizar" title="Visualizar"/>
+										</h:link>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:commandLink action="#{chamadoAtendimentoMBean.preAlterarChamado()}" rendered="#{c.situacaoAtual.aberto}">
+											<h:graphicImage value="/images/alterar.png" alt="Alterar" title="Alterar" />
+											<f:param name="idChamadoAtendimento" value="#{c.id}"/>
+										</h:commandLink>
+										
+										<h:graphicImage value="/images/alterar_off.png" alt="Alterar" title="Alterar"  
+													rendered="#{!c.situacaoAtual.aberto}"/>
+									</rich:column>
+									
+									<rich:column style="text-align: center; width: 1%;" headerClass="noSorter">
+										<h:commandLink action="#{chamadoAtendimentoMBean.removerChamado()}" 
+											onclick="if(!removerInformacao()) return false" rendered="#{c.situacaoAtual.aberto}">
+											<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover"/>
+											<f:param name="idChamadoAtendimento" value="#{c.id}"/>
+										</h:commandLink>
+										
+										<h:graphicImage value="/images/remover_off.png" alt="Remover" title="Remover" 
+													rendered="#{!c.situacaoAtual.aberto}"/>
+									</rich:column>
+								</rich:dataTable>
+					        </div>
+				        </h:panelGroup>
+	        		</div>
+	        	</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

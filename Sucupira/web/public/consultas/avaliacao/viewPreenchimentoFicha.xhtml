@@ -1,0 +1,771 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:a4j="http://richfaces.org/a4j"
+  xmlns:rich="http://richfaces.org/rich"
+  xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+<ui:composition template="/layout/public/base_publica_geral.xhtml">
+
+  <ui:define name="pos_barra_topo">
+    <div class="container-fluid" id="cabecalho">
+      <div class="row">
+        <div class="col-sm-8 col-md-8 col-lg-9">
+          <h1 class="logo logo-img">
+            <a>Plataforma Sucupira</a>
+          </h1>
+        </div>
+      </div>
+    </div>
+  </ui:define>
+
+  <ui:define name="conteudo-relatorio">
+    <h:form id="form">
+      #{consultaPublicaFichaAvaliacaoMBean.visualizar()}
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="conteudo-container">
+            <h1>Ficha de Avaliação de Programas Acadêmicos</h1>
+            <div class="conteudo">
+              <fieldset>
+              
+                <div class="row">
+                  <div class="col-md-2">
+	   		        <label class="control-label">Instituição de Ensino Superior:</label>
+                  </div>
+                  <div class="col-md-10">
+	   		        <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.instituicaoEnsino}" />
+	   		      </div>
+   		        </div>
+              
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Programa:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.nomePrograma}" />
+                  </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Modalidade:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.modalidade}"/>
+                  </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Área de Avaliação:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.areaAvaliacao}"/>
+                  </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Área Básica:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.fichaPrograma.programa.areaConhecimento.nome}"/>
+                  </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Período de Avaliação:</label>
+                  </div>
+                  <div class="col-md-10">
+                    <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.ficha.etapa.periodoAvaliacao.nmPeriodoAvaliacao}"/>
+                  </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-2">
+                    <label class="control-label">Data da Publicação (Avaliação):</label>
+                  </div>
+                  <div class="col-md-10">
+    				<h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.dataDisponivel}">
+    			      <f:convertDateTime pattern="dd/MM/yyyy"/>
+    			    </h:outputText>
+                  </div>
+                </div>
+                
+                <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                  <div class="row">
+                    <div class="col-md-2">
+                      <label class="control-label">Data da Publicação (Reconsideração):</label>
+                    </div>
+                    <div class="col-md-10">
+      				  <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.dataDisponivel}">
+                        <f:convertDateTime pattern="dd/MM/yyyy"/>
+                      </h:outputText>
+                    </div>
+                  </div>
+                </h:panelGroup>
+                
+                <div class="row">
+                  <div class="col-md-12 col-xs-12">
+                    <h3>Cursos</h3>
+                    <table class="table table-bordered table-responsive">
+                      <thead>
+                        <tr>
+                          <th colspan="3"></th>
+                          <h:panelGroup rendered="#{not empty consultaPublicaFichaAvaliacaoMBean.anosCursoConceito}">
+                            <th colspan="#{consultaPublicaFichaAvaliacaoMBean.anosCursoConceito.size()}" style="text-align: center;"> Notas por Ano</th>
+                          </h:panelGroup>
+                        </tr>
+                        <tr>
+                          <th>Nome</th>
+                          <th>Nível</th>
+                          <th>Situação</th>
+                          <h:panelGroup rendered="#{not empty consultaPublicaFichaAvaliacaoMBean.anosCursoConceito}">
+                            <ui:repeat value="#{consultaPublicaFichaAvaliacaoMBean.anosCursoConceito}" var="ano">
+                              <td><b><h:outputText value="#{ano}" /></b></td>
+                            </ui:repeat>
+                          </h:panelGroup>
+                          <h:panelGroup rendered="#{empty consultaPublicaFichaAvaliacaoMBean.anosCursoConceito}">
+                            <td>Conceitos por Ano</td>
+                          </h:panelGroup>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <ui:repeat value="#{consultaPublicaFichaAvaliacaoMBean.obj.programa.cursos}" var="c">
+                          <tr>
+							<td><h:outputText value="#{c.nome}" /></td>
+							<td><h:outputText value="#{c.grauAcademico.nome}" /></td>
+							<td><h:outputText value="#{c.situacaoCurso.tipoSituacao.denominacao}" /></td>
+                            <ui:repeat value="#{consultaPublicaFichaAvaliacaoMBean.anosCursoConceito}" var="ano">
+                              <td>
+								<h:outputText value="#{c.anoConceito[ano].csConceito}" rendered="#{c.anoConceito.containsKey(ano)}" />
+								<h:outputText value=" - " rendered="#{!c.anoConceito.containsKey(ano)}"/>
+                              </td>
+                            </ui:repeat>
+                            <h:panelGroup rendered="#{empty consultaPublicaFichaAvaliacaoMBean.anosCursoConceito}">
+                              <td>-</td>
+                            </h:panelGroup>
+                          </tr>
+                        </ui:repeat>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-12">
+                    <rich:collapsiblePanel header="QUESITOS" switchType="client" expanded="false">
+                      <ui:repeat value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQuesitos}" var="preenchimentoQuesito">
+                        <h4><h:outputText value="#{preenchimentoQuesito.quesito.quesito.nome}"/></h4>
+                        <table class="table table-responsive table-bordered">
+                          <thead>
+                            <tr>
+                              <th>Itens de Avaliação</th>
+                              <th style="text-align: center"> Peso</th>
+                              <th style="text-align: center">Avaliação</th>
+                              <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                <th style="text-align: center"> Reconsideração</th>
+                              </h:panelGroup>
+                             </tr>
+                          </thead>
+                          <tbody>
+                            <ui:repeat value="#{preenchimentoQuesito.preenchimentoItens}" var="item">
+                              <tr>
+                                <td><h:outputText value="#{item.itemQuesito.itemQuesito.nome}"/></td>
+                                <td style="text-align: center">
+                                  <h:outputText value="#{item.itemQuesito.peso}" rendered="#{item.itemQuesito.peso > 0}"/>
+                                  <h:outputText value=" - " rendered="#{item.itemQuesito.peso == 0}"/>
+                                </td>
+                                <td style="text-align: center"><h:outputText value="#{item.avaliacao.nome}"/></td>
+                                <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                  <td style="text-align: center"><h:outputText value="#{item.avaliacaoReconsideracao.nome}"/></td>
+                                </h:panelGroup>
+                              </tr>
+                            </ui:repeat>
+                          </tbody>
+                        </table>
+                        <br/>
+                        
+                        <table class="table table-responsive table-bordered">
+                          <thead>
+                            <tr>
+                              <th></th>
+                              <th style="text-align: center">Avaliação</th>
+                              <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                <th style="text-align: center">Reconsideração</th>
+                              </h:panelGroup>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td><h:outputText value="Conceito da Comissão"/></td>
+                              <td style="text-align: center"><h:outputText value="#{preenchimentoQuesito.conceitoComissao.nome}"/></td>
+                              <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                <td style="text-align: center"><h:outputText value="#{preenchimentoQuesito.conceitoReconsideracao.nome}"/></td>
+                              </h:panelGroup>
+                            </tr>
+                          </tbody>
+                        </table>
+                        
+                        <div class="row">
+                          <div class="col-md-12">
+                            <b><h:outputText value="Apreciação da Avaliação:"/></b>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-md-12" style="text-align: justify;">
+                            <h:outputText value="#{preenchimentoQuesito.apreciacao}"/>
+                          </div>
+                        </div>
+                        <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                          <div class="row">
+                            <div class="col-md-12">
+                              <b><h:outputText value="Apreciação da Reconsideração:"/></b>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-12" style="text-align: justify;">
+                              <h:outputText value="#{preenchimentoQuesito.apreciacaoReconsideracao}"/>
+                            </div>
+                          </div>
+                        </h:panelGroup>
+                      </ui:repeat>
+                    </rich:collapsiblePanel>
+                  </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-12">
+                    <rich:collapsiblePanel header="QUALIDADE DE DADOS DO COLETA" switchType="client" expanded="false">
+                      <table class="table table-responsive table-bordered">
+                        <thead>
+                          <tr>
+                            <th>Quesitos de Avaliação</th>
+                            <th style="text-align: center">Peso</th>
+                            <th style="text-align: center">Avaliação</th>
+                            <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                              <th>Reconsideração</th>
+                            </h:panelGroup>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <ui:repeat value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQualidade}" var="preenchimentoQualidade">
+                            <tr>
+                              <td><h:outputText value="#{preenchimentoQualidade.quesitoFicha.nome}"/></td>
+                              <td style="text-align: center">
+                                <h:outputText value="#{preenchimentoQualidade.quesito.peso}" rendered="#{preenchimentoQualidade.quesito.peso > 0}"/>
+                                <h:outputText value=" - " rendered="#{preenchimentoQualidade.quesito.peso == 0}"/>
+                              </td>
+                              <td style="text-align: center"><h:outputText value="#{preenchimentoQualidade.conceitoComissao.nome}"/></td>
+                              <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                <td style="text-align: center"><h:outputText value="#{preenchimentoQualidade.conceitoReconsideracao.nome}"/></td>
+                              </h:panelGroup>
+                            </tr>
+                          </ui:repeat>
+                        </tbody>
+                      </table>
+                      <br/>
+                        
+                      <table class="table table-responsive table-bordered">
+                        <thead>
+                          <tr>
+                            <th></th>
+                            <th style="text-align: center">Avaliação</th>
+                            <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                              <th style="text-align: center">Reconsideração</th>
+                            </h:panelGroup>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td><h:outputText value="Conceito da Comissão"/></td>
+                            <td style="text-align: center"><h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.conceitoQualidade.nome}"/></td>
+                            <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                              <td style="text-align: center"><h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.conceitoQualidade.nome}"/></td>
+                            </h:panelGroup>
+                          </tr>
+                        </tbody>
+                      </table>
+                      
+                      <div class="row">
+                        <div class="col-md-12">
+                          <b><h:outputText value="Apreciação da Avaliação:"/></b>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-12" style="text-align: justify;">
+                          <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.qualidadeDados}"/>
+                        </div>
+                      </div>
+                      <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                        <div class="row">
+                          <div class="col-md-12">
+                            <b><h:outputText value="Apreciação da Reconsideração:"/></b>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-md-12" style="text-align: justify;">
+                            <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.qualidadeDados}" />
+                          </div>
+                        </div>
+                      </h:panelGroup>
+                    </rich:collapsiblePanel>
+                  </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-12">
+                    <rich:collapsiblePanel header="NOTA FINAL" switchType="client" expanded="false">
+                      <table class="table table-responsive table-bordered">
+                        <thead>
+                          <tr>
+                            <th>Quesitos de Avaliação</th>
+                            <th style="text-align: center">Peso</th>
+                            <th style="text-align: center">Avaliação</th>
+                            <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                              <th style="text-align: center">Reconsideração</th>
+                            </h:panelGroup>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <ui:repeat value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQuesitos}" var="preenchimentoQuesito">
+                            <tr>
+                              <td><h:outputText value="#{preenchimentoQuesito.quesito.quesito.nome}"/></td>
+                              <td style="text-align: center">
+                                <h:outputText value="#{preenchimentoQuesito.quesito.peso}" rendered="#{preenchimentoQuesito.quesito.peso > 0}"/>
+                                <h:outputText value=" - " rendered="#{preenchimentoQuesito.quesito.peso == 0}"/>
+                              </td>
+                              <td style="text-align: center"><h:outputText value="#{preenchimentoQuesito.conceitoComissao.nome}"/></td>
+                              <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                <td style="text-align: center"><h:outputText value="#{preenchimentoQuesito.conceitoReconsideracao.nome}"/></td>
+                              </h:panelGroup>
+                            </tr>
+                          </ui:repeat>
+                        </tbody>
+                      </table>
+                      <br/>
+                      
+                      <table class="table table-responsive table-bordered">
+                        <thead>
+                          <tr>
+                            <th></th>
+                            <th style="text-align: center">Avaliação</th>
+                            <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                              <th style="text-align: center">Reconsideração</th>
+                            </h:panelGroup>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td><h:outputText value="Nota"/></td>
+                            <td style="text-align: center;"><h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.nota}" /></td>
+                            <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                              <td style="text-align: center;">
+                                <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestrado}" rendered="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestrado != 0}" />
+                                <h:outputText value="-" rendered="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestrado == 0}" />
+                              </td>
+                            </h:panelGroup>
+                          </tr>
+                          <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.exibiDesmembramentoCurso or consultaPublicaFichaAvaliacaoMBean.exibiDesmembramentoCursoReconsideracao}">
+                            <tr>
+                              <td><b><h:outputText value="Descredenciar curso de doutorado?" /></b></td>
+                              <td style="text-align: center;">
+                                <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.exibiDesmembramentoCurso}">
+                                  <h:outputText value="SIM" rendered="#{consultaPublicaFichaAvaliacaoMBean.fichaPrograma.desmembramentoCurso}" />
+                                  <h:outputText value="NÃO" rendered="#{!consultaPublicaFichaAvaliacaoMBean.fichaPrograma.desmembramentoCurso}" />
+                                </h:panelGroup>
+                                <h:outputText value="-" rendered="#{!consultaPublicaFichaAvaliacaoMBean.exibiDesmembramentoCurso}"/>
+                              </td>
+                              <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                <td style="text-align: center;">
+                                  <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.exibiDesmembramentoCursoReconsideracao}">
+                                    <h:outputText value="SIM" rendered="#{consultaPublicaFichaAvaliacaoMBean.fichaPrograma.desmembramentoCursoReconsideracao}" />
+                                    <h:outputText value="NÃO" rendered="#{!consultaPublicaFichaAvaliacaoMBean.fichaPrograma.desmembramentoCursoReconsideracao}" />
+                                  </h:panelGroup>
+                                  <h:outputText value="-" rendered="#{!consultaPublicaFichaAvaliacaoMBean.exibiDesmembramentoCursoReconsideracao}" />
+                                </td> 
+                              </h:panelGroup>
+                            </tr>
+                          </h:panelGroup>
+                        </tbody>
+                      </table>
+                      <br/>
+                      
+                      <div class="row">
+                        <div class="col-md-12">
+                          <b><h:outputText value="Justificativa da Avaliação:"/></b>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-12" style="text-align: justify;">
+                          <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.conceitoNota}"/>
+                        </div>
+                      </div>
+                      <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                        <div class="row">
+                          <div class="col-md-12">
+                            <b><h:outputText value="Justificativa da Reconsideração:"/></b>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-md-12" style="text-align: justify;">
+                            <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.justificativa}"/>
+                          </div>
+                        </div>
+                      </h:panelGroup>
+                    </rich:collapsiblePanel>
+                  </div>
+                </div>
+                
+                <h:panelGroup rendered="#{not empty consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQuesitosExcelencia}">
+                  <div class="row">
+                    <div class="col-md-12">
+                      <rich:collapsiblePanel header="QUESITOS DE EXCELÊNCIA" switchType="client" expanded="false">
+                        <ui:repeat value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.preenchimentoQuesitosExcelencia}" var="preenchimentoQuesitoExcelencia">
+                          <h3><h:outputText value="#{preenchimentoQuesitoExcelencia.quesito.quesito.nome}"/></h3>
+                          <table class="table table-responsive table-bordered">
+                            <thead>
+                              <tr>
+                                <th>Itens de Avaliação</th>
+                                <th style="text-align: center">Peso</th>
+                                <th style="text-align: center">Avaliação</th>
+                                <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                  <th style="text-align: center">Reconsideração</th>
+                                </h:panelGroup>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <ui:repeat value="#{preenchimentoQuesitoExcelencia.preenchimentoItens}" var="item">
+                                <tr>
+                                  <td><h:outputText value="#{item.itemQuesito.itemQuesito.nome}"/></td>
+                                  <td style="text-align: center">
+                                    <h:outputText value="#{item.itemQuesito.peso}" rendered="#{item.itemQuesito.peso > 0}"/>
+                                    <h:outputText value=" - " rendered="#{item.itemQuesito.peso == 0}"/>
+                                  </td>
+                                  <td style="text-align: center"><h:outputText value="#{item.avaliacao.nome}"/></td>
+                                  <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                    <td style="text-align: center"><h:outputText value="#{item.avaliacaoReconsideracao.nome}"/></td>
+                                  </h:panelGroup>
+                                </tr>
+                              </ui:repeat>
+                            </tbody>
+                          </table>
+                          <br/>
+                          
+                          <table class="table table-responsive table-bordered">
+                            <thead>
+                              <tr>
+                                <th></th>
+                                <th style="text-align: center">Avaliação</th>
+                                <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                  <th style="text-align: center">Reconsideração</th>
+                                </h:panelGroup>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td><b><h:outputText value="Conceito da Comissão"/></b></td>
+                                <td style="text-align: center;"><h:outputText value="#{preenchimentoQuesitoExcelencia.conceitoComissao.nome}"/></td>
+                                <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                  <td style="text-align: center;"><h:outputText value="#{preenchimentoQuesitoExcelencia.conceitoReconsideracao.nome}"/></td>
+                                </h:panelGroup>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <br/>
+                          
+                          <div class="row">
+                            <div class="col-md-12">
+                              <b><h:outputText value="Apreciação da Avaliação:"/></b>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-12" style="text-align: justify;">
+                              <h:outputText value="#{preenchimentoQuesitoExcelencia.apreciacao}"/>
+                            </div>
+                          </div>
+                          <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                            <div class="row">
+                              <div class="col-md-12">
+                                <b><h:outputText value="Apreciação da Reconsideração:"/></b>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-md-12" style="text-align: justify;">
+                                <h:outputText value="#{preenchimentoQuesitoExcelencia.apreciacaoReconsideracao}"/>
+                              </div>
+                            </div>
+                          </h:panelGroup>
+                        </ui:repeat>
+                      </rich:collapsiblePanel>
+                    </div>
+                  </div>
+                </h:panelGroup>
+                
+                <div class="row">
+                  <div class="col-md-12">
+                    <rich:collapsiblePanel header="COMPLEMENTOS" switchType="client" expanded="false">
+                      <ui:repeat var="c" value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.conteudoMetadados}">
+                        <b><h:outputText value="#{c.detalhe.nmDetalheMetadadoPrograma}"/></b>
+                        <br/>
+                        <h:panelGroup rendered="#{c.detalhe.inHabilitaConteudo}">
+                          <h:panelGroup rendered="#{not empty c.detalhe.descricao}">
+                            <h:panelGroup rendered="#{not empty c.conteudo}">
+                              <h:outputText value="Sim" />
+                              <br/><br/>
+                              <b><h:outputText value="#{c.detalhe.descricao}"/></b>
+                              <br/><br/>
+                              <div style="text-align: justify;">
+                                <h:outputText value="#{c.conteudo}"/>
+                              </div>
+                              <br/><br/>
+                            </h:panelGroup>
+                            <h:panelGroup rendered="#{empty c.conteudo}">
+                              <h:outputText value="Não" />
+                              <br/><br/>
+                            </h:panelGroup>
+                          </h:panelGroup>
+                          <h:panelGroup rendered="#{empty c.detalhe.descricao}">
+                            <h:outputText value="#{c.conteudo}"/>
+                            <br/><br/>
+                          </h:panelGroup>
+                        </h:panelGroup>
+                        <h:panelGroup rendered="#{!c.detalhe.inHabilitaConteudo}">
+                          <br/>
+                          <div style="text-align: justify;">
+                            <h:outputText value="#{c.conteudo}"/>
+                          </div>
+                        </h:panelGroup>
+                      </ui:repeat>
+                    </rich:collapsiblePanel>
+                  </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-12">
+                    <rich:collapsiblePanel header="NOTA/PARECER CTC" switchType="client" expanded="false">
+                      <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator != null}">
+                        <h3>Parecer do Primeiro Relator</h3>
+                        <table class="table table-responsive table-bordered">
+                          <thead>
+                            <tr>
+                              <th></th>
+                              <th style="text-align: center">Avaliação</th>
+                              <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                <th style="text-align: center">Reconsideração</th>
+                              </h:panelGroup>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>Nota</td>
+                              <td style="text-align: center"><h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.notaMestrado}" /></td>
+                              <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                <td style="text-align: center">
+                                  <h:outputText rendered="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.notaMestrado != 0}" 
+                                    value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.notaMestrado}" />
+                                  <h:outputText value="-" rendered="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.notaMestrado == 0}" />
+                                </td>
+                              </h:panelGroup>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <div class="row">
+                          <div class="col-md-12">
+                            <b><h:outputText value="Justificativa da Avaliação:"/></b>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-md-12" style="text-align: justify;">
+                            <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerPrimeiroRelator.texto}"/>
+                          </div>
+                        </div>
+                        <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                          <div class="row">
+                            <div class="col-md-12">
+                              <b><h:outputText value="Justificativa da Reconsideração:"/></b>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-12" style="text-align: justify;">
+                              <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerPrimeiroRelator.texto}"/>
+                            </div>
+                          </div>
+                        </h:panelGroup>
+                      </h:panelGroup>
+                      <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator != null}">
+                        <h3>Parecer do Segundo Relator</h3>
+                        <table class="table table-responsive table-bordered">
+                          <thead>
+                            <tr>
+                              <th></th>
+                              <th style="text-align: center">Avaliação</th>
+                              <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                <th style="text-align: center">Reconsideração</th>
+                              </h:panelGroup>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>Nota</td>
+                              <td style="text-align: center"><h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.notaMestrado}" /></td>
+                              <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                                <td style="text-align: center">
+                                  <h:outputText rendered="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.notaMestrado != 0}" 
+                                    value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.notaMestrado}" />
+                                  <h:outputText value="-" rendered="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.notaMestrado == 0}" />
+                                </td>
+                              </h:panelGroup>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <div class="row">
+                          <div class="col-md-12">
+                            <b><h:outputText value="Justificativa da Avaliação:"/></b>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-md-12" style="text-align: justify;">
+                            <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.parecerSegundoRelator.texto}"/>
+                          </div>
+                        </div>
+                        <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                          <div class="row">
+                            <div class="col-md-12">
+                              <b><h:outputText value="Justificativa da Reconsideração:"/></b>
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-12" style="text-align: justify;">
+                              <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.parecerSegundoRelator.texto}"/>
+                            </div>
+                          </div>
+                        </h:panelGroup>
+                      </h:panelGroup>
+                      <h3>Parecer Final</h3>
+                      <table class="table table-responsive table-bordered">
+                        <thead>
+                          <tr>
+                            <th></th>
+                            <th style="text-align: center">Avaliação</th>
+                            <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                              <th style="text-align: center">Reconsideração</th>
+                            </h:panelGroup>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Nota</td>
+                            <td style="text-align: center"><h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.notaCtc}" /></td>
+                            <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                              <td style="text-align: center">
+								<h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestradoCtc}" 
+								  rendered="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestradoCtc != 0}"/>
+								<h:outputText value="-" rendered="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.notaMestradoCtc == 0}" />
+                              </td>
+                            </h:panelGroup>
+                          </tr>
+                        </tbody>
+                        <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.exibiDesmembramentoCursoCTC or consultaPublicaFichaAvaliacaoMBean.exibiDesmembramentoCursoReconsideracaoCTC}">
+                          <tr>
+                            <td><b><h:outputText value="Descredenciar curso de doutorado?" /></b></td>
+                            <td style="text-align: center">
+                              <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.exibiDesmembramentoCursoCTC}">
+								<h:outputText value="SIM" rendered="#{consultaPublicaFichaAvaliacaoMBean.fichaPrograma.desmembramentoCursoCtc}" />
+								<h:outputText value="NÃO" rendered="#{!consultaPublicaFichaAvaliacaoMBean.fichaPrograma.desmembramentoCursoCtc}" />
+                              </h:panelGroup>
+                              <h:outputText value="-" rendered="#{!consultaPublicaFichaAvaliacaoMBean.exibiDesmembramentoCursoCTC}" />
+                            </td>
+                            <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                              <td style="text-align: center">
+                                <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.exibiDesmembramentoCursoReconsideracaoCTC}">
+  								  <h:outputText value="SIM" rendered="#{consultaPublicaFichaAvaliacaoMBean.fichaPrograma.desmembramentoCursoReconsideracaoCtc}" />
+  								  <h:outputText value="NÃO" rendered="#{!consultaPublicaFichaAvaliacaoMBean.fichaPrograma.desmembramentoCursoReconsideracaoCtc}" />
+                                </h:panelGroup>
+                                <h:outputText value="-" rendered="#{!consultaPublicaFichaAvaliacaoMBean.exibiDesmembramentoCursoReconsideracaoCTC}" />
+                              </td>
+                            </h:panelGroup>
+                          </tr>
+                        </h:panelGroup>
+                      </table>
+                      <div class="row">
+                        <div class="col-md-12">
+                          <b><h:outputText value="Justificativa da Avaliação:"/></b>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-md-12" style="text-align: justify;">
+                          <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.justificativaCtc}"/>
+                        </div>
+                      </div>
+                      <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                        <div class="row">
+                          <div class="col-md-12">
+                            <b><h:outputText value="Justificativa da Reconsideração:"/></b>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-md-12" style="text-align: justify;">
+                            <h:outputText value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.justificativaCtc}"/>
+                          </div>
+                        </div>
+                      </h:panelGroup>
+                    </rich:collapsiblePanel>
+                  </div>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-12">
+                    <rich:collapsiblePanel header="MEMBROS DA COMISSÃO" switchType="client" expanded="false">
+                      <h3>Comissão da Avaliação</h3>
+                      <table class="table table-responsive table-bordered">
+                        <thead>
+                          <tr>
+                            <th style="text-align: justify;">Nome</th>
+                            <th style="text-align: justify;">Instituição</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <ui:repeat var="comissao" value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.comissaoAvaliacao}">
+                            <tr>
+                              <td><h:outputText value="#{comissao.toString()}"/></td>
+                              <td><h:outputText value="#{comissao.relacionamento.superPapel.pessoa.nmPessoa}"/></td>
+                            </tr>
+                          </ui:repeat>
+                        </tbody>
+                      </table>
+                      <h:panelGroup rendered="#{consultaPublicaFichaAvaliacaoMBean.existeReconsideracao}">
+                        <h3>Comissão da Reconsideração</h3>
+                        <table class="table table-responsive table-bordered">
+                          <thead>
+                            <tr>
+                              <th style="text-align: justify;">Nome</th>
+                              <th style="text-align: justify;">Instituição</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <ui:repeat var="comissao" value="#{consultaPublicaFichaAvaliacaoMBean.obj.preenchimentoFicha.reconsideracao.comissaoReconsideracao}">
+                              <tr>
+                                <td><h:outputText value="#{comissao.toString()}"/></td>
+                                <td><h:outputText value="#{comissao.relacionamento.superPapel.pessoa.nmPessoa}"/></td>
+                              </tr>
+                            </ui:repeat>
+                          </tbody>
+                        </table>
+                      </h:panelGroup>
+                    </rich:collapsiblePanel>
+                  </div>
+                </div>
+                
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+    </h:form>
+  </ui:define>
+</ui:composition>
+</html>

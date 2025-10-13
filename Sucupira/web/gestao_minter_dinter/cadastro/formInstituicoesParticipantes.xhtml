@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+	<ui:composition template="/layout/base_minter_dinter.xhtml">
+		<ui:define name="conteudo_projeto">
+			<div class="titulo-demonstrativo" >
+				Dados do Projeto
+			</div>
+			
+			<div class="form-container">
+				<div class="form-grid-1">	
+					<b><h:outputLabel value="Programa:"/></b>
+				</div>
+				<div class="form-grid-3">	
+					<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.projeto.programa.nome}"/>
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">	
+					<b><h:outputLabel value="Área de Conhecimento:"/></b>
+				</div>
+				<div class="form-grid-3">	
+					<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.projeto.programa.areaConhecimento.nome}"/>
+				</div>
+			</div>
+			<div class="form-container">
+				<div class="form-grid-1">	
+					<b><h:outputLabel value="Área de Avaliação:"/></b>
+				</div>
+				<div class="form-grid-3">	
+					<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.projeto.programa.areaConhecimento.areaAvaliacao.nome}"/>
+				</div>
+			</div>
+			<br/>
+			
+			<div class="form-container" style="padding-bottom: 2%">
+				<div class="titulo-demonstrativo" >
+					Dados da Instituição Promotora Participante
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1">	
+						<b><h:outputLabel value="Instituição Promotora:"/></b>
+					</div>
+					<div class="form-grid-3">	
+						<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotora.nomeSigla}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1">	
+						<b><h:outputLabel value="País:"/></b>
+					</div>
+					<div class="form-grid-3">	
+						<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotora.enderecoFisico.pais.nmPais}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1">	
+						<b><h:outputLabel value="Município:"/></b>
+					</div>
+					<div class="form-grid-1" style="width: 40%">	
+						<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotora.enderecoFisico.municipio.nmMunicipio}"/>
+					</div>
+					<div class="form-grid-1" style="width: 5%">	
+						<b><h:outputLabel value="UF:"/></b>
+					</div>
+					<div class="form-grid-1">	
+						<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotora.enderecoFisico.municipio.uf.sgUf}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1">	
+						<b><h:outputLabel value="E-mail:"/></b>
+					</div>
+					<div class="form-grid-3">	
+						<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotora.correioEletronico.dsCorreioEletronico}"/>
+					</div>
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-1">	
+						<b><h:outputLabel value="URL:"/></b>
+					</div>
+					<div class="form-grid-3">	
+						<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotora.enderecoUrl.dsUrl}"/>
+					</div>
+				</div>
+						
+				<div class="form-container">
+					<div class="form-grid-1">	
+						<b><h:outputLabel value="Telefone:"/></b>
+					</div>
+					<div class="form-grid-3">	
+						<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.iesPromotora.telefone.descricao}"/>
+					</div>
+				</div>
+				
+			</div>
+			
+			<div class="form-container">
+				<div class="titulo-demonstrativo" >
+					Dados da Instituição Receptora Participante
+				</div>
+				
+				<div class="form-container">
+					<div class="form-grid-2 obrigatorio" style="width: 20%;">									
+						<h:outputLabel for="autocompleteIes" value="Instituição Receptora:" />
+					</div>
+					<div class="form-grid-1" style="width: 5%;">	
+						<span>
+							<h:graphicImage value="/images/ico-help.png" title="Não encontrou a Instituição de Ensino? Solicite o cadastro pelo email cadastroies@capes.gov.br"/>
+						</span>
+					</div>
+				</div>
+				<div class="form-container">
+					<div class="form-grid-3">	
+						<sucupira:autocomplete id="autocompleteIes"
+						 		value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptora.nmPessoa}" 
+						 		valueId="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptora.id}" 
+							 	completionItemsMethod="#{instituicaoEnsinoMBean.autocomplete}"
+							 	listener="#{dadosInstituicoesProjetoMinterDinterMBean.carregarInstituicao}"
+							 	reRender=":form:dadosIesReceptora"/>
+					</div>									
+				</div>	
+				
+				<h:panelGroup id="dadosIesReceptora">
+					<h:panelGroup rendered="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptora.id != 0}">
+						<div class="form-container">
+							<div class="form-grid-1">	
+								<b><h:outputLabel value="País:"/></b>
+							</div>
+							<div class="form-grid-3">	
+								<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptora.enderecoFisico.pais.nmPais}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup rendered="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptora.enderecoFisico.pais.paisBrasil}">
+							<div class="form-container">
+								<div class="form-grid-1">	
+									<b><h:outputLabel value="Município:"/></b>
+								</div>
+								<div class="form-grid-1" style="width: 40%">	
+									<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptora.enderecoFisico.municipio.nmMunicipio}"/>
+								</div>
+								<div class="form-grid-1" style="width: 5%">	
+									<b><h:outputLabel value="UF:"/></b>
+								</div>
+								<div class="form-grid-1">	
+									<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptora.enderecoFisico.municipio.uf.sgUf}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1">	
+								<b><h:outputLabel value="E-mail:"/></b>
+							</div>
+							<div class="form-grid-3">	
+								<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptora.correioEletronico.dsCorreioEletronico}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1">	
+								<b><h:outputLabel value="URL:"/></b>
+							</div>
+							<div class="form-grid-3">	
+								<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptora.enderecoUrl.dsUrl}"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1">	
+								<b><h:outputLabel value="Telefone:"/></b>
+							</div>
+							<div class="form-grid-3">	
+								<h:outputLabel value="#{dadosInstituicoesProjetoMinterDinterMBean.iesReceptora.telefone.descricao}"/>
+							</div>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+			</div>
+			<br/>
+			
+			<div class="form-container">
+				<div class="form-grid-4" align="center">
+					
+					<h:commandButton styleClass="btn" style="width: 15%;" value="Cancelar" action="#{cadastroProjetoMinterDinterMBean.voltarListagem}"
+						onclick="if(!cancelarOperacao()) return false"/>
+						
+					<h:commandButton styleClass="btn" style="width: 22% !important;" value="Salvar e Avançar >>" action="#{dadosInstituicoesProjetoMinterDinterMBean.proximo}" />
+						
+				</div>
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

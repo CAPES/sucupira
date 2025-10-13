@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Relatório de Coordenadores de Programas</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						<div class="titulo">
+							Dados para Consulta
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkInstituicao" value="#{relatorioCoordenadorProgramaMBean.checkInstituicao}">
+									<f:ajax event="change" render=":form:programa" />
+								</h:selectBooleanCheckbox>
+								
+							</div>
+						
+							<div class="form-grid-3" style="width:60%;" onclick="check('form:checkInstituicao')">
+								<h:outputLabel value="Instituição de Ensino Superior:" />
+								<sucupira:autocomplete id="inst"
+									value="#{relatorioCoordenadorProgramaMBean.instituicaoEnsino.nmPessoa}" 
+									valueId="#{relatorioCoordenadorProgramaMBean.instituicaoEnsino.id}" 
+									reRender=":form:programa" 
+									completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+									listener="#{relatorioCoordenadorProgramaMBean.atualizarProgramas}"/>
+							</div>
+						</div>
+						
+						<h:panelGroup layout="block" styleClass="form-container" id="programa">
+						
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkPrograma" value="#{relatorioCoordenadorProgramaMBean.checkPrograma}"/>
+							</div>
+							
+							<c:if test="#{relatorioCoordenadorProgramaMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:"/>
+										<h:selectOneMenu id="programas" value="#{relatorioCoordenadorProgramaMBean.programa.id}">
+											<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+											<f:selectItems value="#{relatorioCoordenadorProgramaMBean.programas}"/>
+										</h:selectOneMenu>
+									</div>
+								</div>
+							</c:if>
+							
+							<c:if test="#{!relatorioCoordenadorProgramaMBean.checkInstituicao}">
+								<div class="form-container">
+									<div class="form-grid-3" style="width:60%;" onclick="check('form:checkPrograma')">
+										<h:outputLabel value="Programa:" />
+										<sucupira:autocomplete id="progPpg"
+											value="#{relatorioCoordenadorProgramaMBean.programa.nome}" 
+											valueId="#{relatorioCoordenadorProgramaMBean.programa.id}" 
+											completionItemsMethod="#{programaAutoCompleteMBean.autocomplete}"/>
+									</div>
+								</div>
+							</c:if>
+							
+						</h:panelGroup>
+						
+						<div class="form-container">
+			        		<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox id="checkCoordenador" value="#{relatorioCoordenadorProgramaMBean.checkCoordenador}"/>
+							</div>
+							<div class="form-grid-3" style="width:61%;">
+								<h:outputLabel value="Coordenador:" onclick="check('form:checkCoordenador')"/>
+								<h:inputText id="nome" label="Nome" onclick="check('form:checkCoordenador')"
+											 value="#{relatorioCoordenadorProgramaMBean.nomeCoordenador}" />
+							</div>
+							<div class="form-grid-3" style="width: 8%;">
+									<br/>	
+										<span>
+											<h:graphicImage value="/images/ico-help.png" title="Os coordenadores podem ser consultados por nome ou cpf."/>
+										</span>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-1" style="width: 3%;">
+								<br/>
+								<h:selectBooleanCheckbox id="checkModalidade" value="#{relatorioCoordenadorProgramaMBean.checkModalidade}"/>
+							</div>	
+							<div class="form-grid-3" style="width: 61%;">
+								<h:outputLabel value="Modalidade:" onclick="check('form:checkModalidade')"/>
+								
+								<h:selectOneMenu id="modalidade" value="#{relatorioCoordenadorProgramaMBean.idModalidade}" onclick="check('form:checkModalidade')" style="width:93%">										
+									<f:selectItems value="#{comboBoxMBean.modalidadesPrograma}" />							
+								</h:selectOneMenu>
+							</div>						
+						</div>
+						
+						<h:panelGroup id="filtro_situacao_programa">
+						
+							<div class="form-container">
+				        		<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkSituacaoPrograma" value="#{relatorioCoordenadorProgramaMBean.checkSituacaoPrograma}"/>
+								</div>
+								<div class="form-grid-3" style="width:61%;">
+									<h:outputLabel value="Situação do Programa:"/>
+									
+									<h:selectOneMenu id="comboSituacao" value="#{relatorioCoordenadorProgramaMBean.idTipoSituacao}" style="width:93%">
+										<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems value="#{comboBoxMBean.situacaoPrograma}"/>										
+									</h:selectOneMenu>
+									
+									<h:commandLink action="#{relatorioCoordenadorProgramaMBean.adicionarTipoSituacao}" alt="Adicionar Situação Programa"  title="Adicionar Situação Programa" 
+											style="width: 3%; padding-left:2%" id="add_situacao">
+										<h:graphicImage url="/images/adicionar.png"/>
+									</h:commandLink>
+								</div>
+							</div>
+							
+							<h:panelGroup layout="block"  id="situacoes" style="padding-left:6%; padding-right:33%;" rendered="#{not empty relatorioCoordenadorProgramaMBean.tipoSituacaoSelecionados}">
+									<br/>
+									<table class="listagem">
+										<c:forEach items="#{relatorioCoordenadorProgramaMBean.tipoSituacaoSelecionados.toArray()}" var="situacao">
+											<tr>
+												<td>
+													<h:outputText value="#{situacao.denominacao}" />
+												</td>
+												<td style="width:1%;">
+													<h:commandLink action="#{relatorioCoordenadorProgramaMBean.removerTipoSituacao(situacao)}">
+														<h:graphicImage title="Remover Situação Programa" value="/images/remover.png"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+								<br/>
+							</h:panelGroup>
+						
+						</h:panelGroup>
+						
+						<h:panelGroup id="panel_areas_selecionadas">
+														
+							<h:panelGroup id="filtro_area_avaliacao">
+							
+								<div class="form-container">
+					        		<div class="form-grid-1" style="width: 3%;">									
+										<br/>
+										<h:selectBooleanCheckbox id="checkAreaAvaliacao" value="#{relatorioCoordenadorProgramaMBean.checkAreaAvaliacao}" 
+														disabled="#{relatorioCoordenadorProgramaMBean.disabledTipo}"/>
+									</div>
+									<div class="form-grid-3" style="width:61%;">
+										<h:outputLabel value="Área de Avaliação:" />
+										
+										<h:selectOneMenu id="area" value="#{relatorioCoordenadorProgramaMBean.idAreaAvaliacao}" style="width:93%" 
+														disabled="#{relatorioCoordenadorProgramaMBean.disabledTipo}">
+											<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+											<f:selectItems value="#{comboBoxMBean.areasAvaliacao}"/>										
+										</h:selectOneMenu>
+										
+										<h:commandLink action="#{relatorioCoordenadorProgramaMBean.adicionarArea}" alt="Adicionar Área de Avaliação"  title="Adicionar Área de Avaliação" 
+												style="width: 3%; padding-left:2%" id="add_area" disabled="#{relatorioCoordenadorProgramaMBean.disabledTipo}">
+											<h:graphicImage url="/images/adicionar.png"/>
+										</h:commandLink>
+									</div>
+								</div>
+								
+								<h:panelGroup layout="block"  id="areasAvaliacao" style="padding-left:6%; padding-right:33%;" rendered="#{not empty relatorioCoordenadorProgramaMBean.areasAvaliacaoSelecionadas}">
+									
+									<br/>
+									<table class="listagem">
+										<c:forEach items="#{relatorioCoordenadorProgramaMBean.areasAvaliacaoSelecionadas.toArray()}" var="area">
+											<tr>
+												<td>
+													<h:outputText value="#{area.nome}" />
+												</td>
+												<td style="width:1%;">
+													<h:commandLink action="#{relatorioCoordenadorProgramaMBean.removerArea(area)}">
+														<h:graphicImage title="Remover Área de Avaliação" value="/images/remover.png"/>
+													</h:commandLink>
+												</td>
+											</tr>
+										</c:forEach>
+									</table>
+									<br/>
+								</h:panelGroup>
+								
+							</h:panelGroup>
+							
+						</h:panelGroup>
+
+						
+						<div class="form-container">								
+							<div class="form-grid-1" style="width: 3%;">									
+								<br/>
+								<h:selectBooleanCheckbox value="#{relatorioCoordenadorProgramaMBean.checkConceito}" id="checkConceito"/>
+							</div>
+							
+							<div class="form-grid-1" style="width: 90%;">									
+								<h:outputLabel for="conceitoCurso" value="Nota do Curso:"/>
+								<h:selectOneMenu value="#{relatorioCoordenadorProgramaMBean.conceitoCurso}" id="conceitoCurso" onchange="check('form:checkConceito')" style="width: 15%">
+									<f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+									<f:selectItems value="#{comboBoxMBean.conceitosCurso}" />
+								</h:selectOneMenu>										
+								
+								<h:commandLink 	action="#{relatorioCoordenadorProgramaMBean.adicionarConceito}" alt="Adicionar Conceito"  title="Adicionar Nota do Curso"
+														style="width: 3%; padding-left:2%" id="add_conceito">
+															
+									<h:graphicImage url="/images/adicionar.png"/>
+								</h:commandLink>
+							</div>		
+						</div>
+						
+						<h:panelGroup id="conceitosSelecionados" rendered="#{not empty relatorioCoordenadorProgramaMBean.conceitosSelecionados}" layout="block" style="width: 18%; padding-left:6%; padding-right:33%;">
+							<br/>
+							<table class="listagem">
+								<c:forEach items="#{relatorioCoordenadorProgramaMBean.conceitosSelecionados}" var="con">
+									<tr>
+										<td>
+											<h:outputText value="#{con}" />
+										</td>
+										<td style="width:1%;">
+											<h:commandLink action="#{relatorioCoordenadorProgramaMBean.removerConceito(con)}" onclick="return removerInformacao();">
+												<h:graphicImage title="Remover Nota do Curso" value="/images/remover.png"/>
+											</h:commandLink>
+										</td>
+									</tr>
+								</c:forEach>
+							</table>	
+						</h:panelGroup>
+						
+						<div class="form-container">
+			        		<div class="form-grid-3" style="width: 3%;">									
+								<h:selectBooleanCheckbox id="checkVigencia" value="#{relatorioCoordenadorProgramaMBean.checkVigencia}" onchange="submit();"/>
+							</div>
+							<div class="form-grid-3" style="width:60%;">
+								<h:outputText value="Mostrar também os programas com coordenadores inativos" />
+							</div>
+						</div>
+						
+						<h:panelGroup rendered="#{relatorioCoordenadorProgramaMBean.checkVigencia}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">									
+									<br/>
+									<h:selectBooleanCheckbox id="checkPeriodo" value="#{relatorioCoordenadorProgramaMBean.checkPeriodo}"/>
+								</div>
+								<div class="form-grid-2" onclick="check('form:checkPeriodo')" >
+									<h:outputLabel value="Período de Vigência:" />
+									<rich:calendar converter="dateConverter"  id="inicial" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							        	value="#{relatorioCoordenadorProgramaMBean.dataInicialVigencia}"
+							        	enableManualInput="true" title="Data Inicial" maxlength="10" 
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+							   		<rich:calendar converter="dateConverter"  id="final" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							        	value="#{relatorioCoordenadorProgramaMBean.dataFinalVigencia}"
+							        	enableManualInput="true" title="Data Final" maxlength="10" 
+							        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<sucupira:exportacaoPDF submit="false" radioValue="#{relatorioCoordenadorProgramaMBean.tipoExibicaoRelatorio}"/>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								 <h:commandButton id="btnGetarRelatorio" styleClass="btn" style="width: 15%;" value="Gerar Relatório" 
+									action="#{relatorioCoordenadorProgramaMBean.consultar}">
+									<f:param name="RenderOutputType" value="#{relatorioCoordenadorProgramaMBean.tipoExibicaoRelatorio}"/>
+								</h:commandButton>
+								
+								<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar" 
+									action="#{relatorioCoordenadorProgramaMBean.cancelar}" 
+									onclick="if(!cancelarOperacao()) return false"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

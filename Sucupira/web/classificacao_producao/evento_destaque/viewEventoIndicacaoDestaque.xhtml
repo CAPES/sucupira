@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Gestão de Destaques</li>
+				<li>Visualização de Evento de Indicação de Destaques</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">	
+					<div class="titulo">
+						Dados do Evento de Indicação de Destaques
+					</div>
+				
+					<div class="form-container">
+						<div class="form-grid-2">
+							<b>Tipo de Evento:</b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{visualizacaoEventoIndicacaoDestaqueMBean.obj.tipoEvento.nome}" />
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-2">
+							<b>Nome do Evento:</b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText value="#{visualizacaoEventoIndicacaoDestaqueMBean.obj.nome}" />
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-2">
+							<b>Período para indicação das produções de destaque do ciclo avaliativo:</b>
+						</div>
+						<div class="form-grid-1">
+							<h:outputText value="#{visualizacaoEventoIndicacaoDestaqueMBean.obj.inicioIndicacao}">
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+							a
+							<h:outputText value="#{visualizacaoEventoIndicacaoDestaqueMBean.obj.fimIndicacao}" >
+								<f:convertDateTime pattern="dd/MM/yyyy"/>
+							</h:outputText>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-2">
+							<b>A classificação realizada neste evento será utilizada na avaliação de programas?</b>
+						</div>
+						<div class="form-grid-2">
+							<h:outputText rendered="#{not empty visualizacaoEventoIndicacaoDestaqueMBean.obj.periodoAvaliacao}" value="SIM"/>
+							<h:outputText rendered="#{empty visualizacaoEventoIndicacaoDestaqueMBean.obj.periodoAvaliacao}" value="NÃO"/>
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{not empty visualizacaoEventoIndicacaoDestaqueMBean.obj.periodoAvaliacao}">
+						<div class="form-container">
+							<div class="form-grid-2">
+								<b>Período de Avaliação:</b>
+							</div>
+							<div class="form-grid-2">
+								<h:outputText value="#{visualizacaoEventoIndicacaoDestaqueMBean.obj.periodoAvaliacao.nmPeriodoAvaliacao}"/>
+							</div>
+						</div>
+					</h:panelGroup>
+					
+					<div class="form-container">
+						<div class="form-grid-2">
+							<b>Descrição do Evento:</b>
+						</div>
+						<div class="form-grid-2 conteudo">
+							<h:outputText value="#{visualizacaoEventoIndicacaoDestaqueMBean.obj.descricao}" />
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{not empty visualizacaoEventoIndicacaoDestaqueMBean.obj.subtipos}">
+						<br/>
+						<div class="titulo">
+							Produção Intelectual
+						</div>
+						<rich:dataGrid var="entry" value="#{visualizacaoEventoIndicacaoDestaqueMBean.subtiposEvento.entrySet().toArray()}" columns="1" style="width: 100%;">						
+							<h4 class="titulo-demonstrativo">#{entry.key.nome}</h4>
+
+	                    	<rich:dataGrid var="subtipo" value="#{entry.value}" columns="#{entry.value.size() > 3 ? 3 : entry.value.size()}" style="width: 100%; border: none;">
+	                    		<h:panelGrid columns="1">
+									<h:outputLabel value="#{subtipo.nome}"/>
+								</h:panelGrid>
+	                    	</rich:dataGrid>
+						</rich:dataGrid>
+					</h:panelGroup>
+					
+					<br/>
+					<div class="titulo">
+						Anos-Base
+					</div>
+					
+					<rich:dataGrid var="entry" value="#{visualizacaoEventoIndicacaoDestaqueMBean.anosBase.entrySet().toArray()}" rendered="#{not empty visualizacaoEventoIndicacaoDestaqueMBean.anosBase}"
+							columns="#{visualizacaoEventoIndicacaoDestaqueMBean.anosBase.size() > 3 ? 4 : visualizacaoEventoIndicacaoDestaqueMBean.anosBase.size()}" style="width: 100%;">
+						<rich:panel>
+							<f:facet name="header">
+								#{entry.key}
+							</f:facet>
+							<ui:repeat var="ano" value="#{entry.value}">
+								<h:panelGrid columns="1">
+									<h:outputLabel value="#{ano}"/>
+								</h:panelGrid>
+							</ui:repeat>
+						</rich:panel>
+					</rich:dataGrid>
+					
+					<rich:dataGrid var="ano" value="#{visualizacaoEventoIndicacaoDestaqueMBean.obj.anos}" columns="#{visualizacaoEventoIndicacaoDestaqueMBean.obj.anos.size()}" 
+							rendered="#{empty visualizacaoEventoIndicacaoDestaqueMBean.anosBase}" style="width: 100%;">
+						<h:outputLabel value="#{ano.anoBase}"/>
+					</rich:dataGrid>
+				</div>
+			</div>
+		</ui:define>
+	</ui:composition>
+</html>

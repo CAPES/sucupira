@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+	<ui:composition template="/layout/base_interna.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Agenda/Clientela Qualis</li>
+				<li>
+					<h:outputText value="Alterar" rendered="#{clientelaQualisMBean.alterar}" />
+					<h:outputText value="Cadastrar" rendered="#{!clientelaQualisMBean.alterar}" />
+				</li>
+			</sucupira:linkModulo>
+		</ui:define>
+	
+		<ui:define name="conteudo">
+			<h:form id="form">
+				<div class="grid_16 painel">
+					<div class="area-legendas destaque">
+						<h:commandLink id="listarClientelas" action="#{clientelaQualisMBean.listar}">
+							<h:graphicImage value="/images/listagem.png"/>
+								Listar Agenda/Clientela Qualis
+						</h:commandLink>
+					</div>
+				</div>
+				
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+						
+						<div class="form-container">
+							<div class="titulo_azul" style="width:32%">
+								(1)Dados Gerais
+							</div>
+							<div class="titulo_cinza" style="width:34%">
+								(2)Consultores
+							</div>
+							<div class="titulo_cinza" style="width:32%">
+								(3)Informações Gerais
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="eventoClassificacao" value="Evento de Classificação"/>
+								<h:selectOneMenu id="eventoClassificacao" label="eventoClassificacao" disabled="#{clientelaQualisMBean.alterar}" 
+									value="#{clientelaQualisMBean.obj.evento.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{clientelaQualisMBean.eventosClassificacao}"/>
+									<f:ajax execute="@form" render="@form" listener="#{clientelaQualisMBean.selecionaEventoClassificacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</div>
+						
+						<h:panelGroup styleClass="form-container" id="areasAvaliacao">
+							<div class="form-grid-2 obrigatorio">
+								<h:outputLabel for="areaAvaliacaoCombo" value="Área de Avaliação"/>
+								<h:selectOneMenu id="areaAvaliacaoCombo" label="areaAvaliacaoCombo" disabled="#{clientelaQualisMBean.alterar}" 
+									value="#{clientelaQualisMBean.obj.area.id}">
+									<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+									<f:selectItems value="#{clientelaQualisMBean.areasAvaliacao}"/>
+								</h:selectOneMenu>
+							</div>
+						</h:panelGroup>
+						
+						<div class="form-container">
+							<div class="form-grid-1 obrigatorio" style="width: 10%;">	
+								<h:outputLabel for="dataInicial" value="Data Inicial"/>
+								<rich:calendar converter="dateConverter" maxlength="10" id="dataInicial" datePattern="dd/MM/yyyy" inputStyle="width: 80%;"
+						        	value="#{clientelaQualisMBean.obj.dataInicial}" enableManualInput="true" title="Data Inicial"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+							
+							<div class="form-grid-1 obrigatorio" style="width: 10%;">	
+								<h:outputLabel for="dataFinal" value="Data Final"/>
+						   		<rich:calendar converter="dateConverter" maxlength="10" id="dataFinal" datePattern="dd/MM/yyyy" inputStyle="width: 80%;"
+						        	value="#{clientelaQualisMBean.obj.dataFinal}" enableManualInput="true" title="Data Final"
+						        	oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+							</div>
+						</div>
+						
+						<div class="form-container">
+							<div class="form-grid-4" align="center">
+								<h:commandButton id="btnCancelar" styleClass="btn" value="Cancelar" action="#{clientelaQualisMBean.cancelar()}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{!clientelaQualisMBean.alterar}"/>
+									
+								<h:commandButton id="btnCancelarAlterar" styleClass="btn" value="Cancelar" action="#{clientelaQualisMBean.voltarListagem}" 
+									immediate="true" style="width: 15%;" onclick="if(!cancelarOperacao()) return false" rendered="#{clientelaQualisMBean.alterar}"/>
+								
+								<h:commandButton styleClass="btn" id="btnAvancar" rendered="#{clientelaQualisMBean.cadastrar}"
+									value="Avançar &gt;" style="width: 15%;" action="#{clientelaQualisMBean.avancarConsultores}"/>
+								
+								<h:commandButton styleClass="btn" id="btnAvancarAlterar" rendered="#{clientelaQualisMBean.alterar}"
+									value="Avançar &gt;" style="width: 15%;" action="#{clientelaQualisMBean.avancarConsultores}"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

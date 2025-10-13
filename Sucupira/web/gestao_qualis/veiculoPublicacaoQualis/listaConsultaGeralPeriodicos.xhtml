@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_interna.xhtml">
+	<ui:define name="caminhoPagina">
+		<sucupira:linkModulo>
+			<li>Consultas</li>
+			<li>Consulta Geral de Periódicos</li>			
+		</sucupira:linkModulo>
+	</ui:define>
+
+	<ui:define name="conteudo">
+		<h:form id="form">
+			<div class="grid_16 painel azul">
+				<div class="conteudo-painel">
+					<div class="titulo">
+						Dados para Consulta
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br/>
+						</div>
+						<div class="form-grid-2 obrigatorio">
+							<h:outputLabel value="Evento de Classificação:"/>
+							<h:selectOneMenu id="evento" label="areaAvaliacao" value="#{veiculoPublicacaoQualisMBean.evento.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{veiculoPublicacaoQualisMBean.eventos}"/>
+								<f:ajax event="change" execute="form" render="form"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkArea" value="#{veiculoPublicacaoQualisMBean.checkArea}"/>
+						</div>
+						<div class="form-grid-2">
+							<h:outputLabel for="area" value="Área de Avaliação"/>
+							<h:selectOneMenu id="area" onclick="check('form:checkArea')" label="area" value="#{veiculoPublicacaoQualisMBean.areaAvaliacao.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{areaAvaliacaoMBean.areasAvaliacao}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkIssn" value="#{veiculoPublicacaoQualisMBean.checkIssn}"/>
+						</div>
+						<div class="form-grid-1">
+							<h:outputLabel value="ISSN:" onclick="check('form:checkIssn')" />
+							<sucupira:inputIssn id="issn" onclick="check('form:checkIssn')" value="#{veiculoPublicacaoQualisMBean.issnConsulta}"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkTitulo" value="#{veiculoPublicacaoQualisMBean.checkTitulo}" />
+						</div>
+						<div class="form-grid-3" style="width: 60%;">
+							<h:outputLabel value="Título:" onclick="check('form:checkTitulo')" />
+							<h:inputText value="#{veiculoPublicacaoQualisMBean.tituloConsulta}" maxlength="255" size="255" onclick="check('form:checkTitulo')"/>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkEstrato" value="#{veiculoPublicacaoQualisMBean.checkEstrato}"/>							
+						</div>
+						<div class="form-grid-3" style="width: 25%;"> 
+							<h:outputLabel value="Estrato:" onclick="check('form:checkEstrato')"/>
+							<h:selectOneMenu 	id="estrato" 
+												value="#{veiculoPublicacaoQualisMBean.estratoConsulta}"
+												onclick="check('form:checkEstrato')" >
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{veiculoPublicacaoQualisMBean.allEstratos}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">
+							<br />
+							<h:selectBooleanCheckbox id="checkClassificacao" value="#{veiculoPublicacaoQualisMBean.checkClassificacao}" />
+						</div>
+						<div class="form-grid-3" style="width: 25%;">
+							<h:outputLabel value="Classificação" onclick="check('form:checkClassificacao')"/>
+							<h:selectOneMenu 	id="classificacao"
+												value="#{veiculoPublicacaoQualisMBean.classificacaoConsulta}" 
+												onclick="check('form:checkClassificacao')">												
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{veiculoPublicacaoQualisMBean.allClassificacao}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<sucupira:exportacaoPDF submit="false" radioValue="#{veiculoPublicacaoQualisMBean.tipoExibicaoRelatorio}"/>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							<h:commandButton styleClass="btn" id="consultar" value="Consultar" action="#{veiculoPublicacaoQualisMBean.consultar}" style="width:15%;"/>
+							<h:commandButton styleClass="btn" id="btnCancelar" value="Cancelar" action="#{veiculoPublicacaoQualisMBean.cancelar()}" 
+								style="width:15%;" onclick="if(!cancelarOperacao()) return false" />
+						</div>
+					</div>
+					<br />	
+					
+					<h:panelGroup id="listagem" layout="block" rendered="#{not empty veiculoPublicacaoQualisMBean.classificacoes}">
+						<h:panelGroup styleClass="area-legendas destaque" rendered="#{veiculoPublicacaoQualisMBean.existeDocumento and veiculoPublicacaoQualisMBean.checkArea}">
+							<h:graphicImage value="/images/download_16.png"/>
+							<h:commandLink value="Documento de Critérios de Avaliação" action="#{arquivoMBean.recuperaArquivo(veiculoPublicacaoQualisMBean.idDocumento)}"/>
+						</h:panelGroup>
+					
+						<div class="titulo">
+							Periódicos						
+						</div>
+						
+						<table class="listagem tablesorter">
+							<thead>
+								<tr>
+									<th>ISSN</th>
+									<th>Título</th>
+									<th>Área de Avaliação</th>
+									<th style="text-align: center;">Estrato</th>
+									<th>Classificação</th>
+								</tr>
+							</thead>
+							<tbody>
+								<ui:repeat var="classificacao" value="#{veiculoPublicacaoQualisMBean.classificacoes}">
+									<tr>
+										<td style="width: 7%;">
+											<h:outputText value="#{classificacao.veiculo.identificador.codigo}" />
+										</td>
+										<td>
+											<h:outputText value="#{classificacao.veiculo.titulo}" />
+										</td>
+										<td style="width: 20%;">
+											<h:outputText value="#{classificacao.faseEvento.area.nome}" />
+										</td>
+										<td style="width: 1%; text-align: center;">
+											<h:outputText value="#{classificacao.estrato.sigla}"/>
+										</td>
+										<td style="width: 11%;">
+											<h:outputText value="#{classificacao.faseEvento.situacao.tipo.nome}" />
+										</td>
+									</tr>
+								</ui:repeat>
+							</tbody>
+						</table>
+						<sucupira:paginacao  valueMBean="#{veiculoPublicacaoQualisMBean}" reRender="form" />
+					</h:panelGroup>				
+				</div>
+			</div>
+		</h:form>			
+	</ui:define>
+</ui:composition>
+</html>

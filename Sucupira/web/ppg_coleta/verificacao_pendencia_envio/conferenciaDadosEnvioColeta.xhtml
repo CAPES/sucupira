@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:envioColeta="http://java.sun.com/jsf/composite/envioColeta"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_coleta.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>Enviar Dados</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		
+		<ui:define name="conteudo_portal">
+			<h:form id="form">
+				<div class="form-container" id="painelForm">
+					<div class="grid_16 painel azul">
+
+						<div class="conteudo-painel">
+							<envioColeta:dadosEnvioColeta mBean="#{coletaDadosMBean}" id="painelForm"/>
+						</div>
+
+					</div>
+
+					<h:panelGroup layout="block" id="panel_confirmacao" rendered="#{!infoUsuario.acesso.secretarioPpg}">
+
+						<div class="grid_16 painel azul">
+							<div class="conteudo-painel">
+
+								<h:outputText escape="false" style="text-align: justify;" value="#{coletaDadosMBean.textoConfirmacaoEnvioDadosColeta}"/>
+
+								<center>
+									<h:selectBooleanCheckbox id="permiteEnvio" value="#{coletaDadosMBean.leuTermosEnvioDadosColeta}">
+										<f:ajax event="change" execute="panel_confirmacao" render="panel_confirmacao" />
+									</h:selectBooleanCheckbox>
+
+									<h:outputText value="Eu li e concordo com os termos acima citados."/>
+								</center>
+
+								<br/>
+
+								<sucupira:confirmacaoCPFSenha rendered="#{coletaDadosMBean.leuTermosEnvioDadosColeta}" id="confirmaCPFSenha"/>
+
+								<h:panelGroup layout="block" styleClass="form-container" rendered="#{coletaDadosMBean.leuTermosEnvioDadosColeta }" id="enviar" >
+									<div class="form-grid-4" align="center">
+										<h:commandButton id="btnEnviar" styleClass="btn" style="width: 15%;"
+											value="Enviar" action="#{coletaDadosMBean.enviarDadosColeta}" onclick="return confirmaBloqueioColeta();"/>
+										&nbsp;
+										<h:commandButton id="btnCancelar" styleClass="btn" style="width: 15%;" value="Cancelar"
+											action="#{coletaDadosMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+									</div>
+								</h:panelGroup>
+							</div>
+						</div>
+
+					</h:panelGroup>
+					<h:panelGroup layout="block" id="panel_cancelar_secretario" rendered="#{infoUsuario.acesso.secretarioPpg}">
+						<div class="form-grid-4" align="center">
+							<h:commandButton id="btnCancelarSecretario" styleClass="btn" style="width: 15%;" value="Cancelar"
+								action="#{coletaDadosMBean.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+						</div>
+					</h:panelGroup>
+					<script>
+						function confirmaBloqueioColeta(){
+							return confirm(	"Caro(a) coordenador(a), o envio dos dados do programa para o \n "+
+											"                                          ANO DE #{coletaDadosMBean.calendarioAtualColeta.anoBase} \n"+
+											"culminar\u00e1 no bloqueio da edi\u00e7\u00e3o " +
+											"dos dados do programa at\u00e9 que o processamento seja finalizado. " +
+											"Deseja realmente confirmar esta opera\u00e7\u00e3o?");
+						}
+					</script>
+
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

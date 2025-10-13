@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:composite="http://java.sun.com/jsf/composite">
+	
+	<composite:interface>
+		
+		<composite:attribute name="labelIdentificador" default="Tipo de Documento"
+			shortDescription="Indica o label do campo Tipo de Documento"/>
+		
+		<composite:attribute name="labelNumero" default="Número do Documento"
+			shortDescription="Indica o label do campo Número do Documento"/>
+			
+			<composite:attribute name="labelORCid" default="ORCid"
+			shortDescription="Indica o label do campo ORCid"/>
+			
+		<composite:attribute name="labelNome" default="Nome"
+			shortDescription="Indica o label do campo Nome."/>
+		
+		<composite:attribute name="labelDtNascimento" default="Data de Nascimento" 
+			shortDescription="Indica o label do campo Data de Nascimento."/>
+			
+		<composite:attribute name="labelProdutividadePesquisa" default="Bolsa de Produtividade e Pesquisa" 
+			shortDescription="Indica o label do campo produtividade de pesquisa."/>
+			
+		<composite:attribute name="labelPaisExpedidor" default="País do Documento" 
+			shortDescription="Indica o valor do campo Páis do Documento."/>
+			
+		<composite:attribute name="labelNacionalidade" default="Nacionalidade" 
+			shortDescription="Indica o valor do campo Nacionalidade."/>
+		
+		<composite:attribute name="labelSexo" default="Sexo" 
+			shortDescription="Indica o label do campo Sexo."/>
+				
+		<composite:attribute name="labelRacaCor" default="Raça/Cor" 
+			shortDescription="Indica o label do campo RacaCor."/>	
+
+		<composite:attribute name="labelPNE" default="Pessoa com deficiência" 
+			shortDescription="Indica o label do campo PNE."/>
+			
+		<composite:attribute name="labelAbreviatura" default="Abreviatura" 
+			shortDescription="Indica o label do campo Abreviatura."/>
+			
+		<composite:attribute name="labelEmail" default="E-mail" 
+			shortDescription="Indica o label do campo Email."/>
+			
+		<composite:attribute name="render" default=""
+			shortDescription="Indica o id do componente que será renderizado" />
+			
+		<composite:attribute name="mBean" required="true" type="br.gov.capes.sucupira.coletaonline.jsf.ComponenteCadastroPessoaMBean"/>
+		
+		<composite:attribute name="atualizarValoresPessoa" default="#{cc.attrs.mBean.atualizarValoresPessoa}" 
+			method-signature="void action(javax.faces.event.AjaxBehaviorEvent)"/>
+		
+		<composite:attribute name="disabledValidator" default="false" shortDescription="Identifica se será usado validator nos campos."/>
+		
+		<composite:attribute name="showORCid" default="false" shortDescription="Identifica se será apresentado o campo referente ao ORCid."/>
+		
+		<composite:attribute name="showDataNascimento" default="true" shortDescription="Identifica se será apresentado o campo da data de nascimento(não será apresentado no caso de cadastro de participante externo estrangeiro)."/>
+		
+		<composite:attribute name="habilitarBuscaDiscenteSemelhante" default="false" shortDescription="Identifica se no cadastro de discente deve ser realizado a busca por algum discente semelhante com documento cpf"/>
+		
+		<composite:attribute name="buscarDiscenteSemelhante" default="#{cc.attrs.buscarDiscenteSemelhante}" method-signature="void action(javax.faces.event.AjaxBehaviorEvent)"/>
+		
+		<composite:attribute name="atualizarValoresPessoaPorEmail" default="#{cc.attrs.atualizarValoresPessoaPorEmail()}" 
+			method-signature="void action(javax.faces.event.AjaxBehaviorEvent)"/>
+			
+		<composite:attribute name="showNacionalidade" default="true" shortDescription="Identifica se será apresentado o campo referente a Nacionalidade."/>
+		
+	</composite:interface>
+	<composite:implementation>
+		<div class="form-container">
+			<h:panelGroup rendered="#{cc.attrs.mBean.renderizalabelIdentificador}">
+				<div class="form-grid-1 #{cc.attrs.mBean.disabledTipoIdentificador ? '' : 'obrigatorio'}" >
+					<h:outputLabel for="tipoDocumento" value="#{cc.attrs.labelIdentificador}" />
+					<h:selectOneMenu id="tipoDocumento" disabled="#{cc.attrs.mBean.alterarPessoa or cc.attrs.mBean.disabledTipoIdentificador}" 
+						value="#{cc.attrs.mBean.identificadorRegistrado.tipoIdentificadorRegistrado.id}">
+						<f:selectItems value="#{cc.attrs.mBean.brasileiro}" />
+						<a4j:ajax event="change" listener="#{cc.attrs.mBean.alteraTipoIdentificador}" execute="@this"
+							render="cadastroPessoa campoIdentificador #{cc.attrs.render}" />
+					</h:selectOneMenu>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup id="campoIdentificador" rendered="#{cc.attrs.mBean.renderizalabelNumero}">
+				<h:panelGroup rendered="#{cc.attrs.mBean.identificadorRegistrado.tipoIdentificadorRegistrado.CPF}">						
+					<div class="form-grid-1 #{cc.attrs.mBean.disabledIdentificador ? '' : 'obrigatorio'}" >
+						<h:outputLabel value="#{cc.attrs.labelNumero}" />
+						<h:inputText id="numDocumento" maxlength="14" value="#{cc.attrs.mBean.identificadorRegistrado.numeroIdentificadorRegistrado}" 
+							disabled="#{cc.attrs.mBean.alterarPessoa or cc.attrs.mBean.disabledIdentificador}" alt="cpf" title="#{cc.attrs.labelNumero}" onkeydown="jQuery(this).setMask();" >
+							<f:converter converterId="cpfConverter" />
+							<f:validator validatorId="requiredFieldValidator" disabled="#{cc.attrs.disabledValidator}"/>
+							<a4j:ajax status="status" event="blur" execute="@this" listener="#{cc.attrs.atualizarValoresPessoa}" 
+								render="cadastroPessoa mensagensGeraisDoSistema #{cc.attrs.render}" />
+						</h:inputText>
+					</div>
+					<div class="form-grid-1" style="width: 5%;">
+						<br/>
+						<span>
+							<h:graphicImage value="/images/ico-help.png" title="Ao preencher o CPF os dados pessoais serão preenchidos."/>
+						</span>						
+					</div>							
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{cc.attrs.mBean.identificadorRegistrado.tipoIdentificadorRegistrado.ORCID}">	
+					<a4j:region id="ORCid">					
+						<div class="form-grid-1 #{cc.attrs.mBean.disabledIdentificador ? '' : 'obrigatorio'}" >
+							<h:outputLabel value="#{cc.attrs.labelNumero}" />
+						<h:inputText id="numeroDocumentoorcid"  maxlength="25" value="#{cc.attrs.mBean.identificadorRegistrado.numeroIdentificadorRegistrado}" 
+							disabled="#{cc.attrs.mBean.alterarPessoa or cc.attrs.mBean.disabledTipoIdentificador}" title="#{cc.attrs.labelNumero}">
+							<f:converter converterId="orcidConverter" />
+							<f:validator validatorId="requiredFieldValidator" disabled="#{cc.attrs.disabledValidator}"/>
+							<a4j:ajax status="status" event="blur" listener="#{cc.attrs.atualizarValoresPessoa}" execute="@this"
+								render="cadastroPessoa mensagensGeraisDoSistema #{cc.attrs.render}" />
+						</h:inputText>
+						</div>
+					</a4j:region>
+					<div class="form-grid-1" style="width: 5%;">
+						<br/>
+						<span>
+							<h:graphicImage value="/images/ico-help.png" title="Ao preencher o ORCID os dados pessoais serão preenchidos."/>
+						</span>						
+					</div>							
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{!cc.attrs.mBean.identificadorRegistrado.tipoIdentificadorRegistrado.CPF and !cc.attrs.mBean.identificadorRegistrado.tipoIdentificadorRegistrado.ORCID}">
+					<div class="form-grid-1 #{cc.attrs.mBean.disabledIdentificador ? '' : 'obrigatorio'}" >
+						<h:outputLabel value="#{cc.attrs.labelNumero}" />
+						<h:inputText id="numeroDocumento"  maxlength="25" value="#{cc.attrs.mBean.identificadorRegistrado.numeroIdentificadorRegistrado}" 
+							disabled="#{cc.attrs.mBean.alterarPessoa or cc.attrs.mBean.disabledTipoIdentificador}" title="#{cc.attrs.labelNumero}">
+							<f:validator validatorId="requiredFieldValidator" disabled="#{cc.attrs.disabledValidator}"/>
+							<a4j:ajax status="status" event="blur" listener="#{cc.attrs.atualizarValoresPessoa}" execute="@this"
+								render="cadastroPessoa msgDocumento #{cc.attrs.render}" />
+						</h:inputText>
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+		</div>
+		
+		<h:panelGroup rendered="#{cc.attrs.mBean.renderizaBuscaPorEmail}">
+			<div class="form-container">
+				<div class="form-grid-2 obrigatorio">
+					<h:outputLabel value="#{cc.attrs.labelEmail}"/>	
+					<h:inputText id="email2" maxlength="4000" size="4000" value="#{cc.attrs.mBean.correioEletronico.dsCorreioEletronico}"
+						title="#{cc.attrs.labelEmail}" disabled="#{cc.attrs.mBean.disabledCorreioEletronico}">
+						<f:validator validatorId="emailValidator" disabled="#{cc.attrs.disabledValidator}"/>
+						<a4j:ajax status="status" event="blur" listener="#{cc.attrs.atualizarValoresPessoaPorEmail}" execute="@this"
+								render=":form mensagensGeraisDoSistema #{cc.attrs.render}" />
+					</h:inputText>
+				</div>
+			</div>
+		</h:panelGroup>
+		
+		<h:panelGroup id="cadastroPessoa" layout="block" styleClass="content-overlay">
+			
+			<a4j:status name="status">
+				<f:facet name="start">
+					<div class="overlay"><div class="overlay-content"><h:graphicImage url="/images/ajax-loader.gif" /></div></div>
+				</f:facet>
+			</a4j:status>
+		
+			<h:panelGroup rendered="#{cc.attrs.mBean.renderizaAbreviatura and !cc.attrs.habilitarBuscaDiscenteSemelhante}">
+				<div class="form-container">
+					<div class="form-grid-3 obrigatorio"  >									
+						<h:outputLabel for="nomePessoaAbreviatura" value="#{cc.attrs.labelNome}"/>	
+						<h:inputText id="nomePessoaAbreviatura" maxlength="120" value="#{cc.attrs.mBean.pessoaFisica.nmPessoa}" 
+							disabled="#{cc.attrs.mBean.alterarPessoa or cc.attrs.mBean.disableDados or cc.attrs.mBean.disabledNome}" title="#{cc.attrs.labelNome}">
+							<f:validator validatorId="requiredFieldValidator" disabled="#{cc.attrs.disabledValidator}"/>
+							<f:ajax event="blur" listener="#{cc.attrs.mBean.atualizaAbreviatura}" render="abreviaturas" />
+						</h:inputText>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{!cc.attrs.mBean.renderizaAbreviatura and !cc.attrs.habilitarBuscaDiscenteSemelhante}">
+				<div class="form-container">
+					<div class="form-grid-3 obrigatorio"  >									
+						<h:outputLabel for="nomePessoa" value="#{cc.attrs.labelNome}"/>	
+						<h:inputText id="nomePessoa" maxlength="120" value="#{cc.attrs.mBean.pessoaFisica.nmPessoa}" title="#{cc.attrs.labelNome}"
+							disabled="#{cc.attrs.mBean.alterarPessoa or cc.attrs.mBean.disableDados or cc.attrs.mBean.disabledNome}" >
+							<f:validator validatorId="requiredFieldValidator" disabled="#{cc.attrs.disabledValidator}"/>
+						</h:inputText>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{cc.attrs.habilitarBuscaDiscenteSemelhante}">
+				<div class="form-container">
+					<div class="form-grid-3 obrigatorio"  >									
+						<h:outputLabel for="nomePessoaDiscente" value="#{cc.attrs.labelNome}"/>	
+						<h:inputText id="nomePessoaDiscente" maxlength="120" value="#{cc.attrs.mBean.pessoaFisica.nmPessoa}" title="#{cc.attrs.labelNome}"
+							disabled="#{cc.attrs.mBean.alterarPessoa or cc.attrs.mBean.disableDados or cc.attrs.mBean.disabledNome}" >
+							<f:validator validatorId="requiredFieldValidator" disabled="#{cc.attrs.disabledValidator}"/>
+							<a4j:ajax status="status" event="blur" execute="@this" listener="#{cc.attrs.buscarDiscenteSemelhante}" 
+								render="abreviaturas" />
+						</h:inputText>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup styleClass="form-container" rendered="#{cc.attrs.mBean.renderizaRacaCor or cc.attrs.mBean.renderizaPNE}">
+				<h:panelGroup rendered="#{cc.attrs.mBean.renderizaRacaCor}">
+					<div class="form-grid-1 obrigatorio">
+						<h:outputLabel value="#{cc.attrs.labelRacaCor}"/>	
+						<h:selectOneMenu id="racaCor" value="#{cc.attrs.mBean.pessoaFisica.racaCor}" converter="racaConverter" 
+							validator="racaCorValidator" title="#{cc.attrs.labelRacaCor}"
+							disabled="#{cc.attrs.mBean.disabledRacaCor}">
+							<f:selectItem itemLabel="--SELECIONE--"  />
+							<f:selectItems value="#{racaCorMBean.allComboRaca}" />
+						</h:selectOneMenu>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup rendered="#{cc.attrs.mBean.renderizaPNE}">
+					<div class="form-grid-1 obrigatorio" style="width:30%;" >
+						<h:outputLabel value="#{cc.attrs.labelPNE}"/>	
+						<h:selectOneMenu id="PNE" value="#{cc.attrs.mBean.portadorNecessidadesEspeciais}" style="width:45%;" 
+							validator="necessidadeEspecialValidator" disabled="#{cc.attrs.mBean.disabledPNE}"
+							title="#{cc.attrs.labelPNE}">
+							<f:selectItems value="#{cc.attrs.mBean.comboPNE}"/>
+						</h:selectOneMenu>
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<div class="form-container">
+				<h:panelGroup rendered="#{cc.attrs.showDataNascimento}">
+					<div class="form-grid-1 obrigatorio"  >									
+						<h:outputLabel value="#{cc.attrs.labelDtNascimento}"/>
+						    <rich:calendar converter="dateConverter"  maxlength="10" 
+						    		inputStyle="width:80%;"
+						    		value="#{cc.attrs.mBean.pessoaFisica.dtNascimento}"  
+			                        popup="true"
+			                        datePattern="dd/MM/yyyy"  
+			                        id="dtNascimento" disabled="#{cc.attrs.mBean.disabledDataNascimento or cc.attrs.mBean.disableDados}" 
+			                        enableManualInput="true" title="#{cc.attrs.labelDtNascimento}"
+			                        oninputkeypress="return formatarMascara(this,event,'##/##/####');">
+			                	<f:validator validatorId="requiredFieldValidator" disabled="#{cc.attrs.disabledValidator}"/>
+			                </rich:calendar> 
+					</div>
+				</h:panelGroup>
+				
+				<div class="form-grid-1 obrigatorio"  >									
+					<h:outputLabel value="#{cc.attrs.labelSexo}"/>	
+					<h:selectOneMenu id="sexo" value="#{cc.attrs.mBean.pessoaFisica.tpGenero}"
+						disabled="#{cc.attrs.mBean.disabledSexo or cc.attrs.mBean.disableDados}" title="#{cc.attrs.labelSexo}">
+						<f:selectItem itemLabel="--SELECIONE--" itemValue="" />
+						<f:selectItems value="#{pessoaMBean.sexo}" />
+						<f:validator validatorId="requiredFieldValidator" disabled="#{cc.attrs.disabledValidator}"/>
+					</h:selectOneMenu>
+				</div>
+				
+			</div>												 
+			
+			<h:panelGroup styleClass="form-container" rendered="#{cc.attrs.mBean.renderizaPaisDocumento}">
+				<h:panelGroup styleClass="form-container" rendered="#{cc.attrs.mBean.renderizaDivIdentificadorRegistrado}">
+					<div class="form-container">
+						<div class="form-grid-2 obrigatorio">								
+							<h:outputLabel value="#{cc.attrs.labelPaisExpedidor}" />	
+							<h:selectOneMenu id="paisExpedidor" value="#{cc.attrs.mBean.identificadorRegistrado.paisExpedidor.id}" title="#{cc.attrs.labelPaisExpedidor}"
+								disabled="#{cc.attrs.mBean.identificadorRegistrado.tipoIdentificadorRegistrado.CPF or cc.attrs.mBean.alterarPessoa or cc.attrs.mBean.disabledPaisExpedidor}">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+								<f:selectItems value="#{paisMBean.allCombo}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+				</h:panelGroup>
+				
+				<h:panelGroup styleClass="form-container" rendered="#{!cc.attrs.mBean.renderizaDivIdentificadorRegistrado}">
+					<div class="form-container">
+						<div class="form-grid-2 obrigatorio">							
+							<h:outputLabel value="#{cc.attrs.labelPaisExpedidor}" /> 	
+							<h:selectOneMenu id="paisPessoa" value="#{cc.attrs.mBean.pessoaFisica.paisExpedidor.id}" title="#{cc.attrs.labelPaisExpedidor}"
+								disabled="#{cc.attrs.mBean.identificadorRegistrado.tipoIdentificadorRegistrado.CPF or cc.attrs.mBean.alterarPessoa or cc.attrs.mBean.disabledPaisExpedidor}">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+								<f:selectItems value="#{paisMBean.allCombo}" />
+							</h:selectOneMenu>
+						</div>
+					</div>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<h:panelGroup layout="block" styleClass="form-container" rendered="#{cc.attrs.showNacionalidade}">
+			<div class="form-container">
+				<div class="form-grid-2 obrigatorio">									
+					<h:outputLabel value="#{cc.attrs.labelNacionalidade}" />						
+					<h:selectOneMenu id="paisNacionalidade" value="#{cc.attrs.mBean.pessoaFisica.pais.id}" title="#{cc.attrs.labelNacionalidade}"
+						disabled="#{cc.attrs.mBean.disabledNacionalidade}">
+						<f:validator validatorId="requiredFieldValidator" disabled="#{cc.attrs.disabledValidator}"/>
+						<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>							
+						<f:selectItems value="#{cc.attrs.mBean.comboPais}" />							
+					</h:selectOneMenu>
+				</div>
+			</div>
+			</h:panelGroup>
+			
+			<h:panelGroup layout="block" styleClass="form-container" rendered="#{cc.attrs.mBean.renderizaProdutividadePesquisa}">
+				<div class="form-grid-1">									
+					<h:outputLabel value="#{cc.attrs.labelProdutividadePesquisa}" />
+					<h:inputText id="produtividadePesquisa" value="#{cc.attrs.mBean.valueProdutividadePesquisa}" disabled="true"/>
+				</div>
+				<div class="form-grid-3" style="width: 8%;">
+					<br/>
+					<span>
+						<h:graphicImage value="/images/ico-help.png" title="Este campo traz automaticamente a informação de bolsa de produtividade e pesquisa do CNPq e não é editável"/>
+					</span>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{cc.attrs.mBean.renderizaEmail}">
+				<div class="form-container">
+					<div class="form-grid-2 obrigatorio">
+						<h:outputLabel value="#{cc.attrs.labelEmail}"/>	
+						<h:inputText id="email" maxlength="4000" size="4000" value="#{cc.attrs.mBean.correioEletronico.dsCorreioEletronico}"
+							title="#{cc.attrs.labelEmail}" disabled="#{cc.attrs.mBean.disabledCorreioEletronico}">
+							<f:validator validatorId="emailValidator" disabled="#{cc.attrs.disabledValidator}"/>
+						</h:inputText>
+					</div>
+				</div>
+			</h:panelGroup>
+			
+			<h:panelGroup layout="block" styleClass="form-container" rendered="#{cc.attrs.showORCid}">
+				<a4j:region id="regiaoORCid">
+					<div class="form-grid-1" >
+						<h:outputLabel value="#{cc.attrs.labelORCid}" />
+						<h:inputText id="orcid" styleClass="maskorcid" maxlength="19" value="#{cc.attrs.mBean.orcid.numeroIdentificadorRegistrado}" disabled="true">
+							<f:converter converterId="orcidConverter" />
+						</h:inputText>
+					</div>
+					<div class="form-grid-3" style="width: 8%;">
+						<br/>
+						<span>
+							<img src="#{request.contextPath}/images/orcid-logo.png" alt="ORCid" title="ORCid" style="height: 24px;"/>
+						</span>
+					</div>
+				</a4j:region>
+			</h:panelGroup>
+			
+			<h:panelGroup rendered="#{cc.attrs.mBean.renderizaAbreviatura}">
+				<h:panelGroup layout="block"  id="abreviaturas">
+					<div class="form-grid-2">
+						<h:messages for="add_abreviatura" errorClass="mensagem erro"/>
+					</div>
+					<div class="form-container">
+						<div class="form-grid-2 obrigatorio">									
+							<h:outputLabel value="#{cc.attrs.labelAbreviatura}"/>	
+							<h:inputText id="abreviatura" maxlength="4000" size="4000" value="#{cc.attrs.mBean.abreviatura.nmAbreviadoAbnt}"
+								disabled="#{cc.attrs.mBean.disabledAbreviatura}"/>
+						</div>
+						<div class="form-grid-1">
+							<br/>
+							<h:commandLink alt="Adicionar Abreviatura" style="width: 3%;" id="add_abreviatura" disabled="#{cc.attrs.mBean.disabledAbreviatura}">	
+								<f:ajax event="click" execute="abreviatura" render="abreviaturas" listener="#{cc.attrs.mBean.adicionarAbreviatura}"/>												
+								<h:graphicImage url="/images/adicionar.png" title="Adicionar Abreviatura"/>
+							</h:commandLink>
+						</div>
+					</div>
+					
+					<h:panelGroup rendered="#{not empty cc.attrs.mBean.abreviaturas}">
+						<div class="form-container" style="width: 50%;">
+							<h:panelGroup layout="block" styleClass="form-grid-4" id="panelAbreviaturas">
+							
+								<div class="area-legendas">
+									<span>
+       									<h:outputText value="Legenda:"/>
+       								</span>	
+									<span>
+										<h:graphicImage value="/images/remover.png" />
+											: Remover Abreviatura
+										
+									</span>
+								</div>
+									
+								<h:dataTable id="tabelaAbreviatura" styleClass="listagem" value="#{cc.attrs.mBean.abreviaturas}" var="abreviatura"
+									columnClasses="coluna_icone,coluna_titulo,coluna_icone">
+									<f:facet name="caption">
+										Abreviaturas
+									</f:facet>
+									
+									<h:column>
+										<f:facet name="header">
+											Principal
+										</f:facet>
+										<h:selectBooleanCheckbox id="checkAbreviatura" value="#{abreviatura.nomeAbntPrincipal}" disabled="#{cc.attrs.mBean.disabledAbreviatura}"
+											onclick="checkOnlyOne(this, 'checkOnlyOneAbreviatura');" styleClass="checkOnlyOneAbreviatura"/>
+									</h:column>
+									
+									<h:column>
+										<f:facet name="header">
+											Abreviatura
+										</f:facet>
+										<h:outputText value="#{abreviatura.nmAbreviadoAbnt}" />
+									</h:column>
+									
+									<h:column>
+										<h:commandLink  alt="Remover Abreviatura" title="Remover Abreviatura" 
+											onclick="if(!removerInformacao()) return false" disabled="#{cc.attrs.mBean.disabledAbreviatura}">
+											<h:graphicImage url="/images/remover.png"/>
+											<a4j:ajax listener="#{cc.attrs.mBean.removerAbreviatura}" render="abreviaturas"/>	
+											<f:param name="nome_abreviatura" value="#{abreviatura.nmAbreviadoAbnt}" /> 
+											<f:param name="id_abreviatura" value="#{abreviatura.id}" />
+										</h:commandLink>
+									</h:column>
+								</h:dataTable>
+					
+							</h:panelGroup>
+						</div>
+					</h:panelGroup>
+				</h:panelGroup>
+			</h:panelGroup>
+		</h:panelGroup>
+	</composite:implementation>
+</html>

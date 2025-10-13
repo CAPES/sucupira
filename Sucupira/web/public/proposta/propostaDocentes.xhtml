@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" 
+	"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+    
+<ui:composition template="/layout/public/base_proposta.xhtml">
+	<ui:define name="pagina_atual">
+		<li>Corpo Docente</li>
+	</ui:define>
+
+	<ui:define name="conteudo_proposta">
+		<h:panelGroup rendered="#{not empty propostaDocentesMBean.proposta.programa}">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="alert alert-info">
+					  <p>Em caso de recorte da lista de docentes importados do programa existente, inserir justificativa na tela "Informações complementares".</p>
+					</div>
+				</div>
+			</div>
+		</h:panelGroup>
+      
+		<h3>Dados do Corpo Docente</h3>
+		
+		<a4j:region>
+			<div class="row">
+			  <div class="col-md-12">
+				<sucupira:componenteCadastroPessoaPublico value="#{propostaDocentesMBean.pessoa}" 
+								 disableTipoDocNum="#{propostaDocentesMBean.alterarDocente}"
+							 	 render=":titulo"/>
+			  </div>
+			</div>
+				
+			<h3>Titulação</h3>
+			
+			<h:panelGroup id="titulo">
+				<div class="row">
+				  <div class="col-md-12">
+					<div class="form-group required">
+						<label class="control-label"><h:outputLabel value="Nível"/></label>
+						<div class="input-group padrao">
+							<h:selectOneMenu value="#{propostaDocentesMBean.pessoa.tituloPessoaFisica.grauAcademico.id}" styleClass="form-control">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+								<f:selectItems value="#{grauAcademicoMBean.grausTitulacao}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+				  </div>
+				</div>
+				
+				<div class="row">
+				  <div class="col-md-3">
+				  	<div class="form-group required">
+						<label class="control-label"><h:outputLabel value="Ano da Titulação"/></label>
+						<div class="input-group padrao">
+							<h:inputText size="4" maxlength="4" alt="ano" value="#{propostaDocentesMBean.anoTitulacao}" onkeypress="return formatarMascara(this,event,'####');" styleClass="form-control"/>
+						</div>
+					</div>
+				  </div>
+				
+				  <div class="col-md-4">
+				  	<div class="form-group required">
+						<label class="control-label"><h:outputLabel value="País da Instituição da Titulação"/></label>
+						<div class="input-group padrao">
+							<h:selectOneMenu value="#{propostaDocentesMBean.pessoa.tituloPessoaFisica.instituicaoEnsino.pais.id}" styleClass="form-control">
+								<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+								<f:selectItems value="#{paisMBean.allCombo}"/>
+									<a4j:ajax event="change" execute="@this" render="iesTitulacao" listener="#{propostaDocentesMBean.selecionaPaisTitulacao}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+				  </div>
+				</div>
+				
+				<h:panelGroup id="iesTitulacao">
+				  <div class="row">
+					<div class="col-md-12">
+					  <div class="form-group required">
+						<label class="control-label"><h:outputLabel value="Instituição da Titulação"/></label>
+						<div class="input-group padrao">
+							<sucupira:autocomplete id="idIesTitulacao" completionItemsMethod="#{instituicaoEnsinoMBean.autocomplete}"
+								value="#{propostaDocentesMBean.pessoa.tituloPessoaFisica.instituicaoEnsino.nmPessoa}" styleInput="form-control"
+								valueId="#{propostaDocentesMBean.pessoa.tituloPessoaFisica.instituicaoEnsino.id}">
+								<input type="hidden" value="#{propostaDocentesMBean.pessoa.tituloPessoaFisica.instituicaoEnsino.pais.id}" name="idPais"/>
+							</sucupira:autocomplete>
+						</div>
+					  </div>
+					</div>
+				  </div>
+				</h:panelGroup>
+			</h:panelGroup>
+			
+			<h3>Vínculo</h3>
+			
+			  <div class="row">
+				<div class="col-md-12">
+				  <div class="form-group required">
+					<label class="control-label"><h:outputLabel value="Categoria"/></label>
+					<div class="input-group padrao">
+						<h:selectOneMenu id="vinculo" value="#{propostaDocentesMBean.docente.categoria.id}" styleClass="form-control" disabled="#{propostaDocentesMBean.desabilitaComboCategoria}">
+							<f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+							<f:selectItems value="#{propostaDocentesMBean.categorias}"/>
+						</h:selectOneMenu>
+					</div>
+				  </div>
+				</div>
+			</div>
+			
+			<div class="row">
+				<div class="col-md-6">
+				  <div class="form-group required">
+					<label class="control-label"><h:outputLabel value="Horas de dedicação semanal na instituição"/></label>
+					<div class="input-group padrao">
+					  <h:inputText alt="inteiro3" onkeypress="return formatarMascara(this,event,'####');" styleClass="form-control"
+						maxlength="3" value="#{propostaDocentesMBean.docente.horasDedicacaoIes}"/>
+					</div>
+				  </div>
+				</div>
+				
+				<div class="col-md-6">
+				  <div class="form-group required">
+					<label class="control-label"><h:outputLabel value="Horas de dedicação semanal no programa"/></label>
+					<div class="input-group padrao">
+					  <h:inputText alt="inteiro3" onkeypress="return formatarMascara(this,event,'####');" styleClass="form-control"
+						maxlength="3" value="#{propostaDocentesMBean.docente.horasDedicacaoPrograma}"/>
+					</div>
+				  </div>
+				</div>
+			</div>
+			
+			<div class="row">
+				 <div class="col-md-7">
+					<label><h:outputLabel value="Pertence a uma Instituição de Ensino Vinculada à Proposta:"/></label>
+			 	</div>
+				<div class="col-md-4">
+					<h:selectOneRadio value="#{propostaDocentesMBean.docente.pertenceIesVinculadaProposta}" styleClass="toggle-radio-buttons">
+						 <f:selectItem itemValue="true" itemLabel="Sim"/>
+						 <f:selectItem itemValue="false" itemLabel="Não"/>
+						 <f:ajax event="change" execute="@this" render="instituicoes"/>
+					</h:selectOneRadio>
+				</div>
+			</div>
+			
+			<h:panelGroup id="instituicoes" layout="block">
+			  <div class="row">
+				<div class="col-md-12">
+				  <div class="form-group required">
+					<label class="control-label">
+						<h:outputLabel value="Instituição de Ensino" rendered="#{propostaDocentesMBean.docente.pertenceIesVinculadaProposta}"/>
+						<h:outputLabel value="Instituição" rendered="#{!propostaDocentesMBean.docente.pertenceIesVinculadaProposta}"/>
+					</label>
+					<div class="input-group padrao">
+						
+						<sucupira:autocomplete id="idIes" completionItemsMethod="#{autocompleteMBean.pessoasJuridicas}"
+					 		value="#{propostaDocentesMBean.docente.pessoaJuridica.nmPessoa}" styleInput="form-control"
+					 		valueId="#{propostaDocentesMBean.docente.pessoaJuridica.id}" 
+						 	rendered="#{!propostaDocentesMBean.docente.pertenceIesVinculadaProposta}"
+						 	listener="#{propostaDocentesMBean.selecionaIes}" reRender="@this"/>
+						
+						<h:selectOneMenu value="#{propostaDocentesMBean.docente.pessoaJuridica.id}" styleClass="form-control"
+							rendered="#{propostaDocentesMBean.docente.pertenceIesVinculadaProposta}">
+							<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+							<f:selectItems value="#{propostaDocentesMBean.instituicoes}"/>
+							<f:ajax listener="#{propostaDocentesMBean.selecionaIes}" execute="@this" render="@this"/>
+						</h:selectOneMenu>
+					
+					</div>
+					<br />
+					<label>
+						<h:outputLabel value="Data de início do Vínculo com a IES"/>
+					</label>	
+					<br/>				
+						<rich:calendar converter="dateConverter"   datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+							id="dtInicio" value="#{propostaDocentesMBean.docente.dtInicioVinculoIes}" 
+							enableManualInput="true" title="Data de Início do Vínculo com a Ies"
+							oninputkeypress="return formatarMascara(this,event,'##/##/####',10);"
+							direction="topRight" jointPoint="topRight"/>
+							
+					<br/><br/>
+				  </div>
+				</div>
+																	
+			</div>
+			
+			</h:panelGroup>
+		</a4j:region>
+		
+		<div class="row">
+          <div class="col-md-12 controles text-center">
+            <div class="btn-group">
+				<h:commandButton styleClass="btn btn-primary" value="#{propostaDocentesMBean.descricaoBotaoAdd}" 
+					action="#{propostaDocentesMBean.adicionarDocente}"/>
+					
+				<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{propostaDocentesMBean.cancelarAtualizarDocente}" 
+					rendered="#{propostaDocentesMBean.alterarDocente}" onclick="if(!cancelarOperacao()) return false"/>
+			</div>
+		  </div>
+		</div>
+		
+		<h:panelGroup id="docentes" rendered="#{not empty propostaDocentesMBean.proposta.docentes}">
+			<br/>
+			
+			<div class="row">
+			    <div class="col-md-12 table-responsive">
+				  <div class="conteudo-container">
+	  			    <h1>Docentes Adicionados</h1>
+					<div class="resultados">
+					  <table class="table table-striped table-bordered">
+						<thead class="header">
+							<tr>
+								<th>Nome</th>
+								<th>Categoria</th>
+								<th>Horas de dedicação na Instituição</th>
+								<th>Horas de dedicação no Programa</th>
+								<th colspan="2"></th>
+							</tr>
+						</thead>
+						<tbody>
+							<a4j:repeat var="d" value="#{propostaDocentesMBean.proposta.docentes}" rowKeyVar="index">
+								<tr>
+									<td>
+										<h:outputText value="#{d.pessoa.nome}"/>
+									</td>
+									
+									<td>
+										<h:outputText value="#{d.categoria.denominacao}"/>
+									</td>
+									
+									<td style="text-align: right;">
+										<h:outputText value="#{d.horasDedicacaoIes}"/>
+									</td>
+									
+									<td style="text-align: right;">
+										<h:outputText value="#{d.horasDedicacaoPrograma}"/>
+									</td>
+									
+									<td style="width: 1%;">
+										<h:commandLink action="#{propostaDocentesMBean.atualizarDocente(d)}">
+											<span class="glyphicon glyphicon-pencil" title="Alterar"/>
+											<f:param name="index_docente" value="#{index}"/>
+										</h:commandLink>
+									</td>
+									
+									<td style="width: 1%;">
+										<h:commandLink action="#{propostaDocentesMBean.removerDocente(d)}" onclick="if(!removerInformacao()) return false">
+											<span class=" glyphicon glyphicon-remove" title="Remover"/>
+											<f:param name="index_docente" value="#{index}"/>
+										</h:commandLink>
+									</td>
+								</tr>
+							</a4j:repeat>
+						</tbody>
+					</table>
+					<sucupira:paginacao  valueMBean="#{propostaDocentesMBean}" reRender="docentes" />
+				  </div>
+				</div>
+			  </div>
+			</div>
+		</h:panelGroup>
+		
+		<hr/>
+		
+		<div class="row">
+          <div class="col-md-12 controles text-center">
+            <div class="btn-group">
+				<h:commandButton styleClass="btn btn-primary" value="&lt;&lt; Voltar" action="#{propostaDocentesMBean.voltar}"/>
+				
+				<h:commandButton styleClass="btn btn-default" value="Cancelar" action="#{solicitacaoPropostaProgramaMBean.minhasPropostas}"
+					onclick="if(!cancelarOperacao()) return false"/>
+					
+				<h:commandButton styleClass="btn btn-primary" value="Avançar >>" action="#{propostaDocentesMBean.proximo}"/>
+			</div>
+		  </div>
+		</div>
+	</ui:define>
+</ui:composition>
+
+</html>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+	xmlns:trabalhoConclusao="http://java.sun.com/jsf/composite/trabalhoConclusao">
+
+	<ui:composition template="/coleta_online/manutencaoTrabalhoConclusao/forms/baseFormTrabalhoConclusao.xhtml">
+		
+		<ui:define name="navigationTabs">
+			<trabalhoConclusao:navigationTabs nrAbaAtual="8"/>
+		</ui:define>
+		
+		<ui:define name="formContent">
+			
+			<br/>
+			<div class="grid_18 painel">
+				<div class="area-legendas destaque">
+					<h:commandLink id="btnCadastro" action="#{producaoMBean.preCadastrar}" target="_blank" immediate="true">
+						<h:graphicImage value="/images/adicionar.png" />
+						Cadastrar Produção Intelectual 
+				</h:commandLink>
+				</div>
+			</div>
+		
+			<h:panelGroup styleClass="form-container" layout="block" id="panel_producao">
+				<div class="form-grid-2 " style="width:80%;">
+					<h:outputLabel for="Producao" value="Produção Intelectual ">
+						<span> 
+							<h:graphicImage value="/images/ico-help.png" title="A(s) produção(ões) Associada(s) deverão ter como autor ou coautor o discente do trabalho de conclusão." />
+						</span>
+					</h:outputLabel>
+					
+					<sucupira:autocomplete id="nomeProducao" completionItemsMethod="#{manutencaoTrabalhoConclusaoMBean.autocompleteProducaoAutor}" 
+							value="#{manutencaoTrabalhoConclusaoMBean.producaoAssociada.nome}"
+							valueId="#{manutencaoTrabalhoConclusaoMBean.producaoAssociada.id}"
+							reRender=":form:panel_producao" />
+				</div>
+				
+				<br/><br/>
+				<h:commandLink style="width: 1%; margin-left: 10px;" title="Adicionar Membro" id="link_add_producao" rendered="#{manutencaoTrabalhoConclusaoMBean.producaoAssociada.id != 0}">
+					<h:graphicImage url="/images/adicionar.png" alt="Adicionar Produção" title="Adicionar Produção" />
+					<f:ajax listener="#{manutencaoTrabalhoConclusaoMBean.addProducaoAssociada}" render=":form:panel_lista_producao :form:panel_producao" />
+					<f:param name="id_prod_add" value="#{manutencaoTrabalhoConclusaoMBean.producaoAssociada.id}" />
+				</h:commandLink>
+			</h:panelGroup>
+			
+			<h:panelGroup layout="block" id="panel_lista_producao">
+				
+				<h:panelGroup layout="block" rendered="#{not empty manutencaoTrabalhoConclusaoMBean.obj.producoesAssociadas}">
+					<br/>
+					<div class="area-legendas">
+						<span>
+							<h:outputText value="Legenda:"/>
+						</span> 
+						<span>
+							<h:graphicImage value="/images/remover.png" /> : Remover
+						</span>
+					</div>
+					
+					<table class="listagem">
+						<caption>Produção Associada</caption>
+						<thead>
+							<tr>
+								<th>Nome</th>
+								<th>Tipo da Produção</th>
+								<th>Subtipo da Produção</th>
+								<th width="1%"/>
+							</tr>
+						</thead>
+						<tbody>
+							<ui:repeat var="prod" value="#{manutencaoTrabalhoConclusaoMBean.obj.producoesAssociadas}">
+								<tr>
+									<td>
+										<h:outputText value="#{prod.producao.nome}" />
+									</td>
+									<td>
+										<h:outputText value="#{prod.producao.tipo.nome}" />
+									</td>
+									<td>
+										<h:outputText value="#{prod.producao.subtipo.nome}" />
+									</td>
+									<td>
+										<h:commandLink onclick="return removerInformacao();">
+											<h:graphicImage value="/images/remover.png" alt="Remover" title="Remover" />
+											<f:ajax listener="#{manutencaoTrabalhoConclusaoMBean.removerProducaoAssociada}" render=":form:panel_lista_producao" />
+											<f:param name="id_prod" value="#{prod.producao.id}" />
+										</h:commandLink>
+									</td>
+								</tr>
+							</ui:repeat>
+						</tbody>
+					</table>
+				</h:panelGroup>
+				
+			</h:panelGroup>
+		
+		</ui:define>
+		
+		<ui:define name="navigationButtons">
+			<trabalhoConclusao:navigationButtons nrAbaAtual="8"/>
+		</ui:define>
+		
+	</ui:composition>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:componenteSucupira="http://java.sun.com/jsf/composite/componenteSucupira"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+      xmlns:composite="http://java.sun.com/jsf/composite"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html">
+
+	<ui:composition template="/layout/base_portal.xhtml">
+		<ui:define name="caminhoPagina">
+			<sucupira:linkModulo>
+				<li>
+					Erros de Atualização de Lattes
+				</li>
+			</sucupira:linkModulo>
+		</ui:define>
+		<ui:define name="conteudo">
+			<h:form id="form">	
+				<div class="grid_16 painel azul">
+					<div class="conteudo-painel">
+					
+						<div class="titulo">
+							<h:outputText value="Erros" />
+						</div>
+						
+						<h:panelGroup rendered="#{empty curriculoErroAtualizacaoMBean.errosAtualizacao}">
+							<i><h:outputText value="Não existem erros de atualização de Lattes pendentes"/></i>
+							<br/>
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									<h:commandButton id="btnVoltar" styleClass="btn" style="width: 15%;" value="Voltar"
+												action="#{curriculoErroAtualizacaoMBean.cancelar}"/>
+								</div>
+							</div>
+						</h:panelGroup>
+						
+						<h:panelGroup rendered="#{not empty curriculoErroAtualizacaoMBean.errosAtualizacao}">
+							
+							<div class="form-container">
+								<div class="form-grid-4" align="center">
+									 <h:commandButton styleClass="btn" id="btnAtualizar" value="Atualizar Currículos" 
+										action="#{curriculoErroAtualizacaoMBean.atualizarCurriculos}" style="width: 25% !important;"/>
+								</div>
+							</div>
+							<div class="form-container">
+								<div class="form-grid-1" >
+									<h:outputLabel value="Máximo de Falhas:" />
+								</div>
+								<div class="form-grid-3" >
+									<h:inputText id="maximo" maxlength="4" value="#{curriculoErroAtualizacaoMBean.maximoErros}"
+										onkeyup="mascara_inteiro(this)" onkeydown="mascara_inteiro(this)" style="width:30px; margin-left: -15%;"/>
+								</div>
+							</div>
+							
+							<br/>
+						
+							<h:dataTable id="listaErrosAtualizacao" styleClass="listagem" value="#{curriculoErroAtualizacaoMBean.errosAtualizacao}" var="e">
+								
+								<h:column>
+									
+                                    <h:commandLink action="#{curriculoErroAtualizacaoMBean.atualizarCurriculo}">
+                                        <f:param name="id_pessoa" value="#{e.pessoa.id}"/>
+                                        <h:graphicImage value="/images/refresh.png" alt="Atualizar Currículo no Lattes" title="Atualizar Currículo no Lattes"/>
+                                    </h:commandLink>
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										Pessoa
+									</f:facet>
+									<h:outputText value="#{e.pessoa.nmPessoa}" />
+								</h:column>
+							
+								<h:column>
+									<f:facet name="header">
+										Data e Hora
+									</f:facet>
+									<h:outputText value="#{e.dataErroFormatada}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										Erros ao Atualizar Currículo
+									</f:facet>
+									<h:outputText value="#{e.quantidade}" />
+								</h:column>
+								
+								<h:column>
+									<f:facet name="header">
+										Total de Erros
+									</f:facet>
+									<h:outputText value="#{curriculoErroAtualizacaoMBean.totalErros.get(e.pessoa.id)}" />
+								</h:column>
+							
+							</h:dataTable>
+							
+							<sucupira:paginacaoListagem valueMBean="#{curriculoErroAtualizacaoMBean.controladorPaginacao}" 
+								metodoCarregamentoDados="#{curriculoErroAtualizacaoMBean.carregarDadosListagem}" reRender="form:listaErrosAtualizacao"/>
+								
+						</h:panelGroup>
+					</div>
+				</div>
+			</h:form>
+		</ui:define>
+	</ui:composition>
+</html>

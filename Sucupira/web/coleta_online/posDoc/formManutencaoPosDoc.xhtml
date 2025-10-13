@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:a4j="http://richfaces.org/a4j"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+
+<ui:composition template="/layout/base_coleta.xhtml">
+
+    <ui:define name="caminhoPagina">
+        <sucupira:linkModulo>
+            <li>Pós-Doc</li>
+           <li>#{manutencaoPosDocMBean.descricaoOperacao}</li>
+        </sucupira:linkModulo>
+    </ui:define>
+
+    <ui:define name="conteudo_portal">
+        <h:form id="form">
+            <div class="grid_16 painel">
+                <div class="area-legendas destaque">
+                    <h:link outcome="/coleta_online/posDoc/listagemManutencaoPosDoc">
+                        <h:graphicImage value="/images/listagem.png"/>
+                        Listar Pós-Doc
+                    </h:link>
+                </div>
+            </div>
+
+            <div class="grid_16 painel azul">
+                <div class="conteudo-painel">
+                    <h:panelGroup id="panel_identificacao">
+                        <div class="titulo">Identificação</div>
+                        
+                          <h:panelGroup id="cadastroSemID"
+							rendered="#{manutencaoPosDocMBean.isExibeCheckBuscas()}">
+
+							<div class="form-container">
+
+								<div class="form-grid-1" style="width: 3%;">
+									<h:selectBooleanCheckbox id="checkEstrangeiro"
+										value="#{manutencaoPosDocMBean.cadastroSemIdentificador}">
+										<f:ajax event="change" render="@form" execute="@this"
+											listener="#{manutencaoPosDocMBean.atualizaComponenteCadastroPessoasOrcid}" />
+									</h:selectBooleanCheckbox>
+								</div>
+
+								<div class="form-grid-2" style="width: 45%;">
+									<h:outputLabel value="Pós-Doc Estrangeiro" />
+								</div>
+
+							</div>
+						</h:panelGroup>
+						<h:panelGroup id="buscaEmail"
+							rendered="#{manutencaoPosDocMBean.isExibeCheckBuscas()}">
+							<div class="form-container">
+								<div class="form-grid-1" style="width: 3%;">
+									<h:selectBooleanCheckbox id="checkBuscaEmail"
+										value="#{manutencaoPosDocMBean.exibirBuscaPorEmail}">
+										<f:ajax event="change" render="@form" execute="@this"
+											listener="#{manutencaoPosDocMBean.atualizaComponenteCadastroPessoasEmail}" />
+									</h:selectBooleanCheckbox>
+								</div>
+
+								<div class="form-grid-1" style="width: 15%;">
+									<h:outputLabel value="Realizar busca por email" />
+								</div>
+
+								<span> <h:graphicImage value="/images/ico-help.png"
+										style="margin-top: 4px;"
+										title="Ao preencher o Email os dados pessoais serão preenchidos, caso o email informado exista na base de dados." />
+								</span>
+							</div>
+						</h:panelGroup>
+                        
+                        
+                        
+                        
+                        	
+                        <sucupira:componenteCadastroPessoas id="cadastro"
+                                                            mBean="#{manutencaoPosDocMBean.componenteCadastroPessoas}"
+                                                            atualizarValoresPessoa="#{manutencaoPosDocMBean.atualizarValoresPessoa}"
+                                                            atualizarValoresPessoaPorEmail="#{manutencaoPosDocMBean.atualizarValoresPessoaPorEmail}"
+                                                            showORCid="true"
+                                                            render="form:titulacao"/>
+                        <br/>
+                    </h:panelGroup>
+
+                    <div class="titulo">Instituição de Origem do Pós-Doc</div>
+                    <div class="form-container">
+                        <div class="form-grid-3">
+                            <h:outputText value="O Pós-Doc é vinculado a uma Instituição de Ensino Superior?"/>
+                            <h:selectBooleanCheckbox id="checkIesOrigem" value="#{manutencaoPosDocMBean.checkIesOrigem}"
+                                                     style="width: 10%;">
+                                <a4j:ajax render=":form:autoCompleteIesOrigem" execute="@this"/>
+                            </h:selectBooleanCheckbox>
+                        </div>
+                    </div>
+                    <br/>
+                    <h:panelGroup id="autoCompleteIesOrigem">
+                        <h:panelGroup rendered="#{manutencaoPosDocMBean.checkIesOrigem}">
+                            <div class="form-container">
+                                <div class="form-grid-3 obrigatorio">
+                                    <h:outputLabel value="Instituição de Origem:"
+                                                   onclick="check('form:checkIesOrigem')"/>
+                                    <sucupira:autocomplete id="iesOrigem"
+                                                           completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteAllInstituicoes}"
+                                                           value="#{manutencaoPosDocMBean.obj.instituicaoEnsinoOrigem.nmPessoa}"
+                                                           valueId="#{manutencaoPosDocMBean.obj.instituicaoEnsinoOrigem.id}"
+                                                           onclick="check('form:checkIesOrigem')"/>
+                                    <span>
+										<h:graphicImage value="/images/ico-help.png" title="Caso não tenha encontrado a Instituição, solicite o cadastro nos seguintes endereços:
+											instituições nacionais: cadastroies@capes.gov.br, instituições estrangeiras: cadiestrangeiras@capes.gov.br"/>
+									</span>
+                                </div>
+                            </div>
+                        </h:panelGroup>
+                    </h:panelGroup>
+                    <br/>
+
+                    <div class="titulo">Vínculo com o Programa</div>
+                    <h:panelGroup layout="block" id="panel_vinculo">
+
+                        <div class="form-grid-2">
+                            <h:messages for="btnAdiconarVinculo" errorClass="mensagem erro"/>
+                        </div>
+
+                        <div class="form-container">
+
+                            <div class="form-grid-1 obrigatorio" style="width: 20%;">
+                                <h:outputLabel value="Início do Vínculo"/>
+                                <rich:calendar converter="dateConverter" maxlength="10"
+                                               inputStyle="width:80%;"
+                                               value="#{manutencaoPosDocMBean.vinculo.dataInicio}"
+                                               popup="true" datePattern="dd/MM/yyyy" id="dataInicio"
+                                               enableManualInput="true" title="Início"
+                                               oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+                            </div>
+
+                            <div class="form-grid-1" style="width: 20%;">
+                                <h:outputLabel value="Fim do Vínculo"/>
+                                <rich:calendar converter="dateConverter" maxlength="10"
+                                               inputStyle="width:80%;"
+                                               value="#{manutencaoPosDocMBean.vinculo.dataFim}"
+                                               popup="true" datePattern="dd/MM/yyyy" id="dataFim"
+                                               enableManualInput="true" title="Fim"
+                                               oninputkeypress="return formatarMascara(this,event,'##/##/####');">
+                                </rich:calendar>
+                            </div>
+
+                        </div>
+
+                        <div class="form-container">
+                            <div class="form-grid-4" align="center">
+                                <h:commandButton styleClass="btn" style="width: 25% !important;" id="btnAdiconarVinculo"
+                                                 value="#{manutencaoPosDocMBean.vinculo.index > -1 ? 'Alterar Vínculo' : 'Inserir Vínculo'}">
+
+                                    <f:ajax listener="#{manutencaoPosDocMBean.adicionarVinculo}"
+                                            execute=":form:panel_vinculo"
+                                            render=":form:panel_vinculo :form:botoesAcao"/>
+                                </h:commandButton>
+                                &nbsp;
+                                <h:commandButton styleClass="btn" style="width: 25% !important;" id="cancelar"
+                                                 value="Cancelar" onclick="if(!cancelarOperacao()) return false">
+                                    <f:ajax listener="#{manutencaoPosDocMBeanMBean.resetTipoSelecionado}"
+                                            render=":form:panel_vinculo"/>
+                                </h:commandButton>
+                            </div>
+                        </div>
+
+                        <br/>
+
+                        <h:panelGroup layout="block" styleClass="form-grid-4" id="vinculos"
+                                      rendered="#{not empty manutencaoPosDocMBean.obj.vinculos}">
+                            <table class="listagem">
+                                <caption>Vínculos de Pós-Doc com o Programa</caption>
+                                <thead>
+                                <tr>
+                                    <th>Período</th>
+                                    <th width="1%"/>
+                                    <th width="1%"/>
+                                </tr>
+                                </thead>
+
+                                <h:panelGroup layout="block">
+                                    <div class="area-legendas">
+										<span>
+	     											<h:outputText value="Legenda:"/>
+	     										</span>
+                                        <span>
+											<h:graphicImage url="/images/alterar.png"/>
+												: Alterar Vínculo
+											<h:graphicImage value="/images/remover.png"/>
+												: Remover Vínculo
+										</span>
+                                    </div>
+                                </h:panelGroup>
+
+                                <ui:repeat value="#{manutencaoPosDocMBean.obj.vinculos}" var="vinculo"
+                                           varStatus="status">
+                                    <tr>
+                                        <td>
+                                            <h:outputText value="#{vinculo.dataInicio}">
+                                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                            </h:outputText> a
+                                            <h:outputText value="#{vinculo.dataFim}">
+                                                <f:convertDateTime pattern="dd/MM/yyyy"/>
+                                            </h:outputText>
+                                        </td>
+                                        <td>
+                                            <h:commandLink title="Alterar Vínculo">
+                                                <h:graphicImage url="/images/alterar.png"/>
+
+                                                <f:ajax listener="#{manutencaoPosDocMBean.preAlterarVinculo(status.index)}"
+                                                        render=":form:panel_vinculo"/>
+                                            </h:commandLink>
+                                        </td>
+                                        <td>
+                                            <h:commandLink title="Remover Vínculo"
+                                                           onclick="if(!removerInformacao()) return false">
+                                                <h:graphicImage url="/images/remover.png"/>
+
+                                                <f:ajax listener="#{manutencaoPosDocMBean.removerVinculo(status.index)}"
+                                                        render=":form:panel_vinculo"/>
+                                            </h:commandLink>
+                                        </td>
+                                    </tr>
+                                </ui:repeat>
+                            </table>
+                        </h:panelGroup>
+                    </h:panelGroup>
+
+                    <br/>
+
+                    <h:panelGroup id="titulacao">
+                        <div class="titulo">Dados da Última Titulação</div>
+                        <div class="form-container">
+                            <div class="form-grid-3">
+                                <h:outputText
+                                        value="A Última titulação ocorreu em um programa recomendado pela CAPES?"/>
+                                <h:selectOneRadio id="titulacaoCapes" value="#{manutencaoPosDocMBean.titulacaoCapes}"
+                                                  disabled="#{manutencaoPosDocMBean.disableTitulacao}">
+                                    <f:selectItem itemValue="true" itemLabel="Sim"/>
+                                    <f:selectItem itemValue="false" itemLabel="Não"/>
+                                    <a4j:ajax render=":form:titulacao" execute="@this"/>
+                                </h:selectOneRadio>
+                            </div>
+                        </div>
+                        <h:panelGroup rendered="#{manutencaoPosDocMBean.titulacaoCapes}">
+                            <div class="form-container">
+                                <div class="form-grid-1 obrigatorio" style="width: 40%;">
+                                    <h:outputLabel value="Nível"/>
+                                    <h:selectOneMenu id="nivelEnsino"
+                                                     value="#{manutencaoPosDocMBean.tituloPessoaFisica.grauAcademico.id}">
+                                        <f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+                                        <f:selectItems value="#{grauAcademicoMBean.grausTitulacao}"/>
+                                    </h:selectOneMenu>
+                                </div>
+                            </div>
+
+                            <div class="form-container">
+                                <div class="form-grid-1 obrigatorio" style="width: 20%;">
+                                    <h:outputLabel value="Ano da Titulação:"/>
+                                    <h:inputText id="ano" title="Ano de Titulação"
+                                                 value="#{manutencaoPosDocMBean.anoTitulacao}" style="width: 20%;"
+                                                 alt="9999" maxlength="4"/>
+                                </div>
+                            </div>
+
+                            <a4j:region id="regiao_area">
+                                <sucupira:treeAreaConhecimento id="treeArea"/>
+                            </a4j:region>
+
+                            <h:panelGroup layout="block" styleClass="form-container" id="panel_pais_ies_titulo">
+                                <div class="form-grid-1" style="width: 20%;">
+                                    <h:outputLabel value="País da Instituição"/>
+                                    <h:selectOneMenu
+                                            value="#{manutencaoPosDocMBean.tituloPessoaFisica.instituicaoEnsino.pais.id}"
+                                            id="idPaisInstituicao">
+                                        <f:selectItem itemLabel="--SELECIONE--" itemValue="0"/>
+                                        <f:selectItems value="#{manutencaoPosDocMBean.allComboPais}"/>
+                                        <a4j:ajax event="change" execute="@this" render=":form:auto_ies"
+                                                  listener="#{manutencaoPosDocMBean.limparIesTitulo}"/>
+                                    </h:selectOneMenu>
+                                </div>
+                                <div class="form-grid-3" style="width: 8%;">
+                                    <br/>
+                                    <span>
+										<h:graphicImage value="/images/ico-help.png"
+                                                        title="O país onde o docente foi titulado."/>
+									</span>
+                                </div>
+                            </h:panelGroup>
+
+                            <div class="form-container">
+                                <h:panelGroup layout="block" styleClass="form-grid-1 obrigatorio" style="width: 65%;"
+                                              id="auto_ies">
+                                    <h:outputLabel value="Instituição"/>
+                                    <sucupira:autocomplete id="instituicaoEnsinoField"
+                                                           value="#{manutencaoPosDocMBean.tituloPessoaFisica.instituicaoEnsino.nmPessoa}"
+                                                           valueId="#{manutencaoPosDocMBean.tituloPessoaFisica.instituicaoEnsino.id}"
+                                                           completionItemsMethod="#{instituicaoEnsinoMBean.autocomplete}"
+                                                           listener="#{manutencaoPosDocMBean.atualizarIesTitulo}"
+                                                           reRender=":form:panel_pais_ies_titulo">
+                                        <input type="hidden" value="#{manutencaoPosDocMBean.paisTitulacao.id}"
+                                               name="idPais"/>
+                                    </sucupira:autocomplete>
+                                </h:panelGroup>
+                                <div class="form-grid-3" style="width: 8%;">
+                                    <br/>
+                                    <span>
+										<h:graphicImage value="/images/ico-help.png"
+                                                        title="Caso nao tenha encontrado a Instituicao, solicite o cadastro nos seguintes endereÃ§os: instituicoes nacionais: cadastroies@capes.gov.br instituicoes estrangeiras: cadiesestrangeiras@capes.gov.br"/>
+									</span>
+                                </div>
+                            </div>
+                        </h:panelGroup>
+                    </h:panelGroup>
+
+                    <h:panelGroup id="botoesAcao" layout="block" styleClass="form-container">
+                        <div class="form-grid-4" align="center">
+                            <h:commandButton styleClass="btn only-one-click" id="cadastrar" value="Cadastrar"
+                                             action="#{manutencaoPosDocMBean.cadastrar}"
+                                             rendered="#{manutencaoPosDocMBean.cadastro}"/>
+                            <h:commandButton styleClass="btn only-one-click" id="alterar" value="Alterar"
+                                             action="#{manutencaoPosDocMBean.cadastrar}"
+                                             rendered="#{!manutencaoPosDocMBean.cadastro}"
+                                             onclick="return caixaDialogo(#{manutencaoPosDocMBean.mostrarReferenciaAlteracao}, '#{manutencaoPosDocMBean.alertaReferenciaAlteracao}')"/>
+                            <h:commandButton styleClass="btn" id="btncancelar" value="Cancelar"
+                                             action="#{manutencaoPosDocMBean.cancelar}"
+                                             onclick="if(!cancelarOperacao()) return false"/>
+                        </div>
+                    </h:panelGroup>
+                </div>
+            </div>
+        </h:form>
+
+        <script type="text/javascript">
+            function caixaDialogo(mostrarReferencia, alertaReferencia) {
+                if (mostrarReferencia) {
+                    return confirm(alertaReferencia);
+                }
+                return true;
+            }
+        </script>
+
+
+    </ui:define>
+</ui:composition>
+</html>

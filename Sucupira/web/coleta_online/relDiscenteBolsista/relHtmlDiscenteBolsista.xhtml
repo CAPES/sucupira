@@ -1,0 +1,117 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira"
+  xmlns:componenteVisualizacao="http://java.sun.com/jsf/composite/componenteVisualizacao"
+  xmlns:composite="http://java.sun.com/jsf/composite"
+  xmlns:ui="http://java.sun.com/jsf/facelets"
+  xmlns:f="http://java.sun.com/jsf/core"
+  xmlns:h="http://java.sun.com/jsf/html"
+  xmlns:c="http://java.sun.com/jsp/jstl/core"
+  xmlns:visualizacaoBolsas="http://java.sun.com/jsf/composite/visualizacaoBolsas">
+
+<ui:composition template="/layout/base_relatorio.xhtml">
+  <ui:param name="tipoRelatorio" value="landscape" />
+  <ui:define name="conteudo_relatorio">
+    <h2>Relatório de Discentes Bolsistas</h2>
+    
+    <table>
+      <tr>
+        <td colspan="2">
+          <b><h:outputText value="Instituição de Ensino: " /></b>
+          <h:outputText value="#{relatorioDiscenteBolsistaMBean.progIes.instituicaoEnsino.nomeSigla}" />
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <b><h:outputText value="Programa: " /></b>
+          <h:outputText value="#{relatorioDiscenteBolsistaMBean.progIes.programa.descricao}" />
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <b><h:outputText value="Ano de Referência: " /></b>
+          <h:outputText value="#{relatorioDiscenteBolsistaMBean.ano}" />
+        </td>
+      </tr>
+    </table>
+    
+    <div class="form-container">
+    	
+  		  	<ui:repeat var="ies" value="#{relatorioDiscenteBolsistaMBean.mapDadosBolsa.keySet().toArray()}">
+		   		<table class="borda">
+    	
+    			<tr>
+   					<td colspan="6" style="background-color: gray;">
+   						<b><h:outputText value="Instituição de Ensino: "/></b>
+   						<b><h:outputText value="#{ies}" /></b>
+   					</td>
+   				</tr>
+   					<tr>
+   						<td colspan="6">
+	   						<table style=" width: 98%; margin: 1%;">
+	   							<ui:repeat var="b" value="#{relatorioDiscenteBolsistaMBean.mapDadosBolsa.get(ies)}" >
+					  				<tr>
+							          <tr>
+								        <td colspan="4" style="background-color: gray;">
+								        	<b><h:outputText value="Nome: "/></b>
+								        	<h:outputText value="#{b.nomeDiscente}"/>
+								      	</td>
+								      </tr>
+							          <td>
+							            <b><h:outputText value="Tipo de Documento: " /></b>
+							            <h:outputText value="#{b.tpIdentificadorRegistrado}"/>
+							          </td>
+							          <td>
+							            <b><h:outputText value="Número do Documento: " /></b>
+							            <h:outputText value="#{b.identificadorRegistrado}" />
+							          </td>
+							          <td>
+							            <b><h:outputText value="Nível do Discente: " /></b>
+							            <h:outputText value="#{b.grauAcademicoDiscente.denominacao}" />
+							          </td>
+							          <td>
+							            <b><h:outputText value="Situação do Discente: " /></b>
+							            <h:outputText value="#{b.situacaoDiscente}" />
+							          </td>
+							    	</tr>
+							    	<tr>
+							          <td colspan="5">
+							            <table>
+							              <thead>
+							                  <th><h:outputText value="Tipo da Bolsa" /></th>
+							                  <th><h:outputText value="Financiador" /></th>
+							                  <th><h:outputText value="Nome/Sigla do Programa de Fomento" /></th>
+							                  <th><h:outputText value="IES" /></th>
+							                  <th><h:outputText value="Nível da Bolsa" /></th>
+							                  <th><h:outputText value="Situação da Bolsa" /></th>
+							                  <th><h:outputText value="Período da Bolsa" /></th>
+							              </thead>
+							              <tbody>
+							                <visualizacaoBolsas:viewBolsaSac listaBolsaSacDTO="#{b.bolsasSacDTO}" visualizacaoDiscente="#{false}" />
+							                <visualizacaoBolsas:viewBolsaSacLegado listaBolsaSacLegadoDTO="#{b.bolsasSacLegadoDTO}" visualizacaoDiscente="#{false}" />
+							                <visualizacaoBolsas:viewBolsaExteriorLegado listaBolsaExteriorLegadoDTO="#{b.bolsasExteriorLegadoDTO}" visualizacaoDiscente="#{false}" />
+							                <visualizacaoBolsas:viewBolsaSgbCapes listaBolsaSgbCapesDTO="#{b.bolsasSgbCapesDTO}" visualizacaoDiscente="#{false}" />
+							                <visualizacaoBolsas:viewBolsaScba listaBolsaScbaDTO="#{b.bolsasScbaDTO}" visualizacaoDiscente="#{false}" />
+							
+							                <visualizacaoBolsas:viewBolsaSgbFnde listaBolsaSgbFndeDTO="#{b.bolsasSgbFndeDTO}" visualizacaoDiscente="#{false}" />
+							                <visualizacaoBolsas:viewBolsaCnpq listaBolsaCnpqDTO="#{b.bolsasCnpqDTO}" visualizacaoDiscente="#{false}" />
+							
+							                <visualizacaoBolsas:viewBolsaDeclaratoria listaBolsaDeclaratoriaDTO="#{b.bolsasDeclaratoriaDTO}" visualizacaoDiscente="#{false}" />
+							              </tbody>
+							            </table>
+							          </td>
+							        </tr>
+				   					</ui:repeat>
+	   						</table>
+   						</td>
+    				</tr>
+  				
+		   		</table>
+	     	</ui:repeat> 
+    	
+    </div>
+    
+    <br/>
+  </ui:define>
+</ui:composition>
+</html>

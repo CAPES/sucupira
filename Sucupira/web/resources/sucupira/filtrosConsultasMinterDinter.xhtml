@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:composite="http://java.sun.com/jsf/composite"
+	xmlns:sucupira="http://java.sun.com/jsf/composite/sucupira">
+	
+<composite:interface>
+	<composite:attribute name="id" shortDescription="Indica o id do componente."/>
+	
+	<composite:attribute name="renderedCancelar" default="true" shortDescription="Indica se o botão cancelar será renderizado. Por padrão, sempre será renderizado."/>
+	
+	<composite:attribute name="renderedd" default="true" shortDescription="Indica se o componente será renderizado. Por padrão, sempre será renderizado."/>
+	
+	
+	<composite:attribute name="consultar" 
+		default="#{consultadorPropostaMinterDinterMBean.consultar}"
+		method-signature="java.lang.String action()"
+		shortDescription="Indica a ação do botão de consultar."/>
+		
+	<composite:attribute name="cancelar" 
+		default="#{consultadorPropostaMBean.cancelar}"
+		method-signature="java.lang.String action()"
+		shortDescription="Indica a ação do botão de cancelar."/>
+</composite:interface>
+
+<composite:implementation>
+	<h:panelGroup layout="block" rendered="#{cc.attrs.renderedd}">
+		<div class="grid_16 painel azul">
+			<div class="conteudo-painel">
+				<div class="titulo">
+					Dados para Consulta
+				</div>
+			
+				<div class="form-container">
+		        	<div class="form-container">
+		        		<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkNumeroAno" value="#{consultadorPropostaMinterDinterMBean.checkNumeroAno}"/>
+						</div>
+						<div class="form-grid-1">
+							<h:outputLabel value="Número/Ano:" onclick="getElementById('form:filtro:checkNumeroAno').checked=true;"/>
+							<h:inputText id="numero" value="#{consultadorPropostaMinterDinterMBean.obj.numeroProposta}" size="6" maxlength="6"
+								alt="inteiro" style="width: 25%;" onclick="getElementById('form:filtro:checkNumeroAno').checked=true;" onkeyup="mascara_inteiro(this)" 
+								onkeydown="mascara_inteiro(this)" />/
+							<h:inputText id="ano" value="#{consultadorPropostaMinterDinterMBean.obj.anoProposta}" size="4" maxlength="4"
+								alt="ano" style="width: 20%;" onclick="getElementById('form:filtro:checkNumeroAno').checked=true;" onkeyup="mascara_inteiro(this)" 
+								onkeydown="mascara_inteiro(this)" />
+							<span>
+								<h:graphicImage value="/images/ico-help.png" title="Também é possível informar somente o número ou ano."/>
+							</span>
+						</div>
+					</div>
+					
+					<h:panelGroup styleClass="form-container" layout="block" rendered="#{consultadorPropostaMinterDinterMBean.exibirIes}">
+					
+		        		<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkIes" value="#{consultadorPropostaMinterDinterMBean.checkIesPromotora}" disabled="#{consultadorPropostaMinterDinterMBean.disabledIesPromotora}"/>
+						</div>
+	
+						<div class="form-grid-3">
+							<h:outputLabel value="Instituição de Ensino Promotora:" onclick="check('form:checkIes')"/>
+							
+							<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.exibirComboIesPromotora}">	
+								<h:selectOneMenu id="iesCombo" value="#{consultadorPropostaMinterDinterMBean.obj.iesPromotora.id}" 
+												 disabled="#{consultadorPropostaMinterDinterMBean.disabledIesPromotora}" 
+												 onclick="getElementById('form:filtro:checkIes').checked=true;">
+										 <f:selectItem itemLabel="--SELECIONE--" itemValue="0" />
+										<f:selectItems value="#{consultadorPropostaMinterDinterMBean.comboIesPromotora}"/>
+								</h:selectOneMenu>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{!consultadorPropostaMinterDinterMBean.exibirComboIesPromotora}">	
+								<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.exibeAutoCompleteIesPromotora}">
+									<sucupira:autocomplete id="ies" completionItemsMethod="#{instituicaoEnsinoMBean.autocompleteNacionais}"
+										value="#{consultadorPropostaMinterDinterMBean.obj.iesPromotora.nmPessoa}" 
+										valueId="#{consultadorPropostaMinterDinterMBean.obj.iesPromotora.id}" 
+				 						onclick="getElementById('form:filtro:checkIes').checked=true;"/>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{!consultadorPropostaMinterDinterMBean.exibeAutoCompleteIesPromotora}">
+									<h:inputText value="#{consultadorPropostaMinterDinterMBean.obj.iesPromotora.nmPessoa}" disabled="#{consultadorPropostaMinterDinterMBean.disabledIesPromotora}" />
+								</h:panelGroup>
+							</h:panelGroup>
+						</div>
+					</h:panelGroup>
+					
+					<h:panelGroup styleClass="form-container" layout="block" rendered="#{consultadorPropostaMinterDinterMBean.exibirIes}">
+					
+		        		<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkIesReceptora" value="#{consultadorPropostaMinterDinterMBean.checkIesReceptora}" disabled="#{consultadorPropostaMinterDinterMBean.disabledIesReceptora}"/>
+						</div>
+	
+						<div class="form-grid-3">
+							<h:outputLabel value="Instituição de Ensino Receptora:" onclick="check('form:checkIes')"/>
+							
+							<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.exibirComboIesReceptora}">	
+								<h:selectOneMenu id="iesComboReceptora" value="#{consultadorPropostaMinterDinterMBean.obj.iesReceptora.id}" 
+												 disabled="#{consultadorPropostaMinterDinterMBean.disabledIesReceptora}" 
+												 onclick="getElementById('form:filtro:checkIes').checked=true;">
+									<f:selectItems value="#{consultadorPropostaMinterDinterMBean.comboIesReceptora}"/>
+								</h:selectOneMenu>
+							</h:panelGroup>
+							
+							<h:panelGroup rendered="#{!consultadorPropostaMinterDinterMBean.exibirComboIesReceptora}">	
+								<h:panelGroup rendered="#{consultadorPropostaMinterDinterMBean.exibeAutoCompleteIesReceptora}">
+									<sucupira:autocomplete id="iesReceptora" completionItemsMethod="#{instituicaoEnsinoMBean.autocomplete}"
+										value="#{consultadorPropostaMinterDinterMBean.obj.iesReceptora.nmPessoa}" 
+										valueId="#{consultadorPropostaMinterDinterMBean.obj.iesReceptora.id}" 
+				 						onclick="getElementById('form:filtro:checkIesReceptora').checked=true;"/>
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{!consultadorPropostaMinterDinterMBean.exibeAutoCompleteIesReceptora}">
+									<h:inputText value="#{consultadorPropostaMinterDinterMBean.obj.iesReceptora.nmPessoa}" disabled="#{consultadorPropostaMinterDinterMBean.disabledIesReceptora}" />
+								</h:panelGroup>
+							</h:panelGroup>
+						</div>
+					</h:panelGroup>
+	
+					<h:panelGroup styleClass="form-container" layout="block" rendered="#{consultadorPropostaMinterDinterMBean.exibirPrograma}">
+		        		<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkPrograma" disabled="#{consultadorPropostaMinterDinterMBean.disabledPrograma}" value="#{consultadorPropostaMinterDinterMBean.checkPrograma}"/>
+						</div>
+						<div class="form-grid-3">
+							<h:outputLabel value="Programa:" onclick="check('form:checkPrograma')"/>
+							
+							<h:inputText id="programa" style="width: 100%; max-width: 100%;" onclick="getElementById('form:filtro:checkPrograma').checked=true;" 
+								value="#{consultadorPropostaMinterDinterMBean.obj.programa.nome}" disabled="#{consultadorPropostaMinterDinterMBean.disabledPrograma}"/>
+						</div>
+					</h:panelGroup>
+					
+					<div class="form-container">
+			        	<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkAreaAvaliacao" disabled="#{consultadorPropostaMinterDinterMBean.disabledAreaAvaliacao}"
+								value="#{consultadorPropostaMinterDinterMBean.checkAreaAvaliacao}"/>
+						</div>
+						<div class="form-grid-2">
+							<h:outputLabel value="Área de Avaliação:" onclick="getElementById('form:filtro:checkAreaAvaliacao').checked=true;"/>
+								
+							<h:selectOneMenu id="area" onclick="getElementById('form:filtro:checkAreaAvaliacao').checked=true;" 
+								disabled="#{consultadorPropostaMinterDinterMBean.disabledAreaAvaliacao}"
+								rendered="#{empty consultadorPropostaMinterDinterMBean.areas}"
+								value="#{consultadorPropostaMinterDinterMBean.areaAvaliacao.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{consultadorPropostaMinterDinterMBean.areasAvaliacao}"/>
+							</h:selectOneMenu>
+								
+							<h:selectOneMenu id="areaR" onclick="getElementById('form:filtro:checkAreaAvaliacao').checked=true;" 
+								disabled="#{consultadorPropostaMinterDinterMBean.disabledAreaAvaliacao}"
+								rendered="#{not empty consultadorPropostaMinterDinterMBean.areas}"
+								value="#{consultadorPropostaMinterDinterMBean.areaAvaliacao.id}">
+								<f:selectItems value="#{consultadorPropostaMinterDinterMBean.areasRestringidas}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="form-container">
+			        	<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkModalidade" value="#{consultadorPropostaMinterDinterMBean.checkModalidade}"/>
+						</div>
+						<div class="form-grid-2">
+							<h:outputLabel value="Modalidade:" onclick="getElementById('form:filtro:checkModalidade').checked=true;"/>
+								
+							<h:selectOneMenu id="modalidade" onclick="getElementById('form:filtro:checkModalidade').checked=true;" 
+								value="#{consultadorPropostaMinterDinterMBean.modalidade.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{comboBoxMBean.modalidadesPrograma}"/>
+							</h:selectOneMenu>
+								
+						</div>
+					</div>
+					
+					<div class="form-container">
+		        		<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkSituacao" disabled="#{consultadorPropostaMinterDinterMBean.disabledSituacao}"
+								value="#{consultadorPropostaMinterDinterMBean.checkSituacao}"/>
+						</div>
+						<div class="form-grid-2">
+							<h:outputLabel value="Situação:" onclick="getElementById('form:filtro:checkSituacao').checked=true;"/>
+							<h:selectOneMenu id="situacao" onclick="getElementById('form:filtro:checkSituacao').checked=true;"
+								disabled="#{consultadorPropostaMinterDinterMBean.disabledSituacao}"
+								value="#{consultadorPropostaMinterDinterMBean.situacao.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{consultadorPropostaMinterDinterMBean.comboSituacao}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="form-container">
+		        		<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkTipo" value="#{consultadorPropostaMinterDinterMBean.checkTipo}"/>
+						</div>
+						<div class="form-grid-2">
+							<h:outputLabel value="Tipo Projeto:" onclick="getElementById('form:filtro:checkTipo').checked=true;"/>
+							<h:selectOneMenu id="tipo" onclick="getElementById('form:filtro:checkTipo').checked=true;"
+								value="#{consultadorPropostaMinterDinterMBean.tipo.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{consultadorPropostaMinterDinterMBean.comboTipos}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="form-container">
+		        		<div class="form-grid-1" style="width: 3%;">
+							<br/>
+							<h:selectBooleanCheckbox id="checkCalendario" value="#{consultadorPropostaMinterDinterMBean.checkCalendario}"/>
+						</div>
+						<div class="form-grid-2">
+							<h:outputLabel value="Calendário:" onclick="getElementById('form:filtro:checkCalendario').checked=true;"/>
+							<h:selectOneMenu id="calendario" onclick="getElementById('form:filtro:checkCalendario').checked=true;"
+								value="#{consultadorPropostaMinterDinterMBean.calendario.id}">
+								<f:selectItem itemLabel="-- SELECIONE --" itemValue="0"/>
+								<f:selectItems value="#{consultadorPropostaMinterDinterMBean.calendarios}"/>
+							</h:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="form-container">
+						<div class="form-grid-1" style="width: 3%;">									
+							<br/>
+							<h:selectBooleanCheckbox id="checkPeriodo" value="#{consultadorPropostaMinterDinterMBean.checkPeriodo}"/>
+						</div>
+						<div class="form-grid-2" style="width:60%;">
+							<h:outputLabel value="Período:" onclick="getElementById('form:filtro:checkPeriodo').checked=true;"/>
+							<rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+					        	value="#{consultadorPropostaMinterDinterMBean.dataInicial}" enableManualInput="true" title="Período Inicial"
+					        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/> a
+					   		<rich:calendar converter="dateConverterPeriodo" datePattern="dd/MM/yyyy" inputStyle="width: 15%;"
+					        	value="#{consultadorPropostaMinterDinterMBean.dataFinal}" enableManualInput="true" title="Período Final"
+					        	maxlength="10" oninputkeypress="return formatarMascara(this,event,'##/##/####');"/>
+						</div>
+					</div>
+					
+					
+					<sucupira:exportacaoPDF label="Exportar relatório para:" submit="false" 
+						exibir="#{consultadorPropostaMinterDinterMBean.exibirTipoRelatorio}"
+						radioValue="#{consultadorPropostaMinterDinterMBean.tipoExibicaoRelatorio}"/>
+					
+					<div class="form-container">
+						<div class="form-grid-4" align="center">
+							 <h:commandButton styleClass="btn" id="consultar" value="Consultar" 
+								action="#{cc.attrs.consultar}" style="width: 15%;"/>
+								
+							<h:commandButton id="cancelar" styleClass="btn" style="width: 15%;" value="Cancelar" rendered="#{cc.attrs.renderedCancelar}"
+								action="#{cc.attrs.cancelar}" onclick="if(!cancelarOperacao()) return false"/>
+						</div>
+					</div>
+		        </div>
+			</div>
+		</div>
+		
+		<br/>
+	</h:panelGroup>
+</composite:implementation>
+
+</html>

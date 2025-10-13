@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+	<ui:composition template="/layout/base_relatorio.xhtml">
+		<ui:define name="conteudo_relatorio">
+			
+			<h2>Relatório de Conferência de Linhas de Pesquisa</h2>	
+			
+			<table>
+				<tbody>
+					<tr>
+						<td>
+							<b><h:outputText value="Ano de Referência:"/></b>		
+						</td>
+						<td>
+							<h:outputText value="#{relatorioConferenciaProgramaMBean.ano}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td width="19%">
+							<b><h:outputText value="Instituição de Ensino:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioLinhaPesquisaConferenciaMBean.programaIes.instituicaoEnsino.nomeSigla}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td>
+							<b><h:outputText value="Programa:"/></b>
+						</td>
+						<td>
+							<h:outputText value="#{relatorioLinhaPesquisaConferenciaMBean.programaIes.programa.descricao}"/>
+						</td>
+					</tr>
+				</tbody>
+			</table>		
+			
+			<br/>
+			<table class="borda">
+				<tbody>
+					<ui:repeat var="linhaPesquisa" value="#{relatorioLinhaPesquisaConferenciaMBean.linhasPesquisa}">
+				
+						<tr>
+							<td style="background-color: #8B8989;">
+								<b><h:outputText value="#{linhaPesquisa.nome}"/></b>
+							</td>
+						</tr>
+						
+						<tr>
+							<td>
+								<p align="justify">
+									<b><h:outputText value="Descrição:  "/></b>
+									<h:outputText value="#{linhaPesquisa.descricao}"/>
+								</p>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<b><h:outputText value="Data de Início:  " /></b>
+								<h:outputText value="#{linhaPesquisa.dhInicio}">
+									<f:convertDateTime pattern="dd/MM/yyyy" />
+								</h:outputText>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<b><h:outputText value="Data de Fim:  " /></b>
+								<h:outputText value="#{linhaPesquisa.dhFim}" rendered="#{not empty linhaPesquisa.dhFim}">
+									<f:convertDateTime pattern="dd/MM/yyyy" />
+								</h:outputText>
+								<h:outputText value=" - " rendered="#{empty linhaPesquisa.dhFim}" />
+							</td>
+						</tr>
+						<tr>	
+							<td>
+								<b><h:outputText value="Área de Concentração:  "/></b>
+								<h:outputText value="#{linhaPesquisa.areaConcentracaoPrograma.nome}"/>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2" style="padding-left: 5px; padding-right: 5px;" >
+								<h1>Produções Intelectuais Associadas</h1>
+								<h:panelGroup rendered="#{empty relatorioLinhaPesquisaConferenciaMBean.producoes.get(linhaPesquisa.id)}">
+									<h:outputText value="A linha de pesquisa não possui produção intelectual associada." />
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{not empty relatorioLinhaPesquisaConferenciaMBean.producoes.get(linhaPesquisa.id)}">
+									<table>
+										<thead>
+											<tr>
+												<th>Título</th>
+												<th>Tipo da Produção</th>
+												<th>Subtipo da Produção</th>
+												<th>Ano da Publicação</th>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="p" value="#{relatorioLinhaPesquisaConferenciaMBean.producoes.get(linhaPesquisa.id)}">
+												<tr>
+													<td>
+														<h:outputText value="#{p.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.tipo.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{p.subtipo.nome}"/>
+													</td>
+													<td>
+														<f:facet name="header">
+															<h:outputText value="Ano da Publicação"/>
+														</f:facet>
+														<h:outputText value="#{p.dataProducao}">
+															<f:convertDateTime pattern="yyyy"/>
+														</h:outputText>											
+													</td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+								</h:panelGroup>
+								&nbsp;
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2" style="padding-left: 5px; padding-right: 5px;" >
+								<h1>Trabalhos de Conclusão Associados</h1>
+								<h:panelGroup rendered="#{empty relatorioLinhaPesquisaConferenciaMBean.trabalhosConclusao.get(linhaPesquisa.id)}">
+									<h:outputText value="A linha de pesquisa não possui trabalho de conclusão associado." />
+								</h:panelGroup>
+								
+								<h:panelGroup rendered="#{not empty relatorioLinhaPesquisaConferenciaMBean.trabalhosConclusao.get(linhaPesquisa.id)}">
+									<table>
+										<thead>
+											<tr>
+												<th>Título</th>
+												<th>Autor</th>
+												<th>Tipo de Trabalho</th>
+												<th>Data da Defesa</th>
+											</tr>
+										</thead>
+										<tbody>
+											<ui:repeat var="t" value="#{relatorioLinhaPesquisaConferenciaMBean.trabalhosConclusao.get(linhaPesquisa.id)}">
+												<tr>
+													<td>
+														<h:outputText value="#{t.producao.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{t.autorSelecionado.relacionamento.subPapel.pessoa.nmPessoa}"/>
+													</td>
+													<td>
+														<h:outputText value="#{t.producao.subtipo.nome}"/>
+													</td>
+													<td>
+														<h:outputText value="#{t.producao.dataProducao}"/>
+													</td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+								</h:panelGroup>
+								&nbsp;
+							</td>
+						</tr>
+					</ui:repeat>
+				</tbody>
+			</table>
+		</ui:define>
+	</ui:composition>
+
+</html>
